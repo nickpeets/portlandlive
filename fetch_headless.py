@@ -48,7 +48,13 @@ _UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 # Titles the challenge pages use while they're still working. If the page
 # still has one of these after the wait, the challenge didn't clear.
 _CHALLENGE_TITLES = ("just a moment", "attention required", "checking your browser",
-                     "verifying you are human", "access denied")
+                     "verifying you are human", "access denied",
+                     # Nov 28 2026: SiteGround's bot check (Realm, Vancouver
+                     # Elks) is titled "One moment, please..." and solves a
+                     # proof-of-work in a few seconds, then reloads. Without
+                     # this the browser tier read the check page straight
+                     # away (Realm "browser: 0 rows", Elks "JSONDecodeError").
+                     "one moment")
 
 
 # ---- A window, when a wall wants one (Sep 24 2026) --------------------------
@@ -138,11 +144,15 @@ def _new_context(browser, ua=_UA):
 # Markers in the BODY of a challenge page, for responses that have no <title>
 # at all -- a JSON endpoint, for instance, which is exactly what we want back.
 _CHALLENGE_BODY = ("just a moment", "cf-challenge", "challenge-platform",
-                   "checking your browser", "verifying you are human")
+                   "checking your browser", "verifying you are human",
+                   "request is being verified", "sgcaptcha")
 
 
 def _looks_challenged(page):
-    title = (page.title() or "").strip().lower()
+    try:
+        title = (page.title() or "").strip().lower()
+    except Exception:
+        return True   # mid-navigation (the check page reloading itself)
     if title:
         return any(t in title for t in _CHALLENGE_TITLES)
     # No title. Real content with no title is normal for JSON/text responses;

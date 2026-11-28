@@ -1316,6 +1316,33 @@ def coverage_check():
     print("  ok   coverage audit                a paged 3-week calendar flags 'short'; no new announcements in 21+ days flags 'stale'; small/weekly rooms and busy long calendars stay quiet")
 
 
+def siteground_wait_check():
+    # Nov 28 2026: SiteGround's "One moment, please..." check (Realm,
+    # Vancouver Elks) must read as still-challenged so the browser waits for
+    # its proof-of-work reload instead of parsing the check page.
+    import fetch_headless as fh
+    class P:
+        def __init__(self, title, body): self.t, self.b = title, body
+        def title(self): return self.t
+        def inner_text(self, sel): return self.b
+    elks = open("og/health/vancouver-elks-lodge-elks823-org.html").read() if os.path.exists("og/health/vancouver-elks-lodge-elks823-org.html") else ""
+    cases = [
+        (P("One moment, please...", "Please wait while your request is being verified..."), True),
+        (P("", "Please wait while your request is being verified..."), True),
+        (P("", ""), True),
+        (P("", '{"events": []}'), False),
+        (P("Events | Realm", "Upcoming shows"), False),
+    ]
+    bad = [i for i, (pg, want) in enumerate(cases) if fh._looks_challenged(pg) != want]
+    if elks and "One moment, please" not in elks:
+        bad.append("capture")
+    if bad:
+        print(f"  FAIL siteground wait              cases {bad}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   siteground wait               'One moment, please...' keeps the browser waiting; JSON and real pages pass")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1337,3 +1364,4 @@ if __name__ == "__main__":
     goodfoot_snapshot_check()
     wonderlove_check()
     bunkbar_relaunch_check()
+    siteground_wait_check()
