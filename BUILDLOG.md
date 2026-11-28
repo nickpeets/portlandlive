@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 3af5499e2 — Browser tier waits out SiteGround's check
+
+Nov 28 2026 (daily feed-health auto-repair). Realm (held 21 rows till Dec 5) and Vancouver Elks Lodge (held 6 till Dec 5, first zero) both hit SiteGround's bot check on the runner: og/health captures show the sgcaptcha meta-refresh (Realm, 202) and the "One moment, please... request is being verified" proof-of-work page (Elks). The handshakes flagged it, but the windowed browser didn't know that title and read the check page immediately (Realm "browser: 0 rows", Elks "JSONDecodeError"). fetch_headless._looks_challenged now waits on "one moment" titles, "request is being verified"/sgcaptcha bodies and mid-reload title errors; test siteground_wait. The Goodfoot (Cloudflare, held till Dec 4) unchanged — known flapper, no new door. Coverage items (short: Al's Den, Haymaker, Hopworks; stale: Strum PDX, The Cazadero, The Scout Wine Bar, The Wild Hare Saloon, Tigardville Station, Wilfs) and dark rooms (Ashland Armory, The Reser, Vino Veritas) NOT verified: all 8 web-reader fetches of the venues' own pages timed out on an unanswered permission prompt again, so nothing added to SHORT_HORIZON_OK / STALE_OK. Not a Monday, no spot audit.
+
 ### c5db852c0 — TONIGHT post on Instagram
 
 Nov 26 2026. Nick wanted the daily TONIGHT post on Instagram too. tonight_post.make_card() draws a 1080x1350 picture per night (og/tonight/<date>.jpg: TONIGHT torn banner, poster, act, venue/time, link-in-bio strip; Alfa Slab One in assets/). supabase/schema-ig-tonight.sql: the fb_tonight row keeps the picture URL; ig_tonight_tick() (cron every 5 min, noon-2pm PT) creates the media container and publishes it to the Instagram account linked to the Page (ig_user_id, found by fb_setup_step), retries 4x, emails Nick if not up by 1pm. Needs a Page key with instagram_basic + instagram_content_publish (re-run fb_setup with the app secret left null).
