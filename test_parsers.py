@@ -1348,6 +1348,28 @@ def siteground_wait_check():
     print("  ok   siteground wait               'One moment, please...' keeps the browser waiting; JSON and real pages pass")
 
 
+def browser_json_check():
+    # Nov 29 2026: Vancouver Elks' Tribe JSON read through the browser tier
+    # failed with JSONDecodeError at char 33234 -- the rendered tab isn't the
+    # JSON. The raw response body wins; the HTML copy is unescaped.
+    import fetch_headless as fh
+    class R:
+        def __init__(self, t): self.t = t
+        def text(self): return self.t
+    class P:
+        def __init__(self, b, h): self.b, self.h = b, h
+        def inner_text(self, sel): return self.b
+        def content(self): return self.h
+    ok = (fh._json_from_page(P("Pretty-print\n{bad", "<pre>{bad</pre>"), R('{"events": [{"title": "A & B"}]}'))
+          == {"events": [{"title": "A & B"}]}
+          and fh._json_from_page(P("junk", '<pre>{"a": "x &amp; y"}</pre>')) == {"a": "x & y"})
+    if not ok:
+        print("  FAIL browser json                 raw body / unescaped HTML not parsed")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   browser json                  raw response body first, unescaped HTML fallback")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1370,3 +1392,4 @@ if __name__ == "__main__":
     wonderlove_check()
     bunkbar_relaunch_check()
     siteground_wait_check()
+    browser_json_check()

@@ -250,21 +250,46 @@ def fetch_headless_json(entry_url, json_url, wait_s=25, headed=False, ua=_UA,
             # Same context, so cf_clearance rides along. The JSON endpoint
             # returns raw JSON text in the body; if it's ALSO challenged the
             # title check catches it.
-            page.goto(json_url, wait_until="domcontentloaded", timeout=45_000)
+            resp = page.goto(json_url, wait_until="domcontentloaded", timeout=45_000)
             _wait_out_challenge(page, wait_s)
-            body = page.inner_text("body")
-            try:
-                return json.loads(body)
-            except json.JSONDecodeError:
-                # Some servers wrap JSON in <pre>; inner_text usually strips
-                # that, but fall back to the raw content just in case.
-                raw = page.content()
-                start, end = raw.find("{"), raw.rfind("}")
-                if start == -1 or end == -1:
-                    start, end = raw.find("["), raw.rfind("]")
-                return json.loads(raw[start:end + 1])
+            return _json_from_page(page, resp)
         finally:
             browser.close()
+
+
+def _json_from_page(page, resp=None):
+    """Parse the JSON a browser tab is showing. Nov 29 2026: Vancouver Elks'
+    Tribe feed came back "JSONDecodeError: Expecting ',' delimiter ... char
+    33234" -- the rendered text/HTML of a JSON tab is not the JSON (entities
+    like &amp; in page.content(), viewer chrome in inner_text). Read the raw
+    response body first; the rendered copies are fallbacks."""
+    import html as _html
+    tries = []
+    if resp is not None:
+        try:
+            tries.append(resp.text())
+        except Exception:
+            pass
+    try:
+        tries.append(page.inner_text("body"))
+    except Exception:
+        pass
+    try:
+        raw = page.content()
+        start, end = raw.find("{"), raw.rfind("}")
+        if start == -1 or end == -1:
+            start, end = raw.find("["), raw.rfind("]")
+        if start != -1 and end != -1:
+            tries.append(_html.unescape(raw[start:end + 1]))
+    except Exception:
+        pass
+    err = None
+    for t in tries:
+        try:
+            return json.loads(t)
+        except Exception as e:
+            err = e
+    raise err or json.JSONDecodeError("no JSON on page", "", 0)
 
 
 def fetch_headless_capture(url, match, wait_s=25, settle_s=6, max_bodies=20):
