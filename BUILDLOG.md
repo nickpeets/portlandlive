@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 16be787f — TONIGHT picks: popular acts only
+
+Nov 28 2026. Nick: "Music of Hans Zimmer" was the IG pick — wants popular acts, not classical. pick() now skips big-room shows with Deezer buzz under 1,000 (MIN_BUZZ) and SKIP covers music of/tribute/symphony presents/candlelight/nativity/carolers/fundraiser/dueling pianos/covers only/celebration of life. Dry run: Nov 28 IG Zimmer -> Neurosis; Dec 5 Gospel Christmas dropped.
+
 ### 3af5499e2 — Browser tier waits out SiteGround's check
 
 Nov 28 2026 (daily feed-health auto-repair). Realm (held 21 rows till Dec 5) and Vancouver Elks Lodge (held 6 till Dec 5, first zero) both hit SiteGround's bot check on the runner: og/health captures show the sgcaptcha meta-refresh (Realm, 202) and the "One moment, please... request is being verified" proof-of-work page (Elks). The handshakes flagged it, but the windowed browser didn't know that title and read the check page immediately (Realm "browser: 0 rows", Elks "JSONDecodeError"). fetch_headless._looks_challenged now waits on "one moment" titles, "request is being verified"/sgcaptcha bodies and mid-reload title errors; test siteground_wait. The Goodfoot (Cloudflare, held till Dec 4) unchanged — known flapper, no new door. Coverage items (short: Al's Den, Haymaker, Hopworks; stale: Strum PDX, The Cazadero, The Scout Wine Bar, The Wild Hare Saloon, Tigardville Station, Wilfs) and dark rooms (Ashland Armory, The Reser, Vino Veritas) NOT verified: all 8 web-reader fetches of the venues' own pages timed out on an unanswered permission prompt again, so nothing added to SHORT_HORIZON_OK / STALE_OK. Not a Monday, no spot audit.
