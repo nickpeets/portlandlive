@@ -1332,7 +1332,12 @@ def siteground_wait_check():
         (P("", ""), True),
         (P("", '{"events": []}'), False),
         (P("Events | Realm", "Upcoming shows"), False),
+        (P("Robot Challenge Screen", "Please solve the captcha"), True),
     ]
+    # Nov 29 2026: parked on SiteGround's check URL = not cleared yet.
+    q = P("Events | Realm", "Upcoming shows"); q.url = "https://realmpdx.com/.well-known/sgcaptcha/?r=%2Fevents%2F"
+    if not fh._looks_challenged(q):
+        cases.append((q, True))
     bad = [i for i, (pg, want) in enumerate(cases) if fh._looks_challenged(pg) != want]
     if elks and "One moment, please" not in elks:
         bad.append("capture")

@@ -4759,8 +4759,16 @@ def tls_rows(src, url, today):
         rows = src["parser"](text, today) or []
         tried.append(f"browser: {len(rows)} rows" if text else "browser: no page")
         print(f"  note: {src['name']}: browser fallback got {len(rows)} rows")
+        if text and not rows:
+            # Nov 29 2026: Realm's browser tier read "0 rows" two nights running
+            # and og/health/ only ever held the handshake's meta-refresh, so the
+            # repair run couldn't see what the browser was actually served.
+            # Keep the browser's page as the capture instead.
+            EARLY_STOP_PAGES[src["name"]] = "<!-- browser tier page -->\n" + text
     except Exception as e:
         rows = []
+        if getattr(e, "page_html", ""):
+            EARLY_STOP_PAGES[src["name"]] = "<!-- browser tier page (challenge) -->\n" + e.page_html
         tried.append(f"browser: {type(e).__name__}")
         print(f"  note: {src['name']}: browser fallback gave {type(e).__name__}: {e}")
     if rows:

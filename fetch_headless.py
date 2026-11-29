@@ -54,7 +54,11 @@ _CHALLENGE_TITLES = ("just a moment", "attention required", "checking your brows
                      # proof-of-work in a few seconds, then reloads. Without
                      # this the browser tier read the check page straight
                      # away (Realm "browser: 0 rows", Elks "JSONDecodeError").
-                     "one moment")
+                     "one moment",
+                     # Nov 29 2026: Realm's browser tier still read 0 rows
+                     # after the "one moment" wait -- SiteGround's fallback
+                     # when the proof-of-work isn't accepted is a captcha page.
+                     "robot challenge", "sgcaptcha", "captcha")
 
 
 # ---- A window, when a wall wants one (Sep 24 2026) --------------------------
@@ -149,6 +153,14 @@ _CHALLENGE_BODY = ("just a moment", "cf-challenge", "challenge-platform",
 
 
 def _looks_challenged(page):
+    # Nov 29 2026: still parked on SiteGround's check URL
+    # (/.well-known/sgcaptcha/?r=/events/) means it hasn't cleared, whatever
+    # the title says.
+    try:
+        if "/.well-known/sgcaptcha" in (getattr(page, "url", "") or ""):
+            return True
+    except Exception:
+        pass
     try:
         title = (page.title() or "").strip().lower()
     except Exception:
