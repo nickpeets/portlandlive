@@ -30,8 +30,16 @@ SKIP = re.compile(r"""(?ix)\b(
     die\s+hard|home\s+alone|the\s+moth\b|wait\s+wait|live\s+wire|podcast|
     criminal\s+presents|an\s+evening\s+with\s+peter\s+sagal|lecture|talk\b|
     trivia|bingo|football|watch\s+party|vendor\s+market|yoga|workshop|
-    show\s*bar|dj\s+set|silent\s+disco
+    show\s*bar|dj\s+set|silent\s+disco|
+    music\s+of|songs\s+of|tribute|symphony\s+presents|orchestra\s+presents|
+    candlelight|celebration\s+of\s+life|COL\s+for|nativity|carolers|
+    elementary|fundraiser|dueling\s+pianos|covers\s+only
 )""")
+
+# Popular acts only (Nick, Nov 28 2026, after "Music of Hans Zimmer" was the
+# IG pick): a big-room show whose act Deezer can't find (buzz under this) is
+# a symphony program, tribute or holiday production, not a known act.
+MIN_BUZZ = 1000
 
 
 # Still skipped for a huge comedy night: not stand-up.
@@ -92,6 +100,8 @@ def pick(shows, day, recent_acts=(), need_image=False):
         if act in recent_acts:
             continue
         if need_image and not s.get("imageUrl"):
+            continue
+        if s.get("buzz") is not None and s["buzz"] < MIN_BUZZ:
             continue
         cands.append((_tier(s.get("venue")), comedy, -(s.get("buzz") or 0), s.get("title", ""), s))
     if not cands:
