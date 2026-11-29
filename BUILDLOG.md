@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 1bc9d5d5 — Browser-tier JSON reads the raw response
+
+Nov 29 2026 (auto-repair, second pass). On the verification build Realm came back on its own (handshake cleared, 21 shows to Feb 26) but Vancouver Elks Lodge flapped to 0 (held 6 till Dec 7): SiteGround's "One moment, please..." page on both handshakes, then the windowed browser cleared it and loaded the Tribe JSON yet failed with JSONDecodeError at char 33234 — the rendered tab isn't the JSON (HTML entities in page.content()). fetch_headless_json now parses the navigation's raw response body first, then inner_text, then unescaped HTML (test browser_json).
+
 ### 75c2c357 — Browser tier: SiteGround captcha wait + capture
 
 Nov 29 2026 (daily feed-health auto-repair). Realm scraped 0 again (held 21 rows till Dec 6): both handshakes got SiteGround's sgcaptcha meta-refresh (202) and the windowed browser returned a page that parsed to 0 rows even after 3af5499e's "one moment" wait. og/health only ever held the handshake page, so the browser's page was unseen. fetch_headless._looks_challenged now keeps waiting while the page sits on /.well-known/sgcaptcha or is titled Robot Challenge/captcha, and tls_rows saves the browser tier's own page as the og/health capture when it yields nothing (test siteground_wait extended). Vancouver Elks Lodge recovered on yesterday's fix (6 shows). The Goodfoot (Cloudflare, held till Dec 6) unchanged — known flapper. Coverage items (short: Al's Den, Haymaker, Hopworks; stale: Strum PDX, The Cazadero, The Scout Wine Bar, The Wild Hare Saloon, Tigardville Station, Wilfs), dark rooms (Arbor Beer Lodge, Ashland Armory, The Reser, Vino Veritas) and quiet ones (Beach Hut Deli, Lyons Den, Spare Room — Spare Room's capture lists only Sept–Nov) NOT verified: web-reader fetches of the venues' own pages were refused again (permission prompt unanswered), so nothing added to SHORT_HORIZON_OK / STALE_OK. Not a Monday, no spot audit.
