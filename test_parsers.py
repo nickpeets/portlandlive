@@ -327,6 +327,27 @@ def main():
     else:
         fails += 1
         print(f"  FAIL mcmenamins-scroll-10.html    rows {len(rows)} != 10 or time {n_t} != 10 or age {n_a} != 8 or {doors_taken} rows took the doors time")
+    # Al's Den (Nov 30 2026 coverage capture): house nights link a relative
+    # venueevent.aspx, not /events/ -- the reader kept 11 of 100 cards.
+    frag2 = load("mcmenamins-alsden-scroll.html")
+    sv._mcmenamins_scroll_html = lambda s, vid, page_size=100: frag2
+    sv.MCMENAMINS_VENUES = {"154": "Al's Den"}
+    rows = sv.parse_mcmenamins("<html></html>", datetime.date(2026, 11, 30))
+    _com = [r for r in rows if r.get("contentType") == "comedy"]
+    _mus = [r for r in rows if r.get("contentType") != "comedy"]
+    _dead = [r for r in rows if r["title"].startswith("Ripple & Roses")]
+    _ok = (len(rows) == 100 and max(r["date"] for r in rows) == "2027-02-17"
+           and len(_mus) == 31 and len(_com) == 69
+           and all(r["time"] and r["age"] in ("21+", "all-ages") and r["imageUrl"] for r in rows)
+           and sum(r["age"] == "all-ages" for r in rows) == 11
+           and _dead and _dead[0]["date"] == "2027-01-16"
+           and _dead[0]["venueUrl"].startswith("https://www.mcmenamins.com/") and "venueevent.aspx?id=" in _dead[0]["venueUrl"]
+           and not any(r["title"].startswith(("Off the Cuff", "Late Night Comedy", "BYO Story")) for r in _mus))
+    if _ok:
+        print(f"  ok   mcmenamins-alsden-scroll.html {len(rows):3d} rows  -- venueevent.aspx house nights read; {len(_com)} comedy-tagged, {len(_mus)} music; posters/times/ages on all")
+    else:
+        fails += 1
+        print(f"  FAIL mcmenamins-alsden-scroll.html rows {len(rows)} comedy {len(_com)} music {len(_mus)} far {max((r['date'] for r in rows), default='-')}; music titles {sorted(set(r['title'] for r in _mus))}")
     print()
     # Ticketmaster enrichment/gap-fill (build_shows.tm_apply) against the
     # captured Discovery API pull. The feed it matches against changes
@@ -845,6 +866,22 @@ def safety_net_check():
         print("GATE FAILURE")
         sys.exit(1)
     print("  ok   coverage captures             last run's short/stale venues -> og/health/<venue>-coverage.html with rows + furthest")
+    # SpotHopper paging (Nov 30 2026): page 1 said 13 of 25; page 2 is read.
+    _p1 = json.dumps({"meta": {"page": 1, "total_records": 2}, "linked": {"images": []},
+                      "events": [{"name": "Angel Bouchet", "event_date": "2026-12-04T00:00:00.000+00:00", "start_time": "19:00", "links": {"images": []}}]})
+    _p2 = json.dumps({"meta": {"page": 2, "total_records": 2}, "linked": {"images": [{"id": 9, "urls": {"full": "//img.example/p.jpg"}}]},
+                      "events": [{"name": "Kevin Selfe", "event_date": "2027-01-15T00:00:00.000+00:00", "start_time": "20:00", "links": {"images": [9]}}]})
+    _of, _asked = sv.fetch, []
+    sv.fetch = lambda u: (_asked.append(u), _p2)[1]
+    _r = sv.parse_tigardville(_p1, datetime.date(2026, 11, 30))
+    sv.fetch = _of
+    if [(r["date"], r["title"], r["time"], r["imageUrl"]) for r in _r] != [
+            ("2026-12-04", "Angel Bouchet", "7:00 PM", ""), ("2027-01-15", "Kevin Selfe", "8:00 PM", "https://img.example/p.jpg")] \
+            or _asked != ["https://www.spothopperapp.com/api/spots/72272/events?page=2"]:
+        print(f"  FAIL spothopper paging            {_r} {_asked}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   spothopper paging             total_records > page 1 -> ?page=2 read, poster from page 2's images")
     # Showdown paging (Oct 30 2026 auto-repair): the runner got page one (10
     # rows, usual ~52) and the walk stopped with no reason logged. A failed
     # page now retries once, and an early stop leaves a note + page one.

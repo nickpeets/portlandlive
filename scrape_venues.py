@@ -15,6 +15,7 @@ Sources:
 Run:  pip install requests beautifulsoup4 && python3 scripts/scrape_venues.py
 """
 import re, json, os, sys, time, datetime
+from urllib.parse import urljoin as _urljoin
 
 try:
     import requests
@@ -4190,6 +4191,10 @@ _MCM_NONMUSIC = {
         r"\bfilm\b|networking|trivia|showcase|pub\s*quiz|movie|screening",
         re.I),
 }
+# House comedy/spoken-word nights (Al's Den runs them most nights; cards carry
+# no type). Nick: "any sniff of comedy needs to go in the appropriate bin".
+_MCM_COMEDY = re.compile(r"comedy|comedian|stand[- ]?up|fresh faces showcase|off the cuff|"
+                         r"\bbyo story\b|^chapters\b|storytell|true crime stories|improv", re.I)
 _MCM_PROP_CTRL = "ctl00$MainContent$propertyfilters"
 
 
@@ -4226,7 +4231,7 @@ def _mcmenamins_filter_html(session, token_html, vid):
     return r.text
 
 
-def _mcmenamins_scroll_html(session, vid, page_size=100):
+def _mcmenamins_scroll_html(session, vid, page_size=250):
     """The full list for one venue. The filter postback renders page one of
     ten and a pagination widget that reads `items:N`; each further page is a
     POST to getScrollEvents.aspx -- the same endpoint the widget's
@@ -4596,7 +4601,12 @@ def parse_mcmenamins(html, today):
         # of 61, found 2026-09-15 via the Ticketmaster comparison). Ask the
         # scroll endpoint for the whole list; keep page one if that fails.
         try:
-            full = _mcmenamins_scroll_html(session, vid)
+            try:
+                full = _mcmenamins_scroll_html(session, vid)
+            except Exception:
+                # 250 (Nov 30 2026: Al's Den filled a 100-row page by Feb 17);
+                # if the endpoint ever balks at that, the old 100 still works.
+                full = _mcmenamins_scroll_html(session, vid, page_size=100)
             if full.count("tm-panel-card") >= page.count("tm-panel-card"):
                 page = full
         except Exception as e:
@@ -4605,7 +4615,11 @@ def parse_mcmenamins(html, today):
         soup = BeautifulSoup(page, "html.parser")
         nb, addr = VENUE_INFO.get(vname, ("", ""))
         for card in soup.select("div.tm-panel-card.event"):
-            a = card.find("a", href=lambda x: x and "/events/" in x)
+            # Ticketed shows link /events/<id>-<slug>; the room's own house
+            # nights link a relative venueevent.aspx?id=N. Only the first were
+            # read, so Al's Den showed 11 of ~100 listings (Nov 30 2026 coverage
+            # capture: Dead in the Den, Josh Cole Band, NYE, the comedy nights).
+            a = card.find("a", href=lambda x: x and ("/events/" in x or "venueevent.aspx" in x.lower()))
             if not a:
                 continue
             # title = first uk-panel-title; date = uk-panel-title inside tm-card-content
@@ -4631,7 +4645,8 @@ def parse_mcmenamins(html, today):
                 continue
             tm_str = start_time(time_txt)       # show time, not doors; start of a range
             href = a.get("href") or ""
-            url = ("https://www.mcmenamins.com" + href) if href.startswith("/") else href
+            url = ("https://www.mcmenamins.com" + href) if href.startswith("/") else \
+                _urljoin(MCMENAMINS_BASE, href)   # relative venueevent.aspx, as a browser resolves it
             # Real art is the teaser div background-image; the <img> is a blank.gif
             # placeholder. cloudfront "genericimage" = no real art -> "".
             img = ""
@@ -4649,13 +4664,16 @@ def parse_mcmenamins(html, today):
             nonmusic = _MCM_NONMUSIC.get(vname)
             if nonmusic and nonmusic.search(title):
                 continue
-            out.append({"title": title, "venue": vname, "neighborhood": nb,
+            row = {"title": title, "venue": vname, "neighborhood": nb,
                         "address": addr, "date": date, "time": tm_str,
                         "venueUrl": url, "imageUrl": img,
                         # The card says it in words: "21 and over at White
                         # Eagle", "Minors welcome until 8pm; 21 and over after".
                         # The conservative reader, same as everywhere else.
-                        "age": _age_in_text(card.get_text(" "))})
+                        "age": _age_in_text(card.get_text(" "))}
+            if _MCM_COMEDY.search(title):
+                row["contentType"] = "comedy"
+            out.append(row)
     return out
 
 
@@ -5741,15 +5759,38 @@ def parse_the1905(text, today):
 # ---- SpotHopper (spothopperapp.com/api/spots/<id>/events): bars that run
 # their whole promo calendar through it. event_date is the local day at UTC
 # midnight; start_time is local "HH:MM".
-def _spothopper_rows(text, today, venue, url, pick):
+def _spothopper_rows(text, today, venue, url, pick, api=None):
     """pick(event) returns the show title, or "" to skip. Each event links to
     a poster in linked.images by id (Sep 17 2026 -- Nick: "venue has photos");
-    the urls are protocol-relative, so they get https."""
+    the urls are protocol-relative, so they get https.
+
+    Paged (Nov 30 2026 coverage capture): Tigardville's API answered page 1
+    with 13 events and meta.total_records 25. With `api`, further pages
+    (?page=N) are read while the total says more exist; a failed page keeps
+    what was read."""
     out, seen = [], set()
     try:
         data = json.loads(text)
     except Exception:
         return out
+    meta = data.get("meta") or {}
+    total = meta.get("total_records") or 0
+    if api and meta.get("page", 1) == 1 and isinstance(total, int) and total > len(data.get("events") or []):
+        evs, imgs = list(data.get("events") or []), list((data.get("linked") or {}).get("images") or [])
+        for n in range(2, 8):
+            if len(evs) >= total:
+                break
+            try:
+                more = json.loads(fetch(f"{api}{'&' if '?' in api else '?'}page={n}"))
+            except Exception as e:
+                print(f"  note: {venue}: SpotHopper page {n} failed ({type(e).__name__}); keeping {len(evs)} of {total}")
+                break
+            got = more.get("events") or []
+            if not got:
+                break
+            evs += got
+            imgs += (more.get("linked") or {}).get("images") or []
+        data = dict(data, events=evs, linked=dict(data.get("linked") or {}, images=imgs))
     pics = {}
     for im in ((data.get("linked") or {}).get("images") or []):
         u = (im.get("urls") or {}).get("full") or im.get("url") or ""
@@ -5791,7 +5832,8 @@ _TV_SKIP = re.compile(r"^\s*national\b.*\bday\s*$|^\s*halloween\s*$|trivia|bingo
 
 def parse_tigardville(text, today):
     return _spothopper_rows(text, today, "Tigardville Station", "https://tigardvillestation.com/events",
-                            lambda e: "" if _TV_SKIP.search(e.get("name") or "") else _unhtml(e.get("name")))
+                            lambda e: "" if _TV_SKIP.search(e.get("name") or "") else _unhtml(e.get("name")),
+                            api="https://www.spothopperapp.com/api/spots/72272/events")
 
 
 # Chehalem Valley Brewing (2515 E Portland Rd, Newberg): music rows are all
@@ -5805,7 +5847,8 @@ def _cvb_pick(e):
 
 
 def parse_chehalemvalley(text, today):
-    return _spothopper_rows(text, today, "Chehalem Valley Brewing", "https://chehalemvalleybrewery.com/live-music", _cvb_pick)
+    return _spothopper_rows(text, today, "Chehalem Valley Brewing", "https://chehalemvalleybrewery.com/live-music", _cvb_pick,
+                            api="https://www.spothopperapp.com/api/spots/617826/events")
 
 
 # ---- Crowdwork (crowdwork.com/api/v2/<theatre>/shows): comedy theaters.
@@ -8104,8 +8147,19 @@ DARK_REPORT_DAYS = 30   # a venue gone dark stays on the report this long, then 
 SHORT_MIN_SHOWS = 10
 SHORT_HORIZON_DAYS = 30
 STALE_DAYS = 21
-SHORT_HORIZON_OK = {}   # venue -> dated reason it's fine (verified on the venue's site)
-STALE_OK = {}           # venue -> dated reason it's fine
+# Verified Nov 30 2026 from the runner's own fetch of each venue's calendar
+# (og/health coverage captures) -- the venue's page, not our parse of it.
+SHORT_HORIZON_OK = {    # venue -> dated reason it's fine (verified on the venue's site)
+    "Havalina": "2026-11-30: own Squarespace feed lists 38 upcoming, last Dec 30; posts a month at a time (Nov 17 -> Dec 4 -> Dec 29 in our history); nextPage is the past list",
+    "Haymaker": "2026-11-30: own /events page lists 24 upcoming, last Dec 24, no upcoming pagination; adds a month at a time",
+}
+STALE_OK = {            # venue -> dated reason it's fine
+    "Strum PDX": "2026-11-30: own shows table lists Dec 4, 6, 11, 12 and Apr 10 (beyond the 90-day window) -- nothing missed",
+    "The Cazadero": "2026-11-30: own lineup page's 2026 list ends Dec 31 (NYE, Rewound Sound); no 2027 lineup posted yet",
+    "The Scout Wine Bar": "2026-11-30: own Squarespace feed has 3 upcoming music nights (Dec 12, 19, 20), all in the feed",
+    "The Wild Hare Saloon": "2026-11-30: own Google Calendar last modified Nov 9, newest event created Oct 20; 10 upcoming, all read",
+    "Wilfs": "2026-11-30: own Tribe API total 8 upcoming through Jan 1 (incl. closed days), all read",
+}
 # Last day each venue gained a never-seen show, worked out from the git history
 # of shows.json on Nov 23 2026 (history starts Sep 29, so "2026-09-29" means
 # "that day or earlier"). Only used for a venue with no "_last_new" yet in
