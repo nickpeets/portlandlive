@@ -140,21 +140,31 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get):
         # 2026): the next-biggest show that night with a poster.
         g = (pick(shows, day, recent_ig[-14:] + recent[-14:], need_image=True)
              or pick(shows, day, recent_ig[-14:] + recent[-14:]))
+        # Each platform gets its OWN picture (Nov 30 2026 -- the Facebook post
+        # went out with the Instagram show's card: Pink Martini caption, Kilans
+        # picture). "image" is always the Facebook show's card; "ig_image" is
+        # the Instagram show's card. Never share one between the two.
+        os.makedirs(os.path.join(here, "og", "tonight"), exist_ok=True)
+        try:
+            make_card(s, act, os.path.join(here, "og", "tonight", f"{day}.jpg"), fetch=fetch)
+            entry["image"] = f"{SITE}/og/tonight/{day}.jpg"
+        except Exception as e:  # noqa: BLE001
+            print(f"WARN tonight fb card {day}: {e}")
         if g:
             ig_act = headline(g["title"])
             recent_ig.append(ig_act.split(" w/ ")[0].lower())
             entry.update(ig_act=ig_act, ig_venue=g.get("venue", ""),
-                         ig_link=f"{SITE}/show/{make_slug(g)}/", ig_message=msg(g, ig_act))
+                         ig_link=f"{SITE}/show/{make_slug(g)}/", ig_message=msg(g, ig_act),
+                         ig_image=None)
             try:
-                os.makedirs(os.path.join(here, "og", "tonight"), exist_ok=True)
-                make_card(g, ig_act, os.path.join(here, "og", "tonight", f"{day}.jpg"), fetch=fetch)
-                entry["image"] = f"{SITE}/og/tonight/{day}.jpg"
+                make_card(g, ig_act, os.path.join(here, "og", "tonight", f"{day}-ig.jpg"), fetch=fetch)
+                entry["ig_image"] = f"{SITE}/og/tonight/{day}-ig.jpg"
             except Exception as e:  # noqa: BLE001
-                print(f"WARN tonight card {day}: {e}")
+                print(f"WARN tonight ig card {day}: {e}")
         out.append(entry)
     d = os.path.join(here, "og", "tonight")
     os.makedirs(d, exist_ok=True)
-    keep = {f"{p['date']}.jpg" for p in out}
+    keep = {f"{p['date']}{suf}.jpg" for p in out for suf in ("", "-ig")}
     for fn in os.listdir(d):  # old nights' pictures
         if fn.endswith(".jpg") and fn not in keep:
             os.remove(os.path.join(d, fn))
