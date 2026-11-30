@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 00024cbe8 — Tigardville Station to STALE_OK
+
+Nov 30 2026 (auto-repair, verification). The build after 3ee386fa: Al's Den 11 → 109 shows (Nov 30 → Feb 27, posters and times on all, 78 tagged comedy; "spike" alert expected once), other McMenamins rooms unchanged, feed 1,962 → 2,063; Havalina, Haymaker, Strum PDX, The Cazadero, The Scout Wine Bar, The Wild Hare Saloon and Wilfs no longer flagged. Tigardville read every SpotHopper page without a failure note and still had the same 12 rows (bands booked in early October, Dec 4–26, plus holidays) — genuinely nothing new; added to STALE_OK. The coverage-audit test now sets the live OK lists aside and checks an OK entry silences its venue.
+
 ### 3ee386fa2 — Al's Den house nights, SpotHopper paging, coverage OKs
 
 Nov 30 2026 (auto-repair, second pass). The first coverage captures (c928f152) gave the runner's view of each flagged calendar. Al's Den: McMenamins' scroll list had 100 cards to Feb 17 but the reader kept 11 — house nights link a relative venueevent.aspx instead of /events/; both read now (resolved like a browser), comedy/storytelling nights tagged comedy, pageSize 250 with 100 fallback (test mcmenamins-alsden-scroll, fixture from the capture). The same fix applies to every McMenamins room. Tigardville Station: SpotHopper page 1 said 13 of 25 (fixtures 20/31, 24/33) — ?page=N now read (test spothopper_paging; Chehalem Valley too). Verified on the venues' own calendars as the runner fetched them, added with dated reasons: SHORT_HORIZON_OK Havalina (own feed ends Dec 30), Haymaker (ends Dec 24); STALE_OK Strum PDX (Dec 4–12 + Apr 10), The Cazadero (2026 lineup ends NYE), The Scout Wine Bar (3 upcoming, all in), The Wild Hare Saloon (calendar untouched since Nov 9), Wilfs (8 total, all in). Quiet rooms confirmed quiet: Lyons Den (0 upcoming in its feed), Spare Room (no December page linked yet), Beach Hut Deli. Monday spot audit still not done (no route to venue sites from the repair sandbox); the next one starts alphabetically.
