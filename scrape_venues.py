@@ -4601,6 +4601,7 @@ def parse_mcmenamins(html, today):
                 page = full
         except Exception as e:
             print(f"  WARN: McMenamins scroll failed for {vname} ({vid}); using page one: {e}")
+        VENUE_PAGES[vname] = page   # for og/health coverage captures
         soup = BeautifulSoup(page, "html.parser")
         nb, addr = VENUE_INFO.get(vname, ("", ""))
         for card in soup.select("div.tm-panel-card.event"):
@@ -7681,6 +7682,42 @@ def _save_capture(name, page, note=""):
         print(f"  note: capture for {name} failed: {type(e).__name__}: {e}")
 
 
+# Coverage captures (Nov 30 2026 auto-repair). short/stale flags say "go look
+# at the venue's own site", but the repair task's sandbox can't reach venue
+# sites and its web reader has been refused four runs running, so those flags
+# sat unverified. Now, for every venue the LAST run flagged short or stale, the
+# page the runner read for it is saved to og/health/ as "<venue> (coverage)",
+# the same way empty sources are. A parser that reads a per-venue sub-page
+# (McMenamins' scroll list) stashes it in VENUE_PAGES[venue].
+VENUE_PAGES = {}
+
+
+def coverage_flagged(health):
+    """Pure: venue -> kind for last run's short/stale health rows."""
+    return {i["venue"]: i["kind"] for i in (health or {}).get("items", [])
+            if i.get("kind") in ("short", "stale") and i.get("venue")}
+
+
+def _prev_coverage_flags():
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "manual_shows.json")) as fh:
+            return coverage_flagged(json.load(fh).get("_health"))
+    except Exception:
+        return {}
+
+
+def save_coverage_captures(flagged, rows, last_page, src_name):
+    """For each flagged venue in this source's rows, keep the page the runner
+    read (the venue's own stashed page first, else the source's last page)."""
+    for v in sorted({r.get("venue", "") for r in rows} & set(flagged)):
+        page = VENUE_PAGES.pop(v, None) or last_page
+        if isinstance(page, str) and page:
+            ds = sorted(r["date"][:10] for r in rows if r.get("venue") == v)
+            _save_capture(f"{v} (coverage)", page,
+                          f"coverage: {flagged[v]} -- {len(ds)} rows, furthest {ds[-1] if ds else '-'}; "
+                          f"source {src_name}")
+
+
 def scrape():
     pacific = datetime.timezone(datetime.timedelta(hours=-8))
     today = datetime.datetime.now(pacific).date()
@@ -7704,6 +7741,8 @@ def scrape():
     # with {"may_be_empty": True} so the signal stays worth reading.
     zero_reports = []
     _reset_captures()
+    flagged = _prev_coverage_flags()
+    VENUE_PAGES.clear()
     for src in SOURCES:
         got = []
         fetched_ok = False
@@ -7766,6 +7805,8 @@ def scrape():
             _save_capture(src["name"], EARLY_STOP_PAGES.pop(src["name"]), FETCH_NOTES.get(src["name"], ""))
         if not got and not src.get("may_be_empty") and src["name"] not in _CAPTURES:
             _save_capture(src["name"], last_page, FETCH_NOTES.get(src["name"], ""))
+        if flagged and got:
+            save_coverage_captures(flagged, got, last_page, src["name"])
         if not got and fetched_ok and not src.get("may_be_empty"):
             if raw_count and all(s["date"] < lower for s in raw):
                 # Every listing is in the past: the venue hasn't posted the

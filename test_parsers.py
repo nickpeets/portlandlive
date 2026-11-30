@@ -825,6 +825,26 @@ def safety_net_check():
         print("GATE FAILURE")
         sys.exit(1)
     print("  ok   failure captures              empty source -> og/health/<slug>.html + index.json; cleared each run")
+    # Coverage captures (Nov 30 2026): last run's short/stale venues get the runner's page too.
+    _fl = sv.coverage_flagged({"items": [{"venue": "Haymaker", "kind": "short"}, {"venue": "The Goodfoot", "kind": "zero"},
+                                         {"venue": "Al's Den", "kind": "stale"}]})
+    sv.CAPTURE_DIR = _tf.mkdtemp()
+    sv._reset_captures(); sv.VENUE_PAGES.clear(); sv.VENUE_PAGES["Al's Den"] = "<html>als</html>"
+    sv.save_coverage_captures(_fl, [{"venue": "Haymaker", "date": "2026-12-24"}, {"venue": "Haymaker", "date": "2026-12-01"}],
+                              "<html>hay</html>", "Haymaker (haymakerportland.com)")
+    sv.save_coverage_captures(_fl, [{"venue": "Al's Den", "date": "2026-12-27"}, {"venue": "White Eagle Saloon", "date": "2027-02-01"}],
+                              "<html>cal</html>", "McMenamins")
+    _idx = json.load(open(os.path.join(sv.CAPTURE_DIR, "index.json")))
+    _ok = (_fl == {"Haymaker": "short", "Al's Den": "stale"}
+           and sorted(os.listdir(sv.CAPTURE_DIR)) == ["al-s-den-coverage.html", "haymaker-coverage.html", "index.json"]
+           and open(os.path.join(sv.CAPTURE_DIR, "al-s-den-coverage.html")).read() == "<html>als</html>"
+           and "furthest 2026-12-24" in _idx["sources"][0]["note"] and "short" in _idx["sources"][0]["note"])
+    sv._reset_captures(); sv.CAPTURE_DIR = _old
+    if not _ok:
+        print(f"  FAIL coverage captures            {_fl} {_idx}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   coverage captures             last run's short/stale venues -> og/health/<venue>-coverage.html with rows + furthest")
     # Showdown paging (Oct 30 2026 auto-repair): the runner got page one (10
     # rows, usual ~52) and the walk stopped with no reason logged. A failed
     # page now retries once, and an early stop leaves a note + page one.
