@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### c928f1522 — Coverage captures for short/stale venues
+
+Nov 30 2026 (daily feed-health auto-repair, Monday). Venue sites still unreachable from the repair sandbox (proxy 403) and the web reader refused again (permission prompt unanswered, 4th run), so the coverage flags could not be checked on the venues' own pages. scrape() now saves the runner's page for every venue the previous run flagged short or stale to og/health/ as "<venue> (coverage)" with row count and furthest date (McMenamins stashes each room's scroll list, so Al's Den gets its own page); test coverage_captures. Evidence from shows.json history, not yet confirmed on the sites: Haymaker and Havalina add a month at a time (Haymaker furthest Nov 30 until mid-Nov, then Dec 11 → Dec 24; Havalina Nov 17 → Dec 4 → Dec 29); Al's Den sits at Dec 27 while White Eagle/Mission/Kennedy School from the same McMenamins call reach late Feb. Stale (Strum PDX, The Cazadero, The Scout Wine Bar, The Wild Hare Saloon, Tigardville Station, Wilfs): counts shrinking, no new rows; nothing added to SHORT_HORIZON_OK / STALE_OK. Singacoustic 503 (first zero, held 5 till Dec 7) left to self-heal; The Goodfoot Cloudflare (held 25 till Dec 7) known flapper. Dark/quiet rooms unchanged. Monday spot audit NOT done — needs the venues' own calendars; next audit starts alphabetically.
+
 ### 1bc9d5d5 — Browser-tier JSON reads the raw response
 
 Nov 29 2026 (auto-repair, second pass). On the verification build Realm came back on its own (handshake cleared, 21 shows to Feb 26) but Vancouver Elks Lodge flapped to 0 (held 6 till Dec 7): SiteGround's "One moment, please..." page on both handshakes, then the windowed browser cleared it and loaded the Tribe JSON yet failed with JSONDecodeError at char 33234 — the rendered tab isn't the JSON (HTML entities in page.content()). fetch_headless_json now parses the navigation's raw response body first, then inner_text, then unescaped HTML (test browser_json).
