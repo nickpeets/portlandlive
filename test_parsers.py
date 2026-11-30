@@ -1359,6 +1359,10 @@ def coverage_check():
         bad.append(f"new show not recorded {ln['Wonder Ballroom']}")
     if ln["Tigardville Station"] != "2026-10-03":
         bad.append("old date overwritten")
+    # The mechanism, with the live OK lists set aside (Tigardville itself went
+    # into STALE_OK on Nov 30 2026 after its own calendar was checked).
+    _sok, _hok = sv.STALE_OK, sv.SHORT_HORIZON_OK
+    sv.STALE_OK, sv.SHORT_HORIZON_OK = {}, {}
     got = {(i["venue"], i["kind"]) for i in sv.coverage_items(rows, ln, t)}
     want = {("Polaris Hall", "short"), ("Tigardville Station", "stale")}
     if got != want:
@@ -1366,6 +1370,10 @@ def coverage_check():
     h = sv.net_health({}, {}, rows, t, last_new=ln)
     if {(i["venue"], i["kind"]) for i in h["items"]} != want:
         bad.append("not in net_health")
+    sv.STALE_OK = {"Tigardville Station": "test"}; sv.SHORT_HORIZON_OK = {"Polaris Hall": "test"}
+    if sv.coverage_items(rows, ln, t):
+        bad.append("OK lists did not silence their venues")
+    sv.STALE_OK, sv.SHORT_HORIZON_OK = _sok, _hok
     if bad:
         print("  FAIL coverage audit                " + "; ".join(bad))
         print("GATE FAILURE")
