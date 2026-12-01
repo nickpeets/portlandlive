@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### c89065eae — Alberta Abbey re-discovery, partial captures, Spare Room test date
+
+Dec 1 2026 (daily auto-repair, Tuesday). Health: Alberta Abbey zero (Squarespace /eventcalendar?format=json 404 since Nov 30, held 16 till Dec 8), The Goodfoot zero (Cloudflare "Just a moment", known flapper, held 24 till Dec 8, left alone), Tomorrow's Verse partial (12 vs ~68 since the Nov 30 23:56 build, no Wix WARN, 63 added back by the net). Venue sites and the web reader are still unreachable from the repair sandbox (proxy 403; WebFetch permission unanswered), so no venue page was checked directly. Alberta Abbey: sources marked sqs_rediscover answer a collection 404 by reading the homepage nav and trying each events-looking link as ?format=json (test sqs_rediscover); a miss saves the homepage to og/health/. Tomorrow's Verse: 'partial' venues now get coverage captures and the Wix reader logs warmup/hasMore/API totals, so tomorrow's run can see which tier shrank. Spare Room month-link test failed once the real clock reached December (_spare_room_urls read the wall clock); it now takes the caller's date. Quiet/dark rooms unchanged (Arbor, Ashland Armory, The Reser, Vino Veritas dark; Beach Hut, Lyons Den, Spare Room — events.htm still links no December page — quiet). Not Monday: no spot audit; the overdue one still starts alphabetically.
+
 ### 00024cbe8 — Tigardville Station to STALE_OK
 
 Nov 30 2026 (auto-repair, verification). The build after 3ee386fa: Al's Den 11 → 109 shows (Nov 30 → Feb 27, posters and times on all, 78 tagged comedy; "spike" alert expected once), other McMenamins rooms unchanged, feed 1,962 → 2,063; Havalina, Haymaker, Strum PDX, The Cazadero, The Scout Wine Bar, The Wild Hare Saloon and Wilfs no longer flagged. Tigardville read every SpotHopper page without a failure note and still had the same 12 rows (bands booked in early October, Dec 4–26, plus holidays) — genuinely nothing new; added to STALE_OK. The coverage-audit test now sets the live OK lists aside and checks an OK entry silences its venue.
