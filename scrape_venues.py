@@ -3504,8 +3504,12 @@ def _wix_all_events(page_url, prefetched_html):
     print(f"  note: Wix {origin}: warmup {len(initial)} event(s), hasMore={has_more}")
     if not initial and not has_more:
         raise RuntimeError(f"Wix: no wix-warmup-data events block in {page_url}")
-    if not has_more:
-        return initial
+    # Dec 1 2026: Tomorrow's Verse's warmup started saying hasMore=False with
+    # 18 events while its full calendar (read through the API the night
+    # before) was 68 -- the widget's first page, not the calendar. hasMore is
+    # no longer trusted: the API is asked every time and the warmup is the
+    # fallback. A small calendar (The Ruins) gets the same rows back.
+    trust_short = not has_more
     api = origin + "/_api/wix-events-web/v1/events/query"
     h = dict(headers)
     h["Content-Type"] = "application/json"
@@ -3551,6 +3555,10 @@ def _wix_all_events(page_url, prefetched_html):
         print(f"  note: Wix {origin}: API {len(raw)} of total {total}")
         return raw if raw else initial
     except Exception as e:
+        if trust_short:
+            print(f"  note: Wix events API failed ({origin}): {type(e).__name__}: {e}; "
+                  f"warmup said complete, using its {len(initial)} events")
+            return initial
         print(f"  WARN: Wix events API failed ({origin}): {type(e).__name__}: {e}; "
               f"using the {len(initial)} warmup events")
         _DEGRADED_ORIGINS.add(origin)
@@ -5626,9 +5634,94 @@ _ABBEY_SKIP = re.compile(r"\bwine\b|jury experience|tasting|\bclass\b|workshop",
 _ABBEY_COMEDY = re.compile(r"parody|comedy|stand.?up|improv", re.I)
 
 
+_ABBEY_HOME = "https://albertaabbey.org/"
+
+
+def _abbey_rhp_rows(html, today):
+    """Dec 1 2026: albertaabbey.org moved off Squarespace to WordPress +
+    RockHouse Partners events (the same plugin as Alberta Rose and
+    Mississippi Pizza) -- the old /eventcalendar?format=json 404s. Cards are
+    .rhpSingleEvent (grid on the homepage widget, list on /events/): date
+    "Thu, Dec 03" (no year), "Show: 7 pm", a price line, an Etix CTA, the
+    poster in .rhp-events-event-image. A run ("Black Nativity") may carry one
+    .rhp-event-series-dates line per night instead of a single date."""
+    soup = BeautifulSoup(html or "", "html.parser")
+    venue = "Alberta Abbey"
+    img_by_url = _img_map_by_event_url(soup)
+    out, seen = [], set()
+    horizon = today + datetime.timedelta(days=120)
+    for card in soup.select(".rhpSingleEvent"):
+        a = card.select_one("a#eventTitle") or card.select_one(".eventTitleDiv a") or card.select_one("a.url")
+        if not a or not a.get("href"):
+            continue
+        h = a.select_one("h2, h3")
+        title = clean(h.get_text(" ")) if h else clean(a.get("title") or a.get_text(" "))
+        title = re.sub(r"^(SOLD OUT|CANCELLED|POSTPONED)[:\s-]*", "", title, flags=re.I).strip()
+        if not title or _ABBEY_SKIP.search(title):
+            continue
+        url = a["href"]
+        slots = []
+        for sd in card.select(".rhp-event-series-dates"):
+            st = clean(sd.get_text(" "))
+            dl = sd.select_one(".rhp-event-series-date")
+            slots.append((_ar_date(clean(dl.get_text(" ")) if dl else st, today), st))
+        if not slots:
+            de = card.select_one(".singleEventDate") or card.select_one("#eventDate")
+            det = card.select_one(".eventDateDetails") or card.select_one(".eventDoorStartDate")
+            slots = [(_ar_date(clean(de.get_text(" ")) if de else "", today),
+                      clean(det.get_text(" ")) if det else clean(card.get_text(" ")))]
+        img = img_by_url.get(url.split("?")[0], "")
+        if not img:
+            im = card.select_one(_RHP_IMG_SEL) or card.select_one(".rhp-event-thumb img")
+            src = ((im.get("src") or im.get("data-src") or "").strip()) if im else ""
+            img = "" if src.startswith("data:") else src
+        cta = card.select_one(".rhp-event-cta a[href]")
+        tix = cta["href"] if cta and re.search(r"etix|ticket", cta["href"], re.I) else ""
+        price_el = card.select_one(".eventCost, .rhp-event__cost--grid, .rhp-event__cost--list")
+        price = _price_in_text(clean(price_el.get_text(" ")) if price_el else clean(card.get_text(" ")))
+        age = _age_from(card)
+        is_comedy = bool(_ABBEY_COMEDY.search(title))
+        for date, ttxt in slots:
+            if not date:
+                continue
+            try:
+                d = datetime.date.fromisoformat(date)
+            except ValueError:
+                continue
+            if not (today <= d <= horizon):
+                continue
+            tm = ""
+            sm = re.search(r"Show:?\s*(\d{1,2}(?::\d{2})?\s*[ap]\.?m)", ttxt or "", re.I)
+            if sm:
+                tm = to_time(sm.group(1).replace(".", ""))
+            key = (date, title.lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            row = _batch_row(venue, date, tm, title, url, img, age, is_comedy, price)
+            if tix:
+                row["ticketUrl"] = tix
+            out.append(row)
+    return out
+
+
 def parse_albertaabbey(text, today):
-    return _sqs_json_rows(text, today, "Alberta Abbey", "https://www.albertaabbey.org",
-                          skip=_ABBEY_SKIP, comedy=_ABBEY_COMEDY)
+    """RHP HTML (/events/, Dec 2026 on) first; the old Squarespace JSON shape
+    still reads if the source ever serves it. An /events/ page with no cards
+    falls back to the homepage's Upcoming Events widget."""
+    t = (text or "").lstrip()
+    if t.startswith("{"):
+        return _sqs_json_rows(text, today, "Alberta Abbey", "https://www.albertaabbey.org",
+                              skip=_ABBEY_SKIP, comedy=_ABBEY_COMEDY)
+    rows = _abbey_rhp_rows(text, today)
+    if not rows and "upcomingWidget" not in (text or ""):
+        try:
+            rows = _abbey_rhp_rows(fetch(_ABBEY_HOME), today)
+            if rows:
+                print(f"  note: Alberta Abbey: /events/ had no cards; read {len(rows)} from the homepage widget")
+        except Exception as e:
+            print(f"  note: Alberta Abbey homepage fallback failed: {type(e).__name__}: {str(e)[:80]}")
+    return rows
 
 
 # ---- The Scout Wine Bar (25 NE 3rd St, Gresham). Music rows are
@@ -7434,11 +7527,11 @@ SOURCES = [
      "urls": ["https://wilfsrestaurant.com/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Stoller Wine Bar Newberg (stollerwinebar.com)", "parser": parse_stoller_newberg,
      "urls": ["https://www.stollerwinebar.com/wp-json/tribe/events/v1/events?per_page=100&categories=newberg"]},
-    # Dec 1 2026: /eventcalendar 404 on the runner (first zero, Nov 30) --
-    # sqs_rediscover finds the renamed events page from the homepage nav.
+    # Dec 1 2026: the site moved from Squarespace (/eventcalendar?format=json,
+    # 404 since Nov 30) to WordPress + RHP events; the runner's homepage
+    # capture links /events/. parse_albertaabbey still reads the old JSON.
     {"name": "Alberta Abbey (albertaabbey.org)", "parser": parse_albertaabbey,
-     "sqs_rediscover": True,
-     "urls": ["https://www.albertaabbey.org/eventcalendar?format=json"]},
+     "urls": ["https://albertaabbey.org/events/"]},
     {"name": "The Scout Wine Bar (thescoutwinebar.com)", "parser": parse_scout,
      "urls": ["https://www.thescoutwinebar.com/events?format=json"]},
     {"name": "Ridgefield Craft Brewing (ridgefieldcraftbrewing.com)", "parser": parse_ridgefieldcraft,
@@ -7788,8 +7881,12 @@ def _save_capture(name, page, note=""):
         entry = {"source": name, "note": note[:300], "file": ""}
         if isinstance(page, str) and page:
             fn = _cap_slug(name) + ".html"
+            # Dec 1 2026: Wix pages run ~1.4 MB and the events blob sits at
+            # the END; a head-only cut hid it. Keep head and tail.
+            body = page if len(page) <= 800000 else (
+                page[:400000] + "\n<!-- og/health: middle cut -->\n" + page[-400000:])
             with open(os.path.join(CAPTURE_DIR, fn), "w", encoding="utf-8") as fh:
-                fh.write(page[:800000])
+                fh.write(body)
             entry["file"] = fn
             entry["bytes"] = len(page)
         _CAPTURES[name] = entry

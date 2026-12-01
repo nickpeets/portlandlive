@@ -92,6 +92,7 @@ CASES = [
     # Sep 17 2026 batch -- structured feeds captured from the Codespace on 2026-09-16 Pacific.
     ("wilfs-tribe.json",        sv.parse_wilfs,          37, {"time": 37, "imageUrl": 37, "age": 7}, "Events Calendar REST; jazz nightly; Closed-for-holiday rows skipped"),
     ("stoller-tribe.json",      sv.parse_stoller_newberg, 21, {"time": 21, "imageUrl": 21, "contentType": 1}, "Tribe REST (categories=newberg); wine club/karaoke/trivia/cornhole/bingo skipped; 'Live Music with' stripped; Comedy Night tagged"),
+    ("albertaabbey-home-dec2026.html", sv.parse_albertaabbey, 2, {"time": 2, "imageUrl": 2, "ticketUrl": 2, "price": 1}, "RHP homepage widget after the move off Squarespace (runner capture 2026-12-01); Etix/TicketSpice CTA; year inferred"),
     ("albertaabbey-sq.json",    sv.parse_albertaabbey,   25, {"time": 25, "imageUrl": 25, "contentType": 17}, "Squarespace JSON; wine classes and the jury game skipped; SAW parody tagged comedy"),
     ("scout-sq.json",           sv.parse_scout,          14, {"time": 14, "imageUrl": 14},  "Squarespace JSON; 'Live Music:' rows only, prefix stripped; tastings out"),
     ("ridgefieldcraft-sq.json", sv.parse_ridgefieldcraft, 12, {"time": 12, "contentType": 3}, "Squarespace JSON; 'Live Music /' stripped; comedy open mic tagged; trivia and cribbage out"),
@@ -1477,6 +1478,77 @@ def sqs_rediscover_check():
     print("  ok   sqs rediscover                404 collection -> homepage nav -> renamed events JSON (25 rows)")
 
 
+def abbey_rhp_series_check():
+    # Dec 1 2026: Alberta Abbey's /events/ (RHP list view, unseen live) -- a
+    # run card with one .rhp-event-series-dates line per night makes a row
+    # per night; a wine class is skipped.
+    html = ('<div class="rhpSingleEvent"><div class="rhp-events-event-image"><img src="https://x/bn.jpg"></div>'
+            '<a id="eventTitle" class="url" href="https://albertaabbey.org/events/category/series/black-nativity/"><h2>Black Nativity</h2></a>'
+            '<div class="rhp-event-series-dates"><span class="rhp-event-series-date">Fri, Dec 18</span> Show: 7:30 pm</div>'
+            '<div class="rhp-event-series-dates"><span class="rhp-event-series-date">Sat, Dec 19</span> Show: 2 pm</div>'
+            '<span class="rhp-event-cta"><a href="https://www.etix.com/ticket/p/1/black-nativity">Buy</a></span></div>'
+            '<div class="rhpSingleEvent"><a id="eventTitle" class="url" href="https://albertaabbey.org/event/wine/"><h2>Wine Class</h2></a>'
+            '<div class="singleEventDate">Sat, Dec 12</div></div><div class="upcomingWidget"></div>')
+    rows = sv.parse_albertaabbey(html, datetime.date(2026, 12, 1))
+    got = [(r["date"], r["time"], r["imageUrl"], r.get("ticketUrl", "")[:20]) for r in rows]
+    want = [("2026-12-18", "7:30 PM", "https://x/bn.jpg", "https://www.etix.com"),
+            ("2026-12-19", "2:00 PM", "https://x/bn.jpg", "https://www.etix.com")]
+    if got != want:
+        print(f"  FAIL abbey rhp series             {got}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   abbey rhp series              run card -> one row per night (time, poster, Etix); wine class skipped")
+
+
+def wix_hasmore_check():
+    # Dec 1 2026: Tomorrow's Verse's warmup said hasMore=False with 18 events
+    # while the API had 68. The API is asked anyway; if it fails and the
+    # warmup said complete, the warmup rows stand and nothing is degraded.
+    import json as _j
+    ev = lambda n: {"title": f"E{n}", "status": "SCHEDULED", "slug": f"e{n}",
+                    "scheduling": {"config": {"startDate": f"2026-12-{n:02d}T03:00:00.000Z"}}}
+    warm = {"appsWarmupData": {sv._WIX_EVENTS_APPDEF: {"w": {"instance": "tok",
+            "events": {"events": [ev(2), ev(3)], "hasMore": False}}}}}
+    page = '<script type="application/json" id="wix-warmup-data">' + _j.dumps(warm) + '</script>'
+    class Resp:
+        def __init__(self, code, body): self.status_code, self._b = code, body
+        @property
+        def text(self): return self._b if isinstance(self._b, str) else _j.dumps(self._b)
+        def json(self): return self._b
+        def raise_for_status(self): pass
+    def make(api_ok):
+        class S:
+            cookies = {}
+            def get(self, url, **k):
+                return Resp(200, page) if "dynamicmodel" not in url else Resp(500, {})
+            def post(self, url, **k):
+                if not api_ok:
+                    raise RuntimeError("api down")
+                return Resp(200, {"events": [ev(2), ev(3), ev(9)], "total": 3})
+        return S
+    old = sv.requests.Session
+    bad = []
+    try:
+        sv.requests.Session = make(True)
+        n_ok = len(sv._wix_all_events("https://www.youenjoymybeer.com/events", page))
+        sv.requests.Session = make(False)
+        sv._DEGRADED_ORIGINS.clear()
+        n_fail = len(sv._wix_all_events("https://www.youenjoymybeer.com/events", page))
+        degraded = bool(sv._DEGRADED_ORIGINS)
+    finally:
+        sv.requests.Session = old
+        sv._DEGRADED_ORIGINS.clear()
+    if n_ok != 3:
+        bad.append(f"API not asked when hasMore=False ({n_ok})")
+    if n_fail != 2 or degraded:
+        bad.append(f"fallback {n_fail}, degraded={degraded}")
+    if bad:
+        print("  FAIL wix hasMore                   " + "; ".join(bad))
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   wix hasMore                   API read even when the warmup says hasMore=False; its failure falls back quietly")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1501,3 +1573,5 @@ if __name__ == "__main__":
     siteground_wait_check()
     browser_json_check()
     sqs_rediscover_check()
+    abbey_rhp_series_check()
+    wix_hasmore_check()
