@@ -33,7 +33,7 @@ SKIP = re.compile(r"""(?ix)\b(
     show\s*bar|dj\s+set|silent\s+disco|
     music\s+of|songs\s+of|tribute|symphony\s+presents|orchestra\s+presents|
     candlelight|celebration\s+of\s+life|COL\s+for|nativity|carolers|
-    elementary|fundraiser|dueling\s+pianos|covers\s+only
+    elementary|fundraiser|dueling\s+pianos|covers\s+only|zepparella|powerhouse
 )""")
 
 # Popular acts only (Nick, Nov 28 2026, after "Music of Hans Zimmer" was the
@@ -45,6 +45,42 @@ MIN_BUZZ = 1000
 # Still skipped for a huge comedy night: not stand-up.
 HARD_SKIP = re.compile(r"(?i)\b(in\s+concert|cirque|circus|nutcracker|ballet|podcast|"
                        r"the\s+moth\b|wait\s+wait|live\s+wire|movie|screening|magic)\b")
+
+
+# Metal ranks low for the posts (Nick, Dec 1 2026: "limit the metal shows as
+# most fans on social aren't metal fans, but i like the full coverage") --
+# still listed on the site, just picked only when nothing else in a similar
+# room is on. Genre comes from Deezer's album genres for the act (free, no
+# key), cached in og/tonight/genres.json; a title that says metal counts too.
+METAL_WORDS = re.compile(r"(?i)\b(metal|metalcore|deathcore|grindcore|black\s*metal|death\s*metal|doom|thrash|sludge)\b")
+METAL_PENALTY = 1  # one room-size step: metal at the Crystal ranks with non-metal at Mississippi Studios
+
+
+def _deezer_genres(act, fetch):
+    """Deezer genre names for an exact artist-name match, else []."""
+    import urllib.parse
+    try:
+        res = json.loads(fetch("https://api.deezer.com/search/artist?limit=5&q=" + urllib.parse.quote(act)))
+        hit = next((a for a in res.get("data", []) if a.get("name", "").strip().lower() == act.strip().lower()), None)
+        if not hit:
+            return []
+        top = json.loads(fetch(f"https://api.deezer.com/artist/{hit['id']}/top?limit=3"))
+        names = set()
+        for t in top.get("data", [])[:3]:
+            alb = (t.get("album") or {}).get("id")
+            if alb:
+                a = json.loads(fetch(f"https://api.deezer.com/album/{alb}"))
+                names.update(g.get("name", "") for g in (a.get("genres") or {}).get("data", []))
+        return sorted(n for n in names if n)
+    except Exception:  # noqa: BLE001 -- a lookup failure just means "not known metal"
+        return []
+
+
+def is_metal(show, genres):
+    act = headline(show.get("title")).split(" w/ ")[0]
+    if METAL_WORDS.search(show.get("title", "")):
+        return True
+    return any("metal" in g.lower() for g in genres.get(act.lower(), []))
 
 
 def _tier(venue):
@@ -79,7 +115,7 @@ def headline(title):
     return f"{t} w/ {openers}" if openers else t
 
 
-def pick(shows, day, recent_acts=(), need_image=False):
+def pick(shows, day, recent_acts=(), need_image=False, genres=None):
     cands = []
     for s in shows:
         if s.get("date") != day or s.get("outOfTown"):
@@ -103,7 +139,12 @@ def pick(shows, day, recent_acts=(), need_image=False):
             continue
         if s.get("buzz") is not None and s["buzz"] < MIN_BUZZ:
             continue
-        cands.append((_tier(s.get("venue")), comedy, -(s.get("buzz") or 0), s.get("title", ""), s))
+        # Outside the listed rooms, only a known act (Nick wants popular acts):
+        # an unscored bar night like "Bluegrass & Brews" never gets the post.
+        if _tier(s.get("venue")) >= len(TIERS) and (s.get("buzz") or 0) < MIN_BUZZ:
+            continue
+        rank = _tier(s.get("venue")) + (METAL_PENALTY if is_metal(s, genres or {}) else 0)
+        cands.append((rank, comedy, -(s.get("buzz") or 0), s.get("title", ""), s))
     if not cands:
         return None
     cands.sort(key=lambda c: c[:4])
@@ -121,6 +162,28 @@ def _http_get(url):
 def build(shows, make_slug, here, today=None, days=8, fetch=_http_get):
     today = today or (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date()
     out, recent, recent_ig = [], [], []
+    gpath = os.path.join(here, "og", "tonight", "genres.json")
+    try:
+        genres = json.load(open(gpath))
+    except Exception:  # noqa: BLE001
+        genres = {}
+    days_iso = {(today + datetime.timedelta(days=i)).isoformat() for i in range(days)}
+    looked = 0
+    for x in shows:
+        if x.get("date") not in days_iso or x.get("contentType") != "music" or x.get("outOfTown"):
+            continue
+        if _tier(x.get("venue")) >= len(TIERS) and (x.get("buzz") or 0) < MIN_BUZZ:
+            continue  # never a candidate: not worth a lookup
+        act = headline(x.get("title")).split(" w/ ")[0]
+        if act.lower() in genres or looked >= 150:
+            continue
+        genres[act.lower()] = _deezer_genres(act, fetch)
+        looked += 1
+    try:
+        os.makedirs(os.path.dirname(gpath), exist_ok=True)
+        json.dump(genres, open(gpath, "w"), indent=0, sort_keys=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"WARN genres cache: {e}")
 
     def msg(s, act):
         return (f"TONIGHT: {act} at {s.get('venue', '')}! GO SEE LIVE "
@@ -128,7 +191,8 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get):
 
     for i in range(days):
         day = (today + datetime.timedelta(days=i)).isoformat()
-        s = pick(shows, day, recent[-14:] + recent_ig[-14:]) or pick(shows, day, recent[-14:])
+        s = (pick(shows, day, recent[-14:] + recent_ig[-14:], genres=genres)
+             or pick(shows, day, recent[-14:], genres=genres))
         if not s:
             continue
         act = headline(s["title"])
@@ -138,8 +202,8 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get):
                  "link": f"{SITE}/show/{make_slug(s)}/", "message": msg(s, act), "image": None}
         # Instagram features a DIFFERENT show than Facebook (Nick, Nov 26
         # 2026): the next-biggest show that night with a poster.
-        g = (pick(shows, day, recent_ig[-14:] + recent[-14:], need_image=True)
-             or pick(shows, day, recent_ig[-14:] + recent[-14:]))
+        g = (pick(shows, day, recent_ig[-14:] + recent[-14:], need_image=True, genres=genres)
+             or pick(shows, day, recent_ig[-14:] + recent[-14:], genres=genres))
         # Each platform gets its OWN picture (Nov 30 2026 -- the Facebook post
         # went out with the Instagram show's card: Pink Martini caption, Kilans
         # picture). "image" is always the Facebook show's card; "ig_image" is
