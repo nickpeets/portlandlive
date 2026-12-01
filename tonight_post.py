@@ -83,6 +83,99 @@ def is_metal(show, genres):
     return any("metal" in g.lower() for g in genres.get(act.lower(), []))
 
 
+# @-tags (Nick, Nov 25 / Dec 1 2026: "always @-tag the venue and the
+# band(s)"). Venues: handles taken from each venue's own website (Dec 1 2026).
+# Acts: MusicBrainz's official links, then Wikidata's Instagram property --
+# both free, no key; an act neither one knows is left untagged rather than
+# guessed. Cached in og/tonight/handles.json.
+VENUE_IG = {
+    "Hawthorne Theatre": "hawthornetheatrepdx", "Dante's": "dantesportland",
+    "Crystal Ballroom": "crystalballroom", "Lola's Room": "crystalballroom",
+    "Roseland": "roselandpdx", "Revolution Hall": "revolutionhall",
+    "Wonder Ballroom": "wonder_ballroom", "Aladdin": "aladdintheater",
+    "Polaris Hall": "polarishallpdx", "Mississippi Studios": "mississippistudios",
+    "Doug Fir": "dougfirlounge", "Holocene": "holoceneportland",
+    "Alberta Rose": "albertarose.theatre", "Arlene Schnitzer": "portland_5",
+    "Keller Auditorium": "portland_5", "Newmark": "portland_5", "Winningstad": "portland_5",
+    "Moda Center": "moda_center", "Veterans Memorial Coliseum": "moda_center",
+    "Theater of the Clouds": "moda_center", "Edgefield": "mcmenamins",
+    "McMenamins Grand Lodge": "mcmenamins",
+}
+_IG_RE = re.compile(r"instagram\.com/([A-Za-z0-9._]{2,30})/?$")
+
+
+def venue_ig(venue):
+    v = (venue or "").lower()
+    return next((h for k, h in VENUE_IG.items() if k.lower() in v), None)
+
+
+def acts_of(title):
+    """'Frankie and the Witch Fingers + Gibby Haynes w/ Spoon Benders, X' ->
+    ['Frankie and the Witch Fingers', 'Gibby Haynes', 'Spoon Benders', 'X']."""
+    head = headline(title)
+    parts = re.split(r"\s+w/\s+|\s+with\s+(?:the\s+)?|\s+\+\s+|,\s*|\s+&\s+|\s+x\s+", head)
+    return [p.strip() for p in parts if len(p.strip()) > 1][:6]
+
+
+def _mb_get(url, fetch):
+    import time
+    time.sleep(1.1)  # MusicBrainz asks for at most one request a second
+    return json.loads(fetch(url))
+
+
+def _act_ig(act, fetch):
+    """Instagram handle for an act from MusicBrainz, then Wikidata; None if unknown."""
+    import urllib.parse
+    name = act.strip().lower()
+    try:
+        res = _mb_get("https://musicbrainz.org/ws/2/artist?fmt=json&limit=3&query=artist:"
+                      + urllib.parse.quote('"' + act + '"'), fetch)
+        hit = next((a for a in res.get("artists", []) if a.get("name", "").lower() == name
+                    and a.get("score", 0) >= 95), None)
+        if hit:
+            d = _mb_get(f"https://musicbrainz.org/ws/2/artist/{hit['id']}?fmt=json&inc=url-rels", fetch)
+            for r in d.get("relations", []):
+                m = _IG_RE.search(((r.get("url") or {}).get("resource") or "").rstrip("/") + "/")
+                if m:
+                    return m.group(1)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        q = json.loads(fetch("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&limit=3&search="
+                             + urllib.parse.quote(act)))
+        for e in q.get("search", []):
+            if e.get("label", "").lower() != name:
+                continue
+            if not re.search(r"(?i)band|musician|singer|rapper|group|duo|DJ|composer|songwriter|artist",
+                             e.get("description", "")):
+                continue
+            c = json.loads(fetch(f"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P2003&entity={e['id']}"))
+            for cl in c.get("claims", {}).get("P2003", []):
+                v = cl.get("mainsnak", {}).get("datavalue", {}).get("value")
+                if v:
+                    return v
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def ig_mentions(show, handles, fetch=None, budget=None):
+    """'@act1 @act2 @venue' for the Instagram caption (lookups cached in handles)."""
+    tags = []
+    for a in acts_of(show.get("title")):
+        k = a.lower()
+        if k not in handles and fetch is not None and (budget is None or budget[0] > 0):
+            handles[k] = _act_ig(a, fetch)
+            if budget is not None:
+                budget[0] -= 1
+        if handles.get(k):
+            tags.append("@" + handles[k])
+    v = venue_ig(show.get("venue"))
+    if v:
+        tags.append("@" + v)
+    return " ".join(dict.fromkeys(tags))
+
+
 def _tier(venue):
     for i, names in enumerate(TIERS):
         if any(n.lower() in (venue or "").lower() for n in names):
@@ -159,7 +252,14 @@ def _http_get(url):
     return r.content
 
 
-def build(shows, make_slug, here, today=None, days=8, fetch=_http_get):
+def _api_get(url):
+    import requests
+    r = requests.get(url, timeout=20, headers={"User-Agent": "RainOrShows/1.0 (+https://rainorshows.com)"})
+    r.raise_for_status()
+    return r.content
+
+
+def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch=_api_get):
     today = today or (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date()
     out, recent, recent_ig = [], [], []
     gpath = os.path.join(here, "og", "tonight", "genres.json")
@@ -179,6 +279,12 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get):
             continue
         genres[act.lower()] = _deezer_genres(act, fetch)
         looked += 1
+    hpath = os.path.join(here, "og", "tonight", "handles.json")
+    try:
+        handles = json.load(open(hpath))
+    except Exception:  # noqa: BLE001
+        handles = {}
+    hbudget = [60]  # new act lookups per build (MusicBrainz: 1 request/second)
     try:
         os.makedirs(os.path.dirname(gpath), exist_ok=True)
         json.dump(genres, open(gpath, "w"), indent=0, sort_keys=True)
@@ -198,7 +304,8 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get):
         act = headline(s["title"])
         fb_key = act.split(" w/ ")[0].lower()
         recent.append(fb_key)
-        entry = {"date": day, "act": act, "venue": s.get("venue", ""),
+        fb_tags = ig_mentions(s, handles, api_fetch, hbudget)  # kept for when FB tagging is approved
+        entry = {"date": day, "act": act, "venue": s.get("venue", ""), "tags": fb_tags,
                  "link": f"{SITE}/show/{make_slug(s)}/", "message": msg(s, act), "image": None}
         # Instagram features a DIFFERENT show than Facebook (Nick, Nov 26
         # 2026): the next-biggest show that night with a poster.
@@ -208,18 +315,17 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get):
         # went out with the Instagram show's card: Pink Martini caption, Kilans
         # picture). "image" is always the Facebook show's card; "ig_image" is
         # the Instagram show's card. Never share one between the two.
+        # Facebook gets NO card (Nick, Dec 1 2026): it posts the show link and
+        # the preview shows the show's own picture. Only Instagram gets a card.
         os.makedirs(os.path.join(here, "og", "tonight"), exist_ok=True)
-        try:
-            make_card(s, act, os.path.join(here, "og", "tonight", f"{day}.jpg"), fetch=fetch)
-            entry["image"] = f"{SITE}/og/tonight/{day}.jpg"
-        except Exception as e:  # noqa: BLE001
-            print(f"WARN tonight fb card {day}: {e}")
         if g:
             ig_act = headline(g["title"])
             recent_ig.append(ig_act.split(" w/ ")[0].lower())
+            tags = ig_mentions(g, handles, api_fetch, hbudget)
             entry.update(ig_act=ig_act, ig_venue=g.get("venue", ""),
-                         ig_link=f"{SITE}/show/{make_slug(g)}/", ig_message=msg(g, ig_act),
-                         ig_image=None)
+                         ig_link=f"{SITE}/show/{make_slug(g)}/",
+                         ig_message=msg(g, ig_act) + (f"\n\n{tags}" if tags else ""),
+                         ig_tags=tags, ig_image=None)
             try:
                 make_card(g, ig_act, os.path.join(here, "og", "tonight", f"{day}-ig.jpg"), fetch=fetch)
                 entry["ig_image"] = f"{SITE}/og/tonight/{day}-ig.jpg"
@@ -232,6 +338,10 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get):
     for fn in os.listdir(d):  # old nights' pictures
         if fn.endswith(".jpg") and fn not in keep:
             os.remove(os.path.join(d, fn))
+    try:
+        json.dump(handles, open(hpath, "w"), indent=0, sort_keys=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"WARN handles cache: {e}")
     with open(os.path.join(d, "posts.json"), "w", encoding="utf-8") as f:
         json.dump({"generated": today.isoformat(), "posts": out}, f, indent=1, ensure_ascii=False)
     print(f"Wrote og/tonight/posts.json ({len(out)} nights)")
