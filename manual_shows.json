@@ -127,7 +127,7 @@
     "Keller Auditorium": "2026-11-30",
     "Lola's Room": "2026-11-15",
     "Music Millennium": "2026-11-27",
-    "NOVA PDX": "2026-11-10",
+    "NOVA PDX": "2026-11-30",
     "Old Liberty Theater": "2026-11-30",
     "Portland Art Museum": "2026-11-11",
     "Roseland Theater": "2026-11-30",
@@ -136,7 +136,7 @@
     "Talent Club": "2026-11-10",
     "The Cazadero": "2026-10-02",
     "The Goodfoot": "2026-11-16",
-    "The Off Beat": "2026-11-25",
+    "The Off Beat": "2026-11-30",
     "The Scout Wine Bar": "2026-10-27",
     "The Wild Hare Saloon": "2026-10-21",
     "Tigardville Station": "2026-10-03",
@@ -154,7 +154,7 @@
     "Ridgefield Craft Brewing": "2026-11-30",
     "The 1905": "2026-11-25",
     "Curious Comedy Theater": "2026-11-30",
-    "Kickstand Comedy": "2026-11-27",
+    "Kickstand Comedy": "2026-11-30",
     "Turn! Turn! Turn!": "2026-11-30",
     "The Siren Theater": "2026-11-27",
     "Chehalem Cultural Center": "2026-11-23",
@@ -168,7 +168,7 @@
     "Singacoustic": "2026-11-25",
     "Swan Dive": "2026-11-29",
     "The Waypost": "2026-11-26",
-    "Vancouver Elks Lodge": "2026-11-25",
+    "Vancouver Elks Lodge": "2026-11-30",
     "Hoku Events": "2026-11-23",
     "Hopworks Brewery": "2026-11-23",
     "Threshold Brewing": "2026-11-25",
@@ -186,16 +186,16 @@
     "Kennedy School": "2026-11-25",
     "McMenamins Hotel Oregon": "2026-11-27",
     "McMenamins Wilsonville Old Church & Pub": "2026-11-23",
-    "Twilight Cafe & Bar": "2026-11-24",
+    "Twilight Cafe & Bar": "2026-11-30",
     "No Fun": "2026-11-29",
     "Mississippi Pizza": "2026-11-30",
     "Alberta Street Pub": "2026-11-26",
     "Tomorrow's Verse": "2026-11-30",
-    "Trout Lake Hall": "2026-11-29",
+    "Trout Lake Hall": "2026-11-30",
     "The Ruins": "2026-11-29",
     "Laurelthirst Public House": "2026-11-30",
     "Showdown Saloon": "2026-11-25",
-    "The Get Down": "2026-11-24",
+    "The Get Down": "2026-11-30",
     "Jack London Revue": "2026-11-30",
     "The Den": "2026-11-29",
     "Star Theater": "2026-11-30",
@@ -206,20 +206,30 @@
     "Moda Center": "2026-11-29",
     "Crystal Ballroom": "2026-11-27",
     "Aladdin Theater": "2026-11-29",
-    "Revolution Hall": "2026-11-27",
+    "Revolution Hall": "2026-11-30",
     "Revolution Hall (Show Bar)": "2026-11-25",
-    "Holocene": "2026-11-27",
+    "Holocene": "2026-11-30",
     "Wonder Ballroom": "2026-11-30",
     "Mississippi Studios": "2026-11-29",
     "Polaris Hall": "2026-11-28",
     "Hawthorne Theatre": "2026-11-30",
     "Kenton Club": "2026-11-23",
-    "Switchback Saloon": "2026-11-26",
-    "Dante's": "2026-11-29"
+    "Switchback Saloon": "2026-11-30",
+    "Dante's": "2026-11-30"
   },
   "_health": {
     "checked": "2026-11-30",
     "items": [
+      {
+        "venue": "Alberta Abbey",
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 16,
+        "since": "2026-11-30",
+        "drops": "2026-12-08",
+        "days": 0,
+        "why": "HTTPError: 404 Client Error: Not Found for url: https://albertaabbey.org/eventcalendar?format=json"
+      },
       {
         "venue": "The Goodfoot",
         "kind": "zero",
@@ -229,6 +239,17 @@
         "drops": "2026-12-07",
         "days": 1,
         "why": "attempt 1 (thegoodfoot.com, native UA): HeadlessChallengeError [Just a moment...] · attempt 2 (www.thegoodfoot.com, native UA): HeadlessChallengeError [Just a moment...] · attempt 3 (thegoodfoot.com, fixed UA): HeadlessChallengeError [Just a moment...] · attempt 4 (www.thegoodfoot.com, fixed UA): HeadlessChallengeError [Just a moment...] · attempt 5 (thegoodfoot.com, native UA): HeadlessChallengeError [Just a moment...]"
+      },
+      {
+        "venue": "Tomorrow's Verse",
+        "kind": "partial",
+        "scraped": 12,
+        "usual": 68,
+        "added": 63,
+        "since": "2026-11-30",
+        "drops": "2026-12-08",
+        "days": 0,
+        "why": ""
       },
       {
         "venue": "Arbor Beer Lodge",
@@ -1640,6 +1661,636 @@
       "_hand": true
     },
     {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-27",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2026-12-27-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-17",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-01-17-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-10",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-01-10-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-24",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-01-24-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-28",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-02-28-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-21",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-02-21-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-07",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-02-07-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-14",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-02-14-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-31",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-01-31-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-03",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-01-03-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-20",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2026-12-20-17-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-09",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-01-09-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-16",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-01-16-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-30",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-01-30-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-19",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2026-12-19-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-27",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-02-27-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-02",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-01-02-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-20",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-02-20-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-26",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2026-12-26-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-23",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-01-23-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-06",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-02-06-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-05",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2026-12-05-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-13",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-02-13-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Beaumont Cribbage Club",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-12",
+      "time": "2:30 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2026-12-12-14-30",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-26",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-02-26-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-19",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-02-19-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-12",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-02-12-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-05",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-02-05-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-29",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-01-29-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-22",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-01-22-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-15",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-01-15-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-08",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-01-08-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-01",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-01-01-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-25",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2026-12-25-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-18",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2026-12-18-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-11",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2026-12-11-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Friday Night Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-04",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2026-12-04-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-24",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-02-24-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-17",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-02-17-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-10",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-02-10-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-03",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-02-03-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-27",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-01-27-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-20",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-01-20-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-13",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-01-13-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-06",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-01-06-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-30",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2026-12-30-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-23",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2026-12-23-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-16",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2026-12-16-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-09",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2026-12-09-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Music Bingo",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-02",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2026-12-02-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-23",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-02-23-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-16",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-02-16-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-09",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-02-09-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-02",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-02-02-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-26",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-01-26-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-19",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-01-19-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-12",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-01-12-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-01-05",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-01-05-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-29",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2026-12-29-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-22",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2026-12-22-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-15",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2026-12-15-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-08",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2026-12-08-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
+      "title": "Bluegrass & Brews",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-01",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2026-12-01-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
+    },
+    {
       "title": "LAUGH BASEMENT STAND-UP COMEDY SHOWCASE (7pm Doors)",
       "venue": "The Goodfoot",
       "neighborhood": "Buckman",
@@ -1913,6 +2564,182 @@
       "venueUrl": "https://thegoodfoot.com/events/laugh-basement-stand-up-comedy-showcase-7pm-doors-12/",
       "imageUrl": "https://thegoodfoot.com/wp-content/uploads/2023/02/laughbasementweekly.png",
       "about": "@ Laugh Basement Comedy Showcase is now a weekly Monday event! Hosted by Hewitt Pagenstecher, Laugh Basement delivers the funniest comics from the Pacific Northwest and beyond. Check back for tonight’s line-up soon. $10 Add to calendar Google Calendar iCalendar Outlook 365 Outlook Live"
+    },
+    {
+      "title": "OregonLIVE!",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-03",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/oregonlive",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1795625746795-1ANKV8MN9XAJ19VUEES6/OregonLIVE+%2B+Season+of+Sharing+December+3+2026+Logo.png",
+      "age": ""
+    },
+    {
+      "title": "Black Nativity",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-04",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/black-nativity-g5fxx",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1790708141969-HA9ZBCHK2Z1NN9X0JNWH/black-nativity-2026-1200x800.png",
+      "age": ""
+    },
+    {
+      "title": "Black Nativity",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-05",
+      "time": "3:00 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/black-nativity-7989l-h6fea",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1790708141969-HA9ZBCHK2Z1NN9X0JNWH/black-nativity-2026-1200x800.png",
+      "age": ""
+    },
+    {
+      "title": "Black Nativity",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-06",
+      "time": "3:00 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/black-nativity-7989l-8z26x-h7cdl",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1790708141969-HA9ZBCHK2Z1NN9X0JNWH/black-nativity-2026-1200x800.png",
+      "age": ""
+    },
+    {
+      "title": "Portland Panto Players Present: Alice in Wonderland",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-11",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
+      "age": ""
+    },
+    {
+      "title": "Portland Panto Players Present: Alice in Wonderland",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-12",
+      "time": "11:00 AM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
+      "age": ""
+    },
+    {
+      "title": "Portland Panto Players Present: Alice in Wonderland",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-12",
+      "time": "3:00 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-hexye",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
+      "age": ""
+    },
+    {
+      "title": "Portland Panto Players Present: Alice in Wonderland",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-13",
+      "time": "11:00 AM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-fncr7",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
+      "age": ""
+    },
+    {
+      "title": "Portland Panto Players Present: Alice in Wonderland",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-13",
+      "time": "3:00 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-hexye-c9rke",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
+      "age": ""
+    },
+    {
+      "title": "Portland Panto Players Present: Alice in Wonderland",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-18",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-kmccz",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
+      "age": ""
+    },
+    {
+      "title": "Portland Panto Players Present: Alice in Wonderland",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-19",
+      "time": "11:00 AM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-j44dt",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
+      "age": ""
+    },
+    {
+      "title": "Portland Panto Players Present: Alice in Wonderland",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-19",
+      "time": "3:00 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-hexye-y3kwx",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
+      "age": ""
+    },
+    {
+      "title": "Portland Panto Players Present: Alice in Wonderland",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-20",
+      "time": "11:00 AM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-j44dt-2f8c5",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
+      "age": ""
+    },
+    {
+      "title": "Portland Panto Players Present: Alice in Wonderland",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2026-12-20",
+      "time": "3:00 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-hexye-y3kwx-5er3x",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
+      "age": ""
+    },
+    {
+      "title": "The Jazz Room: Marvin Gaye in a Night of Soul",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2027-01-22",
+      "time": "6:30 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/the-jazz-room-marvin-gaye-in-a-night-of-soul-8rwy4",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1785178782180-6F00NPWK11AZ6AO545OW/Screenshot+2026-07-27+115920.png",
+      "age": ""
+    },
+    {
+      "title": "The Jazz Room: Marvin Gaye in a Night of Soul",
+      "venue": "Alberta Abbey",
+      "neighborhood": "King",
+      "address": "126 NE Alberta St, Portland, OR 97211",
+      "date": "2027-01-22",
+      "time": "8:30 PM",
+      "venueUrl": "https://www.albertaabbey.org/eventcalendar/the-jazz-room-marvin-gaye-in-a-night-of-soul-8rwy4-rth5w",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1785178782180-6F00NPWK11AZ6AO545OW/Screenshot+2026-07-27+115920.png",
+      "age": ""
     },
     {
       "title": "Open Mic hosted by Johnny Franco",
@@ -2866,182 +3693,6 @@
       "price": "$23.18"
     },
     {
-      "title": "OregonLIVE!",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-03",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/oregonlive",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1795625746795-1ANKV8MN9XAJ19VUEES6/OregonLIVE+%2B+Season+of+Sharing+December+3+2026+Logo.png",
-      "age": ""
-    },
-    {
-      "title": "Black Nativity",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-04",
-      "time": "7:30 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/black-nativity-g5fxx",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1790708141969-HA9ZBCHK2Z1NN9X0JNWH/black-nativity-2026-1200x800.png",
-      "age": ""
-    },
-    {
-      "title": "Black Nativity",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-05",
-      "time": "3:00 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/black-nativity-7989l-h6fea",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1790708141969-HA9ZBCHK2Z1NN9X0JNWH/black-nativity-2026-1200x800.png",
-      "age": ""
-    },
-    {
-      "title": "Black Nativity",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-06",
-      "time": "3:00 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/black-nativity-7989l-8z26x-h7cdl",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1790708141969-HA9ZBCHK2Z1NN9X0JNWH/black-nativity-2026-1200x800.png",
-      "age": ""
-    },
-    {
-      "title": "Portland Panto Players Present: Alice in Wonderland",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-11",
-      "time": "7:30 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
-      "age": ""
-    },
-    {
-      "title": "Portland Panto Players Present: Alice in Wonderland",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-12",
-      "time": "11:00 AM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
-      "age": ""
-    },
-    {
-      "title": "Portland Panto Players Present: Alice in Wonderland",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-12",
-      "time": "3:00 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-hexye",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
-      "age": ""
-    },
-    {
-      "title": "Portland Panto Players Present: Alice in Wonderland",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-13",
-      "time": "11:00 AM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-fncr7",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
-      "age": ""
-    },
-    {
-      "title": "Portland Panto Players Present: Alice in Wonderland",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-13",
-      "time": "3:00 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-hexye-c9rke",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
-      "age": ""
-    },
-    {
-      "title": "Portland Panto Players Present: Alice in Wonderland",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-18",
-      "time": "7:30 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-kmccz",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
-      "age": ""
-    },
-    {
-      "title": "Portland Panto Players Present: Alice in Wonderland",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-19",
-      "time": "11:00 AM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-j44dt",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
-      "age": ""
-    },
-    {
-      "title": "Portland Panto Players Present: Alice in Wonderland",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-19",
-      "time": "3:00 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-hexye-y3kwx",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
-      "age": ""
-    },
-    {
-      "title": "Portland Panto Players Present: Alice in Wonderland",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-20",
-      "time": "11:00 AM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-j44dt-2f8c5",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
-      "age": ""
-    },
-    {
-      "title": "Portland Panto Players Present: Alice in Wonderland",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2026-12-20",
-      "time": "3:00 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/61yxineud1ttpnxjf1byx69hlbvtdc-s7wjp-hexye-y3kwx-5er3x",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1793122830502-4M4N6M91A81I6R2AOOHM/image+%282%29.png",
-      "age": ""
-    },
-    {
-      "title": "The Jazz Room: Marvin Gaye in a Night of Soul",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2027-01-22",
-      "time": "6:30 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/the-jazz-room-marvin-gaye-in-a-night-of-soul-8rwy4",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1785178782180-6F00NPWK11AZ6AO545OW/Screenshot+2026-07-27+115920.png",
-      "age": ""
-    },
-    {
-      "title": "The Jazz Room: Marvin Gaye in a Night of Soul",
-      "venue": "Alberta Abbey",
-      "neighborhood": "King",
-      "address": "126 NE Alberta St, Portland, OR 97211",
-      "date": "2027-01-22",
-      "time": "8:30 PM",
-      "venueUrl": "https://www.albertaabbey.org/eventcalendar/the-jazz-room-marvin-gaye-in-a-night-of-soul-8rwy4-rth5w",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5faf44b998d0ea21e2b0a786/1785178782180-6F00NPWK11AZ6AO545OW/Screenshot+2026-07-27+115920.png",
-      "age": ""
-    },
-    {
       "title": "Robert Meade",
       "venue": "The Scout Wine Bar",
       "neighborhood": "Gresham",
@@ -3265,35 +3916,13 @@
       "age": ""
     },
     {
-      "title": "Ira & the Half Moon",
+      "title": "Lip Bomb",
       "venue": "The Wild Hare Saloon",
       "neighborhood": "Oregon City",
       "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
-      "date": "2026-12-19",
+      "date": "2026-12-05",
       "time": "8:00 PM",
-      "venueUrl": "https://www.facebook.com/events/1061955226493380",
-      "imageUrl": "",
-      "age": "21+"
-    },
-    {
-      "title": "Reel 2 Real",
-      "venue": "The Wild Hare Saloon",
-      "neighborhood": "Oregon City",
-      "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
-      "date": "2026-12-12",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.facebook.com/events/1595093575201396",
-      "imageUrl": "",
-      "age": "21+"
-    },
-    {
-      "title": "Vikings In The Basement",
-      "venue": "The Wild Hare Saloon",
-      "neighborhood": "Oregon City",
-      "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
-      "date": "2026-12-11",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.facebook.com/events/2307379639815815",
+      "venueUrl": "https://www.facebook.com/events/1869110427780029",
       "imageUrl": "",
       "age": "21+"
     },
@@ -3309,28 +3938,6 @@
       "age": "21+"
     },
     {
-      "title": "Lip Bomb",
-      "venue": "The Wild Hare Saloon",
-      "neighborhood": "Oregon City",
-      "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
-      "date": "2026-12-05",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.facebook.com/events/1869110427780029",
-      "imageUrl": "",
-      "age": "21+"
-    },
-    {
-      "title": "Beadhead",
-      "venue": "The Wild Hare Saloon",
-      "neighborhood": "Oregon City",
-      "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
-      "date": "2026-12-04",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.facebook.com/events/1138667661873667",
-      "imageUrl": "",
-      "age": "21+"
-    },
-    {
       "title": "SuperWave",
       "venue": "The Wild Hare Saloon",
       "neighborhood": "Oregon City",
@@ -3342,13 +3949,35 @@
       "age": "21+"
     },
     {
-      "title": "Christmas Eve Early Closing🌲",
+      "title": "Dancehall Days",
       "venue": "The Wild Hare Saloon",
       "neighborhood": "Oregon City",
       "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
-      "date": "2026-12-24",
-      "time": "5:00 PM",
-      "venueUrl": "https://thewildharesaloon.com/special-events/",
+      "date": "2026-12-17",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.facebook.com/events/1124864853593950",
+      "imageUrl": "",
+      "age": "21+"
+    },
+    {
+      "title": "Brian Odell",
+      "venue": "The Wild Hare Saloon",
+      "neighborhood": "Oregon City",
+      "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
+      "date": "2026-12-03",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.facebook.com/events/1460284529583402",
+      "imageUrl": "",
+      "age": "21+"
+    },
+    {
+      "title": "Ira & the Half Moon",
+      "venue": "The Wild Hare Saloon",
+      "neighborhood": "Oregon City",
+      "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
+      "date": "2026-12-19",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.facebook.com/events/1061955226493380",
       "imageUrl": "",
       "age": "21+"
     },
@@ -3375,24 +4004,46 @@
       "age": "21+"
     },
     {
-      "title": "Dancehall Days",
+      "title": "Christmas Eve Early Closing🌲",
       "venue": "The Wild Hare Saloon",
       "neighborhood": "Oregon City",
       "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
-      "date": "2026-12-17",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.facebook.com/events/1124864853593950",
+      "date": "2026-12-24",
+      "time": "5:00 PM",
+      "venueUrl": "https://thewildharesaloon.com/special-events/",
       "imageUrl": "",
       "age": "21+"
     },
     {
-      "title": "Brian Odell",
+      "title": "Reel 2 Real",
       "venue": "The Wild Hare Saloon",
       "neighborhood": "Oregon City",
       "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
-      "date": "2026-12-03",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.facebook.com/events/1460284529583402",
+      "date": "2026-12-12",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.facebook.com/events/1595093575201396",
+      "imageUrl": "",
+      "age": "21+"
+    },
+    {
+      "title": "Vikings In The Basement",
+      "venue": "The Wild Hare Saloon",
+      "neighborhood": "Oregon City",
+      "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
+      "date": "2026-12-11",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.facebook.com/events/2307379639815815",
+      "imageUrl": "",
+      "age": "21+"
+    },
+    {
+      "title": "Beadhead",
+      "venue": "The Wild Hare Saloon",
+      "neighborhood": "Oregon City",
+      "address": "1656 S Beavercreek Rd, Oregon City, OR 97045",
+      "date": "2026-12-04",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.facebook.com/events/1138667661873667",
       "imageUrl": "",
       "age": "21+"
     },
@@ -5606,14 +6257,14 @@
       "contentType": "comedy"
     },
     {
-      "title": "The Astrolo-Show",
+      "title": "The Astrolo-show: Winter Solstice",
       "venue": "Kickstand Comedy",
       "neighborhood": "Hosford-Abernethy",
       "address": "1006 SE Hawthorne Blvd, Portland, OR 97214",
       "date": "2026-12-18",
       "time": "7:00 PM",
       "venueUrl": "https://www.crowdwork.com/e/the-astrolo-show",
-      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/9469/Astroloshow_square_.png",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event_date_override/imgs/2318/AS_WinterSolstice.jpg",
       "age": "",
       "contentType": "comedy"
     },
@@ -5987,6 +6638,17 @@
       "time": "7:00 PM",
       "venueUrl": "https://calendar.friendsofnoise.org/shows/1-1-verde-babii-mgm-flash-friends-january-01-2027-796891",
       "imageUrl": "https://s3.amazonaws.com/opendate-aws-assets/confirms/website_event_images/000/796/891/compressed/photo-output.jpg?1793746532",
+      "age": "all-ages"
+    },
+    {
+      "title": "Business of Misery, Futures, Sour, Sintillation",
+      "venue": "The Off Beat",
+      "neighborhood": "Kenton",
+      "address": "8440 N Interstate Ave, Portland, OR 97217",
+      "date": "2027-01-08",
+      "time": "7:00 PM",
+      "venueUrl": "https://calendar.friendsofnoise.org/shows/1-8-business-of-misery-futures-sour-sintillation-january-08-2027-778927",
+      "imageUrl": "https://s3.amazonaws.com/opendate-aws-assets/confirms/website_event_images/000/778/927/compressed/Your_paragraph_text_%28Instagram_Post_%2845%29%29.jpg?1796076263",
       "age": "all-ages"
     },
     {
@@ -6642,6 +7304,18 @@
       "soldOut": true
     },
     {
+      "title": "WRITER'S BLOC: A COMICS' HAPPY HOUR WORKSHOP",
+      "venue": "Helium Comedy Club",
+      "neighborhood": "Central Eastside",
+      "address": "1510 SE 9th Ave, Portland, OR 97214",
+      "date": "2026-12-08",
+      "time": "5:00 PM",
+      "venueUrl": "https://portland.heliumcomedy.com/shows/397730",
+      "imageUrl": "https://files.seatengine.com/talent/headshots/photos/97746/full/data",
+      "age": "",
+      "contentType": "comedy"
+    },
+    {
       "title": "Taylor Tomlinson",
       "venue": "Helium Comedy Club",
       "neighborhood": "Central Eastside",
@@ -6789,8 +7463,7 @@
       "venueUrl": "https://portland.heliumcomedy.com/shows/382242",
       "imageUrl": "https://files.seatengine.com/talent/headshots/photos/65584/full/data",
       "age": "",
-      "contentType": "comedy",
-      "soldOut": true
+      "contentType": "comedy"
     },
     {
       "title": "Jourdain Fisher (Neon Room)",
@@ -8180,7 +8853,7 @@
       "neighborhood": "Central Eastside",
       "address": "262 SE Main St, Portland, OR 97214",
       "date": "2026-12-03",
-      "time": "7:00 PM",
+      "time": "6:00 PM",
       "venueUrl": "https://tr.ee/yQTo8QV6Ci",
       "imageUrl": "https://wonderlovepdx.com/wp-content/uploads/2026/08/SOW-683x1024.jpg",
       "age": "21+",
@@ -8693,42 +9366,32 @@
       "price": "$6"
     },
     {
-      "title": "Die Hard the Musical Parody",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-02",
-      "time": "6:45 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Die Hard the Musical Parody",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-03",
-      "time": "6:45 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Die Hard the Musical Parody",
+      "title": "Midnight Mic (late night stand up open mic)",
       "venue": "Funhouse Lounge",
       "neighborhood": "Hosford-Abernethy",
       "address": "2432 SE 11th Ave, Portland, OR 97214",
       "date": "2026-12-04",
-      "time": "6:45 PM",
+      "time": "11:55 PM",
       "venueUrl": "https://www.funhouselounge.com/calendar/",
       "imageUrl": ""
     },
     {
-      "title": "Die Hard the Musical Parody",
+      "title": "Midnight Mic (late night stand up open mic)",
       "venue": "Funhouse Lounge",
       "neighborhood": "Hosford-Abernethy",
       "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-05",
-      "time": "6:45 PM",
+      "date": "2026-12-11",
+      "time": "11:55 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Midnight Mic (late night stand up open mic)",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-18",
+      "time": "11:55 PM",
       "venueUrl": "https://www.funhouselounge.com/calendar/",
       "imageUrl": ""
     },
@@ -8738,96 +9401,6 @@
       "neighborhood": "Hosford-Abernethy",
       "address": "2432 SE 11th Ave, Portland, OR 97214",
       "date": "2026-12-06",
-      "time": "6:45 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "CLOSED",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-24",
-      "time": "12:00 AM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "No Domprov this weekend; on hiatus",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-05",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Roast Battle Portland",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-10",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Banana Bread Comedy",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-11",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Banana Bread Comedy",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2027-01-08",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Banana Bread Comedy",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2027-02-12",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Roast Battle Portland",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-17",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Die Hard streaming online",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-24",
-      "time": "",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Die Hard at Funhouse Lounge",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-20",
       "time": "2:00 PM",
       "venueUrl": "https://www.funhouselounge.com/calendar/",
       "imageUrl": ""
@@ -8927,6 +9500,16 @@
       "venue": "Funhouse Lounge",
       "neighborhood": "Hosford-Abernethy",
       "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-20",
+      "time": "6:45 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Die Hard at Funhouse Lounge",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
       "date": "2026-12-24",
       "time": "6:45 PM",
       "venueUrl": "https://www.funhouselounge.com/calendar/",
@@ -8983,6 +9566,76 @@
       "imageUrl": ""
     },
     {
+      "title": "Banana Bread Comedy",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-11",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Banana Bread Comedy",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2027-01-08",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Banana Bread Comedy",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2027-02-12",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Die Hard the Musical Parody",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-02",
+      "time": "6:45 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Die Hard the Musical Parody",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-03",
+      "time": "6:45 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Die Hard the Musical Parody",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-04",
+      "time": "6:45 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Die Hard the Musical Parody",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-05",
+      "time": "6:45 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
       "title": "DomProv",
       "venue": "Funhouse Lounge",
       "neighborhood": "Hosford-Abernethy",
@@ -8993,11 +9646,21 @@
       "imageUrl": ""
     },
     {
-      "title": "Roast Battle Portland",
+      "title": "Die Hard streaming online",
       "venue": "Funhouse Lounge",
       "neighborhood": "Hosford-Abernethy",
       "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-03",
+      "date": "2026-12-25",
+      "time": "",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "No Domprov this weekend; on hiatus",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-05",
       "time": "10:00 PM",
       "venueUrl": "https://www.funhouselounge.com/calendar/",
       "imageUrl": ""
@@ -9018,56 +9681,6 @@
       "neighborhood": "Hosford-Abernethy",
       "address": "2432 SE 11th Ave, Portland, OR 97214",
       "date": "2026-12-26",
-      "time": "",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Leave Your Troubles at the Door",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-04",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Midnight Mic (late night stand up open mic)",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-04",
-      "time": "11:55 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Midnight Mic (late night stand up open mic)",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-11",
-      "time": "11:55 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Midnight Mic (late night stand up open mic)",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-18",
-      "time": "11:55 PM",
-      "venueUrl": "https://www.funhouselounge.com/calendar/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Die Hard streaming online",
-      "venue": "Funhouse Lounge",
-      "neighborhood": "Hosford-Abernethy",
-      "address": "2432 SE 11th Ave, Portland, OR 97214",
-      "date": "2026-12-25",
       "time": "",
       "venueUrl": "https://www.funhouselounge.com/calendar/",
       "imageUrl": ""
@@ -9099,6 +9712,66 @@
       "address": "2432 SE 11th Ave, Portland, OR 97214",
       "date": "2027-02-27",
       "time": "10:00 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Roast Battle Portland",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-17",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Roast Battle Portland",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-03",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Leave Your Troubles at the Door",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-04",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Die Hard streaming online",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-24",
+      "time": "",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Roast Battle Portland",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-10",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.funhouselounge.com/calendar/",
+      "imageUrl": ""
+    },
+    {
+      "title": "CLOSED",
+      "venue": "Funhouse Lounge",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "2432 SE 11th Ave, Portland, OR 97214",
+      "date": "2026-12-24",
+      "time": "12:00 AM",
       "venueUrl": "https://www.funhouselounge.com/calendar/",
       "imageUrl": ""
     },
@@ -9557,36 +10230,6 @@
       "venue": "The Waypost",
       "neighborhood": "Boise/Eliot",
       "address": "3120 N Williams Ave, Portland, OR 97227",
-      "date": "2026-12-06",
-      "time": "7:00 PM",
-      "venueUrl": "https://thewaypost.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Open Mic",
-      "venue": "The Waypost",
-      "neighborhood": "Boise/Eliot",
-      "address": "3120 N Williams Ave, Portland, OR 97227",
-      "date": "2027-01-03",
-      "time": "7:00 PM",
-      "venueUrl": "https://thewaypost.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Open Mic",
-      "venue": "The Waypost",
-      "neighborhood": "Boise/Eliot",
-      "address": "3120 N Williams Ave, Portland, OR 97227",
-      "date": "2027-02-07",
-      "time": "7:00 PM",
-      "venueUrl": "https://thewaypost.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Open Mic",
-      "venue": "The Waypost",
-      "neighborhood": "Boise/Eliot",
-      "address": "3120 N Williams Ave, Portland, OR 97227",
       "date": "2026-12-20",
       "time": "7:00 PM",
       "venueUrl": "https://thewaypost.com/",
@@ -9743,36 +10386,6 @@
       "imageUrl": ""
     },
     {
-      "title": "Classical Revolution - Classical Music Open Mic",
-      "venue": "The Waypost",
-      "neighborhood": "Boise/Eliot",
-      "address": "3120 N Williams Ave, Portland, OR 97227",
-      "date": "2026-12-13",
-      "time": "6:30 PM",
-      "venueUrl": "https://thewaypost.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Classical Revolution - Classical Music Open Mic",
-      "venue": "The Waypost",
-      "neighborhood": "Boise/Eliot",
-      "address": "3120 N Williams Ave, Portland, OR 97227",
-      "date": "2027-01-10",
-      "time": "6:30 PM",
-      "venueUrl": "https://thewaypost.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Classical Revolution - Classical Music Open Mic",
-      "venue": "The Waypost",
-      "neighborhood": "Boise/Eliot",
-      "address": "3120 N Williams Ave, Portland, OR 97227",
-      "date": "2027-02-14",
-      "time": "6:30 PM",
-      "venueUrl": "https://thewaypost.com/",
-      "imageUrl": ""
-    },
-    {
       "title": "Trivia",
       "venue": "The Waypost",
       "neighborhood": "Boise/Eliot",
@@ -9903,6 +10516,66 @@
       "imageUrl": ""
     },
     {
+      "title": "Classical Revolution - Classical Music Open Mic",
+      "venue": "The Waypost",
+      "neighborhood": "Boise/Eliot",
+      "address": "3120 N Williams Ave, Portland, OR 97227",
+      "date": "2026-12-13",
+      "time": "6:30 PM",
+      "venueUrl": "https://thewaypost.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Classical Revolution - Classical Music Open Mic",
+      "venue": "The Waypost",
+      "neighborhood": "Boise/Eliot",
+      "address": "3120 N Williams Ave, Portland, OR 97227",
+      "date": "2027-01-10",
+      "time": "6:30 PM",
+      "venueUrl": "https://thewaypost.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Classical Revolution - Classical Music Open Mic",
+      "venue": "The Waypost",
+      "neighborhood": "Boise/Eliot",
+      "address": "3120 N Williams Ave, Portland, OR 97227",
+      "date": "2027-02-14",
+      "time": "6:30 PM",
+      "venueUrl": "https://thewaypost.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Open Mic",
+      "venue": "The Waypost",
+      "neighborhood": "Boise/Eliot",
+      "address": "3120 N Williams Ave, Portland, OR 97227",
+      "date": "2026-12-06",
+      "time": "7:00 PM",
+      "venueUrl": "https://thewaypost.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Open Mic",
+      "venue": "The Waypost",
+      "neighborhood": "Boise/Eliot",
+      "address": "3120 N Williams Ave, Portland, OR 97227",
+      "date": "2027-01-03",
+      "time": "7:00 PM",
+      "venueUrl": "https://thewaypost.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Open Mic",
+      "venue": "The Waypost",
+      "neighborhood": "Boise/Eliot",
+      "address": "3120 N Williams Ave, Portland, OR 97227",
+      "date": "2027-02-07",
+      "time": "7:00 PM",
+      "venueUrl": "https://thewaypost.com/",
+      "imageUrl": ""
+    },
+    {
       "title": "SlimJims Band",
       "venue": "Vancouver Elks Lodge",
       "neighborhood": "Vancouver, WA",
@@ -9913,6 +10586,17 @@
       "imageUrl": "https://elks823.org/wp-content/uploads/2026/06/Wednesdays.webp",
       "age": "",
       "price": "$6"
+    },
+    {
+      "title": "Elk Town Music",
+      "venue": "Vancouver Elks Lodge",
+      "neighborhood": "Vancouver, WA",
+      "address": "11605 SE McGillivray Blvd, Vancouver, WA 98683",
+      "date": "2026-12-04",
+      "time": "7:00 PM",
+      "venueUrl": "https://elks823.org/event/elk-town-music-7pm-2/2026-12-04/",
+      "imageUrl": "https://elks823.org/wp-content/uploads/2025/11/Elk-Town-Music-FB-post-1.png",
+      "age": ""
     },
     {
       "title": "Taska Party Band",
@@ -9939,14 +10623,14 @@
       "price": "$6"
     },
     {
-      "title": "Officer Steak Night, 5PM, with Live Music by TBD",
+      "title": "Officer Steak Night, 5PM, with Live Music by Steelhead",
       "venue": "Vancouver Elks Lodge",
       "neighborhood": "Vancouver, WA",
       "address": "11605 SE McGillivray Blvd, Vancouver, WA 98683",
       "date": "2026-12-18",
       "time": "5:00 PM",
       "venueUrl": "https://elks823.org/event/officer-steak-night-5pm-with-live-music-by-northerland-2026-11-20-2026-12-18/",
-      "imageUrl": "https://elks823.org/wp-content/uploads/2022/11/Steak_night.jpeg",
+      "imageUrl": "https://elks823.org/wp-content/uploads/2026/08/12-18_SteakNight.webp",
       "age": "",
       "price": "$27"
     },
@@ -9958,18 +10642,6 @@
       "date": "2026-12-23",
       "time": "7:00 PM",
       "venueUrl": "https://elks823.org/event/taska-party-band-7pm/2026-12-23/",
-      "imageUrl": "https://elks823.org/wp-content/uploads/2026/06/Wednesdays.webp",
-      "age": "",
-      "price": "$6"
-    },
-    {
-      "title": "SlimJims Band",
-      "venue": "Vancouver Elks Lodge",
-      "neighborhood": "Vancouver, WA",
-      "address": "11605 SE McGillivray Blvd, Vancouver, WA 98683",
-      "date": "2026-12-30",
-      "time": "7:00 PM",
-      "venueUrl": "https://elks823.org/event/slimjims-band-7pm/2026-12-30/",
       "imageUrl": "https://elks823.org/wp-content/uploads/2026/06/Wednesdays.webp",
       "age": "",
       "price": "$6"
@@ -12031,142 +12703,32 @@
       "imageUrl": ""
     },
     {
-      "title": "Probably Fine",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-14",
-      "time": "8:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Greg Ruckus Tour",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-17",
-      "time": "",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "El Sobrante & The Remainders",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-27",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "El Sobrante & The Remainders",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-31",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "El Sobrante & The Remainders",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-28",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Heather Christie & The Starlettes",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-11",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Limited Hours",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-24",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Blue Jay Blue + Steve Wilkinson",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-07",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Six Sundays + TBA",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-19",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Funkanalia Residency",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-02",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Which Dave",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-18",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Party Portal Shaqtime",
+      "title": "Paul Brainard",
       "venue": "Starday Tavern",
       "neighborhood": "Brentwood-Darlington",
       "address": "6517 SE Foster Rd, Portland, OR 97206",
       "date": "2026-12-08",
-      "time": "10:00 PM",
+      "time": "7:00 PM",
       "venueUrl": "https://www.stardaytavern.com/",
       "imageUrl": ""
     },
     {
-      "title": "Party Portal Shaqtime",
+      "title": "Paul Brainard",
       "venue": "Starday Tavern",
       "neighborhood": "Brentwood-Darlington",
       "address": "6517 SE Foster Rd, Portland, OR 97206",
       "date": "2027-01-12",
-      "time": "10:00 PM",
+      "time": "7:00 PM",
       "venueUrl": "https://www.stardaytavern.com/",
       "imageUrl": ""
     },
     {
-      "title": "Party Portal Shaqtime",
+      "title": "Paul Brainard",
       "venue": "Starday Tavern",
       "neighborhood": "Brentwood-Darlington",
       "address": "6517 SE Foster Rd, Portland, OR 97206",
       "date": "2027-02-09",
-      "time": "10:00 PM",
+      "time": "7:00 PM",
       "venueUrl": "https://www.stardaytavern.com/",
       "imageUrl": ""
     },
@@ -12201,152 +12763,12 @@
       "imageUrl": ""
     },
     {
-      "title": "Special Guest By Flowtenders",
+      "title": "Happy HoliGays! 2 Day Fest",
       "venue": "Starday Tavern",
       "neighborhood": "Brentwood-Darlington",
       "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-01",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Party Portal Shaqtime",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-15",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Party Portal Shaqtime",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-19",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Party Portal Shaqtime",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-16",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Night Swimming + Superocean (EP Release) + Zwongr",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-05",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Dream Battalion + TBA",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-08",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Ringer & The Bells SHAQ TIME",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-01",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Tokamak + Boy Dinner + Comp 13",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-18",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Jason Tate & The Surly Uncles",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-12",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "American Crows + Gleneden + TBA",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-16",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Deer Lodge",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-28",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Deer Lodge",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-25",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Cobras/Bad Move/Steak Knife!",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-09",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Graces Basement",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-23",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "The Flowtenders Power Friday",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-01",
-      "time": "8:00 PM",
+      "date": "2026-12-12",
+      "time": "",
       "venueUrl": "https://www.stardaytavern.com/",
       "imageUrl": ""
     },
@@ -12361,22 +12783,22 @@
       "imageUrl": ""
     },
     {
-      "title": "The Skrimps",
+      "title": "Probably Fine",
       "venue": "Starday Tavern",
       "neighborhood": "Brentwood-Darlington",
       "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-23",
-      "time": "8:00 PM",
+      "date": "2027-01-14",
+      "time": "8:30 PM",
       "venueUrl": "https://www.stardaytavern.com/",
       "imageUrl": ""
     },
     {
-      "title": "Lost OX + Dead Bath & Beyond",
+      "title": "Blue Jay Blue + Steve Wilkinson",
       "venue": "Starday Tavern",
       "neighborhood": "Brentwood-Darlington",
       "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-27",
-      "time": "8:00 PM",
+      "date": "2027-01-07",
+      "time": "5:30 PM",
       "venueUrl": "https://www.stardaytavern.com/",
       "imageUrl": ""
     },
@@ -12407,526 +12829,6 @@
       "address": "6517 SE Foster Rd, Portland, OR 97206",
       "date": "2027-02-23",
       "time": "10:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "2nd Base",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-29",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Sang Bleu + TBA",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-06",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Twisted Blue + Izy Cactus",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-04",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Happy HoliGays! 2 Day Fest",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-12",
-      "time": "",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Kai Sage + TBD",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-11",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Molly Bang",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-13",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Aidan Fritchman + Grace Jaymo",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-05",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Claes Almroth Trio",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-10",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Claes Almroth Trio",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-14",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Claes Almroth Trio",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-11",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Thee Honeybuds",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-10",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Jim Swayzee + TBD",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-21",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Tyler Bird + Noah Band",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-30",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Paul Brainard",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-08",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Paul Brainard",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-12",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Paul Brainard",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-09",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "The Last Argonauts + TBD + TBD",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-19",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Vanessa Velelka Residency",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-09",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Vanessa Velelka Residency",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-13",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Vanessa Velelka Residency",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-10",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Birthday show for Violet Discord",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-11",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Sam Henson Holiday Happy Hour",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-04",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Noah Powell & The Fantastic Happy Hour Band",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-23",
-      "time": "6:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Noah Powell & The Fantastic Happy Hour Band",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-27",
-      "time": "6:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Noah Powell & The Fantastic Happy Hour Band",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-24",
-      "time": "6:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Gnosis",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-16",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Gnosis",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-20",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Gnosis",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-17",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Heather Christie & The Starlettes",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-22",
-      "time": "6:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Heather Christie & The Starlettes",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-26",
-      "time": "6:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Stars of Cascadia + Desert Shame",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-05",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Moon Music",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-21",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Country Side Ride",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-26",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Blue Flags Black Grass + Dumpster Joe & The Boys",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-03",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Blue Flags Black Grass + Dumpster Joe & The Boys",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-07",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Blue Flags Black Grass + Dumpster Joe & The Boys",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-04",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "NYE w/ Velvet Underground + Drive By Truckers + Ya Ya Ya's + Crazy Horse + CCR +",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-31",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Probably Fine",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-18",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "CLOSED FOR REPAIR",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-17",
-      "time": "",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Emo Night w Reggie",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-30",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Emo Night w Reggie",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-27",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Emo Night w Reggie",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-24",
-      "time": "10:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Lumber Jack + Wood Butcher",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-20",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Heather Christie & The Starlettes",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-08",
-      "time": "6:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Heather Christie & The Starlettes",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-12",
-      "time": "6:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Gnosis Drum & Bass",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-02",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Gnosis Drum & Bass",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-06",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Gnosis Drum & Bass",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-02-03",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Sure Band + One Real Peach + TBA",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2027-01-15",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Ringer & The Bells",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-26",
-      "time": "8:00 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "Elvis' Christmas Eve Special!",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-24",
-      "time": "5:30 PM",
-      "venueUrl": "https://www.stardaytavern.com/",
-      "imageUrl": ""
-    },
-    {
-      "title": "CLOSED FOR CHRISTMAS",
-      "venue": "Starday Tavern",
-      "neighborhood": "Brentwood-Darlington",
-      "address": "6517 SE Foster Rd, Portland, OR 97206",
-      "date": "2026-12-25",
-      "time": "",
       "venueUrl": "https://www.stardaytavern.com/",
       "imageUrl": ""
     },
@@ -13057,6 +12959,776 @@
       "address": "6517 SE Foster Rd, Portland, OR 97206",
       "date": "2027-02-22",
       "time": "6:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Funkanalia Residency",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-02",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Twisted Blue + Izy Cactus",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-04",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Gnosis Drum & Bass",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-02",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Gnosis Drum & Bass",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-06",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Gnosis Drum & Bass",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-03",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "NYE w/ Velvet Underground + Drive By Truckers + Ya Ya Ya's + Crazy Horse + CCR +",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-31",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Elvis' Christmas Eve Special!",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-24",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Jason Tate & The Surly Uncles",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-12",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Thee Honeybuds",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-10",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Graces Basement",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-23",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Night Swimming + Superocean (EP Release) + Zwongr",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-05",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Tokamak + Boy Dinner + Comp 13",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-18",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Greg Ruckus Tour",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-17",
+      "time": "",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Tyler Bird + Noah Band",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-30",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Gnosis",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-16",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Gnosis",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-20",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Gnosis",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-17",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Birthday show for Violet Discord",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-11",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "American Crows + Gleneden + TBA",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-16",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "CLOSED FOR CHRISTMAS",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-25",
+      "time": "",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Limited Hours",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-24",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Noah Powell & The Fantastic Happy Hour Band",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-23",
+      "time": "6:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Noah Powell & The Fantastic Happy Hour Band",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-27",
+      "time": "6:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Noah Powell & The Fantastic Happy Hour Band",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-24",
+      "time": "6:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Jim Swayzee + TBD",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-21",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "CLOSED FOR REPAIR",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-17",
+      "time": "",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Heather Christie & The Starlettes",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-22",
+      "time": "6:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Heather Christie & The Starlettes",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-26",
+      "time": "6:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Country Side Ride",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-26",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "The Flowtenders Power Friday",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-01",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Sure Band + One Real Peach + TBA",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-15",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Which Dave",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-18",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "The Skrimps",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-23",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Stars of Cascadia + Desert Shame",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-05",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Vanessa Velelka Residency",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-09",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Vanessa Velelka Residency",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-13",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Vanessa Velelka Residency",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-10",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Sang Bleu + TBA",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-06",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Heather Christie & The Starlettes",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-11",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Ringer & The Bells",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-26",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Emo Night w Reggie",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-30",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Emo Night w Reggie",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-27",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Emo Night w Reggie",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-24",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Sam Henson Holiday Happy Hour",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-04",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Moon Music",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-21",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Heather Christie & The Starlettes",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-08",
+      "time": "6:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Heather Christie & The Starlettes",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-12",
+      "time": "6:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Party Portal Shaqtime",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-15",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Party Portal Shaqtime",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-19",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Party Portal Shaqtime",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-16",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Kai Sage + TBD",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-11",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "2nd Base",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-29",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Blue Flags Black Grass + Dumpster Joe & The Boys",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-03",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Blue Flags Black Grass + Dumpster Joe & The Boys",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-07",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Blue Flags Black Grass + Dumpster Joe & The Boys",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-04",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Probably Fine",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-18",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Lost OX + Dead Bath & Beyond",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-27",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Lumber Jack + Wood Butcher",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-20",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "The Last Argonauts + TBD + TBD",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-19",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Cobras/Bad Move/Steak Knife!",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-09",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Special Guest By Flowtenders",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-01",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Dream Battalion + TBA",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-08",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Six Sundays + TBA",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-19",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Molly Bang",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-13",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Party Portal Shaqtime",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-08",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Party Portal Shaqtime",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-12",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Party Portal Shaqtime",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-09",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Aidan Fritchman + Grace Jaymo",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-05",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "El Sobrante & The Remainders",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-27",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "El Sobrante & The Remainders",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-31",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "El Sobrante & The Remainders",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-28",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Ringer & The Bells SHAQ TIME",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-01",
+      "time": "10:00 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Claes Almroth Trio",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2026-12-10",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Claes Almroth Trio",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-14",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Claes Almroth Trio",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-11",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Deer Lodge",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-01-28",
+      "time": "5:30 PM",
+      "venueUrl": "https://www.stardaytavern.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Deer Lodge",
+      "venue": "Starday Tavern",
+      "neighborhood": "Brentwood-Darlington",
+      "address": "6517 SE Foster Rd, Portland, OR 97206",
+      "date": "2027-02-25",
+      "time": "5:30 PM",
       "venueUrl": "https://www.stardaytavern.com/",
       "imageUrl": ""
     },
@@ -15152,28 +15824,6 @@
       "age": "all-ages"
     },
     {
-      "title": "Bottleneck Blues Band",
-      "venue": "Kennedy School",
-      "neighborhood": "Concordia",
-      "address": "5736 NE 33rd Ave, Portland, OR 97211",
-      "date": "2026-12-27",
-      "time": "6:00 PM",
-      "venueUrl": "https://www.mcmenamins.com/events/280412-bottleneck-blues-band",
-      "imageUrl": "https://cdn.mcmenamins.com/system/uploads/MadborgAssets/_v/BottleneckBlues26.jpg/gallery_preview.jpg",
-      "age": "all-ages"
-    },
-    {
-      "title": "Eel Sallad",
-      "venue": "Kennedy School",
-      "neighborhood": "Concordia",
-      "address": "5736 NE 33rd Ave, Portland, OR 97211",
-      "date": "2026-12-28",
-      "time": "6:00 PM",
-      "venueUrl": "https://www.mcmenamins.com/events/280413-eel-sallad",
-      "imageUrl": "https://cdn.mcmenamins.com/system/uploads/MadborgAssets/_v/eel-sallad-photo-update.jpg/gallery_preview.jpg",
-      "age": "all-ages"
-    },
-    {
       "title": "Tony Smiley",
       "venue": "Kennedy School",
       "neighborhood": "Concordia",
@@ -15746,6 +16396,16 @@
       "imageUrl": "https://cdn.prod.website-files.com/61e6fdab63acd785c481dbcf/69c2b770e82de3ced63fb82b_5ae554f3-56c1-480a-aadd-37ff9bc063f0.webp"
     },
     {
+      "title": "SADISTIC INTENT",
+      "venue": "NOVA PDX",
+      "neighborhood": "Buckman",
+      "address": "722 E Burnside St, Portland, OR 97214",
+      "date": "2027-01-22",
+      "time": "",
+      "venueUrl": "https://tixr.com/e/216805",
+      "imageUrl": "https://cdn.prod.website-files.com/61e6fdab63acd785c481dbcf/6b0dfcbded4117d9ac8fc713_c68b6dda-d8ff-442c-8c27-6ed6843148d5.webp"
+    },
+    {
       "title": "Wicked Wednesday w/ DJ Barbie Saint & DJ Speedo",
       "venue": "Twilight Cafe & Bar",
       "neighborhood": "Hosford-Abernethy",
@@ -15794,6 +16454,16 @@
       "time": "",
       "venueUrl": "https://twilightcafeandbar.com/event/469350/Twilight-Open-Mic-Comedy-Night-Hosted-by-Jess-Bushnell",
       "imageUrl": "https://cloudinary-a.akamaihd.net/holdmyticket/image/upload/w_600/uploads/flyers2/oitz0n1tqfxr2taattg8"
+    },
+    {
+      "title": "Makers Market & Vegan Wing Challenge",
+      "venue": "Twilight Cafe & Bar",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "1420 SE Powell Blvd",
+      "date": "2026-12-09",
+      "time": "",
+      "venueUrl": "https://twilightcafeandbar.com/event/469469/Makers-Market-Vegan-Wing-Challenge",
+      "imageUrl": "https://cloudinary-a.akamaihd.net/holdmyticket/image/upload/w_600/uploads/flyers2/ma1zfgi5kcofdx4tf7dp"
     },
     {
       "title": "Ignite w/ Year of the Cobra, Berzerk, Witness The End",
@@ -15854,6 +16524,16 @@
       "time": "",
       "venueUrl": "https://twilightcafeandbar.com/event/469098/Simple-Shapes-w-Blister-Slender-Gems-Mr-Boy",
       "imageUrl": "https://cloudinary-a.akamaihd.net/holdmyticket/image/upload/w_600/uploads/flyers2/d2wmgaqf0g4oe0e8csub"
+    },
+    {
+      "title": "Understatement of the Year (Pop-Punk Covers)-A NYE Pop-Punk Dance Party!",
+      "venue": "Twilight Cafe & Bar",
+      "neighborhood": "Hosford-Abernethy",
+      "address": "1420 SE Powell Blvd",
+      "date": "2026-12-31",
+      "time": "",
+      "venueUrl": "https://twilightcafeandbar.com/event/469468/Understatement-of-the-Year-Pop-Punk-Covers-A-NYE-Pop-Punk-Dance-Party",
+      "imageUrl": "https://cloudinary-a.akamaihd.net/holdmyticket/image/upload/w_600/uploads/flyers2/duo3j1yl4ayqflauhg2o"
     },
     {
       "title": "Witch, Please! \"Sparkle Motion\"-Your Monthly Magical Queer Dance Party w/ Dj Blanche Deverheaux",
@@ -17257,114 +17937,14 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/54109e68e4b06b163549a8dc/1795545302190-9R9VLELIQKDGM40HERBH/Image-1+3.jpg"
     },
     {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
+      "title": "Aloha To NoHo's",
       "venue": "Tomorrow's Verse",
       "neighborhood": "Beaumont-Wilshire",
       "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-27",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2026-12-27-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
-    },
-    {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-17",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-01-17-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
-    },
-    {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-10",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-01-10-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
-    },
-    {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-24",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-01-24-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
-    },
-    {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-28",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-02-28-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
-    },
-    {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-21",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-02-21-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
-    },
-    {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-07",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-02-07-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
-    },
-    {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-14",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-02-14-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
-    },
-    {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-31",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-01-31-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
-    },
-    {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-03",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2027-01-03-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
-    },
-    {
-      "title": "TV Unplugged - A Weekly Acoustic Jam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-20",
-      "time": "5:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/tv-unplugged-a-weekly-acoustic-jam-2026-12-20-17-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_bb4a3b0318644f0caf7c9540a19a2f31~mv2.png"
+      "date": "2026-12-03",
+      "time": "3:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/aloha-to-nohos",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_f1182621a9474ae192858ea912d74f57~mv2.png"
     },
     {
       "title": "The Walkaways - Phish Covers Cover Band",
@@ -17375,6 +17955,66 @@
       "time": "8:00 PM",
       "venueUrl": "https://www.youenjoymybeer.com/event-details/the-walkaways-phish-covers-cover-band-1",
       "imageUrl": "https://static.wixstatic.com/media/b929c6_c52f9f98fdd5437eae0483520910c2aa~mv2.jpg"
+    },
+    {
+      "title": "Patriots vs. Bills",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-06",
+      "time": "1:25 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/patriots-vs-bills",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_6180fa7bca4b4a858918fa1484d82328~mv2.png"
+    },
+    {
+      "title": "Shuffle Dating (Men and Women ages 40-55",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-06",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/shuffle-dating-men-and-women-ages-40-55",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_60da3b59b28e4b1e907bd485a33f2763~mv2.png"
+    },
+    {
+      "title": "Patriots vs. Vikings - Thursday Night Football",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-10",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/patriots-vs-vikings-thursday-night-football",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_c68e600a0e994dd094cb09758ef76666~mv2.png"
+    },
+    {
+      "title": "DJ Trivial Pursuit - AKA Trivia With Sam",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-12",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/dj-trivial-pursuit-aka-trivia-with-sam",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_2751a7926e534a789ed8fb60604c234f~mv2.png"
+    },
+    {
+      "title": "White Elephant Gift Exchange",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-13",
+      "time": "5:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/white-elephant-gift-exchange-1",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_3fcabc3fd05c40c695c6d99c204a4771~mv2.png"
+    },
+    {
+      "title": "Bobby Vega",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2026-12-17",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/bobby-vega-1",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_45badc7e10d94bc1a1dd32e822ffcfbe~mv2.png"
     },
     {
       "title": "Sea Shanty Sing Along",
@@ -17391,540 +18031,10 @@
       "venue": "Tomorrow's Verse",
       "neighborhood": "Beaumont-Wilshire",
       "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-25",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/sea-shanty-sing-along-2027-02-25-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_5c9ff91330da453088668909b68b0566~mv2.png"
-    },
-    {
-      "title": "Sea Shanty Sing Along",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
       "date": "2027-01-28",
       "time": "7:00 PM",
       "venueUrl": "https://www.youenjoymybeer.com/event-details/sea-shanty-sing-along-2027-01-28-19-00-1",
       "imageUrl": "https://static.wixstatic.com/media/b929c6_5c9ff91330da453088668909b68b0566~mv2.png"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-09",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-01-09-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-16",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-01-16-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-30",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-01-30-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-19",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2026-12-19-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-27",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-02-27-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-02",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-01-02-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-20",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-02-20-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-26",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2026-12-26-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-23",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-01-23-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-06",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-02-06-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-05",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2026-12-05-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-13",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2027-02-13-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Beaumont Cribbage Club",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-12",
-      "time": "2:30 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/beaumont-cribbage-club-2026-12-12-14-30",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_61b342ed65d8474aaff0dbebd59610f9~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-26",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-02-26-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-19",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-02-19-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-12",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-02-12-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-05",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-02-05-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-29",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-01-29-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-22",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-01-22-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-15",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-01-15-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-08",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-01-08-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-01",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2027-01-01-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-25",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2026-12-25-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-18",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2026-12-18-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-11",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2026-12-11-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Friday Night Trivia With Sam",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-04",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/friday-night-trivia-with-sam-2026-12-04-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_596481dea8154e848067bff2e90f0395~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-24",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-02-24-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-17",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-02-17-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-10",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-02-10-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-03",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-02-03-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-27",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-01-27-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-20",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-01-20-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-13",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-01-13-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-06",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2027-01-06-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-30",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2026-12-30-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-23",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2026-12-23-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-16",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2026-12-16-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-09",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2026-12-09-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Music Bingo",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-02",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/music-bingo-2026-12-02-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_02326cac9298452694f099a2e86984fc~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-23",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-02-23-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-16",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-02-16-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-09",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-02-09-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-02-02",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-02-02-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-26",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-01-26-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-19",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-01-19-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-12",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-01-12-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2027-01-05",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2027-01-05-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-29",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2026-12-29-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-22",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2026-12-22-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-15",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2026-12-15-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-08",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2026-12-08-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
-    },
-    {
-      "title": "Bluegrass & Brews",
-      "venue": "Tomorrow's Verse",
-      "neighborhood": "Beaumont-Wilshire",
-      "address": "4605 NE Fremont St, Portland, OR 97213",
-      "date": "2026-12-01",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.youenjoymybeer.com/event-details/bluegrass-brews-2026-12-01-19-00",
-      "imageUrl": "https://static.wixstatic.com/media/b929c6_354c16e0ba0a4f23831316e607842590~mv2.jpg"
     },
     {
       "title": "Classic Simpsons Trivia",
@@ -17935,6 +18045,16 @@
       "time": "7:00 PM",
       "venueUrl": "https://www.youenjoymybeer.com/event-details/classic-simpsons-trivia-2027-02-11-19-00",
       "imageUrl": "https://static.wixstatic.com/media/b929c6_12e5902c707045658c971a5ed4a39f97~mv2.jpg"
+    },
+    {
+      "title": "Sea Shanty Sing Along",
+      "venue": "Tomorrow's Verse",
+      "neighborhood": "Beaumont-Wilshire",
+      "address": "4605 NE Fremont St, Portland, OR 97213",
+      "date": "2027-02-25",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.youenjoymybeer.com/event-details/sea-shanty-sing-along-2027-02-25-19-00",
+      "imageUrl": "https://static.wixstatic.com/media/b929c6_5c9ff91330da453088668909b68b0566~mv2.png"
     },
     {
       "title": "FREE! Portland Trail Blazers vs Salt Lake City Jazz",
@@ -18117,6 +18237,16 @@
       "imageUrl": "https://1v09t9hszk.ucarecd.net/e16ae348-9407-4f23-929d-0a9d54d4cab4/"
     },
     {
+      "title": "Ben Parket Campfire Sessions",
+      "venue": "Trout Lake Hall",
+      "neighborhood": "Trout Lake, WA",
+      "address": "15 Guler Rd, Trout Lake, WA 98650",
+      "date": "2027-01-28",
+      "time": "6:00 PM",
+      "venueUrl": "https://www.troutlakehall.com/",
+      "imageUrl": "https://1v09t9hszk.ucarecd.net/892bf214-058f-4ca1-8212-ed8f37df20e2/-/crop/1320x659/0,839/-/preview/"
+    },
+    {
       "title": "Dolly & Friends with Honey Jays",
       "venue": "Trout Lake Hall",
       "neighborhood": "Trout Lake, WA",
@@ -18135,6 +18265,26 @@
       "time": "6:00 PM",
       "venueUrl": "https://www.troutlakehall.com/",
       "imageUrl": "https://1v09t9hszk.ucarecd.net/9e4364e4-d44f-47fb-9f0c-c9bdcf949967/"
+    },
+    {
+      "title": "Announcing Wednesday December 2nd at 10am!",
+      "venue": "Trout Lake Hall",
+      "neighborhood": "Trout Lake, WA",
+      "address": "15 Guler Rd, Trout Lake, WA 98650",
+      "date": "2027-02-26",
+      "time": "6:00 PM",
+      "venueUrl": "https://www.troutlakehall.com/",
+      "imageUrl": ""
+    },
+    {
+      "title": "Announcing Wednesday December 2 at 10am!",
+      "venue": "Trout Lake Hall",
+      "neighborhood": "Trout Lake, WA",
+      "address": "15 Guler Rd, Trout Lake, WA 98650",
+      "date": "2027-02-27",
+      "time": "6:00 PM",
+      "venueUrl": "https://www.troutlakehall.com/",
+      "imageUrl": ""
     },
     {
       "title": "Gorge Speakeasy: Storytelling Event",
@@ -18868,7 +19018,7 @@
       "time": "9:00 PM",
       "venueUrl": "https://laurelthirst.com/events/jeremy-james-meyer-adria-sharkey-friends/",
       "imageUrl": "https://laurelthirst.com/wp-content/uploads/2026/11/Thirst_dec28_v3-819x1024.jpg",
-      "price": "Free"
+      "price": "$10"
     },
     {
       "title": "The Walkaways [extended]",
@@ -18890,6 +19040,17 @@
       "time": "6:00 PM",
       "venueUrl": "https://laurelthirst.com/events/rhapsody-in-red-26/var/ri-2.l-L1",
       "imageUrl": "https://laurelthirst.com/wp-content/uploads/2025/12/IMG_9264.jpeg",
+      "price": "Free"
+    },
+    {
+      "title": "STRAGGLERS' JAM New Year's Eve Party",
+      "venue": "Laurelthirst Public House",
+      "neighborhood": "Kerns",
+      "address": "2958 NE Glisan St",
+      "date": "2026-12-31",
+      "time": "9:00 PM",
+      "venueUrl": "https://laurelthirst.com/events/stragglers-jam-new-years-eve-party-5/",
+      "imageUrl": "https://laurelthirst.com/wp-content/uploads/2026/11/CrowdFromStageLT-1024x768.jpg",
       "price": "Free"
     },
     {
@@ -19683,6 +19844,17 @@
       "age": "21+"
     },
     {
+      "title": "Honeybear",
+      "venue": "The Get Down",
+      "neighborhood": "Central Eastside",
+      "address": "615 SE Alder St",
+      "date": "2027-02-03",
+      "time": "8:00 PM",
+      "venueUrl": "https://www.tixr.com/groups/thegetdownpdx/events/honeybear-216223",
+      "imageUrl": "https://static.tixr.com/static/images/external/img/fe5aa20a-b69c-4332-87f8-b1c465dc1996.jpg",
+      "price": "$20"
+    },
+    {
       "title": "D A N N Y",
       "venue": "The Get Down",
       "neighborhood": "Central Eastside",
@@ -19769,17 +19941,6 @@
       "venueUrl": "https://www.tixr.com/groups/thegetdownpdx/events/come-back-to-earth-mac-miller-live-band-tribute-211846",
       "imageUrl": "https://static.tixr.com/static/images/external/img/8622d9a8-10c6-457e-b158-c4d2a47770c8.jpg",
       "price": "$23"
-    },
-    {
-      "title": "1788-L",
-      "venue": "The Get Down",
-      "neighborhood": "Central Eastside",
-      "address": "615 SE Alder St",
-      "date": "2026-12-02",
-      "time": "9:00 PM",
-      "venueUrl": "https://www.tixr.com/groups/thegetdownpdx/events/1788-l-209111",
-      "imageUrl": "https://static.tixr.com/static/images/external/img/bbf3a42c-af9d-4d6a-b3ee-e947236805ce.jpg",
-      "price": "$20"
     },
     {
       "title": "The Motet: New Year's Eve",
@@ -21239,10 +21400,10 @@
       "neighborhood": "Old Town/Chinatown",
       "address": "13 NW 6th Ave",
       "date": "2026-12-06",
-      "time": "9:00 PM",
+      "time": "10:00 PM",
       "venueUrl": "https://www.startheaterportland.com/tm-event/church-of-hive-14/",
       "ticketUrl": "https://www.ticketweb.com/event/church-of-hive-star-theater-tickets/14971603",
-      "imageUrl": "https://i.ticketweb.com/i/00/13/57/71/13_Original.jpg?v=5"
+      "imageUrl": "https://i.ticketweb.com/i/00/13/67/54/73_Original.jpg?v=2"
     },
     {
       "title": "MISSIO: Love & Heartbreak Tour with Ryan Oakes & Wrung",
@@ -23158,7 +23319,7 @@
       "age": "all-ages"
     },
     {
-      "title": "Dogs in a Pile",
+      "title": "Dogs in a Pile (w/ Bodhi Mojo)",
       "venue": "Revolution Hall",
       "neighborhood": "Buckman",
       "address": "1300 SE Stark St",
@@ -23606,6 +23767,18 @@
       "venueUrl": "https://www.holocene.org/events/2027-01-03-the-hugs-brites-tradie",
       "ticketUrl": "https://www.etix.com/ticket/p/57344181/the-hugs-brites-tradie-21-portland-holocene?partner_id=100",
       "imageUrl": "https://cdn.etix.com/etix/performance-image/performance_image_1200w/d52bd981089e1451694b0302b15e00d0.jpg",
+      "age": "21+"
+    },
+    {
+      "title": "Party Girl: A Night of Party Girl Anthems",
+      "venue": "Holocene",
+      "neighborhood": "Central Eastside",
+      "address": "1001 SE Morrison St",
+      "date": "2027-01-08",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.holocene.org/events/2027-01-08-party-girl-a-night-of-party-girl-anthems",
+      "ticketUrl": "https://www.etix.com/ticket/p/60571175/party-girl-a-night-of-party-girl-anthems-21-portland-holocene?partner_id=100",
+      "imageUrl": "https://cdn.etix.com/etix/performance-image/performance_image_1200w/0f46ce9e171ece1917ff0e3f27a00fcd.jpg",
       "age": "21+"
     },
     {
@@ -24637,7 +24810,7 @@
       "imageUrl": "https://cdn.etix.com/etix/performance-image/performance_image_1200w/3e19980f27641ba8952e622e6a63e03b.jpg"
     },
     {
-      "title": "Frankie and the Witch Fingers + Gibby Haynes: Butthole Surfer Mania (w/ Spoon Bender, Jonny's Day Out)",
+      "title": "Frankie and the Witch Fingers + Gibby Haynes: Butthole Surfer Mania (w/ Spoon Benders, Jonny's Day Out)",
       "venue": "Roseland Theater",
       "neighborhood": "Old Town/Chinatown",
       "address": "8 NW 6th Ave",
@@ -24656,7 +24829,8 @@
       "time": "8:00 PM",
       "venueUrl": "https://www.etix.com/ticket/p/71988781/frost-children-portland-roseland-theater?partner_id=100",
       "imageUrl": "https://roselandpdx.com/wp-content/uploads/2026/09/frost-children.jpeg",
-      "age": "all-ages"
+      "age": "all-ages",
+      "soldOut": true
     },
     {
       "title": "Rumble At The Roseland #136",
@@ -24792,7 +24966,7 @@
       "age": "21+"
     },
     {
-      "title": "MATT HANSEN – THE ORCHID TOUR",
+      "title": "MATT HANSEN – THE ORCHID TOUR (w/ Ben Kessler)",
       "venue": "Hawthorne Theatre",
       "neighborhood": "Mt Tabor/Hawthorne",
       "address": "1507 SE 39th Ave",
@@ -24814,7 +24988,7 @@
       "age": "all-ages"
     },
     {
-      "title": "Unkle",
+      "title": "Unkle (w/ Small Skies)",
       "venue": "Hawthorne Theatre",
       "neighborhood": "Mt Tabor/Hawthorne",
       "address": "1507 SE 39th Ave",
@@ -25127,139 +25301,12 @@
       "imageUrl": ""
     },
     {
-      "title": "Marcelo Guitron",
+      "title": "Mike Coykendall and Janis Carper",
       "venue": "Switchback Saloon",
       "neighborhood": "Richmond",
       "address": "4847 SE Division St",
-      "date": "2027-01-28",
-      "time": "7:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": "",
-      "age": "21+",
-      "price": "Free",
-      "about": "Marcelo Guitron and Todd Wason from Family Mystic with 2 sets of live duo music"
-    },
-    {
-      "title": "Benjamin Lesniewski",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2026-12-12",
-      "time": "8:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": "",
-      "age": "21+",
-      "price": "Free",
-      "about": "Benjamin Lesniewski from Phantom Canyon in an American Primitive/Ambient Folk performance to open out the night"
-    },
-    {
-      "title": "Marcelo Guitron",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2026-12-06",
-      "time": "7:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": "https://drive.google.com/thumbnail?id=1406GOH5AluK-gO7b4m80RMAfdDYFIgQb&sz=w1000",
-      "age": "21+",
-      "price": "Free",
-      "about": "Marcelo Guitron and Todd Wason from Family Mystic with 2 sets of live duo music"
-    },
-    {
-      "title": "Supernatural Beavers",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2026-12-19",
-      "time": "9:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": ""
-    },
-    {
-      "title": "Joseph Konty Band",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2027-02-13",
-      "time": "8:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": ""
-    },
-    {
-      "title": "Marcelo Guitron",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2026-12-17",
-      "time": "7:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": "",
-      "age": "21+",
-      "price": "Free",
-      "about": "Marcelo Guitron and Todd Wason from Family Mystic with 2 sets of live duo music"
-    },
-    {
-      "title": "Vardaman Ensemble",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2026-12-12",
-      "time": "10:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": "",
-      "age": "21+",
-      "price": "Free"
-    },
-    {
-      "title": "Taylor Kingman",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2026-12-26",
-      "time": "10:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": ""
-    },
-    {
-      "title": "Eli Cherry & Wolfchild",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2026-12-02",
-      "time": "8:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": "",
-      "age": "21+",
-      "price": "Free",
-      "about": "Hypnotic and Cinematic Folk"
-    },
-    {
-      "title": "Thaddeus McCrory",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2026-12-04",
+      "date": "2027-01-02",
       "time": "6:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": ""
-    },
-    {
-      "title": "Courage Country Christmas",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2026-12-19",
-      "time": "6:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": "https://drive.google.com/thumbnail?id=1ATNLqLgD-njYaqyHBrMDsoB3kSjshvrz&sz=w1000"
-    },
-    {
-      "title": "Taylor Kingman",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2027-01-09",
-      "time": "10:00 PM",
       "venueUrl": "https://switchbacksaloon.com/schedule.html",
       "imageUrl": ""
     },
@@ -25277,16 +25324,37 @@
       "about": "Mars FM Flying Caravan"
     },
     {
-      "title": "The Modern Folk",
+      "title": "Marcelo Guitron",
       "venue": "Switchback Saloon",
       "neighborhood": "Richmond",
       "address": "4847 SE Division St",
-      "date": "2026-12-12",
-      "time": "9:00 PM",
+      "date": "2026-12-06",
+      "time": "8:00 PM",
       "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": "",
+      "imageUrl": "https://drive.google.com/thumbnail?id=1406GOH5AluK-gO7b4m80RMAfdDYFIgQb&sz=w1000",
       "age": "21+",
-      "price": "Free"
+      "price": "Free",
+      "about": "Marcelo Guitron and Todd Wason from Family Mystic with 2 sets of live duo music"
+    },
+    {
+      "title": "Courage Country Christmas",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2026-12-19",
+      "time": "6:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": "https://drive.google.com/thumbnail?id=1ATNLqLgD-njYaqyHBrMDsoB3kSjshvrz&sz=w1000"
+    },
+    {
+      "title": "Joseph Konty Band",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2027-01-23",
+      "time": "8:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": ""
     },
     {
       "title": "Gabrial Swenyn",
@@ -25303,7 +25371,27 @@
       "venue": "Switchback Saloon",
       "neighborhood": "Richmond",
       "address": "4847 SE Division St",
-      "date": "2027-01-23",
+      "date": "2027-02-13",
+      "time": "8:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": ""
+    },
+    {
+      "title": "Taylor Kingman",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2027-01-09",
+      "time": "10:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": ""
+    },
+    {
+      "title": "Taylor Kingman",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2027-01-16",
       "time": "8:00 PM",
       "venueUrl": "https://switchbacksaloon.com/schedule.html",
       "imageUrl": ""
@@ -25322,27 +25410,85 @@
       "about": "Dead music! Two sets starting at 8pm"
     },
     {
-      "title": "Mars FM",
+      "title": "Eli Cherry & Wolfchild",
       "venue": "Switchback Saloon",
       "neighborhood": "Richmond",
       "address": "4847 SE Division St",
-      "date": "2026-12-05",
-      "time": "7:30 PM",
+      "date": "2026-12-02",
+      "time": "8:00 PM",
       "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": "https://drive.google.com/thumbnail?id=14v_25CcoYr1q5THW-SlWINX65C5eetMT&sz=w1000",
+      "imageUrl": "",
       "age": "21+",
       "price": "Free",
-      "about": "Mars FM Flying Caravan"
+      "about": "Hypnotic and Cinematic Folk"
     },
     {
-      "title": "Secret Show",
+      "title": "Marcelo Guitron",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2027-01-28",
+      "time": "7:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": "",
+      "age": "21+",
+      "price": "Free",
+      "about": "Marcelo Guitron and Todd Wason from Family Mystic with 2 sets of live duo music"
+    },
+    {
+      "title": "Supernatural Beavers",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2026-12-19",
+      "time": "9:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": ""
+    },
+    {
+      "title": "Marcelo Guitron",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2026-12-17",
+      "time": "7:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": "",
+      "age": "21+",
+      "price": "Free",
+      "about": "Marcelo Guitron and Todd Wason from Family Mystic with 2 sets of live duo music"
+    },
+    {
+      "title": "Secret Show (Shhh)",
       "venue": "Switchback Saloon",
       "neighborhood": "Richmond",
       "address": "4847 SE Division St",
       "date": "2026-12-06",
-      "time": "",
+      "time": "6:00 PM",
       "venueUrl": "https://switchbacksaloon.com/schedule.html",
       "imageUrl": ""
+    },
+    {
+      "title": "Taylor Kingman",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2026-12-26",
+      "time": "10:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": ""
+    },
+    {
+      "title": "The Modern Folk",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2026-12-12",
+      "time": "9:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": "https://drive.google.com/thumbnail?id=17_vCJjiH76h6RJL4_hnfDpVCP7M-PctO&sz=w1000",
+      "age": "21+",
+      "price": "Free"
     },
     {
       "title": "Marcelo Guitron",
@@ -25358,12 +25504,51 @@
       "about": "Marcelo Guitron and Todd Wason from Family Mystic with 2 sets of live duo music"
     },
     {
-      "title": "Mike Coykendall and Janis Carper",
+      "title": "Mars FM",
       "venue": "Switchback Saloon",
       "neighborhood": "Richmond",
       "address": "4847 SE Division St",
-      "date": "2027-01-02",
+      "date": "2026-12-05",
+      "time": "7:30 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": "https://drive.google.com/thumbnail?id=14v_25CcoYr1q5THW-SlWINX65C5eetMT&sz=w1000",
+      "age": "21+",
+      "price": "Free",
+      "about": "Mars FM Flying Caravan"
+    },
+    {
+      "title": "Jangle & The Belles",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2026-12-13",
       "time": "6:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": "",
+      "age": "",
+      "price": "",
+      "about": "Special holiday performance by a fine large band that might actually be Neek & The We's in costume (shhh!) Accompanying the Good Mischief Holiday Mini Bazaar Crawl pop-up gift market featuring Switchback Saloon and Trouble Bar right up the street. The Bazaar Crawl runs from 4pm to 9pm Performance from 6pm til 8pm, or thereabouts"
+    },
+    {
+      "title": "Benjamin Lesniewski",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2026-12-12",
+      "time": "8:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": "",
+      "age": "21+",
+      "price": "Free",
+      "about": "Benjamin Lesniewski from Phantom Canyon in an American Primitive/Ambient Folk performance to open out the night"
+    },
+    {
+      "title": "Kris Stuart & the Humbuckers",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2026-12-18",
+      "time": "8:00 PM",
       "venueUrl": "https://switchbacksaloon.com/schedule.html",
       "imageUrl": ""
     },
@@ -25381,37 +25566,26 @@
       "about": "The Warlock Kool-Aid Official Kool-Down party! With Wrath Of Kahn (featuring members of GBB) 8pm - two sets! Featuring a vendor lot Contact roadtriprecs@gmail.com to get involved with vending!"
     },
     {
-      "title": "Kris Stuart & the Humbuckers",
+      "title": "Thaddeus McCrory",
       "venue": "Switchback Saloon",
       "neighborhood": "Richmond",
       "address": "4847 SE Division St",
-      "date": "2026-12-18",
-      "time": "8:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": ""
-    },
-    {
-      "title": "Taylor Kingman",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2027-01-16",
-      "time": "8:00 PM",
-      "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": ""
-    },
-    {
-      "title": "Jangle & The Belles",
-      "venue": "Switchback Saloon",
-      "neighborhood": "Richmond",
-      "address": "4847 SE Division St",
-      "date": "2026-12-13",
+      "date": "2026-12-04",
       "time": "6:00 PM",
       "venueUrl": "https://switchbacksaloon.com/schedule.html",
-      "imageUrl": "",
-      "age": "",
-      "price": "",
-      "about": "Special holiday performance by a fine large band that might actually be Neek & The We's in costume (shhh!) Accompanying the Good Mischief Holiday Mini Bazaar Crawl pop-up gift market featuring Switchback Saloon and Trouble Bar right up the street. The Bazaar Crawl runs from 4pm to 9pm Performance from 6pm til 8pm, or thereabouts"
+      "imageUrl": "https://drive.google.com/thumbnail?id=1WTnqtBS2sh2JnnJs7khx8JSXf2JbaJR5&sz=w1000"
+    },
+    {
+      "title": "Vardaman Ensemble",
+      "venue": "Switchback Saloon",
+      "neighborhood": "Richmond",
+      "address": "4847 SE Division St",
+      "date": "2026-12-12",
+      "time": "10:00 PM",
+      "venueUrl": "https://switchbacksaloon.com/schedule.html",
+      "imageUrl": "https://drive.google.com/thumbnail?id=1wKKZS65j4Wd3QehOy4saGmZliTB9MqPh&sz=w1000",
+      "age": "21+",
+      "price": "Free"
     },
     {
       "title": "George Kilby, Jr. In-Store Performance + Signing",
@@ -25712,6 +25886,18 @@
       "age": ""
     },
     {
+      "title": "HOTWAX disco~glam~metal~punk~hiphop",
+      "venue": "Dante's",
+      "neighborhood": "Old Town/Chinatown",
+      "address": "350 W Burnside St",
+      "date": "2026-12-18",
+      "time": "11:55 PM",
+      "venueUrl": "https://www.danteslive.com/tm-event/hotwax-discoglammetalpunkhiphop-30/",
+      "ticketUrl": "https://www.ticketweb.com/event/hotwax-discoglammetalpunkhiphop-dantes-tickets/14912683?pl=dante",
+      "imageUrl": "https://i.ticketweb.com/i/00/13/50/81/33_Original.jpg?v=10",
+      "age": ""
+    },
+    {
       "title": "MAGENTA WAVE with guests",
       "venue": "Dante's",
       "neighborhood": "Old Town/Chinatown",
@@ -25745,6 +25931,18 @@
       "venueUrl": "https://www.danteslive.com/tm-event/sinferno-cabaret-16/",
       "ticketUrl": "https://www.ticketweb.com/event/sinferno-cabaret-dantes-tickets/14230854?pl=dante",
       "imageUrl": "https://i.ticketweb.com/i/00/12/94/77/84_Original.jpg?v=12",
+      "age": ""
+    },
+    {
+      "title": "KARAOKE FROM HELL",
+      "venue": "Dante's",
+      "neighborhood": "Old Town/Chinatown",
+      "address": "350 W Burnside St",
+      "date": "2026-12-21",
+      "time": "9:00 PM",
+      "venueUrl": "https://www.danteslive.com/tm-event/karaoke-from-hell-120/",
+      "ticketUrl": "https://www.ticketweb.com/event/karaoke-from-hell-dantes-tickets/13972324?pl=dante",
+      "imageUrl": "https://i.ticketweb.com/i/00/12/72/64/54_Original.jpg?v=8",
       "age": ""
     },
     {
