@@ -2193,6 +2193,8 @@ function shortMonthDay(iso){
 // Force a show INTO music regardless of keywords (fixes real bands buried as non-music).
 // Add a lowercase name fragment, one per line, e.g.:  // "xmal deutschland",
 const FORCE_MUSIC = [
+  "rhea c. arachne followed by",  // band set before Sinferno Cabaret (Nov 30 2026)
+  "baz moto followed by",
   "cmg improv summit",          // Creative Music Guild -- improvised MUSIC, not comedy
   "creative music guild",
   "greg holden & garrison starr",
@@ -2212,6 +2214,184 @@ const FORCE_NON_MUSIC = [
   ["jon meacham", "other"], // historian's talk at the Schnitzer, Sep 22 2026 (Nick: "not music")
   "poetry slam",
   "drag brunch",
+  // Nov 30 2026 audit (Nick: "I am continually finding listings that aren't
+  // music or comedy... look at all information available"). Every show filed
+  // as music was read title by title, unclear ones checked against the event
+  // page: burlesque, DJ/dance nights, raves, talks, films, ballet, musicals,
+  // markets, dating shows and comedians that the keyword sniff missed.
+  ["dina martina", "comedy"],  // Aladdin Theater
+  ["portland panto players present: alice in wonderland", "other"],  // Alberta Abbey
+  ["ballet of lights: sleeping beauty in a sparkling show 11/22", "other"],  // Alberta Rose Theatre
+  ["ballet of lights: sleeping beauty in a sparkling show 2/21", "other"],  // Alberta Rose Theatre
+  ["boyeurism anniversary spectacular", "other"],  // Alberta Rose Theatre
+  ["dare and derriere: nightfall", "other"],  // Alberta Rose Theatre
+  ["dark side - a piece for assorted lunatics", "other"],  // Alberta Rose Theatre
+  ["queer eye for the magi – a holigay cabaret", "other"],  // Alberta Rose Theatre
+  ["valentine - a night of circus, music and love", "other"],  // Alberta Rose Theatre
+  ["goth video dance night", "other"],  // Alberta Street Pub
+  ["pdx smoke presents - wednesday night social - cigars, domino", "other"],  // Alberta Street Pub
+  ["pdx smoke wednesday night cigar social", "other"],  // Alberta Street Pub
+  ["pdx smoke wednesday night cigar social - featuring tahirah m", "other"],  // Alberta Street Pub
+  ["sunday sessions presents dj renz", "other"],  // Alberta Street Pub
+  ["the 2nd annual poh-hop connect 4 championship", "other"],  // Alberta Street Pub
+  ["ballet hispánico new york", "other"],  // Arlene Schnitzer Concert Hall
+  ["neil degrasse tyson", "other"],  // Arlene Schnitzer Concert Hall
+  ["black lodge burlesque", "other"],  // Dante's
+  ["emo vs. pop-punk: myspace music video party", "other"],  // Dante's
+  ["sinferno cabaret", "other"],  // Dante's
+  ["the naughty list", "other"],  // Dante's
+  ["center of attention", "comedy"],  // Funhouse Lounge
+  ["die hard at funhouse lounge", "other"],  // Funhouse Lounge
+  ["die hard streaming online", "other"],  // Funhouse Lounge
+  ["die hard the musical parody", "other"],  // Funhouse Lounge
+  ["domprov", "comedy"],  // Funhouse Lounge
+  ["leave your troubles at the door", "comedy"],  // Funhouse Lounge
+  ["no domprov this weekend; on hiatus", "other"],  // Funhouse Lounge
+  ["2000’s rave", "other"],  // Hawthorne Theatre
+  ["blade rave", "other"],  // Hawthorne Theatre
+  ["heated rivalry night", "other"],  // Hawthorne Theatre
+  ["taylor fest *rescheduled date*", "other"],  // Hawthorne Theatre
+  ["the emo night tour", "other"],  // Hawthorne Theatre
+  ["live dj: dj atm & friends", "other"],  // HiFi Wine Bar
+  ["col for bob lubach, vp of the jazz society", "other"],  // Hoku Events
+  ["portland blues & jazz dance society", "other"],  // Hoku Events
+  ["portland blues & jazz dance society tuesday blues!", "other"],  // Hoku Events
+  ["[boo’d up] tha rnb nite", "other"],  // Holocene
+  ["bound: a dyke dance", "other"],  // Holocene
+  ["city pop valentine's!! japanese boogie, j-jazz, & new wave n", "other"],  // Holocene
+  ["club slayyy: slayyyter + hyperpop night 🐰", "other"],  // Holocene
+  ["cumbiatron: the cumbia rave", "other"],  // Holocene
+  ["dungeons & drag queens", "other"],  // Holocene
+  ["emo nite at holocene presented by emo nite la", "other"],  // Holocene
+  ["finger heart: the k-pop night", "other"],  // Holocene
+  ["global based: 12 year anniversary", "other"],  // Holocene
+  ["gothmas: constant debauchery (depeche mode), kiss me kiss me", "other"],  // Holocene
+  ["klub nocturno: haus party portland", "other"],  // Holocene
+  ["laffy taffy: nice and naughty edition", "other"],  // Holocene
+  ["new year, new diva: nye disco spa", "other"],  // Holocene
+  ["party girl: a night of party girl anthems", "other"],  // Holocene
+  ["render faire 2027: full dungeon activation, a feast of fools", "other"],  // Holocene
+  ["satisfaction (edm throwbacks party)", "other"],  // Holocene
+  ["spend the night presents: portland loves uk garage", "other"],  // Holocene
+  ["the moth storyslam: anything goes", "other"],  // Holocene
+  ["burly-q revue", "other"],  // Jack London Revue
+  ["luis j gomez", "comedy"],  // Jack London Revue
+  ["silent night, naughty night – holiday burlesque", "other"],  // Jack London Revue
+  ["storyville confidential \"east coast\" nye", "other"],  // Jack London Revue
+  ["storyville confidential \"west coast\" nye", "other"],  // Jack London Revue
+  ["2027 oregon lunar new year celebration", "other"],  // Keller Auditorium
+  ["alice (in wonderland)", "other"],  // Keller Auditorium
+  ["disney’s beauty and the beast", "other"],  // Keller Auditorium
+  ["dominic walsh’s storybook nutcracker", "other"],  // Keller Auditorium
+  ["george balanchine’s the nutcracker®", "other"],  // Keller Auditorium
+  ["hadestown", "other"],  // Keller Auditorium
+  ["professor brian cox – emergence", "other"],  // Keller Auditorium
+  ["breakfast with santa", "other"],  // Kennedy School
+  ["sold out: best little holiday whorehouse in woodlawn", "other"],  // LaVerne's
+  ["2000s dance flashback", "other"],  // Lola's Room
+  ["2010s dance flashback", "other"],  // Lola's Room
+  ["90s dance flashback", "other"],  // Lola's Room
+  ["decadent 80s", "other"],  // Lola's Room
+  ["hip hop dance flashback", "other"],  // Lola's Room
+  ["pnw stompeders line dance night", "other"],  // Lola's Room
+  ["vda prince tribute", "other"],  // Lola's Room
+  ["andrea gibson’s love letter from the afterlife with megan fa", "other"],  // McDonald Theatre
+  ["charlie berens: the lost and found tour", "comedy"],  // McDonald Theatre
+  ["colin mochrie in ruby rocket, private, eye", "comedy"],  // McDonald Theatre
+  ["an evening with catch magazine", "other"],  // Mission Theater
+  ["bodymagick temple burlesque winter showcase 2026", "other"],  // Mission Theater
+  ["borneo's forests & elephants forest pub", "other"],  // Mission Theater
+  ["demolicious: champion of champions", "other"],  // Mission Theater
+  ["dr. brady smith", "comedy"],  // Mission Theater
+  ["forest pub", "other"],  // Mission Theater
+  ["whole lotta love, burlesque tribute to led zeppelin", "other"],  // Mission Theater
+  ["a christmas carol", "other"],  // Mississippi Pizza
+  ["free chess! knight fork", "other"],  // Mississippi Pizza
+  ["free! nerd night", "other"],  // Mississippi Pizza
+  ["holiday vendor market", "other"],  // Mississippi Pizza
+  ["wizard people", "other"],  // Mississippi Pizza
+  ["carmen christopher", "comedy"],  // Mississippi Studios
+  ["nori reed: nori is present live at mississippi studios (w/ m", "comedy"],  // Mississippi Studios
+  ["syd & olivia talk sh*t", "comedy"],  // Mississippi Studios
+  ["alanis morissette christmas-themed listeneing party", "other"],  // Music Millennium
+  ["sufmas day (sufjan stevens holiday-themed listening party)", "other"],  // Music Millennium
+  ["two runner signing", "other"],  // Music Millennium
+  ["bearracuda", "other"],  // NOVA PDX
+  ["dyke nite", "other"],  // NOVA PDX
+  ["house wednesday", "other"],  // NOVA PDX
+  ["pdx rated", "other"],  // NOVA PDX
+  ["not-cracker", "other"],  // Newmark Theatre
+  ["meaningful movies - suck it up buttercup: trust & betrayal -", "other"],  // Old Liberty Theater
+  ["the amazing bubble man - two matinee showtimes", "other"],  // Old Liberty Theater
+  ["the santa clause (1994)", "other"],  // Old Liberty Theater
+  ["contact xiv — just another bitch, special guest dj, wyllie", "other"],  // Process
+  ["different animal — ramonpang, r33s3, omari jazz, othrwrld", "other"],  // Process
+  ["process residency night — dj dissolve invites: dj holographi", "other"],  // Process
+  ["process residency night — sprklbb invites: shaun j wright", "other"],  // Process
+  ["slow techno — maude vôs, othrwrld, peter sheppard", "other"],  // Process
+  ["the rotation presents — snad (live), hannounah, 8maos b2b fe", "other"],  // Process
+  ["aaron chen", "comedy"],  // Revolution Hall
+  ["andrea gibson’s love letter from the afterlife (w/ megan fal", "other"],  // Revolution Hall
+  ["frankie quiñones - good vibes only tour", "comedy"],  // Revolution Hall
+  ["join or die: a screening and conversation about democratic p", "other"],  // Revolution Hall
+  ["mohanad elshieky: green books", "comedy"],  // Revolution Hall
+  ["lady killers hosted by ally j ward & devan daily", "comedy"],  // Revolution Hall (Show Bar)
+  ["video dance attack holiday party!", "other"],  // Revolution Hall (Show Bar)
+  ["rumble at the roseland #136", "other"],  // Roseland Theater
+  ["tropical latin goth club nye pari", "other"],  // Showdown Saloon
+  ["church of hive", "other"],  // Star Theater
+  ["piano queen", "other"],  // Star Theater
+  ["a brunch affair", "other"],  // Swan Dive
+  ["dark dance video dance party w/ dj f", "other"],  // Swan Dive
+  ["house of danger : variety show", "other"],  // Swan Dive
+  ["sonido tropical w/ dj papi fimbres", "other"],  // Swan Dive
+  ["synthetic w/ dj f", "other"],  // Swan Dive
+  ["well & good dark discotheque", "other"],  // Swan Dive
+  ["backrooms rave", "other"],  // The Den
+  ["celebrate life nye w/ doc martin", "other"],  // The Den
+  ["daft punk night", "other"],  // The Den
+  ["dance mode: noon year's eve family rave", "other"],  // The Den
+  ["our house feat cheezy delights", "other"],  // The Den
+  ["our house feat whynot?", "other"],  // The Den
+  ["our house feat. lolajak", "other"],  // The Den
+  ["our house feat. the manahans & temporal sound", "other"],  // The Den
+  ["our house feat: kevin davis jr. & dj wiggles", "other"],  // The Den
+  ["our house feat: ménage & friends", "other"],  // The Den
+  ["reboot: new years party with dj prashant", "other"],  // The Den
+  ["stfu: sparkle ball", "other"],  // The Den
+  ["tabor dance at the den", "other"],  // The Den
+  ["daft disko: portland", "other"],  // The Get Down
+  ["dj brownie (of the disco biscuits)", "other"],  // The Get Down
+  ["brett’s house party (disco biscuits afterparty) with dj wick", "other"],  // The Goodfoot
+  ["dj anjali & the incredible kid present: tropitaal– a desi-la", "other"],  // The Goodfoot
+  ["soul stew with dj aquaman & friends (9pm doors)", "other"],  // The Goodfoot
+  ["gorge speakeasy: storytelling event", "other"],  // The Ruins
+  ["the gorge dating show: a live audience game show solving the", "other"],  // The Ruins
+  ["the ruins winter market - day 1", "other"],  // The Ruins
+  ["the ruins winter market - day 2", "other"],  // The Ruins
+  ["shuffle dating (men and women ages 40-55", "other"],  // Tomorrow's Verse
+  ["white elephant gift exchange", "other"],  // Tomorrow's Verse
+  ["announcing wednesday december 2 at 10am!", "other"],  // Trout Lake Hall
+  ["announcing wednesday december 2nd at 10am!", "other"],  // Trout Lake Hall
+  ["free! photos with santa", "other"],  // Trout Lake Hall
+  ["waren miller's days off", "other"],  // Trout Lake Hall
+  ["elsewhere: the in-between drag • burlesque • beyond-hosted b", "other"],  // Twilight Cafe & Bar
+  ["scott pilgrim vs. the dance floor-a night of dance-punk, ele", "other"],  // Twilight Cafe & Bar
+  ["wicked wednesday w/ dj barbie saint & dj speedo", "other"],  // Twilight Cafe & Bar
+  ["witch, please! \"sparkle motion\"-your monthly magical queer d", "other"],  // Twilight Cafe & Bar
+  ["witch, please! queer krampus dance party! w/ dj blanche deve", "other"],  // Twilight Cafe & Bar
+  ["oregon's black history: 450 years in 45 minutes", "other"],  // Walters Cultural Arts Center
+  ["decadent 80s day club with dj non", "other"],  // White Eagle Saloon
+  ["flashback new year's eve with dj non", "other"],  // White Eagle Saloon
+  ["portland based dj ambush x dj klyph bring no requests!", "other"],  // White Eagle Saloon
+  ["pump up the jam", "other"],  // White Eagle Saloon
+  ["christmas and new year’s eve at wilfs", "other"],  // Wilfs
+  ["happy new year!", "other"],  // Wilfs
+  ["mean girls", "other"],  // Winningstad Theatre
+  ["amryta afterglow – deep house december", "other"],  // WonderLove
+  ["licensed to celebrate | new years eve 2027", "other"],  // WonderLove
+  ["mntra & tchilt", "other"],  // WonderLove
+  ["warm winter vibes", "other"],  // WonderLove
 ];
 
 // ===== FESTIVALS =====
@@ -2527,6 +2707,13 @@ function classifyByKeyword(s){
   if(/\bkaraoke\b/i.test(title)) return 'other';                                   // karaoke
   if(/world cup|watch party|game watch|viewing party|fight night|\bufc\b|\bnfl\b|\bnba\b|super bowl|premier league|\bblazers?\b|\btimbers\b/i.test(title)) return 'other'; // sports viewing
   if(/board game|game night|\bd&d\b|dungeons.{0,3}dragons|tabletop|magic.{0,3}the gathering/i.test(title)) return 'other'; // board / tabletop games
+
+  // Nov 30 2026 audit: kinds of listing the sniff used to let through as
+  // music. A real band that trips one of these goes in FORCE_MUSIC.
+  if(/\bburlesque\b/i.test(title)) return 'other';
+  if(/\brave\b/i.test(title)) return 'other';
+  if(/dance flashback|video dance|line dance night|\bemo nite?\b|\bemo night\b|dark discotheque/i.test(title)) return 'other';
+  if(/listening party|\bscreening\b|storyslam|storytelling|\bballet\b|nutcracker|\b(vendor|winter|holiday|craft) market\b|\bdating\b|photos with santa|breakfast with santa/i.test(title)) return 'other';
 
   // DJ / DANCE-PARTY judgment call:
   //  - a DJ alongside a named live bill (live-act signal) STAYS music
