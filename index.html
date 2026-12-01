@@ -9689,7 +9689,9 @@ function bindComments(host, slug, myUserId){
   });
 }
 
-function favKey(s){ return (s.venue||'') + '|' + (s.date||'') + '|' + (s.title||''); }
+// keyPin (Nov 30 2026): a show the venue renamed keeps the key its saves
+// were made under (build_shows.py pin_renamed_slugs).
+function favKey(s){ return s.keyPin || ((s.venue||'') + '|' + (s.date||'') + '|' + (s.title||'')); }
       // ---- Account-scoped favorites (user_favorites) ----------------------
       // FAV_SHADOW mirrors what the database is believed to hold. saveFavorites()
       // diffs state.favorites against it and issues only the actual adds/removes,

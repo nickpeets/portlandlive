@@ -313,66 +313,174 @@ def make_slug(show):
 # Revolution Hall added an opener -- "Dogs In A Pile" became "Dogs In A Pile
 # w/ Bodhi Mojo" -- the slug grew "-w-bodhi-mojo", and everything keyed to
 # the old address (the giveaway, every "I'm going", photos, threads) lost
-# its show. Nick: "ensure this doesn't happen again."
+# its show. Nick: "ensure this doesn't happen again." An audit of the feed
+# history (Sep 23 - Nov 30) found ~700 future shows that changed address:
+# opener added/dropped, title reworded, date moved, venue renamed.
 #
-# Now a show that was in the last feed keeps the address it had there when
-# the same date + venue comes back with the title only added to or trimmed
-# (word-for-word prefix either way: an opener added or dropped, a tour name
-# tacked on). The kept address rides along as slugPin, which make_slug and
-# the page's makeSlug already honor, so it carries forward build after build.
-# A show edited by a moderator already has its own pin and is left alone.
+# Now a show that was in the last feed keeps its address (slugPin) AND its
+# saved-show key (keyPin: venue|date|title, what hearts/saves are stored
+# under) when it comes back changed, if exactly one vanished show matches:
+#   1. same date + venue, title only added to or trimmed (word prefix)
+#   2. same date + venue, title reworded but mostly the same words
+#   3. same date + title, venue renamed
+# A date move is NOT followed: in the history it was nearly always a weekly
+# night (Music Mondays, open mics) whose next week looked like a reschedule.
+# Both pins ride along in shows.json, so they carry forward build after
+# build; make_slug, the page's makeSlug and favKey honor them. A show a
+# moderator edited already has its own pin and is left alone.
 SLUG_SEED = {
     # Renamed in the Nov 30 refresh before this guard existed: back to the
-    # address the giveaway and the "I'm going" taps were made on.
-    "2027-01-09-revolution-hall-dogs-in-a-pile-w-bodhi-mojo": "2027-01-09-revolution-hall-dogs-in-a-pile",
-    "2026-12-02-the-get-down-1788-l-21-event": "2026-12-02-the-get-down-1788-l",
-    "2026-12-03-hawthorne-theatre-matt-hansen-the-orchid-tour-w-ben-kessler": "2026-12-03-hawthorne-theatre-matt-hansen-the-orchid-tour",
-    "2026-12-04-hawthorne-theatre-unkle-w-small-skies": "2026-12-04-hawthorne-theatre-unkle",
-    "2026-12-06-switchback-saloon-secret-show-shhh": "2026-12-06-switchback-saloon-secret-show",
-    "2026-12-18-kickstand-comedy-the-astrolo-show-winter-solstice": "2026-12-18-kickstand-comedy-the-astrolo-show",
+    # address and saved-show key they had that morning.
+    "2027-01-09-revolution-hall-dogs-in-a-pile-w-bodhi-mojo": ("2027-01-09-revolution-hall-dogs-in-a-pile", None),
+    "2026-12-02-the-get-down-1788-l-21-event": ("2026-12-02-the-get-down-1788-l", None),
+    "2026-12-03-hawthorne-theatre-matt-hansen-the-orchid-tour-w-ben-kessler": ("2026-12-03-hawthorne-theatre-matt-hansen-the-orchid-tour", None),
+    "2026-12-04-hawthorne-theatre-unkle-w-small-skies": ("2026-12-04-hawthorne-theatre-unkle", None),
+    "2026-12-06-switchback-saloon-secret-show-shhh": ("2026-12-06-switchback-saloon-secret-show", None),
+    "2026-12-18-kickstand-comedy-the-astrolo-show-winter-solstice": ("2026-12-18-kickstand-comedy-the-astrolo-show", None),
 }
+_STOP = set("the a an and w with feat ft featuring special guest guests presents present tour live at of in on for by tba support plus x".split())
 
 
 def _title_words(show):
     return _norm_key(clean_title(show.get("title", ""))).split()
 
 
-def pin_renamed_slugs(shows, prev_feed):
-    """Give a renamed show the address it had in the previous feed.
-    Returns the number of shows pinned."""
-    prev = {}
-    for p in prev_feed or []:
-        key = (p.get("date", ""), _norm_key(p.get("venue", "")))
-        prev.setdefault(key, []).append(p)
-    taken = {make_slug(x) for x in shows if x.get("slugPin")}
+def _sig(words):
+    return {w for w in words if w not in _STOP and len(w) > 1}
+
+
+def fav_key(show):
+    """The key hearts/saves are stored under (index.html favKey)."""
+    if show.get("keyPin"):
+        return show["keyPin"]
+    return f"{show.get('venue', '')}|{show.get('date', '')}|{show.get('title', '')}"
+
+
+def _same_show(x, p, rule):
+    xw, pw = _title_words(x), _title_words(p)
+    if not xw or not pw:
+        return False
+    sdv = x.get("date") == p.get("date") and _norm_key(x.get("venue", "")) == _norm_key(p.get("venue", ""))
+    if rule == 1:
+        return sdv and (xw[:len(pw)] == pw or pw[:len(xw)] == xw)
+    if rule == 2:
+        a, b = _sig(xw), _sig(pw)
+        if not (sdv and a and b):
+            return False
+        t1, t2 = (x.get("time") or "").strip().lower(), (p.get("time") or "").strip().lower()
+        if t1 and t2 and t1 != t2:
+            return False
+        return len(a & b) / min(len(a), len(b)) >= 0.6
+    if rule == 3:
+        return x.get("date") == p.get("date") and xw == pw
+    if rule == 4:
+        return _norm_key(x.get("venue", "")) == _norm_key(p.get("venue", "")) and xw == pw
+    return False
+
+
+def pin_renamed_slugs(shows, prev_feed, today=None):
+    """Give a changed show the address and saved-show key it had in the
+    previous feed. Returns the number of shows pinned. Only a show that
+    hasn't happened yet can hand its address on: a weekly night whose date
+    passed must not give last week's address (and its "I'm going" list) to
+    next week's."""
+    prev_feed = prev_feed or []
+    if today is None:
+        today = (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date().isoformat()
+    slug_of = {}
+    def sl(r):
+        k = id(r)
+        if k not in slug_of:
+            slug_of[k] = make_slug(r)
+        return slug_of[k]
+    tw = {}
+    def words(r):
+        k = id(r)
+        if k not in tw:
+            tw[k] = tuple(_title_words(r))
+        return tw[k]
+    vn = lambda r: _norm_key(r.get("venue", ""))
+    new_slugs = {sl(x) for x in shows}
+    prev_slugs = {sl(p) for p in prev_feed}
+    vanished = [p for p in prev_feed if sl(p) not in new_slugs and p.get("date", "") >= today]
+    by_dv, by_vt, by_dt = {}, {}, {}
+    for p in vanished:
+        by_dv.setdefault((p.get("date", ""), vn(p)), []).append(p)
+        by_vt.setdefault((vn(p), words(p)), []).append(p)
+        by_dt.setdefault((p.get("date", ""), words(p)), []).append(p)
+    count_vt_new, count_vt_prev = {}, {}
+    for r in shows:
+        count_vt_new[(vn(r), words(r))] = count_vt_new.get((vn(r), words(r)), 0) + 1
+    for r in prev_feed:
+        count_vt_prev[(vn(r), words(r))] = count_vt_prev.get((vn(r), words(r)), 0) + 1
+    taken = {sl(x) for x in shows if x.get("slugPin")}
     pinned = 0
+
+    def pin(x, slug, key):
+        nonlocal pinned
+        if slug in taken or (slug in new_slugs and slug != sl(x)):
+            return False
+        old = sl(x)
+        x["slugPin"] = slug
+        if key:
+            x.setdefault("keyPin", key)
+        slug_of[id(x)] = slug
+        taken.add(slug)
+        pinned += 1
+        print(f"  Address kept: {old} -> {slug}")
+        return True
+
+    loose = []
     for x in shows:
         if (x.get("slugPin") or "").strip():
             continue
-        slug = make_slug(x)
-        keep = SLUG_SEED.get(slug)
-        if not keep:
-            cands = prev.get((x.get("date", ""), _norm_key(x.get("venue", ""))), [])
-            if any(make_slug(p) == slug for p in cands):
-                continue  # still has the same address: nothing to do
-            nw = _title_words(x)
-            hits = []
-            for p in cands:
-                pw = _title_words(p)
-                if nw and pw and (nw[:len(pw)] == pw or pw[:len(nw)] == nw):
-                    hits.append(make_slug(p))
-            hits = list(dict.fromkeys(hits))
-            if len(hits) != 1:
-                continue  # none, or ambiguous: leave it
-            keep = hits[0]
-        if keep == slug or keep in taken:
+        seed = SLUG_SEED.get(sl(x))
+        if seed:
+            slug, title = seed
+            key = f"{x.get('venue', '')}|{x.get('date', '')}|{title}" if title else None
+            pin(x, slug, key)
             continue
-        x["slugPin"] = keep
-        taken.add(keep)
-        pinned += 1
-        print(f"  Address kept: {slug} -> {keep}")
-    return pinned
+        if sl(x) in prev_slugs:
+            continue  # same address as before
+        loose.append(x)
 
+    def cands(x, rule):
+        if rule in (1, 2):
+            return by_dv.get((x.get("date", ""), vn(x)), [])
+        if rule == 3:
+            return by_dt.get((x.get("date", ""), words(x)), [])
+        return by_vt.get((vn(x), words(x)), [])
+
+    used = set()
+    for rule in (1, 2, 3):
+        # p -> the loose new shows that fit it, so the match is one-to-one
+        fits = {}
+        for x in loose:
+            if x.get("slugPin"):
+                continue
+            for p in cands(x, rule):
+                if id(p) not in used and _same_show(x, p, rule):
+                    fits.setdefault(id(p), []).append(x)
+        for x in loose:
+            if x.get("slugPin"):
+                continue
+            hits = [p for p in cands(x, rule) if id(p) not in used and x in fits.get(id(p), [])]
+            if len(hits) != 1 or len(fits[id(hits[0])]) != 1:
+                continue
+            p = hits[0]
+            if rule == 4:  # a date move: the title must be unique at that venue
+                k = (vn(x), words(x))
+                if count_vt_new.get(k) != 1 or count_vt_prev.get(k) != 1:
+                    continue
+                try:
+                    gap = abs((datetime.date.fromisoformat(x.get("date", "")) - datetime.date.fromisoformat(p.get("date", ""))).days)
+                except ValueError:
+                    continue
+                if gap > 60:
+                    continue
+            if pin(x, sl(p), fav_key(p)):
+                used.add(id(p))
+    return pinned
 
 def _snapshot(show, slug):
     rec = {f: show.get(f, "") for f in _ARCHIVE_FIELDS}
