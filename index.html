@@ -1087,8 +1087,19 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 .wg-head h3{font-family:'Alfa Slab One',serif;font-weight:400;font-size:19px;color:var(--cream);margin:0}
 .wg-others{margin:-6px 0 14px;padding:0 2px}
 .wg-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
-.wg-row{background:var(--cream);border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 6px 14px rgba(20,40,30,.14)}
-.wg-name{font-family:'Bitter',Georgia,serif;font-size:14px;color:var(--ink);flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+/* Compact list (Nov 30 2026, Nick: "not great design"): one cream card,
+   one line per person -- avatar, name, small Message pill on the right --
+   instead of a tall card each with the button wrapped underneath. Past 8
+   people the rest fold behind "Show all". */
+.wg-list{gap:0;background:var(--cream);border-radius:12px;box-shadow:0 6px 14px rgba(20,40,30,.14);overflow:hidden}
+.wg-row{padding:7px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(74,53,38,.12)}
+.wg-row:first-child{border-top:0}
+.wg-name{font-family:'Bitter',Georgia,serif;font-size:14px;color:var(--ink);flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.wg-list .wg-row .tx-actions,.show-grid > .show-side .wg-list .wg-row .tx-actions{margin-left:auto;width:auto;flex:0 0 auto}
+.wg-row .tx-msgbtn{padding:4px 10px;font-size:9.5px}
+.wg-row .tx-thread{flex:1 1 100%}
+.wg-list.wg-folded .wg-row:nth-child(n+9){display:none}
+.wg-more{display:block;width:100%;margin:-6px 0 14px;border:0;background:none;cursor:pointer;font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);text-align:left;padding:4px 2px}
 .tx-handoff-err{font-family:'Bitter',Georgia,serif;font-size:12.5px;color:var(--rust-deep);margin:0 0 8px}
 .tx-pick-done{margin-left:6px;font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
 @media (max-width:600px){
@@ -8365,7 +8376,8 @@ async function renderWhosGoing(host, slug){
     + '<span class="tx-count">' + allRows.length + (allRows.length === 1 ? ' person' : ' people') + '</span></div>';
 
   html += rows.length
-    ? '<ul class="wg-list">' + rows.map(function(r){ return wgRow(r, myUserId, iAmGoing); }).join('') + '</ul>'
+    ? '<ul class="wg-list' + (rows.length > 8 ? ' wg-folded' : '') + '">' + rows.map(function(r){ return wgRow(r, myUserId, iAmGoing); }).join('') + '</ul>'
+      + (rows.length > 8 ? '<button type="button" class="wg-more" onclick="var l=this.previousElementSibling;l.classList.toggle(\'wg-folded\');this.textContent=l.classList.contains(\'wg-folded\')?\'Show all ' + rows.length + ' \u25be\':\'Show fewer \u25b4\'">Show all ' + rows.length + ' \u25be</button>' : '')
       + (others ? '<div class="tx-state wg-others">and ' + others + (others === 1 ? ' other' : ' others') + '</div>' : '')
     : others
       ? '<div class="tx-state wg-others">' + others + (others === 1 ? ' person is' : ' people are') + ' going.</div>'
