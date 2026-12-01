@@ -309,6 +309,71 @@ def make_slug(show):
     return slug
 
 
+# Show addresses never move when a venue edits a title (Nov 30 2026).
+# Revolution Hall added an opener -- "Dogs In A Pile" became "Dogs In A Pile
+# w/ Bodhi Mojo" -- the slug grew "-w-bodhi-mojo", and everything keyed to
+# the old address (the giveaway, every "I'm going", photos, threads) lost
+# its show. Nick: "ensure this doesn't happen again."
+#
+# Now a show that was in the last feed keeps the address it had there when
+# the same date + venue comes back with the title only added to or trimmed
+# (word-for-word prefix either way: an opener added or dropped, a tour name
+# tacked on). The kept address rides along as slugPin, which make_slug and
+# the page's makeSlug already honor, so it carries forward build after build.
+# A show edited by a moderator already has its own pin and is left alone.
+SLUG_SEED = {
+    # Renamed in the Nov 30 refresh before this guard existed: back to the
+    # address the giveaway and the "I'm going" taps were made on.
+    "2027-01-09-revolution-hall-dogs-in-a-pile-w-bodhi-mojo": "2027-01-09-revolution-hall-dogs-in-a-pile",
+    "2026-12-02-the-get-down-1788-l-21-event": "2026-12-02-the-get-down-1788-l",
+    "2026-12-03-hawthorne-theatre-matt-hansen-the-orchid-tour-w-ben-kessler": "2026-12-03-hawthorne-theatre-matt-hansen-the-orchid-tour",
+    "2026-12-04-hawthorne-theatre-unkle-w-small-skies": "2026-12-04-hawthorne-theatre-unkle",
+    "2026-12-06-switchback-saloon-secret-show-shhh": "2026-12-06-switchback-saloon-secret-show",
+    "2026-12-18-kickstand-comedy-the-astrolo-show-winter-solstice": "2026-12-18-kickstand-comedy-the-astrolo-show",
+}
+
+
+def _title_words(show):
+    return _norm_key(clean_title(show.get("title", ""))).split()
+
+
+def pin_renamed_slugs(shows, prev_feed):
+    """Give a renamed show the address it had in the previous feed.
+    Returns the number of shows pinned."""
+    prev = {}
+    for p in prev_feed or []:
+        key = (p.get("date", ""), _norm_key(p.get("venue", "")))
+        prev.setdefault(key, []).append(p)
+    taken = {make_slug(x) for x in shows if x.get("slugPin")}
+    pinned = 0
+    for x in shows:
+        if (x.get("slugPin") or "").strip():
+            continue
+        slug = make_slug(x)
+        keep = SLUG_SEED.get(slug)
+        if not keep:
+            cands = prev.get((x.get("date", ""), _norm_key(x.get("venue", ""))), [])
+            if any(make_slug(p) == slug for p in cands):
+                continue  # still has the same address: nothing to do
+            nw = _title_words(x)
+            hits = []
+            for p in cands:
+                pw = _title_words(p)
+                if nw and pw and (nw[:len(pw)] == pw or pw[:len(nw)] == nw):
+                    hits.append(make_slug(p))
+            hits = list(dict.fromkeys(hits))
+            if len(hits) != 1:
+                continue  # none, or ambiguous: leave it
+            keep = hits[0]
+        if keep == slug or keep in taken:
+            continue
+        x["slugPin"] = keep
+        taken.add(keep)
+        pinned += 1
+        print(f"  Address kept: {slug} -> {keep}")
+    return pinned
+
+
 def _snapshot(show, slug):
     rec = {f: show.get(f, "") for f in _ARCHIVE_FIELDS}
     rec["title"] = clean_title(show.get("title", ""))
@@ -2500,6 +2565,9 @@ def main():
     _se = fetch_show_edits()
     if _se:
         print(f"  Show edits: {apply_show_edits(deduped, _se)} moderator edit(s) applied")
+    _kept = pin_renamed_slugs(deduped, _prev_feed)
+    if _kept:
+        print(f"  Renamed shows kept their address: {_kept}")
     # Sold out (Sep 25 2026): venue pages flagged theirs while scraping; this
     # catches the rest -- Ticketmaster rows, Monqui's Etix links, and titles
     # that say it.
