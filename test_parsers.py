@@ -1374,6 +1374,10 @@ def coverage_check():
     if sv.coverage_items(rows, ln, t):
         bad.append("OK lists did not silence their venues")
     sv.STALE_OK, sv.SHORT_HORIZON_OK = _sok, _hok
+    fl = sv.coverage_flagged({"items": [{"venue": "A", "kind": "partial"}, {"venue": "B", "kind": "zero"},
+                                        {"venue": "C", "kind": "short"}]})
+    if fl != {"A": "partial", "C": "short"}:
+        bad.append(f"coverage_flagged {fl} (partial should be captured, zero has its own capture)")
     if bad:
         print("  FAIL coverage audit                " + "; ".join(bad))
         print("GATE FAILURE")
@@ -1435,6 +1439,44 @@ def browser_json_check():
     print("  ok   browser json                  raw response body first, unescaped HTML fallback")
 
 
+def sqs_rediscover_check():
+    # Dec 1 2026: Alberta Abbey's /eventcalendar?format=json 404ed on the
+    # runner. A 404 on a sqs_rediscover source reads the homepage nav and
+    # tries each events-looking link as ?format=json; the fixture JSON
+    # stands in for the renamed collection.
+    import requests
+    fx = load("albertaabbey-sq.json")
+    home = ('<nav><a href="/about">About</a><a href="/s/site.css">x</a>'
+            '<a href="https://www.albertaabbey.org/calendar">Calendar</a>'
+            '<a href="/upcoming-events/saw-the-musical">SAW</a>'
+            '<a href="https://other.example.com/events">elsewhere</a></nav>')
+    calls = []
+    def fake(u):
+        calls.append(u)
+        if u.endswith("/eventcalendar?format=json"):
+            raise requests.HTTPError("404 Client Error: Not Found for url: " + u)
+        if u.rstrip("/") in ("https://www.albertaabbey.org", "https://albertaabbey.org"):
+            return home
+        if u == "https://www.albertaabbey.org/upcoming-events?format=json":
+            return fx
+        if u.endswith("?format=json"):
+            return "<html>not json</html>"
+        raise requests.HTTPError("404 " + u)
+    cands = sv._sqs_candidates(home, "https://www.albertaabbey.org")
+    page, used, h = sv.sqs_rediscover("https://www.albertaabbey.org/eventcalendar?format=json", fake)
+    rows = sv.parse_albertaabbey(page, TODAY) if page else []
+    miss = sv.sqs_rediscover("https://www.albertaabbey.org/eventcalendar?format=json",
+                             lambda u: home if "format" not in u else (_ for _ in ()).throw(requests.HTTPError("404")))
+    ok = (cands == ["https://www.albertaabbey.org/calendar", "https://www.albertaabbey.org/upcoming-events"]
+          and used == "https://www.albertaabbey.org/upcoming-events?format=json"
+          and len(rows) == 25 and miss[0] is None and miss[2] == home)
+    if not ok:
+        print(f"  FAIL sqs rediscover               cands={cands} used={used} rows={len(rows)} miss={miss[:2]}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   sqs rediscover                404 collection -> homepage nav -> renamed events JSON (25 rows)")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1458,3 +1500,4 @@ if __name__ == "__main__":
     bunkbar_relaunch_check()
     siteground_wait_check()
     browser_json_check()
+    sqs_rediscover_check()

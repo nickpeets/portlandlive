@@ -1821,14 +1821,16 @@ _SR_COVER = re.compile(r"\s*(?:\$\d+|no)\s*cover\.?", re.I)
 _SR_SPLIT = re.compile(r"(?=\b(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:\s*-\s*\d{1,2}(?:st|nd|rd|th)?)?\b)")
 
 
-def _spare_room_urls():
+def _spare_room_urls(today=None):
     """This month's and next month's page. The site's own filename style is
     the lowercase month abbreviation it uses in links -- 'sept' for
-    September. A 404 on next month is the normal state until they post it."""
+    September. A 404 on next month is the normal state until they post it.
+    Dec 1 2026: takes the caller's today (the link filter passes its own),
+    so the suite's pinned November date doesn't read December's names."""
     import datetime as _dt
     ab = {1: "jan", 2: "feb", 3: "mar", 4: "apr", 5: "may", 6: "june",
           7: "july", 8: "aug", 9: "sept", 10: "oct", 11: "nov", 12: "dec"}
-    t = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=-8))).date()
+    t = today or _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=-8))).date()
     out = []
     for k in (0, 1):
         m = (t.month - 1 + k) % 12 + 1
@@ -1851,7 +1853,7 @@ def _spare_room_linked_months(html, today):
     """Month pages linked from events.htm (or any Spare Room page) for this
     month or later, minus the ones the source already fetches by name."""
     from urllib.parse import urljoin
-    known = {u.lower() for u in _spare_room_urls()}
+    known = {u.lower() for u in _spare_room_urls(today)}
     out, past = [], []
     for m in _SR_MONTH_LINK.finditer(html or ""):
         url = urljoin(_SR_BASE, m.group(1))
@@ -3497,6 +3499,9 @@ def _wix_all_events(page_url, prefetched_html):
     except Exception as e:
         print(f"  WARN: Wix page re-fetch failed ({page_url}): {type(e).__name__}: {e}; using the first fetch")
     initial, instance, has_more = _wix_warmup_events(html)
+    # Dec 1 2026: Tomorrow's Verse fell 68 -> 12 between two builds with no
+    # WARN -- say which tier served the rows so the log tells warmup from API.
+    print(f"  note: Wix {origin}: warmup {len(initial)} event(s), hasMore={has_more}")
     if not initial and not has_more:
         raise RuntimeError(f"Wix: no wix-warmup-data events block in {page_url}")
     if not has_more:
@@ -3543,6 +3548,7 @@ def _wix_all_events(page_url, prefetched_html):
             offset += len(evs)
             if not evs or offset >= total or len(raw) >= 2000:
                 break
+        print(f"  note: Wix {origin}: API {len(raw)} of total {total}")
         return raw if raw else initial
     except Exception as e:
         print(f"  WARN: Wix events API failed ({origin}): {type(e).__name__}: {e}; "
@@ -7428,7 +7434,10 @@ SOURCES = [
      "urls": ["https://wilfsrestaurant.com/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Stoller Wine Bar Newberg (stollerwinebar.com)", "parser": parse_stoller_newberg,
      "urls": ["https://www.stollerwinebar.com/wp-json/tribe/events/v1/events?per_page=100&categories=newberg"]},
+    # Dec 1 2026: /eventcalendar 404 on the runner (first zero, Nov 30) --
+    # sqs_rediscover finds the renamed events page from the homepage nav.
     {"name": "Alberta Abbey (albertaabbey.org)", "parser": parse_albertaabbey,
+     "sqs_rediscover": True,
      "urls": ["https://www.albertaabbey.org/eventcalendar?format=json"]},
     {"name": "The Scout Wine Bar (thescoutwinebar.com)", "parser": parse_scout,
      "urls": ["https://www.thescoutwinebar.com/events?format=json"]},
@@ -7694,6 +7703,72 @@ CAPTURE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "og", "he
 _CAPTURES = {}
 
 
+# Squarespace collection re-discovery (Dec 1 2026 auto-repair). Alberta
+# Abbey's /eventcalendar?format=json started answering 404 on the runner (the
+# www host redirects to the bare domain, which no longer has that page) -- a
+# renamed events page, the way Swan Dive's moved to /events-2-1. A source
+# marked {"sqs_rediscover": True} answers a 404 on its collection URL by
+# reading the site's homepage, trying each nav link that looks like an
+# events page as ?format=json, and keeping the first that is a Squarespace
+# events collection (has "upcoming"/"past"). The homepage is returned too so
+# a miss still leaves the runner's view in og/health/.
+_SQS_EVENTISH = re.compile(r"event|calendar|show|concert|music|happening|upcoming|whats-on|what-s-on", re.I)
+
+
+def _sqs_candidates(home_html, origin):
+    """Same-site links on a homepage that look like an events page, in page
+    order, as absolute URLs without query or fragment."""
+    out, seen = [], set()
+    host = re.sub(r"^https?://(www\.)?", "", origin).split("/")[0].lower()
+    for m in re.finditer(r'href=["\']([^"\'#?]+)', home_html or ""):
+        href = m.group(1).strip()
+        absu = _urljoin(origin + "/", href)
+        h = re.sub(r"^https?://(www\.)?", "", absu).split("/")[0].lower()
+        path = absu.split(h, 1)[-1] if h in absu else ""
+        if h != host or not path.strip("/") or not _SQS_EVENTISH.search(path):
+            continue
+        if re.search(r"\.(css|js|png|jpe?g|gif|svg|webp|ico)$|/s/|/static/|/api/", path, re.I):
+            continue
+        # A single event's page (/events/some-show) -> its collection.
+        parts = [x for x in path.split("/") if x]
+        col = "/" + parts[0]
+        u = _urljoin(origin + "/", col)
+        if u not in seen:
+            seen.add(u)
+            out.append(u)
+    return out
+
+
+def sqs_rediscover(url, fetcher=None):
+    """(page, used_url, homepage) for a Squarespace source whose collection URL
+    404ed. page is None when no events collection was found."""
+    fetcher = fetcher or fetch
+    m = re.match(r"(https?://)(www\.)?([^/]+)", url)
+    origins = [f"{m.group(1)}{m.group(2) or ''}{m.group(3)}",
+               f"{m.group(1)}{'' if m.group(2) else 'www.'}{m.group(3)}"] if m else []
+    home = None
+    for origin in origins:
+        try:
+            home = fetcher(origin + "/")
+        except Exception as e:
+            print(f"  note: rediscover {origin}/: {type(e).__name__}: {str(e)[:80]}")
+            continue
+        for cand in _sqs_candidates(home, origin)[:8]:
+            ju = cand + "?format=json"
+            if ju == url:
+                continue
+            try:
+                page = fetcher(ju)
+                data = json.loads(page)
+            except Exception:
+                continue
+            if isinstance(data, dict) and ("upcoming" in data or "past" in data):
+                print(f"  note: rediscovered events collection at {ju} (was {url})")
+                return page, ju, home
+        break
+    return None, None, home
+
+
 def _cap_slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:60] or "source"
 
@@ -7736,9 +7811,12 @@ VENUE_PAGES = {}
 
 
 def coverage_flagged(health):
-    """Pure: venue -> kind for last run's short/stale health rows."""
+    """Pure: venue -> kind for last run's short/stale/partial health rows.
+    Dec 1 2026: 'partial' added -- Tomorrow's Verse went 68 -> 12 with no
+    WARN and no page saved (only zeros were captured), so the repair run had
+    nothing to look at."""
     return {i["venue"]: i["kind"] for i in (health or {}).get("items", [])
-            if i.get("kind") in ("short", "stale") and i.get("venue")}
+            if i.get("kind") in ("short", "stale", "partial") and i.get("venue")}
 
 
 def _prev_coverage_flags():
@@ -7818,7 +7896,16 @@ def scrape():
                     rows = src["parser"](page, today)
                     mark_sold_out(rows, page if isinstance(page, str) else None)
                 else:
-                    page = fetch(url)
+                    try:
+                        page = fetch(url)
+                    except requests.HTTPError as he:
+                        if not (src.get("sqs_rediscover") and "404" in str(he)):
+                            raise
+                        page, used, home = sqs_rediscover(url)
+                        if page is None:
+                            last_page = home
+                            raise
+                        FETCH_NOTES.setdefault(src["name"], f"collection moved: {url} 404, read {used}")
                     last_page = page
                     rows = src["parser"](page, today)
                     mark_sold_out(rows, page if isinstance(page, str) else None)
