@@ -3553,6 +3553,30 @@ def _wix_all_events(page_url, prefetched_html):
             if not evs or offset >= total or len(raw) >= 2000:
                 break
         print(f"  note: Wix {origin}: API {len(raw)} of total {total}")
+        # Dec 2 2026 (auto-repair): Tomorrow's Verse's API itself now says
+        # total 18 (68 on Nov 29) -- the weekly regulars (Bluegrass & Brews,
+        # TV Unplugged, Music Bingo) left the status-filtered query. One
+        # unfiltered page says whether they still exist under another status;
+        # SCHEDULED/STARTED ones it finds are kept (_wix_rows re-checks status).
+        try:
+            probe = sess.post(api, headers=h, timeout=30, data=json.dumps(
+                {"limit": 100, "offset": 0, "fieldset": ["FULL", "DETAILS"]}))
+            if probe.status_code == 200:
+                pj = probe.json()
+                pev = pj.get("events") or []
+                have = {e.get("id") for e in raw}
+                extra = [e for e in pev if e.get("id") not in have
+                         and e.get("status") in ("SCHEDULED", "STARTED", 0)]
+                st = {}
+                for e in pev:
+                    st[str(e.get("status"))] = st.get(str(e.get("status")), 0) + 1
+                print(f"  note: Wix {origin}: unfiltered probe total {pj.get('total')}, "
+                      f"first page statuses {st}, {len(extra)} scheduled event(s) the filter missed")
+                raw.extend(extra)
+            else:
+                print(f"  note: Wix {origin}: unfiltered probe HTTP {probe.status_code}")
+        except Exception as pe:
+            print(f"  note: Wix {origin}: unfiltered probe failed: {type(pe).__name__}")
         return raw if raw else initial
     except Exception as e:
         if trust_short:
@@ -3604,9 +3628,26 @@ def _wix_rows(raw, venue, origin, today):
 
 _TV_EVENTS_PAGE = "https://www.youenjoymybeer.com/events"
 
+# Dec 2 2026 (auto-repair): the site's nav also has /live-music and
+# /schedule pages. While the reader comes back far under the venue's usual
+# count, the runner saves both to og/health/ so the repair run can see
+# whether the weekly regulars moved there.
+_TV_SIDE_PAGES = ("https://www.youenjoymybeer.com/schedule", "https://www.youenjoymybeer.com/live-music")
+_TV_THIN = 30
+
+
 def parse_tomorrowsverse(html, today):
     raw = _wix_all_events(_TV_EVENTS_PAGE, html)
-    return _wix_rows(raw, "Tomorrow's Verse", "https://www.youenjoymybeer.com", today)
+    rows = _wix_rows(raw, "Tomorrow's Verse", "https://www.youenjoymybeer.com", today)
+    if len(rows) < _TV_THIN:
+        for u in _TV_SIDE_PAGES:
+            try:
+                _save_capture("Tomorrow's Verse " + u.rsplit("/", 1)[-1], fetch(u),
+                              f"side page while the Wix reader has {len(rows)} rows")
+            except Exception as e:
+                _save_capture("Tomorrow's Verse " + u.rsplit("/", 1)[-1], None,
+                              f"{u}: {type(e).__name__}: {str(e)[:100]}")
+    return rows
 
 _RUINS_PAGE = "https://www.theruins.org/music-calendar"
 
@@ -5008,6 +5049,52 @@ def parse_pam(html, today):
 _RESER_KEEP = {"concert", "dance", "music"}
 
 
+# Dec 2 2026 (auto-repair): thereser.org's Tribe REST API answers 404 since
+# Dec 1 (it was 0 rows, quietly, from Nov 17). The site still runs The Events
+# Calendar (/events/page/N, /venue/..., a webcal ?ical=1 subscribe link in
+# search results), so the REST route was switched off, not the calendar. The
+# source now falls back to the calendar's iCal export, paged by
+# tribe-bar-date, with the same Concert/Dance/Music category filter.
+_RESER_ICS_PAGE = "https://thereser.org/events/?ical=1&tribe-bar-date=%s"
+
+
+def _reser_ics_rows(text, today, horizon):
+    import html as _html
+    from zoneinfo import ZoneInfo
+    pt = ZoneInfo("America/Los_Angeles")
+    nb, addr = VENUE_INFO.get("The Reser", ("Beaverton", ""))
+    text = re.sub(r"\r?\n[ \t]", "", (text or "").replace("\r\n", "\n"))
+    out, last = [], None
+    for blk in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", text, re.S):
+        ds = re.search(r"^DTSTART(;[^:\n]*)?:(\d{8})(?:T(\d{2})(\d{2})\d{2}(Z?))?", blk, re.M)
+        sm = re.search(r"^SUMMARY:(.*)$", blk, re.M)
+        if not (ds and sm):
+            continue
+        y, mo, d = int(ds.group(2)[:4]), int(ds.group(2)[4:6]), int(ds.group(2)[6:])
+        if ds.group(3):
+            dt = datetime.datetime(y, mo, d, int(ds.group(3)), int(ds.group(4)),
+                                   tzinfo=datetime.timezone.utc if ds.group(5) else pt).astimezone(pt)
+            day, tm = dt.date(), "%d:%02d %s" % (dt.hour % 12 or 12, dt.minute, "AM" if dt.hour < 12 else "PM")
+        else:
+            day, tm = datetime.date(y, mo, d), ""
+        last = max(last, day) if last else day
+        cm = re.search(r"^CATEGORIES:(.*)$", blk, re.M)
+        cats = {c.strip().lower() for c in _ics_unescape(cm.group(1) if cm else "").split(",")}
+        if not (cats & _RESER_KEEP) or not (today <= day <= horizon):
+            continue
+        title = re.sub(r"\s+", " ", clean(_html.unescape(_ics_unescape(sm.group(1))))).strip()
+        um = re.search(r"^URL(?:;[^:\n]*)?:(\S+)$", blk, re.M)
+        im = re.search(r"^ATTACH;[^:\n]*FMTTYPE=image/[^:\n]*:(\S+)$", blk, re.M)
+        de = re.search(r"^DESCRIPTION:(.*)$", blk, re.M)
+        blob = title + " " + re.sub(r"<[^>]+>", " ", _html.unescape(_ics_unescape(de.group(1) if de else "")))[:400]
+        if title:
+            out.append({"title": title, "venue": "The Reser", "neighborhood": nb, "address": addr,
+                        "date": day.isoformat(), "time": tm,
+                        "venueUrl": um.group(1) if um else "https://thereser.org/shows-and-events/",
+                        "imageUrl": im.group(1) if im else "", "age": _age_in_text(blob)})
+    return out, last
+
+
 def parse_reser(html, today):
     """Patricia Reser Center for the Arts (Beaverton, 12625 SW Crescent).
     The Events Calendar REST API, like Kelly's. Their calendar mixes
@@ -5023,6 +5110,27 @@ def parse_reser(html, today):
     out, seen = [], set()
     nb, addr = VENUE_INFO.get("The Reser", ("Beaverton", ""))
     horizon = today + datetime.timedelta(days=120)
+    if (html or "").lstrip().startswith("BEGIN:VCALENDAR"):
+        rows, last = _reser_ics_rows(html, today, horizon)
+        for _ in range(8):   # each export is one list page; walk forward by date
+            if not last or last >= horizon:
+                break
+            try:
+                more, nlast = _reser_ics_rows(fetch(_RESER_ICS_PAGE % (last + datetime.timedelta(days=1)).isoformat()),
+                                              today, horizon)
+            except Exception as e:
+                print(f"  note: The Reser iCal page after {last}: {type(e).__name__}: {str(e)[:80]}")
+                break
+            if not nlast or nlast <= last:
+                break
+            rows += more
+            last = nlast
+        for r in rows:
+            k = (r["date"], r["title"].lower())
+            if k not in seen:
+                seen.add(k)
+                out.append(r)
+        return out
     try:
         data = json.loads(html)
     except Exception:
@@ -6389,10 +6497,24 @@ def parse_trinity(html, today):
 
 
 # ---- CORNER14 (508 14th St, Oregon City). Wix Events: Sounds of Saturday
-# and Music Mondays. Trivia Tuesdays is skipped. A small calendar the page's
-# warmup blob carries in full (hasMore was false at capture), so no API tier.
+# and Music Mondays. Trivia Tuesdays is skipped.
+# Dec 2 2026 (auto-repair): flagged stale (no new show since Nov 11, 5 rows).
+# It read the warmup blob only, on the strength of hasMore=false -- the same
+# trust that hid 50 of Tomorrow's Verse's 68 events (dda3f272). It now asks
+# the Wix Events API like Tomorrow's Verse; any API failure falls back to
+# every widget's warmup events, as before.
+_C14_PAGE = "https://www.corner14oc.com/event-list"
+
+
 def parse_corner14(html, today):
-    raw = [e for e in _wix_warmup_all(html) if not re.search(r"trivia|bingo|karaoke", e.get("title") or "", re.I)]
+    raw = []
+    try:
+        raw = _wix_all_events(_C14_PAGE, html)
+    except Exception as e:
+        print(f"  note: CORNER14 Wix API tier: {type(e).__name__}: {str(e)[:80]}")
+    ids = {e.get("id") for e in raw}
+    raw += [e for e in _wix_warmup_all(html) if e.get("id") not in ids or e.get("id") is None]
+    raw = [e for e in raw if not re.search(r"trivia|bingo|karaoke", e.get("title") or "", re.I)]
     return _wix_rows(raw, "CORNER14", "https://www.corner14oc.com", today)
 
 
@@ -7638,7 +7760,10 @@ SOURCES = [
      "tls": True, "may_be_empty": True,
      "urls": ["https://portlandartmuseum.org/wp-json/tribe/events/v1/events?per_page=100"]},
     {"name": "The Reser (Beaverton)", "parser": parse_reser, "may_be_empty": True,
-     "urls": ["https://thereser.org/wp-json/tribe/events/v1/events?per_page=100"]},
+     "urls": ["https://thereser.org/wp-json/tribe/events/v1/events?per_page=100"],
+     # Dec 2 2026: REST 404 since Dec 1 -> the calendar's iCal export.
+     "fallback_urls": ["https://thereser.org/events/?ical=1",
+                       "https://thereser.org/?post_type=tribe_events&ical=1&eventDisplay=list"]},
     {"name": "The Headliners Club (Lake Oswego)", "parser": parse_headliners,
      "urls": ["https://theheadlinersclub.com/wp-json/tribe/events/v1/events?per_page=50"]},
     # Oct 27 2026: site rebuilt; the WordPress feed is gone. /shows is plain
@@ -7936,6 +8061,20 @@ def save_coverage_captures(flagged, rows, last_page, src_name):
                           f"source {src_name}")
 
 
+def _source_urls(src, ok):
+    """A source's urls, then -- only while nothing has fetched and parsed --
+    its fallback_urls, first success wins (Dec 2 2026: The Reser's REST API
+    404s; its iCal export is the second door). A fallback that served is
+    named in FETCH_NOTES."""
+    for u in src["urls"]:
+        yield u
+    for u in src.get("fallback_urls") or ():
+        if ok():
+            return
+        FETCH_NOTES[src["name"]] = f"primary failed ({FETCH_NOTES.get(src['name'], '')[:80]}); trying {u}"
+        yield u
+
+
 def scrape():
     pacific = datetime.timezone(datetime.timedelta(hours=-8))
     today = datetime.datetime.now(pacific).date()
@@ -7966,7 +8105,7 @@ def scrape():
         fetched_ok = False
         raw_count = 0
         last_page = None
-        for url in src["urls"]:
+        for url in _source_urls(src, lambda: fetched_ok):
             # Per-venue isolation: a single source throwing (exception, timeout,
             # bot-challenge, shape change) must NOT abort the scrape or lose the
             # other venues. Log loudly and continue.
@@ -8030,7 +8169,8 @@ def scrape():
         print(f"  {src['name']}: {len(got)} shows")
         if src["name"] in EARLY_STOP_PAGES:
             _save_capture(src["name"], EARLY_STOP_PAGES.pop(src["name"]), FETCH_NOTES.get(src["name"], ""))
-        if not got and not src.get("may_be_empty") and src["name"] not in _CAPTURES:
+        if not got and (not src.get("may_be_empty") or (src.get("fallback_urls") and not fetched_ok)) \
+                and src["name"] not in _CAPTURES:
             _save_capture(src["name"], last_page, FETCH_NOTES.get(src["name"], ""))
         if flagged and got:
             save_coverage_captures(flagged, got, last_page, src["name"])

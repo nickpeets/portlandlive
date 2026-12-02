@@ -50,6 +50,16 @@ def _no_network(url, *a, **k):
 
 sv.fetch = _no_network
 sv.SD_RETRY_PAUSE_S = 0
+
+
+class _NoNetSession:
+    """requests.Session stand-in: the Wix readers open their own session."""
+    cookies = {}
+    def get(self, url, *a, **k): _no_network(url)
+    def post(self, url, *a, **k): _no_network(url)
+
+
+sv.requests.Session = _NoNetSession
 if hasattr(sv, "fetch_headless"):
     sv.fetch_headless = _no_network
 
@@ -1549,6 +1559,50 @@ def wix_hasmore_check():
     print("  ok   wix hasMore                   API read even when the warmup says hasMore=False; its failure falls back quietly")
 
 
+def reser_ics_check():
+    # Dec 2 2026: The Reser's Tribe REST 404s; its iCal export is the fallback,
+    # one list page per file, walked forward by tribe-bar-date.
+    import datetime as _d
+    def ev(day, hm, title, cats, img=True):
+        lines = ["BEGIN:VEVENT", f"DTSTART;TZID=America/Los_Angeles:{day}T{hm}00",
+                 f"SUMMARY:{title}", f"CATEGORIES:{cats}", f"URL:https://thereser.org/event/{title[:5].lower()}/"]
+        if img:
+            lines.append(f"ATTACH;FMTTYPE=image/jpeg:https://thereser.org/wp-content/uploads/{title[:3]}.jpg")
+        lines += ["DESCRIPTION:All ages welcome", "END:VEVENT"]
+        return "\r\n".join(lines)
+    cal = lambda *e: "BEGIN:VCALENDAR\r\nVERSION:2.0\r\n" + "\r\n".join(e) + "\r\nEND:VCALENDAR\r\n"
+    p1 = cal(ev("20261213", "1930", "Haley Johnsen", "Concert,Music"),
+             ev("20261214", "1900", "Improv Class", "Classes"),
+             ev("20261215", "1400", "The Nutcracker", "Dance"))
+    p2 = cal(ev("20270110", "1930", "Kalani Pe\\, a", "Concert"))
+    asked = []
+    old = sv.fetch
+    sv.fetch = lambda u: (asked.append(u), p2 if "2026-12-16" in u else cal())[1]
+    try:
+        rows = sv.parse_reser(p1, _d.date(2026, 12, 2))
+    finally:
+        sv.fetch = old
+    got = [(r["date"], r["time"], r["title"], bool(r["imageUrl"]), r["age"]) for r in rows]
+    want = [("2026-12-13", "7:30 PM", "Haley Johnsen", True, "all-ages"),
+            ("2026-12-15", "2:00 PM", "The Nutcracker", True, "all-ages"),
+            ("2027-01-10", "7:30 PM", "Kalani Pe, a", True, "all-ages")]
+    # _source_urls: fallbacks only while nothing has served
+    src = {"name": "X", "urls": ["a"], "fallback_urls": ["b", "c"]}
+    state = {"ok": False}
+    seq = []
+    for u in sv._source_urls(src, lambda: state["ok"]):
+        seq.append(u)
+        if u == "b":
+            state["ok"] = True
+    ok_seq = list(sv._source_urls({"name": "Y", "urls": ["a"], "fallback_urls": ["b"]}, lambda: True))
+    sv.FETCH_NOTES.pop("X", None)
+    if got != want or seq != ["a", "b"] or ok_seq != ["a"]:
+        print(f"  FAIL reser ics                    {got} {seq} {ok_seq} {asked}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   reser ics                     REST 404 -> iCal export, categories kept, paged by date; fallback urls only on failure")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1575,3 +1629,4 @@ if __name__ == "__main__":
     sqs_rediscover_check()
     abbey_rhp_series_check()
     wix_hasmore_check()
+    reser_ics_check()
