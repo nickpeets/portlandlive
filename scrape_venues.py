@@ -8505,6 +8505,7 @@ STALE_OK = {            # venue -> dated reason it's fine
     "The Wild Hare Saloon": "2026-11-30: own Google Calendar last modified Nov 9, newest event created Oct 20; 10 upcoming, all read",
     "Wilfs": "2026-11-30: own Tribe API total 8 upcoming through Jan 1 (incl. closed days), all read",
     "Tigardville Station": "2026-11-30: own SpotHopper API, all pages read (3ee386fa), still only the Oct-booked Dec 4-26 bands plus holidays and Feb 22 Margarita Day",
+    "CORNER14": "2026-12-02: own Wix Events API read in full (614c8192): 83 scheduled = 78 Trivia Tuesdays + 5 Music Mondays (Dec 7-Jan 18), all in the feed; Sounds of Saturday nights are CANCELED there",
 }
 # Last day each venue gained a never-seen show, worked out from the git history
 # of shows.json on Nov 23 2026 (history starts Sep 29, so "2026-09-29" means
