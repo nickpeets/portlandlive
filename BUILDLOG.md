@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 480867008 — CORNER14 to STALE_OK; Tomorrow's Verse settled; The Reser needs a new reader
+
+Dec 2 2026 (auto-repair, wrap-up). Second verify build (after 8b9394d2): Tomorrow's Verse's Wix API lists 830 CANCELED events (Bluegrass & Brews 131, Mixtape Music Bingo 122, Trivia With Sam 121, Cribbage 42...) — the regulars were cancelled at the source; the net no longer holds them, 'partial' cleared, 9 rows in the feed (was 45 with held rows). CORNER14's API read in full: 78 Trivia Tuesdays + the 5 Music Mondays we have, Sounds of Saturday cancelled — added to STALE_OK (verifies on the next build). The Reser: the fallback capture shows thereser.org moved off The Events Calendar to a plain 'events' post archive (/events/, /events/page/N/) whose cards carry only a "Posted" date — show dates live on each event page or in secure.thereser.org; needs a new reader that opens each /events/<slug>/ page (iCal fallback stays harmless). WonderLove short (hand-typed page, coverage capture now saved) to be checked on its capture next run. Realm zero again (SiteGround 202, held till Dec 10), Goodfoot zero (held till Dec 8) — known flappers.
+
 ### 8b9394d22 — Safety net skips source-cancelled nights; Reser fallback captures
 
 Dec 2 2026 (auto-repair, second pass). Verify build after 614c8192: CORNER14's Wix API answered 83 scheduled (warmup had 6) but still 5 rows in the window; The Reser's iCal fallback ran and read 0 with no WARN; Tomorrow's Verse's unfiltered probe showed 57 CANCELED on its first page (total 1,283, 12 scheduled) and the side pages (/schedule, /live-music) hold only the same Wix events — the weekly regulars were cancelled at the source. The Wix reader now also reads CANCELED events into CANCELED_KEYS and safety_net() stops holding those nights (test wix_canceled). The Reser saves whatever its fallback served to og/health/ when it yields nothing. Wix API log lines name the top titles.
