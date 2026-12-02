@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 4d6e8475f — WonderLove reads "December12th"; to SHORT_HORIZON_OK
+
+Dec 2 2026 (auto-repair). The WonderLove coverage capture holds December only (25 hand-typed cards, Dec 2-31, no later month, no pager) — a month-at-a-time page, added to SHORT_HORIZON_OK. One card's date read "December12th" with no space, so GRINCHMAS (Dec 12) was dropped; the date pattern takes an optional gap now (fixture wonderlove-dec2026.html, 13 -> 14 rows).
+
 ### 480867008 — CORNER14 to STALE_OK; Tomorrow's Verse settled; The Reser needs a new reader
 
 Dec 2 2026 (auto-repair, wrap-up). Second verify build (after 8b9394d2): Tomorrow's Verse's Wix API lists 830 CANCELED events (Bluegrass & Brews 131, Mixtape Music Bingo 122, Trivia With Sam 121, Cribbage 42...) — the regulars were cancelled at the source; the net no longer holds them, 'partial' cleared, 9 rows in the feed (was 45 with held rows). CORNER14's API read in full: 78 Trivia Tuesdays + the 5 Music Mondays we have, Sounds of Saturday cancelled — added to STALE_OK (verifies on the next build). The Reser: the fallback capture shows thereser.org moved off The Events Calendar to a plain 'events' post archive (/events/, /events/page/N/) whose cards carry only a "Posted" date — show dates live on each event page or in secure.thereser.org; needs a new reader that opens each /events/<slug>/ page (iCal fallback stays harmless). WonderLove short (hand-typed page, coverage capture now saved) to be checked on its capture next run. Realm zero again (SiteGround 202, held till Dec 10), Goodfoot zero (held till Dec 8) — known flappers.
