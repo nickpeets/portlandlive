@@ -1603,6 +1603,32 @@ def reser_ics_check():
     print("  ok   reser ics                     REST 404 -> iCal export, categories kept, paged by date; fallback urls only on failure")
 
 
+def wix_canceled_check():
+    # Dec 2 2026: Tomorrow's Verse's weekly regulars were cancelled at the
+    # source; the safety net must not hold cancelled nights.
+    import datetime as _d
+    origin = "https://www.youenjoymybeer.com"
+    ev = lambda day, t: {"title": t, "status": "CANCELED", "slug": "x",
+                         "scheduling": {"config": {"startDate": f"2026-12-{day:02d}T03:00:00.000Z"}}}
+    sv.WIX_CANCELED[origin] = [ev(9, "Bluegrass & Brews")]
+    sv.CANCELED_KEYS.clear()
+    try:
+        sv._wix_rows([], "Tomorrow's Verse", origin, _d.date(2026, 12, 2))
+        keys = set(sv.CANCELED_KEYS)
+        prev = [{"venue": "Tomorrow's Verse", "date": "2026-12-08", "title": "Bluegrass & Brews"},
+                {"venue": "Tomorrow's Verse", "date": "2026-12-08", "title": "Bobby Vega"}]
+        keep, _lg, rep = sv.safety_net([], prev, {}, {"Tomorrow's Verse": [60, 70]}, _d.date(2026, 12, 2),
+                                       canceled=keys)
+    finally:
+        sv.WIX_CANCELED.clear(); sv.CANCELED_KEYS.clear()
+    want_key = ("Tomorrow's Verse", "2026-12-08", "bluegrassbrews")
+    if keys != {want_key} or [k["title"] for k in keep] != ["Bobby Vega"]:
+        print(f"  FAIL wix canceled                 {keys} {keep}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   wix canceled                  source-cancelled nights become CANCELED_KEYS; the safety net skips them")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1630,3 +1656,4 @@ if __name__ == "__main__":
     abbey_rhp_series_check()
     wix_hasmore_check()
     reser_ics_check()
+    wix_canceled_check()

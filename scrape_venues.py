@@ -3552,31 +3552,35 @@ def _wix_all_events(page_url, prefetched_html):
             offset += len(evs)
             if not evs or offset >= total or len(raw) >= 2000:
                 break
-        print(f"  note: Wix {origin}: API {len(raw)} of total {total}")
+        from collections import Counter as _C
+        print(f"  note: Wix {origin}: API {len(raw)} of total {total}; most: "
+              f"{_C(clean(e.get('title') or '') for e in raw).most_common(5)}")
         # Dec 2 2026 (auto-repair): Tomorrow's Verse's API itself now says
-        # total 18 (68 on Nov 29) -- the weekly regulars (Bluegrass & Brews,
-        # TV Unplugged, Music Bingo) left the status-filtered query. One
-        # unfiltered page says whether they still exist under another status;
-        # SCHEDULED/STARTED ones it finds are kept (_wix_rows re-checks status).
+        # total 18 (68 on Nov 29). An unfiltered probe on the first build
+        # showed 57 CANCELED events on its first page: the weekly regulars
+        # (Bluegrass & Brews, TV Unplugged, Music Bingo...) were cancelled at
+        # the source. Read the CANCELED set too; _wix_rows turns it into
+        # CANCELED_KEYS so the safety net stops re-adding those nights.
+        canceled, coff = [], 0
         try:
-            probe = sess.post(api, headers=h, timeout=30, data=json.dumps(
-                {"limit": 100, "offset": 0, "fieldset": ["FULL", "DETAILS"]}))
-            if probe.status_code == 200:
-                pj = probe.json()
-                pev = pj.get("events") or []
-                have = {e.get("id") for e in raw}
-                extra = [e for e in pev if e.get("id") not in have
-                         and e.get("status") in ("SCHEDULED", "STARTED", 0)]
-                st = {}
-                for e in pev:
-                    st[str(e.get("status"))] = st.get(str(e.get("status")), 0) + 1
-                print(f"  note: Wix {origin}: unfiltered probe total {pj.get('total')}, "
-                      f"first page statuses {st}, {len(extra)} scheduled event(s) the filter missed")
-                raw.extend(extra)
-            else:
-                print(f"  note: Wix {origin}: unfiltered probe HTTP {probe.status_code}")
-        except Exception as pe:
-            print(f"  note: Wix {origin}: unfiltered probe failed: {type(pe).__name__}")
+            for _ in range(10):
+                resp = sess.post(api, headers=h, timeout=30, data=json.dumps(
+                    {"limit": 100, "offset": coff, "fieldset": ["FULL"],
+                     "filter": {"status": ["CANCELED"]}}))
+                if resp.status_code != 200:
+                    break
+                pj = resp.json()
+                evs = pj.get("events") or []
+                canceled.extend(evs)
+                coff += len(evs)
+                if not evs or coff >= pj.get("total", 0):
+                    break
+            from collections import Counter as _C
+            top = _C(clean(e.get("title") or "") for e in canceled).most_common(6)
+            print(f"  note: Wix {origin}: {len(canceled)} canceled event(s); most: {top}")
+        except Exception as ce:
+            print(f"  note: Wix {origin}: canceled query failed: {type(ce).__name__}")
+        WIX_CANCELED[origin] = canceled
         return raw if raw else initial
     except Exception as e:
         if trust_short:
@@ -3588,7 +3592,15 @@ def _wix_all_events(page_url, prefetched_html):
         _DEGRADED_ORIGINS.add(origin)
         return initial
 
-def _wix_rows(raw, venue, origin, today):
+WIX_CANCELED = {}      # origin -> Wix events the site marks CANCELED
+CANCELED_KEYS = set()  # _show_key()s a source says are cancelled; the safety net skips them
+
+
+def _wix_rows(raw, venue, origin, today, _canceled=False):
+    if not _canceled and WIX_CANCELED.get(origin):
+        ce = [dict(e, status="SCHEDULED") for e in WIX_CANCELED[origin]]
+        for r in _wix_rows(ce, venue, origin, today, _canceled=True):
+            CANCELED_KEYS.add(_show_key(r))
     if origin in _DEGRADED_ORIGINS:
         DEGRADED_VENUES.add(venue)
     """Wix event objects (warmup or API shape -- they differ only in status
@@ -5130,10 +5142,16 @@ def parse_reser(html, today):
             if k not in seen:
                 seen.add(k)
                 out.append(r)
+        if not out:
+            _save_capture("The Reser (iCal)", html, f"{html.count('BEGIN:VEVENT')} VEVENT(s), last {last}, "
+                                                     f"none Concert/Dance/Music in window")
         return out
     try:
         data = json.loads(html)
     except Exception:
+        # Dec 2 2026: the first iCal fallback build read 0 with no WARN --
+        # the export URL served something that is neither iCal nor JSON.
+        _save_capture("The Reser (fallback page)", html, "neither iCal nor Tribe JSON")
         return out
     pages = [data]
     nxt = data.get("next_rest_url")
@@ -8395,7 +8413,7 @@ def _show_key(s):
     return (s.get("date") or "", re.sub(r"[^a-z0-9]+", "", (s.get("title") or "").lower()))
 
 
-def safety_net(scraped, prev_rows, prev_last_good, hist, today):
+def safety_net(scraped, prev_rows, prev_last_good, hist, today, canceled=None):
     """Returns (rows_to_keep_from_before, last_good, report). Pure: no I/O.
 
     scraped: this run's rows. prev_rows: last manual_shows.json rows (scraped
@@ -8404,8 +8422,11 @@ def safety_net(scraped, prev_rows, prev_last_good, hist, today):
     today_s = today.isoformat()
     counts = Counter(s.get("venue", "") for s in scraped)
     by_prev = defaultdict(list)
+    canceled = CANCELED_KEYS if canceled is None else canceled
     for s in prev_rows:
-        if (s.get("date") or "") >= today_s:
+        if (s.get("date") or "") >= today_s and _show_key(s) not in canceled:
+            # Dec 2 2026: a night the venue's own feed marks cancelled is
+            # not held (Tomorrow's Verse's cancelled weekly regulars).
             by_prev[s.get("venue", "")].append(s)
     last_good = dict(prev_last_good or {})
     keep, report = [], {"zero": {}, "partial": {}, "expired": {}}
