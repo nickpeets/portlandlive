@@ -1,6 +1,12 @@
 {
- "captured": "2026-12-02T17:52Z",
+ "captured": "2026-12-02T18:07Z",
  "sources": [
+  {
+   "source": "Realm (realmpdx.com)",
+   "note": "chrome: ChallengeError 202 \u00b7 safari: ChallengeError 202 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 202 \u00b7 safari retry: ChallengeError 202",
+   "file": "realm-realmpdx-com.html",
+   "bytes": 176
+  },
   {
    "source": "CORNER14 (coverage)",
    "note": "coverage: stale -- 5 rows, furthest 2027-01-18; source CORNER14 (corner14oc.com)",
@@ -11,7 +17,7 @@
    "source": "WonderLove (coverage)",
    "note": "coverage: short -- 13 rows, furthest 2026-12-31; source WonderLove (wonderlovepdx.com)",
    "file": "wonderlove-coverage.html",
-   "bytes": 283701
+   "bytes": 283751
   },
   {
    "source": "Beach Hut Deli Tigard (beachhutdeli.com)",
@@ -20,10 +26,16 @@
    "bytes": 90947
   },
   {
+   "source": "The Reser (fallback page)",
+   "note": "neither iCal nor Tribe JSON",
+   "file": "the-reser-fallback-page.html",
+   "bytes": 80001
+  },
+  {
    "source": "Tomorrow's Verse schedule",
    "note": "side page while the Wix reader has 18 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1295996
+   "bytes": 1295939
   },
   {
    "source": "Tomorrow's Verse live-music",
