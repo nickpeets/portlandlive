@@ -1733,6 +1733,7 @@ function loadTallies(tries){
     const t = { h: {}, g: {}, f: {} };
     (r.data || []).forEach(function(x){ if(t[x.kind]) t[x.kind][x.id] = x.n; });
     TALLIES = t;
+    heatRebuild();           // Heating Up scores off these same counts
     showTallyRefresh();
     if(isFeedRoute(parseRoute().type)) reRenderCurrentView();
   }).catch(function(){});
@@ -1807,27 +1808,17 @@ function tallyBump(kind, id, delta){
     });
   });
 }
-// Heating Up (Sep 24 2026, Nick). Shows gaining momentum: hearts and "I'm
-// going" from the LAST 7 DAYS (show_heat, schema-heating-up.sql), going
-// counting double. Upcoming music in the next 30 days scoring 3+ qualify, and
-// nothing about it shows -- not the "Heating Up 🔥N" button on the first day
-// header, not the 🔥 chips -- until at least 5 shows do.
-// 90 days, not 30 (Sep 25 2026): The Brothers Comatose, Oct 31, was the
-// hottest show on the site and sat just outside a 30-day window. Nick kept 90
-// on the condition that something tells him when to revisit it -- see
-// heatReviewFlag below.
-// Widening window (Oct 13 2026, Nick: Heating Up kept vanishing "under the
-// current rules" -- a slow week dropped it under 5 shows and the whole
-// feature disappeared). show_heat_windows returns each show's counts for the
-// last 7, 14 and 30 days; the page uses the SHORTEST window in which 5+ shows
-// qualify, and the banner names it. Busy weeks stay at 7 days on their own.
-// If that RPC isn't there yet, the old 7-day show_heat is used as before.
-const HEAT_MIN_SCORE = 3, HEAT_MIN_SHOWS = 5, HEAT_DAYS = 90;
-const HEAT_WINDOWS = [7, 14, 30];
-const HEAT_WINDOW_WORDS = { 7: 'the past week', 14: 'the past 2 weeks', 30: 'the past month' };
-let HEAT = { h: {}, g: {} }, HEAT_SET = new Set(), HEAT_WIN = 7;
-function heatWindowWords(){ return HEAT_WINDOW_WORDS[HEAT_WIN] || 'the past week'; }
-function heatScore(s){ return 2 * ((s._slug && HEAT.g[s._slug]) || 0) + (HEAT.h[favKey(s)] || 0); }
+// Heating Up (Sep 24 2026, Nick). Rebuilt Dec 1 2026 (Nick: "would it make
+// more sense if they were shows happening in the next 2 weeks that people
+// hearted or said they're going to?"). Now: music shows in the NEXT 14 DAYS,
+// scored on every heart and "I'm going" ever made (the same all-time counts
+// the cards show, from show_tallies -- no extra RPC), going counting double.
+// A show needs 3+ to make it, and nothing about Heating Up shows until 5 do.
+// The old activity windows (show_heat / show_heat_windows, 7/14/30 days of
+// taps, 90 days out) are retired; their SQL functions stay but go unused.
+const HEAT_MIN_SCORE = 3, HEAT_MIN_SHOWS = 5, HEAT_DAYS = 14;
+let HEAT_SET = new Set();
+function heatScore(s){ return 2 * ((s._slug && TALLIES.g[s._slug]) || 0) + (TALLIES.h[favKey(s)] || 0); }
 function heatLive(){ return HEAT_SET.size >= HEAT_MIN_SHOWS; }
 function heatRebuild(){
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -1836,40 +1827,7 @@ function heatRebuild(){
   HEAT_SET = new Set(state.shows.filter(function(s){
     return s._slug && s.date >= today && s.date <= last && s.contentType === 'music' && heatScore(s) >= HEAT_MIN_SCORE;
   }).map(function(s){ return s._slug; }));
-}
-function loadHeat(tries){
-  const sb = window.__plAuth;
-  if(!sb){ if((tries || 0) < 25) setTimeout(function(){ loadHeat((tries || 0) + 1); }, 200); return; }
-  const keys = state.shows.map(favKey), slugs = state.shows.map(function(s){ return s._slug; }).filter(Boolean);
-  const done = function(){
-    heatReviewFlag();
-    if(isFeedRoute(parseRoute().type) && (heatLive() || state.heating)) reRenderCurrentView();
-  };
-  const legacy = function(){
-    Promise.resolve(sb.rpc('show_heat', { p_keys: keys, p_slugs: slugs })).then(function(r){
-      if(!r || r.error){ if(r && r.error) console.warn('[heat]', r.error.message || r.error); return; }
-      const t = { h: {}, g: {} };
-      (r.data || []).forEach(function(x){ if(t[x.kind]) t[x.kind][x.id] = x.n; });
-      HEAT = t; HEAT_WIN = 7; heatRebuild(); done();
-    }).catch(function(){});
-  };
-  Promise.resolve(sb.rpc('show_heat_windows', { p_keys: keys, p_slugs: slugs })).then(function(r){
-    if(!r || r.error){ legacy(); return; }
-    const by = {};
-    HEAT_WINDOWS.forEach(function(w){ by[w] = { h: {}, g: {} }; });
-    (r.data || []).forEach(function(x){
-      HEAT_WINDOWS.forEach(function(w){
-        const n = x['n' + w] || 0;
-        if(n && by[w][x.kind]) by[w][x.kind][x.id] = n;
-      });
-    });
-    // Shortest window with 5+ hot shows; the widest one if none gets there.
-    for(let i = 0; i < HEAT_WINDOWS.length; i++){
-      HEAT_WIN = HEAT_WINDOWS[i]; HEAT = by[HEAT_WIN]; heatRebuild();
-      if(heatLive()) break;
-    }
-    done();
-  }).catch(function(){ legacy(); });
+  heatReviewFlag();
 }
 // Revisit flag (Sep 25 2026, Nick: "keep 90, but build a flag to revisit").
 // Once Heating Up has 10+ shows, if more than half of its top 10 are a month
@@ -2790,7 +2748,6 @@ async function load(){
     applyShowEdits();        // title / time / price / age / link / about, edited on show pages
     loadTallies();           // hearts / going / people you follow, per card
     loadMiracles();          // free tickets still up for grabs, per show
-    loadHeat();              // Heating Up: this week's hearts + going
     // Names + faces of people you follow who are going, for the tally line.
     followFeedLoad().then(function(){ if(Object.keys(FOLLOW_GOING.bySlug).length && isFeedRoute(parseRoute().type)) reRenderCurrentView(); });
     state.stamp = data.generated || "";
@@ -3407,7 +3364,7 @@ function render(){
   if(plainHome) mountPymk(wrap);
 
   if(state.heating){
-    wrap.insertAdjacentHTML('beforeend', '<div class="heat-bar"><span>\ud83d\udd25 <b>Heating Up</b> \u00b7 <span class="hb-long">shows people hearted or said they\u2019re going to in ' + heatWindowWords() + '</span><span class="hb-short">hottest in ' + heatWindowWords() + '</span></span>'
+    wrap.insertAdjacentHTML('beforeend', '<div class="heat-bar"><span>\ud83d\udd25 <b>Heating Up</b> \u00b7 <span class="hb-long">shows in the next 2 weeks people hearted or said they\u2019re going to</span><span class="hb-short">hottest of the next 2 weeks</span></span>'
       + '<button type="button" class="heat-x" data-heat-off aria-label="Back to all shows">&times;</button></div>');
   }
   if(!list.length){
@@ -3455,7 +3412,7 @@ function render(){
     // "Heating Up 🔥6" on the right of the FIRST day header (Nick's layout),
     // music feed only, once 5+ shows qualify.
     let _heatBtn = (heatLive() && !state.comedy)
-      ? `<button type="button" class="heat-btn" data-heat-on title="Shows people are hearting and going to in ${heatWindowWords()}"><span class="heat-w">Heating Up </span><span class="heat-n">\ud83d\udd25${HEAT_SET.size}</span></button>` : '';
+      ? `<button type="button" class="heat-btn" data-heat-on title="The next 2 weeks' shows people are hearting and going to"><span class="heat-w">Heating Up </span><span class="heat-n">\ud83d\udd25${HEAT_SET.size}</span></button>` : '';
     drawDaysInPieces(wrap, days, function(date, shows){
       const g = document.createElement('div'); g.className='daygroup';
       g.innerHTML = `<div class="dayhead">${_heatBtn}${ordinalDate(date)}<span class="count">${shows.length} shows</span></div>`;
@@ -3881,7 +3838,7 @@ function listOf(items, showDate){
       // Heating Up chip: tap it and the feed switches to the hot list.
       ;
     // 🔥 sits right after the title (Sep 24 2026, Nick's card format).
-    const heatBit = (heatLive() && HEAT_SET.has(s._slug) && !state.heating) ? ` <button type="button" class="s-heat" data-heat-on title="Heating up \u2014 see what's hot in ${heatWindowWords()}">\ud83d\udd25</button>` : '';
+    const heatBit = (heatLive() && HEAT_SET.has(s._slug) && !state.heating) ? ` <button type="button" class="s-heat" data-heat-on title="Heating up \u2014 see what's hot in the next 2 weeks">\ud83d\udd25</button>` : '';
 
     if(eff === 'b'){
       // VERTICAL: the big image on top; below it, the same row the main list
