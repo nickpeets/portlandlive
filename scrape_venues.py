@@ -6768,7 +6768,8 @@ def parse_lavernes(html, today):
 # rule: karaoke is out unless it has a live band). Kept: open mic, comedy
 # (tagged), DJ/dance parties, NYE. No year on the cards except NYE; inferred.
 _WL_SKIP = re.compile(r"(?i)\b(football|karaoke|market|closed|mixer|singles\w*|watch party|trivia|bingo)\b")
-_WL_DATE = re.compile(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:[^0-9]{0,12}(20\d\d))?")
+# Dec 2 2026: "December12th" (no space, GRINCHMAS) -- the gap is optional.
+_WL_DATE = re.compile(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(\d{1,2})(?:st|nd|rd|th)?\b(?:[^0-9]{0,12}(20\d\d))?")
 _WL_24H = re.compile(r"(?i)\btime\s*:\s*(\d{1,2}):(\d{2})\b")
 
 
@@ -8495,6 +8496,7 @@ STALE_DAYS = 21
 # Verified Nov 30 2026 from the runner's own fetch of each venue's calendar
 # (og/health coverage captures) -- the venue's page, not our parse of it.
 SHORT_HORIZON_OK = {    # venue -> dated reason it's fine (verified on the venue's site)
+    "WonderLove": "2026-12-02: own /event-venue/ page is hand-typed a month at a time; the runner's copy holds December only (25 cards, Dec 2-31), no later month or pager",
     "Havalina": "2026-11-30: own Squarespace feed lists 38 upcoming, last Dec 30; posts a month at a time (Nov 17 -> Dec 4 -> Dec 29 in our history); nextPage is the past list",
     "Haymaker": "2026-11-30: own /events page lists 24 upcoming, last Dec 24, no upcoming pagination; adds a month at a time",
 }

@@ -1352,6 +1352,14 @@ def wonderlove_check():
         print("  FAIL wonderlove                    " + "; ".join(bad))
         sys.exit(1)
     print(f"  ok   wonderlove                    {len(rows)} rows -- {titles}")
+    # Dec 2 2026 runner capture: "Saturday, December12th" had no space.
+    dec = sv.parse_wonderlove(load("wonderlove-dec2026.html"), _dt.date(2026, 12, 2))
+    g = [r for r in dec if "GRINCHMAS" in r["title"].upper()]
+    if not g or g[0]["date"] != "2026-12-12" or len(dec) != 14:
+        print(f"  FAIL wonderlove dec               {len(dec)} rows, grinchmas {g[:1]}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   wonderlove dec                {len(dec)} rows; 'December12th' read as Dec 12")
 
 
 def coverage_check():
