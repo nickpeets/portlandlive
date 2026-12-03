@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 3acc6941 — Band blurbs from every Tribe, Squarespace and Google Calendar reader
+
+Dec 3 2026 (Nick: why aren't all shows with a band description showing it?). Only 4 readers kept an about (48 of 2,170 shows). New about_text() (tags, links, ticket/add-to-calendar boilerplate out; must read like a sentence) wired into _tribe_rows, _sqs_json_rows (excerpt else body) and the .ics reader (DESCRIPTION). Fixtures: Wilfs 38/39, Scout 14/14, Alberta Abbey 33/33. Big rooms on their own parsers (Mississippi Studios, Revolution Hall, Aladdin, Holocene, Etix/TM rooms) still carry none: their listing pages have no blurb; that needs a per-show page read.
+
 ### 04314eaf — The Hallowed Halls added; LateWORKS Dec 4 by hand
 
 Dec 3 2026 (Nick: "hallowed halls...add to site"). The Hallowed Halls, 4420 SE 64th Ave (Foster-Powell): studio + ~100-cap event room, in VENUE_INFO so it shows in the directory and the submit form. No readable calendar: thehallowedhalls.com has none and tickettailor.com/events/thehallowedhalls is empty; shows announced on Instagram/Facebook. First show hand-added: Chatter PDX: LateWORKS, Dec 4, 9 PM (doors 8), contemporary classical. If they start posting on Ticket Tailor, that page is the source for a reader.
