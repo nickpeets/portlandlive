@@ -3875,6 +3875,38 @@ function listOf(items, showDate){
   });
   return l;
 }
+// ===== ABOUT THE BAND (Dec 3 2026, Nick: "jazz up the band description") ====
+// The venue's blurb as its own panel: a label, the first sentence as a lede,
+// the rest clamped to a few lines with Read more. Cleans what scrapers leave:
+// a stray leading "@", and a blurb chopped mid-sentence ("...The latest")
+// ends on its last full sentence instead.
+function aboutClean(t){
+  t = String(t || '').replace(/\s+/g, ' ').replace(/^[\s@#*\u2022|:;,.\-\u2013\u2014]+/, '').trim();
+  if(!t) return '';
+  if(!/[.!?\u2026)"\u201d']$/.test(t)){
+    const m = t.match(/^[\s\S]*[.!?\u2026]["\u201d')]?(?=\s)/);
+    t = (m && m[0].length >= t.length * 0.5) ? m[0] : t + '\u2026';
+  }
+  return t;
+}
+function aboutHtml(show){
+  const t = aboutClean(show && show.about);
+  if(t.length < 12) return '';
+  const m = t.match(/^[\s\S]{20,220}?[.!?\u2026]["\u201d')]?(?=\s+[A-Z0-9"\u201c'(])/);
+  const lede = m ? m[0] : t;
+  const rest = m ? t.slice(m[0].length).trim() : '';
+  let kind = '';
+  try{ kind = show.contentType || (typeof classifyType === 'function' ? classifyType(show) : ''); }catch(e){}
+  const label = kind === 'music' || !kind ? 'About the band' : 'About the show';
+  const long = rest.length > 260;
+  return '<section class="act-about' + (long ? ' is-clamped' : '') + '">'
+    + '<div class="act-about-k"><span>\u266a</span> ' + label + '</div>'
+    + '<p class="act-about-lede">' + esc(lede) + '</p>'
+    + (rest ? '<p class="act-about-rest">' + esc(rest) + '</p>' : '')
+    + (long ? '<button type="button" class="act-about-more" onclick="var s=this.parentNode;s.classList.toggle(\'is-clamped\');this.textContent=s.classList.contains(\'is-clamped\')?\'Read more\':\'Show less\'">Read more</button>' : '')
+    + '</section>';
+}
+
 function esc(x){return (x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
         function formatTitle(t){t=t||'';if(t.length<=50)return esc(t);const find=(re)=>{let m,c=[];re.lastIndex=0;while((m=re.exec(t))){c.push(m.index+1);}return c;};let c=find(/\s(\/\/)\s/g);if(!c.length)c=find(/\s(&|\+|and)\s/g);if(!c.length)return esc(t);const mid=t.length/2;let b=c[0];for(const p of c)if(Math.abs(p-mid)<Math.abs(b-mid))b=p;return esc(t.slice(0,b)).replace(/\s+$/,'')+'<br>'+esc(t.slice(b));}
 /* ============================================================
@@ -6030,7 +6062,7 @@ function renderShowDetail(wrap, show, kind){
               + '<a class="venue-dir" href="' + _m + '" target="_blank" rel="noopener">Directions</a>'
             + '</div>'
        : '')
-    + (show.about ? '<p class="fest-blurb show-about">' + esc(show.about) + '</p>' : '')
+    + aboutHtml(show)
     + '</div>';
 
   const card = document.createElement('div');
@@ -11832,6 +11864,15 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .se-row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
 .se-hint{font-size:12.5px;opacity:.75}
 .show-about{margin-top:10px}
+.act-about{position:relative;margin:14px 0 4px;max-width:620px;padding:14px 18px 14px 20px;background:rgba(243,234,215,.10);border:1px solid rgba(243,234,215,.22);border-left:4px solid var(--rust);border-radius:4px 14px 14px 4px;color:var(--cream);box-shadow:0 6px 18px rgba(30,45,38,.18)}
+.act-about-k{font-family:'Oswald',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#f0b48f;margin:0 0 6px}
+.act-about-k span{font-size:13px;margin-right:2px}
+.act-about-lede{font-family:'Bitter',Georgia,serif;font-size:17.5px;line-height:1.42;font-weight:600;margin:0 0 6px}
+.act-about-rest{font-family:'Bitter',Georgia,serif;font-size:15px;line-height:1.55;opacity:.88;margin:0}
+.act-about.is-clamped .act-about-rest{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.act-about-more{margin-top:8px;background:none;border:0;padding:0;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f0b48f;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.act-about-more:hover{color:var(--cream)}
+@media (max-width:600px){.act-about{padding:12px 14px 12px 16px}.act-about-lede{font-size:16px}}
 .pymk{margin:0 0 22px;color:var(--cream)}
 /* The top-of-feed stack -- giveaway, story strip, Latest photos, People you
    may know -- sits 8px apart everywhere (Sep 23 2026, Nick: "I want it that

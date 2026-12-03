@@ -199,6 +199,17 @@ def clean(s):
     s = (s or "").replace("\u00a0", " ").replace("\u2009", " ").replace("\u202f", " ")
     return re.sub(r"\s+", " ", s).strip()
 
+def about_cut(s, n=900):
+    """An act blurb for the show page (Dec 3 2026): no stray leading "@",
+    and when it is long, cut at the last full sentence before n characters
+    rather than mid-word (Bodhi Mojo at The Goodfoot read "...The latest")."""
+    s = re.sub(r"^[\s@#*\u2022|:;,.\-\u2013\u2014]+", "", clean(s))
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    m = re.search(r"^.*[.!?](?=\s)", cut)
+    return m.group(0) if m and len(m.group(0)) >= n * 0.5 else cut.rsplit(" ", 1)[0] + "\u2026"
+
 def to_time(s):
     m = re.search(r'(\d{1,2})(?::(\d{2}))?\s*([ap])m', s, re.I)
     if not m:
@@ -2059,7 +2070,7 @@ def parse_switchback(html, today):
                              if l.strip() and not re.match(r"(?i)(ig:|https?://|free admission)", l.strip())
                              and not re.fullmatch(r"(?i)[\d:\s]+(?:am|pm)?(?:\s*-\s*[\d:]+\s*(?:am|pm)?)?", l.strip()))
             if about and about.lower() != title.lower():
-                row["about"] = about[:400]
+                row["about"] = about_cut(about)
         shows.append(row)
     return shows
 
@@ -3024,7 +3035,7 @@ def _bunkbar_payload_rows(html, today):
         sub = clean(e.get("name_line_2") or "")
         about = clean(" ".join(x for x in (sub, desc) if x))
         if about and not re.fullmatch(r"[\w\s+$/.:-]{0,60}", about):
-            row["about"] = about[:400]
+            row["about"] = about_cut(about)
         if e.get("sold_out"):
             row["soldOut"] = True
         out.append(row)
@@ -4037,7 +4048,7 @@ def goodfoot_rows(events, today):
             row["price"] = price
         about = clean(_html.unescape(re.sub(r"<[^>]+>", " ", ev.get("description") or "")))
         if len(about) >= 20:
-            row["about"] = about[:400]
+            row["about"] = about_cut(about)
         out.append(row)
     return out
 
@@ -7052,7 +7063,7 @@ def parse_wonderlove(html, today):
         about = " ".join(p for p in paras if "||" not in p and not re.search(r"[-=]{6}", p)
                          and not re.match(r"(?i)(book (a table|your party)|time\s*:|date\s*:)", p))
         if len(about) >= 20 and about.lower() != title.lower():
-            row["about"] = about[:400]
+            row["about"] = about_cut(about)
         out.append(row)
     return out
 
