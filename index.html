@@ -1813,10 +1813,13 @@ function tallyBump(kind, id, delta){
 // hearted or said they're going to?"). Now: music shows in the NEXT 14 DAYS,
 // scored on every heart and "I'm going" ever made (the same all-time counts
 // the cards show, from show_tallies -- no extra RPC), going counting double.
-// A show needs 3+ to make it, and nothing about Heating Up shows until 5 do.
+// A show needs HEAT_MIN_SCORE to make it; Heating Up stays hidden until HEAT_MIN_SHOWS do.
 // The old activity windows (show_heat / show_heat_windows, 7/14/30 days of
 // taps, 90 days out) are retired; their SQL functions stay but go unused.
-const HEAT_MIN_SCORE = 3, HEAT_MIN_SHOWS = 5, HEAT_DAYS = 14;
+// Bar lowered Dec 3 2026 (Nick, "not working": only 4 shows scored 3+, so
+// the button stayed hidden). One going or two hearts gets a show on; the
+// button appears once 3 shows qualify.
+const HEAT_MIN_SCORE = 2, HEAT_MIN_SHOWS = 3, HEAT_DAYS = 14;
 let HEAT_SET = new Set();
 function heatScore(s){ return 2 * ((s._slug && TALLIES.g[s._slug]) || 0) + (TALLIES.h[favKey(s)] || 0); }
 function heatLive(){ return HEAT_SET.size >= HEAT_MIN_SHOWS; }
