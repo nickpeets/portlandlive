@@ -215,6 +215,28 @@ def about_cut(s, n=900):
     m = re.search(r"^.*[.!?](?=\s)", cut)
     return m.group(0) if m and len(m.group(0)) >= n * 0.5 else cut.rsplit(" ", 1)[0] + "\u2026"
 
+_ABOUT_JUNK = re.compile(r"(?i)\b(add to calendar|google calendar|icalendar|outlook 365|buy tickets|get tickets|tickets? (?:available|on sale)|click here)\b[^.!?]*[.!?]?")
+
+
+def about_text(desc, title=""):
+    """A venue's own words about the act, from a calendar description
+    (Dec 3 2026, Nick: "why aren't all shows that have a band description
+    displaying it?" -- only four readers kept one). Tags stripped, ticket and
+    add-to-calendar boilerplate dropped; nothing back unless it reads like a
+    sentence about the act (>= 40 chars, more than a price/age/time line,
+    not just the title again)."""
+    import html as _h
+    t = _h.unescape(re.sub(r"<[^>]+>", " ", str(desc or "")))
+    t = re.sub(r"https?://\S+", " ", t)
+    t = _ABOUT_JUNK.sub(" ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    if len(t) < 40 or len(re.findall(r"[A-Za-z]{3,}", t)) < 6:
+        return ""
+    if title and t.lower().strip(" .!") == title.lower().strip(" .!"):
+        return ""
+    return about_cut(t)
+
+
 def to_time(s):
     m = re.search(r'(\d{1,2})(?::(\d{2}))?\s*([ap])m', s, re.I)
     if not m:
@@ -4651,10 +4673,15 @@ def parse_starday(ics, today):
             if key in seen:
                 continue
             seen[key] = 1
-            out.append({"title": title, "venue": "Starday Tavern",
-                        "neighborhood": nb, "address": addr,
-                        "date": date, "time": tm,
-                        "venueUrl": "https://www.stardaytavern.com/", "imageUrl": ""})
+            row = {"title": title, "venue": "Starday Tavern",
+                   "neighborhood": nb, "address": addr,
+                   "date": date, "time": tm,
+                   "venueUrl": "https://www.stardaytavern.com/", "imageUrl": ""}
+            mdesc = re.search(r"\nDESCRIPTION(?:;[^:]*)?:(.*)", block)
+            ab = about_text(_unescape(mdesc.group(1)), title) if mdesc else ""
+            if ab:
+                row["about"] = ab
+            out.append(row)
     return out
 
 
@@ -5871,9 +5898,13 @@ def _tribe_rows(text, today, venue, fallback_url, keep=None, skip=None,
             img = img.get("url") or ""
         desc = _unhtml(e.get("description"))
         price = _price_in_text(e.get("cost") or "") or _price_in_text(desc)
-        out.append(_batch_row(venue, date, "" if e.get("all_day") else _pt_clock(dt), title,
-                              e.get("url") or fallback_url, img,
-                              _age_in_text(desc), is_comedy, price))
+        row = _batch_row(venue, date, "" if e.get("all_day") else _pt_clock(dt), title,
+                         e.get("url") or fallback_url, img,
+                         _age_in_text(desc), is_comedy, price)
+        ab = about_text(e.get("description"), title)
+        if ab:
+            row["about"] = ab
+        out.append(row)
     return out
 
 
@@ -5924,8 +5955,12 @@ def _sqs_json_rows(text, today, venue, base, keep=None, skip=None, strip=None,
         _o = re.match(r"https?://[^/]+", base)
         url = ((_o.group(0) if _o else base) + fu) if fu.startswith("/") else (fu or base)
         age = _age_in_text(_unhtml(e.get("excerpt"))) or default_age
-        out.append(_batch_row(venue, date, _pt_clock(dt), title, url, e.get("assetUrl") or "",
-                              age, is_comedy))
+        row = _batch_row(venue, date, _pt_clock(dt), title, url, e.get("assetUrl") or "",
+                         age, is_comedy)
+        ab = about_text(e.get("excerpt"), title) or about_text(e.get("body"), title)
+        if ab:
+            row["about"] = ab
+        out.append(row)
     return out
 
 
