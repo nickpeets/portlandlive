@@ -2227,6 +2227,12 @@ def apply_show_edits(rows, edits):
                 orig["times"] = r.pop("times")
             if field == "venueUrl" and r.get("affiliateUrl"):
                 orig["affiliateUrl"] = r.pop("affiliateUrl")
+            # A moderator link on a ticketing site makes the show ticketed
+            # (Miracles on), even at a door room (Dec 3 2026, Bodhi Mojo at
+            # The Goodfoot). ticketer_of reads the new venueUrl first.
+            if field == "venueUrl":
+                orig["ticketer"] = r.get("ticketer")
+                r["ticketer"] = ticketer_of(r)
         if orig:
             r["slugPin"] = sl
             r["seOrig"] = orig

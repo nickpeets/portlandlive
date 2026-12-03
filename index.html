@@ -6248,6 +6248,12 @@ function showIsTicketed(show){
   // off. The registry is the authority -- this stays correct for every
   // festival added later without touching DOOR_VENUES.
   if(typeof isFestivalShow === 'function' && isFestivalShow(show)) return false;
+  // A link on a ticketing site is a ticketed show, even at a door room. This
+  // is how a moderator turns Miracles on for a one-off: Edit details -> Link
+  // -> the Eventbrite page (Dec 3 2026, Bodhi Mojo at The Goodfoot). Checked
+  // before `ticketer` because an edit lands here at once; the build bakes it
+  // in overnight.
+  if(_hostIsTicketer(show.venueUrl)) return true;
   // Since Sep 18 2026 the build says which agent a show sells through
   // (`ticketer`; "venue" = its own site). Present and set: ticketed.
   // Present and null: a door room -- FAIL CLOSED, no Miracles (Nick: "only
