@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 04314eaf — The Hallowed Halls added; LateWORKS Dec 4 by hand
+
+Dec 3 2026 (Nick: "hallowed halls...add to site"). The Hallowed Halls, 4420 SE 64th Ave (Foster-Powell): studio + ~100-cap event room, in VENUE_INFO so it shows in the directory and the submit form. No readable calendar: thehallowedhalls.com has none and tickettailor.com/events/thehallowedhalls is empty; shows announced on Instagram/Facebook. First show hand-added: Chatter PDX: LateWORKS, Dec 4, 9 PM (doors 8), contemporary classical. If they start posting on Ticket Tailor, that page is the source for a reader.
+
 ### c0492e6c1 — Show pages: About the band panel; blurbs end on a full sentence
 
 Dec 3 2026 (Nick: jazz up the band description). Show pages: the venue act blurb becomes an About the band panel (label, first sentence as a lede, the rest clamped to three lines with Read more). Cleans a stray leading @ and ends a blurb chopped mid-sentence on its last full sentence. Scrapers keep up to 900 characters, cut at a sentence (about_cut), instead of a hard 400 that left Bodhi Mojo at The Goodfoot reading ...The latest.
