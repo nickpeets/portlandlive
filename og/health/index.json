@@ -1,23 +1,41 @@
 {
- "captured": "2026-12-03T14:24Z",
+ "captured": "2026-12-03T17:48Z",
  "sources": [
   {
-   "source": "The Reser (fallback page)",
-   "note": "neither iCal nor Tribe JSON",
-   "file": "the-reser-fallback-page.html",
-   "bytes": 80001
+   "source": "Wilfs (coverage)",
+   "note": "coverage: short -- 11 rows, furthest 2027-01-01; source Wilfs (wilfsrestaurant.com)",
+   "file": "wilfs-coverage.html",
+   "bytes": 53978
+  },
+  {
+   "source": "Tigardville Station (coverage)",
+   "note": "coverage: short -- 12 rows, furthest 2027-01-01; source Tigardville Station (SpotHopper)",
+   "file": "tigardville-station-coverage.html",
+   "bytes": 138057
+  },
+  {
+   "source": "Winona Grange (coverage)",
+   "note": "coverage: stale -- 4 rows, furthest 2026-12-19; source Winona Grange (events.ics)",
+   "file": "winona-grange-coverage.html",
+   "bytes": 22904
   },
   {
    "source": "Tomorrow's Verse schedule",
    "note": "side page while the Wix reader has 18 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1295939
+   "bytes": 1295996
   },
   {
    "source": "Tomorrow's Verse live-music",
    "note": "side page while the Wix reader has 18 rows",
    "file": "tomorrow-s-verse-live-music.html",
    "bytes": 1191841
+  },
+  {
+   "source": "Showdown Saloon",
+   "note": "10 rows, 1 of 5 pages; failed 3x: 2 (ReadTimeout: HTTPSConnectionPool(host='www.showdownpdx.com', port=443): Read timed out. (read timeout=3); 3 (HTTPError: 504 Server Error: Gateway Timeout for url: https://www.showdownpdx.com/page/3/); stopped at 3",
+   "file": "showdown-saloon.html",
+   "bytes": 296349
   },
   {
    "source": "Spare Room (spareroomrestaurantandlounge.com)",
@@ -29,7 +47,7 @@
    "source": "The Goodfoot",
    "note": "attempt 1 (thegoodfoot.com, native UA): HeadlessChallengeError [Just a moment...] \u00b7 attempt 2 (www.thegoodfoot.com, native UA): HeadlessChallengeError [Just a moment...] \u00b7 attempt 3 (thegoodfoot.com, fixed UA): HeadlessChallengeError [Just a moment...] \u00b7 attempt 4 (www.thegoodfoot.com, fixed UA): He",
    "file": "the-goodfoot.html",
-   "bytes": 44796
+   "bytes": 44775
   }
  ]
 }
