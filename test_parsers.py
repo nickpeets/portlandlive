@@ -1567,6 +1567,55 @@ def wix_hasmore_check():
     print("  ok   wix hasMore                   API read even when the warmup says hasMore=False; its failure falls back quietly")
 
 
+def reser_archive_check():
+    # Dec 3 2026: the "iCal" fallback serves thereser.org's plain events
+    # archive (fixture = the runner's capture). Event pages carry the dates;
+    # these are synthetic pages in WordPress post markup.
+    import datetime as _d
+    arch = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "reser-archive-dec2026.html"),
+                encoding="utf-8").read()
+    def page(title, body, img="https://thereser.org/wp-content/uploads/x.jpg", desc=""):
+        return (f'<html><head><title>{title} | The Reser</title><meta property="og:title" content="{title} | The Reser">'
+                f'<meta property="og:image" content="{img}"><meta property="og:description" content="{desc}"></head>'
+                f'<body><header><a href="https://secure.thereser.org/account/login">Log in</a></header>'
+                f'<div class="title-large">{title}</div><p class="grid-post-date">Posted November 9, 2026</p>'
+                f'<div class="content">{body}</div><a href="https://secure.thereser.org/overview/1234">Buy tickets</a>'
+                f'<footer>Open Tuesday, March 3 2:00 PM</footer></body></html>')
+    pages = {
+        "living-color": page("Living Colour", "Grammy-winning rock band Living Colour returns. Saturday, January 16, 2027 | 7:30 PM. All ages."),
+        "3rd-annual-makeke-kalikimaka": page("3rd Annual M\u0101keke Kalikimaka", "Sunday, December 7 10:00 AM - 4:00 PM. Live music all day.",
+                                             desc="Post-pandemic, there was an influx of markets in Oregon"),
+        "an-evening-with-author-michael-christie": page("An Evening with Author Michael Christie", "Thursday, December 11 at 7 PM"),
+        "camerata-pyp-winter-concert-beatles-concerto-grosso": page("Camerata PYP Winter Concert", "December 13, 2026 3pm and December 14, 2026 7:30pm"),
+        "the-weary-blues-celebrating-langston-hughes-and-the-harlem-renaissance": page(
+            "The Weary Blues", "A Broadway-style musical show. Langston Hughes was born February 1, 1902. Feb 7, 2027, 7:00 PM"),
+        "conquest-requiem": page("Conquest Requiem", "Details coming soon."),
+    }
+    asked = []
+    def fake(u):
+        asked.append(u)
+        if "/events/page/" in u:
+            return "<html><body>end</body></html>"
+        slug = u.rstrip("/").rsplit("/", 1)[-1]
+        return pages.get(slug, page("Something", "no date here"))
+    old = sv.fetch
+    sv.fetch = fake
+    try:
+        rows = sv.parse_reser(arch, _d.date(2026, 12, 3))
+    finally:
+        sv.fetch = old
+    got = sorted((r["date"], r["time"], r["title"], bool(r["imageUrl"]), bool(r.get("ticketUrl"))) for r in rows)
+    want = [("2026-12-13", "3:00 PM", "Camerata PYP Winter Concert", True, True),
+            ("2026-12-14", "7:30 PM", "Camerata PYP Winter Concert", True, True),
+            ("2027-01-16", "7:30 PM", "Living Colour", True, True),
+            ("2027-02-07", "7:00 PM", "The Weary Blues", True, True)]
+    if got != want or not any("/events/page/2/" in u for u in asked):
+        print(f"  FAIL reser archive                {got} {asked[:3]}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   reser archive                 events archive -> each event page; dates from the page, Posted/footer ignored; market + author talk out")
+
+
 def reser_ics_check():
     # Dec 2 2026: The Reser's Tribe REST 404s; its iCal export is the fallback,
     # one list page per file, walked forward by tribe-bar-date.
@@ -1664,4 +1713,5 @@ if __name__ == "__main__":
     abbey_rhp_series_check()
     wix_hasmore_check()
     reser_ics_check()
+    reser_archive_check()
     wix_canceled_check()

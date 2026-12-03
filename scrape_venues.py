@@ -5107,6 +5107,159 @@ def _reser_ics_rows(text, today, horizon):
     return out, last
 
 
+# Dec 3 2026 (auto-repair): the "iCal" fallback serves the site's plain
+# events archive (og/health capture "the-reser-fallback-page.html": title
+# "Reser Events Archive", 8 cards a page, /events/page/2/). thereser.org moved
+# off The Events Calendar to ordinary posts: each card is a link to
+# /events/<slug>/ with a poster and a "Posted <date>" line -- the SHOW date
+# only lives on the event's own page. So: walk the archive pages, open each
+# event page, read its date(s) from JSON-LD if present, else from the page
+# text (a "Month D" that carries a year, a weekday or a clock time; "Posted"
+# dates ignored). No categories any more, so music/dance is judged from the
+# title and blurb; markets, author talks, films and classes stay out.
+# When nothing dates, the first event page is saved to og/health/ so the next
+# repair run can read its real markup.
+_RESER_EV_LINK = re.compile(r'href="(https://(?:www\.)?thereser\.org/events/(?!page/)([a-z0-9][a-z0-9-]*)/?)"', re.I)
+_RESER_MUSIC = re.compile(r"\b(concerts?|music(?:al|ians?)?|bands?|symphon\w*|orchestra\w*|philharmonic|choirs?|chor(?:us|ale)|"
+                          r"jazz|blues|requiem|singers?|songs?|songwriters?|quartet|quintet|trio|ensemble|opera|ballet|"
+                          r"dance|dancers|nutcracker|rock|folk|bluegrass|hip[- ]hop|soul|funk|tribute|piano|guitar|"
+                          r"violin|cello|vocal\w*|tour|live)\b", re.I)
+_RESER_NOT = re.compile(r"\b(markets?|makeke|bazaars?|fair|author|book|reading|lecture|talk|class(?:es)?|workshop|camp|"
+                        r"film|screening|movie|exhibit\w*|gallery|gala|fundraiser|auction|meeting|tour of)\b", re.I)
+_RESER_MON = "(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)"
+_RESER_DATE = re.compile(r"(?:(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)(?:day)?\.?,?\s+)?" + _RESER_MON +
+                         r"\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4}))?", re.I)
+_RESER_TIME = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s?m\b", re.I)
+_RESER_MNUM = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep",
+                                                 "oct", "nov", "dec"])}
+
+
+def _reser_event_dates(text, today, horizon):
+    """[(date, 'H:MM PM' or '')] from an event page's text, in window."""
+    out = []
+    for m in _RESER_DATE.finditer(text or ""):
+        if re.search(r"posted\s*$", text[max(0, m.start() - 12):m.start()], re.I):
+            continue
+        tail = text[m.end():m.end() + 45]
+        tm = _RESER_TIME.search(tail)
+        if not (m.group(1) or m.group(4) or tm):
+            continue
+        mon = _RESER_MNUM[m.group(2).lower()[:3]]
+        d = int(m.group(3))
+        y = int(m.group(4)) if m.group(4) else today.year
+        try:
+            day = datetime.date(y, mon, d)
+        except ValueError:
+            continue
+        if not m.group(4) and day < today - datetime.timedelta(days=60):
+            day = day.replace(year=y + 1)
+        if not (today <= day <= horizon):
+            continue
+        t = ""
+        if tm:
+            h = int(tm.group(1)) % 12 + (12 if tm.group(3).lower() == "p" else 0)
+            if 9 <= h <= 23 and 0 <= int(tm.group(2) or 0) < 60:   # a 3 AM curtain is a misread
+                t = "%d:%02d %s" % (h % 12 or 12, int(tm.group(2) or 0), "AM" if h < 12 else "PM")
+        if not any(o[0] == day for o in out):
+            out.append((day, t))
+        elif t and not dict(out)[day]:
+            out = [(o[0], t) if o[0] == day else o for o in out]
+    return out[:12]
+
+
+def _reser_event_rows(url, page, today, horizon):
+    import html as _html
+    nb, addr = VENUE_INFO.get("The Reser", ("Beaverton", ""))
+    soup = BeautifulSoup(page or "", "html.parser")
+    meta = lambda prop: ((soup.find("meta", attrs={"property": prop}) or {}).get("content") or "").strip()
+    title = meta("og:title") or (soup.title.get_text() if soup.title else "")
+    title = re.sub(r"\s*[|\u2013-]\s*The Reser\s*$", "", _html.unescape(title)).strip()
+    title = re.sub(r"\s+", " ", clean(title))
+    img = meta("og:image")
+    dates = []
+    for sc in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(sc.string or "")
+        except Exception:
+            continue
+        for e in (data if isinstance(data, list) else data.get("@graph") or [data]):
+            if isinstance(e, dict) and "Event" in str(e.get("@type", "")) and e.get("startDate"):
+                try:
+                    dt = datetime.datetime.fromisoformat(str(e["startDate"])[:19])
+                except ValueError:
+                    continue
+                if today <= dt.date() <= horizon:
+                    hm = "" if len(str(e["startDate"])) <= 10 else \
+                        "%d:%02d %s" % (dt.hour % 12 or 12, dt.minute, "AM" if dt.hour < 12 else "PM")
+                    dates.append((dt.date(), hm))
+    for junk in soup.find_all(["script", "style", "header", "nav", "footer", "noscript"]):
+        junk.decompose()
+    body = re.sub(r"\s+", " ", soup.get_text(" "))
+    if not dates:
+        dates = _reser_event_dates(body, today, horizon)
+    blurb = body[:1500]
+    if not title or not dates:
+        return [], bool(dates)
+    head = title + " " + meta("og:description")
+    music = _RESER_MUSIC.search(head) or _RESER_MUSIC.search(blurb)
+    desc = meta("og:description")
+    if not desc:
+        i = blurb.find(title[:20])
+        desc = blurb[i + len(title):] if i >= 0 else blurb
+    lead = title + " " + desc[:300]
+    if not music or (_RESER_NOT.search(lead) and not _RESER_MUSIC.search(title)):
+        print(f"  note: The Reser skips {title[:50]!r} (not music/dance by its title and blurb)")
+        return [], True
+    tix = ""
+    for a in soup.find_all("a", href=True):
+        if "secure.thereser.org" in a["href"] and "login" not in a["href"]:
+            tix = a["href"]
+            break
+    return [{"title": title, "venue": "The Reser", "neighborhood": nb, "address": addr,
+             "date": d.isoformat(), "time": t, "venueUrl": url, "ticketUrl": tix,
+             "imageUrl": img if img.startswith("http") else "",
+             "age": _age_in_text(title + " " + blurb)} for d, t in sorted(dates)], True
+
+
+def _reser_archive_rows(html, today, horizon):
+    links, pages = [], [html]
+    for n in range(2, 6):
+        for m in _RESER_EV_LINK.finditer(pages[-1]):
+            u = m.group(1).rstrip("/") + "/"
+            if u not in links and m.group(2).lower() not in ("feed",):
+                links.append(u)
+        if f"/events/page/{n}/" not in pages[-1]:
+            break
+        try:
+            pages.append(fetch(f"https://thereser.org/events/page/{n}/"))
+        except Exception as e:
+            print(f"  note: The Reser archive page {n}: {type(e).__name__}: {str(e)[:80]}")
+            break
+    else:
+        for m in _RESER_EV_LINK.finditer(pages[-1]):
+            u = m.group(1).rstrip("/") + "/"
+            if u not in links:
+                links.append(u)
+    out, dated, first = [], 0, None
+    for u in links[:40]:
+        try:
+            page = fetch(u)
+        except Exception as e:
+            print(f"  note: The Reser event page {u.rsplit('/', 2)[-2]}: {type(e).__name__}: {str(e)[:60]}")
+            continue
+        first = first or page
+        rows, had = _reser_event_rows(u, page, today, horizon)
+        dated += had
+        out += rows
+    print(f"  note: The Reser archive: {len(links)} event pages over {len(pages)} archive page(s), "
+          f"{dated} dated in window, {len(out)} rows kept")
+    if links and not dated and first:
+        _save_capture("The Reser (event page)", first, f"{len(links)} event links, none dated in window")
+    if not links:
+        _save_capture("The Reser (fallback page)", html, "archive page with no /events/<slug>/ links")
+    return out
+
+
 def parse_reser(html, today):
     """Patricia Reser Center for the Arts (Beaverton, 12625 SW Crescent).
     The Events Calendar REST API, like Kelly's. Their calendar mixes
@@ -5151,6 +5304,14 @@ def parse_reser(html, today):
     except Exception:
         # Dec 2 2026: the first iCal fallback build read 0 with no WARN --
         # the export URL served something that is neither iCal nor JSON.
+        # Dec 3 2026: it is the plain events archive -- read it.
+        if "<html" in (html or "")[:2000].lower() and _RESER_EV_LINK.search(html or ""):
+            for r in _reser_archive_rows(html, today, horizon):
+                k = (r["date"], r["title"].lower())
+                if k not in seen:
+                    seen.add(k)
+                    out.append(r)
+            return out
         _save_capture("The Reser (fallback page)", html, "neither iCal nor Tribe JSON")
         return out
     pages = [data]
@@ -7781,6 +7942,8 @@ SOURCES = [
     {"name": "The Reser (Beaverton)", "parser": parse_reser, "may_be_empty": True,
      "urls": ["https://thereser.org/wp-json/tribe/events/v1/events?per_page=100"],
      # Dec 2 2026: REST 404 since Dec 1 -> the calendar's iCal export.
+     # Dec 3 2026: that URL serves the plain events archive, which
+     # parse_reser now reads page by page (event pages carry the dates).
      "fallback_urls": ["https://thereser.org/events/?ical=1",
                        "https://thereser.org/?post_type=tribe_events&ical=1&eventDisplay=list"]},
     {"name": "The Headliners Club (Lake Oswego)", "parser": parse_headliners,
