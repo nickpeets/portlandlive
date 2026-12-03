@@ -5123,9 +5123,10 @@ _RESER_EV_LINK = re.compile(r'href="(https://(?:www\.)?thereser\.org/events/(?!p
 _RESER_MUSIC = re.compile(r"\b(concerts?|music(?:al|ians?)?|bands?|symphon\w*|orchestra\w*|philharmonic|choirs?|chor(?:us|ale)|"
                           r"jazz|blues|requiem|singers?|songs?|songwriters?|quartet|quintet|trio|ensemble|opera|ballet|"
                           r"dance|dancers|nutcracker|rock|folk|bluegrass|hip[- ]hop|soul|funk|tribute|piano|guitar|"
-                          r"violin|cello|vocal\w*|tour|live)\b", re.I)
+                          r"violin|cello|vocal\w*|pianists?|holiday concert)\b", re.I)
 _RESER_NOT = re.compile(r"\b(markets?|makeke|bazaars?|fair|author|book|reading|lecture|talk|class(?:es)?|workshop|camp|"
-                        r"film|screening|movie|exhibit\w*|gallery|gala|fundraiser|auction|meeting|tour of)\b", re.I)
+                        r"film|screening|movie|exhibit\w*|gallery|gala|fundraiser|auction|meeting|tour of|"
+                        r"national geographic|speakers?|lecture series)\b", re.I)
 _RESER_MON = "(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)"
 _RESER_DATE = re.compile(r"(?:(Mon|Tue|Tues|Wed|Wednes|Thu|Thur|Thurs|Fri|Sat|Satur|Sun)(?:day)?\.?,?\s+)?" + _RESER_MON +
                          r"\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4}))?", re.I)
@@ -5217,6 +5218,45 @@ def _reser_page_dates(page, today, horizon):
     return (dates or _reser_event_dates(body, today, horizon)), body
 
 
+def _reser_sidebar_times(soup, today, horizon):
+    """Dec 3 2026 (third pass, from the og/health event-page capture): each
+    event page has a ticket sidebar -- <div class="sidebar-event-times">
+    02/20@7:00 PM</div> plus that performance's own secure.thereser.org
+    link -- and a details block whose Date reads 20270220 (the first
+    night, which gives the year). [(date, time, ticket link)] in window."""
+    first = None
+    dm = soup.select_one(".event-details-date")
+    if dm:
+        nxt = dm.find_next("span")
+        m = re.search(r"(20\d\d)(\d\d)(\d\d)", nxt.get_text() if nxt else "")
+        if m:
+            try:
+                first = datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            except ValueError:
+                first = None
+    out = []
+    for el in soup.select(".sidebar-event-times"):
+        m = re.search(r"(\d{1,2})/(\d{1,2})\s*@\s*(\d{1,2}):(\d{2})\s*([AP])M", el.get_text(" "), re.I)
+        if not m:
+            continue
+        base = first or today
+        try:
+            day = datetime.date(base.year, int(m.group(1)), int(m.group(2)))
+        except ValueError:
+            continue
+        if day < base - datetime.timedelta(days=1):
+            day = day.replace(year=base.year + 1)
+        a = el.find_next("a", href=True)
+        tix = a["href"] if a and "secure.thereser.org" in a["href"] else ""
+        t = "%d:%s %sM" % (int(m.group(3)) % 12 or 12, m.group(4), m.group(5).upper())
+        if today <= day <= horizon and not any(o[0] == day and o[1] == t for o in out):
+            out.append((day, t, tix))
+    if not out and first and today <= first <= horizon:
+        tm = soup.select_one(".event-details-time")
+        out.append((first, (tm.get_text(" ").strip() if tm else ""), ""))
+    return out, bool(soup.select(".sidebar-event-times") or first)
+
+
 _RESER_SEEN_PAGES = {}   # "event"/"tickets" -> first undated page, for og/health
 
 
@@ -5236,8 +5276,15 @@ def _reser_event_rows(url, page, today, horizon):
         if "secure.thereser.org" in a["href"] and "login" not in a["href"]:
             tix = a["href"]
             break
+    side, has_side = _reser_sidebar_times(soup, today, horizon)
+    tix_for = {}
     dates, body = _reser_page_dates(page, today, horizon)
-    if not dates:
+    if has_side:
+        # The page's own ticket sidebar is authoritative, even when every
+        # performance is past or beyond the window (then: no rows).
+        dates = [(d, t) for d, t, _ in side]
+        tix_for = {(d, t): k for d, t, k in side if k}
+    elif not dates:
         _RESER_SEEN_PAGES.setdefault("event", page)
         tm = _RESER_TIX.search(page or "")
         if tm:
@@ -5250,7 +5297,7 @@ def _reser_event_rows(url, page, today, horizon):
                 print(f"  note: The Reser ticket page {tm.group(0)}: {type(e).__name__}: {str(e)[:60]}")
     blurb = body[:1500]
     if not title or not dates:
-        return [], bool(dates)
+        return [], bool(dates) or has_side
     head = title + " " + meta("og:description")
     music = _RESER_MUSIC.search(head) or _RESER_MUSIC.search(blurb)
     desc = meta("og:description")
@@ -5262,7 +5309,7 @@ def _reser_event_rows(url, page, today, horizon):
         print(f"  note: The Reser skips {title[:50]!r} (not music/dance by its title and blurb)")
         return [], True
     return [{"title": title, "venue": "The Reser", "neighborhood": nb, "address": addr,
-             "date": d.isoformat(), "time": t, "venueUrl": url, "ticketUrl": tix,
+             "date": d.isoformat(), "time": t, "venueUrl": url, "ticketUrl": tix_for.get((d, t)) or tix,
              "imageUrl": img if img.startswith("http") else "",
              "age": _age_in_text(title + " " + blurb)} for d, t in sorted(dates)], True
 
@@ -5298,6 +5345,22 @@ def _reser_archive_rows(html, today, horizon):
         rows, had = _reser_event_rows(u, page, today, horizon)
         dated += had
         out += rows
+    # Dec 3 2026: five different shows (Living Color, Conquest Requiem, John
+    # Williams...) once came out on one night because their shared season
+    # ticket page (/2006/...) was read for the date. Three or more titles on
+    # the same night and time under one ticket season is that, not a bill.
+    from collections import defaultdict as _dd
+    grp = _dd(set)
+    for r in out:
+        sm = re.search(r"secure\.thereser\.org/(\d+)/", r.get("ticketUrl") or "")
+        if sm:
+            grp[(sm.group(1), r["date"], r["time"])].add(r["title"])
+    bad = {k for k, v in grp.items() if len(v) >= 3}
+    if bad:
+        print(f"  note: The Reser drops {sum(len(grp[k]) for k in bad)} rows sharing one season ticket page's date: {sorted(bad)[:3]}")
+        out = [r for r in out if not any(
+            (r.get("ticketUrl") or "").startswith(f"https://secure.thereser.org/{k[0]}/") and r["date"] == k[1]
+            and r["time"] == k[2] for k in bad)]
     print(f"  note: The Reser archive: {len(links)} event pages over {len(pages)} archive page(s), "
           f"{dated} dated in window, {len(out)} rows kept")
     if links and first and dated * 2 < len(links):

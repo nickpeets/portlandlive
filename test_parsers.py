@@ -1614,6 +1614,26 @@ def reser_archive_check():
             ("2027-02-07", "7:00 PM", "The Weary Blues", True, True),
             ("2027-02-26", "7:30 PM", "Conquest Requiem", True, True),
             ("2027-03-06", "7:30 PM", "Quiet No More", True, True)]
+    # Third pass: the event page's own ticket sidebar (fixture = the runner's
+    # capture of one event page) is read first, per performance, with links.
+    from bs4 import BeautifulSoup as _BS
+    ev = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "reser-event-dec2026.html"),
+              encoding="utf-8").read()
+    t0 = _d.date(2026, 12, 3)
+    side, has = sv._reser_sidebar_times(_BS(ev, "html.parser"), t0, t0 + _d.timedelta(days=120))
+    multi = ('<span class="event-details-content event-details-date"><strong>Date</strong></span>'
+             '<span class="event-details-content">20261231</span><ul>'
+             '<li><div class="sidebar-event-times">12/31@7:30 PM</div><a href="https://secure.thereser.org/9/10">R</a></li>'
+             '<li><div class="sidebar-event-times">01/02@2:00 PM</div><a href="https://secure.thereser.org/9/11">R</a></li></ul>')
+    side2, _ = sv._reser_sidebar_times(_BS(multi, "html.parser"), t0, t0 + _d.timedelta(days=120))
+    want_side = [(_d.date(2027, 2, 20), "7:00 PM", "https://secure.thereser.org/2085/2087")]
+    want_side2 = [(_d.date(2026, 12, 31), "7:30 PM", "https://secure.thereser.org/9/10"),
+                  (_d.date(2027, 1, 2), "2:00 PM", "https://secure.thereser.org/9/11")]
+    rows_ev, _ = sv._reser_event_rows("https://thereser.org/events/x/", ev, t0, t0 + _d.timedelta(days=120))
+    if side != want_side or not has or side2 != want_side2 or rows_ev:
+        print(f"  FAIL reser sidebar                {side} {side2} {rows_ev}")
+        print("GATE FAILURE")
+        sys.exit(1)
     import json
     wil = json.dumps({"events": [
         {"title": "Happy New Year!", "all_day": True, "start_date": "2027-01-01 00:00:00", "url": "u"},
@@ -1627,7 +1647,7 @@ def reser_archive_check():
         print(f"  FAIL reser archive                {got} {asked[:3]}")
         print("GATE FAILURE")
         sys.exit(1)
-    print("  ok   reser archive                 events archive -> each event page; dates from the page, Posted/footer ignored; market + author talk out; numeric dates; undated page asks its secure.thereser.org ticket page; Wilfs closure notice skipped")
+    print("  ok   reser archive                 events archive -> each event page; dates from the page, Posted/footer ignored; market + author talk out; numeric dates; undated page asks its secure.thereser.org ticket page; Wilfs closure notice skipped; event-page ticket sidebar per performance (capture fixture)")
 
 
 def reser_ics_check():
