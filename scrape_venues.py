@@ -5127,9 +5127,15 @@ _RESER_MUSIC = re.compile(r"\b(concerts?|music(?:al|ians?)?|bands?|symphon\w*|or
 _RESER_NOT = re.compile(r"\b(markets?|makeke|bazaars?|fair|author|book|reading|lecture|talk|class(?:es)?|workshop|camp|"
                         r"film|screening|movie|exhibit\w*|gallery|gala|fundraiser|auction|meeting|tour of)\b", re.I)
 _RESER_MON = "(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)"
-_RESER_DATE = re.compile(r"(?:(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)(?:day)?\.?,?\s+)?" + _RESER_MON +
+_RESER_DATE = re.compile(r"(?:(Mon|Tue|Tues|Wed|Wednes|Thu|Thur|Thurs|Fri|Sat|Satur|Sun)(?:day)?\.?,?\s+)?" + _RESER_MON +
                          r"\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4}))?", re.I)
 _RESER_TIME = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s?m\b", re.I)
+# Dec 3 2026 (second pass): the first build opened 41 event pages and dated
+# only 3, so numeric dates (12/12/2026, 1.16.27) and a wider time window are
+# read too, and an undated page's secure.thereser.org ticket page (Tessitura
+# TNEW, /<season>/<performance>) is asked for the date.
+_RESER_NUMDATE = re.compile(r"\b(\d{1,2})[/.](\d{1,2})[/.](20\d\d|\d\d)\b")
+_RESER_TIX = re.compile(r"https?://secure\.thereser\.org/\d+/\d+")
 _RESER_MNUM = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep",
                                                  "oct", "nov", "dec"])}
 
@@ -5140,7 +5146,7 @@ def _reser_event_dates(text, today, horizon):
     for m in _RESER_DATE.finditer(text or ""):
         if re.search(r"posted\s*$", text[max(0, m.start() - 12):m.start()], re.I):
             continue
-        tail = text[m.end():m.end() + 45]
+        tail = text[m.end():m.end() + 80]
         tm = _RESER_TIME.search(tail)
         if not (m.group(1) or m.group(4) or tm):
             continue
@@ -5164,18 +5170,31 @@ def _reser_event_dates(text, today, horizon):
             out.append((day, t))
         elif t and not dict(out)[day]:
             out = [(o[0], t) if o[0] == day else o for o in out]
+    if not out:
+        for m in _RESER_NUMDATE.finditer(text or ""):
+            if re.search(r"posted\s*$", text[max(0, m.start() - 12):m.start()], re.I):
+                continue
+            y = int(m.group(3)) + (2000 if len(m.group(3)) == 2 else 0)
+            try:
+                day = datetime.date(y, int(m.group(1)), int(m.group(2)))
+            except ValueError:
+                continue
+            if not (today <= day <= horizon) or any(o[0] == day for o in out):
+                continue
+            tm = _RESER_TIME.search(text[m.end():m.end() + 80])
+            t = ""
+            if tm:
+                h = int(tm.group(1)) % 12 + (12 if tm.group(3).lower() == "p" else 0)
+                if 9 <= h <= 23:
+                    t = "%d:%02d %s" % (h % 12 or 12, int(tm.group(2) or 0), "AM" if h < 12 else "PM")
+            out.append((day, t))
     return out[:12]
 
 
-def _reser_event_rows(url, page, today, horizon):
-    import html as _html
-    nb, addr = VENUE_INFO.get("The Reser", ("Beaverton", ""))
+def _reser_page_dates(page, today, horizon):
+    """(dates, body text) from one page: JSON-LD Event startDate first,
+    then the visible text with header/nav/footer/scripts removed."""
     soup = BeautifulSoup(page or "", "html.parser")
-    meta = lambda prop: ((soup.find("meta", attrs={"property": prop}) or {}).get("content") or "").strip()
-    title = meta("og:title") or (soup.title.get_text() if soup.title else "")
-    title = re.sub(r"\s*[|\u2013-]\s*The Reser\s*$", "", _html.unescape(title)).strip()
-    title = re.sub(r"\s+", " ", clean(title))
-    img = meta("og:image")
     dates = []
     for sc in soup.find_all("script", type="application/ld+json"):
         try:
@@ -5188,15 +5207,47 @@ def _reser_event_rows(url, page, today, horizon):
                     dt = datetime.datetime.fromisoformat(str(e["startDate"])[:19])
                 except ValueError:
                     continue
-                if today <= dt.date() <= horizon:
+                if today <= dt.date() <= horizon and not any(o[0] == dt.date() for o in dates):
                     hm = "" if len(str(e["startDate"])) <= 10 else \
                         "%d:%02d %s" % (dt.hour % 12 or 12, dt.minute, "AM" if dt.hour < 12 else "PM")
                     dates.append((dt.date(), hm))
     for junk in soup.find_all(["script", "style", "header", "nav", "footer", "noscript"]):
         junk.decompose()
     body = re.sub(r"\s+", " ", soup.get_text(" "))
+    return (dates or _reser_event_dates(body, today, horizon)), body
+
+
+_RESER_SEEN_PAGES = {}   # "event"/"tickets" -> first undated page, for og/health
+
+
+def _reser_event_rows(url, page, today, horizon):
+    import html as _html
+    nb, addr = VENUE_INFO.get("The Reser", ("Beaverton", ""))
+    soup = BeautifulSoup(page or "", "html.parser")
+    meta = lambda prop: ((soup.find("meta", attrs={"property": prop}) or {}).get("content") or "").strip()
+    title = meta("og:title") or (soup.title.get_text() if soup.title else "")
+    title = re.sub(r"\s*[|\u2013-]\s*The Reser\s*$", "", _html.unescape(title)).strip()
+    title = re.sub(r"\s+", " ", clean(title))
+    img = meta("og:image")
+    if title.lower() in ("reser events", "events", "events archive"):
+        return [], False
+    tix = ""
+    for a in soup.find_all("a", href=True):
+        if "secure.thereser.org" in a["href"] and "login" not in a["href"]:
+            tix = a["href"]
+            break
+    dates, body = _reser_page_dates(page, today, horizon)
     if not dates:
-        dates = _reser_event_dates(body, today, horizon)
+        _RESER_SEEN_PAGES.setdefault("event", page)
+        tm = _RESER_TIX.search(page or "")
+        if tm:
+            try:
+                tpage = fetch(tm.group(0))
+                dates, _ = _reser_page_dates(tpage, today, horizon)
+                if not dates:
+                    _RESER_SEEN_PAGES.setdefault("tickets", tpage)
+            except Exception as e:
+                print(f"  note: The Reser ticket page {tm.group(0)}: {type(e).__name__}: {str(e)[:60]}")
     blurb = body[:1500]
     if not title or not dates:
         return [], bool(dates)
@@ -5210,11 +5261,6 @@ def _reser_event_rows(url, page, today, horizon):
     if not music or (_RESER_NOT.search(lead) and not _RESER_MUSIC.search(title)):
         print(f"  note: The Reser skips {title[:50]!r} (not music/dance by its title and blurb)")
         return [], True
-    tix = ""
-    for a in soup.find_all("a", href=True):
-        if "secure.thereser.org" in a["href"] and "login" not in a["href"]:
-            tix = a["href"]
-            break
     return [{"title": title, "venue": "The Reser", "neighborhood": nb, "address": addr,
              "date": d.isoformat(), "time": t, "venueUrl": url, "ticketUrl": tix,
              "imageUrl": img if img.startswith("http") else "",
@@ -5223,7 +5269,7 @@ def _reser_event_rows(url, page, today, horizon):
 
 def _reser_archive_rows(html, today, horizon):
     links, pages = [], [html]
-    for n in range(2, 6):
+    for n in range(2, 9):
         for m in _RESER_EV_LINK.finditer(pages[-1]):
             u = m.group(1).rstrip("/") + "/"
             if u not in links and m.group(2).lower() not in ("feed",):
@@ -5241,7 +5287,8 @@ def _reser_archive_rows(html, today, horizon):
             if u not in links:
                 links.append(u)
     out, dated, first = [], 0, None
-    for u in links[:40]:
+    _RESER_SEEN_PAGES.clear()
+    for u in links[:60]:
         try:
             page = fetch(u)
         except Exception as e:
@@ -5253,8 +5300,12 @@ def _reser_archive_rows(html, today, horizon):
         out += rows
     print(f"  note: The Reser archive: {len(links)} event pages over {len(pages)} archive page(s), "
           f"{dated} dated in window, {len(out)} rows kept")
-    if links and not dated and first:
-        _save_capture("The Reser (event page)", first, f"{len(links)} event links, none dated in window")
+    if links and first and dated * 2 < len(links):
+        _save_capture("The Reser (event page)", _RESER_SEEN_PAGES.get("event") or first,
+                      f"{len(links)} event links, {dated} dated in window; an undated one")
+        if _RESER_SEEN_PAGES.get("tickets"):
+            _save_capture("The Reser (tickets page)", _RESER_SEEN_PAGES["tickets"],
+                          "secure.thereser.org page of an undated event, also undated")
     if not links:
         _save_capture("The Reser (fallback page)", html, "archive page with no /events/<slug>/ links")
     return out
@@ -5893,8 +5944,10 @@ def parse_den(text, today):
 # ---- Wilfs Restaurant & Jazz Bar (Union Station, 800 NW 6th). Jazz nightly;
 # every event on their calendar is a set; only the "Closed for ..." holiday rows are skipped.
 def parse_wilfs(text, today):
+    # Dec 3 2026: "Happy New Year!" (all day Jan 1) is a closure notice --
+    # "Wilfs will be taking a few days off, January 1-7th" -- not a show.
     return _tribe_rows(text, today, "Wilfs", "https://wilfsrestaurant.com/events/",
-                       skip=re.compile(r"^\s*closed\b", re.I))
+                       skip=re.compile(r"^\s*closed\b|^\s*happy (new year|holidays?|thanksgiving)\W*$", re.I))
 
 
 # ---- Stoller Wine Bar Newberg (106 S Center St). One site serves Newberg
@@ -8661,6 +8714,8 @@ STALE_DAYS = 21
 SHORT_HORIZON_OK = {    # venue -> dated reason it's fine (verified on the venue's site)
     "WonderLove": "2026-12-02: own /event-venue/ page is hand-typed a month at a time; the runner's copy holds December only (25 cards, Dec 2-31), no later month or pager",
     "Havalina": "2026-11-30: own Squarespace feed lists 38 upcoming, last Dec 30; posts a month at a time (Nov 17 -> Dec 4 -> Dec 29 in our history); nextPage is the past list",
+    "Wilfs": "2026-12-03: own Tribe API (runner coverage capture) total 14, all on one page, last show Dec 31 (Tony Pacini Trio); closed Jan 1-7, nothing posted after",
+    "Tigardville Station": "2026-12-03: own SpotHopper API (runner coverage capture) total 25; bands booked through Dec 26, then only NYE/New Year's Day/Feb 22 Margarita Day placeholders",
     "Haymaker": "2026-11-30: own /events page lists 24 upcoming, last Dec 24, no upcoming pagination; adds a month at a time",
 }
 STALE_OK = {            # venue -> dated reason it's fine
@@ -8670,6 +8725,7 @@ STALE_OK = {            # venue -> dated reason it's fine
     "The Wild Hare Saloon": "2026-11-30: own Google Calendar last modified Nov 9, newest event created Oct 20; 10 upcoming, all read",
     "Wilfs": "2026-11-30: own Tribe API total 8 upcoming through Jan 1 (incl. closed days), all read",
     "Tigardville Station": "2026-11-30: own SpotHopper API, all pages read (3ee386fa), still only the Oct-booked Dec 4-26 bands plus holidays and Feb 22 Margarita Day",
+    "Winona Grange": "2026-12-03: own events.ics (runner coverage capture): after Dec 19's square dance only K9 classes, quilting and monthly Grange meetings -- no music posted yet",
     "CORNER14": "2026-12-02: own Wix Events API read in full (614c8192): 83 scheduled = 78 Trivia Tuesdays + 5 Music Mondays (Dec 7-Jan 18), all in the feed; Sounds of Saturday nights are CANCELED there",
 }
 # Last day each venue gained a never-seen show, worked out from the git history

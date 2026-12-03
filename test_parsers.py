@@ -1589,13 +1589,16 @@ def reser_archive_check():
         "camerata-pyp-winter-concert-beatles-concerto-grosso": page("Camerata PYP Winter Concert", "December 13, 2026 3pm and December 14, 2026 7:30pm"),
         "the-weary-blues-celebrating-langston-hughes-and-the-harlem-renaissance": page(
             "The Weary Blues", "A Broadway-style musical show. Langston Hughes was born February 1, 1902. Feb 7, 2027, 7:00 PM"),
-        "conquest-requiem": page("Conquest Requiem", "Details coming soon."),
+        "conquest-requiem": page("Conquest Requiem", "Details coming soon. <a href='https://secure.thereser.org/2036/2040'>Tickets</a>"),
+        "quiet-no-more": page("Quiet No More", "A choir concert. 3/6/2027 at 7:30 PM"),
     }
     asked = []
     def fake(u):
         asked.append(u)
         if "/events/page/" in u:
             return "<html><body>end</body></html>"
+        if u == "https://secure.thereser.org/2036/2040":
+            return "<html><body><h1>Conquest Requiem</h1><div class='tn-event-date'>Thu, Feb 26, 2027 7:30 PM</div></body></html>"
         slug = u.rstrip("/").rsplit("/", 1)[-1]
         return pages.get(slug, page("Something", "no date here"))
     old = sv.fetch
@@ -1608,12 +1611,23 @@ def reser_archive_check():
     want = [("2026-12-13", "3:00 PM", "Camerata PYP Winter Concert", True, True),
             ("2026-12-14", "7:30 PM", "Camerata PYP Winter Concert", True, True),
             ("2027-01-16", "7:30 PM", "Living Colour", True, True),
-            ("2027-02-07", "7:00 PM", "The Weary Blues", True, True)]
+            ("2027-02-07", "7:00 PM", "The Weary Blues", True, True),
+            ("2027-02-26", "7:30 PM", "Conquest Requiem", True, True),
+            ("2027-03-06", "7:30 PM", "Quiet No More", True, True)]
+    import json
+    wil = json.dumps({"events": [
+        {"title": "Happy New Year!", "all_day": True, "start_date": "2027-01-01 00:00:00", "url": "u"},
+        {"title": "Tony Pacini Trio", "all_day": False, "start_date": "2026-12-31 17:00:00", "url": "u"}]})
+    wrows = [r["title"] for r in sv.parse_wilfs(wil, _d.date(2026, 12, 3))]
+    if wrows != ["Tony Pacini Trio"]:
+        print(f"  FAIL wilfs closure notice         {wrows}")
+        print("GATE FAILURE")
+        sys.exit(1)
     if got != want or not any("/events/page/2/" in u for u in asked):
         print(f"  FAIL reser archive                {got} {asked[:3]}")
         print("GATE FAILURE")
         sys.exit(1)
-    print("  ok   reser archive                 events archive -> each event page; dates from the page, Posted/footer ignored; market + author talk out")
+    print("  ok   reser archive                 events archive -> each event page; dates from the page, Posted/footer ignored; market + author talk out; numeric dates; undated page asks its secure.thereser.org ticket page; Wilfs closure notice skipped")
 
 
 def reser_ics_check():
