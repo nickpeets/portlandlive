@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### c0492e6c1 — Show pages: About the band panel; blurbs end on a full sentence
+
+Dec 3 2026 (Nick: jazz up the band description). Show pages: the venue act blurb becomes an About the band panel (label, first sentence as a lede, the rest clamped to three lines with Read more). Cleans a stray leading @ and ends a blurb chopped mid-sentence on its last full sentence. Scrapers keep up to 900 characters, cut at a sentence (about_cut), instead of a hard 400 that left Bodhi Mojo at The Goodfoot reading ...The latest.
+
 ### 81e4918da — Miracles on when a show's link is on a ticketing site
 
 Dec 3 2026. Anita could not post a miracle on Bodhi Mojo at The Goodfoot (Dec 19): Goodfoot is a door room (ticketer null), but this show sells on Eventbrite and the venue API has no ticket link. A moderator Edit details -> Link on a ticketing host now turns Miracles on (showIsTicketed checks venueUrl first; apply_show_edits recomputes ticketer).
