@@ -906,3 +906,5 @@ Matched cards show a muted reason chip (venue priority on a double-match), compu
 - **2026-10-28 — Refresh runs queue, no rebase deadlock (ecce9a7e)** — Run #292 lost a push race to an overlapping run and conflicted on generated files; the retry loop never aborted the rebase, so all 3 attempts failed. Workflow now has a concurrency group (runs queue, none cancelled), pulls with -X theirs, and aborts a failed rebase before retrying.
 
 - **2026-12-01 — Heating Up = next 2 weeks (fa2b5f75)** — Nick: list the shows happening in the next 14 days that people hearted or are going to, not shows tapped in the past 2 weeks. Scores off the all-time show_tallies counts the cards already load (going x2 + hearts, 3+ to qualify, 5 shows before it appears); show_heat / show_heat_windows no longer called, no SQL to run. Banner: "shows in the next 2 weeks people hearted or said they're going to" (phones: "hottest of the next 2 weeks").
+
+- **2026-12-03 — Heating Up bar lowered (b182b878)** — only 4 shows scored 3+, so the button stayed hidden. Now score 2+ (one going or two hearts) and the button shows once 3 shows qualify.
