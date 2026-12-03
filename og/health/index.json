@@ -1,11 +1,11 @@
 {
- "captured": "2026-12-03T17:48Z",
+ "captured": "2026-12-03T18:16Z",
  "sources": [
   {
    "source": "Wilfs (coverage)",
-   "note": "coverage: short -- 11 rows, furthest 2027-01-01; source Wilfs (wilfsrestaurant.com)",
+   "note": "coverage: short -- 11 rows, furthest 2026-12-31; source Wilfs (wilfsrestaurant.com)",
    "file": "wilfs-coverage.html",
-   "bytes": 53978
+   "bytes": 60422
   },
   {
    "source": "Tigardville Station (coverage)",
@@ -14,16 +14,33 @@
    "bytes": 138057
   },
   {
+   "source": "Helium Comedy Club (portland.heliumcomedy.com)",
+   "note": "HTTPError: 503 Server Error: Service Unavailable for url: https://portland.heliumcomedy.com/",
+   "file": ""
+  },
+  {
    "source": "Winona Grange (coverage)",
    "note": "coverage: stale -- 4 rows, furthest 2026-12-19; source Winona Grange (events.ics)",
    "file": "winona-grange-coverage.html",
    "bytes": 22904
   },
   {
+   "source": "The Reser (event page)",
+   "note": "65 event links, 23 dated in window; an undated one",
+   "file": "the-reser-event-page.html",
+   "bytes": 82177
+  },
+  {
+   "source": "The Reser (tickets page)",
+   "note": "secure.thereser.org page of an undated event, also undated",
+   "file": "the-reser-tickets-page.html",
+   "bytes": 113254
+  },
+  {
    "source": "Tomorrow's Verse schedule",
    "note": "side page while the Wix reader has 18 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1295996
+   "bytes": 1295939
   },
   {
    "source": "Tomorrow's Verse live-music",
@@ -33,9 +50,21 @@
   },
   {
    "source": "Showdown Saloon",
-   "note": "10 rows, 1 of 5 pages; failed 3x: 2 (ReadTimeout: HTTPSConnectionPool(host='www.showdownpdx.com', port=443): Read timed out. (read timeout=3); 3 (HTTPError: 504 Server Error: Gateway Timeout for url: https://www.showdownpdx.com/page/3/); stopped at 3",
+   "note": "10 rows, 1 of 5 pages; failed 3x: 2 (HTTPError: 504 Server Error: Gateway Timeout for url: https://www.showdownpdx.com/page/2/); 3 (HTTPError: 504 Server Error: Gateway Timeout for url: https://www.showdownpdx.com/page/3/); stopped at 3",
    "file": "showdown-saloon.html",
-   "bytes": 296349
+   "bytes": 296353
+  },
+  {
+   "source": "Showdown Saloon (coverage)",
+   "note": "coverage: partial -- 10 rows, furthest 2026-12-11; source Showdown Saloon",
+   "file": "showdown-saloon-coverage.html",
+   "bytes": 296353
+  },
+  {
+   "source": "Jack London Revue (coverage)",
+   "note": "coverage: partial -- 97 rows, furthest 2027-03-01; source Jack London Revue",
+   "file": "jack-london-revue-coverage.html",
+   "bytes": 153690
   },
   {
    "source": "Spare Room (spareroomrestaurantandlounge.com)",
