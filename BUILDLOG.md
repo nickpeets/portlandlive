@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 9e17c78c — Seven rooms from the Facebook sweep
+
+Dec 3 2026 (Nick: yes to all). Covert Café (Google Calendar), The Common Loon (/api/data), Aurora Vineyards (Tribe, LIVE nights only), Norse Hall (two Google Calendars, concerts only), and via MATO venue pages The Coffin Club, Midtown Beer Garden, Bar Botellón (last two may_be_empty). Ruled out: Black & Tan Hall (Seattle), Nite Hawk and Wyrd Hut (no calendar), Rialto (its music is Jack London Revue). Fixtures built from what each source served in Chrome; first live run is the real check (MATO reachability from the runner unproven).
+
 ### 14e114d0 — Show window 90 -> 180 days
 
 Dec 3 2026 (Nick: yes, after Doug Fir showed 33 shows on its site and 12 in the feed, all 12 inside 90 days). HORIZON_DAYS 180; the 120-day literals and helper defaults follow it; Ticketmaster pull 180 days. Fixture counts raised only by rows past the old line; JLR walks 7 months. Expect a bigger feed and a somewhat longer build (Portland'5 event pages, CitySpark weeks).
