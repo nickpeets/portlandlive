@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 14e114d0 — Show window 90 -> 180 days
+
+Dec 3 2026 (Nick: yes, after Doug Fir showed 33 shows on its site and 12 in the feed, all 12 inside 90 days). HORIZON_DAYS 180; the 120-day literals and helper defaults follow it; Ticketmaster pull 180 days. Fixture counts raised only by rows past the old line; JLR walks 7 months. Expect a bigger feed and a somewhat longer build (Portland'5 event pages, CitySpark weeks).
+
 ### 3acc6941 — Band blurbs from every Tribe, Squarespace and Google Calendar reader
 
 Dec 3 2026 (Nick: why aren't all shows with a band description showing it?). Only 4 readers kept an about (48 of 2,170 shows). New about_text() (tags, links, ticket/add-to-calendar boilerplate out; must read like a sentence) wired into _tribe_rows, _sqs_json_rows (excerpt else body) and the .ics reader (DESCRIPTION). Fixtures: Wilfs 38/39, Scout 14/14, Alberta Abbey 33/33. Big rooms on their own parsers (Mississippi Studios, Revolution Hall, Aladdin, Holocene, Etix/TM rooms) still carry none: their listing pages have no blurb; that needs a per-show page read.
