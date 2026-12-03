@@ -98,6 +98,11 @@ VENUE_INFO = {
     "LaVerne's": ("Woodlawn", "700 NE Dekum St, Portland, OR 97211"),
     "The Blue Diamond": ("Kerns", "2016 NE Sandy Blvd, Portland, OR 97232"),
     "Singacoustic": ("Kerns", "2600 NE Sandy Blvd, Portland, OR 97232"),
+    # The Hallowed Halls (thehallowedhalls.com): recording studio + ~100-cap
+    # event room in a 1920s hall. No calendar on its site and its Ticket
+    # Tailor box office (tickettailor.com/events/thehallowedhalls) was empty
+    # Dec 3 2026; shows go in by hand until it posts there. Nick, Dec 3 2026.
+    "The Hallowed Halls": ("Foster-Powell", "4420 SE 64th Ave, Portland, OR 97206"),
     "McMenamins Hotel Oregon": ("McMinnville", "310 NE Evans St, McMinnville, OR 97128"),
     "McMenamins Wilsonville Old Church & Pub": ("Wilsonville", "30340 SW Boones Ferry Rd, Wilsonville, OR 97070"),
     "Funhouse Lounge": ("Hosford-Abernethy", "2432 SE 11th Ave, Portland, OR 97214"),
