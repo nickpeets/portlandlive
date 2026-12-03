@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 93878ac75 — The Reser reads its events archive
+
+Dec 3 2026 (daily auto-repair, Thursday). Health: The Goodfoot zero (Cloudflare "Just a moment" on all attempts, held 23 till Dec 8 — known flapper, left alone); The Reser dark since Nov 12; Wilfs and Tigardville Station short (10 / 12 rows, furthest Jan 1 — both already in STALE_OK on Nov 30 evidence; this build's coverage captures decide SHORT_HORIZON_OK); Winona Grange stale (4 rows, nothing new since Nov 12); Arbor Beer Lodge and Vino Veritas dark, Spare Room quiet (events.htm still links no December page; dec2026.htm 404). Venue sites and the web reader are unreachable from the repair sandbox again. The Reser: yesterday's fallback capture shows thereser.org is now a plain post archive whose cards carry only a "Posted" date, so parse_reser walks /events/page/N/ and opens each event page for its dates (JSON-LD, else page text), keeps music/dance by title and blurb (markets, author talks, films, classes out), poster from og:image, ticket link from secure.thereser.org; saves the first event page to og/health/ if nothing dates (test reser_archive, fixture reser-archive-dec2026.html from the capture).
+
 ### 4d6e8475f — WonderLove reads "December12th"; to SHORT_HORIZON_OK
 
 Dec 2 2026 (auto-repair). The WonderLove coverage capture holds December only (25 hand-typed cards, Dec 2-31, no later month, no pager) — a month-at-a-time page, added to SHORT_HORIZON_OK. One card's date read "December12th" with no space, so GRINCHMAS (Dec 12) was dropped; the date pattern takes an optional gap now (fixture wonderlove-dec2026.html, 13 -> 14 rows).
