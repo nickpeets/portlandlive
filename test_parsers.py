@@ -1717,7 +1717,7 @@ def dec3_batch_check():
     finally:
         sv.fetch = saved
     problems = []
-    if len(cov) != 7 or any(re.search(r"(?i)open today|trivia|dragons|movies|poetry|free, 21\+|\d-\d", r["title"]) for r in cov) \
+    if len(cov) != 3 or any(re.search(r"(?i)open today|trivia|dragons|movies|poetry|free, 21\+|\d-\d", r["title"]) for r in cov) \
             or any(r.get("price") != "Free" or r.get("age") != "21+" for r in cov):
         problems.append(f"covert {[r['title'] for r in cov]}")
     if [r["title"] for r in nor] != ["Portland Nordic Chorus Christmas Concert", "Hardanger Fiddle Concert with Loretta Kelley"]:

@@ -14,7 +14,7 @@ Sources:
 
 Run:  pip install requests beautifulsoup4 && python3 scripts/scrape_venues.py
 """
-import re, json, os, sys, time, datetime
+import re, json, os, sys, time, datetime, collections
 from urllib.parse import urljoin as _urljoin
 
 try:
@@ -7386,7 +7386,7 @@ def parse_firkin(text, today):
 # (Nick: "Yes to all"). Each room was read in a real browser first.
 
 def _gcal_venue(ics, today, venue, url, skip=None, keep=None, strip=None,
-                price="", age=""):
+                price="", age="", repeat_days=None):
     """A public Google Calendar .ics for one room (parse_starday does the
     RRULE/EXDATE work), relabelled; skip/keep/strip are title regexes."""
     nb, addr = VENUE_INFO.get(venue, ("", ""))
@@ -7403,6 +7403,12 @@ def _gcal_venue(ics, today, venue, url, skip=None, keep=None, strip=None,
         if age and not r.get("age"):
             r["age"] = age
         out.append(r)
+    if repeat_days:
+        # A title that recurs more than eight times (weekly, not monthly) is a regular; keep
+        # only its next few weeks so it can't flood a 180-day feed.
+        n = collections.Counter(r["title"].lower() for r in out)
+        lim = (today + datetime.timedelta(days=repeat_days)).isoformat()
+        out = [r for r in out if n[r["title"].lower()] <= 8 or r["date"] <= lim]
     return out
 
 
@@ -7410,13 +7416,13 @@ def _gcal_venue(ics, today, venue, url, skip=None, keep=None, strip=None,
 # Its /calendar page embeds a public Google Calendar. Every night carries an
 # "open today" hours line and there are trivia/D&D/movie nights -- dropped.
 # Titles end in their own times and terms ("... 8-10pm, free, 21+").
-_COVERT_SKIP = re.compile(r"(?i)\bwe'?re open\b|\bopen today\b|\btrivia\b|dungeons|\bd ?& ?d\b|\bmovies?\b|poetry|\bclosed\b")
+_COVERT_SKIP = re.compile(r"(?i)\bwe'?re open\b|\bopen today\b|\btrivia\b|dungeons|\bd ?& ?d\b|\bmovies?\b|poetry|\bclosed\b|\bopen mic\b|\bjam\b|\bimprov night\b")
 _COVERT_TAIL = re.compile(r"(?i)[\s,!]*(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?\s*-\s*(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|close)\b[\s,]*)?(?:every [^,]*,\s*)?(?:free\b)?[\s,]*(?:21\+)?[\s,!.]*$")
 
 
 def parse_covert(ics, today):
     return _gcal_venue(ics, today, "Covert Café", "https://www.thecovertcafe.com/events",
-                       skip=_COVERT_SKIP, strip=_COVERT_TAIL, price="Free", age="21+")
+                       skip=_COVERT_SKIP, strip=_COVERT_TAIL, price="Free", age="21+", repeat_days=28)
 
 
 # Norse Hall (111 NE 11th, Kerns): Sons of Norway's Grieg Lodge, rented out
