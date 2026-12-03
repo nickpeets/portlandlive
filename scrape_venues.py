@@ -103,6 +103,14 @@ VENUE_INFO = {
     # Tailor box office (tickettailor.com/events/thehallowedhalls) was empty
     # Dec 3 2026; shows go in by hand until it posts there. Nick, Dec 3 2026.
     "The Hallowed Halls": ("Foster-Powell", "4420 SE 64th Ave, Portland, OR 97206"),
+    # Dec 3 2026 batch from Nick's Facebook sweep ("Yes to all"):
+    "Aurora Vineyards": ("Aurora", "21338 Oak Ln NE, Aurora, OR 97002"),
+    "Covert Café": ("Montavilla", "803 SE 82nd Ave, Portland, OR 97216"),
+    "The Common Loon": ("Lents", "5836 SE 92nd Ave, Portland, OR 97266"),
+    "Norse Hall": ("Kerns", "111 NE 11th Ave, Portland, OR 97232"),
+    "The Coffin Club": ("Central Eastside", "421 SE Grand Ave, Portland, OR 97214"),
+    "Midtown Beer Garden": ("Downtown", "431 SW Harvey Milk St, Portland, OR 97204"),
+    "Bar Botellón": ("Kerns", "606 NE Davis St, Portland, OR 97232"),
     "McMenamins Hotel Oregon": ("McMinnville", "310 NE Evans St, McMinnville, OR 97128"),
     "McMenamins Wilsonville Old Church & Pub": ("Wilsonville", "30340 SW Boones Ferry Rd, Wilsonville, OR 97070"),
     "Funhouse Lounge": ("Hosford-Abernethy", "2432 SE 11th Ave, Portland, OR 97214"),
@@ -7374,6 +7382,191 @@ def parse_firkin(text, today):
     return _tribe_rows(text, today, "The Firkin Tavern", "https://firkintavern.com/upcoming-events/", horizon_days=HORIZON_DAYS)
 
 
+# ---- Dec 3 2026 batch, from Nick's Facebook sweep of Portland music events
+# (Nick: "Yes to all"). Each room was read in a real browser first.
+
+def _gcal_venue(ics, today, venue, url, skip=None, keep=None, strip=None,
+                price="", age=""):
+    """A public Google Calendar .ics for one room (parse_starday does the
+    RRULE/EXDATE work), relabelled; skip/keep/strip are title regexes."""
+    nb, addr = VENUE_INFO.get(venue, ("", ""))
+    out = []
+    for r in parse_starday(ics, today):
+        t = r["title"]
+        if (skip and skip.search(t)) or (keep and not keep.search(t)):
+            continue
+        if strip:
+            t = strip.sub("", t).strip(" -,!:;") or t
+        r.update({"title": t, "venue": venue, "neighborhood": nb, "address": addr, "venueUrl": url})
+        if price and not r.get("price"):
+            r["price"] = price
+        if age and not r.get("age"):
+            r["age"] = age
+        out.append(r)
+    return out
+
+
+# Covert Café (803 SE 82nd, Montavilla): bar with bands, comedy, open mics.
+# Its /calendar page embeds a public Google Calendar. Every night carries an
+# "open today" hours line and there are trivia/D&D/movie nights -- dropped.
+# Titles end in their own times and terms ("... 8-10pm, free, 21+").
+_COVERT_SKIP = re.compile(r"(?i)\bwe'?re open\b|\bopen today\b|\btrivia\b|dungeons|\bd ?& ?d\b|\bmovies?\b|poetry|\bclosed\b")
+_COVERT_TAIL = re.compile(r"(?i)[\s,!]*(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?\s*-\s*(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|close)\b[\s,]*)?(?:every [^,]*,\s*)?(?:free\b)?[\s,]*(?:21\+)?[\s,!.]*$")
+
+
+def parse_covert(ics, today):
+    return _gcal_venue(ics, today, "Covert Café", "https://www.thecovertcafe.com/events",
+                       skip=_COVERT_SKIP, strip=_COVERT_TAIL, price="Free", age="21+")
+
+
+# Norse Hall (111 NE 11th, Kerns): Sons of Norway's Grieg Lodge, rented out
+# most nights for dance socials, meetings and classes. Two public calendars
+# (lodge events + rentals); only nights that read as a concert or band are kept.
+_NORSE_KEEP = re.compile(r"(?i)\bconcert|\bchorus\b|\bchoir\b|\borchestra|\bsymphony|\bband\b|\blive music\b|\bpresents\b|\btour\b|\bfestival\b|\bjazz\b|\bbluegrass\b|\bfiddle")
+_NORSE_SKIP = re.compile(r"(?i)\bpractice\b|\brehearsal\b|\bmeeting\b|\bboard\b|\bclass\b")
+
+
+def parse_norsehall(ics, today):
+    return _gcal_venue(ics, today, "Norse Hall", "https://www.grieglodge.org/grieg-lodge-calendar",
+                       keep=_NORSE_KEEP, skip=_NORSE_SKIP)
+
+
+# Aurora Vineyards (21338 Oak Ln NE, Aurora): winery with a solo/duo act most
+# Thursdays-Saturdays. The Events Calendar REST; music nights are titled
+# "<Act> LIVE at Aurora Vineyards" -- everything else (wine walks, pasta
+# classes, club pickups, dinners) is skipped. The act's name is the title.
+_AURORA_KEEP = re.compile(r"(?i)\blive\b")
+_AURORA_STRIP = re.compile(r"(?i)\s*\blive\s+at\s+aurora\s+vineyards?\b.*$")
+
+
+def parse_aurora(text, today):
+    return _tribe_rows(text, today, "Aurora Vineyards", "https://avwine.com/events/",
+                       keep=_AURORA_KEEP, strip=_AURORA_STRIP, horizon_days=HORIZON_DAYS)
+
+
+# The Common Loon (5836 SE 92nd, Lents; ex-Eagle Eye): bands Fri/Sat, karaoke
+# after. The site's own admin publishes /api/data: events [{date, title,
+# acts[], doors, show, price, age, tickets, image, note}]. Weekly regulars
+# (trad session, karaoke, open mic) live in a separate list and stay out.
+def parse_commonloon(text, today):
+    try:
+        data = json.loads(text)
+    except Exception:
+        return []
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    out, seen = [], set()
+    for e in data.get("events") or []:
+        try:
+            d = datetime.date.fromisoformat(str(e.get("date"))[:10])
+        except Exception:
+            continue
+        if not (today <= d <= horizon):
+            continue
+        title = _unhtml(e.get("title"))
+        if not title or (d, title.lower()) in seen:
+            continue
+        seen.add((d, title.lower()))
+        acts = [a for a in (_unhtml(x) for x in (e.get("acts") or [])) if a and not re.match(r"(?i)a benefit\b", a)]
+        show = (e.get("show") or "").strip()
+        if re.fullmatch(r"\d{1,2}(?::\d{2})?", show):           # "1:30" next to doors "1pm"
+            ap = re.search(r"(?i)([ap])\.?m", e.get("doors") or "")
+            show += (ap.group(1).lower() + "m") if ap else "pm"
+        tm = to_time(show) or to_time(e.get("doors") or "")
+        img = e.get("image") or ""
+        if img.startswith("/"):
+            img = "https://commonloonpdx.com" + img
+        row = _batch_row("The Common Loon", d.isoformat(), tm, title,
+                         e.get("tickets") or "https://commonloonpdx.com/shows", img,
+                         _age_in_text(e.get("age") or "") or ("21+" if "21" in (e.get("age") or "") else ""),
+                         price=_price_in_text(e.get("price") or "") or ("Free" if re.match(r"(?i)\s*free", e.get("price") or "") else ""))
+        about = " ".join(x for x in (("With " + ", ".join(acts) + ".") if acts else "", _unhtml(e.get("note"))) if x)
+        if about:
+            row["about"] = about_cut(about)
+        out.append(row)
+    return out
+
+
+# MATO (ma.to) venue pages: MATO lists shows that Instagram/Facebook-only rooms
+# post, one page per room. The venue page's ld+json ItemList holds only the
+# event URLs; each event page carries a full schema.org Event (name,
+# startDate with offset, image, description). Used for rooms with no
+# calendar of their own (The Coffin Club, Midtown Beer Garden, Bar Botellón).
+def _mato_rows(html, today, venue, skip=None, cap=40):
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    urls = []
+    for blob in _LD_JSON.findall(html or ""):
+        try:
+            j = json.loads(blob)
+        except Exception:
+            continue
+        for x in (j if isinstance(j, list) else [j]):
+            if isinstance(x, dict) and x.get("@type") == "ItemList":
+                urls += [it.get("url") for it in x.get("itemListElement") or [] if isinstance(it, dict) and it.get("url")]
+    out, seen = [], set()
+    for u in urls[:cap]:
+        try:
+            page = fetch(u)
+        except Exception as ex:
+            print(f"  note: {venue}: MATO event page not read ({type(ex).__name__}): {u}")
+            continue
+        ev = None
+        for blob in _LD_JSON.findall(page):
+            try:
+                j = json.loads(blob)
+            except Exception:
+                continue
+            for x in (j if isinstance(j, list) else [j]):
+                if isinstance(x, dict) and "Event" in str(x.get("@type")):
+                    ev = x
+        if not ev:
+            continue
+        title = _unhtml(ev.get("name"))
+        if not title or (skip and skip.search(title)):
+            continue
+        if "Cancelled" in str(ev.get("eventStatus")) or "Postponed" in str(ev.get("eventStatus")):
+            continue
+        try:
+            dt = datetime.datetime.fromisoformat(str(ev.get("startDate")).replace("Z", "+00:00"))
+            if dt.tzinfo:
+                dt = dt.astimezone(_ASP_PDT)
+        except Exception:
+            continue
+        if not (today <= dt.date() <= horizon) or (dt.date(), title.lower()) in seen:
+            continue
+        seen.add((dt.date(), title.lower()))
+        img = ev.get("image") or ""
+        if isinstance(img, list):
+            img = img[0] if img else ""
+        if isinstance(img, dict):
+            img = img.get("url") or ""
+        desc = _unhtml(ev.get("description"))
+        timed = "T" in str(ev.get("startDate")) and not str(ev.get("startDate")).endswith("T00:00:00")
+        row = _batch_row(venue, dt.date().isoformat(), _pt_clock(dt) if timed else "", title, u, img,
+                         _age_in_text(desc), price=_price_in_text(desc))
+        ab = about_text(desc, title)
+        if ab:
+            row["about"] = ab
+        out.append(row)
+    return out
+
+
+# The Coffin Club (421 SE Grand): goth/darkwave bar; the house dance night
+# runs Wed-Sun and is not a show -- its bands and guest DJs are.
+_COFFIN_SKIP = re.compile(r"(?i)goth club dancing")
+
+
+def parse_coffinclub(html, today):
+    return _mato_rows(html, today, "The Coffin Club", skip=_COFFIN_SKIP)
+
+
+def parse_midtown(html, today):
+    return _mato_rows(html, today, "Midtown Beer Garden")
+
+
+def parse_botellon(html, today):
+    return _mato_rows(html, today, "Bar Botellón")
+
+
 # ---- Batch four (Sep 23 2026): six rooms from a Facebook music group that
 # post a readable schedule on their own sites. Fixtures in fixtures/intake/.
 def _b4_row(venue, title, date, time_, url, img=""):
@@ -7993,6 +8186,22 @@ SOURCES = [
      "urls": ["https://www.hifiwinebar.com/upcoming-events?format=json"]},
     {"name": "Swan Dive (swandivepdx.com)", "parser": parse_swandive,
      "urls": ["https://www.swandivepdx.com/events-2-1?format=json"]},
+    # Dec 3 2026 batch (Nick's Facebook sweep):
+    {"name": "Covert Café (Google Calendar)", "parser": parse_covert,
+     "urls": ["https://calendar.google.com/calendar/ical/de42e10d42a1224d73d34a9fbbe11022a1252e01f5583768ebc96c7fe6b0f1fb%40group.calendar.google.com/public/basic.ics"]},
+    {"name": "Norse Hall (Google Calendar)", "parser": parse_norsehall, "may_be_empty": True,
+     "urls": ["https://calendar.google.com/calendar/ical/u8p147fhfqd3u80funtkr257r0%40group.calendar.google.com/public/basic.ics",
+              "https://calendar.google.com/calendar/ical/norserentalcoordinator%40gmail.com/public/basic.ics"]},
+    {"name": "Aurora Vineyards (avwine.com)", "parser": parse_aurora,
+     "urls": ["https://avwine.com/wp-json/tribe/events/v1/events?per_page=100"]},
+    {"name": "The Common Loon (commonloonpdx.com)", "parser": parse_commonloon,
+     "urls": ["https://commonloonpdx.com/api/data"]},
+    {"name": "The Coffin Club (MATO)", "parser": parse_coffinclub,
+     "urls": ["https://ma.to/venue/coffinclubpdx"]},
+    {"name": "Midtown Beer Garden (MATO)", "parser": parse_midtown, "may_be_empty": True,
+     "urls": ["https://ma.to/venue/midtownbeergardenpdx"]},
+    {"name": "Bar Botellón (MATO)", "parser": parse_botellon, "may_be_empty": True,
+     "urls": ["https://ma.to/venue/botellonpdx"]},
     {"name": "The Waypost (Google Calendar)", "parser": parse_waypost,
      "urls": ["https://calendar.google.com/calendar/ical/6ia5aftci3h6c5rdj2qt1te9fg%40group.calendar.google.com/public/basic.ics"]},
     {"name": "Vino Veritas (vinoveritaspdx.com)", "parser": parse_vinoveritas, "may_be_empty": True,

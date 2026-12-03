@@ -22,7 +22,7 @@ The `today` pin matters: parsers that infer a year from a month name, or that
 drop past dates, depend on it. Every fixture below was captured on
 2026-09-14 or -15 Pacific and is tested as of 2026-09-14.
 """
-import datetime
+import datetime, json
 import importlib.util
 import re
 import os
@@ -1700,6 +1700,43 @@ def wix_canceled_check():
     print("  ok   wix canceled                  source-cancelled nights become CANCELED_KEYS; the safety net skips them")
 
 
+def dec3_batch_check():
+    # Dec 3 2026: rooms from Nick's Facebook sweep. Fixtures are built from
+    # what each source served in a real browser that day (Covert Café's and
+    # Norse Hall's Google Calendars, Aurora Vineyards' Tribe REST, the Common
+    # Loon's /api/data, MATO's venue + event pages), dated into the window.
+    cov = sv.parse_covert(load("covert.ics"), TODAY)
+    nor = sv.parse_norsehall(load("norsehall.ics"), TODAY)
+    aur = sv.parse_aurora(load("aurora-tribe.json"), TODAY)
+    cl = sv.parse_commonloon(load("commonloon-data.json"), TODAY)
+    pages = json.loads(load("mato-coffinclub-events.json"))
+    saved = sv.fetch
+    sv.fetch = lambda u, *a, **k: pages[u]
+    try:
+        cof = sv.parse_coffinclub(load("mato-coffinclub.html"), TODAY)
+    finally:
+        sv.fetch = saved
+    problems = []
+    if len(cov) != 7 or any(re.search(r"(?i)open today|trivia|dragons|movies|poetry|free, 21\+|\d-\d", r["title"]) for r in cov) \
+            or any(r.get("price") != "Free" or r.get("age") != "21+" for r in cov):
+        problems.append(f"covert {[r['title'] for r in cov]}")
+    if [r["title"] for r in nor] != ["Portland Nordic Chorus Christmas Concert", "Hardanger Fiddle Concert with Loretta Kelley"]:
+        problems.append(f"norse {[r['title'] for r in nor]}")
+    if [r["title"] for r in aur] != ["Scott Austin", "Michelle Van Kleef", "Music by Jon", "Joni Harms"] or not aur[0].get("about"):
+        problems.append(f"aurora {[r['title'] for r in aur]}")
+    if len(cl) != 5 or cl[3]["time"] != "1:30 PM" or cl[1].get("about") != "With The Peppercorns, Complimentary Colors." \
+            or not cl[1]["imageUrl"].startswith("https://commonloonpdx.com/api/img/") or cl[0]["price"] != "$10":
+        problems.append(f"loon {[(r['title'], r['time'], r.get('price')) for r in cl]}")
+    if [r["title"] for r in cof] != ["Blood Orchid: Cold Day In Hell", "Soriah, ESSES & Shield Maiden"] \
+            or cof[0]["time"] != "8:30 PM" or cof[0].get("price") != "$15" or not cof[0].get("about"):
+        problems.append(f"mato {[(r['title'], r['time'], r.get('price')) for r in cof]}")
+    if problems:
+        print("  FAIL dec3 batch                  " + " | ".join(problems))
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   dec3 batch                    Covert (gcal, hours/trivia/D&D out, tails cut), Norse Hall (concerts only), Aurora (LIVE nights, act as title), Common Loon (/api/data), Coffin Club via MATO (house night out)")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1729,3 +1766,4 @@ if __name__ == "__main__":
     reser_ics_check()
     reser_archive_check()
     wix_canceled_check()
+    dec3_batch_check()
