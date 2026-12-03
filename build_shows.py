@@ -1633,7 +1633,7 @@ def _sv():
     return _sv.mod
 
 
-def tm_fetch(today, days=90, classification="music", latlong="45.5152,-122.6784", radius=35, status=None):
+def tm_fetch(today, days=180, classification="music", latlong="45.5152,-122.6784", radius=35, status=None):
     key = os.environ.get("TM_API_KEY", "").strip()
     if not key:
         print("  note: Ticketmaster: TM_API_KEY not set; pass skipped")

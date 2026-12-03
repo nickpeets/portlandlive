@@ -25,7 +25,7 @@ except ImportError:
 
 MONTHS = {m: i for i, m in enumerate(
     ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], 1)}
-HORIZON_DAYS = 90
+HORIZON_DAYS = 180  # Dec 3 2026, Nick: 90 -> 180 (Doug Fir had 21 shows past 90 days)
 
 # Shared Pacific tzinfo for the Squarespace-derived parsers (Alberta
 # Street Pub, Havalina, etc.) -- these all call .astimezone(_ASP_PDT) on
@@ -2717,7 +2717,7 @@ def parse_showdown(html, today):
 LAUREL_BASE = "https://laurelthirst.com"
 LAUREL_CAL = LAUREL_BASE + "/music-calendar/"
 LAUREL_AJAX = LAUREL_BASE + "/?evo-ajax=eventon_get_events"
-LAUREL_HORIZON_DAYS = 120      # matches the other parsers; scrape() then clips
+LAUREL_HORIZON_DAYS = HORIZON_DAYS      # matches the other parsers; scrape() then clips
                                # everything to the global HORIZON_DAYS (90)
 LAUREL_PAUSE = 0.6             # seconds between month requests - be a good guest
 
@@ -2913,7 +2913,7 @@ def parse_laurelthirst(html, today):
 
 def parse_albertastreetpub(html, today):
     out, seen = [], {}
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     lower = today
     try:
         data = json.loads(html)
@@ -3150,7 +3150,7 @@ _NOFUN_SKIP = re.compile(r"^\s*(NO FUN KARAOKE|Bridgetown Trivia|CLOSED|Poser To
 
 
 def _squarespace_events(html, today, venue, base, skip=None, default_age="",
-                        horizon_days=120):
+                        horizon_days=HORIZON_DAYS):
     """A Squarespace event list -- the shape No Fun and Haymaker both use:
     .eventlist-event with <time class="event-date" datetime>, a localized
     start time, the title, a poster, and sometimes an excerpt. Written once
@@ -3272,7 +3272,7 @@ def _nofun_html(html, today):
     out, seen = [], set()
     soup = BeautifulSoup(html, "html.parser")
     nb, addr = VENUE_INFO.get("No Fun", ("Buckman", "1709 SE Hawthorne Blvd"))
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     for e in soup.select(".eventlist-event"):
         t = e.select_one(".eventlist-title")
         title = clean(t.get_text(" ")) if t else ""
@@ -3318,7 +3318,7 @@ def parse_nofun(html, today):
     # is fine, so that is the source now; this JSON path is kept as the
     # fallback for the day Squarespace fixes theirs.
     out, seen = [], {}
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     lower = today
     if html.lstrip().startswith("<"):
         return _nofun_html(html, today)
@@ -4369,7 +4369,7 @@ def parse_process(html, today):
     out, seen = [], set()
     soup = BeautifulSoup(html, "html.parser")
     nb, addr = VENUE_INFO.get("Process", ("Sellwood-Moreland", ""))
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     for card in soup.select("div.pricing-card-two"):
         name = card.select_one(".showname"); dt = card.select_one(".showdate")
         if not (name and dt):
@@ -4504,7 +4504,7 @@ def parse_havalina(html, today):
     # date-ordered) is already past our horizon, so a normal run costs only
     # as many requests as the horizon actually needs.
     out, seen = [], {}
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     lower = today
     nb, addr = VENUE_INFO.get("Havalina", ("St. Johns", ""))
     MAX_PAGES = 12   # backstop; a normal 120-day horizon needs far fewer
@@ -4572,7 +4572,7 @@ def parse_starday(ics, today):
     # UNTIL/COUNT and EXDATE, rather than emitting only the literal DTSTART.
     from dateutil import rrule as _rrule
     out, seen = [], {}
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     lower = today
     nb, addr = VENUE_INFO.get("Starday Tavern", ("Brentwood-Darlington", ""))
     # unfold RFC5545 line folding (continuation lines begin with a space/tab)
@@ -5036,7 +5036,7 @@ def parse_pam(html, today):
     room the event is in: the museum or Tomorrow Theater."""
     import html as _html
     out, seen = [], set()
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     try:
         data = json.loads(html)
     except Exception:
@@ -5368,7 +5368,7 @@ def parse_reser(html, today):
     import html as _html
     out, seen = [], set()
     nb, addr = VENUE_INFO.get("The Reser", ("Beaverton", ""))
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     if (html or "").lstrip().startswith("BEGIN:VCALENDAR"):
         rows, last = _reser_ics_rows(html, today, horizon)
         for _ in range(8):   # each export is one list page; walk forward by date
@@ -5463,7 +5463,7 @@ def parse_headliners(html, today):
     import html as _html
     out, seen = [], set()
     nb, addr = VENUE_INFO.get("The Headliners Club", ("Lake Oswego", ""))
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     try:
         data = json.loads(html)
     except Exception:
@@ -5528,7 +5528,7 @@ def parse_barrelroom(html, today):
     import html as _html
     out, seen = [], set()
     nb, addr = VENUE_INFO.get("Barrel Room", ("Old Town/Chinatown", ""))
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     m = re.search(r'"upcomingEvents":\s*\[', html)
     if not m:
         return out
@@ -5864,7 +5864,7 @@ def _batch_row(venue, date, tm, title, url, img="", age="", comedy=False, price=
 
 
 def _tribe_rows(text, today, venue, fallback_url, keep=None, skip=None,
-                strip=None, comedy=None, horizon_days=120):
+                strip=None, comedy=None, horizon_days=HORIZON_DAYS):
     """The Events Calendar REST API (/wp-json/tribe/events/v1/events), one
     page. keep/skip/strip/comedy are regexes on the title. Times are the
     site's own local wall-clock, so no timezone math."""
@@ -5909,7 +5909,7 @@ def _tribe_rows(text, today, venue, fallback_url, keep=None, skip=None,
 
 
 def _sqs_json_rows(text, today, venue, base, keep=None, skip=None, strip=None,
-                   comedy=None, default_age="", horizon_days=120):
+                   comedy=None, default_age="", horizon_days=HORIZON_DAYS):
     """A Squarespace events collection as ?format=json: an "upcoming" list,
     epoch-ms startDate in UTC, title, fullUrl, assetUrl. Same shape Arbor
     and Alberta Street Pub read, written once for this batch."""
@@ -6040,7 +6040,7 @@ def _abbey_rhp_rows(html, today):
     venue = "Alberta Abbey"
     img_by_url = _img_map_by_event_url(soup)
     out, seen = [], set()
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     for card in soup.select(".rhpSingleEvent"):
         a = card.select_one("a#eventTitle") or card.select_one(".eventTitleDiv a") or card.select_one("a.url")
         if not a or not a.get("href"):
@@ -6170,7 +6170,7 @@ def _wh_events(text):
 def parse_wildhare(text, today):
     from zoneinfo import ZoneInfo
     pt = ZoneInfo("America/Los_Angeles")
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     out, seen = [], set()
     for dstart, summary, recurs, desc in _wh_events(text):
         if recurs or _WH_SKIP.search(summary):
@@ -6223,7 +6223,7 @@ def parse_the1905(text, today):
         except Exception as e:
             print(f"  note: The 1905: page {n} stopped ({type(e).__name__})")
             break
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     nights = {}
     for r in results:
         show = r.get("show") or {}
@@ -6288,7 +6288,7 @@ def _spothopper_rows(text, today, venue, url, pick, api=None):
             u = "https:" + u
         if im.get("id") is not None and u.startswith("http"):
             pics[im["id"]] = u
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     for e in data.get("events") or []:
         if e.get("show_on_website") is False:
             continue
@@ -6348,7 +6348,7 @@ def parse_chehalemvalley(text, today):
 _CW_SKIP = re.compile(r"\bjam\b|meet.?up|workshop", re.I)
 
 
-def _crowdwork_rows(text, today, venue, horizon_days=120):
+def _crowdwork_rows(text, today, venue, horizon_days=HORIZON_DAYS):
     out, seen = [], set()
     try:
         data = json.loads(text).get("data") or []
@@ -6422,7 +6422,7 @@ _TTT_NOISE = re.compile(r"buy tickets|\b21\s*\+|\ball\s+ages\b|\$\s*\d+(?:\.\d\d
 
 def parse_turnturnturn(html, today):
     soup = BeautifulSoup(html or "", "html.parser")
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     out, seen = [], set()
     for b in soup.select(".wp-block-media-text"):
         content = b.select_one(".wp-block-media-text__content")
@@ -6489,7 +6489,7 @@ _OD_DOORS = re.compile(r"doors:\s*(\d{1,2}:\d{2}\s*[ap]m)", re.I)
 def parse_turn_opendate(html, today):
     import html as _html
     html = html or ""
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     hits = list(_OD_EVENT.finditer(html))
     by_id, order = {}, []
     for i, m in enumerate(hits):
@@ -6548,7 +6548,7 @@ _OFFBEAT_WHEN = re.compile(r"([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})\s+(\d{1,2}(?::\d
 
 def parse_offbeat(html, today):
     soup = BeautifulSoup(html or "", "html.parser")
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     out, seen = [], set()
     for c in soup.select("article.card"):
         t = c.select_one(".title")
@@ -6592,7 +6592,7 @@ _SIREN_DROP = re.compile(r"\d{1,2}:\d{2}\s*(?:doors|show)|^\s*\$|early show|late
 
 def parse_siren(html, today):
     soup = BeautifulSoup(html or "", "html.parser")
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     base = "https://www.sirentheater.com"
     out, seen = [], set()
     dates, cur = [], None
@@ -6659,7 +6659,7 @@ _WALTERS_MUSIC = re.compile(r"music|song|band|rock|jazz|blues|bluegrass|opera|gu
 
 def parse_walters(html, today):
     soup = BeautifulSoup(html or "", "html.parser")
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     base = "https://www.hillsboro-oregon.gov"
     out, seen = [], set()
     for it in soup.select(".vi-events-tiles-item"):
@@ -6707,7 +6707,7 @@ _CCC_WHEN = re.compile(r"(january|february|march|april|may|june|july|august|sept
 
 def parse_chehalemcc(html, today):
     soup = BeautifulSoup(html or "", "html.parser")
-    horizon = today + datetime.timedelta(days=120)
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     out, seen = [], set()
     for li in soup.select("li.list-item"):
         t = li.select_one(".list-item-content__title")
