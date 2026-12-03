@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 81e4918da — Miracles on when a show's link is on a ticketing site
+
+Dec 3 2026. Anita could not post a miracle on Bodhi Mojo at The Goodfoot (Dec 19): Goodfoot is a door room (ticketer null), but this show sells on Eventbrite and the venue API has no ticket link. A moderator Edit details -> Link on a ticketing host now turns Miracles on (showIsTicketed checks venueUrl first; apply_show_edits recomputes ticketer).
+
 ### dd9f83c19 — Reser asks ticket pages for dates; Wilfs/Tigardville/Winona OK
 
 Dec 3 2026 (auto-repair, second pass). The verify build of 93878ac7 read The Reser's archive (41 event pages over 5 archive pages) but only 3 dated, so 0 -> 1 row (JK LIVE! Dec 12). Event pages now also read numeric dates and short weekdays with a wider time window, an undated page asks its secure.thereser.org ticket page, and when under half date the first undated event page and ticket page land in og/health/ for the next run. Coverage captures from that build, the venues' own feeds as the runner read them: Wilfs' Tribe API total 14, last show Dec 31, closed Jan 1-7 (the all-day "Happy New Year!" closure notice is no longer a show) and Tigardville's SpotHopper API (25 records) books bands through Dec 26 -> SHORT_HORIZON_OK; Winona Grange's iCal has only classes and Grange meetings after Dec 19 -> STALE_OK. Jack London Revue and Showdown Saloon went 'partial' on that build from read timeouts/504s (held by the net till Dec 11) -- one-off server errors, left alone.
