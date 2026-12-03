@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### f3b35fb9 — Covert Café flood fixed
+
+Dec 3 2026. Its calendar repeats weekly regulars for the full 180 days (228 rows on ebd73511). Open mics/jams/improv skipped; titles repeating >8 times kept 28 days out (_gcal_venue repeat_days). About 84 rows.
+
 ### 9e17c78c — Seven rooms from the Facebook sweep
 
 Dec 3 2026 (Nick: yes to all). Covert Café (Google Calendar), The Common Loon (/api/data), Aurora Vineyards (Tribe, LIVE nights only), Norse Hall (two Google Calendars, concerts only), and via MATO venue pages The Coffin Club, Midtown Beer Garden, Bar Botellón (last two may_be_empty). Ruled out: Black & Tan Hall (Seattle), Nite Hawk and Wyrd Hut (no calendar), Rialto (its music is Jack London Revue). Fixtures built from what each source served in Chrome; first live run is the real check (MATO reachability from the runner unproven).
