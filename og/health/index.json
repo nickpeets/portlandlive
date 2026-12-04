@@ -1,35 +1,35 @@
 {
- "captured": "2026-12-03T23:03Z",
+ "captured": "2026-12-04T14:26Z",
  "sources": [
-  {
-   "source": "Covert Caf\u00e9 (coverage)",
-   "note": "coverage: partial -- 88 rows, furthest 2027-06-01; source Covert Caf\u00e9 (Google Calendar)",
-   "file": "covert-caf-coverage.html",
-   "bytes": 217784
-  },
   {
    "source": "The Reser (event page)",
    "note": "65 event links, 29 dated in window; an undated one",
    "file": "the-reser-event-page.html",
-   "bytes": 82402
+   "bytes": 82401
   },
   {
    "source": "The Reser (tickets page)",
    "note": "secure.thereser.org page of an undated event, also undated",
    "file": "the-reser-tickets-page.html",
-   "bytes": 96456
+   "bytes": 96455
   },
   {
    "source": "Tomorrow's Verse schedule",
-   "note": "side page while the Wix reader has 18 rows",
+   "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-schedule.html",
    "bytes": 1295939
   },
   {
    "source": "Tomorrow's Verse live-music",
-   "note": "side page while the Wix reader has 18 rows",
+   "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-live-music.html",
    "bytes": 1191841
+  },
+  {
+   "source": "Showdown Saloon",
+   "note": "39 rows, 4 of 5 pages; failed 3x: 4 (HTTPError: 504 Server Error: Gateway Timeout for url: https://www.showdownpdx.com/page/4/)",
+   "file": "showdown-saloon.html",
+   "bytes": 296937
   },
   {
    "source": "Spare Room (spareroomrestaurantandlounge.com)",
@@ -41,7 +41,7 @@
    "source": "The Goodfoot",
    "note": "attempt 1 (thegoodfoot.com, native UA): HeadlessChallengeError [Just a moment...] \u00b7 attempt 2 (www.thegoodfoot.com, native UA): HeadlessChallengeError [Just a moment...] \u00b7 attempt 3 (thegoodfoot.com, fixed UA): HeadlessChallengeError [Just a moment...] \u00b7 attempt 4 (www.thegoodfoot.com, fixed UA): He",
    "file": "the-goodfoot.html",
-   "bytes": 44775
+   "bytes": 44713
   }
  ]
 }
