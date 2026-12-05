@@ -1,41 +1,40 @@
 {
- "captured": "2026-12-05T14:23Z",
+ "captured": "2026-12-05T17:47Z",
  "sources": [
+  {
+   "source": "Helium Comedy Club (portland.heliumcomedy.com)",
+   "note": "ReadTimeout: HTTPSConnectionPool(host='portland.heliumcomedy.com', port=443): Read timed out. (read timeout=30)",
+   "file": ""
+  },
   {
    "source": "The Reser (event page)",
    "note": "65 event links, 28 dated in window; an undated one",
    "file": "the-reser-event-page.html",
-   "bytes": 82400
+   "bytes": 82402
   },
   {
    "source": "The Reser (tickets page)",
    "note": "secure.thereser.org page of an undated event, also undated",
    "file": "the-reser-tickets-page.html",
-   "bytes": 96455
+   "bytes": 96456
   },
   {
    "source": "Tomorrow's Verse schedule",
    "note": "side page while the Wix reader has 16 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1301569
+   "bytes": 1301515
   },
   {
    "source": "Tomorrow's Verse live-music",
    "note": "side page while the Wix reader has 16 rows",
    "file": "tomorrow-s-verse-live-music.html",
-   "bytes": 1189906
+   "bytes": 1189949
   },
   {
    "source": "Spare Room (spareroomrestaurantandlounge.com)",
    "note": "HTTPError: 404 Client Error: Not Found for url: https://www.spareroomrestaurantandlounge.com/dec2026.htm",
    "file": "spare-room-spareroomrestaurantandlounge-com.html",
    "bytes": 1541
-  },
-  {
-   "source": "The Goodfoot",
-   "note": "attempt 1 (thegoodfoot.com, native UA): HeadlessChallengeError [Just a moment...] \u00b7 attempt 2 (www.thegoodfoot.com, native UA): HeadlessChallengeError [Just a moment...] \u00b7 attempt 3 (thegoodfoot.com, fixed UA): HeadlessChallengeError [Just a moment...] \u00b7 attempt 4 (www.thegoodfoot.com, fixed UA): He",
-   "file": "the-goodfoot.html",
-   "bytes": 44706
   }
  ]
 }
