@@ -37,6 +37,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetched", default=datetime.datetime.now(
         datetime.timezone(datetime.timedelta(hours=-8))).date().isoformat())
+    ap.add_argument("--source", default="https://thegoodfoot.com/tec-events-overview/list/?ical=1 (web reader)")
     ap.add_argument("--out", default=os.path.join(HERE, "goodfoot_snapshot.json"))
     a = ap.parse_args()
     known = {}
@@ -76,7 +77,7 @@ def main():
                        "image": {"url": img} if img else False, "cost": price})
     events.sort(key=lambda e: e["start_date"])
     json.dump({"fetched": a.fetched,
-               "source": "https://thegoodfoot.com/tec-events-overview/list/?ical=1 (web reader)",
+               "source": a.source,
                "events": events}, open(a.out, "w"), indent=1, ensure_ascii=False)
     print(f"goodfoot_snapshot.json: {len(events)} events, {events[0]['start_date'][:10] if events else '-'}"
           f" to {events[-1]['start_date'][:10] if events else '-'}; {len(known)} known titles matched against;"
