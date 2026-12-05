@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### adf09af1d — The Goodfoot: fresh web-reader snapshot
+
+Dec 5 2026 (daily auto-repair, Saturday). Health: The Goodfoot zero since Nov 30 (Cloudflare "Just a moment" on all five doors; 21 held, drop date Dec 8). The .ics was refused to the web reader again, but thegoodfoot.com/music/2/ (Dec 5 - Jan 4) answered, so goodfoot_snapshot.json is rebuilt from it: 26 listings, all 21 held shows matched (API titles/posters kept), 3 new (Bobby Short Shorts Dec 9, Wacky Wednesdays Dec 16, Under The Deku Tree / Bass Pancake Jan 3); trivia/upstairs filtered as before -> 24 rows. Good through Dec 8 (SNAPSHOT_MAX_AGE_DAYS 3). Left alone: Spare Room quiet (events.htm still links Sep-Nov only, no December page posted), Arbor Beer Lodge dark (its /events says no upcoming events; may_be_empty), Vino Veritas dark (may_be_empty; site not readable from here).
+
 ### f3b35fb9 — Covert Café flood fixed
 
 Dec 3 2026. Its calendar repeats weekly regulars for the full 180 days (228 rows on ebd73511). Open mics/jams/improv skipped; titles repeating >8 times kept 28 days out (_gcal_venue repeat_days). About 84 rows.
