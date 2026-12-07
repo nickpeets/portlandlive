@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### b5cc51ad — Monday spot audit: runner saves 5 venues' pages a week
+
+Dec 7 2026 (daily auto-repair, Monday). Health: Realm zero (SiteGround sgcaptcha 202 on every tier, held 25 till Dec 14; it flaps — zero Dec 2, fine Dec 3-6 — known case, left alone); Lyons Den quiet (its Squarespace feed as the runner read it: 0 upcoming, latest Dec 6 Seven Day Pickle — truly nothing posted); Spare Room dark (dec2026.htm still 404, no December page posted); Arbor Beer Lodge and Vino Veritas dark (may_be_empty). Venue sites (proxy 403) and the web reader (permission prompt unanswered) unreachable from the repair sandbox again, so the spot audit has never run. Now on Mondays scrape() also saves the runner's page for 5 venues as "(coverage)" captures, alphabetical over the scraped venues, 5 more each week (this week Al's Den, Aladdin Theater, Alberta Abbey, Alberta Rose Theatre, Alberta Street Pub; next Monday starts at the 6th name). Test monday_audit.
+
 ### adf09af1d — The Goodfoot: fresh web-reader snapshot
 
 Dec 5 2026 (daily auto-repair, Saturday). Health: The Goodfoot zero since Nov 30 (Cloudflare "Just a moment" on all five doors; 21 held, drop date Dec 8). The .ics was refused to the web reader again, but thegoodfoot.com/music/2/ (Dec 5 - Jan 4) answered, so goodfoot_snapshot.json is rebuilt from it: 26 listings, all 21 held shows matched (API titles/posters kept), 3 new (Bobby Short Shorts Dec 9, Wacky Wednesdays Dec 16, Under The Deku Tree / Bass Pancake Jan 3); trivia/upstairs filtered as before -> 24 rows. Good through Dec 8 (SNAPSHOT_MAX_AGE_DAYS 3). Left alone: Spare Room quiet (events.htm still links Sep-Nov only, no December page posted), Arbor Beer Lodge dark (its /events says no upcoming events; may_be_empty), Vino Veritas dark (may_be_empty; site not readable from here).
