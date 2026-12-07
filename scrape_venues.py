@@ -8173,7 +8173,8 @@ def _aeg_img(e):
     for key in ("media", "relatedMedia"):
         m = e.get(key) or {}
         for v in (m.values() if isinstance(m, dict) else m):
-            if isinstance(v, dict) and str(v.get("file_name", "")).startswith("http"):
+            if isinstance(v, dict) and str(v.get("file_name", "")).startswith("http") \
+               and "/defaults/" not in v["file_name"]:      # AXS grey placeholder
                 try:      # AEG serves sizes as numbers on some events, text on others
                     area = int(float(v.get("width") or 0)) * int(float(v.get("height") or 0))
                 except (TypeError, ValueError):

@@ -166,6 +166,28 @@ def fix_moved_shows(shows):
     return out
 
 
+
+# Venues whose OWN feed is the source of truth (Dec 7 2026): on any date that
+# feed lists a show, other sources' rows for that venue are dropped. Monqui
+# also lists Stumptown Music Hall, with doors times and its own spelling
+# ("Fontaines DC" vs the venue's "Fontaines D.C."), which made a second row.
+VENUE_OWN_FEED = {"Stumptown Music Hall": "https://www.stumptownmusichall.com/calendar"}
+
+
+def prefer_venue_feed(shows):
+    own = {(s.get("venue"), s.get("date")) for s in shows
+           if VENUE_OWN_FEED.get(s.get("venue")) and s.get("venueUrl") == VENUE_OWN_FEED[s.get("venue")]}
+    out, dropped = [], 0
+    for s in shows:
+        v = s.get("venue")
+        if v in VENUE_OWN_FEED and (v, s.get("date")) in own and s.get("venueUrl") != VENUE_OWN_FEED[v]:
+            dropped += 1
+            continue
+        out.append(s)
+    if dropped:
+        print(f"  Venue's own feed wins: {dropped} other-source row(s) dropped ({', '.join(VENUE_OWN_FEED)})")
+    return out
+
 def dedupe_shows(shows):
     """One row per (title, venue, date); extra show times go in `times`.
     Returns (deduped, time_collisions)."""
@@ -2675,6 +2697,7 @@ def main():
             s["age"] = VENUE_AGE_DEFAULT.get(s.get("venue", ""), "")
 
     apply_title_renames(shows)
+    shows = prefer_venue_feed(shows)
     deduped, time_collisions = dedupe_shows(shows)
     _se = fetch_show_edits()
     if _se:
