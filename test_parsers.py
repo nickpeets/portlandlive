@@ -877,6 +877,18 @@ def safety_net_check():
         print("GATE FAILURE")
         sys.exit(1)
     print("  ok   coverage captures             last run's short/stale venues -> og/health/<venue>-coverage.html with rows + furthest")
+    # Monday spot audit (Dec 7 2026): 5 venues a week, alphabetical, rotating.
+    _names = ["Bunk Bar", "al's den", "Aladdin Theater", "Holocene", "Doug Fir Lounge", "Crystal Ballroom", "Polaris Hall"]
+    _a0 = sv.audit_venues(_names, datetime.date(2026, 12, 7))
+    _a1 = sv.audit_venues(_names, datetime.date(2026, 12, 14))
+    _tue = sv.audit_venues(_names, datetime.date(2026, 12, 8))
+    if not (_a0 == ["al's den", "Aladdin Theater", "Bunk Bar", "Crystal Ballroom", "Doug Fir Lounge"]
+            and _a1 == ["Holocene", "Polaris Hall", "al's den", "Aladdin Theater", "Bunk Bar"]
+            and _tue == [] and sv.audit_venues([], datetime.date(2026, 12, 7)) == []):
+        print(f"  FAIL monday audit                 {_a0} {_a1} {_tue}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   monday audit                  5 venues per Monday, alphabetical, wraps; other days none")
     # SpotHopper paging (Nov 30 2026): page 1 said 13 of 25; page 2 is read.
     _p1 = json.dumps({"meta": {"page": 1, "total_records": 2}, "linked": {"images": []},
                       "events": [{"name": "Angel Bouchet", "event_date": "2026-12-04T00:00:00.000+00:00", "start_time": "19:00", "links": {"images": []}}]})

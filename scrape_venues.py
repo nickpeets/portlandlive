@@ -8550,6 +8550,39 @@ def _prev_coverage_flags():
         return {}
 
 
+# Monday spot audit (Dec 7 2026 auto-repair). The repair task picks 5 venues a
+# week that weren't flagged and compares each venue's own calendar with the
+# feed -- but its sandbox can't reach venue sites and its web reader has been
+# refused every run since late November, so the audit never happened. On
+# Mondays the runner now saves the page it read for 5 venues, rotating
+# alphabetically through the scraped venues (manual_shows.json _last_good),
+# as "<venue> (coverage)" captures with note "audit". Week 0 = Dec 7 2026.
+AUDIT_PER_WEEK = 5
+AUDIT_EPOCH = datetime.date(2026, 12, 7)
+
+
+def audit_venues(names, today, per=AUDIT_PER_WEEK, epoch=AUDIT_EPOCH):
+    """Pure: this Monday's audit venues -- `per` names from the alphabetical
+    list, advancing `per` each week and wrapping. [] on other weekdays."""
+    names = sorted(set(n for n in names if n), key=str.lower)
+    if not names or today.weekday() != 0:
+        return []
+    start = (((today - epoch).days // 7) * per) % len(names)
+    return [names[(start + i) % len(names)] for i in range(min(per, len(names)))]
+
+
+def _audit_flags(today):
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "manual_shows.json")) as fh:
+            names = list((json.load(fh).get("_last_good") or {}).keys())
+    except Exception:
+        return {}
+    picks = audit_venues(names, today)
+    if picks:
+        print(f"  AUDIT: saving the runner's page for {', '.join(picks)}")
+    return {v: "audit" for v in picks}
+
+
 def save_coverage_captures(flagged, rows, last_page, src_name):
     """For each flagged venue in this source's rows, keep the page the runner
     read (the venue's own stashed page first, else the source's last page)."""
@@ -8600,6 +8633,8 @@ def scrape():
     zero_reports = []
     _reset_captures()
     flagged = _prev_coverage_flags()
+    for _v, _k in _audit_flags(today).items():
+        flagged.setdefault(_v, _k)
     VENUE_PAGES.clear()
     for src in SOURCES:
         got = []
