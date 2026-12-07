@@ -1749,6 +1749,39 @@ def dec3_batch_check():
     print("  ok   dec3 batch                    Covert (gcal, hours/trivia/D&D out, tails cut), Norse Hall (concerts only), Aurora (LIVE nights, act as title), Common Loon (/api/data), Coffin Club via MATO (house night out)")
 
 
+def abbey_pages_check():
+    # Dec 7 2026 (Monday spot audit): /events/ (runner capture) shows 11 dated
+    # nights to Jan 10 and links rel=next /events/page/2/; page 2 is read.
+    # Page 2 here is the capture with the Bubble Man card moved to Feb 13 and
+    # retitled, so the panto rows repeat (deduped) and one new row lands.
+    import datetime as _d
+    p1 = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "albertaabbey-events-dec2026.html"),
+              encoding="utf-8").read()
+    p2 = p1.replace("Amazing Bubble Man", "The Test Pattern Band").replace("Jan 10", "Feb 13")
+    asked = []
+    def fake(u):
+        asked.append(u)
+        if u == "https://albertaabbey.org/events/page/2/":
+            return p2
+        raise RuntimeError("unexpected " + u)
+    old = sv.fetch
+    sv.fetch = fake
+    try:
+        rows = sv.parse_albertaabbey(p1, _d.date(2026, 12, 7))
+    finally:
+        sv.fetch = old
+    new = [r for r in rows if r["title"] == "The Test Pattern Band"]
+    ok = (len(rows) == 8 and asked == ["https://albertaabbey.org/events/page/2/"]
+          and len(new) == 1 and new[0]["date"] == "2027-02-13" and new[0]["time"] == "2:00 PM"
+          and new[0]["imageUrl"] and new[0].get("ticketUrl")
+          and max(r["date"] for r in rows if r["title"] != "The Test Pattern Band") == "2027-01-10")
+    if not ok:
+        print(f"  FAIL abbey pages                  {len(rows)} {asked} {new}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   abbey pages                   /events/ links page/2 -> read; repeats deduped; poster/time/ticket kept")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1779,3 +1812,4 @@ if __name__ == "__main__":
     reser_archive_check()
     wix_canceled_check()
     dec3_batch_check()
+    abbey_pages_check()

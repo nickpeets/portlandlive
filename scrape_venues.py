@@ -6104,6 +6104,34 @@ def _abbey_rhp_rows(html, today):
     return out
 
 
+_ABBEY_MAX_PAGES = 8
+
+
+def _abbey_more_pages(html, today, seen):
+    """Dec 7 2026 (Monday spot audit): /events/ shows ~10 shows and stopped at
+    Jan 10 while the page links rel=next /events/page/2/ -- the Polaris
+    pattern, later months hidden behind the pager. Walk /events/page/N/ while
+    the previous page links it, a page still adds rows, and N stays under the
+    cap. A failed page keeps what was read. Never raises."""
+    out, page, n = [], html or "", 2
+    while n <= _ABBEY_MAX_PAGES and f"/events/page/{n}/" in page:
+        url = f"https://albertaabbey.org/events/page/{n}/"
+        try:
+            page = fetch(url)
+        except Exception as e:
+            print(f"  note: Alberta Abbey page {n} failed: {type(e).__name__}: {str(e)[:80]}")
+            break
+        new = [r for r in _abbey_rhp_rows(page, today) if (r["date"], r["title"].lower()) not in seen]
+        if not new:
+            break
+        seen.update((r["date"], r["title"].lower()) for r in new)
+        out.extend(new)
+        n += 1
+    if out:
+        print(f"  Alberta Abbey: {len(out)} more row(s) from /events/page/2..{n - 1}/")
+    return out
+
+
 def parse_albertaabbey(text, today):
     """RHP HTML (/events/, Dec 2026 on) first; the old Squarespace JSON shape
     still reads if the source ever serves it. An /events/ page with no cards
@@ -6113,6 +6141,7 @@ def parse_albertaabbey(text, today):
         return _sqs_json_rows(text, today, "Alberta Abbey", "https://www.albertaabbey.org",
                               skip=_ABBEY_SKIP, comedy=_ABBEY_COMEDY)
     rows = _abbey_rhp_rows(text, today)
+    rows += _abbey_more_pages(text, today, {(r["date"], r["title"].lower()) for r in rows})
     if not rows and "upcomingWidget" not in (text or ""):
         try:
             rows = _abbey_rhp_rows(fetch(_ABBEY_HOME), today)
