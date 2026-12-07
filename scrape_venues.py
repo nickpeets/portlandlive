@@ -206,6 +206,9 @@ VENUE_INFO = {
     "Ashland Armory": ("Ashland, OR", "208 Oak St, Ashland, OR 97520"),
     "Talent Club": ("Talent, OR", "114 Talent Ave, Talent, OR 97540"),
     "Britt Pavilion": ("Jacksonville, OR", "350 S 1st St, Jacksonville, OR 97530"),
+    # Dec 7 2026 (Nick: "add to site"): Monqui + AEG + Stumptown Coffee, the
+    # old Lloyd Center Nordstrom. Opens Apr 27 2027. Address from AEG's feed.
+    "Stumptown Music Hall": ("Lloyd/Rose Quarter", "1310 NE 9th Ave, Portland, OR 97232"),
 }
 
 def clean(s):
@@ -8154,7 +8157,86 @@ def parse_wowhall(text, today):
     return [r for r in rows if not re.search(r"(?i)\bmeeting\b|\bccpa\b|dance empowered|\bcity club\b|history pubs?\b|\bclass(es)?\b|\bworkshop\b|\bboard\b|\blegislative\b", r.get("title") or "")]
 
 
+
+# ---- Stumptown Music Hall (1310 NE 9th Ave, Lloyd). AEG's venue sites load
+# their calendar from one public JSON blob per venue (415 = this room); every
+# event carries local wall-clock times, the AXS ticket link, an age line, the
+# act's bio and AXS images. Educated guesses (Oct 21 rule): a 00:00 show time
+# is AEG's "not set yet", so the time stays blank; "All Ages to Enter, 21 &
+# Over to Drink" is ENTRY all ages (the generic _norm_age reads it as 21+);
+# 16+ isn't a value the feed can hold, so it stays unknown.
+SMH_FEED = "https://aegwebprod.blob.core.windows.net/json/events/415/events.json"
+
+
+def _aeg_img(e):
+    best = None
+    for key in ("media", "relatedMedia"):
+        m = e.get(key) or {}
+        for v in (m.values() if isinstance(m, dict) else m):
+            if isinstance(v, dict) and str(v.get("file_name", "")).startswith("http"):
+                area = (v.get("width") or 0) * (v.get("height") or 0)
+                if best is None or area > best[0]:
+                    best = (area, v["file_name"])
+        if best:
+            return best[1]
+    return ""
+
+
+def _aeg_age(text):
+    t = clean(_unhtml(text))
+    if re.search(r"(?i)\ball\s*ages\s*to\s*enter\b", t):
+        return "all-ages"
+    return _norm_age(t)
+
+
+def _aeg_rows(text, today, venue, home):
+    try:
+        data = json.loads(text)
+    except Exception:
+        return []
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    out, seen = [], set()
+    for e in data.get("events") or []:
+        if e.get("active") is False:
+            continue
+        t = e.get("title") or {}
+        head = _unhtml(t.get("headlinersText") or t.get("eventTitleText"))
+        if not head:
+            continue
+        sup = _unhtml(t.get("supportingText"))
+        title = f"{head} (w/ {sup})" if sup else head
+        try:
+            dt = datetime.datetime.fromisoformat((e.get("eventDateTime") or "")[:19])
+        except Exception:
+            continue
+        if not (today <= dt.date() <= horizon):
+            continue
+        key = (dt.date().isoformat(), title.lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        tm = "" if (dt.hour, dt.minute) == (0, 0) else _pt_clock(dt)
+        tix = ((e.get("ticketing") or {}).get("url") or "").strip()
+        row = _batch_row(venue, dt.date().isoformat(), tm, title, home,
+                         _aeg_img(e), _aeg_age(e.get("age")))
+        if tix.startswith("http"):
+            row["ticketUrl"] = tix
+        lo = re.sub(r"[^\d.]", "", str(e.get("ticketPriceLow") or ""))
+        if lo and float(lo) > 0:
+            row["price"] = "$%d" % round(float(lo))
+        about = about_text(e.get("bio"), title)
+        if about:
+            row["about"] = about_cut(about)
+        out.append(row)
+    return out
+
+
+def parse_stumptown_music_hall(text, today):
+    return _aeg_rows(text, today, "Stumptown Music Hall", "https://www.stumptownmusichall.com/calendar")
+
 SOURCES = [
+    {"name": "Stumptown Music Hall (AEG feed)", "parser": parse_stumptown_music_hall,
+     "urls": [SMH_FEED]},
     # CitySpark JSON API (single feed -> 2 venues). The parser ignores the
     # GET body below and drives the POST API itself; the URL is only a cheap
     # liveness fetch so per-source isolation in scrape() behaves normally.

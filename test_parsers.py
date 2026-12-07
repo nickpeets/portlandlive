@@ -203,6 +203,29 @@ def main():
         fails += 1
         print("  FAIL britt-event.html              _britt_is_comedy() misread the captured pages")
     print()
+    # Stumptown Music Hall (Dec 7 2026): AEG's per-venue JSON. Read as of
+    # Apr 1 2027 so the opening run is inside the horizon: 6 active rows,
+    # the hidden one dropped; 00:00 = time not set (blank); "All Ages to
+    # Enter, 21 & Over to Drink" = all-ages; 16+ unknown; event art beats
+    # artist art; AXS ticket link and the act bio carried.
+    rows = sv.parse_stumptown_music_hall(load("stumptownmusichall-aeg.json"), datetime.date(2027, 4, 1))
+    by = {(r["date"], r["title"]): r for r in rows}
+    ok = (len(rows) == 6
+          and by[("2027-04-27", "Jack White")]["age"] == "all-ages"
+          and by[("2027-04-27", "Jack White")]["imageUrl"].endswith("5aab0dddf0807.jpg")
+          and "Detroit" in by[("2027-04-27", "Jack White")].get("about", "")
+          and by[("2027-04-30", "Of The Trees")]["age"] == ""
+          and by[("2027-05-30", "BUNT.")]["age"] == "18+"
+          and by[("2027-05-30", "BUNT.")]["imageUrl"].endswith("bunt_678.jpg")
+          and by[("2027-08-15", "Death Cab for Cutie")]["time"] == ""
+          and ("2027-07-23", "All Time Low (w/ 3OH!3 We The Kings)") in by
+          and all(r["ticketUrl"].startswith("https://www.axs.com/events/") for r in rows))
+    if ok:
+        print(f"  ok   stumptownmusichall-aeg.json  {len(rows):3d} rows  -- AEG feed; ages, blank 00:00, event art, AXS links, bio")
+    else:
+        fails += 1
+        print(f"  FAIL stumptownmusichall-aeg.json  {len(rows)} rows; got {[(r['date'], r['title'], r['time'], r['age']) for r in rows]}")
+    print()
     # The 1905: Turntable Tickets pages ten performances at a time, so the
     # parser fetches page 2..N itself. Feed it the captured page 2 through a
     # stubbed _turntable_page: 20 performances are 10 nights of two sets,
