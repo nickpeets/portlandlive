@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 5b6b2dfe — Stumptown Music Hall (new venue, AEG feed)
+
+Dec 7 2026 (Nick: "add to site", from Monqui's announcement). New 4,250-cap room at the old Lloyd Center Nordstrom, 1310 NE 9th Ave, opening Apr 27 2027 (Jack White x2). Reads AEG's public per-venue JSON (venue 415) that stumptownmusichall.com's calendar loads: 22 shows Apr 27 – Sep 8 2027 on announce day; the 180-day line (Jun 5 today) takes the 15 through May 30 now, the summer dates join as the window rolls. AXS ticket links, act bios on show pages, posters, ages ("All Ages to Enter, 21 & Over to Drink" = all-ages; BUNT. 18+; Of The Trees 16+ left unknown), Death Cab's 00:00 left blank. Venue's own feed has Sienna Spiro Sep 8 (press said Sep 5) — venue wins. Test stumptownmusichall-aeg.json.
+
 ### audit — Dec 7 spot audit closed: Alberta Abbey's page 2 is page 1 again
 
 Dec 7 2026 (auto-repair). The verify build of dc405464 saved albertaabbey.org/events/page/2/ as the runner read it: titled "Events - Page 2 of 3" but the RockHouse list on it is the same 11 nights (Panto Players' Alice in Wonderland Dec 11-20, Amazing Bubble Man Jan 10) -- the WordPress pager pages the post archive, not the events list, and there's no load-more. So the Abbey has nothing posted past Jan 10; 7 rows is right (two-sitting days fold to one row). The page walker stays (one extra fetch; stops on a repeat). Audit result this week: all five (Al's Den, Aladdin Theater, Alberta Abbey, Alberta Rose Theatre, Alberta Street Pub) match their own calendars as the runner read them. Next Monday: venues 6-10 alphabetically (Arbor Beer Lodge onward).
