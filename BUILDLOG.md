@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2d67a960 — Stumptown Music Hall: one row a show
+
+Dec 7 2026. First good build (fd7141e2): 15 rows from the AEG feed, plus a 16th -- Monqui's calendar lists the room too, and its "Fontaines DC" didn't dedupe against the venue's "Fontaines D.C. (w/ Westside Cowboy)". New `prefer_venue_feed()` in build_shows.py: for venues in `VENUE_OWN_FEED`, other sources' rows are dropped on dates the venue's own feed lists. AXS's grey `/defaults/` placeholder no longer counts as a poster (Fontaines had it).
+
 ### e2506d05 — Stumptown Music Hall: image sizes can be text
 
 Dec 7 2026. The first live build of 5b6b2dfe read 0 shows: AEG's feed sends media width/height as strings on some events and the area math threw. Cast to int; fixture now has string sizes.
