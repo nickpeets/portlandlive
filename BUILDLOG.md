@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Big shows always get a picture
+
+Dec 7 2026 (Nick: "can we program in a getting of the poster ... if it's a big show and we won't get one?"). build_og_cards now rescues TONIGHT-post candidates (big-room music shows in the next 8 nights) whose poster wouldn't download, or that list no poster: _poster_via_browser() opens the venue site in the real (windowed) browser to clear bot checks, then downloads the poster in that session; if that fails, _deezer_photo() uses the headliner's Deezer artist photo (exact name match only). Each rescue writes og/<slug>.jpg like any other share picture (index "via": browser/deezer), so the show stays eligible for the Facebook post. The build log prints "Big-show pictures: N of M rescued".
+
 ### 2d67a960 — Stumptown Music Hall: one row a show
 
 Dec 7 2026. First good build (fd7141e2): 15 rows from the AEG feed, plus a 16th -- Monqui's calendar lists the room too, and its "Fontaines DC" didn't dedupe against the venue's "Fontaines D.C. (w/ Westside Cowboy)". New `prefer_venue_feed()` in build_shows.py: for venues in `VENUE_OWN_FEED`, other sources' rows are dropped on dates the venue's own feed lists. AXS's grey `/defaults/` placeholder no longer counts as a poster (Fontaines had it).

@@ -2893,6 +2893,113 @@ def _poster_bytes(sess, src):
     raise RuntimeError(" / ".join(errs))
 
 
+def _write_og(path, data, src, via=None):
+    """Save poster bytes as the show's 1200x630 share picture. Returns its index entry."""
+    from io import BytesIO
+    from PIL import Image, ImageOps
+    im = ImageOps.exif_transpose(Image.open(BytesIO(data))).convert("RGB")
+    if _needs_card(im):
+        out = _og_card(im)
+        e = {"src": src, "card": True}
+    else:
+        cp = ImageOps.fit(im, (1200, 630), Image.LANCZOS)  # wide already; light crop
+        buf = BytesIO()
+        cp.save(buf, "JPEG", quality=85, optimize=True, progressive=True)
+        out = buf.getvalue()
+        e = {"src": src, "card": True, "copy": True}
+    with open(path, "wb") as f:
+        f.write(out)
+    if via:
+        e["via"] = via
+    return e
+
+
+def _poster_via_browser(urls):
+    """{url: bytes} for poster files fetched inside a real browser, which clears
+    the bot checks (Cloudflare, SiteGround) that turn away plain downloads."""
+    got = {}
+    if not urls:
+        return got
+    try:
+        from playwright.sync_api import sync_playwright
+        import fetch_headless as fh
+    except Exception as ex:  # noqa: BLE001
+        print(f"  browser poster fetch unavailable: {ex}")
+        return got
+    try:
+        with fh._Display() as disp, sync_playwright() as p:
+            browser = fh._launch_headed(p) if disp.ok else fh._launch(p)
+            try:
+                ctx = fh._new_context(browser, None)
+                page = ctx.new_page()
+                for u in urls:
+                    try:
+                        from urllib.parse import urlsplit
+                        part = urlsplit(u)
+                        page.goto(f"{part.scheme}://{part.netloc}/", wait_until="domcontentloaded", timeout=45_000)
+                        fh._wait_out_challenge(page, 25)
+                        r = ctx.request.get(u, headers={"Referer": f"{part.scheme}://{part.netloc}/"}, timeout=30_000)
+                        if r.ok and (r.headers.get("content-type", "").startswith("image") or len(r.body()) > 5000):
+                            got[u] = r.body()
+                    except Exception as ex:  # noqa: BLE001
+                        print(f"  browser poster fetch failed {u[:90]}: {type(ex).__name__}")
+            finally:
+                browser.close()
+    except Exception as ex:  # noqa: BLE001
+        print(f"  browser poster fetch failed: {type(ex).__name__} {str(ex)[:120]}")
+    return got
+
+
+def _deezer_photo(act):
+    """The headliner's photo from Deezer (exact name match only), else None."""
+    import requests
+    from urllib.parse import quote
+    try:
+        res = requests.get("https://api.deezer.com/search/artist?limit=5&q=" + quote(act), timeout=15).json()
+        hit = next((a for a in res.get("data", [])
+                    if a.get("name", "").strip().lower() == act.strip().lower()), None)
+        pic = hit and (hit.get("picture_xl") or hit.get("picture_big"))
+        # Deezer's placeholder for artists with no photo lives under /artist//
+        if not pic or "/artist//" in pic:
+            return None
+        r = requests.get(pic, timeout=20)
+        r.raise_for_status()
+        return pic, r.content
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _rescue_posters(missed, big, og_dir):
+    """For big shows with no downloadable poster, find a picture another way.
+    Returns {slug: index entry} for every show that got one."""
+    out = {}
+    srcs = sorted({src for _, src in missed if src})
+    browser = _poster_via_browser(srcs)
+    try:
+        import tonight_post as tp
+    except Exception:  # noqa: BLE001
+        tp = None
+    for slug, src in missed:
+        path = os.path.join(og_dir, slug + ".jpg")
+        try:
+            if src and src in browser:
+                out[slug] = _write_og(path, browser[src], src, via="browser")
+                continue
+        except Exception as ex:  # noqa: BLE001
+            print(f"  browser poster unreadable {slug}: {type(ex).__name__}")
+        show = big.get(slug) or {}
+        act = (tp.headline(show.get("title")) if tp else show.get("title") or "").split(" w/ ")[0]
+        photo = _deezer_photo(act) if act else None
+        if photo:
+            try:
+                out[slug] = _write_og(path, photo[1], photo[0], via="deezer")
+                continue
+            except Exception:  # noqa: BLE001
+                pass
+        print(f"  no picture found for big show {slug}")
+    return out
+
+
 def build_og_cards(shows):
     """Render share cards for upcoming shows. Returns {slug: public_url}."""
     import hashlib
@@ -2912,13 +3019,24 @@ def build_og_cards(shows):
     today = datetime.date.today()
     last = (today + datetime.timedelta(days=OG_DAYS)).isoformat()
     want = {}
+    big = {}   # slug -> show: TONIGHT-post candidates (big rooms, next 8 nights)
+    soon = (today + datetime.timedelta(days=8)).isoformat()
+    try:
+        import tonight_post as _tp
+    except Exception:  # noqa: BLE001
+        _tp = None
     for s in shows:
         d = s.get("date") or ""
         img = (s.get("imageUrl") or "").strip()
         slug = make_slug(s)
         if slug and img.startswith("http") and today.isoformat() <= d <= last:
             want[slug] = img
+        if (slug and _tp and today.isoformat() <= d <= soon and s.get("contentType") not in ("comedy", "other")
+                and _tp._tier(s.get("venue")) < len(_tp.TIERS)
+                and not _tp.SKIP.search(f"{s.get('title', '')} {s.get('venue', '')}")):
+            big[slug] = s
     made = kept = asis = failed = 0
+    missed = []   # big shows whose poster couldn't be downloaded
     urls, new_idx = {}, {}
     sess = requests.Session()
     sess.headers["User-Agent"] = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -2931,24 +3049,14 @@ def build_og_cards(shows):
         # hotlink blocks), so link previews came up with no picture.
         if not (isinstance(e, dict) and e.get("src") == src and e.get("card") and os.path.exists(path)):
             try:
-                im = ImageOps.exif_transpose(Image.open(BytesIO(_poster_bytes(sess, src)))).convert("RGB")
-                if _needs_card(im):
-                    with open(path, "wb") as f:
-                        f.write(_og_card(im))
-                    e = {"src": src, "card": True}
-                    made += 1
-                else:
-                    cp = ImageOps.fit(im, (1200, 630), Image.LANCZOS)  # wide already; light crop
-                    buf = BytesIO()
-                    cp.save(buf, "JPEG", quality=85, optimize=True, progressive=True)
-                    with open(path, "wb") as f:
-                        f.write(buf.getvalue())
-                    e = {"src": src, "card": True, "copy": True}
-                    made += 1
+                e = _write_og(path, _poster_bytes(sess, src), src)
+                made += 1
             except Exception as ex:  # noqa: BLE001
                 failed += 1
                 if failed <= 12:
                     print(f"  share card failed {slug}: {type(ex).__name__} {str(ex)[:120]} ({src[:100]})")
+                if slug in big:
+                    missed.append((slug, src))
                 continue          # not recorded: retried next build
         elif e.get("card"):
             kept += 1
@@ -2958,6 +3066,20 @@ def build_og_cards(shows):
             urls[slug] = f"{SITE}/og/{slug}.jpg?v={v}"
         else:
             asis += 1
+    # Big shows with no picture yet: get one another way (Nick, Dec 7 2026:
+    # "if it's a big show and we won't get one"). Their poster through a real
+    # browser first (gets past Cloudflare-type blocks), else the headliner's
+    # photo from Deezer. Shows with no poster listed at all go straight to Deezer.
+    missed += [(slug, None) for slug in big if slug not in want]
+    if missed:
+        rescued = _rescue_posters(missed, big, OG_DIR)
+        for slug, e in rescued.items():
+            new_idx[slug] = e
+            v = hashlib.sha1((e.get("src") or slug).encode()).hexdigest()[:8]
+            urls[slug] = f"{SITE}/og/{slug}.jpg?v={v}"
+        print(f"Big-show pictures: {len(rescued)} of {len(missed)} rescued "
+              f"({sum(1 for e in rescued.values() if e.get('via') == 'browser')} poster via browser, "
+              f"{sum(1 for e in rescued.values() if e.get('via') == 'deezer')} artist photo)")
     # prune cards for shows no longer upcoming / no longer needing one
     for fn in os.listdir(OG_DIR):
         if fn.endswith(".jpg") and fn[:-4] not in urls:
