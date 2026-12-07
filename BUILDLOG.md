@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 15102214 — Alberta Abbey reads /events/page/2+ (first Monday spot audit)
+
+Dec 7 2026 (auto-repair, second pass). The verify build of b5cc51ad saved the runner's pages for this week's audit five, compared against the feed: Al's Den 128/128 (McMenamins scroll list, to Mar 31), Aladdin Theater 68/68 (to May 27; Jul/Oct listings are past the 180-day line), Alberta Rose Theatre 46 (page 1 already runs to Sep 29, page 2 is past the window), Alberta Street Pub 35 (40 upcoming in its Squarespace feed; the 2 missing are Bridgetown Trivia, rightly skipped; its nextPage is the past-events pager). Alberta Abbey: /events/ shows 11 nights to Jan 10 and links rel=next /events/page/2/, which the reader never opened -- the Polaris pattern. _abbey_more_pages walks /events/page/N/ (cap 8) while each page links the next and adds rows; test abbey_pages from the capture. Realm recovered on that build (25, SiteGround cleared). Next Monday's audit starts at the 6th scraped venue alphabetically.
+
 ### Facebook TONIGHT post never goes up without a picture
 
 Dec 7 2026 (Nick: the Dec 6 Max McNown post had a blank preview and no tags). Cause: the share-card build failed to fetch that poster (one of ~27 failures every build), so the show page fell back to the venue's own Webflow CDN file as og:image, which Facebook didn't load. build_og_cards now fetches through _poster_bytes(): plain, then with the venue site as Referer, then Chrome's handshake (curl_cffi); no pixel cap; AVIF via pillow-avif-plugin (added to the workflow); the first 12 failures print their reason in the build log. tonight_post.build(cards=...) only lets Facebook pick a show whose page has a self-hosted og/<slug>.jpg; if the top show has none, the next one goes up instead. Facebook tags: still not posted (Meta strips Page tags from app posts until Page Mentioning is approved).
