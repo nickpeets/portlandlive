@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 57798a76 — Ages: "21+ to drink" is a bar rule, not a door rule
+
+Dec 7 2026 (Nick: "yes" to checking every venue). The age readers (`_norm_age`, `_age_in_text`, build's `detect_age`) checked 21 first, so "All Ages to Enter, 21 & Over to Drink" came out 21+. The drink clause (to drink / to purchase alcohol / w/ ID to drink) is now cut before reading; "All Ages to Enter" -> all-ages, bare "21+ to drink" -> unknown, real 21+ doors untouched. None of the saved venue pages in fixtures/ carry the phrase; the next build's age diff shows which live rows flip.
+
 ### 2d67a960 — Stumptown Music Hall: one row a show
 
 Dec 7 2026. First good build (fd7141e2): 15 rows from the AEG feed, plus a 16th -- Monqui's calendar lists the room too, and its "Fontaines DC" didn't dedupe against the venue's "Fontaines D.C. (w/ Westside Cowboy)". New `prefer_venue_feed()` in build_shows.py: for venues in `VENUE_OWN_FEED`, other sources' rows are dropped on dates the venue's own feed lists. AXS's grey `/defaults/` placeholder no longer counts as a poster (Fontaines had it).
