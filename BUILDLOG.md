@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### dc405464 — Alberta Abbey: keep page 2 when it adds nothing
+
+Dec 7 2026 (auto-repair, last attempt). The verify build of 15102214 fetched /events/page/2/ without error but added no rows (Alberta Abbey still 7, furthest Jan 10). Page 2 wasn't kept, so it's unknown whether it repeats page 1, lists past shows, or uses markup the reader misses. A page that adds nothing now logs its size/card count and is saved to og/health/ as "Alberta Abbey (page N)" for the next repair run. Not fixed yet.
+
 ### 15102214 — Alberta Abbey reads /events/page/2+ (first Monday spot audit)
 
 Dec 7 2026 (auto-repair, second pass). The verify build of b5cc51ad saved the runner's pages for this week's audit five, compared against the feed: Al's Den 128/128 (McMenamins scroll list, to Mar 31), Aladdin Theater 68/68 (to May 27; Jul/Oct listings are past the 180-day line), Alberta Rose Theatre 46 (page 1 already runs to Sep 29, page 2 is past the window), Alberta Street Pub 35 (40 upcoming in its Squarespace feed; the 2 missing are Bridgetown Trivia, rightly skipped; its nextPage is the past-events pager). Alberta Abbey: /events/ shows 11 nights to Jan 10 and links rel=next /events/page/2/, which the reader never opened -- the Polaris pattern. _abbey_more_pages walks /events/page/N/ (cap 8) while each page links the next and adds rows; test abbey_pages from the capture. Realm recovered on that build (25, SiteGround cleared). Next Monday's audit starts at the 6th scraped venue alphabetically.
