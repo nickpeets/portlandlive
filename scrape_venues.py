@@ -8174,7 +8174,10 @@ def _aeg_img(e):
         m = e.get(key) or {}
         for v in (m.values() if isinstance(m, dict) else m):
             if isinstance(v, dict) and str(v.get("file_name", "")).startswith("http"):
-                area = (v.get("width") or 0) * (v.get("height") or 0)
+                try:      # AEG serves sizes as numbers on some events, text on others
+                    area = int(float(v.get("width") or 0)) * int(float(v.get("height") or 0))
+                except (TypeError, ValueError):
+                    area = 0
                 if best is None or area > best[0]:
                     best = (area, v["file_name"])
         if best:
