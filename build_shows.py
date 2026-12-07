@@ -2831,6 +2831,45 @@ def _needs_card(im):
     return not (im.width / max(1, im.height) >= 1.6 and im.width >= 1000)
 
 
+def _poster_bytes(sess, src):
+    """Fetch a poster for a share card, trying harder than one plain GET.
+
+    Dec 7 2026: ~27 posters a day failed (Max McNown at the Coliseum, a
+    Webflow CDN file), so the show page pointed Facebook at the venue's own
+    file and the TONIGHT post went up with a blank picture. Tries: plain,
+    with the venue site as Referer, then Chrome's handshake (curl_cffi)."""
+    from urllib.parse import urlsplit, quote, urlunsplit
+    from io import BytesIO
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None          # big posters are fine; we downscale
+    try:
+        import pillow_avif  # noqa: F401  AVIF posters
+    except Exception:
+        pass
+    u = urlsplit(src)
+    safe = urlunsplit(u._replace(path=quote(u.path, safe="/%:@!$&'()*+,;=~")))
+    ref = f"{u.scheme}://{u.netloc}/"
+    errs = []
+    tries = [(safe, {}), (safe, {"Referer": ref, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})]
+    for url, hdr in tries:
+        try:
+            r = sess.get(url, timeout=25, headers=hdr)
+            r.raise_for_status()
+            Image.open(BytesIO(r.content)).verify()
+            return r.content
+        except Exception as ex:  # noqa: BLE001
+            errs.append(f"{type(ex).__name__}")
+    try:
+        from curl_cffi import requests as cr
+        r = cr.get(safe, impersonate="chrome", timeout=25, headers={"Referer": ref})
+        r.raise_for_status()
+        Image.open(BytesIO(r.content)).verify()
+        return r.content
+    except Exception as ex:  # noqa: BLE001
+        errs.append(f"cffi {type(ex).__name__}")
+    raise RuntimeError(" / ".join(errs))
+
+
 def build_og_cards(shows):
     """Render share cards for upcoming shows. Returns {slug: public_url}."""
     import hashlib
@@ -2869,9 +2908,7 @@ def build_og_cards(shows):
         # hotlink blocks), so link previews came up with no picture.
         if not (isinstance(e, dict) and e.get("src") == src and e.get("card") and os.path.exists(path)):
             try:
-                r = sess.get(src, timeout=20)
-                r.raise_for_status()
-                im = ImageOps.exif_transpose(Image.open(BytesIO(r.content))).convert("RGB")
+                im = ImageOps.exif_transpose(Image.open(BytesIO(_poster_bytes(sess, src)))).convert("RGB")
                 if _needs_card(im):
                     with open(path, "wb") as f:
                         f.write(_og_card(im))
@@ -2885,8 +2922,10 @@ def build_og_cards(shows):
                         f.write(buf.getvalue())
                     e = {"src": src, "card": True, "copy": True}
                     made += 1
-            except Exception:
+            except Exception as ex:  # noqa: BLE001
                 failed += 1
+                if failed <= 12:
+                    print(f"  share card failed {slug}: {type(ex).__name__} {str(ex)[:120]} ({src[:100]})")
                 continue          # not recorded: retried next build
         elif e.get("card"):
             kept += 1
@@ -3053,7 +3092,7 @@ def write_clean_urls(shows, venues):
     # at noon by Supabase (supabase/schema-fb-tonight.sql). Never breaks the build.
     try:
         import tonight_post
-        tonight_post.build(shows, make_slug, HERE)
+        tonight_post.build(shows, make_slug, HERE, cards=cards)
     except Exception as e:  # noqa: BLE001
         print(f"WARN tonight_post: {e}")
     # Weekly email (Nov 25 2026): og/newsletter/latest.html, sent Thursdays

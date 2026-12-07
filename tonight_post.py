@@ -208,7 +208,7 @@ def headline(title):
     return f"{t} w/ {openers}" if openers else t
 
 
-def pick(shows, day, recent_acts=(), need_image=False, genres=None):
+def pick(shows, day, recent_acts=(), need_image=False, genres=None, ok=None):
     cands = []
     for s in shows:
         if s.get("date") != day or s.get("outOfTown"):
@@ -229,6 +229,8 @@ def pick(shows, day, recent_acts=(), need_image=False, genres=None):
         if act in recent_acts:
             continue
         if need_image and not s.get("imageUrl"):
+            continue
+        if ok is not None and not ok(s):
             continue
         if s.get("buzz") is not None and s["buzz"] < MIN_BUZZ:
             continue
@@ -259,7 +261,7 @@ def _api_get(url):
     return r.content
 
 
-def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch=_api_get):
+def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch=_api_get, cards=None):
     today = today or (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date()
     out, recent, recent_ig = [], [], []
     gpath = os.path.join(here, "og", "tonight", "genres.json")
@@ -297,8 +299,13 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
 
     for i in range(days):
         day = (today + datetime.timedelta(days=i)).isoformat()
-        s = (pick(shows, day, recent[-14:] + recent_ig[-14:], genres=genres)
-             or pick(shows, day, recent[-14:], genres=genres))
+        # Facebook only picks a show whose page has a picture WE host
+        # (og/<slug>.jpg). Dec 6 2026 the Max McNown post went up blank: its
+        # page pointed Facebook at the venue's own poster file, which Facebook
+        # couldn't load. Nick: never post without the picture.
+        fb_ok = (lambda x: make_slug(x) in cards) if cards is not None else None
+        s = (pick(shows, day, recent[-14:] + recent_ig[-14:], genres=genres, ok=fb_ok)
+             or pick(shows, day, recent[-14:], genres=genres, ok=fb_ok))
         if not s:
             continue
         act = headline(s["title"])

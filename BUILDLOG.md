@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Facebook TONIGHT post never goes up without a picture
+
+Dec 7 2026 (Nick: the Dec 6 Max McNown post had a blank preview and no tags). Cause: the share-card build failed to fetch that poster (one of ~27 failures every build), so the show page fell back to the venue's own Webflow CDN file as og:image, which Facebook didn't load. build_og_cards now fetches through _poster_bytes(): plain, then with the venue site as Referer, then Chrome's handshake (curl_cffi); no pixel cap; AVIF via pillow-avif-plugin (added to the workflow); the first 12 failures print their reason in the build log. tonight_post.build(cards=...) only lets Facebook pick a show whose page has a self-hosted og/<slug>.jpg; if the top show has none, the next one goes up instead. Facebook tags: still not posted (Meta strips Page tags from app posts until Page Mentioning is approved).
+
 ### b5cc51ad — Monday spot audit: runner saves 5 venues' pages a week
 
 Dec 7 2026 (daily auto-repair, Monday). Health: Realm zero (SiteGround sgcaptcha 202 on every tier, held 25 till Dec 14; it flaps — zero Dec 2, fine Dec 3-6 — known case, left alone); Lyons Den quiet (its Squarespace feed as the runner read it: 0 upcoming, latest Dec 6 Seven Day Pickle — truly nothing posted); Spare Room dark (dec2026.htm still 404, no December page posted); Arbor Beer Lodge and Vino Veritas dark (may_be_empty). Venue sites (proxy 403) and the web reader (permission prompt unanswered) unreachable from the repair sandbox again, so the spot audit has never run. Now on Mondays scrape() also saves the runner's page for 5 venues as "(coverage)" captures, alphabetical over the scraped venues, 5 more each week (this week Al's Den, Aladdin Theater, Alberta Abbey, Alberta Rose Theatre, Alberta Street Pub; next Monday starts at the 6th name). Test monday_audit.
