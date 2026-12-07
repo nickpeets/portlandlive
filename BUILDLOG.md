@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### e2506d05 — Stumptown Music Hall: image sizes can be text
+
+Dec 7 2026. The first live build of 5b6b2dfe read 0 shows: AEG's feed sends media width/height as strings on some events and the area math threw. Cast to int; fixture now has string sizes.
+
 ### 5b6b2dfe — Stumptown Music Hall (new venue, AEG feed)
 
 Dec 7 2026 (Nick: "add to site", from Monqui's announcement). New 4,250-cap room at the old Lloyd Center Nordstrom, 1310 NE 9th Ave, opening Apr 27 2027 (Jack White x2). Reads AEG's public per-venue JSON (venue 415) that stumptownmusichall.com's calendar loads: 22 shows Apr 27 – Sep 8 2027 on announce day; the 180-day line (Jun 5 today) takes the 15 through May 30 now, the summer dates join as the window rolls. AXS ticket links, act bios on show pages, posters, ages ("All Ages to Enter, 21 & Over to Drink" = all-ages; BUNT. 18+; Of The Trees 16+ left unknown), Death Cab's 00:00 left blank. Venue's own feed has Sienna Spiro Sep 8 (press said Sep 5) — venue wins. Test stumptownmusichall-aeg.json.
