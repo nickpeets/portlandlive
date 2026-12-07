@@ -6121,8 +6121,16 @@ def _abbey_more_pages(html, today, seen):
         except Exception as e:
             print(f"  note: Alberta Abbey page {n} failed: {type(e).__name__}: {str(e)[:80]}")
             break
-        new = [r for r in _abbey_rhp_rows(page, today) if (r["date"], r["title"].lower()) not in seen]
+        got = _abbey_rhp_rows(page, today)
+        new = [r for r in got if (r["date"], r["title"].lower()) not in seen]
         if not new:
+            # Dec 7 2026: the first live run read page 2 and added nothing --
+            # keep that page and say what it held, so the next repair run can
+            # tell "repeats page 1" from "past shows" from "markup we miss".
+            print(f"  note: Alberta Abbey page {n}: {len(page)} bytes, {page.count('rhpSingleEvent')} card(s), "
+                  f"{len(got)} in window, 0 new -- stopping")
+            _save_capture(f"Alberta Abbey (page {n})", page,
+                          f"{page.count('rhpSingleEvent')} card(s), {len(got)} in window, 0 new")
             break
         seen.update((r["date"], r["title"].lower()) for r in new)
         out.extend(new)
