@@ -354,6 +354,21 @@ _AGE_21_RE = re.compile(r"(?<![$\d.])\b(?:ages?\s*)?21\s*(?:\+|&|and)?\s*(?:over
 _AGE_18_RE = re.compile(r"(?<![$\d.])\b(?:ages?\s*)?18\s*(?:\+|&|and)?\s*(?:over|up|plus)?\b", re.I)
 
 
+# "21 & Over to Drink" (Dec 7 2026) is a BAR rule, not a door rule: "All Ages
+# to Enter, 21 & Over to Drink" means a kid gets in. Stumptown Music Hall's
+# feed said it on every show and _norm_age read it as 21+. The drink clause
+# is cut before any age is read, so what's left decides ("All Ages to
+# Enter," -> all-ages; a bare "21+ to drink" -> unknown).
+_AGE_DRINK_ONLY = re.compile(
+    r"\b(?:ages?\s*)?21\s*(?:\+|&(?:amp;)?\s*(?:over|up)|and\s*(?:over|up)|or\s*over|over|plus)?\s*"
+    r"(?:(?:w/?|with)\s*(?:valid\s*)?id\s*)?"
+    r"(?:to\s+(?:drink|purchase\s+alcohol|consume\s+alcohol|buy\s+alcohol)|for\s+alcohol)\b", re.I)
+
+
+def _cut_drink_rule(t):
+    return _AGE_DRINK_ONLY.sub(" ", t)
+
+
 # A restriction qualified by a time or a companion is NOT the same claim as the
 # bare one. "All ages until 9pm" tells a parent their kid gets in; it does not
 # tell them the kid gets thrown out mid-set. The three-value field cannot hold
@@ -369,7 +384,7 @@ def _norm_age(text):
     Returns '21+', '18+', 'all-ages', or '' (unknown). Checked most-restrictive
     first so a string carrying both ("All Ages / 21+ to drink") resolves to the
     restriction on ENTRY, which is what the field means."""
-    t = clean(text or "")
+    t = clean(_cut_drink_rule(text or ""))
     if not t:
         return ""
     if _AGE_CONDITIONAL.search(t):
@@ -443,7 +458,7 @@ def _age_in_text(text):
     Organ Group" contains "after", and the guard read that as an "all ages
     until/after 9pm" qualifier. A qualifier that actually modifies the age
     sits next to it; one three sentences into a bio does not."""
-    t = clean(text or "")
+    t = clean(_cut_drink_rule(text or ""))
     if not t:
         return ""
     for rx, val in ((_AGE_TXT_21, "21+"), (_AGE_TXT_18, "18+"), (_AGE_TXT_ALL, "all-ages")):

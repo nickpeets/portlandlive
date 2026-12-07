@@ -52,6 +52,10 @@ _AGE_ALL = re.compile(r"(?:^|[\s\-\u2013\u2014(\[])all\s*ages", re.I)
 def detect_age(title):
     """Return '21+', '18+', 'all-ages', or '' (unknown) for a show title."""
     t = title or ""
+    # "21+ to drink" is a bar rule, not a door rule (Dec 7 2026) -- same cut
+    # as scrape_venues._cut_drink_rule.
+    t = re.sub(r"\b21\s*(?:\+|&\s*(?:over|up)|and\s*(?:over|up)|or\s*over)?\s*(?:(?:w/?|with)\s*(?:valid\s*)?id\s*)?"
+               r"(?:to\s+(?:drink|purchase\s+alcohol|consume\s+alcohol|buy\s+alcohol)|for\s+alcohol)\b", " ", t, flags=re.I)
     # Checked most-restrictive first: a title carrying both (rare, e.g. an
     # all-ages early show followed by a 21+ late one) should not be advertised
     # as all-ages.

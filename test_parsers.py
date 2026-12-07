@@ -203,6 +203,18 @@ def main():
         fails += 1
         print("  FAIL britt-event.html              _britt_is_comedy() misread the captured pages")
     print()
+    # "21 & Over to Drink" is a bar rule, not a door rule (Dec 7 2026).
+    _ages = {"All Ages to Enter, 21 & Over to Drink": "all-ages", "All ages, 21+ to drink": "all-ages",
+             "All Ages (21+ w/ ID to drink)": "all-ages", "21+ to drink": "", "18+, 21+ to drink": "18+",
+             "21+": "21+", "Ages 21+": "21+", "21 & Over": "21+", "All ages until 9pm": "",
+             "Doors 7pm. All ages welcome, 21 and over to purchase alcohol.": "all-ages"}
+    _bad = [(t, sv._norm_age(t), sv._age_in_text(t)) for t, w in _ages.items()
+            if sv._norm_age(t) != w or sv._age_in_text(t) != w]
+    if not _bad:
+        print(f"  ok   drink-only ages               {len(_ages)} phrases -- '21+ to drink' no longer reads as a 21+ door")
+    else:
+        fails += 1
+        print(f"  FAIL drink-only ages               {_bad}")
     # Stumptown Music Hall (Dec 7 2026): AEG's per-venue JSON. Read as of
     # Apr 1 2027 so the opening run is inside the horizon: 6 active rows,
     # the hidden one dropped; 00:00 = time not set (blank); "All Ages to
