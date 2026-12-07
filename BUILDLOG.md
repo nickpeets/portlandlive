@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### audit — Dec 7 spot audit closed: Alberta Abbey's page 2 is page 1 again
+
+Dec 7 2026 (auto-repair). The verify build of dc405464 saved albertaabbey.org/events/page/2/ as the runner read it: titled "Events - Page 2 of 3" but the RockHouse list on it is the same 11 nights (Panto Players' Alice in Wonderland Dec 11-20, Amazing Bubble Man Jan 10) -- the WordPress pager pages the post archive, not the events list, and there's no load-more. So the Abbey has nothing posted past Jan 10; 7 rows is right (two-sitting days fold to one row). The page walker stays (one extra fetch; stops on a repeat). Audit result this week: all five (Al's Den, Aladdin Theater, Alberta Abbey, Alberta Rose Theatre, Alberta Street Pub) match their own calendars as the runner read them. Next Monday: venues 6-10 alphabetically (Arbor Beer Lodge onward).
+
 ### dc405464 — Alberta Abbey: keep page 2 when it adds nothing
 
 Dec 7 2026 (auto-repair, last attempt). The verify build of 15102214 fetched /events/page/2/ without error but added no rows (Alberta Abbey still 7, furthest Jan 10). Page 2 wasn't kept, so it's unknown whether it repeats page 1, lists past shows, or uses markup the reader misses. A page that adds nothing now logs its size/card count and is saved to og/health/ as "Alberta Abbey (page N)" for the next repair run. Not fixed yet.
