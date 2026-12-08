@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 97acfae6 — Laurelthirst 6 AM / 9 AM: subtitle time wins; dawn-time safety net
+
+Dec 8 2026 (Nick: "fix to say 6pm, then make sure it doesn't happen again"). The Get Down Funk Collective (Dec 9, Jan 13) read 6:00 AM and Gill Landry / Felix Hatfield (Dec 17) read 9:00 AM: Laurelthirst typed "am" in its calendar time field while the subtitle says "6-9PM" / "9PM" (poster also says 6PM-9PM). `_laurel_subtitle_time()` reads the subtitle; it wins over the calendar time, and with no subtitle a 1-10 AM start is read as PM. Site-wide: `fix_dawn_times()` in build_shows.py reads any 3:00-8:59 AM start as PM and prints each one (9 AM+ brunches/kids' shows and midnight-2 AM late sets untouched; moderator edits still win). Live rows and their show pages corrected in place.
+
 ### d83cfece7 — The Goodfoot: fresh web-reader snapshot
 
 Dec 8 2026 (daily auto-repair, Tuesday). Health: The Goodfoot's Dec 5 snapshot at its 3-day limit (Cloudflare still walls the runner). thegoodfoot.com/music/ answered the web reader (Dec 8 – Feb 4, 46 dated listings); all 22 feed rows matched date-for-date, ~24 new Jan/Feb nights. Good through Dec 11. Left alone: The Lyons Den zero (one-off 503 from Squarespace's ?format=json; was quiet with nothing upcoming Dec 7, 3 rows held, drops Dec 15 — the web reader couldn't open its page today); Arbor Beer Lodge and Vino Veritas dark (may_be_empty, unchanged since last week). No spot audit (not Monday).
