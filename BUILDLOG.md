@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### d83cfece7 — The Goodfoot: fresh web-reader snapshot
+
+Dec 8 2026 (daily auto-repair, Tuesday). Health: The Goodfoot's Dec 5 snapshot at its 3-day limit (Cloudflare still walls the runner). thegoodfoot.com/music/ answered the web reader (Dec 8 – Feb 4, 46 dated listings); all 22 feed rows matched date-for-date, ~24 new Jan/Feb nights. Good through Dec 11. Left alone: The Lyons Den zero (one-off 503 from Squarespace's ?format=json; was quiet with nothing upcoming Dec 7, 3 rows held, drops Dec 15 — the web reader couldn't open its page today); Arbor Beer Lodge and Vino Veritas dark (may_be_empty, unchanged since last week). No spot audit (not Monday).
+
 ### 57798a76 — Ages: "21+ to drink" is a bar rule, not a door rule
 
 Dec 7 2026 (Nick: "yes" to checking every venue). The age readers (`_norm_age`, `_age_in_text`, build's `detect_age`) checked 21 first, so "All Ages to Enter, 21 & Over to Drink" came out 21+. The drink clause (to drink / to purchase alcohol / w/ ID to drink) is now cut before reading; "All Ages to Enter" -> all-ages, bare "21+ to drink" -> unknown, real 21+ doors untouched. None of the saved venue pages in fixtures/ carry the phrase; the next build's age diff shows which live rows flip.
