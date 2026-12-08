@@ -2816,6 +2816,27 @@ def _laurel_month(fixed_month, fixed_year, nonce, nonce_x):
     return data.get("html") or ""
 
 
+_LAUREL_SUB_TIME = re.compile(
+    r"(?<![$\d])(\d{1,2})(?::(\d{2}))?\s*(?:[-\u2013]\s*(\d{1,2})(?::\d{2})?\s*)?(AM|PM)\b", re.I)
+
+
+def _laurel_subtitle_time(sub):
+    """Start time from Laurelthirst's hand-written subtitle, e.g.
+    "WEDNESDAY HH | FREE | 6-9PM" -> "6:00 PM", "THURSDAY NIGHT | $15 | 9PM"
+    -> "9:00 PM", "SATURDAY MATINEE | ALL AGES | 1-3PM" -> "1:00 PM".
+    In a range the meridiem belongs to the end; the start shares it unless
+    the range crosses noon/midnight ("11-2AM" starts 11 PM). "" if none."""
+    m = _LAUREL_SUB_TIME.search(sub or "")
+    if not m:
+        return ""
+    h, mn, end, ap = int(m.group(1)), int(m.group(2) or 0), m.group(3), m.group(4).upper()
+    if not (1 <= h <= 12 and mn < 60):
+        return ""
+    if end and h != 12 and int(end) < h:
+        ap = "PM" if ap == "AM" else "AM"
+    return "%d:%02d %s" % (h, mn, ap)
+
+
 def parse_laurelthirst(html, today):
     """Return one row per OCCURRENCE across the horizon.
 
@@ -2906,6 +2927,19 @@ def parse_laurelthirst(html, today):
 
                 hh, mn = local.hour, local.minute
                 tm = "%d:%02d %s" % (hh % 12 or 12, mn, "AM" if hh < 12 else "PM")
+                # Educated guess (Oct 21 2026 rule; Dec 8 2026, The Get Down
+                # Funk Collective at 6 AM again and Gill Landry at 9 AM):
+                # Laurelthirst sometimes enters "am" in the calendar's time
+                # field while the subtitle it writes by hand says "6-9PM" /
+                # "9PM". The subtitle wins; without one, a morning start
+                # before 11 is read as the evening.
+                _sub_el = el.select_one(".evoet_subtitle")
+                _sub_tm = _laurel_subtitle_time(_sub_el.get_text(" ", strip=True) if _sub_el is not None else "")
+                if _sub_tm and _sub_tm != tm:
+                    print(f"  laurelthirst: {title!r} {d} calendar says {tm}, subtitle says {_sub_tm} - using subtitle")
+                    tm = _sub_tm
+                elif not _sub_tm and tm.endswith("AM") and 1 <= hh <= 10:
+                    tm = "%d:%02d PM" % (hh, mn)
 
                 # Age and price (Sep 24 2026, Nick: "the 1pm shows at
                 # Laurelthirst are probably all ages"). Every event carries a

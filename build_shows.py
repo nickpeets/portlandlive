@@ -2530,6 +2530,25 @@ def update_news(shows, venues, today):
     return len(new_lines)
 
 
+# Site-wide safety net for the Oct 21 2026 "educated guess" rule (Dec 8 2026:
+# The Get Down Funk Collective at Laurelthirst showed 6 AM a second time).
+# No room on the site starts a show between 3 and 9 in the morning; a start
+# there is a venue typing "am" for "pm" (or a timezone slip), so it is read
+# as the evening. 9 AM and later stays -- brunches, Breakfast with Santa,
+# kids' matinees are real; midnight-2 AM stays -- late sets are real.
+# Runs before moderator show edits, so a hand fix always wins.
+def fix_dawn_times(shows):
+    n = 0
+    for s in shows:
+        m = re.match(r"^(\d{1,2}):(\d{2}) AM$", (s.get("time") or "").strip())
+        if m and 3 <= int(m.group(1)) <= 8:
+            new = "%d:%s PM" % (int(m.group(1)), m.group(2))
+            print(f"  dawn time: {s.get('title')!r} @ {s.get('venue')} {s.get('date')} {s['time']} -> {new}")
+            s["time"] = new
+            n += 1
+    return n
+
+
 def main():
     shows, health = [], {}
     if os.path.exists(MANUAL):
@@ -2703,6 +2722,9 @@ def main():
     apply_title_renames(shows)
     shows = prefer_venue_feed(shows)
     deduped, time_collisions = dedupe_shows(shows)
+    _n_am = fix_dawn_times(deduped)
+    if _n_am:
+        print(f"  Dawn times: {_n_am} start(s) between 3 and 9 AM read as PM")
     _se = fetch_show_edits()
     if _se:
         print(f"  Show edits: {apply_show_edits(deduped, _se)} moderator edit(s) applied")
