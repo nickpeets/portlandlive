@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### dce32c59f — Process: verified short horizon (SHORT_HORIZON_OK)
+
+Dec 9 2026 (daily auto-repair, Wednesday). Health: Process short (11 rows, furthest Jan 1). A dispatched build saved the runner's copy of processpdx.club as og/health/process-coverage.html: 11 Webflow cards Dec 10 - Jan 1 (New Year's Day last), every one already in the feed, no pager or second list; RA and Discotech list even fewer (to Dec 26). Books about three weeks out, so added to SHORT_HORIZON_OK. The cards carry no images, so Process rows stay posterless (RA flyers would be the only source). Left alone: Arbor Beer Lodge and Vino Veritas dark (may_be_empty, unchanged); The Goodfoot snapshot from Dec 8 (1 day old). Venue sites still unreachable from the repair sandbox directly (web reader permission unanswered). Not Monday: no spot audit.
+
 ### 97acfae6 — Laurelthirst 6 AM / 9 AM: subtitle time wins; dawn-time safety net
 
 Dec 8 2026 (Nick: "fix to say 6pm, then make sure it doesn't happen again"). The Get Down Funk Collective (Dec 9, Jan 13) read 6:00 AM and Gill Landry / Felix Hatfield (Dec 17) read 9:00 AM: Laurelthirst typed "am" in its calendar time field while the subtitle says "6-9PM" / "9PM" (poster also says 6PM-9PM). `_laurel_subtitle_time()` reads the subtitle; it wins over the calendar time, and with no subtitle a 1-10 AM start is read as PM. Site-wide: `fix_dawn_times()` in build_shows.py reads any 3:00-8:59 AM start as PM and prints each one (9 AM+ brunches/kids' shows and midnight-2 AM late sets untouched; moderator edits still win). Live rows and their show pages corrected in place.
