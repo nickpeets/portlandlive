@@ -9190,6 +9190,7 @@ SHORT_HORIZON_OK = {    # venue -> dated reason it's fine (verified on the venue
     "Wilfs": "2026-12-03: own Tribe API (runner coverage capture) total 14, all on one page, last show Dec 31 (Tony Pacini Trio); closed Jan 1-7, nothing posted after",
     "Tigardville Station": "2026-12-03: own SpotHopper API (runner coverage capture) total 25; bands booked through Dec 26, then only NYE/New Year's Day/Feb 22 Margarita Day placeholders",
     "Haymaker": "2026-11-30: own /events page lists 24 upcoming, last Dec 24, no upcoming pagination; adds a month at a time",
+    "Process": "2026-12-09: own Webflow homepage (runner coverage capture) has 11 cards Dec 10-Jan 1 (NYE/New Year's Day last), all read; no pager or other list; RA/Discotech list even less (to Dec 26)",
 }
 STALE_OK = {            # venue -> dated reason it's fine
     "Strum PDX": "2026-11-30: own shows table lists Dec 4, 6, 11, 12 and Apr 10 (beyond the 90-day window) -- nothing missed",
