@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### a8fc134f — TONIGHT picker skips orchestra, variety, drag; metal last
+
+**2026-12-10.** Next week's queue had Holiday Pops Spectacular, a holiday variety show and the Jinkx & DeLa drag show on Facebook and YOB on Instagram. The picker now skips orchestra/pops, variety/holiday shows, revues and dance nights; drag/holiday shows can't pass as big comedy; genre lookups run for all music rows (genres.json had been empty, so metal was never detected); metal is picked only as a last resort.
+
 ### dce32c59f — Process: verified short horizon (SHORT_HORIZON_OK)
 
 Dec 9 2026 (daily auto-repair, Wednesday). Health: Process short (11 rows, furthest Jan 1). A dispatched build saved the runner's copy of processpdx.club as og/health/process-coverage.html: 11 Webflow cards Dec 10 - Jan 1 (New Year's Day last), every one already in the feed, no pager or second list; RA and Discotech list even fewer (to Dec 26). Books about three weeks out, so added to SHORT_HORIZON_OK. The cards carry no images, so Process rows stay posterless (RA flyers would be the only source). Left alone: Arbor Beer Lodge and Vino Veritas dark (may_be_empty, unchanged); The Goodfoot snapshot from Dec 8 (1 day old). Venue sites still unreachable from the repair sandbox directly (web reader permission unanswered). Not Monday: no spot audit.
