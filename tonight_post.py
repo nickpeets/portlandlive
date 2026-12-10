@@ -33,8 +33,15 @@ SKIP = re.compile(r"""(?ix)\b(
     show\s*bar|dj\s+set|silent\s+disco|
     music\s+of|songs\s+of|tribute|symphony\s+presents|orchestra\s+presents|
     candlelight|celebration\s+of\s+life|COL\s+for|nativity|carolers|
-    elementary|fundraiser|dueling\s+pianos|covers\s+only|zepparella|powerhouse
+    elementary|fundraiser|dueling\s+pianos|covers\s+only|zepparella|powerhouse|
+    pops|spectacular|symphony|orchestra|philharmonic|choir|chorale|chorus|
+    variety\s+show|holiday\s+show|revue|cabaret|
+    dance\s+(?:party|night|flashback|attack)|line\s+dance|k-?pop\s+night|
+    white\s+album|songwriters\s+guild|plays\s+.{1,40}\blive\b
 )""")
+# Dec 10 2026 (Nick okayed the fix): Holiday Pops Spectacular (orchestra),
+# 45th Parallel Holiday Variety Show and The Jinkx & DeLa Holiday Show (drag
+# comedy) were all queued as TONIGHT picks; the words above keep them out.
 
 # Popular acts only (Nick, Nov 28 2026, after "Music of Hans Zimmer" was the
 # IG pick): a big-room show whose act Deezer can't find (buzz under this) is
@@ -44,7 +51,8 @@ MIN_BUZZ = 1000
 
 # Still skipped for a huge comedy night: not stand-up.
 HARD_SKIP = re.compile(r"(?i)\b(in\s+concert|cirque|circus|nutcracker|ballet|podcast|"
-                       r"the\s+moth\b|wait\s+wait|live\s+wire|movie|screening|magic)\b")
+                       r"the\s+moth\b|wait\s+wait|live\s+wire|movie|screening|magic|"
+                       r"drag|variety|holiday\s+show|revue|cabaret)\b")
 
 
 # Metal ranks low for the posts (Nick, Dec 1 2026: "limit the metal shows as
@@ -53,7 +61,10 @@ HARD_SKIP = re.compile(r"(?i)\b(in\s+concert|cirque|circus|nutcracker|ballet|pod
 # room is on. Genre comes from Deezer's album genres for the act (free, no
 # key), cached in og/tonight/genres.json; a title that says metal counts too.
 METAL_WORDS = re.compile(r"(?i)\b(metal|metalcore|deathcore|grindcore|black\s*metal|death\s*metal|doom|thrash|sludge)\b")
-METAL_PENALTY = 1  # one room-size step: metal at the Crystal ranks with non-metal at Mississippi Studios
+# Dec 10 2026: one step wasn't enough (YOB at Revolution Hall beat every
+# other show that night). Metal is now a last resort: picked only when no
+# non-metal show qualifies.
+METAL_PENALTY = 10
 
 
 def _deezer_genres(act, fetch):
@@ -272,7 +283,10 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
     days_iso = {(today + datetime.timedelta(days=i)).isoformat() for i in range(days)}
     looked = 0
     for x in shows:
-        if x.get("date") not in days_iso or x.get("contentType") != "music" or x.get("outOfTown"):
+        # Music rows carry no contentType until a moderator sets one, so
+        # "!= music" skipped nearly every show and genres.json stayed empty
+        # (no metal was ever detected). Look up everything that isn't comedy/other.
+        if x.get("date") not in days_iso or x.get("contentType") in ("comedy", "other") or x.get("outOfTown"):
             continue
         if _tier(x.get("venue")) >= len(TIERS) and (x.get("buzz") or 0) < MIN_BUZZ:
             continue  # never a candidate: not worth a lookup
