@@ -9,7 +9,11 @@ a{display:inline-block;background:#b5562b;color:#f3ead7;text-decoration:none;fon
   // (posted after this morning's run). Open the story in the app instead of
   // dead-ending here.
   (function(){ var m = location.pathname.match(/^\/og\/story\/([a-z0-9-]{1,90})\/?$/);
-    if(m) location.replace('/' + location.search + '#/story/' + m[1]); })();
+    if(m) location.replace('/' + location.search + '#/story/' + m[1]);
+    // Band pages (Dec 11 2026) have no static page: open them in the app,
+    // which puts the clean /band/<slug>/ address back in the bar.
+    var b = location.pathname.match(/^\/band\/([a-z0-9-]{1,120})\/?$/);
+    if(b) location.replace('/' + location.search + '#/band/' + b[1]); })();
 </script>
 <script>
   // A dropped show page is the common case. Send it into the app so a

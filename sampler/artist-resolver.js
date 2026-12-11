@@ -192,8 +192,77 @@ function sampleFor(title, venue){
   return {title:title, tier:2, artist:d.artist, mediaType:d.mediaType, reason:d.reason, embed:null, links:links};
 }
 
+// ---- Band pages (Dec 11 2026, Nick: "YES build it") ----------------------
+// billActs(title, venue) -> every act on the bill, headliner first, in the
+// title's own words. Unlike deriveArtist it does NOT split on "&" or a bare
+// "and" ("Heather Christie & The Starlettes", "Rob & Victor" are one act);
+// it splits on + , w/ with feat. | // and a spaced " / ".
+var ACT_SPLIT = /\s+(?:with|feat\.?|featuring|ft\.?|and\s+(?:special\s+)?guests?)\s+|\s+w\/\s*|\s*(?:\/\/|\+|,|;|•|·|\||\s\*\s)\s*|\s+\/\s+/i;
+// A night's name, not an act ("An Evening with ...", "UGLY SWEATER SHOW! with").
+var NOT_BILLED = /^(?:an evening|a night|an afternoon|nye|new year.?s(?: eve)?|.*\b(?:show|party|bash|celebration|dancing|eve|match|benefit|fundraiser|reunion|showcase|night)s?)\s*[!.]*$/i;
+function billActs(rawTitle, venue){
+  var d = deriveArtist(rawTitle, venue);
+  if (!d.isArtist) return [];
+  // "(w/ A, B)" names support acts -- keep them before stripPromo drops
+  // the parentheses; stray backslashes come from some calendars' escaping.
+  var title = (rawTitle||'').toString().replace(/\\/g, '').replace(/\(\s*(?:w\/|with)\s+([^)]*)\)/ig, ' w/ $1 ')
+    .replace(/\s*\([^)]*\)\s+(?=[A-Z0-9])/g, ' + ')   // "A (tribute) B": two acts
+    .replace(/\s*\([^)]*\)\s*/g, ' ');
+  var work = cleanup(stripVenue(stripPromo(title), venue));
+  var m = SERIES_SPLIT.exec(work);
+  if (m) {
+    var left = cleanup(work.slice(0, m.index)), right = cleanup(work.slice(m.index + m[0].length));
+    var byBill = /^\s+(?:w\/|with|featuring|feat\.?)\s+$/i.test(m[0]);
+    if (isLabel(left) && right) work = right;
+    else if (isLabel(right) && left) work = left;
+    else if (!byBill && left) {
+      // "CLUTCH: Tour Name w/ A, B": the act leads, the support follows w/.
+      var wm = /\s(?:w\/|with)\s+/i.exec(right);
+      work = wm ? left + ' w/ ' + right.slice(wm.index + wm[0].length) : left;
+    }
+  }
+  var parts = work.split(ACT_SPLIT);
+  // "A, B and C": the last item of a comma list splits on its "and" -- unless
+  // what follows is "the ..." ("Jackson Warner and the Damn Well Please").
+  if (parts.length > 1) {
+    var last = parts[parts.length - 1], am = /\s+and\s+(?!the\s)/i.exec(last);
+    if (am) parts.splice(parts.length - 1, 1, last.slice(0, am.index), last.slice(am.index + am[0].length));
+  }
+  var out = [], seen = {};
+  for (var i = 0; i < parts.length; i++) {
+    var p = stripTails(cleanup(parts[i].replace(/^the music of\s+/i, '')));
+    if (!p || p.length < 2 || (p.match(/[a-z]/ig) || []).length < 2) continue;
+    var pl = p.toLowerCase();
+    if (NOT_ACT.test(p) || /^(?:and\s+)?(?:more|friends|many more|others|special guests?|tba|tbd)$/i.test(p)) continue;
+    if (isLabel(p) && (WHOLE_NIGHT.test(p) || NIGHT_END.test(p) || p.split(/\s+/).length <= 3)) continue;
+    if (NOT_BILLED.test(p)) continue;
+    var skip = false;
+    for (var g = 0; g < GENERIC.length; g++) if (pl === GENERIC[g]) skip = true;
+    for (var n = 0; n < NON_ARTIST.length; n++) if (pl.indexOf(NON_ARTIST[n]) >= 0) skip = true;
+    if (skip) continue;
+    var k = actKey(p);
+    if (!k || seen[k]) continue;
+    seen[k] = 1; out.push(p);
+  }
+  if (!out.length && d.artist) out.push(d.artist);
+  return out;
+}
+// actKey(name) -> the identity of an act: case, accents, a leading "The" and
+// a backing-band tail ("& The Starlettes", "and his Orchestra", "& Friends")
+// don't make a different act. slug = actKey with hyphens.
+function actKey(name){
+  var s = (name||'').toString();
+  try { s = s.normalize('NFKD').replace(/[̀-ͯ]/g, ''); } catch (_) {}
+  s = s.toLowerCase().replace(/[‘’']/g, '');
+  s = s.replace(/\s+(?:&|and)\s+(?:the|her|his|their)\s+.*$/, '').replace(/\s+(?:&|and)\s+friends$/, '');
+  s = s.replace(/^the\s+/, '');
+  return s.replace(/[^0-9a-z]+/g, ' ').trim();
+}
+function actSlug(name){ return actKey(name).replace(/\s+/g, '-'); }
+
 var __api = {deriveArtist:deriveArtist, buildLinks:buildLinks,
-             youtubeEmbedUrl:youtubeEmbedUrl, sampleFor:sampleFor};
+             youtubeEmbedUrl:youtubeEmbedUrl, sampleFor:sampleFor,
+             billActs:billActs, actKey:actKey, actSlug:actSlug};
 if (typeof module!=='undefined' && module.exports){
   module.exports = __api;                 // Node / future bundler import
 } else if (typeof window!=='undefined'){

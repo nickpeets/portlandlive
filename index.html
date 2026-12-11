@@ -298,6 +298,61 @@ body{
 .venue-header .venue-addr{margin-top:4px;font-size:13px;opacity:.72}
 .venue-header .venue-dir{color:var(--cream);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .venue-header .venue-dir:hover{opacity:1}
+/* Band pages (Dec 11 2026) */
+.bill-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 2px}
+.bill-acts .venue-most-k{margin-right:2px}
+.bill-act{background:var(--cream);color:var(--forest);border-radius:999px;padding:4px 12px;font-family:'Alfa Slab One',serif;font-size:13px;text-decoration:none;box-shadow:0 2px 6px rgba(20,40,30,.15)}
+.bill-act:hover{background:#fff8ea}
+a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.bp{margin-bottom:6px}
+.bp-hero{position:relative;height:340px;border-radius:9px;overflow:hidden;background:var(--forest) center 30%/cover no-repeat;box-shadow:0 6px 14px rgba(20,40,30,.25)}
+.bp-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(30,45,38,.94) 0%,rgba(30,45,38,.4) 45%,rgba(0,0,0,0) 72%)}
+.bp-hero.bp-noimg{height:auto;min-height:170px}
+.bp-hero.bp-noimg:after{display:none}
+.bp-in{position:absolute;left:22px;right:22px;bottom:18px;z-index:1;color:var(--cream)}
+.bp-noimg .bp-in{position:relative;left:auto;right:auto;bottom:auto;padding:26px 22px 20px}
+.bp-kick{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.bp-name{font-family:'Alfa Slab One',serif;font-weight:400;font-size:34px;line-height:1.05;margin:4px 0 12px;color:var(--cream)}
+.bp-btns{display:flex;gap:10px;flex-wrap:wrap}
+.bp-b{border:0;border-radius:999px;padding:9px 18px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;cursor:pointer}
+.bp-play{background:var(--rust);color:var(--cream);padding:10px 22px;font-size:15px}
+.bp-play:hover{background:var(--rust-deep)}
+.bp-fol{background:var(--cream);color:var(--rust)}
+.bp-fol.on{background:rgba(243,234,215,.15);color:var(--cream);border:1px solid rgba(243,234,215,.6)}
+.bp-next{margin:12px 0 0;background:var(--cream);border-radius:9px;border-left:6px solid var(--rust);padding:12px 16px;display:flex;align-items:center;gap:14px;color:var(--ink);box-shadow:0 6px 14px rgba(20,40,30,.18);text-decoration:none}
+.bp-lab{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);font-weight:600}
+.bp-nt{font-family:'Alfa Slab One',serif;color:var(--forest);font-size:19px}
+.bp-ns{font-size:13.5px}
+.bp-go{margin-left:auto;font-family:'Oswald',sans-serif;font-size:13px;color:var(--rust);font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.bp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.bp-stat{background:rgba(243,234,215,.1);border:1px solid rgba(243,234,215,.28);border-radius:9px;padding:10px 12px;color:var(--cream);min-width:0}
+.bp-stat b{display:block;font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;line-height:1.1}
+.bp-stat span{display:block;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-sec{margin:24px 0 10px;font-family:'Alfa Slab One',serif;font-weight:400;font-size:20px;color:var(--cream)}
+.bp-sec small{font-family:'Oswald',sans-serif;font-size:13px;opacity:.8;margin-left:6px}
+.bp-rooms{display:flex;flex-direction:column;gap:7px;max-width:560px}
+.bp-room{display:grid;grid-template-columns:minmax(0,190px) 1fr 28px;align-items:center;gap:10px}
+.bp-rn{color:var(--cream);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-rn:hover{text-decoration:underline}
+.bp-bar{height:12px;border-radius:6px;background:var(--rust);display:block}
+.bp-rc{font-family:'Oswald',sans-serif;font-size:13px;color:var(--cream);opacity:.85}
+.bp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bp-chip{background:var(--cream);color:var(--forest);border-radius:999px;padding:6px 14px;font-family:'Alfa Slab One',serif;font-size:14px;text-decoration:none;box-shadow:0 3px 8px rgba(20,40,30,.15)}
+.bp-chip:hover{background:#fff8ea}
+.bp-tl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px}
+.bp-tl.bp-tl-all{flex-wrap:wrap;overflow:visible}
+.bp-tk{flex:0 0 auto;background:rgba(243,234,215,.1);border:1px dashed rgba(243,234,215,.45);border-radius:6px;padding:6px 10px;color:var(--cream);font-family:'Oswald',sans-serif;font-size:12px;text-align:center;text-decoration:none;cursor:pointer}
+.bp-tk b{display:block;font-size:15px;font-weight:500}
+.bp-tk:hover{background:rgba(243,234,215,.2)}
+.bp-seeall{display:block;margin:4px auto 0;background:none;border:1px solid rgba(243,234,215,.55);color:var(--cream);border-radius:999px;padding:7px 18px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.bp-seeall:hover{background:rgba(243,234,215,.12)}
+@media (max-width:600px){
+  .bp-hero{height:260px}
+  .bp-name{font-size:26px}
+  .bp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bp-room{grid-template-columns:minmax(0,140px) 1fr 24px}
+  .bp-nt{font-size:17px}
+}
 
 /* GRID */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -2926,7 +2981,7 @@ function filtered(){
    // Stage 10 Part 5 (D2): a followed person going is a third reason. One
    // pass over the canonical list, so a show with several reasons is still
    // one row. Order stays chronological via sortShows() below.
-   if(state.following){ const _normFav = new Set([...state.favorites].map(function(k){ var i=k.indexOf('::'); return i<0 ? k : k.slice(0,i+2)+_normTitle(k.slice(i+2)); })); out = out.filter(s => _normFav.has('band::'+_normTitle(s.title)) || _normFav.has('venue::'+_normTitle(s.venue)) || followPeopleFor(s).length > 0); }
+   if(state.following){ const _normFav = new Set([...state.favorites].map(function(k){ var i=k.indexOf('::'); return i<0 ? k : k.slice(0,i+2)+_normTitle(k.slice(i+2)); })); const _bfs = bandFollowSet(); out = out.filter(s => showMatchesBand(s, _bfs) || _normFav.has('venue::'+_normTitle(s.venue)) || followPeopleFor(s).length > 0); }
    if(state.picks){
      // Picks overrides time-window / favorites filters: it is the showcase view.
      rebuildPickSet();
@@ -3094,7 +3149,7 @@ function auditPanelHtml(){
       if(bandNames.length){
         const h=document.createElement('div'); h.className='fav-group';
         h.innerHTML = `<h3 class="fav-group-head">Bands <span class="count">${bandNames.length}</span></h3>`
-          + `<div class="fav-band-list">` + bandNames.map(n => `<div class="fav-band-row"><span class="fav-band-name">${esc(n)}</span>${heartFav(bandFavKey(n), n, 'band')}</div>`).join("") + `</div>`;
+          + `<div class="fav-band-list">` + bandNames.map(n => `<div class="fav-band-row"><a class="fav-band-name" href="${bandHref(n)}">${esc(n)}</a>${heartFav(bandFavKey(n), n, 'band')}</div>`).join("") + `</div>`;
         wrap.appendChild(h);
       }
       if(venueNames.length){
@@ -3326,10 +3381,10 @@ function render(){
   const list = filtered();
   if(state.following){
     const _fs = new Set([...state.favorites].map(function(k){ var i=k.indexOf('::'); return i<0 ? k : k.slice(0,i+2)+_normTitle(k.slice(i+2)); }));
-    const _vSet = new Set(), _bSet = new Set(), _pSet = new Set();
+    const _vSet = new Set(), _bSet = new Set(), _pSet = new Set(), _bfs = bandFollowSet();
     list.forEach(function(s){
       if(_fs.has('venue::'+_normTitle(s.venue))){ _vSet.add(_normTitle(s.venue)); }
-      if(_fs.has('band::'+_normTitle(s.title))){ _bSet.add(_normTitle(s.title)); }
+      if(showMatchesBand(s, _bfs)){ _bSet.add(_normTitle(s.title)); }
       followPeopleFor(s).forEach(function(p){ _pSet.add(p.user_id); });
     });
     const _seg = [];
@@ -3492,6 +3547,191 @@ async function loadFestivalsFull(){
   _festivalsFull = Array.isArray(d.festivals) ? d.festivals : [];
   return _festivalsFull;
 }
+// ===== BAND PAGES (Dec 11 2026, Nick: "make them interesting pages" / "YES build it") =====
+// A page for every act in the feed and the archive, built from the site's own
+// show history: no table, nothing to fill in. Acts come from the bill
+// (ArtistResolver.billActs, sampler/artist-resolver.js); an act's identity is
+// actSlug ("Heather Christie & The Starlettes" and "Heather Christie" are one
+// page). Band posts, claiming and superfans come later.
+function showActs(s){
+  if(!s) return [];
+  if(s._acts && s._actsT === s.title) return s._acts;
+  var a = [];
+  try{ if(window.ArtistResolver && ArtistResolver.billActs) a = ArtistResolver.billActs(s.title || '', s.venue || ''); }catch(_){ a = []; }
+  s._acts = a; s._actsT = s.title;
+  return a;
+}
+function bandSlug(name){
+  try{ if(window.ArtistResolver && ArtistResolver.actSlug) return ArtistResolver.actSlug(name); }catch(_){}
+  return venueSlug(name);
+}
+function bandHref(name){ return '#/band/' + encodeURIComponent(bandSlug(name)); }
+function actsHtml(show){
+  var a = showActs(show);
+  if(!a.length) return '';
+  return '<div class="bill-acts"><span class="venue-most-k">On the bill</span>'
+    + a.map(function(n){ return '<a class="bill-act" href="' + bandHref(n) + '" title="See ' + esc(n) + '’s page">' + esc(n) + '</a>'; }).join('')
+    + '</div>';
+}
+// Hearted bands match by act, not only by the whole title: following
+// "Heather Christie & The Starlettes" now catches the six-band bill she's on.
+function bandFollowSet(){
+  var out = new Set();
+  state.favorites.forEach(function(k){
+    if(k.indexOf('band::') !== 0) return;
+    var n = k.slice(6);
+    out.add(_normTitle(n));
+    try{ out.add('act:' + ArtistResolver.actKey(n)); }catch(_){}
+  });
+  return out;
+}
+function showMatchesBand(s, set){
+  if(!set || !set.size) return false;
+  if(set.has(_normTitle(s.title))) return true;
+  var a = showActs(s);
+  for(var i = 0; i < a.length; i++){ try{ if(set.has('act:' + ArtistResolver.actKey(a[i]))) return true; }catch(_){} }
+  return false;
+}
+function bpMonthYear(iso){
+  var d = new Date(iso + 'T12:00:00');
+  return d.toLocaleDateString('en-US', {month:'short', year:'numeric'});
+}
+function bpShortDate(iso){
+  var d = new Date(iso + 'T12:00:00');
+  return d.toLocaleDateString('en-US', {month:'short', day:'numeric'});
+}
+function bpShortVenue(v){
+  return String(v || '').replace(/^the\s+/i, '').replace(/\s+(?:tavern|saloon|theater|theatre|public house|lounge|bar|pub|restaurant|ballroom|music hall)$/i, '').trim();
+}
+async function renderBandRoute(slug){
+  try{ if(typeof trackView === 'function') trackView('/' + appHash()); }catch(_){}
+  const wrap = $('#results');
+  wrap.innerHTML = '<div class="empty">Loading…</div>';
+  $('#resultCount').textContent = '';
+  try{ clearTogglePills(); }catch(_){}
+  const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  let arch = [];
+  try{ const a = await loadArchive(); arch = (a && a.shows) || []; }catch(_){}
+  const r = parseRoute();
+  if(r.type !== 'band' || r.slug !== slug) return;          // navigated away meanwhile
+  const hit = s => showActs(s).some(n => bandSlug(n) === slug);
+  const up = sortShows(state.shows.filter(s => (s.date || '') >= today && hit(s)));
+  const seen = new Set(up.map(s => s._slug || (s._slug = makeSlug(s))));
+  const past = arch.filter(s => s.date && s.date < today && hit(s))
+    .filter(s => { const k = s._slug = s._slug || makeSlug(s); if(seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+  const all = up.concat(past);
+  wrap.innerHTML = '';
+  if(!all.length){
+    const em = document.createElement('div'); em.className = 'empty';
+    em.innerHTML = '<h2>No shows on record for this act yet.</h2><p><a href="#/">Tonight’s shows</a></p>';
+    wrap.appendChild(em); return;
+  }
+  // The name as the calendars write it most often (ties: the fuller form).
+  const names = {};
+  all.forEach(s => showActs(s).forEach(n => { if(bandSlug(n) === slug) names[n] = (names[n] || 0) + 1; }));
+  const name = Object.keys(names).sort((a, b) => names[b] - names[a] || b.length - a.length)[0];
+  $('#resultCount').textContent = name;
+  try{ document.title = name + ' — Rain Or Shows'; }catch(_){}
+
+  // Photo: a show where they're the only act, newest first, then any poster
+  // where they headline.
+  const pick = up.concat(past);
+  const solo = pick.find(s => s.imageUrl && showActs(s).length === 1)
+            || pick.find(s => s.imageUrl && bandSlug(showActs(s)[0] || '') === slug);
+  const img = solo ? solo.imageUrl : '';
+
+  // Rooms, bills, first seen.
+  const rooms = {};
+  all.forEach(s => { if(s.venue) rooms[s.venue] = (rooms[s.venue] || 0) + 1; });
+  const roomList = Object.keys(rooms).sort((a, b) => rooms[b] - rooms[a] || a.localeCompare(b));
+  const co = {}, coName = {};
+  all.forEach(s => showActs(s).forEach(n => {
+    const k = bandSlug(n); if(!k || k === slug) return;
+    co[k] = (co[k] || 0) + 1; if(!coName[k] || n.length > coName[k].length) coName[k] = n;
+  }));
+  const coList = Object.keys(co).sort((a, b) => co[b] - co[a] || coName[a].localeCompare(coName[b])).slice(0, 14);
+  const first = all.reduce((m, s) => (!m || s.date < m) ? s.date : m, '');
+  const favKey = 'band::' + name;
+  const followed = () => state.favorites.has(favKey) || bandFollowSet().has('act:' + (ArtistResolver.actKey ? ArtistResolver.actKey(name) : ''));
+
+  const head = document.createElement('div');
+  head.className = 'bp';
+  let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '><div class="bp-in">'
+    + '<div class="bp-kick">On Rain Or Shows since ' + esc(bpMonthYear(first)) + '</div>'
+    + '<h2 class="bp-name">' + esc(name) + '</h2>'
+    + '<div class="bp-btns"><button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>'
+    + '<button type="button" class="bp-b bp-fol' + (followed() ? ' on' : '') + '" data-bpfollow>' + (followed() ? 'Following' : 'Follow') + '</button></div>'
+    + '</div></div>';
+  if(up.length){
+    const n = up[0];
+    const when = n.date === today ? 'Tonight' : fmtShort(n.date);
+    h += '<a class="bp-next" href="#/show/' + encodeURIComponent(n._slug || makeSlug(n)) + '">'
+      + '<div><div class="bp-lab">Next show · ' + esc(when) + '</div>'
+      + '<div class="bp-nt">' + esc(n.venue || '') + (n.time ? ' · ' + esc(n.time) : '') + '</div>'
+      + '<div class="bp-ns">' + [n.neighborhood, n.age === 'all-ages' ? 'All Ages' : n.age, n.price].filter(Boolean).map(esc).join(' · ') + '</div></div>'
+      + '<span class="bp-go">Details →</span></a>';
+  }
+  h += '<div class="bp-stats">'
+    + '<div class="bp-stat"><b>' + all.length + '</b><span>show' + (all.length === 1 ? '' : 's') + ' on the site</span></div>'
+    + '<div class="bp-stat"><b>' + up.length + '</b><span>coming up</span></div>'
+    + '<div class="bp-stat"><b>' + roomList.length + '</b><span>room' + (roomList.length === 1 ? '' : 's') + ' played</span></div>'
+    + '<div class="bp-stat"><b>' + rooms[roomList[0]] + '×</b><span>at ' + esc(bpShortVenue(roomList[0]) || roomList[0]) + '</span></div>'
+    + '</div>';
+  if(roomList.length > 1){
+    const max = rooms[roomList[0]];
+    h += '<h3 class="bp-sec">Where they play</h3><div class="bp-rooms">'
+      + roomList.slice(0, 8).map(v => '<div class="bp-room"><a href="#" class="bp-rn" data-venue="' + esc(v) + '">' + esc(v) + '</a>'
+        + '<span class="bp-bar" style="width:' + Math.max(4, Math.round(rooms[v] / max * 100)) + '%"></span><span class="bp-rc">' + rooms[v] + '</span></div>').join('')
+      + '</div>';
+  }
+  if(coList.length){
+    h += '<h3 class="bp-sec">Shares bills with</h3><div class="bp-chips">'
+      + coList.map(k => '<a class="bp-chip" href="#/band/' + encodeURIComponent(k) + '">' + esc(coName[k]) + '</a>').join('')
+      + '</div>';
+  }
+  head.innerHTML = h;
+  wrap.appendChild(head);
+  head.addEventListener('click', function(e){
+    const f = e.target.closest('[data-bpfollow]'); if(!f) return;
+    e.preventDefault(); e.stopPropagation();
+    if(!state._signedIn){ const b = document.getElementById('authSignInBtn'); if(b) b.click(); return; }
+    // Un-following clears every hearted spelling of this act, not just this one.
+    if(followed()){
+      const k = ArtistResolver.actKey(name);
+      [...state.favorites].forEach(function(x){ if(x.indexOf('band::') === 0 && ArtistResolver.actKey(x.slice(6)) === k) toggleFavKey(x); });
+    } else toggleFavKey(favKey);
+    const on = followed();
+    f.classList.toggle('on', on); f.textContent = on ? 'Following' : 'Follow';
+  });
+
+  if(up.length){
+    const sh = document.createElement('h3'); sh.className = 'bp-sec';
+    sh.innerHTML = 'Upcoming <small>' + up.length + '</small>';
+    wrap.appendChild(sh);
+    wrap.appendChild(listOf(up.slice(0, 4), true));
+    if(up.length > 4){
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'bp-seeall';
+      more.textContent = 'See all ' + up.length + ' shows';
+      more.addEventListener('click', function(){ more.replaceWith(listOf(up.slice(4), true)); });
+      wrap.appendChild(more);
+    }
+  }
+  if(past.length){
+    const ps = document.createElement('section'); ps.className = 'bp-past';
+    const chips = past.slice().reverse().map(s => '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>');
+    const keep = 14, hidden = Math.max(0, chips.length - keep);
+    ps.innerHTML = '<h3 class="bp-sec">The run so far <small>' + past.length + ' past show' + (past.length === 1 ? '' : 's') + '</small></h3>'
+      + '<div class="bp-tl">' + (hidden ? '<button type="button" class="bp-tk bp-more"><b>+' + hidden + '</b>earlier</button>' : '') + chips.slice(hidden).join('') + '</div>';
+    wrap.appendChild(ps);
+    const tl = ps.querySelector('.bp-tl');
+    requestAnimationFrame(function(){ tl.scrollLeft = tl.scrollWidth; });   // newest in view
+    const mb = ps.querySelector('.bp-more');
+    if(mb) mb.addEventListener('click', function(){ tl.innerHTML = chips.join(''); tl.classList.add('bp-tl-all'); });
+  }
+}
+// ===== END BAND PAGES =====
+
 async function renderFestivalRoute(slug){
   try{ if(typeof trackView === 'function') trackView('/' + appHash()); }catch(_){}
   const wrap = $('#results');
@@ -3794,7 +4034,7 @@ function followReasonChips(s, followSet){
     chips.push('<span class="follow-reason follow-reason-people" title="' + esc(names) + '">'
       + '<span class="av-stack">' + shown + '</span>' + people.length + ' people going</span>');
   }
-  if(followSet.has('band::' + _normTitle(s.title))) chips.push('<span class="follow-reason" title="' + esc(s.title) + '">\u2665 Band you follow</span>');
+  if(showMatchesBand(s, bandFollowSet())) chips.push('<span class="follow-reason" title="' + esc(s.title) + '">\u2665 Band you follow</span>');
   if(followSet.has('venue::' + _normTitle(s.venue))) chips.push('<span class="follow-reason" title="' + esc(s.venue) + '">\u2665 Venue you follow</span>');
   return chips.join('');
 }
@@ -3964,6 +4204,7 @@ function appHash(){
   var p = location.pathname, m;
   if((m = /^\/show\/([^\/]+)\/?$/.exec(p))) return '#/show/' + m[1];
   if((m = /^\/venue\/([^\/]+)\/?$/.exec(p))) return '#/venue/' + m[1];
+  if((m = /^\/band\/([^\/]+)\/?$/.exec(p))) return '#/band/' + m[1];
   if((m = /^\/og\/story\/([^\/]+)\/?$/.exec(p))) return '#/story/' + m[1];
   if(/^\/giveaway\/?$/.test(p)) return '#/giveaway';
   return '';
@@ -3982,6 +4223,9 @@ function parseRoute(){
   // #/festivals is the card list (same as the pill).
   m = /^#\/festival\/([^?#]+)/.exec(h);
   if(m) return {type:'festival', slug: decodeURIComponent(m[1])};
+  // Band pages (Dec 11 2026): #/band/<slug>, every act in the feed and archive.
+  m = /^#\/band\/([^?#\/]+)/.exec(h);
+  if(m) return {type:'band', slug: decodeURIComponent(m[1])};
   if(/^#\/festivals\/?$/.test(h)) return {type:'festivals'};
   if(/^#\/venues\/?$/.test(h)) return {type:'venues'};
   // Profile pages (Stage 10 Part 2): #/u/<handle>. The handle charset is
@@ -4067,6 +4311,7 @@ function syncSharePath(route){
     var want = '/';
     if(route.type === 'show' && route.slug) want = '/show/' + encodeURIComponent(route.slug) + '/';
     else if(route.type === 'venue' && route.slug) want = '/venue/' + encodeURIComponent(route.slug) + '/';
+    else if(route.type === 'band' && route.slug) want = '/band/' + encodeURIComponent(route.slug) + '/';
     else if(route.type === 'giveaway') want = '/giveaway/';
     else if(route.type === 'story' && route.key) want = '/og/story/' + encodeURIComponent(route.key) + '/';
     if(want !== '/'){
@@ -4158,7 +4403,7 @@ async function router(){
   if(route.type === 'feed' && _back && _back.anchor){ feedRestore(_back.anchor); return; }
   // A page you navigate INTO opens at its top (Sep 20 2026, Nick): a show
   // tapped halfway down the feed used to open still scrolled halfway down.
-  if(route.type === 'show' || route.type === 'profile' || route.type === 'festival' || route.type === 'venue'){
+  if(route.type === 'show' || route.type === 'profile' || route.type === 'festival' || route.type === 'venue' || route.type === 'band'){
     try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); }
   }
   if(route.type === 'show'){ await renderShowRoute(route.slug); return; }
@@ -4170,6 +4415,7 @@ async function router(){
   if(route.type === 'dm'){ await renderThreadRoute(route.handle); return; }
   if(route.type === 'privacy'){ renderStaticPage('privacy'); return; }
   if(route.type === 'festival'){ await renderFestivalRoute(route.slug); return; }
+  if(route.type === 'band'){ await renderBandRoute(route.slug); return; }
   if(route.type === 'festivals'){
     if(!state.festivals && $('#festivalsToggle')) $('#festivalsToggle').click(); else render();
     return;
@@ -6062,6 +6308,7 @@ function renderShowDetail(wrap, show, kind){
               + '<a class="venue-dir" href="' + _m + '" target="_blank" rel="noopener">Directions</a>'
             + '</div>'
        : '')
+    + actsHtml(show)
     + aboutHtml(show)
     + '</div>';
 
