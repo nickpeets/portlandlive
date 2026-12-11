@@ -1817,6 +1817,37 @@ def abbey_pages_check():
     print("  ok   abbey pages                   /events/ links page/2 -> read; repeats deduped; poster/time/ticket kept")
 
 
+def strum_tls_check():
+    # Dec 11 2026 (auto-repair): the runner's plain fetch got a 403 challenge
+    # from strumpdx.com/shows/ two nights running while a web reader saw the
+    # table (Dec 12, Dec 18, Jan 2, Jan 30, Apr 10). Source moved to the TLS
+    # tier; the Dec 11 table in the site's markup still parses, with the new
+    # Blast-O-Matics row, PM times and the one performer link.
+    import datetime as _d
+    src = [x for x in sv.SOURCES if x["name"].startswith("Strum PDX")]
+    cell = '<td class="vc_table_cell"><span class="vc_table_content">%s</span></td>'
+    def row(d, t, perf, style):
+        return "<tr>" + cell % d + cell % t + cell % perf + cell % style + "</tr>"
+    html = ('<table class="vc-table-plugin-theme-simple"><tr class="vc-th">' + cell % "Date" + cell % "Time"
+            + cell % "Performer" + cell % "Style" + "</tr>"
+            + row("12/12", "7:00", '<a href="https://www.strumpdx.com/erik-koskinen"a>Erik Koskinen &amp; Jon Neufeld, $15', "Roots/Americana")
+            + row("12/18", "7:00", "Blast-O-Matics, $5", "Rockabilly")
+            + row("1/2", "7:00", "THMPR featuring Steve Berlin + Mike Gamble, $10", "Jazz/Prog/Experimental")
+            + row("1/30", "7:00", "Kelly Jones, $10", "Singer/Songwriter")
+            + row("4/10", "7:00", "Luke Winslow-King, $20", "Blues/Roots") + "</table>")
+    rows = sv.parse_strum(html, _d.date(2026, 12, 11))
+    b = [r for r in rows if r["title"] == "Blast-O-Matics"]
+    ok = (len(src) == 1 and src[0].get("tls") and len(rows) == 5 and b and b[0]["date"] == "2026-12-18"
+          and all(r["time"] == "7:00 PM" for r in rows)
+          and rows[0]["venueUrl"] == "https://www.strumpdx.com/erik-koskinen"
+          and rows[-1]["date"] == "2027-04-10")
+    if not ok:
+        print(f"  FAIL strum tls                    {src} {rows}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   strum tls                     TLS tier; Dec 11 table -> 5 rows, Blast-O-Matics Dec 18, PM times")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1848,3 +1879,4 @@ if __name__ == "__main__":
     wix_canceled_check()
     dec3_batch_check()
     abbey_pages_check()
+    strum_tls_check()

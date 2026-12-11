@@ -8298,7 +8298,9 @@ SOURCES = [
     {"name": "Havalina (havalinapdx.com)", "parser": parse_havalina, "urls": ["https://havalinapdx.com/events?format=json"]},
     {"name": "Process (processpdx.club)", "parser": parse_process, "urls": ["https://www.processpdx.club/"]},
     {"name": "Realm (realmpdx.com)", "parser": parse_realm, "tls": True, "urls": ["https://realmpdx.com/events/"]},
-    {"name": "Strum PDX (strumpdx.com)", "parser": parse_strum, "urls": ["https://strumpdx.com/shows/"]},
+    # 2026-12-11: plain requests (aggregator and browser UA) got a 403 challenge on the runner
+    # Dec 10-11 while a normal web reader still saw the shows table -> TLS tier.
+    {"name": "Strum PDX (strumpdx.com)", "parser": parse_strum, "tls": True, "urls": ["https://strumpdx.com/shows/"]},
     # Sep 17 2026 batch (browser agent's sweep; structured feeds only).
     {"name": "Wilfs (wilfsrestaurant.com)", "parser": parse_wilfs,
      "urls": ["https://wilfsrestaurant.com/wp-json/tribe/events/v1/events?per_page=50"]},
