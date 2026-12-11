@@ -198,6 +198,28 @@ function sampleFor(title, venue){
 // "and" ("Heather Christie & The Starlettes", "Rob & Victor" are one act);
 // it splits on + , w/ with feat. | // and a spaced " / ".
 var ACT_SPLIT = /\s+(?:with|feat\.?|featuring|ft\.?|and\s+(?:special\s+)?guests?)\s+|\s+w\/\s*|\s*(?:\/\/|\+|,|;|•|·|\||\s\*\s)\s*|\s+\/\s+/i;
+// Words that make a name an event, a series or a production, not a band
+// (Dec 11 2026, Nick: "we only want bands"). Whole words, case-insensitive.
+var NOT_BAND = new RegExp('\\b(?:' + [
+  'comedy','comedian','improv(?:ised|ise)?','stand[- ]?up','roast','cabaret','burlesque','drag','revue','variety',
+  'musical','parody','mystery','theat(?:er|re) history','history','lecture','reading','podcast','webcast','screening','film',
+  'dueling','piano show','karaoke','trivia','bingo','quiz','cribbage','game night','match','lessons?','class','workshop',
+  'sing[- ]?along','singalong','sharing circle','circle','open mic','open jam','jam session','recital','carols? sing',
+  'party','parties','night','nite','nights','flashback','dance (?:party|night|society|class|lessons?)','square dance','line dancing',
+  'brunch','happy hour','pints?','brews?','wine','tasting','market','fair','festival','fest','benefit','fundraiser','gala',
+  'busking','zoonights','ghost tour','tour of','webcast','watch party','listening party','affair','social',
+  'drum (?:&|and) bass','dnb','championships?','commentary','songwriters','small batch','touring band','caller','breakfast','lunch','dinner','santa','signing','in-store','covers only','art trail','trail','carols'
+].join('|') + ')\\b', 'i');
+// A clipped fragment of a title, not a name: "the Next Generation", "their Six Pack".
+var FRAGMENT = /^(?:the\s+[a-z]|(?:their|his|her|our|a|an|and|or|of|on|in|at|to|for|amazing|special|very)\s)/;
+function isBandName(n){
+  if (!n) return false;
+  if (/[$@#~]/.test(n)) return false;
+  if (FRAGMENT.test(n)) return false;                // lowercase start only (no /i)
+  if (NOT_BAND.test(n.replace(/happy hour band\s*$/i, 'band'))) return false;
+  if (/^(?:live|music|songs?|tunes?)\b/i.test(n)) return false;
+  return true;
+}
 // A night's name, not an act ("An Evening with ...", "UGLY SWEATER SHOW! with").
 var NOT_BILLED = /^(?:an evening|a night|an afternoon|nye|new year.?s(?: eve)?|.*\b(?:show|party|bash|celebration|dancing|eve|match|benefit|fundraiser|reunion|showcase|night)s?)\s*[!.]*$/i;
 function billActs(rawTitle, venue){
@@ -221,7 +243,21 @@ function billActs(rawTitle, venue){
       work = wm ? left + ' w/ ' + right.slice(wm.index + wm[0].length) : left;
     }
   }
+  // Whole-title events with no act ("White Eagle Ghost Tour",
+  // "Wildwood: Follow the Crows Art Trail", "Breakfast with Santa").
+  if (/\b(?:ghost tour|art trail|breakfast with|watch party|webcast|the musical|musical parody|improvised|panto)\b/i.test(title)) return [];
+  // A dance teacher isn't an act: "... and Dance Lessons with Robbie",
+  // "Intermediate Two-Step Lessons with Peggy and Dillon".
+  work = work.replace(/(?:^|\s+(?:and|&)\s+|[,+]\s*)?(?:[\w-]+\s+){0,2}lessons?\s+(?:with|from|by)\s+[^,+]*$/i, '');
+  // "Emo Night w Reggie": a bare "w" between words is "with".
+  work = work.replace(/\s+w\s+(?=[A-Z])/g, ' w/ ');
   var parts = work.split(ACT_SPLIT);
+  // "William Surly & the Barroom Gospel and Keston Brouillette & the
+  // Pickled Hearts": two "& the" bands joined by "and".
+  for (var q = 0; q < parts.length; q++) {
+    var two = /^(.+?\s&\s+the\s+.+?)\s+and\s+(.+?\s&\s+the\s+.+)$/i.exec(parts[q]);
+    if (two) { parts.splice(q, 1, two[1], two[2]); q++; }
+  }
   // "A, B and C": the last item of a comma list splits on its "and" -- unless
   // what follows is "the ..." ("Jackson Warner and the Damn Well Please").
   if (parts.length > 1) {
@@ -229,13 +265,26 @@ function billActs(rawTitle, venue){
     if (am) parts.splice(parts.length - 1, 1, last.slice(0, am.index), last.slice(am.index + am[0].length));
   }
   var out = [], seen = {};
+  // "Emo Night w Reggie": after an event's name, a lone first name is its host.
+  var firstEvent = NOT_BAND.test(parts[0] || '');
   for (var i = 0; i < parts.length; i++) {
-    var p = stripTails(cleanup(parts[i].replace(/^the music of\s+/i, '')));
+    var raw = parts[i].replace(/^\s*(?:tickets?\s+(?:going fast|on sale(?: now)?|available)|low tickets|limited tickets|sold out|just announced|new date)\s*[!:.\-\u2013]*\s*/i, '');
+    var p = (/happy hour band\s*$/i.test(raw) ? function(x){ return x; } : stripTails)(cleanup(raw.replace(/^the music of\s+/i, '').replace(/^(?:featuring|feat\.?|ft\.?|hosted by|host|with|starring)\s+/i, '')));
+    // "Two-Step Lessons and The James Sasser Quintet": the act is the half
+    // that isn't the event.
+    var hm = /\s+(?:and|&)\s+/i.exec(p);
+    var hr = hm ? p.slice(hm.index + hm[0].length) : '';
+    if (hm && NOT_BAND.test(p.slice(0, hm.index)) && !NOT_BAND.test(hr) && hr.trim().split(/\s+/).length >= 2) p = cleanup(hr);
+    p = cleanup(p.replace(/\s+in-store(?:\s+performance)?\b.*$/i, ''));
+    if (/^the\s+[A-Z]/.test(p)) p = 'The' + p.slice(3);   // "with the Mel Brown Organ Trio"
     if (!p || p.length < 2 || (p.match(/[a-z]/ig) || []).length < 2) continue;
     var pl = p.toLowerCase();
     if (NOT_ACT.test(p) || /^(?:and\s+)?(?:more|friends|many more|others|special guests?|tba|tbd)$/i.test(p)) continue;
     if (isLabel(p) && (WHOLE_NIGHT.test(p) || NIGHT_END.test(p) || p.split(/\s+/).length <= 3)) continue;
     if (NOT_BILLED.test(p)) continue;
+    if (!isBandName(p)) continue;
+    if (/^djs?\b|\bdj\b/i.test(p)) continue;                  // DJs aren't bands
+    if (firstEvent && i > 0 && !/\s/.test(p)) continue;
     var skip = false;
     for (var g = 0; g < GENERIC.length; g++) if (pl === GENERIC[g]) skip = true;
     for (var n = 0; n < NON_ARTIST.length; n++) if (pl.indexOf(NON_ARTIST[n]) >= 0) skip = true;
@@ -244,7 +293,6 @@ function billActs(rawTitle, venue){
     if (!k || seen[k]) continue;
     seen[k] = 1; out.push(p);
   }
-  if (!out.length && d.artist) out.push(d.artist);
   return out;
 }
 // actKey(name) -> the identity of an act: case, accents, a leading "The" and
@@ -262,7 +310,7 @@ function actSlug(name){ return actKey(name).replace(/\s+/g, '-'); }
 
 var __api = {deriveArtist:deriveArtist, buildLinks:buildLinks,
              youtubeEmbedUrl:youtubeEmbedUrl, sampleFor:sampleFor,
-             billActs:billActs, actKey:actKey, actSlug:actSlug};
+             billActs:billActs, actKey:actKey, actSlug:actSlug, isBandName:isBandName};
 if (typeof module!=='undefined' && module.exports){
   module.exports = __api;                 // Node / future bundler import
 } else if (typeof window!=='undefined'){

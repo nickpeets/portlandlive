@@ -3558,9 +3558,33 @@ function showActs(s){
   if(!s) return [];
   if(s._acts && s._actsT === s.title) return s._acts;
   var a = [];
-  try{ if(window.ArtistResolver && ArtistResolver.billActs) a = ArtistResolver.billActs(s.title || '', s.venue || ''); }catch(_){ a = []; }
+  // Bands only (Dec 11 2026, Nick: "we only want bands"): comedy, theater
+  // and talks -- whatever the site's own classifier doesn't call music --
+  // get no act pages.
+  var kind = 'music';
+  try{ kind = classifyType(s); }catch(_){}
+  if(kind === 'music'){
+    try{ if(window.ArtistResolver && ArtistResolver.billActs) a = ArtistResolver.billActs(s.title || '', s.venue || ''); }catch(_){ a = []; }
+    // A room that's mostly comedy and theater (Funhouse Lounge: musicals,
+    // parodies, improv) needs more than one name on the bill to count.
+    if(a.length === 1 && stageRooms().has(s.venue)) a = [];
+  }
   s._acts = a; s._actsT = s.title;
   return a;
+}
+let _stageRooms = null, _stageRoomsN = -1;
+function stageRooms(){
+  if(_stageRooms && _stageRoomsN === state.shows.length) return _stageRooms;
+  const v = {};
+  state.shows.forEach(function(s){
+    let t = 'music'; try{ t = classifyType(s); }catch(_){}
+    const o = v[s.venue] = v[s.venue] || {n: 0, x: 0}; o.n++; if(t !== 'music') o.x++;
+  });
+  // Comedy clubs (nearly everything there is comedy) plus the theater rooms
+  // that stage musicals and parodies the classifier can't tell from a band.
+  _stageRooms = new Set(Object.keys(v).filter(function(k){ return v[k].n >= 4 && v[k].x / v[k].n >= 0.95; }).concat(['Funhouse Lounge']));
+  _stageRoomsN = state.shows.length;
+  return _stageRooms;
 }
 function bandSlug(name){
   try{ if(window.ArtistResolver && ArtistResolver.actSlug) return ArtistResolver.actSlug(name); }catch(_){}
