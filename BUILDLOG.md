@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 23d7eb1fd — Strum PDX to the TLS tier; fresh Goodfoot snapshot
+
+Dec 11 2026 (daily auto-repair, Friday). Health: Strum PDX zero since Dec 10 (runner's plain fetch got "ChallengeError: challenge status 403" on both user agents; 4 held, drops Dec 18). The web reader saw the real shows table: Dec 12 Erik Koskinen & Jon Neufeld, Dec 18 Blast-O-Matics (new, not in the feed), Jan 2 THMPR, Jan 30 Kelly Jones, Apr 10 Luke Winslow-King. Source moved to "tls": True; test strum_tls. The Goodfoot's Dec 8 snapshot at its 3-day limit: thegoodfoot.com/music/ answered the web reader (46 dated listings Dec 11 - Feb 4, all old dates still listed, new Jan 21/24/30); good through Dec 14. Left alone: Vino Veritas dark (may_be_empty, unchanged). Not Monday: no spot audit.
+
 ### a8fc134f — TONIGHT picker skips orchestra, variety, drag; metal last
 
 **2026-12-10.** Next week's queue had Holiday Pops Spectacular, a holiday variety show and the Jinkx & DeLa drag show on Facebook and YOB on Instagram. The picker now skips orchestra/pops, variety/holiday shows, revues and dance nights; drag/holiday shows can't pass as big comedy; genre lookups run for all music rows (genres.json had been empty, so metal was never detected); metal is picked only as a last resort.
