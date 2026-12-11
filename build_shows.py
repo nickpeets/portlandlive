@@ -1072,6 +1072,33 @@ def _tm_price(ev):
     return f"${f(lo)}" if hi in (None, lo) or f(hi) == f(lo) else f"${f(lo)}\u2013{f(hi)}"
 
 
+def _tm_acts(ev):
+    """Ticketmaster's own act records for an event (Dec 11 2026, verified
+    acts on band pages): [{n, id, g, img, web}], music attractions only."""
+    out = []
+    for a in ((ev.get("_embedded") or {}).get("attractions") or []):
+        name = (a.get("name") or "").strip()
+        if not name:
+            continue
+        cl = (a.get("classifications") or [{}])[0] or {}
+        seg = ((cl.get("segment") or {}).get("name") or "").lower()
+        if seg and seg != "music":
+            continue
+        g = ((cl.get("genre") or {}).get("name") or "").strip()
+        if g.lower() in ("undefined", "other", "miscellaneous"):
+            g = ""
+        imgs = [i for i in (a.get("images") or []) if i.get("ratio") == "16_9" and (i.get("width") or 0) >= 1000]
+        img = (sorted(imgs, key=lambda i: i.get("width") or 0)[0].get("url") or "") if imgs else ""
+        links = a.get("externalLinks") or {}
+        web = (((links.get("homepage") or [{}])[0]) or {}).get("url") or ""
+        rec = {"n": name, "id": a.get("id") or ""}
+        if g: rec["g"] = g
+        if img: rec["img"] = img
+        if web.startswith("http"): rec["web"] = web
+        out.append(rec)
+    return out
+
+
 def _tm_normalize(ev, venue_info):
     """One Discovery API event -> feed-shaped dict, or None if it is an add-on
     or at a venue the site does not know."""
@@ -1113,7 +1140,8 @@ def _tm_normalize(ev, venue_info):
             # Ticketmaster says what this is; the app's keyword sniff never
             # has to guess whether "Matt Rife: Stay Golden World Tour" is a
             # band (audit, 2026-09-17).
-            "contentType": "comedy" if ev.get("_ros_class") == "comedy" else ""}
+            "contentType": "comedy" if ev.get("_ros_class") == "comedy" else "",
+            "actsV": _tm_acts(ev) if ev.get("_ros_class") != "comedy" else []}
 
 
 # Rows the venue's own page got wrong and never fixed (Sep 19 2026). Each
@@ -1848,7 +1876,9 @@ def tm_apply(shows, events, today):
             matched += 1
             for k in ("time", "imageUrl", "age", "ticketUrl", "contentType", "price"):
                 if not (best.get(k) or "").strip() and n.get(k):
-                    best[k] = n[k]          # contentType: Ticketmaster's comedy pull labels a matched row too (Sep 18 2026)
+                    best[k] = n[k]
+            if n.get("actsV") and not best.get("actsV"):
+                best["actsV"] = n["actsV"]      # verified acts (Dec 11 2026)          # contentType: Ticketmaster's comedy pull labels a matched row too (Sep 18 2026)
             continue
         # No row on that date. Reschedule check: the venue lists the same
         # headliner on another date that Ticketmaster does NOT list. Beck
@@ -2787,8 +2817,13 @@ def main():
         # Drop internals and empty-string fields the client never reads --
         # contentType only means something when it is set.
         out["shows"] = [{k: v for k, v in s.items()
-                         if not k.startswith("_") and not (k == "contentType" and not v)}
+                         if not k.startswith("_") and not (k == "contentType" and not v)
+                         and not (k == "actsV" and not v)}
                         for s in out["shows"]]
+        try:
+            stamp_acts_first_seen(out["shows"], OUT)
+        except Exception as e:
+            print(f"  Act keys skipped ({type(e).__name__}: {e})")
         out["festivals"] = festival_summaries(out["shows"])
         try:
             from zoneinfo import ZoneInfo as _ZI
@@ -3118,6 +3153,77 @@ def write_story_pages(rpc=None):
         n += 1
     print(f"  Story pages: {n} written to og/story/")
     return n
+
+
+# ===== ACT KEYS + FIRST SEEN (Dec 11 2026, band follows -> new-show alerts) =====
+# Every row gets "ak" (the act keys on its bill, from the same resolver the
+# site uses) and "firstSeen" (the Portland date the act first appeared at that
+# venue on that date). Supabase's band_alert_sweep() reads shows.json and
+# alerts people who follow an act when one of its shows is first seen. A
+# title that changes spelling keeps its date: the (date, venue, act) is what
+# counts, not the slug.
+def _bill_keys(pairs):
+    import subprocess
+    if not pairs:
+        return []
+    r = subprocess.run(["node", os.path.join(HERE, "sampler", "bill-keys.js")],
+                       input=json.dumps(pairs), capture_output=True, text=True, timeout=120)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip()[:200])
+    return json.loads(r.stdout)
+
+
+def stamp_acts_first_seen(shows, prev_path):
+    from zoneinfo import ZoneInfo
+    today = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    prev, prev_day = [], today
+    try:
+        with open(prev_path) as f:
+            old = json.load(f)
+        prev = old.get("shows") or []
+        prev_day = (old.get("generated") or today)[:10]
+    except Exception:
+        pass
+    # Old rows without "ak" (the first run) get theirs computed the same way.
+    need = [r for r in prev if "ak" not in r]
+    for r, b in zip(need, _bill_keys([[r.get("title") or "", r.get("venue") or ""] for r in need])):
+        r["ak"] = b["k"]
+    seen = {}
+    for r in prev:
+        fs = r.get("firstSeen") or prev_day
+        for k in r.get("ak") or []:
+            key = (r.get("date"), r.get("venue"), k)
+            if key not in seen or fs < seen[key]:
+                seen[key] = fs
+    bills = _bill_keys([[s.get("title") or "", s.get("venue") or ""] for s in shows])
+    new = 0
+    fresh = []
+    for s, b in zip(shows, bills):
+        ks = b["k"]
+        if ks:
+            s["ak"] = ks
+        firsts = [seen.get((s.get("date"), s.get("venue"), k)) for k in ks]
+        known = [f for f in firsts if f]
+        if ks and len(known) < len(ks):
+            s["firstSeen"] = today          # at least one act is new on this date
+            new += 1
+            if (s.get("date") or "") >= today:
+                names = {k: n for n, k in zip(b["a"], ks)}
+                fresh.append({"slug": make_slug(s), "title": s.get("title") or "", "venue": s.get("venue") or "",
+                              "date": s.get("date") or "", "time": s.get("time") or "",
+                              "acts": [{"k": k, "n": names.get(k, k)} for k in ks
+                                       if not seen.get((s.get("date"), s.get("venue"), k))]})
+        else:
+            s["firstSeen"] = min(known) if known else (prev_day if prev else today)
+    # og/ is already committed by the workflow; Supabase reads this file once
+    # a day (band_alert_sweep) instead of the whole feed.
+    try:
+        os.makedirs(os.path.join(HERE, "og"), exist_ok=True)
+        with open(os.path.join(HERE, "og", "new-acts.json"), "w") as f:
+            json.dump({"day": today, "shows": fresh}, f, ensure_ascii=False)
+    except Exception as e:
+        print(f"  new-acts.json not written ({type(e).__name__}: {e})")
+    print(f"  Act keys: {sum(1 for s in shows if s.get('ak'))} rows with acts, {new} first seen today ({len(fresh)} upcoming)")
 
 
 def write_clean_urls(shows, venues):

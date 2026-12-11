@@ -319,6 +319,10 @@ a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:do
 .bp-play:hover{background:var(--rust-deep)}
 .bp-btns .bp-play.listen{font-size:15px;padding:10px 22px;letter-spacing:.08em;color:var(--cream)}
 .bp-fol{background:var(--cream);color:var(--rust)}
+.bp-web{background:rgba(243,234,215,.12);color:var(--cream);border:1px solid rgba(243,234,215,.5);text-decoration:none;display:inline-flex;align-items:center}
+.bp-ver{display:inline-block;background:var(--cream);color:var(--forest);border-radius:999px;padding:1px 8px;margin-right:8px;letter-spacing:.06em;font-weight:600}
+.bp-alert{margin-top:10px;font-size:13px;color:var(--cream);opacity:.92}
+.bp-alert a{color:var(--cream);text-decoration:underline}
 .bp-fol.on{background:rgba(243,234,215,.15);color:var(--cream);border:1px solid rgba(243,234,215,.6)}
 .bp-next{margin:12px 0 0;background:var(--cream);border-radius:9px;border-left:6px solid var(--rust);padding:12px 16px;display:flex;align-items:center;gap:14px;color:var(--ink);box-shadow:0 6px 14px rgba(20,40,30,.18);text-decoration:none}
 .bp-lab{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);font-weight:600}
@@ -3569,6 +3573,15 @@ function showActs(s){
     // parodies, improv) needs more than one name on the bill to count.
     if(a.length === 1 && stageRooms().has(s.venue)) a = [];
   }
+  // Ticketmaster's own act records (Dec 11 2026) are on the bill whatever
+  // the title says.
+  if(Array.isArray(s.actsV) && s.actsV.length){
+    const have = new Set(a.map(function(n){ try{ return ArtistResolver.actKey(n); }catch(_){ return n; } }));
+    s.actsV.forEach(function(v){
+      let k = v.n; try{ k = ArtistResolver.actKey(v.n); }catch(_){}
+      if(v.n && !have.has(k)){ a.push(v.n); have.add(k); }
+    });
+  }
   s._acts = a; s._actsT = s.title;
   return a;
 }
@@ -3628,6 +3641,18 @@ function bpShortDate(iso){
 function bpShortVenue(v){
   return String(v || '').replace(/^the\s+/i, '').replace(/\s+(?:tavern|saloon|theater|theatre|public house|lounge|bar|pub|restaurant|ballroom|music hall)$/i, '').trim();
 }
+// "We'll tell you" line under Follow, with the email switch (Dec 11 2026).
+let BP_EMAIL = null;
+async function bpAlertLine(head, on){
+  const el = head.querySelector('[data-bpalert]'); if(!el) return;
+  el.hidden = !on; if(!on) return;
+  if(BP_EMAIL === null){
+    try{ const sb = inboxClient(); const r = sb ? await sb.rpc('band_alert_email_get') : null; BP_EMAIL = (r && !r.error) ? r.data !== false : true; }
+    catch(_){ BP_EMAIL = true; }
+  }
+  el.innerHTML = '\uD83D\uDD14 You\u2019ll get a notification when they add a Portland show'
+    + (BP_EMAIL ? ', and an email. <a href="#" data-bpemail="off">Stop emails</a>' : '. <a href="#" data-bpemail="on">Email me too</a>');
+}
 async function renderBandRoute(slug){
   try{ if(typeof trackView === 'function') trackView('/' + appHash()); }catch(_){}
   const wrap = $('#results');
@@ -3655,7 +3680,14 @@ async function renderBandRoute(slug){
   // The name as the calendars write it most often (ties: the fuller form).
   const names = {};
   all.forEach(s => showActs(s).forEach(n => { if(bandSlug(n) === slug) names[n] = (names[n] || 0) + 1; }));
-  const name = Object.keys(names).sort((a, b) => names[b] - names[a] || b.length - a.length)[0];
+  // Verified (Dec 11 2026): Ticketmaster's record for this act, if any show
+  // carries one. Its name, press photo, genre and website win.
+  let ver = null;
+  all.forEach(s => (s.actsV || []).forEach(v => {
+    if(bandSlug(v.n) !== slug) return;
+    if(!ver || (!ver.img && v.img) || (!ver.web && v.web) || (!ver.g && v.g)) ver = Object.assign({}, ver || {}, v, {img: (ver && ver.img) || v.img, web: (ver && ver.web) || v.web, g: (ver && ver.g) || v.g});
+  }));
+  const name = ver ? ver.n : Object.keys(names).sort((a, b) => names[b] - names[a] || b.length - a.length)[0];
   $('#resultCount').textContent = name;
   try{ document.title = name + ' — Rain Or Shows'; }catch(_){}
 
@@ -3664,7 +3696,7 @@ async function renderBandRoute(slug){
   const pick = up.concat(past);
   const solo = pick.find(s => s.imageUrl && showActs(s).length === 1)
             || pick.find(s => s.imageUrl && bandSlug(showActs(s)[0] || '') === slug);
-  const img = solo ? solo.imageUrl : '';
+  const img = (ver && ver.img) || (solo ? solo.imageUrl : '');
 
   // Rooms, bills, first seen.
   const rooms = {};
@@ -3683,10 +3715,13 @@ async function renderBandRoute(slug){
   const head = document.createElement('div');
   head.className = 'bp';
   let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '><div class="bp-in">'
-    + '<div class="bp-kick">On Rain Or Shows since ' + esc(bpMonthYear(first)) + '</div>'
+    + '<div class="bp-kick">' + (ver ? '<span class="bp-ver" title="Verified through Ticketmaster">\u2713 Verified</span>' : '')
+      + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + 'On Rain Or Shows since ' + esc(bpMonthYear(first)) + '</div>'
     + '<h2 class="bp-name">' + esc(name) + '</h2>'
     + '<div class="bp-btns"><button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>'
-    + '<button type="button" class="bp-b bp-fol' + (followed() ? ' on' : '') + '" data-bpfollow>' + (followed() ? 'Following' : 'Follow') + '</button></div>'
+    + '<button type="button" class="bp-b bp-fol' + (followed() ? ' on' : '') + '" data-bpfollow>' + (followed() ? 'Following' : 'Follow') + '</button>'
+    + (ver && ver.web ? '<a class="bp-b bp-web" href="' + esc(ver.web) + '" target="_blank" rel="noopener">Website</a>' : '')
+    + '</div><div class="bp-alert" data-bpalert' + (followed() ? '' : ' hidden') + '></div>'
     + '</div></div>';
   if(up.length){
     const n = up[0];
@@ -3728,7 +3763,17 @@ async function renderBandRoute(slug){
     } else toggleFavKey(favKey);
     const on = followed();
     f.classList.toggle('on', on); f.textContent = on ? 'Following' : 'Follow';
+    bpAlertLine(head, on);
   });
+  head.addEventListener('click', function(e){
+    const t = e.target.closest('[data-bpemail]'); if(!t) return;
+    e.preventDefault(); e.stopPropagation();
+    const want = t.getAttribute('data-bpemail') === 'on';
+    const sb = (typeof inboxClient === 'function') ? inboxClient() : null;
+    if(!sb) return;
+    Promise.resolve(sb.rpc('band_alert_email_set', { p_on: want })).then(function(){ BP_EMAIL = want; bpAlertLine(head, true); }).catch(function(){});
+  });
+  if(followed()) bpAlertLine(head, true);
 
   if(up.length){
     const sh = document.createElement('h3'); sh.className = 'bp-sec';
@@ -8051,6 +8096,28 @@ async function inboxLoad(){
       }
     }catch(e){ console.warn('[inbox] comment likes threw:', e); }
 
+    // ---- New shows from followed bands (Dec 11 2026) -----------------
+    try{
+      const q = await sb.rpc('my_band_alerts', { p_limit: 40 });
+      if(!q.error){
+        const seenNow = txSeenMap();
+        (q.data || []).forEach(function(b){
+          const key = 'bn:' + b.id;
+          let when = '';
+          try{ when = new Date(b.show_date + 'T12:00:00').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'}); }catch(_){}
+          items.push({
+            kind: 'bandnew', seenKey: key, slug: b.show_slug || '',
+            otherId: null, who: b.act_name || 'A band you follow', handle: '',
+            kindLabel: 'New show',
+            snippet: [b.venue, when, b.show_time].filter(Boolean).join(' \u00b7 '),
+            at: b.created_at,
+            unread: !seenNow[key],
+            empty: false
+          });
+        });
+      }
+    }catch(e){ console.warn('[inbox] band alerts threw:', e); }
+
     // ---- Follow requests (Sep 17 2026) -------------------------------
     // These are the only notifications with a decision attached: a follow now
     // waits for you, so nobody reads a followers-only profile by subscribing
@@ -8158,7 +8225,7 @@ async function inboxLoad(){
     // own unread flag from dm_threads_mine, and the ticket/show pass below
     // does not know about it -- without this line DMs were dropped here, so
     // the badge never counted them.
-    const direct = items.filter(function(i){ return i.kind === 'report' || i.kind === 'mention' || i.kind === 'follow' || i.kind === 'followreq' || i.kind === 'didyou' || i.kind === 'photolike' || i.kind === 'commentlike' || i.kind === 'dm'; });
+    const direct = items.filter(function(i){ return i.kind === 'report' || i.kind === 'mention' || i.kind === 'follow' || i.kind === 'followreq' || i.kind === 'didyou' || i.kind === 'photolike' || i.kind === 'commentlike' || i.kind === 'dm' || i.kind === 'bandnew'; });
     INBOX.items = items.filter(function(i){ return i.kind === 'ticket' || i.kind === 'show'; }).map(function(i){
       const m = latest[(i.kind === 'ticket' ? 't:' : 's:') + i.threadId];
       const unread = !!(m && m.sender_id !== uid
@@ -8310,7 +8377,7 @@ async function inboxOpenThread(idx){
   if(item.kind === 'follow'){ inboxOpenFollow(idx); return; }
   if(item.kind === 'followreq'){ inboxOpenFollowReq(idx); return; }
   if(item.kind === 'didyou'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); location.hash = '#/show/' + item.slug; return; }
-  if(item.kind === 'photolike' || item.kind === 'commentlike'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); if(item.slug) location.hash = slugHref(item.slug); return; }
+  if(item.kind === 'photolike' || item.kind === 'commentlike' || item.kind === 'bandnew'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); if(item.slug) location.hash = slugHref(item.slug); return; }
   if(item.kind === 'dm'){ inboxOpenDm(idx); return; }
 
   const sb = inboxClient();
