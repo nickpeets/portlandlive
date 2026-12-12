@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### e8925a276 — Strum PDX web-reader snapshot while Cloudflare walls the runner
+
+Dec 12 2026 (daily auto-repair, Saturday). Health: Strum PDX zero for a third night (since Dec 10; 4 held, drops Dec 18). Yesterday's move to the TLS tier didn't clear it: both handshakes, the windowed browser and the retry round all got Cloudflare's managed "Just a moment..." check (og/health capture). No feed or ticketing door on the site (WordPress + WPBakery table, no iCal/JSON, no ticketer). Sources can now name a "snapshot" (snapshots/<slug>.html, the venue's own listing as the web reader saw it, stamped with its fetch date), read through the source's own parser only when every live tier is walled and only while at most 3 days old; feed health shows a note like The Goodfoot's. Strum's snapshot is the Dec 11 shows table (Dec 12, Dec 18 Blast-O-Matics — new, Jan 2, Jan 30, Apr 10); future repair runs refresh it while the wall stays up. Test strum_snapshot. Left alone: Vino Veritas dark 28 days (may_be_empty, unchanged); The Goodfoot snapshot from Dec 11 (1 day old). Not Monday: no spot audit.
+
 ### 29f8ba58 — Live typing dots in messages
 
 **2026-12-11.** Nick: "go ahead with live presence." Typing dots in DM threads, both the #/messages/<handle> page and the thread inside the Messages panel. Supabase Realtime broadcast on channel dmtyping:<thread id>, no table or SQL: a "typing" ping at most every 2s while you type, "stop" on send or when the box empties; the other side shows animated dots, gone after 5s quiet, on stop, or when their message lands. No message text is sent. Channel dropped when you leave the thread. Checked at phone, iPad and desktop with a stand-in channel.
