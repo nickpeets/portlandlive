@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 1fe22da5 — Band pages: tighter names, admin edits that teach, fix/claim links
+
+**2026-12-11.** Nick: "Nick Peets opening ... it's just Nick Peets"; "Steve Wilkinson & Grant Cumpston ... Grant is a sideman"; "I need a way to edit as administrator"; "each edit I make or point out should give your naming logic more info". Resolver trims bill roles (opening/opener/supporting/headlining, EP/CD/single release). New band_edits table + set_band_edit/band_edits_all (schema-band-edits.sql, seeded with both fixes) -- Admin box on band pages for moderators; a trimming rename teaches the resolver to trim that sideman/role everywhere. Fix/claim mailto lines on every band page. Build re-keys yesterday's rows so edits never fire false alerts.
+
 ### 23d7eb1fd — Strum PDX to the TLS tier; fresh Goodfoot snapshot
 
 Dec 11 2026 (daily auto-repair, Friday). Health: Strum PDX zero since Dec 10 (runner's plain fetch got "ChallengeError: challenge status 403" on both user agents; 4 held, drops Dec 18). The web reader saw the real shows table: Dec 12 Erik Koskinen & Jon Neufeld, Dec 18 Blast-O-Matics (new, not in the feed), Jan 2 THMPR, Jan 30 Kelly Jones, Apr 10 Luke Winslow-King. Source moved to "tls": True; test strum_tls. The Goodfoot's Dec 8 snapshot at its 3-day limit: thegoodfoot.com/music/ answered the web reader (46 dated listings Dec 11 - Feb 4, all old dates still listed, new Jan 21/24/30); good through Dec 14. Left alone: Vino Veritas dark (may_be_empty, unchanged). Not Monday: no spot audit.
