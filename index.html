@@ -320,7 +320,9 @@ a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:do
 .bp-btns .bp-play.listen{font-size:15px;padding:10px 22px;letter-spacing:.08em;color:var(--cream)}
 .bp-fol{background:var(--cream);color:var(--rust)}
 .bp-web{background:rgba(243,234,215,.12);color:var(--cream);border:1px solid rgba(243,234,215,.5);text-decoration:none;display:inline-flex;align-items:center}
-.bp-ver{display:inline-block;background:var(--cream);color:var(--forest);border-radius:999px;padding:1px 8px;margin-right:8px;letter-spacing:.06em;font-weight:600}
+.bp-ver{letter-spacing:.06em}
+.ver-drop{display:inline-block;vertical-align:-.12em;flex:none}
+.bp-name .ver-drop{vertical-align:-.05em;margin-left:4px}
 .bp-alert{margin-top:10px;font-size:13px;color:var(--cream);opacity:.92}
 .bp-alert a{color:var(--cream);text-decoration:underline}
 .bp-fol.on{background:rgba(243,234,215,.15);color:var(--cream);border:1px solid rgba(243,234,215,.6)}
@@ -333,7 +335,12 @@ a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:do
 .bp-stat{background:rgba(243,234,215,.1);border:1px solid rgba(243,234,215,.28);border-radius:9px;padding:10px 12px;color:var(--cream);min-width:0}
 .bp-stat b{display:block;font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;line-height:1.1}
 .bp-stat span{display:block;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bp-fix{margin:26px 0 6px;color:var(--cream);opacity:.85;font-size:14px;text-align:center}.bp-fix a{color:var(--cream);text-decoration:underline}
+.bp-fix{margin:34px 0 8px;padding:22px 16px;color:var(--cream);text-align:center;border-top:1px solid rgba(243,234,215,.25)}
+.bp-claim-q{font-family:'Alfa Slab One',serif;font-size:20px;margin-bottom:10px}
+.bp-claim{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--forest);border-radius:999px;padding:11px 24px;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;box-shadow:0 3px 10px rgba(20,40,30,.25)}
+.bp-claim:hover{background:#fff}
+.bp-claim-sub{margin-top:10px;font-size:14px;opacity:.85}
+.bp-fixline{margin-top:16px;font-size:13px;opacity:.75}.bp-fixline a{color:var(--cream);text-decoration:underline}
 .bp-admin{margin:28px 0 8px;padding:14px 16px;border:1px dashed rgba(243,234,215,.55);border-radius:10px;color:var(--cream);font-size:14px}
 .bp-admin-h{font-family:'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:12px;opacity:.8;margin-bottom:8px}
 .bp-al{display:block}.bp-ai{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.2);font-size:16px}
@@ -3578,7 +3585,7 @@ function loadBandEdits(tries){
   if(!sb){ if((tries || 0) < 25) setTimeout(function(){ loadBandEdits((tries || 0) + 1); }, 200); else BAND_EDITS_LOADED = true; return Promise.resolve(); }
   return Promise.resolve(sb.rpc('band_edits_all')).then(function(r){
     const map = {};
-    ((r && !r.error && r.data) || []).forEach(function(e){ if(e.act_key) map[e.act_key] = {name: e.new_name || null, hidden: !!e.hidden}; });
+    ((r && !r.error && r.data) || []).forEach(function(e){ if(e.act_key) map[e.act_key] = {name: e.new_name || null, hidden: !!e.hidden, verified: !!e.verified}; });
     try{ ArtistResolver.setEdits(map); }catch(_){}
     BAND_EDITS_V++; BAND_EDITS_LOADED = true;
     const t = parseRoute().type;
@@ -3632,12 +3639,29 @@ function bandSlug(name){
   try{ if(window.ArtistResolver && ArtistResolver.actSlug) return ArtistResolver.actSlug(name); }catch(_){}
   return venueSlug(name);
 }
+// The verified mark (Dec 11 2026, Nick's pick): a Crater Lake blue raindrop,
+// no outline, cream check.
+function verDrop(px){
+  const h = Math.round(px * 1.24);
+  return '<svg class="ver-drop" width="' + px + '" height="' + h + '" viewBox="0 0 100 124" role="img" aria-label="Verified band"><title>Verified band</title>'
+    + '<path d="M50 2C50 2 4 56 4 82a46 46 0 0 0 92 0C96 56 50 2 50 2Z" fill="#1a5fb4"/>'
+    + '<path d="M30 83 45 98 71 67" fill="none" stroke="#f3ead7" stroke-width="' + (px < 18 ? 15 : 11) + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function showVerKeys(s){
+  const out = new Set();
+  (s && s.actsV || []).forEach(function(v){ try{ out.add(ArtistResolver.actKey(v.n)); }catch(_){} });
+  // Verified by hand from the Admin box (Dec 11 2026).
+  try{ const ed = ArtistResolver.getEdits(); for(const k in ed) if(ed[k] && ed[k].verified) out.add(k); }catch(_){}
+  return out;
+}
 function bandHref(name){ return '#/band/' + encodeURIComponent(bandSlug(name)); }
 function actsHtml(show){
   var a = showActs(show);
   if(!a.length) return '';
+  var vk = showVerKeys(show);
   return '<div class="bill-acts"><span class="venue-most-k">On the bill</span>'
-    + a.map(function(n){ return '<a class="bill-act" href="' + bandHref(n) + '" title="See ' + esc(n) + '’s page">' + esc(n) + '</a>'; }).join('')
+    + a.map(function(n){ let v = false; try{ v = vk.has(ArtistResolver.actKey(n)); }catch(_){}
+        return '<a class="bill-act" href="' + bandHref(n) + '" title="See ' + esc(n) + '’s page">' + esc(n) + (v ? ' ' + verDrop(13) : '') + '</a>'; }).join('')
     + '</div>';
 }
 // Hearted bands match by act, not only by the whole title: following
@@ -3732,6 +3756,9 @@ async function renderBandRoute(slug){
     if(!ver || (!ver.img && v.img) || (!ver.web && v.web) || (!ver.g && v.g)) ver = Object.assign({}, ver || {}, v, {img: (ver && ver.img) || v.img, web: (ver && ver.web) || v.web, g: (ver && ver.g) || v.g});
   }));
   const name = ver ? ver.n : Object.keys(names).sort((a, b) => names[b] - names[a] || b.length - a.length)[0];
+  let handVer = false;
+  try{ const ed = ArtistResolver.getEdits()[ArtistResolver.actKey(name)]; handVer = !!(ed && ed.verified); }catch(_){}
+  if(!ver && handVer) ver = {n: name};
   $('#resultCount').textContent = name;
   try{ document.title = name + ' — Rain Or Shows'; }catch(_){}
 
@@ -3759,9 +3786,9 @@ async function renderBandRoute(slug){
   const head = document.createElement('div');
   head.className = 'bp';
   let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '><div class="bp-in">'
-    + '<div class="bp-kick">' + (ver ? '<span class="bp-ver" title="Verified through Ticketmaster">\u2713 Verified</span>' : '')
+    + '<div class="bp-kick">' + (ver ? '<span class="bp-ver">Verified band</span> \u00b7 ' : '')
       + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + 'On Rain Or Shows since ' + esc(bpMonthYear(first)) + '</div>'
-    + '<h2 class="bp-name">' + esc(name) + '</h2>'
+    + '<h2 class="bp-name">' + esc(name) + (ver ? ' ' + verDrop(30) : '') + '</h2>'
     + '<div class="bp-btns"><button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>'
     + '<button type="button" class="bp-b bp-fol' + (followed() ? ' on' : '') + '" data-bpfollow>' + (followed() ? 'Following' : 'Follow') + '</button>'
     + (ver && ver.web ? '<a class="bp-b bp-web" href="' + esc(ver.web) + '" target="_blank" rel="noopener">Website</a>' : '')
@@ -3849,8 +3876,11 @@ async function renderBandRoute(slug){
   const url = 'https://rainorshows.com/band/' + slug + '/';
   const mail = function(subj, body){ return 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] ' + subj + ': ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n'); };
   const fx = document.createElement('div'); fx.className = 'bp-fix';
-  fx.innerHTML = 'Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a>'
-    + ' \u00b7 Is this your band? <a href="' + esc(mail('Claim band page', 'I\u2019m in this band. My name and role:\n\nBest way to confirm it\u2019s us (website, Bandcamp or Instagram that lists this email):\n')) + '">Claim this page</a>';
+  // Claim is the big one (Nick: "make the claim this page stand out more").
+  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : '<div class="bp-claim-q">Is this your band?</div>'
+    + '<a class="bp-claim" href="' + esc(mail('Claim band page', 'I\u2019m in this band. My name and role:\n\nBest way to confirm it\u2019s us (website, Bandcamp or Instagram that lists this email):\n')) + '">' + verDrop(16) + ' Claim this page</a>'
+    + '<div class="bp-claim-sub">Get the verified mark and help keep your shows right.</div>'
+    + '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>';
   wrap.appendChild(fx);
   bandAdminPanel(wrap, slug, name, all);
 }
@@ -3879,11 +3909,12 @@ async function bandAdminPanel(wrap, slug, name, all){
     (s.actsV || []).forEach(function(v){ if(v.n) a.push(v.n); });
     a.forEach(function(n){ const k = ArtistResolver.actKey(n); if(ArtistResolver.applyEdits([n]).some(function(m){ return bandSlug(m) === slug; })) raw[k] = raw[k] || n; });
   });
-  const mine = Object.keys(edits).filter(function(k){ return k === key || raw[k] || (edits[k].name && bandSlug(edits[k].name) === slug); });
+  const mine = Object.keys(edits).filter(function(k){ return (edits[k].name || edits[k].hidden) && (k === key || raw[k] || (edits[k].name && bandSlug(edits[k].name) === slug)); });
   const box = document.createElement('div'); box.className = 'bp-admin';
   box.innerHTML = '<div class="bp-admin-h">Admin \u00b7 edit this band</div>'
     + '<label class="bp-al">Show as <input type="text" class="bp-ai" maxlength="120" value="' + esc(name) + '"></label>'
     + '<div class="bp-arow"><button type="button" class="bp-ab" data-a="name">Save name</button>'
+    + '<button type="button" class="bp-ab" data-a="ver">' + ((edits[key] && edits[key].verified) ? 'Remove verified mark' : 'Verify this band') + '</button>'
     + '<button type="button" class="bp-ab bp-ab-x" data-a="hide">Not a band \u2014 hide</button></div>'
     + '<p class="bp-anote">Type another band\u2019s name to fold this one into theirs (a sideman\u2019s name, a role like \u201copening\u201d).</p>'
     + (Object.keys(raw).length > 1 ? '<p class="bp-anote">Billed here as: ' + Object.keys(raw).map(function(k){ return esc(raw[k]); }).join(' \u00b7 ') + '</p>' : '')
@@ -3897,6 +3928,12 @@ async function bandAdminPanel(wrap, slug, name, all){
     e.preventDefault();
     const u = b.getAttribute('data-undo');
     if(u){ if(await bandEditSave(u, '', false)) renderBandRoute(slug); return; }
+    if(b.getAttribute('data-a') === 'ver'){
+      const on = !(edits[key] && edits[key].verified);
+      const r = await window.__plAuth.rpc('set_band_verified', { p_key: key, p_on: on });
+      if(r && r.error){ alert('Couldn\u2019t save: ' + r.error.message); return; }
+      await loadBandEdits(); renderBandRoute(slug); return;
+    }
     if(b.getAttribute('data-a') === 'hide'){
       if(!confirm('Hide \u201c' + name + '\u201d everywhere? It loses its page and its On the bill chip.')) return;
       if(await bandEditSave(key, '', true)) location.hash = '#/';

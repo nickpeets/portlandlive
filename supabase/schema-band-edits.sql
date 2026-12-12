@@ -61,3 +61,52 @@ insert into public.band_edits (act_key, new_name, hidden) values
 on conflict (act_key) do update set new_name = excluded.new_name, hidden = excluded.hidden, updated_at = now();
 
 select * from public.band_edits_all();
+
+-- ===== Part 2 (Dec 11 2026): verified by hand =====
+-- Nick: "you can verify me". A moderator marks a band verified after it
+-- claims its page (or is Nick's own); the band page and its On the bill chip
+-- get the Crater Lake raindrop. Ticketmaster-verified acts get it already.
+alter table public.band_edits add column if not exists verified boolean not null default false;
+
+create or replace function public.set_band_edit(p_key text, p_name text, p_hidden boolean)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_moderator() then raise exception 'not a moderator' using errcode = 'insufficient_privilege'; end if;
+  p_key := btrim(coalesce(p_key, ''));
+  if p_key = '' then raise exception 'no act key'; end if;
+  p_name := nullif(btrim(coalesce(p_name, '')), '');
+  insert into public.band_edits (act_key, new_name, hidden, set_by, updated_at)
+  values (p_key, p_name, coalesce(p_hidden, false), auth.uid(), now())
+  on conflict (act_key) do update
+    set new_name = excluded.new_name, hidden = excluded.hidden, set_by = excluded.set_by, updated_at = now();
+  delete from public.band_edits where act_key = p_key and new_name is null and not hidden and not verified;
+end; $$;
+
+create or replace function public.set_band_verified(p_key text, p_on boolean)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_moderator() then raise exception 'not a moderator' using errcode = 'insufficient_privilege'; end if;
+  p_key := btrim(coalesce(p_key, ''));
+  if p_key = '' then raise exception 'no act key'; end if;
+  insert into public.band_edits (act_key, verified, set_by, updated_at)
+  values (p_key, coalesce(p_on, false), auth.uid(), now())
+  on conflict (act_key) do update set verified = excluded.verified, set_by = excluded.set_by, updated_at = now();
+  delete from public.band_edits where act_key = p_key and new_name is null and not hidden and not verified;
+end; $$;
+revoke all on function public.set_band_verified(text, boolean) from public;
+grant execute on function public.set_band_verified(text, boolean) to authenticated;
+
+drop function if exists public.band_edits_all();
+create function public.band_edits_all()
+returns table (act_key text, new_name text, hidden boolean, verified boolean)
+language sql security definer set search_path = public stable as $$
+  select e.act_key, e.new_name, e.hidden, e.verified from public.band_edits e;
+$$;
+revoke all on function public.band_edits_all() from public;
+grant execute on function public.band_edits_all() to anon, authenticated;
+
+-- Nick Peets, verified by Nick (Dec 11 2026).
+insert into public.band_edits (act_key, verified) values ('nick peets', true)
+on conflict (act_key) do update set verified = true, updated_at = now();
+
+select * from public.band_edits_all();
