@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### c0075fa5 — "Accompanied by" splits acts; + split edits; round raindrop
+
+**2026-12-11.** Nick: "there are 3 bands here" (Anna Tivel, Willy Vlautin & Wonderly Accompanied by 45th Parallel String Quartet). Resolver splits on "accompanied by"/"backed by"; band edits accept "A + B" to split one billed name (Willy Vlautin + Wonderly, Black Belt Eagle Scout + Nick Jaina, SQL Part 3 run). Nick: "fix the raindrop so it's round at the bottom" -- the drop overflowed its 124-unit frame; reshaped to fit.
+
 ### e6e06606 — Verified mark: Crater Lake raindrop, hand verification, Claim button
 
 **2026-12-11.** Nick picked the badge: a deep Crater Lake blue (#1a5fb4) raindrop, no outline, cream check ("maybe craterlake blue"), after rejecting textured watercolor for the logo's clean lines. Shown beside verified band names and in On the bill chips. Moderators verify by hand from the Admin box (band_edits.verified, set_band_verified; SQL Part 2 run in the SQL Editor). Nick Peets verified ("you can verify me"). Claim this page is now a big button at the bottom of unverified band pages.
