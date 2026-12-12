@@ -5062,7 +5062,7 @@ async function renderThreadRoute(handle){
   page.innerHTML = '<div class="dm-head"><a class="dm-back" href="#/messages" aria-label="Back to messages">&#8592;</a>'
     + avImg(p.id, p.display_name, 'av-sm') + '<a class="dm-head-name" href="#/u/' + encodeURIComponent(p.handle) + '">' + esc(p.display_name || p.handle) + ' <span class="dm-handle">@' + esc(p.handle) + '</span></a></div>'
     + '<div class="dm-msgs" id="dmMsgs"><div class="empty">Loading\u2026</div></div>'
-    + '<form class="dm-compose" id="dmCompose"><textarea id="dmBody" rows="2" maxlength="2000" placeholder="Write a message\u2026"></textarea><button type="submit" class="tx-send">Send</button></form>';
+    + '<form class="dm-compose" id="dmCompose"><textarea id="dmBody" rows="1" maxlength="2000" placeholder="Message ' + esc((p.display_name || p.handle).split(' ')[0]) + '\u2026"></textarea><button type="submit" class="tx-send" aria-label="Send">Send</button></form>';
   wrap.appendChild(page);
   // Block from inside the conversation (Sep 22 2026).
   blockMenu(page.querySelector('.dm-head'), p, function(){ location.hash = '#/messages'; });
@@ -8506,25 +8506,22 @@ function inboxRenderList(){
   // requests). They now sit in their own "Waiting on you" section at the
   // top, and a follow request has Allow / Decline right on its row.
   const waits = function(x){ return x.i.kind === 'followreq' || x.i.kind === 'report'; };
-  let ordered = shown, secWait = '', secRest = '';
+  let ordered = shown, secWait = '';
   if(which === 'notif' && shown.some(waits)){
     ordered = shown.filter(waits).concat(shown.filter(function(x){ return !waits(x); }));
-    secWait = '<div class="inbox-sec">Waiting on you <span class="inbox-sec-note">\u2014 Clear leaves these until you answer</span></div>';
-    secRest = shown.some(function(x){ return !waits(x); }) ? '<div class="inbox-sec">Everything else</div>' : '';
+    secWait = '<div class="inbox-sec">Waiting on you</div>';
   }
-  let restStarted = false;
+  // The rest fall under Today / This week / Earlier (Dec 11 2026).
+  let lastGroup = '';
   list.innerHTML = head + ordered.map(function(x, n){
     const i = x.i, idx = x.idx;
     let sec = '';
     if(secWait && n === 0) sec = secWait;
-    if(secRest && !restStarted && !waits(x)){ sec += secRest; restStarted = true; }
+    if(which === 'notif' && !waits(x)){ const g = inboxGroupOf(i.at); if(g !== lastGroup){ sec += '<div class="inbox-sec">' + g + '</div>'; lastGroup = g; } }
     if(i.kind === 'followreq'){
       return sec + '<div class="inbox-item-wrap inbox-fr">'
-        + '<button type="button" class="inbox-item' + (i.unread ? ' is-unread' : '') + '" data-inbox-open="' + idx + '">'
-        +   '<span class="inbox-item-top">' + avImg(i.otherId, i.who) + '<span class="inbox-item-who">' + esc(i.who) + '</span>'
-        +   (i.unread ? '<span class="inbox-item-dot" aria-label="unread"></span>' : '') + '</span>'
-        +   '<span class="inbox-item-show">' + esc(i.kindLabel || '') + '</span>'
-        +   '<span class="inbox-item-snip">' + esc(i.snippet || '') + '</span>'
+        + '<button type="button" class="inbox-item ib-row' + (i.unread ? ' is-unread' : '') + '" data-inbox-open="' + idx + '">'
+        +   inboxAvHtml(i) + inboxBodyHtml(i)
         + '</button>'
         + '<span class="inbox-fr-acts">'
         +   '<button type="button" class="mod-dismiss" data-fr-act="approve" data-fr-idx="' + idx + '">Allow</button>'
@@ -8535,6 +8532,44 @@ function inboxRenderList(){
   }).join('')
   + (pool.length > shown.length ? '<button type="button" class="inbox-more" data-inbox-more>See previous ' + (which === 'mail' ? 'messages' : 'notifications') + '</button>' : '');
 }
+// Notification / message rows (Dec 11 2026 skin lift, Nick: "pretty bare
+// bones"): picture with a small icon for what happened, who + what in one
+// line, the snippet, then how long ago.
+const IB_KIND = { dm:['msg','✉'], show:['go','✓'], ticket:['tix','★'], follow:['fol','+'], followreq:['fol','+'],
+  photolike:['heart','♥'], commentlike:['heart','♥'], mention:['at','@'], bandnew:['band','♪'], didyou:['photo','?'], report:['rep','!'] };
+function inboxAgo(at){
+  if(!at) return '';
+  const t = new Date(at).getTime(); if(!t) return '';
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if(m < 1) return 'now';
+  if(m < 60) return m + 'm';
+  const h = Math.round(m / 60); if(h < 24) return h + 'h';
+  const d = Math.round(h / 24); if(d < 7) return new Date(t).toLocaleDateString('en-US',{weekday:'short'});
+  return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+}
+function inboxGroupOf(at){
+  const t = at ? new Date(at).getTime() : 0;
+  if(!t) return 'Earlier';
+  const now = new Date(), d = new Date(t);
+  if(d.toDateString() === now.toDateString()) return 'Today';
+  if(Date.now() - t < 7 * 864e5) return 'This week';
+  return 'Earlier';
+}
+function inboxAvHtml(i){
+  const k = IB_KIND[i.kind] || ['msg','•'];
+  const pic = i.kind === 'report' ? '<span class="av inbox-report-flag" aria-hidden="true">!</span>' : avImg(i.otherId, i.who);
+  return '<span class="ib-avw">' + pic + (i.kind === 'report' ? '' : '<span class="ib-kind ib-k-' + k[0] + '" aria-hidden="true">' + k[1] + '</span>') + '</span>';
+}
+function inboxBodyHtml(i){
+  const ago = inboxAgo(i.at);
+  return '<span class="ib-tx">'
+    + '<span class="ib-line"><b class="inbox-item-who">' + esc(i.who || '') + '</b>'
+    +   (i.kindLabel ? ' <span class="inbox-item-show">' + esc(i.kindLabel) + '</span>' : '') + '</span>'
+    + (i.snippet ? '<span class="inbox-item-snip">' + esc(i.snippet) + '</span>' : '')
+    + (ago ? '<span class="ib-when">' + esc(ago) + '</span>' : '')
+    + '</span>'
+    + (i.unread ? '<span class="inbox-item-dot" aria-label="unread"></span>' : '');
+}
 function inboxRowHtml(i, idx){
   {
     // A conversation row carries an x to delete it (Sep 17 2026), beside
@@ -8542,16 +8577,8 @@ function inboxRowHtml(i, idx){
     const del = i.kind === 'dm'
       ? '<button type="button" class="inbox-item-del" data-inbox-del-thread="' + idx + '" title="Delete conversation" aria-label="Delete conversation with ' + esc(i.who) + '">&times;</button>'
       : '';
-    return (del ? '<div class="inbox-item-wrap">' : '') + '<button type="button" class="inbox-item' + (i.kind === 'report' ? ' inbox-item-report' : '') + (i.unread ? ' is-unread' : '') + '" data-inbox-open="'+idx+'">'
-      + '<span class="inbox-item-top">'
-        + (i.kind === 'report'
-            ? '<span class="av inbox-report-flag" aria-hidden="true">!</span>'
-            : avImg(i.otherId, i.who))
-        + '<span class="inbox-item-who">' + esc(i.who) + '</span>'
-        + (i.unread ? '<span class="inbox-item-dot" aria-label="unread"></span>' : '')
-      + '</span>'
-      + '<span class="inbox-item-show">' + esc(i.kindLabel || '') + '</span>'
-      + '<span class="inbox-item-snip">' + esc(i.snippet || '') + '</span>'
+    return (del ? '<div class="inbox-item-wrap">' : '') + '<button type="button" class="inbox-item ib-row' + (i.kind === 'report' ? ' inbox-item-report' : '') + (i.unread ? ' is-unread' : '') + '" data-inbox-open="'+idx+'">'
+      + inboxAvHtml(i) + inboxBodyHtml(i)
       + '</button>' + (del ? del + '</div>' : '');
   }
 }
@@ -8917,6 +8944,8 @@ function inboxWire(){
       if(typeof window.quickMenuClose === 'function') window.quickMenuClose();
       if(!wasOpen){
         INBOX.open = which; list.hidden = false; btn.setAttribute('aria-expanded', 'true');
+        // Phones: the panel is pinned full-width just under the button (Dec 11 2026).
+        try{ list.style.top = (window.innerWidth <= 600) ? Math.round(btn.getBoundingClientRect().bottom + 8) + 'px' : ''; }catch(_){}
         INBOX.shown[which] = INBOX_PAGE;
         inboxRenderList(); inboxLoad();
       }
@@ -12737,6 +12766,84 @@ a.fest-artist:hover{text-decoration:underline}
    outrank each panel's own position:absolute rule above. */
 @media(max-width:600px){
   .header-utility .inbox-list,.header-utility .quick-menu-list,.quick-menu .quick-menu-list{position:fixed !important;left:8px !important;right:8px !important;top:calc(var(--mast-h, 60px) + 8px) !important;width:auto !important;min-width:0 !important;max-width:none !important;max-height:calc(100vh - var(--mast-h, 60px) - 24px) !important;max-height:calc(100dvh - var(--mast-h, 60px) - 24px) !important}
+}
+</style>
+<style>
+/* ===== Inbox + messages skin lift (Dec 11 2026, Nick: "pretty bare bones") ===== */
+.inbox-list{width:360px;max-width:calc(100vw - 20px);padding:0;gap:0;border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.3);max-height:70vh}
+.inbox-head{background:var(--forest);padding:13px 14px 11px 16px;margin:0;border-bottom:0;position:sticky;top:0;z-index:2}
+.inbox-title{font-family:'Alfa Slab One',serif;font-weight:400;font-size:18px;letter-spacing:.01em;text-transform:none;color:var(--cream);opacity:1}
+.inbox-tabs{background:rgba(0,0,0,.18);border-radius:999px;padding:3px;gap:2px}
+.inbox-tab{color:#dfe8e2;opacity:1;font-size:11.5px;letter-spacing:.08em;padding:4px 11px}
+.inbox-tab.on{background:var(--cream);color:var(--forest);font-weight:600}
+.inbox-clear{margin-left:0;color:#dfe8e2;opacity:.75}
+.inbox-sec{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;color:#7c6a55;padding:12px 16px 4px}
+.inbox-sec::after{content:'';flex:1;height:1px;background:rgba(124,106,85,.25)}
+.inbox-state{padding:22px 16px;text-align:center;font-size:13.5px}
+.ib-row{display:flex;align-items:flex-start;gap:12px;padding:10px 16px;border-radius:0;position:relative}
+.ib-row:hover{background:rgba(61,87,74,.08)}
+.ib-row.is-unread{background:rgba(181,86,43,.07)}
+.ib-row.is-unread::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--rust)}
+.ib-avw{position:relative;flex:0 0 40px;width:40px;height:40px}
+.ib-avw .av{width:40px;height:40px;font-size:14px}
+.ib-kind{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;border:2px solid var(--cream);display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1;color:#fff;background:#7c6a55}
+.ib-k-heart{background:var(--rust)}.ib-k-go,.ib-k-tix{background:var(--forest)}.ib-k-fol,.ib-k-band{background:#1a5fb4}.ib-k-photo{background:#c08a2b}.ib-k-at{background:var(--rust-deep)}
+.ib-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.ib-line{font-family:'Bitter',Georgia,serif;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.ib-line .inbox-item-who{font-family:'Bitter',Georgia,serif;font-weight:600;font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.ib-line .inbox-item-show{display:inline;font-family:'Oswald',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--forest);background:rgba(61,87,74,.1);border-radius:6px;padding:2px 6px;margin-left:4px;vertical-align:1px}
+.ib-tx .inbox-item-snip{font-size:13px;opacity:.8;margin-top:3px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ib-when{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.05em;color:#8a7864;margin-top:4px}
+.ib-row .inbox-item-dot{margin:6px 0 0 4px}
+.inbox-fr{align-items:stretch}
+.inbox-fr-acts{justify-content:flex-start;padding:0 16px 12px 68px;background:rgba(181,86,43,.07)}
+.inbox-item-wrap .ib-row{padding-right:6px}
+.inbox-item-del{align-self:center;margin-right:8px}
+.inbox-more,.inbox-all{text-align:center;padding:12px;margin:0;font-size:12px;letter-spacing:.1em}
+/* thread opened inside the panel */
+.inbox-thread-head{background:var(--forest);padding:11px 12px;margin:0;border-bottom:0}
+.inbox-back{color:var(--cream)}
+.inbox-back:hover{background:rgba(255,255,255,.12)}
+.inbox-thread-who{color:var(--cream);font-family:'Bitter',Georgia,serif;font-size:15px;letter-spacing:0;text-transform:none}
+.inbox-thread-head .av{width:32px;height:32px}
+.inbox-thread-about{padding:8px 14px 0}
+.inbox-msgs{padding:10px 12px;gap:6px;max-height:42vh}
+.inbox-msg-body{font-size:13.5px;line-height:1.4;background:#fff;border-radius:16px 16px 16px 5px;padding:7px 12px;box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.inbox-msg-mine .inbox-msg-body{background:var(--rust);color:var(--cream);border-radius:16px 16px 5px 16px;box-shadow:none}
+.inbox-reply{padding:10px 12px;border-top:1px solid rgba(124,106,85,.2);gap:8px}
+.inbox-reply input{padding:9px 14px;font-size:13.5px}
+.inbox-reply button{background:var(--rust);padding:8px 16px}
+/* #/messages list */
+.dm-card{padding:0;overflow:hidden;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.dm-card-head{margin:0;padding:14px 18px;background:var(--forest);color:var(--cream);opacity:1;font-family:'Alfa Slab One',serif;font-weight:400;font-size:20px;letter-spacing:.01em;text-transform:none}
+.dm-list{gap:0;padding:4px 0}
+.dm-row{border-radius:0;padding:12px 18px;gap:12px;position:relative}
+.dm-row + .dm-row{border-top:1px solid rgba(124,106,85,.14)}
+.dm-row:hover{background:rgba(61,87,74,.08)}
+.dm-row .av-sm{width:44px;height:44px;flex:0 0 44px;font-size:15px;color:var(--cream)}
+.dm-unread{background:rgba(181,86,43,.07)}
+.dm-unread::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--rust)}
+.dm-unread .dm-who::before{display:none}
+.dm-unread .dm-when{color:var(--rust);opacity:1;font-weight:600}
+/* one thread, #/messages/<handle> */
+.dm-thread{border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.dm-head{background:var(--forest);color:var(--cream);border-bottom:0;padding:12px 14px}
+.dm-back{color:var(--cream);opacity:.85}
+.dm-head-name{color:var(--cream)}
+.dm-head .dm-handle{color:var(--cream);opacity:.7}
+.dm-head .av-sm{color:var(--cream)}
+.dm-head .blk-more{color:var(--cream);border-color:rgba(243,234,215,.4)}
+.dm-msgs{background:#f7f1e3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24'%3E%3Cpath d='M0 12q15-8 30 0t30 0' fill='none' stroke='%23e6dcc6' stroke-width='1.2'/%3E%3C/svg%3E");min-height:300px;padding:16px 14px 10px}
+.dm-msg{border-radius:16px 16px 16px 5px;box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.dm-msg.dm-mine{border-radius:16px 16px 5px 16px}
+.dm-time{font-size:10.5px;letter-spacing:.04em}
+.dm-day{opacity:1;color:#8a7864;background:var(--cream);padding:3px 10px;border-radius:999px;font-size:10.5px;letter-spacing:.14em;margin:8px 0 4px}
+.dm-seen{opacity:1;color:#9a8975;font-size:10.5px}
+.dm-compose{align-items:center;background:var(--cream);border-top:1px solid rgba(124,106,85,.2);padding:10px 12px}
+.dm-thread .dm-compose textarea{border-radius:22px;border:1px solid rgba(124,106,85,.3);background:#fff;color:#2b2b2b;padding:10px 16px;min-height:44px;max-height:140px;font-size:16px;-webkit-text-fill-color:#2b2b2b}
+.dm-compose .tx-send{margin-left:0;width:44px;height:44px;padding:0;border-radius:50%;flex:0 0 44px;font-size:0;color:transparent;background:var(--rust) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 20 21 12 3 4v6l12 2-12 2z' fill='%23f3ead7'/%3E%3C/svg%3E") center/18px no-repeat}
+@media (max-width:600px){
+  .inbox-list{position:fixed;top:110px;left:10px;right:10px;width:auto;max-width:none;max-height:calc(100vh - 130px)}
 }
 </style>
 <!-- WHO'S IN? share sheet (ported from /plan/) -->
