@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 3d6d08fd — TONIGHT posts skip fight nights and DJ dance parties
+
+**2026-12-12.** Nick: "Rumble at the Roseland is not a live music event" -- it went out as today's Instagram TONIGHT post (Roseland is a top-tier room and the event had no buzz score). Tomorrow's queued IG pick, Church of Hive, is a goth DJ dance party, and Dec 18's, TWIRL, a DJ disco night. SKIP in tonight_post.py now covers fight nights (rumble at the, boxing, MMA, fight night, Muay Thai, kickboxing, wrestling, jiu-jitsu, roller derby) and DJ/dance nights (Church of Hive, darkwave dance, goth night, throwbacks party, EDM, HOTWAX, TWIRL). Still listed on the site. New IG picks: Dec 13 Josie Edwards (Holocene), Dec 18 Taylor Fest (Hawthorne Theatre).
+
 ### e8925a276 — Strum PDX web-reader snapshot while Cloudflare walls the runner
 
 Dec 12 2026 (daily auto-repair, Saturday). Health: Strum PDX zero for a third night (since Dec 10; 4 held, drops Dec 18). Yesterday's move to the TLS tier didn't clear it: both handshakes, the windowed browser and the retry round all got Cloudflare's managed "Just a moment..." check (og/health capture). No feed or ticketing door on the site (WordPress + WPBakery table, no iCal/JSON, no ticketer). Sources can now name a "snapshot" (snapshots/<slug>.html, the venue's own listing as the web reader saw it, stamped with its fetch date), read through the source's own parser only when every live tier is walled and only while at most 3 days old; feed health shows a note like The Goodfoot's. Strum's snapshot is the Dec 11 shows table (Dec 12, Dec 18 Blast-O-Matics — new, Jan 2, Jan 30, Apr 10); future repair runs refresh it while the wall stays up. Test strum_snapshot. Left alone: Vino Veritas dark 28 days (may_be_empty, unchanged); The Goodfoot snapshot from Dec 11 (1 day old). Not Monday: no spot audit.
