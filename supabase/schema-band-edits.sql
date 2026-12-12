@@ -1,0 +1,63 @@
+-- Band edits, set from a band page by a moderator (Dec 11 2026).
+--
+-- Nick: "we need to be more selective in naming band pages and I need a way
+-- to edit as administrator". Band pages come from show titles (the resolver in
+-- sampler/artist-resolver.js); this table corrects what it gets wrong:
+--   new_name  -- show the act under this name. A name another act already
+--                uses merges the two ("Steve Wilkinson & Grant Cumpston" ->
+--                "Steve Wilkinson").
+--   hidden    -- not a band: no page, no "On the bill" chip, no alerts.
+-- Keyed by the act key (actKey(): lower case, no leading "The", no "& The ..."
+-- tail, punctuation as spaces). The site reads these on load and the nightly
+-- build applies them to the act keys behind follows and new-show alerts.
+--
+-- Run once, in full, in the Supabase SQL Editor.
+
+create table if not exists public.band_edits (
+  act_key text primary key,
+  new_name text,
+  hidden boolean not null default false,
+  set_by uuid references auth.users (id) on delete set null,
+  updated_at timestamptz not null default now(),
+  constraint band_edits_key_length check (char_length(act_key) between 1 and 200),
+  constraint band_edits_name_length check (new_name is null or char_length(new_name) between 1 and 120)
+);
+alter table public.band_edits enable row level security;
+revoke all on public.band_edits from anon, authenticated;
+
+-- Set an edit; a blank name and hidden = false clears it. Moderators only.
+create or replace function public.set_band_edit(p_key text, p_name text, p_hidden boolean)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_moderator() then raise exception 'not a moderator' using errcode = 'insufficient_privilege'; end if;
+  p_key := btrim(coalesce(p_key, ''));
+  if p_key = '' then raise exception 'no act key'; end if;
+  p_name := nullif(btrim(coalesce(p_name, '')), '');
+  if p_name is null and not coalesce(p_hidden, false) then
+    delete from public.band_edits where act_key = p_key;
+    return;
+  end if;
+  insert into public.band_edits (act_key, new_name, hidden, set_by, updated_at)
+  values (p_key, p_name, coalesce(p_hidden, false), auth.uid(), now())
+  on conflict (act_key) do update
+    set new_name = excluded.new_name, hidden = excluded.hidden, set_by = excluded.set_by, updated_at = now();
+end; $$;
+revoke all on function public.set_band_edit(text, text, boolean) from public;
+grant execute on function public.set_band_edit(text, text, boolean) to authenticated;
+
+-- Everyone reads them: the site on load, the build nightly.
+create or replace function public.band_edits_all()
+returns table (act_key text, new_name text, hidden boolean)
+language sql security definer set search_path = public stable as $$
+  select e.act_key, e.new_name, e.hidden from public.band_edits e;
+$$;
+revoke all on function public.band_edits_all() from public;
+grant execute on function public.band_edits_all() to anon, authenticated;
+
+-- First two, from Nick (Dec 11 2026).
+insert into public.band_edits (act_key, new_name, hidden) values
+  ('nick peets opening', 'Nick Peets', false),                      -- old address -> Nick Peets
+  ('steve wilkinson grant cumpston', 'Steve Wilkinson', false)      -- Grant is a sideman
+on conflict (act_key) do update set new_name = excluded.new_name, hidden = excluded.hidden, updated_at = now();
+
+select * from public.band_edits_all();

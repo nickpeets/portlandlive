@@ -77,6 +77,10 @@ var TAILS = [
   /\s+(?:vocal\s+)?(?:jazz|blues|bluegrass|old[- ]time|funk|soul)?\s*jam\b.*$/i,  // "Ron Steen Vocal Jazz Jam"
   /\s+listening party\b.*$/i,
   /\s+record release\b.*$/i, /\s+album release\b.*$/i,
+  // A role on the bill isn't part of the name (Dec 11 2026, Nick: "Nick
+  // Peets opening" -- "it's just Nick Peets").
+  /\s+(?:is\s+)?(?:opening|opener|opens|to open|supporting|support set|headlining|headliner)\b(?!\s+(?:night|day|weekend|reception|party|celebration|kickoff))(?!-).*$/i,
+  /\s+(?:ep|lp|cd|single|vinyl|tape|cassette)\s+release\b.*$/i,
   /\s+happy[- ]hour\b.*$/i, /\s+residency\b.*$/i,
   /\s+[-\u2013\u2014]\s*showcase\b.*$/i,
   /[’']s$/i,                                                    // "JOHN SCOFIELD'S"
@@ -293,7 +297,7 @@ function billActs(rawTitle, venue){
     if (!k || seen[k]) continue;
     seen[k] = 1; out.push(p);
   }
-  return out;
+  return applyEdits(out);
 }
 // actKey(name) -> the identity of an act: case, accents, a leading "The" and
 // a backing-band tail ("& The Starlettes", "and his Orchestra", "& Friends")
@@ -308,9 +312,62 @@ function actKey(name){
 }
 function actSlug(name){ return actKey(name).replace(/\s+/g, '-'); }
 
+// ---- Moderator edits (Dec 11 2026, Nick: "a way to edit as administrator") --
+// {actKey: {name: "Shown as", hidden: true}} from Supabase band_edits.
+// A rename to a name another act already uses merges the two. Applied inside
+// billActs, so band pages, follows, alerts and the build all agree.
+var EDITS = {}, LEARNED = [];
+// Every edit teaches (Dec 11 2026, Nick: "each edit I make or point out
+// should give your naming logic more info"). A rename that only trims the
+// end of a name ("Steve Wilkinson & Grant Cumpston" -> "Steve Wilkinson",
+// "X opening" -> "X") marks what was trimmed -- a sideman, a role -- and it
+// is trimmed from every other bill too ("Jodi Stevens & Grant Cumpston").
+function setEdits(map){
+  EDITS = map || {}; LEARNED = [];
+  var have = {};
+  for (var k in EDITS) {
+    var e = EDITS[k]; if (!e || e.hidden || !e.name) continue;
+    var nk = actKey(e.name);
+    if (!nk || k === nk || k.indexOf(nk + ' ') !== 0) continue;
+    var tail = k.slice(nk.length).trim();
+    if (!tail || have[tail]) continue;
+    have[tail] = 1;
+    LEARNED.push({tail: tail, re: new RegExp('[\\s,+&/-]*(?:(?:and|with|w/|feat\\.?)\\s+)?' + tail.split(' ').join('[^0-9a-z]+') + '[\\s!.]*$', 'i')});
+  }
+}
+function getEdits(){ return EDITS; }
+function learnedTrim(n){
+  var k = actKey(n);
+  for (var j = 0; j < LEARNED.length; j++) {
+    var t = LEARNED[j].tail;
+    if (k.length > t.length + 1 && k.slice(-t.length - 1) === ' ' + t) {
+      var m = n.replace(LEARNED[j].re, '');
+      if (m && m !== n && actKey(m)) return m;
+    }
+  }
+  return n;
+}
+function applyEdits(names){
+  var out = [], seen = {};
+  for (var i = 0; i < (names || []).length; i++) {
+    var n = names[i], k = actKey(n), hops = 0, gone = false;
+    if (!EDITS[k]) { n = learnedTrim(n); k = actKey(n); }
+    while (EDITS[k] && hops++ < 5) {
+      var e = EDITS[k];
+      if (e.hidden) { gone = true; break; }
+      if (!e.name || actKey(e.name) === k) { if (e.name) n = e.name; break; }
+      n = e.name; k = actKey(n);
+    }
+    if (gone || !k || seen[k]) continue;
+    seen[k] = 1; out.push(n);
+  }
+  return out;
+}
+
 var __api = {deriveArtist:deriveArtist, buildLinks:buildLinks,
              youtubeEmbedUrl:youtubeEmbedUrl, sampleFor:sampleFor,
-             billActs:billActs, actKey:actKey, actSlug:actSlug, isBandName:isBandName};
+             billActs:billActs, actKey:actKey, actSlug:actSlug, isBandName:isBandName,
+             setEdits:setEdits, getEdits:getEdits, applyEdits:applyEdits};
 if (typeof module!=='undefined' && module.exports){
   module.exports = __api;                 // Node / future bundler import
 } else if (typeof window!=='undefined'){

@@ -3162,12 +3162,42 @@ def write_story_pages(rpc=None):
 # alerts people who follow an act when one of its shows is first seen. A
 # title that changes spelling keeps its date: the (date, venue, act) is what
 # counts, not the slug.
+_BAND_EDITS = None
+
+
+def fetch_band_edits():
+    """actKey -> {name, hidden} set by a moderator on a band page
+    (band_edits_all RPC, supabase/schema-band-edits.sql). Read once per build;
+    a failure is a WARN and the resolver runs uncorrected."""
+    global _BAND_EDITS
+    if _BAND_EDITS is not None:
+        return _BAND_EDITS
+    _BAND_EDITS = {}
+    url, key = _supabase_public_config()
+    if not url or not key:
+        return _BAND_EDITS
+    try:
+        import urllib.request
+        req = urllib.request.Request(f"{url}/rest/v1/rpc/band_edits_all", data=b"{}", method="POST",
+                                     headers={"apikey": key, "Authorization": "Bearer " + key,
+                                              "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            for e in json.load(r) or []:
+                if e.get("act_key"):
+                    _BAND_EDITS[e["act_key"]] = {"name": e.get("new_name"), "hidden": bool(e.get("hidden"))}
+        print(f"  band edits: {len(_BAND_EDITS)}")
+    except Exception as e:
+        print(f"  WARN: band edits: fetch failed: {type(e).__name__}: {e}; skipping")
+    return _BAND_EDITS
+
+
 def _bill_keys(pairs):
     import subprocess
     if not pairs:
         return []
     r = subprocess.run(["node", os.path.join(HERE, "sampler", "bill-keys.js")],
-                       input=json.dumps(pairs), capture_output=True, text=True, timeout=120)
+                       input=json.dumps({"rows": pairs, "edits": fetch_band_edits()}),
+                       capture_output=True, text=True, timeout=120)
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip()[:200])
     return json.loads(r.stdout)
@@ -3184,8 +3214,9 @@ def stamp_acts_first_seen(shows, prev_path):
         prev_day = (old.get("generated") or today)[:10]
     except Exception:
         pass
-    # Old rows without "ak" (the first run) get theirs computed the same way.
-    need = [r for r in prev if "ak" not in r]
+    # Yesterday's rows are re-keyed with today's resolver and band edits, so
+    # a rename or a resolver fix never reads as a newly announced show.
+    need = prev
     for r, b in zip(need, _bill_keys([[r.get("title") or "", r.get("venue") or ""] for r in need])):
         r["ak"] = b["k"]
     seen = {}

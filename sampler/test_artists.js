@@ -17,6 +17,11 @@ for (const [title, venue, want] of bills) {
   if (JSON.stringify(got) !== JSON.stringify(want)) { billBad++; console.log(`  FAIL bill ${JSON.stringify(title)} -> ${JSON.stringify(got)} (want ${JSON.stringify(want)})`); }
 }
 if (R.actSlug('Heather Christie & The Starlettes') !== 'heather-christie' || R.actSlug('The Last Argonauts') !== 'last-argonauts') { billBad++; console.log('  FAIL actSlug'); }
+// Moderator edits teach (Dec 11 2026): a trimmed sideman is trimmed elsewhere.
+R.setEdits({'steve wilkinson grant cumpston': {name: 'Steve Wilkinson'}});
+if (JSON.stringify(R.billActs('Jodi Stevens & Grant Cumpston', '')) !== '["Jodi Stevens"]') { billBad++; console.log('  FAIL learned trim'); }
+if (JSON.stringify(R.billActs('Steve Wilkinson & Grant Cumpston', '')) !== '["Steve Wilkinson"]') { billBad++; console.log('  FAIL edit rename'); }
+R.setEdits({});
 console.log(billBad ? `${billBad} BILL FAILURE(S) of ${bills.length}` : `BILLS ALL PASS (${bills.length})`);
 bad += billBad;
 process.exit(bad ? 1 : 0);

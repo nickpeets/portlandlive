@@ -333,6 +333,15 @@ a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:do
 .bp-stat{background:rgba(243,234,215,.1);border:1px solid rgba(243,234,215,.28);border-radius:9px;padding:10px 12px;color:var(--cream);min-width:0}
 .bp-stat b{display:block;font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;line-height:1.1}
 .bp-stat span{display:block;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-fix{margin:26px 0 6px;color:var(--cream);opacity:.85;font-size:14px;text-align:center}.bp-fix a{color:var(--cream);text-decoration:underline}
+.bp-admin{margin:28px 0 8px;padding:14px 16px;border:1px dashed rgba(243,234,215,.55);border-radius:10px;color:var(--cream);font-size:14px}
+.bp-admin-h{font-family:'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:12px;opacity:.8;margin-bottom:8px}
+.bp-al{display:block}.bp-ai{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.2);font-size:16px}
+.bp-arow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.bp-ab{background:var(--cream);color:#2f5a4a;border:0;border-radius:999px;padding:7px 14px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.bp-ab-x{background:#b5562b;color:var(--cream)}.bp-ab-s{padding:4px 10px;font-size:11px}
+.bp-anote{margin:6px 0 0;opacity:.75;font-size:13px}
+.bp-aed{margin-top:10px;display:grid;gap:6px}.bp-aer{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .bp-sec{margin:24px 0 10px;font-family:'Alfa Slab One',serif;font-weight:400;font-size:20px;color:var(--cream)}
 .bp-sec small{font-family:'Oswald',sans-serif;font-size:13px;opacity:.8;margin-left:6px}
 .bp-rooms{display:flex;flex-direction:column;gap:7px;max-width:560px}
@@ -2805,6 +2814,7 @@ async function load(){
     if(typeof revealFestivalsPill === 'function') revealFestivalsPill();
     state.shows.forEach(s => { s._slug = makeSlug(s); }); // permanent per-show page identity
     classifyAll(); // tag each show with s.contentType
+    loadBandEdits();         // moderator band renames/merges/hides
     applyPosterOverrides();  // moderator-set posters, live (the build bakes them in nightly too)
     loadPicksData();         // Picks: moderator pins + heart counts
     applyShowKinds();        // Music / Comedy / Not music, set on show pages
@@ -3558,9 +3568,26 @@ async function loadFestivalsFull(){
 // (ArtistResolver.billActs, sampler/artist-resolver.js); an act's identity is
 // actSlug ("Heather Christie & The Starlettes" and "Heather Christie" are one
 // page). Band posts, claiming and superfans come later.
+// ===== BAND EDITS (Dec 11 2026, Nick: "a way to edit as administrator") =====
+// band_edits_all (supabase/schema-band-edits.sql) on load: actKey -> {name,
+// hidden}. The resolver applies them inside billActs; BAND_EDITS_V bumps the
+// per-show act cache so a fresh edit shows at once.
+let BAND_EDITS_V = 0, BAND_EDITS_LOADED = false;
+function loadBandEdits(tries){
+  const sb = window.__plAuth;
+  if(!sb){ if((tries || 0) < 25) setTimeout(function(){ loadBandEdits((tries || 0) + 1); }, 200); else BAND_EDITS_LOADED = true; return Promise.resolve(); }
+  return Promise.resolve(sb.rpc('band_edits_all')).then(function(r){
+    const map = {};
+    ((r && !r.error && r.data) || []).forEach(function(e){ if(e.act_key) map[e.act_key] = {name: e.new_name || null, hidden: !!e.hidden}; });
+    try{ ArtistResolver.setEdits(map); }catch(_){}
+    BAND_EDITS_V++; BAND_EDITS_LOADED = true;
+    const t = parseRoute().type;
+    if(Object.keys(map).length && (t === 'band' || t === 'show' || isFeedRoute(t))) render();
+  }).catch(function(){ BAND_EDITS_LOADED = true; });
+}
 function showActs(s){
   if(!s) return [];
-  if(s._acts && s._actsT === s.title) return s._acts;
+  if(s._acts && s._actsT === s.title && s._actsE === BAND_EDITS_V) return s._acts;
   var a = [];
   // Bands only (Dec 11 2026, Nick: "we only want bands"): comedy, theater
   // and talks -- whatever the site's own classifier doesn't call music --
@@ -3582,7 +3609,9 @@ function showActs(s){
       if(v.n && !have.has(k)){ a.push(v.n); have.add(k); }
     });
   }
-  s._acts = a; s._actsT = s.title;
+  // Moderator band edits (Dec 11 2026): renames, merges, "not a band".
+  try{ if(ArtistResolver.applyEdits) a = ArtistResolver.applyEdits(a); }catch(_){}
+  s._acts = a; s._actsT = s.title; s._actsE = BAND_EDITS_V;
   return a;
 }
 let _stageRooms = null, _stageRoomsN = -1;
@@ -3673,9 +3702,24 @@ async function renderBandRoute(slug){
   const all = up.concat(past);
   wrap.innerHTML = '';
   if(!all.length){
+    // An old address: the act was renamed or merged by a moderator, or the
+    // resolver now reads its name differently ("Nick Peets opening").
+    const key = slug.replace(/-/g, ' ');
+    const ed = (ArtistResolver.getEdits ? ArtistResolver.getEdits() : {})[key];
+    let to = '';
+    if(ed && ed.name && !ed.hidden) to = bandSlug(ed.name);
+    else if(!ed){ try{ const r2 = ArtistResolver.billActs(key, ''); if(r2.length === 1) to = bandSlug(r2[0]); }catch(_){} }
+    if(to && to !== slug){ location.replace('#/band/' + encodeURIComponent(to)); return; }
     const em = document.createElement('div'); em.className = 'empty';
     em.innerHTML = '<h2>No shows on record for this act yet.</h2><p><a href="#/">Tonight’s shows</a></p>';
-    wrap.appendChild(em); return;
+    wrap.appendChild(em);
+    if(ed && ed.hidden && await rpIsModerator()){
+      const u = document.createElement('div'); u.className = 'bp-admin';
+      u.innerHTML = '<div class="bp-admin-h">Admin</div><p>\u201c' + esc(key) + '\u201d is hidden as not a band.</p><button type="button" class="bp-ab">Undo</button>';
+      u.querySelector('button').addEventListener('click', async function(){ if(await bandEditSave(key, '', false)) renderBandRoute(slug); });
+      wrap.appendChild(u);
+    }
+    return;
   }
   // The name as the calendars write it most often (ties: the fuller form).
   const names = {};
@@ -3799,6 +3843,73 @@ async function renderBandRoute(slug){
     const mb = ps.querySelector('.bp-more');
     if(mb) mb.addEventListener('click', function(){ tl.innerHTML = chips.join(''); tl.classList.add('bp-tl-all'); });
   }
+  // Fix / claim (Dec 11 2026, Nick: "reporting or claim band page email so
+  // that if we miss something we can get it fixed"). Both land in
+  // corrections@ with the page's address filled in.
+  const url = 'https://rainorshows.com/band/' + slug + '/';
+  const mail = function(subj, body){ return 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] ' + subj + ': ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n'); };
+  const fx = document.createElement('div'); fx.className = 'bp-fix';
+  fx.innerHTML = 'Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a>'
+    + ' \u00b7 Is this your band? <a href="' + esc(mail('Claim band page', 'I\u2019m in this band. My name and role:\n\nBest way to confirm it\u2019s us (website, Bandcamp or Instagram that lists this email):\n')) + '">Claim this page</a>';
+  wrap.appendChild(fx);
+  bandAdminPanel(wrap, slug, name, all);
+}
+// Save one edit (moderators only; the RPC refuses anyone else), then reload
+// the edits so every page agrees.
+async function bandEditSave(key, newName, hidden){
+  const sb = window.__plAuth; if(!sb) return false;
+  const r = await sb.rpc('set_band_edit', { p_key: key, p_name: newName || null, p_hidden: !!hidden });
+  if(r && r.error){ alert('Couldn\u2019t save: ' + r.error.message); return false; }
+  await loadBandEdits();
+  return true;
+}
+// The admin box under a band page (moderators only): rename (a name another
+// act uses merges them), "not a band", and the edits feeding this page with
+// an Undo each.
+async function bandAdminPanel(wrap, slug, name, all){
+  if(!(await rpIsModerator())) return;
+  if(parseRoute().type !== 'band' || parseRoute().slug !== slug) return;
+  const key = slug.replace(/-/g, ' ');
+  const edits = ArtistResolver.getEdits ? ArtistResolver.getEdits() : {};
+  // The spellings the calendars use that land here, before any edit.
+  const raw = {};
+  all.forEach(function(s){
+    let a = [];
+    try{ const keep = ArtistResolver.getEdits(); ArtistResolver.setEdits({}); a = ArtistResolver.billActs(s.title || '', s.venue || ''); ArtistResolver.setEdits(keep); }catch(_){}
+    (s.actsV || []).forEach(function(v){ if(v.n) a.push(v.n); });
+    a.forEach(function(n){ const k = ArtistResolver.actKey(n); if(ArtistResolver.applyEdits([n]).some(function(m){ return bandSlug(m) === slug; })) raw[k] = raw[k] || n; });
+  });
+  const mine = Object.keys(edits).filter(function(k){ return k === key || raw[k] || (edits[k].name && bandSlug(edits[k].name) === slug); });
+  const box = document.createElement('div'); box.className = 'bp-admin';
+  box.innerHTML = '<div class="bp-admin-h">Admin \u00b7 edit this band</div>'
+    + '<label class="bp-al">Show as <input type="text" class="bp-ai" maxlength="120" value="' + esc(name) + '"></label>'
+    + '<div class="bp-arow"><button type="button" class="bp-ab" data-a="name">Save name</button>'
+    + '<button type="button" class="bp-ab bp-ab-x" data-a="hide">Not a band \u2014 hide</button></div>'
+    + '<p class="bp-anote">Type another band\u2019s name to fold this one into theirs (a sideman\u2019s name, a role like \u201copening\u201d).</p>'
+    + (Object.keys(raw).length > 1 ? '<p class="bp-anote">Billed here as: ' + Object.keys(raw).map(function(k){ return esc(raw[k]); }).join(' \u00b7 ') + '</p>' : '')
+    + (mine.length ? '<div class="bp-aed">' + mine.map(function(k){
+        const e = edits[k];
+        return '<div class="bp-aer"><span>' + esc(raw[k] || k) + ' \u2192 ' + (e.hidden ? 'hidden' : esc(e.name || '')) + '</span><button type="button" class="bp-ab bp-ab-s" data-undo="' + esc(k) + '">Undo</button></div>';
+      }).join('') + '</div>' : '');
+  wrap.appendChild(box);
+  box.addEventListener('click', async function(e){
+    const b = e.target.closest('button'); if(!b) return;
+    e.preventDefault();
+    const u = b.getAttribute('data-undo');
+    if(u){ if(await bandEditSave(u, '', false)) renderBandRoute(slug); return; }
+    if(b.getAttribute('data-a') === 'hide'){
+      if(!confirm('Hide \u201c' + name + '\u201d everywhere? It loses its page and its On the bill chip.')) return;
+      if(await bandEditSave(key, '', true)) location.hash = '#/';
+      return;
+    }
+    const nn = box.querySelector('.bp-ai').value.trim();
+    if(!nn || nn === name) return;
+    // Rename every spelling that lands here, so the whole page moves.
+    const keys = Object.keys(raw).length ? Object.keys(raw) : [key];
+    for(const k of keys){ if(ArtistResolver.actKey(nn) !== k) await bandEditSave(k, nn, false); }
+    if(ArtistResolver.actKey(nn) !== key) await bandEditSave(key, nn, false);
+    location.replace('#/band/' + encodeURIComponent(bandSlug(nn)));
+  });
 }
 // ===== END BAND PAGES =====
 
