@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 42e5ba61 — Messaging + notifications skin lift
+
+**2026-12-11.** Nick: "the in-site messaging and notifications need a bit of a skin lift, pretty bare bones." Panels: green header, slab title, All/Unread pill switch, wider (360px; full width under the button on phones). Rows: 40px picture with a small icon for what happened (heart, going, follow, new show, message), name + label chip, two-line snippet, time ago, rust bar on unread. Notifications grouped Waiting on you / Today / This week / Earlier. Messages page and threads: green header, wavy water behind the chat, rounded bubbles, pill day dividers, round send button. Checked at phone, iPad and desktop. Typing dots from the mockup not built (needs live presence).
+
 ### 1f78c1a0 — Search finds band pages
 
 **2026-12-11.** Nick: "can we search band pages?" Typing 3+ letters in the search box now puts up to 4 Band chips above the results (blue edge, raindrop if verified, upcoming show count), matching every act in the feed and the archive; each opens #/band/<slug>. Verified first, then most upcoming shows.
