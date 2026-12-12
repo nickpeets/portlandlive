@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### e6e06606 — Verified mark: Crater Lake raindrop, hand verification, Claim button
+
+**2026-12-11.** Nick picked the badge: a deep Crater Lake blue (#1a5fb4) raindrop, no outline, cream check ("maybe craterlake blue"), after rejecting textured watercolor for the logo's clean lines. Shown beside verified band names and in On the bill chips. Moderators verify by hand from the Admin box (band_edits.verified, set_band_verified; SQL Part 2 run in the SQL Editor). Nick Peets verified ("you can verify me"). Claim this page is now a big button at the bottom of unverified band pages.
+
 ### 1fe22da5 — Band pages: tighter names, admin edits that teach, fix/claim links
 
 **2026-12-11.** Nick: "Nick Peets opening ... it's just Nick Peets"; "Steve Wilkinson & Grant Cumpston ... Grant is a sideman"; "I need a way to edit as administrator"; "each edit I make or point out should give your naming logic more info". Resolver trims bill roles (opening/opener/supporting/headlining, EP/CD/single release). New band_edits table + set_band_edit/band_edits_all (schema-band-edits.sql, seeded with both fixes) -- Admin box on band pages for moderators; a trimming rename teaches the resolver to trim that sideman/role everywhere. Fix/claim mailto lines on every band page. Build re-keys yesterday's rows so edits never fire false alerts.
