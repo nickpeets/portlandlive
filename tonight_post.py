@@ -37,8 +37,16 @@ SKIP = re.compile(r"""(?ix)\b(
     pops|spectacular|symphony|orchestra|philharmonic|choir|chorale|chorus|
     variety\s+show|holiday\s+show|revue|cabaret|
     dance\s+(?:party|night|flashback|attack)|line\s+dance|k-?pop\s+night|
-    white\s+album|songwriters\s+guild|plays\s+.{1,40}\blive\b
+    white\s+album|songwriters\s+guild|plays\s+.{1,40}\blive\b|
+    rumble\s+at\s+the|boxing|mma|fight\s+night|muay\s+thai|kickbox\w*|
+    wrestl\w*|jiu[\s-]?jitsu|roller\s+derby|
+    church\s+of\s+hive|darkwave\s+dance|goth\s+night|throwbacks?\s+party|edm\b|hotwax|twirl
 )""")
+# Dec 12 2026 (Nick: "Rumble at the Roseland is not a live music event"):
+# the Instagram post went out for Rumble At The Roseland #136, a fight
+# night, and the next day's queued pick was Church of Hive, a weekly goth
+# DJ dance party at Star Theater (TWIRL, Dec 18, is a DJ disco night too).
+# Fight nights and DJ/dance nights stay out.
 # Dec 10 2026 (Nick okayed the fix): Holiday Pops Spectacular (orchestra),
 # 45th Parallel Holiday Variety Show and The Jinkx & DeLa Holiday Show (drag
 # comedy) were all queued as TONIGHT picks; the words above keep them out.
