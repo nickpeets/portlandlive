@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 29f8ba58 — Live typing dots in messages
+
+**2026-12-11.** Nick: "go ahead with live presence." Typing dots in DM threads, both the #/messages/<handle> page and the thread inside the Messages panel. Supabase Realtime broadcast on channel dmtyping:<thread id>, no table or SQL: a "typing" ping at most every 2s while you type, "stop" on send or when the box empties; the other side shows animated dots, gone after 5s quiet, on stop, or when their message lands. No message text is sent. Channel dropped when you leave the thread. Checked at phone, iPad and desktop with a stand-in channel.
+
 ### 42e5ba61 — Messaging + notifications skin lift
 
 **2026-12-11.** Nick: "the in-site messaging and notifications need a bit of a skin lift, pretty bare bones." Panels: green header, slab title, All/Unread pill switch, wider (360px; full width under the button on phones). Rows: 40px picture with a small icon for what happened (heart, going, follow, new show, message), name + label chip, two-line snippet, time ago, rust bar on unread. Notifications grouped Waiting on you / Today / This week / Earlier. Messages page and threads: green header, wavy water behind the chat, rounded bubbles, pill day dividers, round send button. Checked at phone, iPad and desktop. Typing dots from the mockup not built (needs live presence).
