@@ -1848,6 +1848,30 @@ def strum_tls_check():
     print("  ok   strum tls                     TLS tier; Dec 11 table -> 5 rows, Blast-O-Matics Dec 18, PM times")
 
 
+def strum_snapshot_check():
+    # Dec 12 2026 (auto-repair): Strum PDX stayed walled on every tier, the
+    # windowed browser included ("HeadlessChallengeError", Cloudflare "Just a
+    # moment..."). A walled source with "snapshot" falls back to the web
+    # reader's copy through its own parser -- only while fresh.
+    import datetime as _d, tempfile, os as _os
+    src = [x for x in sv.SOURCES if x["name"].startswith("Strum PDX")][0]
+    rows, f = sv.web_snapshot_rows(src, _d.date(2026, 12, 12))
+    stale, _ = sv.web_snapshot_rows(src, _d.date(2026, 12, 15))
+    t = tempfile.NamedTemporaryFile("w", suffix=".html", delete=False)
+    t.write("<table><tr><td>12/20</td><td>7:00</td><td>No header</td><td>x</td></tr></table>"); t.close()
+    nohead, _ = sv.web_snapshot_rows(src, _d.date(2026, 12, 12), path=t.name)
+    _os.unlink(t.name)
+    b = [r for r in rows if r["title"] == "Blast-O-Matics"]
+    ok = (src.get("snapshot") == "snapshots/strum-pdx.html" and f == "2026-12-11" and len(rows) == 5
+          and b and b[0]["date"] == "2026-12-18" and b[0]["time"] == "7:00 PM"
+          and all(r["venue"] == "Strum PDX" for r in rows) and stale == [] and nohead == [])
+    if not ok:
+        print(f"  FAIL strum snapshot               {f} {rows} {stale} {nohead}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   strum snapshot                walled -> Dec 11 web-reader copy, 5 rows; stale/unstamped ignored")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1880,3 +1904,4 @@ if __name__ == "__main__":
     dec3_batch_check()
     abbey_pages_check()
     strum_tls_check()
+    strum_snapshot_check()

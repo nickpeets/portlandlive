@@ -4966,11 +4966,51 @@ def tls_rows(src, url, today):
         return rows
     time.sleep(TLS_RETRY_PAUSE_S)
     rows = handshakes(" retry")
-    if not rows:
+    snap_used = False
+    if not rows and src.get("snapshot"):
+        rows, fetched = web_snapshot_rows(src, today)
+        if rows:
+            snap_used = True
+            tried.append(f"walled; {len(rows)} rows from the web-reader snapshot of {fetched}")
+            venue = src["name"].split(" (")[0]
+            age = (today - datetime.date.fromisoformat(fetched)).days
+            SNAPSHOT_NOTES[venue] = (
+                f"Cloudflare walls the runner; listings come from the web-reader snapshot "
+                f"({src['snapshot']}, fetched {fetched}, {age} day(s) old, goes stale after "
+                f"{SNAPSHOT_MAX_AGE_DAYS}).")
+    if not rows or snap_used:
         FETCH_NOTES[src["name"]] = " \u00b7 ".join(tried)
-    else:
+    if rows:
         EARLY_STOP_PAGES.pop(src["name"], None)
     return rows
+
+
+# ---- Web-reader snapshots for other walled pages (Dec 12 2026) -------------
+# Same stopgap as The Goodfoot's (Nick, Nov 10: "an ok fix for now"), for
+# plain-HTML sources: a source names "snapshot": "snapshots/<slug>.html", a
+# copy of the venue's own listing as the daily feed-health task's web reader
+# saw it, first line "<!-- fetched: YYYY-MM-DD; source: ... -->". Used only
+# after every live tier is walled, only while at most SNAPSHOT_MAX_AGE_DAYS
+# old, and through the source's own parser (rows must carry the venue name).
+_SNAP_HEAD = re.compile(r"<!--\s*fetched:\s*(\d{4}-\d\d-\d\d)")
+
+
+def web_snapshot_rows(src, today, path=None):
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), src["snapshot"])
+    try:
+        html = open(path, encoding="utf-8").read()
+        m = _SNAP_HEAD.match(html)
+        fetched = datetime.date.fromisoformat(m.group(1))
+    except Exception:
+        return [], ""
+    if not (0 <= (today - fetched).days <= SNAPSHOT_MAX_AGE_DAYS):
+        return [], ""
+    venue = src["name"].split(" (")[0]
+    try:
+        rows = [r for r in (src["parser"](html, today) or []) if r.get("venue") == venue]
+    except Exception:
+        return [], ""
+    return rows, fetched.isoformat()
 
 
 # Pause before tls_rows' second round of handshakes (~1 min for two venues).
@@ -8300,7 +8340,10 @@ SOURCES = [
     {"name": "Realm (realmpdx.com)", "parser": parse_realm, "tls": True, "urls": ["https://realmpdx.com/events/"]},
     # 2026-12-11: plain requests (aggregator and browser UA) got a 403 challenge on the runner
     # Dec 10-11 while a normal web reader still saw the shows table -> TLS tier.
-    {"name": "Strum PDX (strumpdx.com)", "parser": parse_strum, "tls": True, "urls": ["https://strumpdx.com/shows/"]},
+    {"name": "Strum PDX (strumpdx.com)", "parser": parse_strum, "tls": True, "urls": ["https://strumpdx.com/shows/"],
+     # Dec 12 2026: Cloudflare's managed check walls every tier on the runner
+     # (windowed browser included) since Dec 10; web-reader snapshot as stopgap.
+     "snapshot": "snapshots/strum-pdx.html"},
     # Sep 17 2026 batch (browser agent's sweep; structured feeds only).
     {"name": "Wilfs (wilfsrestaurant.com)", "parser": parse_wilfs,
      "urls": ["https://wilfsrestaurant.com/wp-json/tribe/events/v1/events?per_page=50"]},
