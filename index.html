@@ -3644,8 +3644,8 @@ function bandSlug(name){
 function verDrop(px){
   const h = Math.round(px * 1.24);
   return '<svg class="ver-drop" width="' + px + '" height="' + h + '" viewBox="0 0 100 124" role="img" aria-label="Verified band"><title>Verified band</title>'
-    + '<path d="M50 2C50 2 4 56 4 82a46 46 0 0 0 92 0C96 56 50 2 50 2Z" fill="#1a5fb4"/>'
-    + '<path d="M30 83 45 98 71 67" fill="none" stroke="#f3ead7" stroke-width="' + (px < 18 ? 15 : 11) + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    + '<path d="M50 3C44 16 10 50 10 78a40 40 0 0 0 80 0C90 50 56 16 50 3Z" fill="#1a5fb4"/>'
+    + '<path d="M32 80 45 93 68 66" fill="none" stroke="#f3ead7" stroke-width="' + (px < 18 ? 14 : 10) + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 function showVerKeys(s){
   const out = new Set();
@@ -3732,7 +3732,7 @@ async function renderBandRoute(slug){
     const ed = (ArtistResolver.getEdits ? ArtistResolver.getEdits() : {})[key];
     let to = '';
     if(ed && ed.name && !ed.hidden) to = bandSlug(ed.name);
-    else if(!ed){ try{ const r2 = ArtistResolver.billActs(key, ''); if(r2.length === 1) to = bandSlug(r2[0]); }catch(_){} }
+    else if(!ed){ try{ const r2 = ArtistResolver.billActs(key, ''); if(r2.length) to = bandSlug(r2[0]); }catch(_){} }
     if(to && to !== slug){ location.replace('#/band/' + encodeURIComponent(to)); return; }
     const em = document.createElement('div'); em.className = 'empty';
     em.innerHTML = '<h2>No shows on record for this act yet.</h2><p><a href="#/">Tonight’s shows</a></p>';
@@ -3916,7 +3916,7 @@ async function bandAdminPanel(wrap, slug, name, all){
     + '<div class="bp-arow"><button type="button" class="bp-ab" data-a="name">Save name</button>'
     + '<button type="button" class="bp-ab" data-a="ver">' + ((edits[key] && edits[key].verified) ? 'Remove verified mark' : 'Verify this band') + '</button>'
     + '<button type="button" class="bp-ab bp-ab-x" data-a="hide">Not a band \u2014 hide</button></div>'
-    + '<p class="bp-anote">Type another band\u2019s name to fold this one into theirs (a sideman\u2019s name, a role like \u201copening\u201d).</p>'
+    + '<p class="bp-anote">Type another band\u2019s name to fold this one into theirs (a sideman\u2019s name, a role like \u201copening\u201d). Two bands in one name? Put a + between them: Willy Vlautin + Wonderly.</p>'
     + (Object.keys(raw).length > 1 ? '<p class="bp-anote">Billed here as: ' + Object.keys(raw).map(function(k){ return esc(raw[k]); }).join(' \u00b7 ') + '</p>' : '')
     + (mine.length ? '<div class="bp-aed">' + mine.map(function(k){
         const e = edits[k];
@@ -3945,7 +3945,7 @@ async function bandAdminPanel(wrap, slug, name, all){
     const keys = Object.keys(raw).length ? Object.keys(raw) : [key];
     for(const k of keys){ if(ArtistResolver.actKey(nn) !== k) await bandEditSave(k, nn, false); }
     if(ArtistResolver.actKey(nn) !== key) await bandEditSave(key, nn, false);
-    location.replace('#/band/' + encodeURIComponent(bandSlug(nn)));
+    location.replace('#/band/' + encodeURIComponent(bandSlug(nn.split(/\s+\+\s+/)[0])));
   });
 }
 // ===== END BAND PAGES =====

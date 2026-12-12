@@ -21,6 +21,8 @@ if (R.actSlug('Heather Christie & The Starlettes') !== 'heather-christie' || R.a
 R.setEdits({'steve wilkinson grant cumpston': {name: 'Steve Wilkinson'}});
 if (JSON.stringify(R.billActs('Jodi Stevens & Grant Cumpston', '')) !== '["Jodi Stevens"]') { billBad++; console.log('  FAIL learned trim'); }
 if (JSON.stringify(R.billActs('Steve Wilkinson & Grant Cumpston', '')) !== '["Steve Wilkinson"]') { billBad++; console.log('  FAIL edit rename'); }
+R.setEdits({'willy vlautin wonderly': {name: 'Willy Vlautin + Wonderly'}});
+if (JSON.stringify(R.billActs('Anna Tivel, Willy Vlautin & Wonderly Accompanied by 45th Parallel String Quartet', '')) !== '["Anna Tivel","Willy Vlautin","Wonderly","45th Parallel String Quartet"]') { billBad++; console.log('  FAIL split edit'); }
 R.setEdits({});
 console.log(billBad ? `${billBad} BILL FAILURE(S) of ${bills.length}` : `BILLS ALL PASS (${bills.length})`);
 bad += billBad;

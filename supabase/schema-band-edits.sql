@@ -110,3 +110,13 @@ insert into public.band_edits (act_key, verified) values ('nick peets', true)
 on conflict (act_key) do update set verified = true, updated_at = now();
 
 select * from public.band_edits_all();
+
+-- ===== Part 3 (Dec 11 2026): split edits =====
+-- A new_name with " + " splits one billed name into separate bands.
+-- Nick: "there are 3 bands here" (Willy Vlautin & Wonderly accompanied by
+-- 45th Parallel String Quartet; "accompanied by" now splits in the resolver).
+insert into public.band_edits (act_key, new_name, hidden) values
+  ('willy vlautin wonderly', 'Willy Vlautin + Wonderly', false),
+  ('black belt eagle scout nick jaina', 'Black Belt Eagle Scout + Nick Jaina', false)
+on conflict (act_key) do update set new_name = excluded.new_name, hidden = excluded.hidden, updated_at = now();
+select * from public.band_edits_all();

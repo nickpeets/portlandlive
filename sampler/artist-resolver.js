@@ -201,7 +201,7 @@ function sampleFor(title, venue){
 // title's own words. Unlike deriveArtist it does NOT split on "&" or a bare
 // "and" ("Heather Christie & The Starlettes", "Rob & Victor" are one act);
 // it splits on + , w/ with feat. | // and a spaced " / ".
-var ACT_SPLIT = /\s+(?:with|feat\.?|featuring|ft\.?|and\s+(?:special\s+)?guests?)\s+|\s+w\/\s*|\s*(?:\/\/|\+|,|;|•|·|\||\s\*\s)\s*|\s+\/\s+/i;
+var ACT_SPLIT = /\s+(?:with|feat\.?|featuring|ft\.?|accompanied by|backed by|and\s+(?:special\s+)?guests?)\s+|\s+w\/\s*|\s*(?:\/\/|\+|,|;|•|·|\||\s\*\s)\s*|\s+\/\s+/i;
 // Words that make a name an event, a series or a production, not a band
 // (Dec 11 2026, Nick: "we only want bands"). Whole words, case-insensitive.
 var NOT_BAND = new RegExp('\\b(?:' + [
@@ -326,7 +326,7 @@ function setEdits(map){
   EDITS = map || {}; LEARNED = [];
   var have = {};
   for (var k in EDITS) {
-    var e = EDITS[k]; if (!e || e.hidden || !e.name) continue;
+    var e = EDITS[k]; if (!e || e.hidden || !e.name || /\s\+\s/.test(e.name)) continue;
     var nk = actKey(e.name);
     if (!nk || k === nk || k.indexOf(nk + ' ') !== 0) continue;
     var tail = k.slice(nk.length).trim();
@@ -355,11 +355,18 @@ function applyEdits(names){
     while (EDITS[k] && hops++ < 5) {
       var e = EDITS[k];
       if (e.hidden) { gone = true; break; }
-      if (!e.name || actKey(e.name) === k) { if (e.name) n = e.name; break; }
+      if (!e.name || actKey(e.name) === k || /\s\+\s/.test(e.name)) { if (e.name) n = e.name; break; }
       n = e.name; k = actKey(n);
     }
-    if (gone || !k || seen[k]) continue;
-    seen[k] = 1; out.push(n);
+    if (gone) continue;
+    // A name with " + " splits one billed name into separate bands
+    // (Dec 11 2026: "Willy Vlautin & Wonderly" -> "Willy Vlautin + Wonderly").
+    var each = /\s\+\s/.test(n) ? n.split(/\s+\+\s+/) : [n];
+    for (var q = 0; q < each.length; q++) {
+      var nq = each[q].trim(), kq = actKey(nq);
+      if (!kq || seen[kq]) continue;
+      seen[kq] = 1; out.push(nq);
+    }
   }
   return out;
 }
