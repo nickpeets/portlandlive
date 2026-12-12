@@ -5034,6 +5034,39 @@ async function renderMessagesRoute(){
       + '</a>';
   }).join('') + '</div></div>';
 }
+// Typing dots (Dec 11 2026, Nick: "go ahead with live presence"). Supabase
+// Realtime broadcast on a per-thread channel -- nothing is stored and no
+// message text travels, just "typing" / "stop" from the other person. The
+// dots disappear after 5s of quiet, on "stop", or when a message lands.
+function dmTyping(sb, threadId, myId, place, alive){
+  const noop = { ping: function(){}, stop: function(){}, hide: function(){} };
+  if(!sb || !sb.channel || !threadId) return noop;
+  const dots = document.createElement('div');
+  dots.className = 'dm-typing'; dots.hidden = true;
+  dots.innerHTML = '<span class="dm-typing-b" aria-label="Typing"><i></i><i></i><i></i></span>';
+  place(dots);
+  let hideT = null, lastPing = 0, ch = null, dead = false;
+  function hide(){ dots.hidden = true; clearTimeout(hideT); }
+  function kill(){ if(dead) return; dead = true; hide(); try{ sb.removeChannel(ch); }catch(_){} }
+  try{
+    ch = sb.channel('dmtyping:' + threadId, { config: { broadcast: { self: false } } });
+    ch.on('broadcast', { event: 'typing' }, function(msg){
+      if(!alive()){ kill(); return; }
+      const pl = msg && msg.payload || {};
+      if(pl.u === myId) return;
+      if(pl.on === false){ hide(); return; }
+      dots.hidden = false; clearTimeout(hideT); hideT = setTimeout(hide, 5000);
+    }).subscribe();
+  }catch(e){ console.warn('[dm] typing channel:', e); return noop; }
+  (function watch(){ setTimeout(function(){ if(!alive()) kill(); else watch(); }, 3000); })();
+  function send(on){ try{ ch.send({ type: 'broadcast', event: 'typing', payload: { u: myId, on: on } }); }catch(_){} }
+  return {
+    ping: function(){ const t = Date.now(); if(t - lastPing < 2000) return; lastPing = t; send(true); },
+    stop: function(){ lastPing = 0; send(false); },
+    hide: hide
+  };
+}
+
 async function renderThreadRoute(handle){
   const wrap = $('#results'); wrap.innerHTML = ''; dmClearPills();
   $('#resultCount').textContent = 'Messages';
@@ -5103,9 +5136,11 @@ async function renderThreadRoute(handle){
     });
     const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
     box.innerHTML = html || '<div class="empty">Say hello.</div>';
+    try{ if(typeof typing !== 'undefined' && msgs.length && msgs[msgs.length-1].sender_id !== myId) typing.hide(); }catch(_){}
     if(force || atBottom) box.scrollTop = box.scrollHeight;
     if(typeof inboxLoad === 'function'){ try{ inboxLoad(); }catch(_){} }
   }
+  const typing = dmTyping(sb, threadId, myId, function(el){ const b = document.getElementById('dmMsgs'); b.parentNode.insertBefore(el, b.nextSibling); }, function(){ return location.hash === myHash; });
   await load(true);
   (function poll(){
     if(location.hash !== myHash) return;
@@ -5119,8 +5154,9 @@ async function renderThreadRoute(handle){
     const r = await dmSafe(sb.rpc('dm_send', { p_thread: threadId, p_body: body }));
     btn.disabled = false;
     if(r && r.error){ console.warn('[dm] send:', r.error.message || r.error); return; }
-    ta.value = ''; await load(true); ta.focus();
+    ta.value = ''; typing.stop(); await load(true); ta.focus();
   });
+  ta.addEventListener('input', function(){ if(ta.value.trim()) typing.ping(); else typing.stop(); });
   ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
   ta.focus();
 }
@@ -8716,7 +8752,7 @@ async function inboxOpenDm(idx){
     return;
   }
   const threadId = o.data;
-  let lastSig = '';
+  let lastSig = '', panelTyping = null;
   async function load(force){
     if(INBOX.viewing !== idx || INBOX.open !== 'mail') return;
     const r = await dmSafe(sb.rpc('dm_messages', { p_thread: threadId, p_limit: 100 }));
@@ -8727,6 +8763,7 @@ async function inboxOpenDm(idx){
     if(!force && sig === lastSig) return;
     lastSig = sig;
     item.unread = false; inboxRenderBadge();
+    if(panelTyping && msgs.length && msgs[msgs.length-1].sender_id !== uid) panelTyping.hide();
     const rows = msgs.map(function(m){
       const mine = m.sender_id === uid;
       return '<li class="inbox-msg' + (mine ? ' inbox-msg-mine' : '') + '">'
@@ -8741,14 +8778,15 @@ async function inboxOpenDm(idx){
         + '<button type="submit" disabled>Send</button></form>';
       const form = list.querySelector('[data-inbox-reply]');
       const input = form.querySelector('input'), send = form.querySelector('button');
-      input.addEventListener('input', function(){ send.disabled = !input.value.trim(); });
+      panelTyping = dmTyping(sb, threadId, uid, function(el){ form.parentNode.insertBefore(el, form); }, function(){ return INBOX.viewing === idx && INBOX.open === 'mail' && document.body.contains(form); });
+      input.addEventListener('input', function(){ send.disabled = !input.value.trim(); if(input.value.trim()) panelTyping.ping(); else panelTyping.stop(); });
       form.addEventListener('submit', async function(e){
         e.preventDefault();
         const text = input.value.trim(); if(!text) return;
         send.disabled = true;
         const rr = await dmSafe(sb.rpc('dm_send', { p_thread: threadId, p_body: text }));
         if(rr && rr.error){ console.warn('[inbox] dm send failed:', rr.error.message || rr.error); send.disabled = false; return; }
-        input.value = ''; await load(true); input.focus();
+        input.value = ''; panelTyping.stop(); await load(true); input.focus();
       });
       input.focus();
     } else if(body){
@@ -12842,6 +12880,15 @@ a.fest-artist:hover{text-decoration:underline}
 .dm-compose{align-items:center;background:var(--cream);border-top:1px solid rgba(124,106,85,.2);padding:10px 12px}
 .dm-thread .dm-compose textarea{border-radius:22px;border:1px solid rgba(124,106,85,.3);background:#fff;color:#2b2b2b;padding:10px 16px;min-height:44px;max-height:140px;font-size:16px;-webkit-text-fill-color:#2b2b2b}
 .dm-compose .tx-send{margin-left:0;width:44px;height:44px;padding:0;border-radius:50%;flex:0 0 44px;font-size:0;color:transparent;background:var(--rust) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 20 21 12 3 4v6l12 2-12 2z' fill='%23f3ead7'/%3E%3C/svg%3E") center/18px no-repeat}
+/* typing dots */
+.dm-typing{padding:0 14px 10px;background:#f7f1e3}
+.inbox-list .dm-typing{background:transparent;padding:2px 12px 6px}
+.dm-typing[hidden]{display:none}
+.dm-typing-b{display:inline-flex;gap:4px;background:#fff;border-radius:16px 16px 16px 5px;padding:10px 13px;box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.dm-typing-b i{width:7px;height:7px;border-radius:50%;background:#b9ab97;animation:dmDot 1.2s infinite ease-in-out}
+.dm-typing-b i:nth-child(2){animation-delay:.15s}.dm-typing-b i:nth-child(3){animation-delay:.3s}
+@keyframes dmDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.dm-typing-b i{animation:none}}
 @media (max-width:600px){
   .inbox-list{position:fixed;top:110px;left:10px;right:10px;width:auto;max-width:none;max-height:calc(100vh - 130px)}
 }
