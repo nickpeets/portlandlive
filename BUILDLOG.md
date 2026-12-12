@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 1f78c1a0 — Search finds band pages
+
+**2026-12-11.** Nick: "can we search band pages?" Typing 3+ letters in the search box now puts up to 4 Band chips above the results (blue edge, raindrop if verified, upcoming show count), matching every act in the feed and the archive; each opens #/band/<slug>. Verified first, then most upcoming shows.
+
 ### c0075fa5 — "Accompanied by" splits acts; + split edits; round raindrop
 
 **2026-12-11.** Nick: "there are 3 bands here" (Anna Tivel, Willy Vlautin & Wonderly Accompanied by 45th Parallel String Quartet). Resolver splits on "accompanied by"/"backed by"; band edits accept "A + B" to split one billed name (Willy Vlautin + Wonderly, Black Belt Eagle Scout + Nick Jaina, SQL Part 3 run). Nick: "fix the raindrop so it's round at the bottom" -- the drop overflowed its 124-unit frame; reshaped to fit.
