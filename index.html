@@ -13208,6 +13208,14 @@ html.ros-app .dayhead .count{color:#6b5444}
 html.ros-app .empty{color:#4a3526}
 html.ros-app .empty h2{color:#4a3526}
 html.ros-app .empty a{color:#b5562b}
+html.ros-app.ros-search .controls{display:block !important;background:#f3ead7;background-image:none;border:0;margin:0;padding:12px 0 4px;position:sticky;top:calc(56px + var(--sat));z-index:7}
+html.ros-app.ros-search .controls-inner{padding:0 16px}
+html.ros-app.ros-search .controls .ctl-row + .ctl-row,html.ros-app.ros-search .controls .ctl-row > :not(.search-pill){display:none !important}
+html.ros-app.ros-search .controls .search-pill{min-width:0;width:100%;background:#fff;border:1.5px solid #c9b994;border-radius:22px;color:#4a3526;padding:10px 14px}
+html.ros-app.ros-search .controls .search-pill input{color:#4a3526;font-size:16px;font-family:'Bitter',Georgia,serif}
+html.ros-app.ros-search .controls .search-pill input::placeholder{color:#8a7863}
+html.ros-app .stub-flash{bottom:calc(84px + var(--sab)) !important}
+html.ros-app #swLight .lb-go{white-space:nowrap;flex:0 0 auto}
 /* 2. Swipe card: the cream "more" button from PosterCover. */
 html.ros-app .sw-more{width:40px;height:40px;border:0;background:#f3ead7;color:#4a3526}
 html.ros-app .sw-info{padding:70px 64px 18px 18px;background:linear-gradient(180deg,rgba(20,14,10,0) 0%,rgba(20,14,10,.78) 45%,rgba(20,14,10,.92) 100%)}
@@ -13903,8 +13911,10 @@ html.ros-app .pf-page{color:#4a3526}
       catch(err){ return _listOf.apply(this, arguments); }
     };
   }
+  var SEARCHING = false;
   function setPageClass(){
     var t = parseRoute().type;
+    root.classList.toggle('ros-search', t === 'feed' && !SW.open && !state.following && (SEARCHING || !!(state.q && state.q.trim())));
     root.classList.toggle('ros-detail', t === 'show');
     root.classList.toggle('ros-thread', t === 'dm');
   }
@@ -13917,6 +13927,14 @@ html.ros-app .pf-page{color:#4a3526}
   }
   setInterval(setPageClass, 400);
   setPageClass();
+
+  // Search (the deck's magnifier): the site's own search box, shown as a bar under the header in the app;
+  // results come out as app rows, and the Swipe tab then swipes through them ("Everything" = the results).
+  document.getElementById('swSearch').addEventListener('click', function(){
+    SEARCHING = true; setPageClass();
+    var i = document.getElementById('searchInput'); if(i){ try{ window.scrollTo(0, 0); }catch(_){} i.focus(); }
+  });
+  document.getElementById('appTabs').addEventListener('click', function(){ SEARCHING = false; setTimeout(setPageClass, 0); }, true);
 
   // ---- "I'm going": one function for the deck and the show page ----
   async function toggleGoing(s, btn){
