@@ -91,9 +91,13 @@ create or replace function public.push_outbox_poke_trg()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin perform public.push_poke(); return null;
 exception when others then return null; end $$;
-drop trigger if exists push_outbox_poke on public.push_outbox;
-create trigger push_outbox_poke after insert on public.push_outbox
-  for each statement execute function public.push_outbox_poke_trg();
+do $g$ begin
+  if to_regclass('public.push_outbox') is not null then
+    execute $x$drop trigger if exists push_outbox_poke on public.push_outbox$x$;
+    execute $x$create trigger push_outbox_poke after insert on public.push_outbox
+  for each statement execute function public.push_outbox_poke_trg()$x$;
+  end if;
+end $g$;
 
 -- ---------- sources ----------
 -- A band you follow booked a show.
@@ -106,9 +110,13 @@ begin
     '/show/' || new.show_slug || '/');
   return null;
 exception when others then return null; end $$;
-drop trigger if exists push_band_alert on public.band_alerts;
-create trigger push_band_alert after insert on public.band_alerts
-  for each row execute function public.push_band_alert_trg();
+do $g$ begin
+  if to_regclass('public.band_alerts') is not null then
+    execute $x$drop trigger if exists push_band_alert on public.band_alerts$x$;
+    execute $x$create trigger push_band_alert after insert on public.band_alerts
+  for each row execute function public.push_band_alert_trg()$x$;
+  end if;
+end $g$;
 
 -- Someone @mentioned you in a comment.
 create or replace function public.push_mention_trg()
@@ -122,9 +130,13 @@ begin
     '/show/' || c.show_slug || '/');
   return null;
 exception when others then return null; end $$;
-drop trigger if exists push_mention on public.comment_mentions;
-create trigger push_mention after insert on public.comment_mentions
-  for each row execute function public.push_mention_trg();
+do $g$ begin
+  if to_regclass('public.comment_mentions') is not null then
+    execute $x$drop trigger if exists push_mention on public.comment_mentions$x$;
+    execute $x$create trigger push_mention after insert on public.comment_mentions
+  for each row execute function public.push_mention_trg()$x$;
+  end if;
+end $g$;
 
 -- A message to you.
 create or replace function public.push_dm_trg()
@@ -138,9 +150,13 @@ begin
     case when v_handle is not null then '/#/messages/' || v_handle else '/#/messages' end);
   return null;
 exception when others then return null; end $$;
-drop trigger if exists push_dm on public.dm_messages;
-create trigger push_dm after insert on public.dm_messages
-  for each row execute function public.push_dm_trg();
+do $g$ begin
+  if to_regclass('public.dm_messages') is not null then
+    execute $x$drop trigger if exists push_dm on public.dm_messages$x$;
+    execute $x$create trigger push_dm after insert on public.dm_messages
+  for each row execute function public.push_dm_trg()$x$;
+  end if;
+end $g$;
 
 -- A follow (or a follow request waiting on you).
 create or replace function public.push_follow_trg()
@@ -155,9 +171,13 @@ begin
     case when v_handle is not null then '/#/u/' || v_handle else '/' end);
   return null;
 exception when others then return null; end $$;
-drop trigger if exists push_follow on public.follows;
-create trigger push_follow after insert on public.follows
-  for each row execute function public.push_follow_trg();
+do $g$ begin
+  if to_regclass('public.follows') is not null then
+    execute $x$drop trigger if exists push_follow on public.follows$x$;
+    execute $x$create trigger push_follow after insert on public.follows
+  for each row execute function public.push_follow_trg()$x$;
+  end if;
+end $g$;
 
 -- A free ticket (Miracle). miracle_alerts gets one row per show from the existing sweep
 -- (one per show, three a day, accounts older than a day) — reuse those limits.
@@ -170,9 +190,13 @@ begin
   from public.push_tokens;
   return null;
 exception when others then return null; end $$;
-drop trigger if exists push_miracle on public.miracle_alerts;
-create trigger push_miracle after insert on public.miracle_alerts
-  for each row execute function public.push_miracle_trg();
+do $g$ begin
+  if to_regclass('public.miracle_alerts') is not null then
+    execute $x$drop trigger if exists push_miracle on public.miracle_alerts$x$;
+    execute $x$create trigger push_miracle after insert on public.miracle_alerts
+  for each row execute function public.push_miracle_trg()$x$;
+  end if;
+end $g$;
 
 -- ---------- sweep: retry anything unsent every minute ----------
 create extension if not exists pg_cron;
@@ -183,5 +207,5 @@ select cron.schedule('push-sweep', '* * * * *',
 -- Read-back
 select
   (select count(*) from information_schema.tables where table_schema='public' and table_name in ('push_tokens','push_outbox')) as tables_2,
-  (select count(*) from pg_trigger where tgname in ('push_band_alert','push_mention','push_dm','push_follow','push_miracle','push_outbox_poke')) as triggers_6,
+  (select string_agg(tgname, ', ' order by tgname) from pg_trigger where tgname like 'push\_%') as triggers,
   (select count(*) from cron.job where jobname='push-sweep') as cron_1;
