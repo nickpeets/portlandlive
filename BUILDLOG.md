@@ -4,6 +4,14 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### fd8ea5c5 — Scholls Development LLC named on the site
+
+**2026-12-13.** Nick: Scholls Development LLC (Oregon) is now the business entity for Rain Or Shows, to be used as the legal/seller name. "&copy; 2026 Scholls Development LLC" added to the app footer and the show/venue page footer; /privacy/ now says the site is run by Scholls Development LLC.
+
+### 9d6dddd9 — Facebook pick needs band Page + venue Page + picture
+
+**2026-12-13.** Nick: every Facebook post must have tags, and a show only qualifies for the Facebook TONIGHT post if all three exist: the band's official Facebook Page, the venue's, and a picture. Venues with a Page are listed in VENUE_FB (checked Dec 13); the headliner's Page comes from MusicBrainz, then Wikidata (cached in og/tonight/fb_pages.json). Otherwise the next biggest qualifying show gets the post; a night with none is skipped.
+
 ### e3601b02 — Facebook posts keep their pictures
 
 **2026-12-13.** Nick: fill in the pictures missing on past Facebook TONIGHT posts, no photo uploads. Share cards were pruned once a show's date passed, so the page's og:image fell back to the venue's poster URL, which Facebook can't load. Now og/posted.json lists every show posted to Facebook (seeded with the 61 since Sep 27, then each day's pick is added) and those shows keep their card for good. Old posts then need a re-scrape in the Sharing Debugger.
