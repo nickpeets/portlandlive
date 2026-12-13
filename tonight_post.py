@@ -122,6 +122,64 @@ VENUE_IG = {
 }
 _IG_RE = re.compile(r"instagram\.com/([A-Za-z0-9._]{2,30})/?$")
 
+# Facebook qualifying rule (Nick, Dec 13 2026): a show goes on Facebook only
+# if ALL THREE exist -- an official Facebook Page for the band, one for the
+# venue, and a picture -- so every post can carry both tags. Venues below have
+# an official Page (checked Dec 13 2026); acts are looked up in MusicBrainz's
+# official links, then Wikidata's Facebook property (P2013), cached in
+# og/tonight/fb_pages.json. An act neither source knows doesn't qualify.
+VENUE_FB = [
+    "Moda Center", "Veterans Memorial Coliseum", "Theater of the Clouds",
+    "Keller Auditorium", "Arlene Schnitzer", "Newmark", "Winningstad",
+    "Providence Park", "Edgefield", "McMenamins Grand Lodge",
+    "Crystal Ballroom", "Lola's Room", "Roseland", "Revolution Hall",
+    "Wonder Ballroom", "Aladdin", "Polaris Hall", "Mississippi Studios",
+    "Doug Fir", "Alberta Rose", "Hawthorne Theatre", "Star Theater", "Holocene",
+]
+_FB_RE = re.compile(r"facebook\.com/(?:pg/)?([A-Za-z0-9.\-]{2,80})/?$")
+
+
+def venue_fb(venue):
+    v = (venue or "").lower()
+    return any(k.lower() in v for k in VENUE_FB)
+
+
+def _act_fb(act, fetch):
+    """Facebook Page name for an act from MusicBrainz, then Wikidata; None if unknown."""
+    import urllib.parse
+    name = act.strip().lower()
+    try:
+        res = _mb_get("https://musicbrainz.org/ws/2/artist?fmt=json&limit=3&query=artist:"
+                      + urllib.parse.quote('"' + act + '"'), fetch)
+        hit = next((a for a in res.get("artists", []) if a.get("name", "").lower() == name
+                    and a.get("score", 0) >= 95), None)
+        if hit:
+            d = _mb_get(f"https://musicbrainz.org/ws/2/artist/{hit['id']}?fmt=json&inc=url-rels", fetch)
+            for r in d.get("relations", []):
+                u = ((r.get("url") or {}).get("resource") or "").split("?")[0].rstrip("/") + "/"
+                m = _FB_RE.search(u)
+                if m and m.group(1).lower() not in ("pages", "groups", "people", "profile.php"):
+                    return m.group(1)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        q = json.loads(fetch("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&limit=3&search="
+                             + urllib.parse.quote(act)))
+        for e in q.get("search", []):
+            if e.get("label", "").lower() != name:
+                continue
+            if not re.search(r"(?i)band|musician|singer|rapper|group|duo|DJ|composer|songwriter|artist",
+                             e.get("description", "")):
+                continue
+            c = json.loads(fetch(f"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P2013&entity={e['id']}"))
+            for cl in c.get("claims", {}).get("P2013", []):
+                v = cl.get("mainsnak", {}).get("datavalue", {}).get("value")
+                if v:
+                    return v
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
 
 def venue_ig(venue):
     v = (venue or "").lower()
@@ -308,6 +366,12 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
         handles = json.load(open(hpath))
     except Exception:  # noqa: BLE001
         handles = {}
+    fpath = os.path.join(here, "og", "tonight", "fb_pages.json")
+    try:
+        fbpages = json.load(open(fpath))
+    except Exception:  # noqa: BLE001
+        fbpages = {}
+    fbudget = [80]  # new Facebook Page lookups per build
     hbudget = [60]  # new act lookups per build (MusicBrainz: 1 request/second)
     try:
         os.makedirs(os.path.dirname(gpath), exist_ok=True)
@@ -325,7 +389,18 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
         # (og/<slug>.jpg). Dec 6 2026 the Max McNown post went up blank: its
         # page pointed Facebook at the venue's own poster file, which Facebook
         # couldn't load. Nick: never post without the picture.
-        fb_ok = (lambda x: make_slug(x) in cards) if cards is not None else None
+        def fb_ok(x):
+            if cards is not None and make_slug(x) not in cards:
+                return False              # no picture we host
+            if not venue_fb(x.get("venue")):
+                return False              # venue has no official Page
+            head = (acts_of(x.get("title")) or [""])[0]
+            head = re.sub(r"\s*[(\[*].*$", "", head).strip()  # "(7-Inch Release)", "*rescheduled*"
+            k = head.lower()
+            if k not in fbpages and fbudget[0] > 0:
+                fbpages[k] = _act_fb(head, api_fetch)
+                fbudget[0] -= 1
+            return bool(fbpages.get(k))   # band has no known official Page
         s = (pick(shows, day, recent[-14:] + recent_ig[-14:], genres=genres, ok=fb_ok)
              or pick(shows, day, recent[-14:], genres=genres, ok=fb_ok))
         if not s:
@@ -367,6 +442,10 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
     for fn in os.listdir(d):  # old nights' pictures
         if fn.endswith(".jpg") and fn not in keep:
             os.remove(os.path.join(d, fn))
+    try:
+        json.dump(fbpages, open(fpath, "w"), indent=0, sort_keys=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"WARN fb pages cache: {e}")
     try:
         json.dump(handles, open(hpath, "w"), indent=0, sort_keys=True)
     except Exception as e:  # noqa: BLE001
