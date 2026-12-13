@@ -13574,6 +13574,24 @@ html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
     try{ if(SW.open){ if(showList()) refresh(true); else hide(); } }catch(_){}
     return r;
   };
+  // ---- Phone notifications (app only): once signed in, ask once, register the device with Supabase ----
+  var PUSH_DONE = false;
+  function pushInit(){
+    var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications;
+    if(PUSH_DONE || !P || !state._signedIn) return;
+    var sb = (typeof txClient === 'function') ? txClient() : null; if(!sb) return;
+    PUSH_DONE = true;
+    try{
+      P.addListener('registration', function(t){ if(t && t.value) sb.rpc('register_push_token', { p_token: t.value, p_platform: 'ios' }).then(function(){}, function(){}); });
+      P.addListener('pushNotificationActionPerformed', function(a){
+        var d = a && a.notification && a.notification.data; var u = d && d.url;
+        if(u && /^\//.test(u)) location.href = u;
+      });
+      P.requestPermissions().then(function(r){ if(r && r.receive === 'granted') P.register(); }, function(){});
+    }catch(_){ }
+  }
+  setInterval(pushInit, 3000);
+
   // ---- App tab bar: Swipe / Following / Messages / You ----
   var TAB = 'swipe';
   function paintTabs(){
