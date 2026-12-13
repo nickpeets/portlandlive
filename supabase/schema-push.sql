@@ -209,3 +209,7 @@ select
   (select count(*) from information_schema.tables where table_schema='public' and table_name in ('push_tokens','push_outbox')) as tables_2,
   (select string_agg(tgname, ', ' order by tgname) from pg_trigger where tgname like 'push\_%') as triggers,
   (select count(*) from cron.job where jobname='push-sweep') as cron_1;
+
+-- The push-send function runs as service_role; it needs these (added Dec 13 after a "permission denied" on first test).
+grant select, insert, update, delete on public.push_outbox, public.push_tokens to service_role;
+grant usage, select on all sequences in schema public to service_role;
