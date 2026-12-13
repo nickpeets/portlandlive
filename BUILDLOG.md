@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 81a556c9 — App search, toast and lightbox fixes
+
+**2026-12-13.** App only. The deck's magnifier now opens the site's own search box as a bar under the header (it was hidden with the rest of the search row, so the button went nowhere); results list as app rows, and the Swipe tab then swipes through them ("Everything" = the results). The "You're going" toast sits above the show page's bottom bar instead of behind it; the lightbox's Show page button stays on one line. Checked in app mode: drag-to-next on the deck, ⌃ to the show page, heart + I'm going, ⌄ back to the same card, search "jazz" (39 rows) then swipe them, lightbox; zero page errors.
+
 ### 80f58d67 — The app looks like the mock (website unchanged)
 
 **2026-12-13.** Nick's iPhone screenshots showed the website inside the app. In the app only (html.ros-app): the rust ticker is gone (it sat on the status bar) and the header sits right under the status bar, 56px, raindrop mark, bell + mail; no search/Browse bar, no footer. Deck: poster card fills the space between header and buttons, cream ↑ button. Show page (Detail mock): poster/art hero with "VENUE presents / HEADLINER", cream sheet with title, venue · hood, time + chips, blurb, green Directions block, On the bill, Who's going (avatar stack, tap for the list), Miracles folded into a rust card, comments as cards, bottom bar Listen / Heart / I'm going / Tickets; pull down or ⌄ to go back. Following: green head with counts, Friends out tonight, Your bands, All/Bands/Venues/Friends chips, list rows with the reason. Messages: list and thread restyled (green bubbles for yours, compose pinned to the bottom). You: green head, Going / Hearted / Stubs, stub wall, phone alerts switch, Account settings + Log out. Venue and Band pages rebuilt from the same data as the mock pages. Every show list in the app is the new row (date, poster thumb, title, venue · time, heart). Website: screenshot-diffed against the previous commit at 390 and 1280, signed in and out, 0 changed pixels.
