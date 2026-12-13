@@ -13153,23 +13153,23 @@ window.myPastGoing = myPastGoing;
 </div>
 <style>
 #appTabs,#swLight{display:none}
-html.ros-app body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-html.ros-app .sw-ov{bottom:calc(64px + env(safe-area-inset-bottom))}
+html.ros-app body{padding-bottom:calc(58px + var(--sab))}
+html.ros-app .sw-ov{bottom:calc(58px + var(--sab))}
 html.ros-app .sw-x{display:none}
 /* In the app, sign-in is email only: Google blocks its sign-in inside app web views, and an
    Apple/Google redirect would leave the app (Tomatoes does the same). */
 html.ros-app #authOAuth{display:none !important}
-html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#fbf6ea;border-top:1px solid #ddd0b2;justify-content:space-around;align-items:center}
+html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:calc(58px + var(--sab));padding-bottom:var(--sab);box-sizing:border-box;background:#fbf6ea;border-top:1px solid #ddd0b2;justify-content:space-around;align-items:center}
 #appTabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;min-height:52px;justify-content:center;border:0;background:transparent;cursor:pointer;color:#7c6a55;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0}
 #appTabs button.on{color:#b5562b;font-weight:600}
 #appTabs svg{width:24px;height:24px}
 #swLight.on{display:flex;position:fixed;inset:0;z-index:60;background:#0f0c0a;flex-direction:column}
-#swLight .lb-top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 12px}
+#swLight .lb-top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + var(--sat,0px)) 14px 12px}
 #swLight .lb-top span{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#b9ad97}
 #swLight .lb-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,234,215,.14);color:#f3ead7;display:flex;align-items:center;justify-content:center;cursor:pointer}
 #swLight .lb-img{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;touch-action:pinch-zoom}
 #swLight .lb-img img{width:100%;max-height:100%;object-fit:contain}
-#swLight .lb-foot{display:flex;align-items:center;gap:12px;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+#swLight .lb-foot{display:flex;align-items:center;gap:12px;padding:14px 16px calc(18px + var(--sab,0px))}
 #swLight .lb-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
 #swLight .lb-t b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:17px;color:#f3ead7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #swLight .lb-t span{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#b9ad97}
@@ -13422,6 +13422,126 @@ html.ros-app .pf-page .pf-stubs canvas,html.ros-app .pf-page .pf-stubs .stub-foi
 /* Profile pages of other people: readable on cream. */
 html.ros-app .pf-page{color:#4a3526}
 </style>
+<style>
+/* ===== APP LOOK, ROUND 2 (Dec 13 2026, Nick on his iPhone: "listings are hard to see/read", "the YOU page
+   has really small text", "the icons at the bottom have an additional space below"). App only, as above.
+   Body text 16px+, titles 19px+, darker inks on cream. */
+html.ros-app.ros-inset{--sat:0px !important;--sab:0px !important}
+/* Tab bar: 58pt of icons + labels, then only the home-indicator inset. */
+html.ros-app #appTabs button{min-height:50px;font-size:12px;gap:2px;color:#5f4e3e}
+html.ros-app #appTabs button.on{color:#a14a23}
+/* Rows */
+.ar{align-items:flex-start;gap:14px;padding:12px;border-radius:16px;background:#fffaf0;border:1px solid #e4d8bd;color:#3a2a1e;margin:0 0 10px}
+.ar.tonight{border-color:#d9a184;box-shadow:inset 4px 0 0 #b5562b}
+.ar-th{width:76px;height:96px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.ar-ini{font-family:'Alfa Slab One',serif;font-size:24px}
+.ar-m{gap:4px;padding-top:1px}
+.ar-t{font-size:19px;line-height:1.2;color:#3a2a1e}
+.ar-v{font-family:'Bitter',Georgia,serif;font-weight:600;font-size:16px;letter-spacing:0;text-transform:none;color:#2f4a3e}
+.ar-w{font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.3px;text-transform:uppercase;color:#a14a23}
+.ar-c{white-space:normal;font-size:15px;line-height:1.35;color:#2f4a3e;background:#e3ece4;border-radius:12px;padding:3px 10px;margin-top:2px}
+.ar .heart{padding:10px;margin:-8px -8px 0 -4px}
+.ar .heart svg{width:24px;height:24px}
+.ap-k{font-size:15px;letter-spacing:1.2px;color:#2f4a3e;font-weight:500;margin:22px 0 12px}
+.ap-empty{font-size:16px;color:#5a4636}
+.ap-band{padding:18px 16px 20px}
+.ap-band h2{font-size:28px}
+.ap-band .ap-sub{font-size:16px;color:#e6efe9;line-height:1.4}
+.ap-band .ap-kick{font-size:14px;color:#dbe8df}
+.ap-btn{height:44px;font-size:15px;padding:0 18px;border-radius:22px}
+.ap-chips{gap:10px}
+.ap-chip{height:40px;padding:0 18px;border-radius:20px;font-size:15px;color:#3a2a1e;border-color:#b9a77f}
+.ap-faces{gap:14px;padding:2px 2px 6px}
+.ap-face{flex:0 0 88px;gap:5px}
+.ap-face .ring{width:80px;height:80px}
+.ap-face .ring.out{border-width:3px;padding:3px}
+.ap-face.band .ring{border:2px solid #c9b994;padding:2px}
+.ap-face .ring .ini{font-size:24px}
+.ap-face b{font-size:15px;max-width:88px;color:#3a2a1e}
+.ap-face span{font-size:14px;max-width:88px;color:#5a4636}
+.ap-note{font-size:16px}
+.ap-past{font-size:16px;line-height:1.7}
+.ap-claim{font-size:15px}
+/* Detail */
+.ad-where{font-size:17px;color:#2f4a3e}
+.ad-where a{color:#2f4a3e}
+.ad-when b{font-size:17px;color:#a14a23}
+.ad-chip{font-size:14px;padding:3px 10px;border-color:#b9a77f}
+.ad-top h1{font-size:26px}
+.ad-sheet .act-about p{font-size:16px}
+.ad-sheet .act-about-k,.ad-sheet .bill-acts .venue-most-k{font-size:15px;color:#2f4a3e}
+.ad-sheet .bill-act{font-size:16px;padding:6px 14px}
+.ad-dir .m span:first-child{font-size:15px;color:#dbe8df}
+.ad-dir .m span:last-child{font-size:16px}
+.ad-dir .go{font-size:15px;height:40px}
+.ad-sheet .tx-head h3,.ad-sheet .cmts-head h3,.ad-sheet .tx-count,.ad-sheet .cmts-count{font-size:15px;color:#2f4a3e}
+.ad-sheet .tx .tx-head h3{font-size:16px;color:#8f3f1f}
+.ad-sheet .tx .tx-head .ad-txsub{font-size:15px;color:#5a4636}
+.ad-sheet .tx-state,.ad-sheet .cmts-state{font-size:16px;color:#5a4636}
+.ad-wgs .t{font-size:16px;color:#5a4636}
+.ad-wgs .stack > *{width:36px;height:36px;font-size:14px}
+.ad-sheet .cmt-name,.ad-sheet .cmt-name a{font-size:14px;color:#2f4a3e}
+.ad-sheet .cmt-when{font-size:14px;color:#6b5444}
+.ad-sheet .cmt-body{font-size:16px;color:#3a2a1e}
+.ad-sheet .ad-hint{font-size:14px}
+.ad-sheet .resale-link{font-size:16px}
+.ad-sheet .aff-note{font-size:14px}
+.ad-bar .w{font-size:16px}
+/* Deck */
+html.ros-app .sw-venue{font-size:15px}
+html.ros-app .sw-when{font-size:17px}
+html.ros-app .sw-chip{font-size:13px}
+html.ros-app .sw-tally{font-size:14px;color:#e6dcc4}
+html.ros-app .sw-date{font-size:15px}
+html.ros-app .sw-count{font-size:14px;color:#5a4636}
+/* Messages */
+html.ros-app .dm-card-head{font-size:26px}
+html.ros-app .dm-who{font-size:17px}
+html.ros-app .dm-handle{font-size:14px}
+html.ros-app .dm-snippet{font-size:16px;color:#5a4636}
+html.ros-app .dm-when{font-size:14px}
+html.ros-app .dm-row .av{width:48px;height:48px;font-size:18px}
+html.ros-app .dm-msg .dm-body{font-size:16px}
+html.ros-app .dm-time{font-size:12px;opacity:.7}
+html.ros-app .dm-day{font-size:13px}
+html.ros-app .dm-seen{font-size:13px}
+html.ros-app .dm-head-name{font-size:19px}
+html.ros-app .dm-head-name .dm-handle{font-size:14px}
+/* Profiles (yours and friends') */
+html.ros-app .pf-page.ap-you .pf-head{padding:20px 16px;align-items:flex-start}
+html.ros-app .pf-page.ap-you .pf-head > .av{width:76px;height:76px;min-width:76px;font-size:30px}
+html.ros-app .pf-page.ap-you .pf-head > img.av{background:#b5562b}
+html.ros-app .pf-page.ap-them .pf-head > .av:not(img){background:#5b8a76 !important}
+html.ros-app .pf-page.ap-you .pf-name{font-size:26px;line-height:1.1}
+html.ros-app .pf-page.ap-you .pf-handle{font-size:16px;color:#e6efe9;margin-top:4px}
+html.ros-app .pf-page.ap-you .pf-counts,html.ros-app .pf-page.ap-you .pf-count{font-size:16px;color:#e6efe9}
+html.ros-app .pf-page.ap-you .pf-counts{margin-top:4px}
+html.ros-app .pf-page.ap-you .ap-stat{font-size:15px;color:#f6bd8f;margin-top:6px}
+html.ros-app .pf-page.ap-you .pf-actions{display:flex;gap:10px;margin-top:12px;padding:0}
+html.ros-app .pf-page.ap-you .pf-follow{height:42px;padding:0 18px;border-radius:21px;border:1.5px solid rgba(243,234,215,.6);background:transparent;color:#f3ead7;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.6px;text-transform:uppercase}
+html.ros-app .pf-page.ap-you .pf-follow:not(.is-following):not(.pf-message){background:#b5562b;border-color:#b5562b;color:#fff}
+html.ros-app .pf-page.ap-you .pf-follow.is-off{opacity:.5}
+html.ros-app .pf-page.ap-you .pf-empty{font-size:16px;color:#5a4636}
+html.ros-app .pf-page.ap-you .pf-prize,html.ros-app .pf-page.ap-you .pf-stub-how{font-size:15px;color:#5a4636;line-height:1.45}
+html.ros-app .pf-page .pf-people,html.ros-app .pf-page .people-name{font-size:16px;color:#3a2a1e}
+html.ros-app .pf-page .people-handle{font-size:14px;color:#5a4636}
+/* Stub wall: a sideways strip of full-size stubs, so the printing on them stays readable. */
+html.ros-app .pf-page .pf-stubs{display:grid;grid-auto-flow:column;grid-auto-columns:88%;grid-template-columns:none;overflow-x:auto;gap:12px;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+html.ros-app .pf-page .pf-stubs > *{scroll-snap-align:start}
+html.ros-app .pf-page .bdg-n{font-size:15px}
+html.ros-app .pf-page .bdg-how{font-size:14px;color:#5a4636}
+html.ros-app .pf-page .bdg-s{font-size:13px}
+.ad-sheet .act-about-more{font-size:15px}
+.ap-alert{font-size:17px;padding:15px 0;color:#3a2a1e}
+.ap-alert i{font-size:14px;color:#2f4a3e}
+.ap-tog{width:54px;height:32px;border-radius:16px}
+.ap-tog::after{width:26px;height:26px}
+.ap-tog.on::after{left:25px}
+.ap-acct .ap-btn{flex:1}
+/* Feed bits that show in the app (search results day headers) */
+html.ros-app .dayhead{font-size:19px}
+html.ros-app .dayhead .count{font-size:14px}
+</style>
 <nav id="appTabs" aria-label="App sections">
   <button type="button" data-tab="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg>Swipe</button>
   <button type="button" data-tab="following"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Following</button>
@@ -13443,6 +13563,18 @@ html.ros-app .pf-page{color:#4a3526}
   }catch(_){}
   if(!APP) return;   // the website never sees any of this
   document.documentElement.classList.add('ros-app');
+  // Round 2 (Nick: "additional space below the icons"): if the native web view already keeps the page out
+  // of the status bar / home indicator (contentInset "automatic", e.g. a build without the "never"
+  // setting synced), env() would add the same inset a second time. Then the visible page is shorter
+  // than the screen by about the insets, and the CSS insets are switched off (html.ros-inset).
+  function insetCheck(){
+    try{
+      var ae = document.activeElement; if(ae && /input|textarea|select/i.test(ae.tagName)) return;
+      var sh = Math.max(screen.height, screen.width), ih = Math.max(window.innerHeight, window.innerWidth);
+      document.documentElement.classList.toggle('ros-inset', !!(window.Capacitor && sh - ih > 30));
+    }catch(_){}
+  }
+  insetCheck(); window.addEventListener('resize', insetCheck); window.addEventListener('orientationchange', function(){ setTimeout(insetCheck, 300); });
   var KEY = 'ros_swipe';
   var ov = document.getElementById('swOv'), deck = document.getElementById('swDeck'), menu = document.getElementById('swMenu'), pill = document.getElementById('swPill');
   var SW = { list: [], idx: 0, open: false, resume: false, going: null, uid: null, sig: '', drag: null, busy: false, justDragged: false, renderLater: false, mode: 'tonight' };
@@ -13824,7 +13956,7 @@ html.ros-app .pf-page{color:#4a3526}
   var TAB = 'swipe';
   function paintTabs(){
     var rt = parseRoute().type, h = (typeof appHash === 'function' ? appHash() : location.hash) || '';
-    var t = SW.open ? 'swipe' : /^#\/messages/.test(h) ? 'messages' : /^#\/u\//.test(h) ? 'you' : (rt === 'feed' && state.following) ? 'following' : TAB;
+    var t = SW.open ? 'swipe' : /^#\/messages/.test(h) ? 'messages' : (/^#\/u\//.test(h) && TAB === 'you') ? 'you' : (rt === 'feed' && state.following) ? 'following' : TAB;
     document.querySelectorAll('#appTabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === t); });
   }
   function setTab(t){ TAB = t; paintTabs(); }
@@ -13888,16 +14020,22 @@ html.ros-app .pf-page{color:#4a3526}
   function hhmm(t){ return String(t || '').replace(/:00\s*/i, ' ').replace(/\s+/g, ' ').trim(); }
   function hood(s){ return s.neighborhood || ''; }
   // One list row: date block, poster thumb (or the stand-in colour), title, venue + time, an optional reason chip, a heart.
+  function whenTxt(s){
+    var d = s.date || '', t = tod(), tm = s.time ? hhmm(s.time) : '';
+    var dl = !d ? '' : d === t ? 'Tonight' : d === addDays(t, 1) ? 'Tomorrow' : DOW[dow(d)] + ' ' + MON[+d.split('-')[1] - 1] + ' ' + (+d.split('-')[2]);
+    return dl + (dl && tm ? ' · ' : '') + tm;
+  }
+  // One list row (Round 2, Nick: "listings are hard to see/read"): big poster thumb, 19px title,
+  // 16px venue, 16px date + time, a legible reason line, a heart. Tonight gets a rust edge.
   function appRow(s, opt){
     opt = opt || {};
-    var p = palOf(s), d = s.date || '', t = tod();
-    var dw = d === t ? 'Tonight' : (d ? DOW[dow(d)] : ''), dn = d ? +d.split('-')[2] : '';
-    var sub = (opt.noVenue ? '' : (s.venue || '')) + (s.time ? (opt.noVenue ? '' : ' · ') + hhmm(s.time) : '') + (opt.extra ? ' · ' + opt.extra : '');
-    return '<a class="ar" href="#/show/' + encodeURIComponent(slugOf(s)) + '">'
-      + '<span class="ar-d"><span class="dw">' + e(dw) + '</span><span class="dn">' + e(dn) + '</span></span>'
-      + '<span class="ar-th" style="background:' + p[0] + '">' + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>'
+    var p = palOf(s), tonight = (s.date || '') === tod();
+    var ven = (opt.noVenue ? '' : (s.venue || '')) + (opt.extra ? ((opt.noVenue ? '' : ' · ') + opt.extra) : '');
+    return '<a class="ar' + (tonight ? ' tonight' : '') + '" href="#/show/' + encodeURIComponent(slugOf(s)) + '">'
+      + '<span class="ar-th" style="background:' + p[0] + '">' + '<span class="ar-ini" style="color:' + p[1] + '">' + e(initials(headliner(s))) + '</span>' + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>'
       + '<span class="ar-m"><span class="ar-t">' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</span>'
-      + '<span class="ar-v">' + e(sub) + '</span>'
+      + (ven ? '<span class="ar-v">' + e(ven) + '</span>' : '')
+      + '<span class="ar-w">' + e(whenTxt(s)) + '</span>'
       + (opt.chip ? '<span class="ar-c">' + e(opt.chip) + '</span>' : '') + '</span>'
       + (opt.heart === false || typeof heartBtn !== 'function' ? '' : heartBtn(s))
       + '</a>';
@@ -14110,9 +14248,41 @@ html.ros-app .pf-page{color:#4a3526}
   // ---- 4. Following (Following.dc.html) ----
   var FOLLOW_FILTER = 'all';
   function initials(n){ var w = String(n || '').replace(/^the\s+/i, '').split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
+  // A person's picture: their profile photo (the avatar the inbox shows) or their initials.
+  function personPic(uid, nm){
+    var c = (typeof AV_CACHE !== 'undefined' && AV_CACHE[uid]) || {};
+    if(c.avatar_url) return '<img class="ini" src="' + e(c.avatar_url) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;ini&quot; style=&quot;background:' + e(typeof avColor === 'function' ? avColor(uid) : '#5b8a76') + '&quot;>' + e(initials(nm)) + '</span>\'">';
+    return '<span class="ini" style="background:' + e(typeof avColor === 'function' ? avColor(uid) : '#5b8a76') + '">' + e(initials(nm)) + '</span>';
+  }
+  // A band's picture, best first (the same order the band page uses): the verified press photo
+  // (Ticketmaster, actsV[].img), a poster where they are the only act, then a poster they headline.
+  var ARCH_SHOWS = null;
+  function bandImage(n){
+    var slug = bandSlug(n), ver = '', solo = '', head = '';
+    var pool = (state.shows || []).concat(ARCH_SHOWS || []);
+    for(var i = 0; i < pool.length; i++){
+      var s = pool[i], a;
+      if(!ver && s.actsV) for(var k = 0; k < s.actsV.length; k++){ if(s.actsV[k].img && bandSlug(s.actsV[k].n) === slug){ ver = s.actsV[k].img; break; } }
+      if(ver) break;
+      if(!s.imageUrl || (solo && head)) continue;
+      try{ a = showActs(s); }catch(_){ a = []; }
+      if(!solo && a.length === 1 && bandSlug(a[0]) === slug) solo = s.imageUrl;
+      else if(!head && a.length && bandSlug(a[0]) === slug) head = s.imageUrl;
+    }
+    return ver || solo || head || '';
+  }
+  function bandPic(n){
+    var img = bandImage(n), bg = PALS[hash(n) % PALS.length];
+    var ini = '<span class="ini" style="background:' + bg[0] + ';color:' + bg[1] + '">' + e(initials(n)) + '</span>';
+    return img ? '<img class="ini" src="' + e(img) + '" alt="" loading="lazy" onerror="this.outerHTML=this.getAttribute(\'data-f\')" data-f="' + e(ini) + '">' : ini;
+  }
   function faceRing(inner, ring){ return '<span class="ring' + (ring ? ' out' : '') + '">' + inner + '</span>'; }
   function appFollowing(){
     var wrap = document.getElementById('results'); if(!wrap) return;
+    if(ARCH_SHOWS === null && typeof loadArchive === 'function'){
+      ARCH_SHOWS = [];
+      Promise.resolve(loadArchive()).then(function(a){ ARCH_SHOWS = (a && a.shows) || []; if(state.following && parseRoute().type === 'feed' && !SW.open) appFollowing(); }, function(){});
+    }
     var t = tod();
     var list = filtered().filter(function(s){ return (s.date || '') >= t; });
     var bands = [], venues = [];
@@ -14136,7 +14306,8 @@ html.ros-app .pf-page{color:#4a3526}
     if(tonightPeople.length){
       html += '<div class="ap-k">Friends out tonight</div><div class="ap-faces">' + tonightPeople.slice(0, 20).map(function(x){
         var nm = x.p.display_name || x.p.handle || '';
-        return '<a class="ap-face" href="#/show/' + encodeURIComponent(slugOf(x.s)) + '">' + faceRing(avImg(x.p.user_id, nm, 'ini'), true) + '<b>' + e(nm.split(' ')[0]) + '</b><span>' + e(typeof bpShortVenue === 'function' ? bpShortVenue(x.s.venue) : x.s.venue) + '</span></a>';
+        var href = x.p.handle ? '#/u/' + encodeURIComponent(x.p.handle) : '#/show/' + encodeURIComponent(slugOf(x.s));
+        return '<a class="ap-face" href="' + href + '">' + faceRing(personPic(x.p.user_id, nm), true) + '<b>' + e(nm.split(' ')[0]) + '</b><span>' + e(typeof bpShortVenue === 'function' ? bpShortVenue(x.s.venue) : x.s.venue) + '</span></a>';
       }).join('') + '</div>';
     }
     if(bands.length){
@@ -14144,8 +14315,7 @@ html.ros-app .pf-page{color:#4a3526}
         var one = new Set([_normTitle(n)]); try{ one.add('act:' + ArtistResolver.actKey(n)); }catch(_){}
         var nx = null; for(var i = 0; i < state.shows.length && !nx; i++){ var s = state.shows[i]; if((s.date || '') >= t && showMatchesBand(s, one)) nx = s; }
         var when = nx ? (nx.date === t ? 'Tonight' : DOW[dow(nx.date)] + ' · ' + (typeof bpShortVenue === 'function' ? bpShortVenue(nx.venue) : nx.venue)) : 'No dates yet';
-        var bg = PALS[hash(n) % PALS.length];
-        return '<a class="ap-face" href="' + (typeof bandHref === 'function' ? bandHref(n) : '#') + '">' + faceRing('<span class="ini" style="background:' + bg[0] + ';color:' + bg[1] + '">' + e(initials(n)) + '</span>', false) + '<b>' + e(n) + '</b><span>' + e(when) + '</span></a>';
+        return '<a class="ap-face band" href="' + (typeof bandHref === 'function' ? bandHref(n) : '#') + '">' + faceRing(bandPic(n), false) + '<b>' + e(n) + '</b><span>' + e(when) + '</span></a>';
       }).join('') + '</div>';
     }
     var F = [['all','All'],['bands','Bands'],['venues','Venues'],['friends','Friends']];
@@ -14240,8 +14410,11 @@ html.ros-app .pf-page{color:#4a3526}
   // ---- 4. You (You.dc.html): your own profile gets the green head, Going / Hearted / Stubs tabs, phone alerts ----
   function appYou(){
     var page = document.querySelector('#results .pf-page'); if(!page || page.classList.contains('ap-you')) return;
-    if(!page.querySelector('.pf-you')) return;          // someone else's profile: only the cream recolour applies
+    // Round 2: a friend's profile (tapped from Following) gets the same layout as yours, with their
+    // Follow / Message buttons; only your own adds phone alerts and account buttons.
+    var me = !!page.querySelector('.pf-you');
     page.classList.add('ap-you');
+    if(!me) page.classList.add('ap-them');
     var secs = Array.prototype.slice.call(page.querySelectorAll(':scope > .pf-section'));
     var by = {}; secs.forEach(function(s){ var h = s.querySelector('.pf-section-head'); var k = h ? h.textContent : ''; if(/^Upcoming/.test(k)) by.going = s; else if(/^Hoping/.test(k)) by.hearted = s; else if(/^Stubs/.test(k)) by.stubs = s; });
     var ids = page.querySelector('.pf-id');
@@ -14267,7 +14440,7 @@ html.ros-app .pf-page{color:#4a3526}
     paint();
     // Hearted fills in after a second request; keep its count in step.
     if(by.hearted) new MutationObserver(paint).observe(by.hearted, { childList: true });
-    // Stub wall heading stays visible under the tabs when Stubs is picked.
+    if(!me){ var act = page.querySelector('.pf-actions'); if(act && ids) ids.appendChild(act); return; }
     // Phone alerts: what the app sends, and the switch that matters (iOS permission).
     var al = document.createElement('section'); al.className = 'ap-alerts';
     var kinds = ['New shows from bands you follow','Messages and mentions','Free tickets (Miracles)','People who follow you'];
