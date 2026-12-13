@@ -2890,6 +2890,7 @@ DEFAULT_OG_IMAGE = SITE + "/logo_share.png"   # square, so Facebook draws the sm
 # ---------------------------------------------------------------------------
 OG_DIR = os.path.join(HERE, "og")
 OG_DAYS = 30
+POSTED = os.path.join(OG_DIR, "posted.json")  # slugs posted to Facebook
 OG_W, OG_H = 1200, 630
 
 
@@ -2954,8 +2955,9 @@ def _poster_bytes(sess, src):
     raise RuntimeError(" / ".join(errs))
 
 
-def build_og_cards(shows):
-    """Render share cards for upcoming shows. Returns {slug: public_url}."""
+def build_og_cards(shows, keep_rows=()):
+    """Render share cards for upcoming shows, plus any past show that went out
+    as a Facebook post (keep_rows). Returns {slug: public_url}."""
     import hashlib
     try:
         import requests
@@ -2979,6 +2981,15 @@ def build_og_cards(shows):
         slug = make_slug(s)
         if slug and img.startswith("http") and today.isoformat() <= d <= last:
             want[slug] = img
+    # Shows already posted to Facebook keep their card for good (Dec 13 2026,
+    # Nick): once a show passed, its card was pruned and the page fell back to
+    # the venue's own poster URL, which Facebook can't load, so old posts lost
+    # their pictures.
+    for s in keep_rows:
+        img = (s.get("imageUrl") or "").strip()
+        slug = make_slug(s)
+        if slug and img.startswith("http"):
+            want.setdefault(slug, img)
     made = kept = asis = failed = 0
     urls, new_idx = {}, {}
     sess = requests.Session()
@@ -3273,12 +3284,24 @@ def write_clean_urls(shows, venues):
     for d in (SHOW_PAGES, VENUE_PAGES):
         shutil.rmtree(d, ignore_errors=True)
         os.makedirs(d, exist_ok=True)
-    cards = build_og_cards(shows)
+    try:
+        posted = set(json.load(open(POSTED)))
+    except Exception:
+        posted = set()
+    cards = build_og_cards(shows, [s for s in rows if make_slug(s) in posted])
     # Daily TONIGHT Facebook post (Nov 25 2026): og/tonight/posts.json, read
     # at noon by Supabase (supabase/schema-fb-tonight.sql). Never breaks the build.
     try:
         import tonight_post
-        tonight_post.build(shows, make_slug, HERE, cards=cards)
+        _tp = tonight_post.build(shows, make_slug, HERE, cards=cards) or []
+        # remember every show that goes out on Facebook (its card is kept)
+        _today = datetime.date.today().isoformat()
+        for _p in _tp:
+            _m = re.search(r"/show/([^/]+)/", _p.get("link") or "")
+            if _m and (_p.get("date") or "") <= _today:
+                posted.add(_m.group(1))
+        with open(POSTED, "w") as f:
+            json.dump(sorted(posted), f, indent=0)
     except Exception as e:  # noqa: BLE001
         print(f"WARN tonight_post: {e}")
     # Weekly email (Nov 25 2026): og/newsletter/latest.html, sent Thursdays
