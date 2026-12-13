@@ -13153,13 +13153,13 @@ window.myPastGoing = myPastGoing;
 </div>
 <style>
 #appTabs,#swLight{display:none}
-html.ros-app body{padding-bottom:calc(58px + var(--sab))}
-html.ros-app .sw-ov{bottom:calc(58px + var(--sab))}
+html.ros-app body{padding-bottom:var(--tabbar)}
+html.ros-app .sw-ov{bottom:var(--tabbar)}
 html.ros-app .sw-x{display:none}
 /* In the app, sign-in is email only: Google blocks its sign-in inside app web views, and an
    Apple/Google redirect would leave the app (Tomatoes does the same). */
 html.ros-app #authOAuth{display:none !important}
-html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:calc(58px + var(--sab));padding-bottom:var(--sab);box-sizing:border-box;background:#fbf6ea;border-top:1px solid #ddd0b2;justify-content:space-around;align-items:center}
+html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tabbar);padding-bottom:var(--tabpad);box-sizing:border-box;background:#fbf6ea;border-top:1px solid #ddd0b2;justify-content:space-around;align-items:center}
 #appTabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;min-height:52px;justify-content:center;border:0;background:transparent;cursor:pointer;color:#7c6a55;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0}
 #appTabs button.on{color:#b5562b;font-weight:600}
 #appTabs svg{width:24px;height:24px}
@@ -13180,7 +13180,7 @@ html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
    Venue / Band artboards) applied to the iPhone app. Every rule is under html.ros-app, which only the app
    block below sets -- rainorshows.com never matches any of this. --sat/--sab are the iPhone's safe areas
    (contentInset is "never" in the shell, so env() is the one and only inset). */
-html.ros-app{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);scroll-padding-top:calc(60px + var(--sat))}
+html.ros-app{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--tabpad:max(6px,calc(var(--sab) * .5));--tabbar:calc(50px + var(--tabpad));scroll-padding-top:calc(60px + var(--sat))}
 html.ros-app body{background:#f3ead7}
 /* 1. Header: just under the status bar, compact. No ticker (it sat on the status bar), no search row, no footer. */
 html.ros-app #ticker,html.ros-app .controls,html.ros-app .foot-bar,html.ros-app .a2hs-bar,html.ros-app #mastSearch,html.ros-app #mastSearchBtn,html.ros-app #quickMenuBtn,html.ros-app .statusbar{display:none !important}
@@ -13214,7 +13214,7 @@ html.ros-app.ros-search .controls .ctl-row + .ctl-row,html.ros-app.ros-search .c
 html.ros-app.ros-search .controls .search-pill{min-width:0;width:100%;background:#fff;border:1.5px solid #c9b994;border-radius:22px;color:#4a3526;padding:10px 14px}
 html.ros-app.ros-search .controls .search-pill input{color:#4a3526;font-size:16px;font-family:'Bitter',Georgia,serif}
 html.ros-app.ros-search .controls .search-pill input::placeholder{color:#8a7863}
-html.ros-app .stub-flash{bottom:calc(84px + var(--sab)) !important}
+html.ros-app .stub-flash{bottom:calc(var(--tabbar) + 16px) !important}
 html.ros-app #swLight .lb-go{white-space:nowrap;flex:0 0 auto}
 /* 2. Swipe card: the cream "more" button from PosterCover. */
 html.ros-app .sw-more{width:40px;height:40px;border:0;background:#f3ead7;color:#4a3526}
@@ -13275,7 +13275,7 @@ html.ros-app .sw-card{box-shadow:0 8px 24px rgba(74,53,38,.28)}
 
 /* ---- 3. Show details (Detail.dc.html): hero, cream sheet, green directions, rust Miracles, bottom action bar ---- */
 html.ros-app.ros-detail #siteHeader,html.ros-app.ros-detail #appTabs,html.ros-app.ros-thread #appTabs{display:none !important}
-html.ros-app.ros-detail body{padding-bottom:calc(78px + var(--sab))}
+html.ros-app.ros-detail body{padding-bottom:calc(64px + var(--tabpad))}
 html.ros-app.ros-detail .results-inner{padding:0}
 html.ros-app.ros-detail .show-grid{display:none}
 .ad-hero{position:relative;height:calc(200px + var(--sat));overflow:hidden;background:#2f3e46}
@@ -13349,7 +13349,7 @@ html.ros-app.ros-detail .show-grid{display:none}
 .ad-sheet .cmt-body{color:#4a3526;font-size:14.5px;line-height:1.45}
 .ad-sheet .cmt-form textarea,.ad-sheet .cmt-input{background:#fff;border:1.5px solid #c9b994;border-radius:22px;color:#4a3526}
 .ad-sheet .ad-hint{font-size:13px;color:#6b5444;text-align:right;margin-top:-6px}
-.ad-bar{position:fixed;left:0;right:0;bottom:0;z-index:46;display:flex;gap:8px;padding:12px 16px calc(12px + var(--sab));background:#fbf6ea;border-top:1px solid #ddd0b2}
+.ad-bar{position:fixed;left:0;right:0;bottom:0;z-index:46;display:flex;gap:8px;padding:8px 16px var(--tabpad);background:#fbf6ea;border-top:1px solid #ddd0b2}
 .ad-bar .c{width:48px;height:48px;border-radius:50%;border:2px solid #3f6555;background:#fbf6ea;display:flex;align-items:center;justify-content:center;flex:0 0 auto;cursor:pointer;padding:0;box-sizing:border-box}
 .ad-bar .c.h{border-color:#b5562b}
 .ad-bar .c.h.on{background:#b5562b}
@@ -13383,7 +13383,7 @@ html.ros-app .dm-msg.dm-mine{background:#3d574a;color:#f3ead7;border-radius:18px
 html.ros-app .dm-msg .dm-body{font-size:15px;line-height:1.4;background:none;padding:0;color:inherit}
 html.ros-app .dm-time{color:inherit;opacity:.55}
 html.ros-app .dm-seen{color:#6b5444}
-html.ros-app .dm-compose{flex:0 0 auto;display:flex;gap:10px;align-items:center;padding:10px 14px calc(10px + var(--sab));background:#fbf6ea;border-top:1px solid #ddd0b2;margin:0}
+html.ros-app .dm-compose{flex:0 0 auto;display:flex;gap:10px;align-items:center;padding:8px 14px var(--tabpad);background:#fbf6ea;border-top:1px solid #ddd0b2;margin:0}
 html.ros-app .dm-compose textarea{flex:1 1 auto;min-height:44px;border-radius:22px;border:1.5px solid #c9b994;background:#fff;padding:11px 16px;font-family:'Bitter',Georgia,serif;font-size:16px;line-height:1.3;color:#4a3526;-webkit-text-fill-color:#4a3526;resize:none}
 html.ros-app .dm-compose textarea:focus{outline:0;border-color:#3f6555}
 html.ros-app .dm-compose .tx-send{width:44px;height:44px;border-radius:50%;padding:0;background:#b5562b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;color:transparent;font-size:0;border:0;flex:0 0 auto}
@@ -13426,9 +13426,10 @@ html.ros-app .pf-page{color:#4a3526}
 /* ===== APP LOOK, ROUND 2 (Dec 13 2026, Nick on his iPhone: "listings are hard to see/read", "the YOU page
    has really small text", "the icons at the bottom have an additional space below"). App only, as above.
    Body text 16px+, titles 19px+, darker inks on cream. */
-html.ros-app.ros-inset{--sat:0px !important;--sab:0px !important}
+html.ros-app.ros-inset{--sat:0px !important;--sab:0px !important;--tabpad:6px !important;--tabbar:56px !important}
 /* Tab bar: 58pt of icons + labels, then only the home-indicator inset. */
-html.ros-app #appTabs button{min-height:50px;font-size:12px;gap:2px;color:#5f4e3e}
+html.ros-app #appTabs{align-items:flex-start}
+html.ros-app #appTabs button{height:50px;min-height:50px;font-size:11.5px;gap:3px;color:#5f4e3e;padding-top:2px}
 html.ros-app #appTabs button.on{color:#a14a23}
 /* Rows */
 .ar{align-items:flex-start;gap:14px;padding:12px;border-radius:16px;background:#fffaf0;border:1px solid #e4d8bd;color:#3a2a1e;margin:0 0 10px}
@@ -13541,6 +13542,77 @@ html.ros-app .pf-page .bdg-s{font-size:13px}
 /* Feed bits that show in the app (search results day headers) */
 html.ros-app .dayhead{font-size:19px}
 html.ros-app .dayhead .count{font-size:14px}
+</style>
+<style>
+/* ===== APP LOOK, ROUND 3 (Dec 13 2026, Nick: "followers and following list needs work, still VERY small";
+   tab bar still too tall). App only. */
+/* Tab bar: 50pt of icon + label, then half the home-indicator inset (Instagram/Spotify height). */
+html.ros-app #appTabs svg{width:24px;height:24px}
+/* Profile head, tighter: avatar beside name, then big stat numbers. */
+html.ros-app .pf-page.ap-you .pf-head{padding:14px 16px 16px;gap:14px;align-items:center;flex-wrap:wrap}
+html.ros-app .pf-page.ap-you .pf-head > .av{width:68px;height:68px;min-width:68px;font-size:27px}
+html.ros-app .pf-page.ap-you .pf-id{flex:1 1 0;min-width:0}
+html.ros-app .pf-page.ap-you .pf-name{font-size:24px}
+html.ros-app .pf-page.ap-you .pf-handle{margin-top:2px}
+html.ros-app .pf-page.ap-you .pf-counts[hidden]{display:none}
+html.ros-app .pf-page.ap-you .ap-stat{font-size:14px;margin-top:4px}
+html.ros-app .pf-page.ap-you .pf-people{display:none !important}
+.ap-stats{display:flex;gap:8px;margin-top:10px}
+.ap-stats button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 10px 8px;border-radius:12px;border:0;background:rgba(243,234,215,.12);color:#f3ead7;cursor:pointer;text-align:left}
+.ap-stats button:active{background:rgba(243,234,215,.22)}
+.ap-stats b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;line-height:1.05;color:#fffaf0}
+.ap-stats span{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.6px;text-transform:uppercase;color:#dbe8df;white-space:nowrap}
+html.ros-app .pf-page.ap-you .pf-actions{flex:1 1 100%;margin-top:2px}
+.ap-pplrow{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1px solid #c9d8cd;background:#e8f0ea;text-align:left;cursor:pointer;color:#2f4a3e}
+.ap-pplrow .ic{width:44px;height:44px;border-radius:50%;background:#fffaf0;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ap-pplrow .t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ap-pplrow b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:19px;color:#2f4a3e}
+.ap-pplrow i{font-style:normal;font-size:15px;color:#3d574a}
+/* People screen */
+html.ros-app.ros-people body{overflow:hidden}
+.app-ppl{position:fixed;inset:0;z-index:44;background:#f3ead7;display:flex;flex-direction:column}
+.app-ppl[hidden]{display:none}
+.pp-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:var(--sat) 14px 0;height:calc(58px + var(--sat));box-sizing:border-box;background:#3f6555;color:#f3ead7}
+.pp-back{width:44px;height:44px;border-radius:22px;border:0;background:rgba(243,234,215,.14);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;padding:0}
+.pp-title{display:flex;flex-direction:column;min-width:0}
+.pp-title b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:20px;line-height:1.15;color:#f3ead7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-title span{font-size:15px;color:#dbe8df}
+.pp-tabs{flex:0 0 auto;display:flex;background:#3d574a}
+.pp-tabs button{flex:1 1 0;height:50px;border:0;background:transparent;color:#cfe0d6;font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;border-bottom:3px solid transparent}
+.pp-tabs button i{font-style:normal;font-family:'Alfa Slab One',serif;font-size:16px;letter-spacing:0;margin-left:4px}
+.pp-tabs button.on{color:#fffaf0;border-bottom-color:#f3b07c}
+.pp-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px calc(var(--tabbar) + 16px)}
+.pp-k{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:1.2px;text-transform:uppercase;color:#2f4a3e;margin:6px 0 10px}
+.pp-search{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;margin:2px 0 12px;border-radius:23px;border:1.5px solid #c9b994;background:#fff}
+.pp-search input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;font-family:'Bitter',Georgia,serif;font-size:16px;color:#3a2a1e}
+.pp-row{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 0 8px;border-radius:14px;background:#fffaf0;border:1px solid #e4d8bd;cursor:pointer}
+.pp-row.req{background:#fdf0e6;border-color:#e3b79a;flex-wrap:wrap}
+.pp-av{width:54px;height:54px;flex:0 0 auto;border-radius:50%;overflow:hidden;display:flex}
+.pp-av .ini{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:20px;color:#fff;object-fit:cover}
+.pp-m{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pp-m b{font-family:'Bitter',Georgia,serif;font-weight:600;font-size:18px;color:#3a2a1e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-m b small{font-weight:400;font-size:14px;color:#5a4636}
+.pp-m > span{font-size:15px;color:#5a4636;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-m em{font-style:normal;font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.4px;text-transform:uppercase;color:#a14a23;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-m em.req{color:#8f3f1f}
+.pp-btn{flex:0 0 auto;height:38px;padding:0 14px;border-radius:19px;border:1.5px solid #3f6555;background:transparent;color:#2f4a3e;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.pp-btn.solid{background:#b5562b;border-color:#b5562b;color:#fff}
+.pp-btn:disabled{opacity:.5}
+.pp-req{display:flex;gap:8px;flex:1 1 100%;padding-left:66px}
+.pp-req .pp-btn{flex:1 1 0}
+.pp-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:48px 18px;font-size:16px;line-height:1.45;color:#5a4636}
+.pp-empty b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:21px;color:#3a2a1e}
+.pp-empty .ap-btn{margin-top:8px}
+/* Who's going, full list (show page): the same big rows. */
+.ad-sheet .wg.ad-open .wg-list{background:transparent;box-shadow:none;gap:8px}
+.ad-sheet .wg-row{padding:10px 12px;gap:12px;border:1px solid #e4d8bd;border-radius:14px;background:#fffaf0;flex-wrap:nowrap}
+.ad-sheet .wg-row:first-child{border-top:1px solid #e4d8bd}
+.ad-sheet .wg-row .av{width:48px;height:48px;font-size:18px;flex:0 0 auto}
+.ad-sheet .wg-name{font-size:18px;font-weight:600;color:#3a2a1e}
+.ad-sheet .wg-name a{color:#3a2a1e;text-decoration:none}
+.ad-sheet .wg-row .tx-msgbtn{height:36px;padding:0 14px;font-size:14px;border-radius:18px}
+.ad-sheet .wg-more{font-size:15px;color:#a14a23;background:none;border:0;padding:6px 0;font-family:'Oswald',sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.ad-sheet .wg-others{font-size:15px;color:#5a4636}
 </style>
 <nav id="appTabs" aria-label="App sections">
   <button type="button" data-tab="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg>Swipe</button>
@@ -14303,6 +14375,8 @@ html.ros-app .dayhead .count{font-size:14px}
       html += '<div class="ap-empty" style="padding-top:18px">Sign in, then heart bands and venues (or follow people) to see their shows here.</div><div class="ap-btns"><button type="button" class="ap-btn solid" data-ap-signin>Sign in</button></div>';
       wrap.innerHTML = html; bindCommon(wrap); return;
     }
+    // Round 3: People (your followers and who you follow) gets its own row, right under the header.
+    html += '<button type="button" class="ap-pplrow" data-ap-people><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f4a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.4 2 5 5"/></svg></span><span class="t"><b>People</b><i>Your followers and following</i></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a4636" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>';
     if(tonightPeople.length){
       html += '<div class="ap-k">Friends out tonight</div><div class="ap-faces">' + tonightPeople.slice(0, 20).map(function(x){
         var nm = x.p.display_name || x.p.handle || '';
@@ -14319,7 +14393,8 @@ html.ros-app .dayhead .count{font-size:14px}
       }).join('') + '</div>';
     }
     var F = [['all','All'],['bands','Bands'],['venues','Venues'],['friends','Friends']];
-    html += '<div class="ap-chips">' + F.map(function(f){ return '<button type="button" class="ap-chip' + (FOLLOW_FILTER === f[0] ? ' on' : '') + '" data-ap-ff="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>';
+    html += '<div class="ap-chips">' + F.map(function(f){ return '<button type="button" class="ap-chip' + (FOLLOW_FILTER === f[0] ? ' on' : '') + '" data-ap-ff="' + f[0] + '">' + f[1] + '</button>'; }).join('')
+      + '</div>';
     var shown = list.filter(function(s){
       if(FOLLOW_FILTER === 'bands') return showMatchesBand(s, bfs);
       if(FOLLOW_FILTER === 'venues') return venues.indexOf(s.venue) !== -1;
@@ -14330,6 +14405,7 @@ html.ros-app .dayhead .count{font-size:14px}
       : '<div class="ap-empty">' + (bands.length + venues.length ? 'Nothing coming up here yet.' : 'Heart some bands and venues, or follow people from their profiles, to see their shows here.') + '</div>';
     wrap.innerHTML = html;
     bindCommon(wrap);
+    var pc = wrap.querySelector('[data-ap-people]'); if(pc) pc.addEventListener('click', openMyPeople);
     wrap.querySelectorAll('[data-ap-ff]').forEach(function(b){ b.addEventListener('click', function(){ FOLLOW_FILTER = b.getAttribute('data-ap-ff'); appFollowing(); }); });
   }
   function bindCommon(wrap){
@@ -14422,7 +14498,14 @@ html.ros-app .dayhead .count{font-size:14px}
     var nStubs = by.stubs ? (parseInt((by.stubs.querySelector('.pf-count') || {}).textContent, 10) || 0) : 0;
     var weekEnd = addDays(tod(), 7), wk = 0;
     if(by.going) by.going.querySelectorAll('.ar').forEach(function(a){ var sl = decodeURIComponent((a.getAttribute('href') || '').replace('#/show/', '')); var s = state.shows.find(function(x){ return x._slug === sl; }); if(s && s.date <= weekEnd) wk++; });
-    if(ids && !ids.querySelector('.ap-stat')) ids.insertAdjacentHTML('beforeend', '<div class="ap-stat">' + nStubs + (nStubs === 1 ? ' stub' : ' stubs') + ' · ' + wk + ' going this week</div>');
+    // Round 3: Followers / Following / Stubs as big tappable numbers (the People screen, the stub wall).
+    statBlocks(page);
+    var stb = page.querySelector('.ap-stats');
+    if(stb && !stb.querySelector('[data-ap-stubs]')){
+      stb.insertAdjacentHTML('beforeend', '<button type="button" data-ap-stubs><b>' + nStubs + '</b><span>' + (nStubs === 1 ? 'Stub' : 'Stubs') + '</span></button>');
+      stb.querySelector('[data-ap-stubs]').addEventListener('click', function(){ if(by.stubs) by.stubs.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    }
+    if(ids && wk && !ids.querySelector('.ap-stat')) ids.insertAdjacentHTML('beforeend', '<div class="ap-stat">' + wk + ' going this week</div>');
     var tabs = document.createElement('div'); tabs.className = 'ap-chips';
     var T = [['going','Going'],['hearted','Hearted'],['stubs','Stubs']], cur2 = 'going';
     function paint(){
@@ -14462,6 +14545,209 @@ html.ros-app .dayhead .count{font-size:14px}
     });
     al.querySelector('[data-ap-settings]').addEventListener('click', function(ev){ ev.stopPropagation(); var b = document.getElementById('quickMenuBtn'); if(b) b.click(); });
     al.querySelector('[data-ap-logout]').addEventListener('click', function(){ var b = document.getElementById('authLogoutBtn'); if(b) b.click(); });
+  }
+
+  // =====================================================================
+  // ROUND 3 (Dec 13 2026, Nick: "followers and following list needs work, still VERY small, and only
+  // accessible from small text link at top of profile"). A full People screen: Followers | Following,
+  // big rows, Follow / Following / Requested per row (the site's own follows insert/delete, which the
+  // database turns into a request), follow requests with Accept / Decline on your own Followers, search
+  // past 10 people. Reached from the stat blocks on every profile and the People chip on Following.
+  // =====================================================================
+  var PROFILE_IDS = {};   // handle -> profile row, caught from the profile page's own lookup (no extra request)
+  (function hookProfileLookup(tries){
+    var sb = (typeof profileClient === 'function') ? profileClient() : null;
+    if(!sb || !sb.rpc){ if((tries || 0) < 80) setTimeout(function(){ hookProfileLookup((tries || 0) + 1); }, 250); return; }
+    if(sb.__apHooked) return; sb.__apHooked = true;
+    var orig = sb.rpc;
+    sb.rpc = function(n, a){
+      var b = orig.apply(this, arguments);
+      if(n === 'profile_by_handle' && b && typeof b.then === 'function'){
+        var t = b.then;
+        b.then = function(res, rej){
+          return t.call(b, function(v){ try{ var p = v && v.data && (Array.isArray(v.data) ? v.data[0] : v.data); if(p && p.handle) PROFILE_IDS[String(p.handle).toLowerCase()] = p; }catch(_){} return res ? res(v) : v; }, rej);
+        };
+      }
+      return b;
+    };
+  })();
+  async function myId(){
+    if(SW.uid) return SW.uid;
+    var sb = txClient(); if(!sb) return null;
+    try{ var s = (await sb.auth.getSession()).data.session; return s && s.user ? s.user.id : null; }catch(_){ return null; }
+  }
+  var PP = { el: null, target: null, tab: 'followers', lists: {}, mine: {}, reqs: [], q: '', me: null, counts: {} };
+  function ppEl(){
+    if(PP.el) return PP.el;
+    var d = document.createElement('div'); d.className = 'app-ppl'; d.id = 'apPeople'; d.hidden = true;
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'People');
+    d.innerHTML = '<div class="pp-head"><button type="button" class="pp-back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3ead7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="pp-title"><b></b><span></span></div></div>'
+      + '<div class="pp-tabs" role="tablist"><button type="button" role="tab" data-pp-tab="followers">Followers</button><button type="button" role="tab" data-pp-tab="following">Following</button></div>'
+      + '<div class="pp-body"></div>';
+    document.body.appendChild(d);
+    d.querySelector('.pp-back').addEventListener('click', ppClose);
+    d.querySelector('.pp-tabs').addEventListener('click', function(ev){ var b = ev.target.closest('[data-pp-tab]'); if(!b) return; PP.tab = b.getAttribute('data-pp-tab'); PP.q = ''; ppPaint(); });
+    d.querySelector('.pp-body').addEventListener('click', ppClick);
+    d.querySelector('.pp-body').addEventListener('input', function(ev){ if(ev.target.matches('.pp-search input')){ PP.q = ev.target.value; ppPaintRows(); } });
+    PP.el = d; return d;
+  }
+  function ppClose(){ if(PP.el){ PP.el.hidden = true; } root.classList.remove('ros-people'); }
+  window.addEventListener('popstate', ppClose);
+  // Who of the people you follow is out tonight, and where (the Following feed already loaded this).
+  function tonightWhere(){
+    var t = tod(), out = {};
+    try{ Object.keys(FOLLOW_GOING.bySlug || {}).forEach(function(sl){
+      var s = (state.shows || []).find(function(x){ return x._slug === sl; });
+      if(s && s.date === t) (FOLLOW_GOING.bySlug[sl] || []).forEach(function(r){ if(!out[r.user_id]) out[r.user_id] = s.venue || ''; });
+    }); }catch(_){}
+    return out;
+  }
+  async function appPeople(target, tab){
+    // target: { id, handle, name, me, followers, following }
+    var d = ppEl();
+    PP.target = target; PP.tab = tab || 'followers'; PP.q = ''; PP.lists = {}; PP.reqs = []; PP.mine = {};
+    PP.counts = { followers: target.followers, following: target.following };
+    d.querySelector('.pp-title b').textContent = target.name || ('@' + target.handle);
+    d.querySelector('.pp-title span').textContent = target.handle ? '@' + target.handle : '';
+    d.hidden = false; root.classList.add('ros-people');
+    ppPaint();
+    var sb = (typeof profileClient === 'function') ? profileClient() : null;
+    if(!sb || !state._signedIn){ PP.lists.followers = PP.lists.following = 'signin'; ppPaint(); return; }
+    PP.me = await myId();
+    function safe(pr){ return Promise.resolve(pr).catch(function(err){ return { error: err }; }); }
+    var jobs = [
+      safe(sb.rpc('followers_of', { p_target: target.id, p_limit: 500 })),
+      safe(sb.rpc('following_of', { p_target: target.id, p_limit: 500 })),
+      PP.me ? safe(sb.from('follows').select('followee_id,status').eq('follower_id', PP.me)) : Promise.resolve({ data: [] }),
+      target.me ? safe(sb.rpc('follow_requests', { p_limit: 100 })) : Promise.resolve({ data: [] })
+    ];
+    var r = await Promise.all(jobs);
+    if(PP.target !== target) return;
+    ['followers', 'following'].forEach(function(k, i){
+      var x = r[i];
+      PP.lists[k] = (x && !x.error && Array.isArray(x.data)) ? x.data : (x && x.error && /rate_limited/.test(String(x.error.message || '')) ? 'limited' : 'error');
+      if(Array.isArray(PP.lists[k])){ PP.lists[k].forEach(function(u){ AV_CACHE[u.id] = { id: u.id, display_name: u.display_name, avatar_url: u.avatar_url }; }); PP.counts[k] = PP.lists[k].length; }
+    });
+    ((r[2] && r[2].data) || []).forEach(function(f){ PP.mine[f.followee_id] = f.status || 'accepted'; });
+    PP.reqs = (r[3] && !r[3].error && r[3].data) || [];
+    PP.reqs.forEach(function(u){ AV_CACHE[u.follower_id] = { id: u.follower_id, display_name: u.display_name, avatar_url: u.avatar_url }; });
+    ppPaint();
+  }
+  window.rosAppPeople = appPeople;
+  function ppPaint(){
+    var d = ppEl();
+    d.querySelectorAll('[data-pp-tab]').forEach(function(b){
+      var k = b.getAttribute('data-pp-tab'), n = PP.counts[k];
+      b.classList.toggle('on', k === PP.tab); b.setAttribute('aria-selected', String(k === PP.tab));
+      b.innerHTML = (k === 'followers' ? 'Followers' : 'Following') + (n != null && !isNaN(n) ? ' <i>' + n + '</i>' : '');
+    });
+    var body = d.querySelector('.pp-body');
+    var L = PP.lists[PP.tab];
+    var html = '';
+    if(PP.tab === 'followers' && PP.target && PP.target.me && PP.reqs.length){
+      html += '<div class="pp-k">Follow requests · ' + PP.reqs.length + '</div>' + PP.reqs.map(function(u){
+        return '<div class="pp-row req" data-pp-h="' + e(u.handle || '') + '">' + '<span class="pp-av">' + personPic(u.follower_id, u.display_name || u.handle) + '</span>'
+          + '<span class="pp-m"><b>' + e(u.display_name || u.handle || 'Someone') + '</b><span>@' + e(u.handle || '') + '</span><em class="req">Wants to follow you</em></span>'
+          + '<span class="pp-req"><button type="button" class="pp-btn solid" data-pp-approve="' + e(u.follower_id) + '">Accept</button><button type="button" class="pp-btn" data-pp-decline="' + e(u.follower_id) + '">Decline</button></span></div>';
+      }).join('');
+    }
+    if(Array.isArray(L) && L.length > 10) html += '<label class="pp-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a4636" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Search ' + (PP.tab === 'followers' ? 'followers' : 'following') + '" value="' + e(PP.q) + '" autocomplete="off"></label>';
+    html += '<div class="pp-rows"></div>';
+    body.innerHTML = html;
+    ppPaintRows();
+  }
+  function ppBtn(u){
+    if(!PP.me || u.id === PP.me) return '';
+    var st = PP.mine[u.id], followsMe = PP.lists.followers && Array.isArray(PP.lists.followers) && PP.target && PP.target.me && PP.lists.followers.some(function(x){ return x.id === u.id; });
+    if(st === 'accepted') return '<button type="button" class="pp-btn" data-pp-unfollow="' + e(u.id) + '">Following</button>';
+    if(st === 'pending') return '<button type="button" class="pp-btn" data-pp-unfollow="' + e(u.id) + '">Requested</button>';
+    return '<button type="button" class="pp-btn solid" data-pp-follow="' + e(u.id) + '">' + (followsMe ? 'Follow back' : 'Follow') + '</button>';
+  }
+  function ppPaintRows(){
+    var box = PP.el && PP.el.querySelector('.pp-rows'); if(!box) return;
+    var L = PP.lists[PP.tab];
+    if(L === undefined){ box.innerHTML = '<div class="pp-empty">Loading…</div>'; return; }
+    if(L === 'signin'){ box.innerHTML = '<div class="pp-empty"><b>Sign in to see people</b>Followers and following lists are for signed-in members.<button type="button" class="ap-btn solid" data-ap-signin>Sign in</button></div>'; bindCommon(box); return; }
+    if(L === 'limited'){ box.innerHTML = '<div class="pp-empty"><b>One moment</b>Too many lookups from here. Wait a minute and try again.</div>'; return; }
+    if(L === 'error'){ box.innerHTML = '<div class="pp-empty"><b>Couldn’t load this list</b>Check your connection and try again.</div>'; return; }
+    var q = (PP.q || '').trim().toLowerCase();
+    var rows = q ? L.filter(function(u){ return (u.display_name || '').toLowerCase().indexOf(q) !== -1 || (u.handle || '').toLowerCase().indexOf(q) !== -1; }) : L;
+    if(!L.length){
+      var who = PP.target && PP.target.me ? 'You' : (PP.target.name || 'They').split(' ')[0];
+      box.innerHTML = PP.tab === 'followers'
+        ? '<div class="pp-empty"><b>No followers yet</b>' + (PP.target.me ? 'When people follow you, they show up here. Say you’re going to a show — that’s how people find you.' : e(who) + ' doesn’t have any followers yet.') + '</div>'
+        : '<div class="pp-empty"><b>Not following anyone yet</b>' + (PP.target.me ? 'Find friends on show pages under Who’s going, or search @name from the deck.' : e(who) + ' isn’t following anyone yet.') + '</div>';
+      return;
+    }
+    if(!rows.length){ box.innerHTML = '<div class="pp-empty">No one matches “' + e(PP.q) + '”.</div>'; return; }
+    var where = tonightWhere();
+    box.innerHTML = rows.map(function(u){
+      var nm = u.display_name || u.handle || 'Someone', w = where[u.id];
+      return '<div class="pp-row" data-pp-h="' + e(u.handle || '') + '"><span class="pp-av">' + personPic(u.id, nm) + '</span>'
+        + '<span class="pp-m"><b>' + e(nm) + (u.id === PP.me ? ' <small>(you)</small>' : '') + '</b><span>@' + e(u.handle || '') + '</span>'
+        + (w != null ? '<em>Going tonight' + (w ? ' · ' + e(w) : '') + '</em>' : '') + '</span>' + ppBtn(u) + '</div>';
+    }).join('');
+  }
+  async function ppClick(ev){
+    var sb = (typeof profileClient === 'function') ? profileClient() : null;
+    var b = ev.target.closest('button');
+    if(b && (b.hasAttribute('data-pp-follow') || b.hasAttribute('data-pp-unfollow'))){
+      ev.stopPropagation(); if(!sb) return;
+      var id = b.getAttribute('data-pp-follow') || b.getAttribute('data-pp-unfollow'), un = b.hasAttribute('data-pp-unfollow');
+      b.disabled = true;
+      var r = await Promise.resolve(un ? sb.from('follows').delete().eq('followee_id', id) : sb.from('follows').insert({ followee_id: id })).catch(function(err){ return { error: err }; });
+      b.disabled = false;
+      if(r && r.error){ if(typeof flashStub === 'function') flashStub('Couldn’t save that — try again'); return; }
+      if(un) delete PP.mine[id]; else PP.mine[id] = 'pending';   // a new follow waits for them to accept
+      if(typeof flashStub === 'function') flashStub(un ? 'Unfollowed' : 'Request sent');
+      ppPaintRows(); return;
+    }
+    if(b && (b.hasAttribute('data-pp-approve') || b.hasAttribute('data-pp-decline'))){
+      ev.stopPropagation(); if(!sb) return;
+      var fid = b.getAttribute('data-pp-approve') || b.getAttribute('data-pp-decline'), ok = b.hasAttribute('data-pp-approve');
+      b.disabled = true;
+      var x = await Promise.resolve(sb.rpc(ok ? 'approve_follow' : 'decline_follow', { p_follower: fid })).catch(function(err){ return { error: err }; });
+      if(x && x.error){ b.disabled = false; if(typeof flashStub === 'function') flashStub('Couldn’t save that — try again'); return; }
+      var req = PP.reqs.find(function(u){ return u.follower_id === fid; });
+      PP.reqs = PP.reqs.filter(function(u){ return u.follower_id !== fid; });
+      if(ok && req && Array.isArray(PP.lists.followers)){ PP.lists.followers.unshift({ id: fid, handle: req.handle, display_name: req.display_name, avatar_url: req.avatar_url }); PP.counts.followers = PP.lists.followers.length; }
+      if(typeof flashStub === 'function') flashStub(ok ? 'Accepted' : 'Declined');
+      ppPaint(); return;
+    }
+    if(b) return;
+    var row = ev.target.closest('.pp-row[data-pp-h]'); if(!row) return;
+    var h = row.getAttribute('data-pp-h'); if(!h) return;
+    ppClose();
+    location.hash = '#/u/' + encodeURIComponent(h);
+  }
+  // Profile stat blocks: big numbers in the green head, tap to open the People screen.
+  function statBlocks(page){
+    var cnt = page.querySelector('.pf-counts'); if(!cnt || page.querySelector('.ap-stats')) return;
+    var fb = cnt.querySelector('[data-pf-followers]'), gb = cnt.querySelector('[data-pf-following]');
+    var nf = fb ? parseInt(fb.textContent, 10) || 0 : 0, ng = gb ? parseInt(gb.textContent, 10) || 0 : 0;
+    var hEl = page.querySelector('.pf-handle'), handle = hEl ? (hEl.textContent.match(/@([A-Za-z0-9_]+)/) || [])[1] : '';
+    var nmEl = page.querySelector('.pf-name'), name = nmEl ? nmEl.textContent.trim() : '';
+    var me = !!page.querySelector('.pf-you');
+    var st = document.createElement('div'); st.className = 'ap-stats';
+    st.innerHTML = '<button type="button" data-ap-pp="followers"><b>' + nf + '</b><span>' + (nf === 1 ? 'Follower' : 'Followers') + '</span></button>'
+      + '<button type="button" data-ap-pp="following"><b>' + ng + '</b><span>Following</span></button>';
+    cnt.insertAdjacentElement('afterend', st); cnt.hidden = true;
+    st.addEventListener('click', async function(ev){
+      var b = ev.target.closest('[data-ap-pp]'); if(!b) return;
+      var p = handle && PROFILE_IDS[handle.toLowerCase()];
+      var id = p ? p.id : (me ? await myId() : null);
+      if(!id){ if(typeof flashStub === 'function') flashStub('Couldn’t open that list — reload and try again'); return; }
+      appPeople({ id: id, handle: handle, name: name, me: me, followers: nf, following: ng }, b.getAttribute('data-ap-pp'));
+    });
+  }
+  // The Following tab's People chip: your own followers / following.
+  async function openMyPeople(){
+    if(!state._signedIn){ var b = document.getElementById('authSignInBtn'); if(b) b.click(); return; }
+    var id = await myId(); if(!id) return;
+    var h = '', nm = '';
+    try{ var sb = txClient(); var r = sb ? await sb.rpc('my_handle') : null; var d = r && !r.error ? r.data : null; h = Array.isArray(d) ? ((d[0] || {}).handle || '') : (d && d.handle) || ''; }catch(_){}
+    try{ nm = (document.getElementById('authDisplayName') || {}).textContent || ''; }catch(_){}
+    appPeople({ id: id, handle: h, name: nm || 'You', me: true }, 'following');
   }
   if(typeof renderProfileRoute === 'function'){
     var _rpr = renderProfileRoute;
