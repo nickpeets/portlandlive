@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### e3601b02 — Facebook posts keep their pictures
+
+**2026-12-13.** Nick: fill in the pictures missing on past Facebook TONIGHT posts, no photo uploads. Share cards were pruned once a show's date passed, so the page's og:image fell back to the venue's poster URL, which Facebook can't load. Now og/posted.json lists every show posted to Facebook (seeded with the 61 since Sep 27, then each day's pick is added) and those shows keep their card for good. Old posts then need a re-scrape in the Sharing Debugger.
+
 ### c5feac79 — Swipe mode taken off the site (for now)
 
 **2026-12-13.** Nick: "revert the swipe function on the site so it's not there." Swipe mode (ddcf46f3 + 4a6dc74a) reverted; index.html is back to exactly what it was before (ea15454f). Plan: the swipe design (whole poster with info below, lightbox, comments/messages/alerts screens on the Design canvas) goes through the App Store version first, then comes to rainorshows.com. The code stays in history for that.
