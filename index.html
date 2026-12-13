@@ -13041,11 +13041,7 @@ window.myPastGoing = myPastGoing;
 <!-- SWIPE MODE (Dec 13 2026, Nick): Tinder-style browsing on phones. Left =
      next show, right = back (browsing, not judging). Heart / Listen / I'm going
      / Tickets sit under the card. A mode you switch into from the feed; the
-     site remembers it per browser. Rebuilt the same day to match the approved
-     mock ("build the swipe just like your mock"): the deck is one day at a
-     time -- TONIGHT by default, a pill menu for Tomorrow / This weekend /
-     Everything (the feed's own list, the default when a section or search is
-     on) -- poster on top, cream info panel below, real going/heart counts. -->
+     site remembers it per browser. Deck = whatever the feed is showing. -->
 <style>
 .phone-swipe{display:none}
 @media (max-width:600px){
@@ -13053,28 +13049,14 @@ window.myPastGoing = myPastGoing;
 }
 .sw-ov{position:fixed;left:0;right:0;bottom:0;top:0;z-index:39;background:#f3ead7;display:none;flex-direction:column;align-items:center;overscroll-behavior:contain;color:#4a3526;font-family:'Bitter',Georgia,serif}
 .sw-ov.on{display:flex}
-.sw-top{position:relative;width:100%;max-width:440px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:12px 16px 10px;flex:0 0 auto}
-.sw-x{width:32px;height:36px;margin-left:-6px;border:0;background:transparent;color:#6b5444;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto}
-.sw-pill{height:36px;padding:0 14px;border-radius:18px;border:0;background:#b5562b;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;cursor:pointer;flex:0 0 auto;white-space:nowrap}
-.sw-pill svg{transition:transform .15s}
-.sw-pill[aria-expanded="true"] svg{transform:rotate(180deg)}
-.sw-date{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:#3d574a;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sw-date .ds{display:none}
-.sw-sp{flex:1 1 auto}
-.sw-count{font-family:'Oswald',sans-serif;font-size:13px;color:#6b5444;white-space:nowrap;flex:0 0 auto}
-.sw-srch{width:40px;height:40px;border-radius:20px;border:1.5px solid #c9b994;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto}
-.sw-menu{position:absolute;left:38px;top:52px;z-index:10;min-width:210px;background:#fbf6ea;border:1.5px solid #c9b994;border-radius:14px;box-shadow:0 8px 24px rgba(74,53,38,.22);padding:6px;display:none}
-.sw-menu.on{display:block}
-.sw-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#4a3526;font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-align:left}
-.sw-menu button .n{font-size:13px;color:#6b5444;letter-spacing:0}
-.sw-menu button.on{background:#b5562b;color:#fff}
-.sw-menu button.on .n{color:#fff}
-.sw-menu button .sub{display:block;font-family:'Bitter',Georgia,serif;font-size:12px;letter-spacing:0;text-transform:none;color:#6b5444;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sw-menu button.on .sub{color:#fbe9dc}
-.sw-stage{position:relative;width:100%;max-width:480px;max-height:780px;box-sizing:border-box;padding:0 8px;flex:1 1 auto;min-height:0;display:flex}   /* Tinder-style: the poster card takes all the room the screen has */
+.sw-top{width:100%;max-width:440px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:10px 16px 8px}
+.sw-back{height:36px;padding:0 12px;border-radius:18px;border:1.5px solid #c9b994;background:transparent;color:#4a3526;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.05em;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.sw-ctx{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#3d574a;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-count{font-family:'Oswald',sans-serif;font-size:13px;color:#6b5444;white-space:nowrap}
+.sw-stage{position:relative;width:100%;max-width:440px;box-sizing:border-box;padding:0 16px;flex:1 1 auto;min-height:0;display:flex}
 .sw-deck{position:relative;flex:1 1 auto}
-.sw-card{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#2f3e46;box-shadow:0 6px 22px rgba(74,53,38,.22);display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;
-  transform:translateY(calc(var(--i) * 12px)) scale(calc(1 - var(--i) * 0.06));transition:transform .25s ease,opacity .25s ease;z-index:calc(3 - var(--i));pointer-events:none}
+.sw-card{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#fbf6ea;box-shadow:0 6px 22px rgba(74,53,38,.22);display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;
+  transform:translateY(calc(var(--i) * 10px)) scale(calc(1 - var(--i) * 0.045));transition:transform .25s ease,opacity .25s ease;z-index:calc(3 - var(--i));pointer-events:none}
 /* Mechanics ported from Last Call's deck (Oct 28-29 2026 fixes): cards stack by depth; the next card grows to full size
    as you drag; the top card owns the touch (no page dip); a card in flight is nobody's top card. */
 .sw-card.is-next{transform:none !important}
@@ -13084,62 +13066,45 @@ window.myPastGoing = myPastGoing;
 .sw-card.fly-next{transform:translate(-120vw,-40px) rotate(-25deg) !important;opacity:0}
 .sw-card.fly-back{transform:translate(120vw,-40px) rotate(25deg) !important;opacity:0}
 .sw-card.lean-next .sw-tag.r,.sw-card.lean-back .sw-tag.l{opacity:1}
-.sw-card > *{flex:none}
-/* The poster IS the card (Dec 13 2026, Nick: "like profiles on Tinder, and the phone is built for poster-sized display"):
-   full-bleed, object-fit cover; the show's info sits on a dark scrim over the bottom of it. */
-.sw-pic{position:absolute;inset:0;overflow:hidden;background:#2f3e46}
+.sw-pic{position:relative;flex:1 1 auto;min-height:120px;overflow:hidden;background:#2f3e46}
 .sw-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-.sw-art{position:absolute;inset:0;overflow:hidden}
-.sw-art .sun{position:absolute;width:250px;height:250px;border-radius:50%;right:-60px}
-.sw-art .band{position:absolute;left:0;right:0;bottom:32%;height:64px;opacity:.18}
-.sw-art .txt{position:absolute;left:22px;top:24px;right:22px;display:flex;flex-direction:column;gap:10px}
-.sw-art .k{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sw-art .b{font-family:'Alfa Slab One',serif;line-height:1;text-transform:uppercase;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.sw-art .s{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:1px;text-transform:uppercase}
-.sw-tag{position:absolute;top:18px;z-index:3;padding:6px 12px;border:3px solid #fff;border-radius:8px;font-family:'Oswald',sans-serif;font-weight:700;font-size:20px;letter-spacing:1px;color:#fff;opacity:0;pointer-events:none;transition:opacity .12s}
-.sw-tag.l{left:16px;background:rgba(63,101,85,.85);transform:rotate(-8deg)}
-.sw-tag.r{right:16px;background:rgba(181,86,43,.9);transform:rotate(8deg)}
-.sw-info{position:absolute;left:0;right:0;bottom:0;z-index:2;min-height:35%;box-sizing:border-box;padding:56px 66px 16px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;
-  background:linear-gradient(180deg,rgba(20,14,10,0) 0%,rgba(20,14,10,.62) 38%,rgba(20,14,10,.85) 100%);color:#f3ead7}
-.sw-title{font-family:'Alfa Slab One',serif;font-size:24px;line-height:1.1;color:#f3ead7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 3px rgba(0,0,0,.4)}
-.sw-venue{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.4px;text-transform:uppercase;color:#e8dcc2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-art{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.sw-art .sun{position:absolute;width:220px;height:220px;border-radius:50%;right:-50px;top:38%}
+.sw-art .k{position:relative;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.sw-art .b{position:relative;font-family:'Alfa Slab One',serif;font-size:36px;line-height:1.02;text-transform:uppercase;word-break:break-word}
+.sw-tag{position:absolute;top:16px;padding:5px 12px;border:3px solid #fff;border-radius:8px;font-family:'Oswald',sans-serif;font-weight:700;font-size:20px;letter-spacing:.05em;color:#fff;opacity:0;pointer-events:none;transition:opacity .12s}
+.sw-tag.l{left:14px;background:rgba(63,101,85,.9);transform:rotate(-8deg)}
+.sw-tag.r{right:14px;background:rgba(181,86,43,.92);transform:rotate(8deg)}
+.sw-info{flex:0 0 auto;padding:14px 18px 10px;display:flex;flex-direction:column;gap:6px}
+.sw-title{font-family:'Alfa Slab One',serif;font-size:22px;line-height:1.12;color:#4a3526;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sw-venue{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:#3d574a}
 .sw-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.sw-when{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;color:#f0a36b}
-.sw-chip{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:10px;border:1.5px solid rgba(243,234,215,.55);color:#f3ead7}
-.sw-tally{font-size:13px;color:#e8dcc2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sw-tally:empty{display:none}
-.sw-more{position:absolute;right:14px;bottom:16px;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(243,234,215,.7);background:rgba(20,14,10,.35);color:#f3ead7;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.sw-more:active{transform:scale(.93)}
-.sw-coach{position:absolute;left:50%;top:42%;z-index:3;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:22px;background:rgba(20,14,10,.72);color:#f3ead7;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;pointer-events:none;animation:swCoach 4.2s ease forwards}
-@keyframes swCoach{0%,80%{opacity:1}100%{opacity:0}}
-.sw-acts{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:20px;padding:12px 16px max(12px,env(safe-area-inset-bottom))}
-.sw-act{display:flex;flex-direction:column;align-items:center;text-decoration:none}
-.sw-act > span:not(.sw-ic){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* labels for screen readers only: Tinder-style icon row */
-.sw-act button,.sw-act .sw-ic{width:48px;height:48px;border-radius:50%;border:2px solid #3f6555;background:#fbf6ea;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(74,53,38,.15);cursor:pointer;padding:0;box-sizing:border-box;transition:transform .1s}
-.sw-act button:active,.sw-act .sw-ic:active{transform:scale(.93)}
-.sw-act.h button{width:60px;height:60px;border-color:#b5562b;box-shadow:0 3px 10px rgba(181,86,43,.3)}
+.sw-when{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;color:#b5562b}
+.sw-chip{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:10px;border:1.5px solid #c9b994;color:#4a3526}
+.sw-more{align-self:flex-end;min-height:36px;border:0;background:transparent;color:#b5562b;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:0 2px}
+.sw-acts{flex:0 0 auto;display:flex;justify-content:center;align-items:flex-start;gap:18px;padding:18px 16px 4px}
+.sw-act{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#3d574a;text-decoration:none}
+.sw-act button,.sw-act .sw-ic{width:54px;height:54px;border-radius:50%;border:2px solid #3f6555;background:#fbf6ea;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(74,53,38,.15);cursor:pointer;padding:0;box-sizing:border-box;transition:transform .1s}
+.sw-act button:active,.sw-act .sw-ic:active{transform:scale(.92)}
+.sw-act.h{color:#b5562b}
+.sw-act.h button{width:68px;height:68px;border-color:#b5562b;margin-top:-7px;box-shadow:0 3px 10px rgba(181,86,43,.3)}
 .sw-act.h.on button{background:#b5562b}
 .sw-act.g.on button{background:#3f6555}
 .sw-act.off{opacity:.4}
 .sw-act.off button,.sw-act.off .sw-ic{cursor:default}
-.sw-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:18px;background:#fbf6ea;box-shadow:0 6px 22px rgba(74,53,38,.22)}
-.sw-empty h2{font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;margin:0 0 8px;color:#4a3526}
-.sw-empty p{margin:0 0 14px;font-size:15px;color:#6b5444}
-.sw-empty .sw-pill{margin:4px}
-@media (max-width:400px){.sw-cw{display:none}.sw-top{gap:6px;padding-left:14px;padding-right:14px}.sw-pill{padding:0 12px}}
-@media (max-width:380px){.sw-date .dl{display:none}.sw-date .ds{display:inline}}
+.sw-hint{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 0 max(10px,env(safe-area-inset-bottom))}
+.sw-hint span{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b5444}
+.sw-nav{width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#6b5444}
+.sw-empty{margin:auto;text-align:center;padding:24px}
+.sw-empty h2{font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;margin:0 0 8px}
 @media (max-width:380px){.controls-inner .phone-swipe{padding:0 11px;font-size:0;gap:0}.controls-inner .phone-swipe svg{width:18px;height:18px}}
-@media (max-height:700px){.sw-top{padding-top:8px;padding-bottom:6px}.sw-acts{padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));gap:16px}.sw-act button,.sw-act .sw-ic{width:44px;height:44px}.sw-act.h button{width:54px;height:54px}.sw-title{font-size:21px}.sw-art .b{font-size:30px !important}}
+@media (max-height:640px){.sw-acts{padding-top:12px;gap:14px}.sw-act button,.sw-act .sw-ic{width:48px;height:48px}.sw-act.h button{width:58px;height:58px}.sw-art .b{font-size:30px}}
 </style>
 <div class="sw-ov" id="swOv" role="dialog" aria-label="Swipe through shows" aria-hidden="true">
   <div class="sw-top">
-    <button type="button" class="sw-x" id="swClose" aria-label="Back to the feed" title="Back to the feed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <button type="button" class="sw-pill" id="swPill" aria-haspopup="true" aria-expanded="false"><span id="swPillLbl">Tonight</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-    <span class="sw-date" id="swDate"></span>
-    <span class="sw-sp"></span>
+    <button type="button" class="sw-back" id="swClose" aria-label="Back to the feed"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Feed</button>
+    <span class="sw-ctx" id="swCtx"></span>
     <span class="sw-count" id="swCount"></span>
-    <button type="button" class="sw-srch" id="swSearch" aria-label="Search shows"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-    <div class="sw-menu" id="swMenu" role="menu"></div>
   </div>
   <div class="sw-stage"><div class="sw-deck" id="swDeck"></div></div>
   <div class="sw-acts" id="swActs">
@@ -13148,12 +13113,17 @@ window.myPastGoing = myPastGoing;
     <div class="sw-act g"><button type="button" id="swGoing" aria-label="I&#8217;m going"></button><span>I&#8217;m going</span></div>
     <a class="sw-act t" id="swTix" target="_blank" rel="noopener"><span class="sw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3f6555" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3.2a1.8 1.8 0 0 0 0 3.6V17H3v-3.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v9" stroke-dasharray="2 2"/></svg></span><span id="swTixLbl">Tickets</span></a>
   </div>
+  <div class="sw-hint">
+    <button type="button" class="sw-nav" id="swPrev" aria-label="Previous show"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span>Swipe to browse</span>
+    <button type="button" class="sw-nav" id="swNext" aria-label="Next show"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
 </div>
 <script>
 (function(){
   var KEY = 'ros_swipe';
-  var ov = document.getElementById('swOv'), deck = document.getElementById('swDeck'), menu = document.getElementById('swMenu'), pill = document.getElementById('swPill');
-  var SW = { list: [], idx: 0, open: false, resume: false, going: null, uid: null, sig: '', drag: null, busy: false, justDragged: false, renderLater: false, mode: 'tonight' };
+  var ov = document.getElementById('swOv'), deck = document.getElementById('swDeck');
+  var SW = { list: [], idx: 0, open: false, resume: false, going: null, uid: null, sig: '', drag: null, busy: false, justDragged: false, renderLater: false };
   var PALS = [['#2f3e46','#f3ead7','#b5562b'],['#5c2a3a','#f6d7c3','#8f3f1f'],['#e2c46b','#3d2a1c','#3d574a'],['#3f6555','#f3ead7','#e2c46b'],['#d9cdb4','#4a3526','#5b8a76'],['#8f3f1f','#f3ead7','#e2c46b']];
   function remember(on){ try{ localStorage.setItem(KEY, on ? '1' : '0'); }catch(_){} }
   function wanted(){ try{ return localStorage.getItem(KEY) === '1'; }catch(_){ return false; } }
@@ -13162,141 +13132,57 @@ window.myPastGoing = myPastGoing;
   function hash(str){ var h = 0; for(var i = 0; i < str.length; i++){ h = (h * 31 + str.charCodeAt(i)) | 0; } return Math.abs(h); }
   function slugOf(s){ return s._slug || (s._slug = makeSlug(s)); }
   function showList(){ return !state.myShows && state.view !== 'venues' && !state.festivals && !/^\s*@/.test(state.q || ''); }
-  // A section or search on in the feed: then "Everything" (= the feed's own list) is the deck's default.
-  function sectionOn(){ return !!((state.q && state.q.trim()) || state.tonight || state.thisWeek || state.picks || state.following || state.comedy || state.allAges || state.outOfTown || state.heating); }
   function ctxLabel(){
     if(state.q && state.q.trim()) return '“' + state.q.trim() + '”';
     return state.tonight ? 'Tonight' : state.thisWeek ? 'This week' : state.picks ? 'Nick’s Picks' : state.following ? 'Following'
       : state.comedy ? 'Comedy' : state.allAges ? 'All ages' : state.outOfTown ? 'Further out' : state.heating ? 'Heating up' : 'Upcoming';
   }
-  // Days, Pacific time -- the same date method filtered() uses (pacificTodayISO).
-  var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  function todayISO(){ return pacificTodayISO(); }
-  function addDays(iso, n){ var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10); }
-  function dow(iso){ return new Date(iso + 'T12:00:00Z').getUTCDay(); }
-  function dayLbl(iso){ var p = iso.split('-'); return DOW[dow(iso)] + ' · ' + MON[+p[1] - 1] + ' ' + (+p[2]); }
-  function range(mode){
-    var t = todayISO();
-    if(mode === 'tonight') return [t, t];
-    if(mode === 'tomorrow'){ var m = addDays(t, 1); return [m, m]; }
-    if(mode === 'weekend'){   // Fri-Sun ahead; on a Fri/Sat/Sun, from today through Sunday
-      var w = dow(t);
-      return [(w === 5 || w === 6 || w === 0) ? t : addDays(t, 5 - w), w === 0 ? t : addDays(t, 7 - w)];
-    }
-    return null;
-  }
-  var MODES = [['tonight','Tonight','Tonight','tonight'],['tomorrow','Tomorrow','Tomorrow','tomorrow'],['weekend','This weekend','Weekend','this weekend'],['all','Everything','Everything','']];
-  function modeInfo(m){ for(var i = 0; i < MODES.length; i++) if(MODES[i][0] === m) return MODES[i]; return MODES[0]; }
-  function dateLabel(mode){
-    var r = range(mode);
-    if(!r) return ctxLabel();
-    if(r[0] === r[1]) return dayLbl(r[0]);
-    var a = r[0].split('-'), b = r[1].split('-');
-    return DOW[dow(r[0])] + '–' + DOW[dow(r[1])] + ' · ' + MON[+a[1] - 1] + ' ' + (+a[2]) + '–' + (a[1] === b[1] ? '' : MON[+b[1] - 1] + ' ') + (+b[2]);
-  }
-  function dateShort(mode){   // narrow phones: "Dec 13" / "Dec 18–20"
-    var r = range(mode);
-    if(!r) return ctxLabel();
-    var a = r[0].split('-'), b = r[1].split('-');
-    return MON[+a[1] - 1] + ' ' + (+a[2]) + (r[0] === r[1] ? '' : '–' + (a[1] === b[1] ? '' : MON[+b[1] - 1] + ' ') + (+b[2]));
-  }
-  function listFor(mode){
-    var base = filtered();
-    var r = range(mode);
-    if(!r) return base;
-    return sortShows(base.filter(function(s){ return (s.date || '') >= r[0] && (s.date || '') <= r[1]; }));
-  }
   function topOffset(){ var h = document.getElementById('siteHeader'); var b = h ? h.getBoundingClientRect().bottom : 0; return Math.max(0, Math.round(b)); }
   function place(){ ov.style.top = topOffset() + 'px'; }
-  // The drawn stand-in poster (no imageUrl, or it fails): kicker, big slab name, a sun, a stripe band -- like the mock.
   function art(s){
     var p = PALS[hash(s.title || '') % PALS.length];
-    var title = String(s.title || '');
-    var m = title.match(/^(.*?)\s+(?:w\/|with|feat\.?|ft\.?|\+)\s+(.+)$/i);
-    var name = m && m[1].length >= 3 ? m[1] : title, rest = m && m[1].length >= 3 ? m[2] : '';
-    var L = name.length, fs = L <= 10 ? 40 : L <= 18 ? 34 : L <= 32 ? 28 : 23;
-    var small = rest ? 'with ' + rest : (s.time || '');
-    var sun = 18 + hash(s.venue || '') % 40;
-    return '<div class="sw-art" style="background:' + p[0] + ';color:' + p[1] + '">'
-      + '<div class="sun" style="background:' + p[2] + ';top:' + sun + '%"></div>'
-      + '<div class="band" style="background:repeating-linear-gradient(90deg,' + p[1] + ' 0 6px,transparent 6px 16px)"></div>'
-      + '<div class="txt"><span class="k">' + e(s.venue) + '</span><span class="b" style="font-size:' + fs + 'px">' + e(name) + '</span>'
-      + (small ? '<span class="s">' + e(small) + '</span>' : '') + '</div></div>';
+    return '<div class="sw-art" style="background:' + p[0] + ';color:' + p[1] + '"><div class="sun" style="background:' + p[2] + '"></div>'
+      + '<span class="k">' + e(s.venue) + '</span><span class="b">' + e(s.title) + '</span></div>';
   }
   function pic(s){
     var h = art(s);
     if(s.imageUrl) h += '<img src="' + e(s.imageUrl) + '" alt="" loading="eager" onerror="this.remove()">';
     return '<div class="sw-pic">' + h + '<div class="sw-tag l">← BACK</div><div class="sw-tag r">NEXT →</div></div>';
   }
-  // Real counts from the site's own tallies (show_tallies RPC): hearts by favKey, "I'm going" by slug.
-  function tallyTxt(s){
-    if(typeof TALLIES === 'undefined' || !TALLIES || !s) return '';
-    var g = (TALLIES.g && TALLIES.g[slugOf(s)]) || 0, h = (TALLIES.h && TALLIES.h[favKey(s)]) || 0;
-    var bits = [];
-    if(g) bits.push(g + ' going');
-    if(h) bits.push(h + (h === 1 ? ' heart' : ' hearts'));
-    return bits.join(' · ');
-  }
-  function paintTally(){ var t = deck.querySelector('.sw-card.is-top .sw-tally'); if(t) t.textContent = tallyTxt(cur()); }
   function card(s, i){
     var chips = '';
     var age = (s.age || '').toString().trim();
     if(age) chips += '<span class="sw-chip">' + e(/all/i.test(age) ? 'All ages' : age) + '</span>';
     var pr = (s.price == null ? '' : String(s.price)).trim();
-    if(pr) chips += '<span class="sw-chip">' + e(/^\d/.test(pr) ? '$' + pr : /^free$/i.test(pr) ? 'Free' : pr) + '</span>';
-    var r = range(SW.mode), oneDay = r && r[0] === r[1];
-    var dl = typeof shortDate === 'function' ? shortDate(s.date) : s.date;
-    var when = oneDay ? (s.time || dl) : dl + (s.time ? ' · ' + s.time : '');
+    if(pr) chips += '<span class="sw-chip">' + e(/^\d/.test(pr) ? '$' + pr : pr) + '</span>';
+    var when = (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) + (s.time ? ' · ' + s.time : '');
     return '<div class="sw-card' + (i === 0 ? ' is-top' : '') + '" style="--i:' + i + '">' + pic(s)
       + '<div class="sw-info"><div class="sw-title">' + e(s.title) + '</div>'
       + '<div class="sw-venue">' + e(s.venue) + (s.neighborhood ? ' · ' + e(s.neighborhood) : '') + '</div>'
       + '<div class="sw-meta"><span class="sw-when">' + e(when) + '</span>' + chips + '</div>'
-      + '<span class="sw-tally">' + e(tallyTxt(s)) + '</span>'
-      + '<button type="button" class="sw-more" data-sw-more aria-label="Show details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>'
-      + '</div></div>';
+      + '<button type="button" class="sw-more" data-sw-more>Details ↑</button></div></div>';
   }
   function cur(){ return SW.list[SW.idx]; }
-  // First time only: a small "swipe" hint over the first card, then never again (no permanent row).
-  function coach(top){
-    if(!top || SW.list.length < 2) return;
-    try{ if(localStorage.getItem('ros_swipe_hint') === '1') return; localStorage.setItem('ros_swipe_hint', '1'); }catch(_){ return; }
-    var pc = top.querySelector('.sw-pic'); if(!pc) return;
-    pc.insertAdjacentHTML('beforeend', '<div class="sw-coach" aria-hidden="true">‹ Swipe to browse ›</div>');
-  }
-  function paintTop(){
-    var mi = modeInfo(SW.mode);
-    document.getElementById('swPillLbl').textContent = mi[2];
-    document.getElementById('swDate').innerHTML = '<span class="dl">' + e(dateLabel(SW.mode)) + '</span><span class="ds">' + e(dateShort(SW.mode)) + '</span>';
-  }
-  function emptyHtml(){
-    var head = SW.mode === 'tonight' ? 'Nothing left tonight' : SW.mode === 'tomorrow' ? 'Nothing tomorrow yet' : SW.mode === 'weekend' ? 'Nothing this weekend yet' : 'Nothing to swipe';
-    var tip = SW.mode === 'all' ? 'Try another section, or clear the search.' : 'Pick another day:';
-    var btns = '';
-    MODES.forEach(function(m){ if(m[0] !== SW.mode) btns += '<button type="button" class="sw-pill" data-sw-mode="' + m[0] + '">' + m[1] + '</button>'; });
-    return '<div class="sw-empty"><h2>' + head + '</h2><p>' + tip + '</p><div>' + btns + '</div></div>';
-  }
   function draw(){
     if(SW.drag){ SW.renderLater = true; return; }   // Last Call 10/29: a refresh mid-drag used to wipe the card under your finger
     SW.renderLater = false;
     var n = SW.list.length;
-    paintTop();
+    document.getElementById('swCtx').textContent = ctxLabel();
     if(!n){
       document.getElementById('swCount').textContent = '';
-      deck.innerHTML = emptyHtml();
+      deck.innerHTML = '<div class="sw-empty"><h2>Nothing to swipe</h2><p>Try another section, or clear the search.</p></div>';
       document.getElementById('swActs').style.visibility = 'hidden';
       return;
     }
     document.getElementById('swActs').style.visibility = '';
     if(SW.idx >= n) SW.idx = 0;
-    var w = modeInfo(SW.mode)[3];
-    document.getElementById('swCount').innerHTML = (SW.idx + 1) + ' of ' + n + (w ? '<span class="sw-cw"> ' + w + '</span>' : '');
+    document.getElementById('swCount').textContent = (SW.idx + 1) + ' of ' + n;
     // Three cards deep, drawn back to front so the top card is last in the DOM.
     var html = '', depth = Math.min(3, n);
     for(var i = depth - 1; i >= 0; i--) html += card(SW.list[(SW.idx + i) % n], i);
     deck.innerHTML = html;
     for(var j = 1; j <= 2; j++){ var nx = SW.list[(SW.idx + j) % n]; if(nx && nx.imageUrl){ var im = new Image(); im.src = nx.imageUrl; } }
     var top = deck.querySelector('.sw-card.is-top');
-    coach(top);
     if(top){
       top.addEventListener('pointerdown', dragStart);
       top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]')) return; details(); });
@@ -13401,8 +13287,8 @@ window.myPastGoing = myPastGoing;
     if(SW.open) paintActs();
   }
   function refresh(keep){
-    var list = showList() ? listFor(SW.mode) : [];
-    var sig = SW.mode + '|' + list.length + '|' + (list[0] ? slugOf(list[0]) : '') + '|' + ctxLabel();
+    var list = showList() ? filtered() : [];
+    var sig = list.length + '|' + (list[0] ? slugOf(list[0]) : '') + '|' + ctxLabel();
     var keepSlug = keep && cur() ? slugOf(cur()) : null;
     SW.list = list;
     if(sig !== SW.sig){ SW.idx = 0; SW.sig = sig; }
@@ -13411,51 +13297,21 @@ window.myPastGoing = myPastGoing;
   }
   function show(keep){
     if(!showList()){ if(typeof flashStub === 'function') flashStub('Swipe works on show lists'); return; }
-    if(!keep) SW.mode = sectionOn() ? 'all' : 'tonight';
     place();
     SW.open = true; ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
     refresh(keep);
     loadGoing();
   }
-  function hide(){ closeMenu(); SW.open = false; ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
+  function hide(){ SW.open = false; ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
   function close(){
     SW.resume = false; remember(false); hide();
     try{ if(typeof reRenderCurrentView === 'function') reRenderCurrentView(); }catch(_){}
   }
   window.rosSwipeOpen = function(){ remember(true); show(false); };
 
-  // The TONIGHT pill: Tonight / Tomorrow / This weekend / Everything, each with its count.
-  function menuOpen(){ return menu.classList.contains('on'); }
-  function closeMenu(){ menu.classList.remove('on'); pill.setAttribute('aria-expanded', 'false'); }
-  function openMenu(){
-    var html = '';
-    MODES.forEach(function(m){
-      var n = showList() ? listFor(m[0]).length : 0;
-      var sub = m[0] === 'all' ? (sectionOn() ? ctxLabel() : 'All upcoming') : dateLabel(m[0]);
-      html += '<button type="button" role="menuitemradio" aria-checked="' + (m[0] === SW.mode) + '" data-sw-mode="' + m[0] + '"' + (m[0] === SW.mode ? ' class="on"' : '') + '>'
-        + '<span>' + m[1] + '<span class="sub">' + e(sub) + '</span></span><span class="n">' + n + '</span></button>';
-    });
-    menu.innerHTML = html;
-    menu.style.left = Math.max(8, pill.offsetLeft) + 'px';
-    menu.classList.add('on'); pill.setAttribute('aria-expanded', 'true');
-  }
-  function setMode(m){ closeMenu(); if(m === SW.mode && SW.list.length) return; SW.mode = m; SW.sig = ''; refresh(false); }
-  pill.addEventListener('click', function(ev){ ev.stopPropagation(); if(menuOpen()) closeMenu(); else openMenu(); });
-  ov.addEventListener('click', function(ev){
-    var b = ev.target.closest && ev.target.closest('[data-sw-mode]');
-    if(b){ ev.stopPropagation(); setMode(b.getAttribute('data-sw-mode')); return; }
-    if(menuOpen() && !ev.target.closest('#swMenu')) closeMenu();
-  });
-  ov.addEventListener('pointerdown', function(ev){ if(menuOpen() && !ev.target.closest('#swMenu') && !ev.target.closest('#swPill')){ closeMenu(); } }, true);
-  // Search: leave the deck and put the cursor in the site's search box.
-  document.getElementById('swSearch').addEventListener('click', function(){
-    close();
-    var m = document.getElementById('mastSearchInput'), b = document.getElementById('searchInput');
-    var t = (m && m.getClientRects().length && getComputedStyle(m).visibility !== 'hidden') ? m : b;
-    if(t){ try{ t.scrollIntoView({ block: 'center' }); }catch(_){} t.focus(); }
-  });
-
   document.getElementById('swClose').addEventListener('click', close);
+  document.getElementById('swPrev').addEventListener('click', function(){ go(-1); });
+  document.getElementById('swNext').addEventListener('click', function(){ go(1); });
   document.getElementById('swListen').addEventListener('click', function(){
     var s = cur(); if(!s || this.parentNode.classList.contains('off')) return;
     if(typeof openSample === 'function') openSample(s.title, s.venue || '');
@@ -13491,23 +13347,9 @@ window.myPastGoing = myPastGoing;
   document.addEventListener('keydown', function(ev){
     if(!SW.open) return;
     if(ev.target && /input|textarea|select/i.test(ev.target.tagName)) return;
-    if(ev.key === 'ArrowLeft') go(-1); else if(ev.key === 'ArrowRight') go(1); else if(ev.key === 'Escape'){ if(menuOpen()) closeMenu(); else close(); }
+    if(ev.key === 'ArrowLeft') go(-1); else if(ev.key === 'ArrowRight') go(1); else if(ev.key === 'Escape') close();
   });
   window.addEventListener('resize', function(){ if(SW.open) place(); });
-  // The header can move after the deck opens (the news ticker above it loads late, the header itself can grow):
-  // keep the deck just under it. Watch both, plus a cheap check while open as a fallback.
-  try{
-    var _hd = document.getElementById('siteHeader'), _tk = document.getElementById('ticker');
-    if(_hd && window.ResizeObserver) new ResizeObserver(function(){ if(SW.open) place(); }).observe(_hd);
-    if(_tk && window.MutationObserver) new MutationObserver(function(){ if(SW.open) place(); }).observe(_tk, { attributes: true, childList: true, subtree: true });
-  }catch(_){}
-  setInterval(function(){ if(SW.open) place(); }, 500);
-  // A heart or "I'm going" anywhere moves the counts; keep the card's line in step.
-  if(typeof tallyBump === 'function'){
-    var _tallyBump = tallyBump;
-    tallyBump = function(){ var r = _tallyBump.apply(this, arguments); try{ if(SW.open) paintTally(); }catch(_){} return r; };
-  }
-
 
   // Keep the deck in step with the feed: any search or section change redraws it.
   var _render = render;
