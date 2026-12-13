@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### c5feac79 — Swipe mode taken off the site (for now)
+
+**2026-12-13.** Nick: "revert the swipe function on the site so it's not there." Swipe mode (ddcf46f3 + 4a6dc74a) reverted; index.html is back to exactly what it was before (ea15454f). Plan: the swipe design (whole poster with info below, lightbox, comments/messages/alerts screens on the Design canvas) goes through the App Store version first, then comes to rainorshows.com. The code stays in history for that.
+
 ### 4a6dc74a — Swipe mode matches the mock
 
 **2026-12-13.** Nick: "build the swipe just like your mock," then, mid-build, "swipe to browse too big, we want it to be like profiles on Tinder, and the phone is built for poster-sized display." The phone Swipe deck is now one day at a time: it opens on TONIGHT (Pacific date, same method as the feed), and a rust "Tonight ▾" pill switches to Tomorrow, This weekend (Fri–Sun ahead) or Everything (whatever the feed is showing), each with its count. If a section or search is on when you open the deck, Everything is the default. Top row: × back to the feed, the pill, the date, "3 of 44 tonight", and a search button that closes the deck and puts the cursor in the search box. Each card is now the poster, full-bleed and as tall as the screen allows (about 75% of a 390×844 phone), with the show's name, venue · neighborhood, time, age/price chips and the real "N going · N hearts" counts (hidden when zero) on a dark scrim at the bottom, plus a round ↑ button for the show page. Shows with no poster get a drawn one (venue kicker, big slab name, a sun, a stripe band). Under the card: one compact row of round buttons — Listen, Heart (bigger, rust), I'm going, Tickets. The "Swipe to browse" row is gone; first-timers get a one-time hint on the first card. The swipe mechanics from Last Call are unchanged. Tested at 390×844, 360×640, iPad and desktop: swipe, flick, snap-back, tap to show page and Back to the same card, day menu, search, close — no errors, nothing overflowing.
