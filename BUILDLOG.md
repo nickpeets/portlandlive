@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 83235df2 — Phone notifications for the iPhone app (code; setup pending)
+
+**2026-12-13.** Nick: phone notifications on following and everything, App Store version. In the app, once signed in, it asks once and registers the phone (register_push_token). supabase/schema-push.sql: push_tokens + push_outbox; triggers on band_alerts (band you follow booked a show), comment_mentions, dm_messages, follows (incl. requests) and miracle_alerts (free tickets, reusing that sweep's limits) queue one alert each, and poke the push-send Edge Function (supabase/functions/push-send), which signs an APNs request and sends it; a one-minute cron retries. Not live until: the SQL is run, the function is deployed, and its secrets APNS_KEY_P8 / APNS_KEY_ID (an Apple Push key) are set. Native side shipped in rainorshows-ios 33eaa5a (plugin + entitlement).
+
 ### 399cbec1 — Email-only sign-in inside the app
 
 **2026-12-13.** Google blocks its sign-in inside app web views, and a Google/Apple redirect would leave the app, so inside the iPhone app the Google/Apple buttons are hidden and sign-in is email (as in Tomatoes). The website still shows both.
