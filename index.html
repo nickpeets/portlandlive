@@ -13175,6 +13175,245 @@ html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
 #swLight .lb-t span{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#b9ad97}
 #swLight .lb-go{height:40px;padding:0 16px;border-radius:20px;border:0;background:#b5562b;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 </style>
+<style>
+/* ===== APP LOOK (Dec 13 2026): the approved mock (Main / PosterCover / Detail / Messages / Following / You /
+   Venue / Band artboards) applied to the iPhone app. Every rule is under html.ros-app, which only the app
+   block below sets -- rainorshows.com never matches any of this. --sat/--sab are the iPhone's safe areas
+   (contentInset is "never" in the shell, so env() is the one and only inset). */
+html.ros-app{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);scroll-padding-top:calc(60px + var(--sat))}
+html.ros-app body{background:#f3ead7}
+/* 1. Header: just under the status bar, compact. No ticker (it sat on the status bar), no search row, no footer. */
+html.ros-app #ticker,html.ros-app .controls,html.ros-app .foot-bar,html.ros-app .a2hs-bar,html.ros-app #mastSearch,html.ros-app #mastSearchBtn,html.ros-app #quickMenuBtn,html.ros-app .statusbar{display:none !important}
+html.ros-app .masthead{padding:var(--sat) 0 0;background:#3f6555}
+html.ros-app .masthead-inner{max-width:none;height:56px;padding:0 4px 0 14px;flex-wrap:nowrap;gap:10px}
+html.ros-app .masthead-brand{flex:1 1 auto;min-width:0;gap:10px}
+html.ros-app .masthead-logo{width:34px;height:34px;border-radius:50%;background:#f3ead7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%231a5fb4'/%3E%3C/svg%3E") center/16px 20px no-repeat}
+html.ros-app .masthead-logo img{display:none}
+html.ros-app .masthead-word{font-size:18px;letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis}
+html.ros-app .header-utility{gap:0}
+html.ros-app #notif{order:1}
+html.ros-app #inbox{order:2}
+html.ros-app #quickMenu{order:3}
+html.ros-app .inbox-btn{width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;justify-content:center}
+html.ros-app .inbox-btn svg{width:22px;height:22px;stroke-linecap:round;stroke-linejoin:round}
+html.ros-app .inbox-badge{top:4px;right:2px}
+html.ros-app .mast-join{min-height:32px;padding:0 12px;font-size:12px}
+html.ros-app .mast-join .mj-long{display:none}
+html.ros-app .mast-join .mj-short{display:inline}
+/* Pages sit on cream, edge to edge, above the tab bar. */
+html.ros-app .results-wrap{background:#f3ead7;padding:0 0 28px;min-height:0}
+html.ros-app .results-inner{max-width:none;padding:0 16px}
+html.ros-app .dayhead{color:#4a3526;text-shadow:none;border-bottom-color:#ddd0b2;font-size:17px}
+html.ros-app .dayhead .count{color:#6b5444}
+html.ros-app .empty{color:#4a3526}
+html.ros-app .empty h2{color:#4a3526}
+html.ros-app .empty a{color:#b5562b}
+/* 2. Swipe card: the cream "more" button from PosterCover. */
+html.ros-app .sw-more{width:40px;height:40px;border:0;background:#f3ead7;color:#4a3526}
+html.ros-app .sw-info{padding:70px 64px 18px 18px;background:linear-gradient(180deg,rgba(20,14,10,0) 0%,rgba(20,14,10,.78) 45%,rgba(20,14,10,.92) 100%)}
+html.ros-app .sw-title{font-size:25px}
+html.ros-app .sw-venue{color:#e6dcc4}
+html.ros-app .sw-when{color:#f3b07c}
+html.ros-app .sw-chip{font-size:12px;padding:2px 8px;border-color:rgba(243,234,215,.7)}
+html.ros-app .sw-tally{color:#d9cdb4}
+html.ros-app .sw-more{right:18px;bottom:18px}
+html.ros-app .sw-acts{padding:12px 16px 10px}
+html.ros-app .sw-card{box-shadow:0 8px 24px rgba(74,53,38,.28)}
+
+/* ---- App list rows (Following / Venue / Band / You): date block, poster thumb, title, venue + time ---- */
+.ar{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 4px;border-radius:14px;background:#fbf6ea;text-decoration:none;color:#4a3526;margin:0 0 8px;position:relative}
+.ar-d{width:56px;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;line-height:1}
+.ar-d .dw{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#b5562b}
+.ar-d .dn{font-family:'Alfa Slab One',serif;font-size:19px;color:#4a3526;margin-top:4px}
+.ar-th{width:46px;height:58px;flex:0 0 auto;border-radius:6px;overflow:hidden;position:relative}
+.ar-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-m{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ar-t{font-family:'Alfa Slab One',serif;font-size:15px;line-height:1.15;color:#4a3526;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ar-v{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.4px;text-transform:uppercase;color:#3d574a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar-c{align-self:flex-start;font-size:12px;color:#3d574a;background:#e3ece4;border-radius:10px;padding:1px 8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar .heart{opacity:1;color:#b5562b;padding:8px;margin-right:2px}
+.ar .heart svg{width:20px;height:20px}
+.ap-k{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#3d574a;margin:18px 0 10px}
+.ap-empty{font-size:14px;color:#6b5444;padding:8px 0 4px;line-height:1.45}
+.ap-band{margin:0 -16px;padding:16px 16px 18px;background:#3d574a;color:#f3ead7}
+.ap-band h2{font-family:'Alfa Slab One',serif;font-weight:400;font-size:26px;line-height:1.1;color:#f3ead7;margin:0}
+.ap-band .ap-sub{font-size:14px;color:#d9e4dc;margin-top:6px}
+.ap-band .ap-kick{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#cfe0d6;margin-bottom:6px}
+.ap-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ap-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;border:1.5px solid rgba(243,234,215,.5);background:transparent;color:#f3ead7;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.6px;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.ap-btn.solid{background:#b5562b;border-color:#b5562b;color:#fff}
+.ap-btn.out{border-color:#3f6555;color:#3f6555;background:transparent}
+.ap-btn.cream{background:#f3ead7;border-color:#f3ead7;color:#3d574a}
+.ap-chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px;scrollbar-width:none}
+.ap-chips::-webkit-scrollbar{display:none}
+.ap-chip{flex:0 0 auto;height:34px;padding:0 16px;border-radius:17px;border:1.5px solid #c9b994;background:transparent;color:#4a3526;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.ap-chip.on{background:#b5562b;border-color:#b5562b;color:#fff}
+.ap-faces{display:flex;gap:12px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.ap-faces::-webkit-scrollbar{display:none}
+.ap-face{flex:0 0 66px;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#4a3526;text-align:center}
+.ap-face .ring{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.ap-face .ring.out{border:2px solid #b5562b;padding:3px}
+.ap-face .ring .av,.ap-face .ring .ini{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:20px;color:#fff;object-fit:cover;line-height:1}
+.ap-face b{font-family:'Bitter',Georgia,serif;font-weight:600;font-size:12.5px;line-height:1.2;max-width:70px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ap-face span{font-size:11px;color:#6b5444;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
+.ap-hero{position:relative;margin:0 -16px;height:230px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 18px;box-sizing:border-box;color:#f3ead7}
+.ap-hero .sun{position:absolute;width:220px;height:220px;border-radius:50%;right:-40px;top:-10px}
+.ap-hero > *:not(.sun){position:relative}
+.ap-note{display:flex;align-items:center;gap:14px;margin:4px 0 8px;padding:14px 16px;border-radius:14px;background:#3d574a;color:#f3ead7;font-size:14px;line-height:1.4}
+.ap-note b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px}
+.ap-past{font-size:14px;line-height:1.6;color:#4a3526}
+.ap-past a{color:#4a3526;text-decoration:none}
+.ap-claim{display:block;margin:20px 0 4px;padding:14px;border:2px dashed #1a5fb4;border-radius:14px;text-align:center;color:#1a5fb4;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+
+/* ---- 3. Show details (Detail.dc.html): hero, cream sheet, green directions, rust Miracles, bottom action bar ---- */
+html.ros-app.ros-detail #siteHeader,html.ros-app.ros-detail #appTabs,html.ros-app.ros-thread #appTabs{display:none !important}
+html.ros-app.ros-detail body{padding-bottom:calc(78px + var(--sab))}
+html.ros-app.ros-detail .results-inner{padding:0}
+html.ros-app.ros-detail .show-grid{display:none}
+.ad-hero{position:relative;height:calc(200px + var(--sat));overflow:hidden;background:#2f3e46}
+.ad-hero .sun{position:absolute;width:200px;height:200px;border-radius:50%;right:-40px;top:calc(40px + var(--sat))}
+.ad-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.25) 0%,rgba(20,14,10,0) 35%,rgba(20,14,10,.7) 100%)}
+.ad-hero .txt{position:absolute;left:22px;right:22px;bottom:36px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.ad-hero .k{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f3ead7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-hero .b{font-family:'Alfa Slab One',serif;font-size:40px;line-height:1;color:#f3ead7;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ad-hero.has-img .b,.ad-hero.has-img .k{text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.ad-back{position:absolute;left:12px;top:calc(12px + var(--sat));z-index:2;width:44px;height:44px;border-radius:22px;border:0;background:rgba(243,234,215,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ad-sheet{position:relative;margin-top:-20px;border-radius:20px 20px 0 0;background:#f3ead7;padding:10px 20px 8px;display:flex;flex-direction:column;gap:14px;min-height:50vh}
+.ad-grab{width:40px;height:5px;border-radius:3px;background:#c9b994;margin:0 auto 0}
+.ad-top{display:flex;flex-direction:column;gap:6px}
+.ad-top h1{margin:0;font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;line-height:1.12;color:#4a3526;overflow-wrap:anywhere}
+.ad-where{font-family:'Oswald',sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.3px;color:#3d574a}
+.ad-where a{color:#3d574a;text-decoration:none}
+.ad-when{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ad-when b{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;color:#b5562b}
+.ad-chip{font-family:'Oswald',sans-serif;font-size:12px;text-transform:uppercase;padding:3px 8px;border-radius:10px;border:1.5px solid #c9b994;color:#4a3526}
+.ad-chip.sold{border-color:#b5562b;color:#b5562b}
+.ad-sheet .act-about{margin:0;padding:0;background:none;border:0;box-shadow:none;color:#4a3526}
+.ad-sheet .act-about-k{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3d574a;margin-bottom:6px}
+.ad-sheet .act-about p{font-size:14px;line-height:1.5;color:#4a3526;margin:0 0 6px}
+.ad-sheet .act-about-more{color:#b5562b;background:none;border:0;padding:0;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer}
+.ad-dir{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#3d574a;text-decoration:none}
+.ad-dir .m{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.ad-dir .m span:first-child{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#cfe0d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-dir .m span:last-child{font-size:14px;color:#f3ead7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-dir .go{height:36px;padding:0 14px;border-radius:18px;background:#b5562b;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.6px;text-transform:uppercase;display:flex;align-items:center;flex:0 0 auto}
+.ad-sheet .bill-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0}
+.ad-sheet .bill-acts .venue-most-k{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3d574a;margin-right:4px;opacity:1}
+.ad-sheet .bill-act{background:#fbf6ea;border:1.5px solid #c9b994;color:#4a3526;border-radius:16px;padding:4px 12px;font-family:'Bitter',Georgia,serif;font-size:14px;text-decoration:none;box-shadow:none}
+.ad-sheet .resale{margin:0;padding:0}
+.ad-sheet .resale-link{color:#b5562b;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.4px;text-transform:uppercase}
+.ad-sheet .aff-note{color:#6b5444;font-size:12.5px}
+/* Who's going: label, avatar stack + "Name and N others"; the full list (with Message buttons) folds out on tap. */
+.ad-sheet .wg,.ad-sheet .tx,.ad-sheet .cmts,.ad-sheet .ph{margin:0}
+.ad-sheet .tx-head h3,.ad-sheet .cmts-head h3{font-family:'Oswald',sans-serif;font-weight:400;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3d574a}
+.ad-sheet .tx-count,.ad-sheet .cmts-count{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;color:#3d574a;opacity:1}
+.ad-sheet .tx-state,.ad-sheet .cmts-state{color:#6b5444;font-size:14px}
+.ad-sheet .tx-signin p,.ad-sheet .cmt-signin p{color:#6b5444}
+.ad-wgs{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;padding:0;text-align:left;width:100%;font:inherit}
+.ad-wgs .stack{display:flex}
+.ad-wgs .stack > *{width:32px;height:32px;border-radius:50%;border:2px solid #f3ead7;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:13px;color:#fff;box-sizing:border-box;object-fit:cover}
+.ad-wgs .stack > *:first-child{margin-left:0}
+.ad-wgs .t{font-size:14px;color:#6b5444}
+.ad-sheet .wg .tx-head{margin-bottom:8px}
+.ad-sheet .wg:not(.ad-open) .wg-list,.ad-sheet .wg:not(.ad-open) .wg-more,.ad-sheet .wg:not(.ad-open) .wg-others{display:none}
+.ad-sheet .wg.ad-open .wg-list{margin-top:10px}
+.ad-sheet .wg .tx-submit,.ad-sheet .wg .tx-cancel,.ad-sheet .wg .tx-signin{display:none}
+.ad-sheet .wg-row{color:#4a3526}
+/* Miracles: rust-tinted card, folded to one line until tapped. */
+.ad-sheet .tx{padding:12px 14px;border-radius:12px;background:#f4dccb;border:1.5px solid #e3b79a;color:#4a3526}
+.ad-sheet .tx .tx-head{margin:0;cursor:pointer;align-items:center;gap:12px;position:relative;padding-right:22px}
+.ad-sheet .tx .tx-head::before{content:"";flex:0 0 28px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f3f1f' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 7h18v3.2a1.8 1.8 0 0 0 0 3.6V17H3v-3.2a1.8 1.8 0 0 0 0-3.6z'/%3E%3C/svg%3E") center/24px no-repeat}
+.ad-sheet .tx .tx-head::after{content:"";position:absolute;right:0;top:50%;width:9px;height:9px;border-right:2px solid #6b5444;border-bottom:2px solid #6b5444;transform:translateY(-50%) rotate(-45deg);transition:transform .15s}
+.ad-sheet .tx.ad-open .tx-head::after{transform:translateY(-70%) rotate(45deg)}
+.ad-sheet .tx .tx-count{display:none}
+.ad-sheet .tx .tx-head h3{font-size:14px;letter-spacing:.5px;color:#8f3f1f}
+.ad-sheet .tx .tx-head .ad-txsub{display:block;font-family:'Bitter',Georgia,serif;font-size:13px;letter-spacing:0;text-transform:none;color:#6b5444;margin-top:2px}
+.ad-sheet .tx:not(.ad-open) > :not(.tx-head){display:none !important}
+.ad-sheet .tx.ad-open > .tx-head{margin-bottom:10px}
+.ad-sheet .tx *{color:inherit}
+.ad-sheet .tx .tx-submit,.ad-sheet .tx .tx-msgbtn{color:#fff}
+/* Comments: preview cards like Comments.dc.html. */
+.ad-sheet .cmts-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ad-sheet .cmts-list{gap:10px}
+.ad-sheet .cmt{background:#fbf6ea;border-radius:14px;padding:12px 14px;box-shadow:none}
+.ad-sheet .cmt-name,.ad-sheet .cmt-name a{color:#3d574a;font-size:13px}
+.ad-sheet .cmt-body{color:#4a3526;font-size:14.5px;line-height:1.45}
+.ad-sheet .cmt-form textarea,.ad-sheet .cmt-input{background:#fff;border:1.5px solid #c9b994;border-radius:22px;color:#4a3526}
+.ad-sheet .ad-hint{font-size:13px;color:#6b5444;text-align:right;margin-top:-6px}
+.ad-bar{position:fixed;left:0;right:0;bottom:0;z-index:46;display:flex;gap:8px;padding:12px 16px calc(12px + var(--sab));background:#fbf6ea;border-top:1px solid #ddd0b2}
+.ad-bar .c{width:48px;height:48px;border-radius:50%;border:2px solid #3f6555;background:#fbf6ea;display:flex;align-items:center;justify-content:center;flex:0 0 auto;cursor:pointer;padding:0;box-sizing:border-box}
+.ad-bar .c.h{border-color:#b5562b}
+.ad-bar .c.h.on{background:#b5562b}
+.ad-bar .c.off{opacity:.4}
+.ad-bar .w{flex:1 1 0;min-width:0;height:48px;border-radius:24px;border:2px solid #3f6555;background:#fbf6ea;color:#3f6555;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 8px;white-space:nowrap;box-sizing:border-box}
+.ad-bar .w.on{background:#3f6555;color:#fbf6ea}
+.ad-bar .w.tix{background:#3f6555;color:#fbf6ea}
+.ad-bar .w.tix.off{opacity:.4}
+.ad-bar .iwt-btn{flex:1 1 0;height:48px;border-radius:24px;margin:0}
+
+/* ---- 4a. Messages (Messages.dc.html) ---- */
+html.ros-app .dm-card{background:transparent;box-shadow:none;border-radius:0;margin:0 -16px}
+html.ros-app .dm-card-head{background:#3d574a;color:#f3ead7;font-family:'Alfa Slab One',serif;font-size:24px;font-weight:400;padding:16px}
+html.ros-app .dm-row{background:#f3ead7;border-bottom:1px solid #e4d8bd;padding:12px 16px;color:#4a3526}
+html.ros-app .dm-row.dm-unread{background:#fbf6ea}
+html.ros-app .dm-who{font-family:'Bitter',Georgia,serif;font-weight:600;color:#4a3526}
+html.ros-app .dm-snippet{color:#6b5444}
+html.ros-app .dm-when{color:#7c6a55;font-family:'Oswald',sans-serif}
+html.ros-app.ros-thread body{padding-bottom:0}
+html.ros-app .dm-thread{position:fixed;left:0;right:0;top:calc(56px + var(--sat));bottom:0;z-index:30;display:flex;flex-direction:column;margin:0;border-radius:0;box-shadow:none;background:#f3ead7 repeating-radial-gradient(circle at 50% -10%,transparent 0 22px,rgba(201,185,148,.22) 22px 23px)}
+html.ros-app .dm-head{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#3d574a;border:0;color:#f3ead7}
+html.ros-app .dm-back{width:36px;height:36px;border-radius:50%;background:rgba(243,234,215,.15);color:#f3ead7;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;flex:0 0 auto}
+html.ros-app .dm-head .av{width:38px;height:38px;font-size:15px}
+html.ros-app .dm-head-name{color:#f3ead7;font-family:'Alfa Slab One',serif;font-size:17px;text-decoration:none;flex:1 1 auto;min-width:0}
+html.ros-app .dm-head-name .dm-handle{display:block;font-family:'Bitter',Georgia,serif;font-size:12.5px;color:#d9e4dc}
+html.ros-app .dm-head button{color:#f3ead7}
+html.ros-app .dm-msgs{flex:1 1 auto;min-height:0;max-height:none;height:auto;overflow-y:auto;padding:12px 14px;background:transparent}
+html.ros-app .dm-day{align-self:center;margin:6px auto 10px;width:max-content;padding:3px 12px;border-radius:12px;background:#e4d8bd;color:#4a3526;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+html.ros-app .dm-msg{max-width:80%;background:#fbf6ea;color:#4a3526;border-radius:18px 18px 18px 6px;padding:10px 14px;box-shadow:0 1px 2px rgba(74,53,38,.08)}
+html.ros-app .dm-msg.dm-mine{background:#3d574a;color:#f3ead7;border-radius:18px 18px 6px 18px}
+html.ros-app .dm-msg .dm-body{font-size:15px;line-height:1.4;background:none;padding:0;color:inherit}
+html.ros-app .dm-time{color:inherit;opacity:.55}
+html.ros-app .dm-seen{color:#6b5444}
+html.ros-app .dm-compose{flex:0 0 auto;display:flex;gap:10px;align-items:center;padding:10px 14px calc(10px + var(--sab));background:#fbf6ea;border-top:1px solid #ddd0b2;margin:0}
+html.ros-app .dm-compose textarea{flex:1 1 auto;min-height:44px;border-radius:22px;border:1.5px solid #c9b994;background:#fff;padding:11px 16px;font-family:'Bitter',Georgia,serif;font-size:16px;line-height:1.3;color:#4a3526;-webkit-text-fill-color:#4a3526;resize:none}
+html.ros-app .dm-compose textarea:focus{outline:0;border-color:#3f6555}
+html.ros-app .dm-compose .tx-send{width:44px;height:44px;border-radius:50%;padding:0;background:#b5562b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;color:transparent;font-size:0;border:0;flex:0 0 auto}
+
+/* ---- 4b. You (You.dc.html): your own profile ---- */
+html.ros-app .pf-page.ap-you .pf-head{margin:0 -16px;padding:18px 16px;background:#3d574a;display:flex;align-items:center;gap:16px;border-radius:0;box-shadow:none}
+html.ros-app .pf-page.ap-you .pf-head > .av{width:64px;height:64px;min-width:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:26px;color:#fff;background:#b5562b !important;object-fit:cover;flex:0 0 auto;border:0}
+html.ros-app .pf-page.ap-you .pf-count{text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+html.ros-app .pf-page .bdg-n,html.ros-app .pf-page .bdg-how{color:#4a3526;text-shadow:none}
+html.ros-app .pf-page .bdg-s{color:#b5562b}
+html.ros-app .pf-page.ap-you .pf-badges .pf-section-head{display:block;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#3d574a;margin:18px 0 10px}
+html.ros-app .pf-page.ap-you .pf-name{font-family:'Alfa Slab One',serif;font-weight:400;font-size:22px;color:#f3ead7;margin:0}
+html.ros-app .pf-page.ap-you .pf-handle,html.ros-app .pf-page.ap-you .pf-counts,html.ros-app .pf-page.ap-you .pf-count{color:#d9e4dc;font-size:13px}
+html.ros-app .pf-page.ap-you .pf-meta,html.ros-app .pf-page.ap-you .pf-you{display:none}
+html.ros-app .pf-page.ap-you .ap-stat{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#f3b07c;margin-top:4px}
+html.ros-app .pf-page.ap-you .pf-section{margin:0}
+html.ros-app .pf-page.ap-you .pf-section[hidden]{display:none}
+html.ros-app .pf-page.ap-you .pf-section-head{display:none}
+html.ros-app .pf-page.ap-you .pf-prize,html.ros-app .pf-page.ap-you .pf-stub-how{color:#6b5444;font-size:13px}
+html.ros-app .pf-page.ap-you .pf-empty{color:#6b5444;font-size:14px;padding:6px 0}
+html.ros-app .pf-page .pf-section-head,html.ros-app .pf-page .pf-sec-title{color:#3d574a}
+html.ros-app .pf-page .pf-name{color:#4a3526}
+html.ros-app .pf-page .pf-handle,html.ros-app .pf-page .pf-meta,html.ros-app .pf-page .pf-count{color:#6b5444}
+html.ros-app .pf-page .pf-empty{color:#6b5444}
+html.ros-app .pf-page .pf-stubs{background:transparent;padding:0;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+html.ros-app .pf-page .pf-stubs canvas,html.ros-app .pf-page .pf-stubs .stub-foil{width:100% !important;height:auto !important;max-width:100%}
+.ap-alerts{margin-top:6px}
+.ap-alert{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ddd0b2;font-size:15px;color:#4a3526}
+.ap-alert span{flex:1 1 auto}
+.ap-alert i{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#3d574a}
+.ap-tog{width:50px;height:28px;border-radius:14px;background:#d9cdb4;position:relative;flex:0 0 auto;border:0;cursor:pointer;padding:0}
+.ap-tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.ap-tog.on{background:#3d574a}
+.ap-tog.on::after{left:25px}
+.ap-acct{display:flex;gap:10px;margin:18px 0 6px}
+/* Profile pages of other people: readable on cream. */
+html.ros-app .pf-page{color:#4a3526}
+</style>
 <nav id="appTabs" aria-label="App sections">
   <button type="button" data-tab="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg>Swipe</button>
   <button type="button" data-tab="following"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Following</button>
@@ -13389,8 +13628,10 @@ html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
     }
     setTimeout(function(){ SW.busy = false; SW.idx = (SW.idx + step + n) % n; draw(); }, c ? 240 : 0);
   }
-  function lightbox(){
-    var s = cur(); if(!s) return;
+  var LB_FROM_PAGE = false;
+  function lightbox(s0, fromPage){
+    var s = (s0 && typeof s0 === 'object' && 'title' in s0) ? s0 : cur(); if(!s) return;
+    LB_FROM_PAGE = !!fromPage;
     if(!s.imageUrl){ details(); return; }
     var lb = document.getElementById('swLight');
     document.getElementById('swLightImg').src = s.imageUrl;
@@ -13401,7 +13642,7 @@ html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
   }
   function lightboxClose(){ var lb = document.getElementById('swLight'); lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); }
   document.getElementById('swLightX').addEventListener('click', lightboxClose);
-  document.getElementById('swLightGo').addEventListener('click', function(){ lightboxClose(); details(); });
+  document.getElementById('swLightGo').addEventListener('click', function(){ lightboxClose(); if(!LB_FROM_PAGE) details(); });
   function details(){
     var s = cur(); if(!s) return;
     SW.resume = true; hide();
@@ -13522,28 +13763,7 @@ html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
     var s = cur(); if(!s) return;
     toggleFavKey(favKey(s)); paintActs();
   });
-  document.getElementById('swGoing').addEventListener('click', async function(){
-    var s = cur(); if(!s) return;
-    if(!plRequireSignIn('say you’re going')) return;
-    var sb = txClient(); if(!sb) return;
-    if(SW.going === null || !SW.uid) await loadGoing();
-    if(!SW.uid){ if(typeof flashStub === 'function') flashStub('Your sign-in expired — sign in again'); return; }
-    var sl = slugOf(s), was = SW.going.has(sl), btn = this;
-    btn.disabled = true;
-    if(was) SW.going.delete(sl); else SW.going.add(sl);
-    paintActs();
-    var res = was ? await sb.from('show_attendees').delete().eq('show_slug', sl).eq('user_id', SW.uid)
-                  : await sb.from('show_attendees').insert({ show_slug: sl });
-    btn.disabled = false;
-    if(res && res.error){
-      if(was) SW.going.add(sl); else SW.going.delete(sl);
-      paintActs();
-      if(typeof flashStub === 'function') flashStub('Couldn’t save that — try again');
-      return;
-    }
-    try{ if(typeof tallyBump === 'function') tallyBump('g', sl, was ? -1 : 1); }catch(_){}
-    if(typeof flashStub === 'function') flashStub(was ? 'Not going' : 'You’re going — ' + (s.title || 'show'));
-  });
+  document.getElementById('swGoing').addEventListener('click', function(){ toggleGoing(cur(), this); });
   document.getElementById('swTix').addEventListener('click', function(ev){ if(this.classList.contains('off')) ev.preventDefault(); });
   ov.addEventListener('touchmove', function(ev){ ev.preventDefault(); }, { passive: false });
   document.addEventListener('keydown', function(ev){
@@ -13641,6 +13861,436 @@ html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
     clearInterval(boot);
     if(parseRoute().type === 'feed' && !state.following && !state.myShows){ setTab('swipe'); show(false); } else paintTabs();
   }, 250);
+
+  // =====================================================================
+  // APP LOOK (Dec 13 2026): the approved mock, applied inside the app only. Everything below runs only
+  // after `if(!APP) return;` above. It re-lays-out pages from the data and render functions the site
+  // already has (state.shows, filtered(), followPeopleFor, renderShowDetail's own sections, listOf...).
+  // =====================================================================
+  var root = document.documentElement;
+  var ICON = {
+    down: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    pin: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3ead7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    play: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#3f6555"/></svg>',
+    heart: function(on){ return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C1 8 3.2 4.5 6.8 4.5c2.2 0 3.9 1.3 5.2 3 1.3-1.7 3-3 5.2-3 3.6 0 5.8 3.5 4.4 6.8-2.1 4.6-9.6 9.2-9.6 9.2z" fill="' + (on ? '#fbf6ea' : 'none') + '" stroke="' + (on ? '#fbf6ea' : '#b5562b') + '" stroke-width="2" stroke-linejoin="round"/></svg>'; },
+    smHeart: '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C1 8 3.2 4.5 6.8 4.5c2.2 0 3.9 1.3 5.2 3 1.3-1.7 3-3 5.2-3 3.6 0 5.8 3.5 4.4 6.8-2.1 4.6-9.6 9.2-9.6 9.2z" fill="currentColor"/></svg>'
+  };
+  function palOf(s){ return PALS[hash((s && s.title) || '') % PALS.length]; }
+  function tod(){ return todayISO(); }
+  function hhmm(t){ return String(t || '').replace(/:00\s*/i, ' ').replace(/\s+/g, ' ').trim(); }
+  function hood(s){ return s.neighborhood || ''; }
+  // One list row: date block, poster thumb (or the stand-in colour), title, venue + time, an optional reason chip, a heart.
+  function appRow(s, opt){
+    opt = opt || {};
+    var p = palOf(s), d = s.date || '', t = tod();
+    var dw = d === t ? 'Tonight' : (d ? DOW[dow(d)] : ''), dn = d ? +d.split('-')[2] : '';
+    var sub = (opt.noVenue ? '' : (s.venue || '')) + (s.time ? (opt.noVenue ? '' : ' · ') + hhmm(s.time) : '') + (opt.extra ? ' · ' + opt.extra : '');
+    return '<a class="ar" href="#/show/' + encodeURIComponent(slugOf(s)) + '">'
+      + '<span class="ar-d"><span class="dw">' + e(dw) + '</span><span class="dn">' + e(dn) + '</span></span>'
+      + '<span class="ar-th" style="background:' + p[0] + '">' + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>'
+      + '<span class="ar-m"><span class="ar-t">' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</span>'
+      + '<span class="ar-v">' + e(sub) + '</span>'
+      + (opt.chip ? '<span class="ar-c">' + e(opt.chip) + '</span>' : '') + '</span>'
+      + (opt.heart === false || typeof heartBtn !== 'function' ? '' : heartBtn(s))
+      + '</a>';
+  }
+  function rowsEl(list, opt){ var d = document.createElement('div'); d.className = 'ap-rows'; d.innerHTML = list.map(function(s){ return appRow(s, opt && opt(s)); }).join(''); return d; }
+  // Every list of shows the site draws goes out as app rows (search results, sections, profiles).
+  if(typeof listOf === 'function'){
+    var _listOf = listOf;
+    listOf = function(items, showDate){
+      try{ if(state.festivals) return _listOf.apply(this, arguments); return rowsEl(items || []); }
+      catch(err){ return _listOf.apply(this, arguments); }
+    };
+  }
+  function setPageClass(){
+    var t = parseRoute().type;
+    root.classList.toggle('ros-detail', t === 'show');
+    root.classList.toggle('ros-thread', t === 'dm');
+  }
+  // Routes change by hash and by history.pushState (clean /show/ URLs): follow both, via the router itself.
+  window.addEventListener('hashchange', setPageClass);
+  window.addEventListener('popstate', setPageClass);
+  if(typeof router === 'function'){
+    var _router = router;
+    router = function(){ ROUTES++; setPageClass(); var r = _router.apply(this, arguments); Promise.resolve(r).then(function(){ setPageClass(); try{ paintTabs(); }catch(_){} }, function(){}); return r; };
+  }
+  setInterval(setPageClass, 400);
+  setPageClass();
+
+  // ---- "I'm going": one function for the deck and the show page ----
+  async function toggleGoing(s, btn){
+    if(!s) return;
+    if(!plRequireSignIn('say you’re going')) return;
+    var sb = txClient(); if(!sb) return;
+    if(SW.going === null || !SW.uid) await loadGoing();
+    if(!SW.uid){ if(typeof flashStub === 'function') flashStub('Your sign-in expired — sign in again'); return; }
+    var sl = slugOf(s), was = SW.going.has(sl);
+    if(btn) btn.disabled = true;
+    if(was) SW.going.delete(sl); else SW.going.add(sl);
+    paintActs(); paintBar();
+    var res = was ? await sb.from('show_attendees').delete().eq('show_slug', sl).eq('user_id', SW.uid)
+                  : await sb.from('show_attendees').insert({ show_slug: sl });
+    if(btn) btn.disabled = false;
+    if(res && res.error){
+      if(was) SW.going.add(sl); else SW.going.delete(sl);
+      paintActs(); paintBar();
+      if(typeof flashStub === 'function') flashStub('Couldn’t save that — try again');
+      return;
+    }
+    try{ if(typeof tallyBump === 'function') tallyBump('g', sl, was ? -1 : 1); }catch(_){}
+    try{ var wg = document.querySelector('.ad-sheet .wg'); if(wg && typeof renderWhosGoing === 'function') renderWhosGoing(wg, sl); }catch(_){}
+    if(typeof flashStub === 'function') flashStub(was ? 'Not going' : 'You’re going — ' + (s.title || 'show'));
+  }
+
+  // ---- 3. Show details (Detail.dc.html) ----
+  var AD = { show: null, kind: '' };
+  function paintBar(){
+    var bar = document.querySelector('.ad-bar'), s = AD.show; if(!bar || !s) return;
+    var h = bar.querySelector('[data-ad-heart]');
+    if(h){ var on = state.favorites && state.favorites.has(favKey(s)); h.classList.toggle('on', !!on); h.setAttribute('aria-pressed', String(!!on)); h.innerHTML = ICON.heart(on); }
+    var g = bar.querySelector('[data-ad-going]');
+    if(g){ var gg = !!(SW.going && SW.going.has(slugOf(s))); g.classList.toggle('on', gg); g.textContent = gg ? 'Going ✓' : 'I’m going'; }
+  }
+  function headliner(s){
+    var title = String((typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) || '');
+    var a = []; try{ a = showActs(s); }catch(_){}
+    if(a && a[0] && a[0].length >= 2) return a[0];
+    var m = title.match(/^(.*?)\s+(?:w\/|with|feat\.?|ft\.?|\+|[-:–—]|\()\s*/i);
+    return m && m[1].length >= 3 ? m[1] : title;
+  }
+  function chipsOf(s){
+    var out = [];
+    var age = (s.age || '').toString().trim(); if(age) out.push(/all/i.test(age) ? 'All ages' : age);
+    var pr = (s.price == null ? '' : String(s.price)).trim(); if(pr) out.push(/^\d/.test(pr) ? '$' + pr : /^free$/i.test(pr) ? 'Free' : pr);
+    return out;
+  }
+  function appDetail(wrap, show, kind){
+    var grid = wrap.querySelector('.show-grid'); if(!grid) return;
+    var old = wrap.querySelector('.ad'); if(old) old.remove();
+    AD.show = show; AD.kind = kind;
+    var s = show, p = palOf(s), sl = slugOf(s);
+    var hd = document.createElement('div'); hd.className = 'ad';
+    var dl = (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) || '';
+    var chips = chipsOf(s).map(function(c){ return '<span class="ad-chip">' + e(c) + '</span>'; }).join('')
+      + (s.soldOut && kind === 'upcoming' ? '<span class="ad-chip sold">Sold out</span>' : '');
+    var mh = typeof mapsHref === 'function' ? mapsHref(s.address, s.venue) : '';
+    var url = kind === 'upcoming' ? (s.affiliateUrl || s.venueUrl || '') : '';
+    var fb = /(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(s.venueUrl).hostname; }catch(_){ return ''; } })());
+    var tier = (typeof smTier === 'function') ? smTier(s.title, s.venue) : null;
+    hd.innerHTML = '<div class="ad-hero' + (s.imageUrl ? ' has-img' : '') + '" style="background:' + p[0] + '">'
+        + '<div class="sun" style="background:' + p[2] + '"></div>'
+        + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" onerror="this.parentNode.classList.remove(\'has-img\');this.nextSibling.remove();this.remove()"><div class="shade"></div>' : '')
+        + '<button type="button" class="ad-back" aria-label="Back">' + ICON.down + '</button>'
+        + '<div class="txt"><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div></div>'
+      + '<div class="ad-sheet"><div class="ad-grab"></div>'
+        + '<div class="ad-top"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
+          + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'
+          + '<div class="ad-when"><b>' + e(dl + (s.time ? ' · ' + (typeof showTimes === 'function' ? showTimes(s) : s.time) : '')) + '</b>' + chips + '</div></div>'
+        + '<div class="ad-slot-about"></div>'
+        + (mh ? '<a class="ad-dir" href="' + mh + '" target="_blank" rel="noopener">' + ICON.pin + '<span class="m"><span>' + e(s.venue || 'Directions') + '</span><span>' + e(s.address || hood(s) || 'Open in Maps') + '</span></span><span class="go">Directions</span></a>' : '')
+        + '<div class="ad-slot-bill"></div>'
+        + '<div class="ad-slot-side"></div>'
+        + '<div class="ad-slot-rest"></div>'
+      + '</div>'
+      + '<div class="ad-bar">'
+        + '<button type="button" class="c' + (!tier || tier.tier === 3 ? ' off' : '') + '" data-ad-listen aria-label="Listen">' + ICON.play + '</button>'
+        + '<button type="button" class="c h" data-ad-heart aria-label="Heart this show"></button>'
+        + (kind === 'upcoming' ? '<button type="button" class="w" data-ad-going>I’m going</button>' : '<span class="ad-slot-iwt" style="display:contents"></span>')
+        + (kind === 'upcoming' ? (url ? '<a class="w tix" href="' + e(url) + '" target="_blank" rel="' + (s.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">' + (fb ? 'More info' : s.soldOut ? 'Sold out' : 'Tickets') + '</a>' : '<span class="w tix off" aria-disabled="true">Tickets</span>') : '')
+      + '</div>';
+    wrap.appendChild(hd);
+    // Move the page's own live sections in (they keep their handlers and re-render in place).
+    var put = function(sel, slot){ var n = grid.querySelector(sel); if(n) hd.querySelector(slot).appendChild(n); return n; };
+    put('.act-about', '.ad-slot-about');
+    put('.resale', '.ad-slot-about');
+    put('.bill-acts', '.ad-slot-bill');
+    var side = grid.querySelector('.show-side');
+    if(side){
+      var wg = side.querySelector('.wg'), tx = side.querySelector('.tx'), ws = side.querySelector('.wt, .was-there');
+      var slot = hd.querySelector('.ad-slot-side');
+      if(wg) slot.appendChild(wg);
+      if(tx) slot.appendChild(tx);
+      while(side.firstChild) slot.appendChild(side.firstChild);
+      if(!slot.children.length) slot.remove(); else slot.style.cssText = 'display:flex;flex-direction:column;gap:14px';
+    }
+    var rest = hd.querySelector('.ad-slot-rest'); rest.style.cssText = 'display:flex;flex-direction:column;gap:14px';
+    Array.prototype.slice.call(grid.children).forEach(function(n){ if(n.matches && n.matches('section, .ph, .cmts, .mod-panel, .rp-mod')) rest.appendChild(n); });
+    if(kind !== 'upcoming'){ var iwt = grid.querySelector('.iwt-btn'); if(iwt) hd.querySelector('.ad-slot-iwt').appendChild(iwt); }
+    var hint = document.createElement('div'); hint.className = 'ad-hint'; hint.textContent = 'Swipe down to go back'; hd.querySelector('.ad-sheet').appendChild(hint);
+    // Wiring
+    hd.querySelector('.ad-back').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); back(); });
+    var hero = hd.querySelector('.ad-hero');
+    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back')) return; if(s.imageUrl) lightbox(s, true); });
+    hd.querySelector('[data-ad-listen]').addEventListener('click', function(ev){ ev.stopPropagation(); if(this.classList.contains('off')) return; if(typeof openSample === 'function') openSample(s.title, s.venue || ''); });
+    hd.querySelector('[data-ad-heart]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(favKey(s)); paintBar(); paintActs(); });
+    var gb = hd.querySelector('[data-ad-going]'); if(gb) gb.addEventListener('click', function(ev){ ev.stopPropagation(); toggleGoing(s, this); });
+    var tx2 = hd.querySelector('.ad-sheet .tx'); if(tx2) foldMiracles(tx2, sl);
+    var wg2 = hd.querySelector('.ad-sheet .wg'); if(wg2) foldGoing(wg2);
+    // Pull down from the top of the page to go back ("Swipe down to go back").
+    var y0 = null;
+    hd.addEventListener('touchstart', function(ev){ y0 = (window.scrollY <= 0 && ev.touches.length === 1) ? ev.touches[0].clientY : null; }, { passive: true });
+    hd.addEventListener('touchend', function(ev){ if(y0 == null) return; var dy = ev.changedTouches[0].clientY - y0; y0 = null; if(dy > 110 && window.scrollY <= 0) back(); }, { passive: true });
+    window.scrollTo(0, 0);
+    paintBar();
+    if(SW.going === null) loadGoing().then(paintBar);
+  }
+  // Back from a show page: the previous screen if we came from one in the app, else the deck.
+  var ROUTES = 0;
+  function back(){ if(ROUTES > 1) history.back(); else { try{ goHome(); }catch(_){ location.hash = ''; } } }
+  // Miracles folds to one line ("1 free ticket offered") and opens on tap. Its own renders replace the
+  // head, so the summary is put back whenever the section redraws.
+  function foldMiracles(tx, sl){
+    function sum(){
+      var h = tx.querySelector('.tx-head'); if(!h || h.querySelector('.ad-txsub')) return;
+      var n = (typeof MIRACLES !== 'undefined' && MIRACLES[sl]) || tx.querySelectorAll('.tx-post:not(.tx-post-done)').length;
+      var h3 = h.querySelector('h3'); if(h3){ h3.textContent = 'Miracles'; h3.insertAdjacentHTML('beforeend', '<span class="ad-txsub">' + (n ? n + (n === 1 ? ' free ticket offered' : ' free tickets offered') : 'Got a spare? Give it to someone here') + '</span>'); }
+    }
+    sum();
+    new MutationObserver(sum).observe(tx, { childList: true });
+    tx.addEventListener('click', function(ev){ if(ev.target.closest('.tx-head')){ tx.classList.toggle('ad-open'); } });
+    if(window.__goMiracles === sl) tx.classList.add('ad-open');
+  }
+  // Who's going: avatar stack + "Name and N others"; tap to see the full list (Message buttons live there).
+  function foldGoing(wg){
+    function sum(){
+      if(wg.querySelector('.ad-wgs')) return;
+      var head = wg.querySelector('.tx-head'); if(!head) return;
+      var h3 = head.querySelector('h3'); if(h3) h3.textContent = 'Who’s going';
+      var cnt = head.querySelector('.tx-count'); if(cnt) cnt.remove();
+      var rows = wg.querySelectorAll('.wg-row');
+      var total = 0; try{ total = ((WG_THREADS && WG_THREADS._attendees) || []).length; }catch(_){}
+      var m = cnt ? parseInt(cnt.textContent, 10) : NaN; if(!isNaN(m)) total = m;
+      if(!rows.length && !total) return;
+      var faces = '', first = '';
+      Array.prototype.slice.call(rows, 0, 3).forEach(function(r){ var a = r.querySelector('.av'); if(a) faces += a.outerHTML; });
+      var nm = rows[0] && rows[0].querySelector('.wg-name, .tx-who, a'); first = nm ? nm.textContent.trim() : '';
+      var others = Math.max(0, total - (first ? 1 : 0));
+      var txt = first ? (first + (others ? ' and ' + others + (others === 1 ? ' other' : ' others') : '')) : total + (total === 1 ? ' person going' : ' people going');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ad-wgs';
+      b.innerHTML = '<span class="stack">' + faces + '</span><span class="t">' + e(txt) + '</span>';
+      b.addEventListener('click', function(){ wg.classList.toggle('ad-open'); });
+      head.insertAdjacentElement('afterend', b);
+    }
+    sum();
+    new MutationObserver(sum).observe(wg, { childList: true });
+  }
+  if(typeof renderShowDetail === 'function'){
+    var _rsd = renderShowDetail;
+    renderShowDetail = function(wrap, show, kind){
+      var r = _rsd.apply(this, arguments);
+      try{ setPageClass(); appDetail(wrap, show, kind); }catch(err){ console.warn('[app] detail', err); }
+      return r;
+    };
+  }
+  // A heart tapped anywhere keeps the show page's bar in step.
+  if(typeof toggleFavKey === 'function'){
+    var _tfk = toggleFavKey;
+    toggleFavKey = function(){ var r = _tfk.apply(this, arguments); try{ paintBar(); }catch(_){} return r; };
+  }
+
+  // ---- 4. Following (Following.dc.html) ----
+  var FOLLOW_FILTER = 'all';
+  function initials(n){ var w = String(n || '').replace(/^the\s+/i, '').split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
+  function faceRing(inner, ring){ return '<span class="ring' + (ring ? ' out' : '') + '">' + inner + '</span>'; }
+  function appFollowing(){
+    var wrap = document.getElementById('results'); if(!wrap) return;
+    var t = tod();
+    var list = filtered().filter(function(s){ return (s.date || '') >= t; });
+    var bands = [], venues = [];
+    state.favorites.forEach(function(k){ if(k.indexOf('band::') === 0) bands.push(k.slice(6)); else if(k.indexOf('venue::') === 0) venues.push(k.slice(7)); });
+    var bfs = typeof bandFollowSet === 'function' ? bandFollowSet() : new Set();
+    var people = {}, tonightPeople = [];
+    list.forEach(function(s){ followPeopleFor(s).forEach(function(pp){ if(!people[pp.user_id]){ people[pp.user_id] = 1; if(s.date === t) tonightPeople.push({ p: pp, s: s }); } }); });
+    var nPeople = Object.keys(people).length;
+    function why(s){
+      var b = [];
+      if(showMatchesBand(s, bfs)) b.push('Band you follow');
+      else if(venues.indexOf(s.venue) !== -1) b.push('Venue you follow');
+      var pp = followPeopleFor(s); if(pp.length) b.push((pp[0].display_name || ('@' + pp[0].handle)).split(' ')[0] + (pp.length > 1 ? ' +' + (pp.length - 1) : '') + ' going');
+      return b;
+    }
+    var html = '<div class="ap-band"><h2>Following</h2><div class="ap-sub">' + bands.length + (bands.length === 1 ? ' band' : ' bands') + ' · ' + venues.length + (venues.length === 1 ? ' venue' : ' venues') + ' · ' + nPeople + (nPeople === 1 ? ' friend going' : ' friends going') + '</div></div>';
+    if(!state._signedIn){
+      html += '<div class="ap-empty" style="padding-top:18px">Sign in, then heart bands and venues (or follow people) to see their shows here.</div><div class="ap-btns"><button type="button" class="ap-btn solid" data-ap-signin>Sign in</button></div>';
+      wrap.innerHTML = html; bindCommon(wrap); return;
+    }
+    if(tonightPeople.length){
+      html += '<div class="ap-k">Friends out tonight</div><div class="ap-faces">' + tonightPeople.slice(0, 20).map(function(x){
+        var nm = x.p.display_name || x.p.handle || '';
+        return '<a class="ap-face" href="#/show/' + encodeURIComponent(slugOf(x.s)) + '">' + faceRing(avImg(x.p.user_id, nm, 'ini'), true) + '<b>' + e(nm.split(' ')[0]) + '</b><span>' + e(typeof bpShortVenue === 'function' ? bpShortVenue(x.s.venue) : x.s.venue) + '</span></a>';
+      }).join('') + '</div>';
+    }
+    if(bands.length){
+      html += '<div class="ap-k">Your bands</div><div class="ap-faces">' + bands.slice(0, 30).map(function(n){
+        var one = new Set([_normTitle(n)]); try{ one.add('act:' + ArtistResolver.actKey(n)); }catch(_){}
+        var nx = null; for(var i = 0; i < state.shows.length && !nx; i++){ var s = state.shows[i]; if((s.date || '') >= t && showMatchesBand(s, one)) nx = s; }
+        var when = nx ? (nx.date === t ? 'Tonight' : DOW[dow(nx.date)] + ' · ' + (typeof bpShortVenue === 'function' ? bpShortVenue(nx.venue) : nx.venue)) : 'No dates yet';
+        var bg = PALS[hash(n) % PALS.length];
+        return '<a class="ap-face" href="' + (typeof bandHref === 'function' ? bandHref(n) : '#') + '">' + faceRing('<span class="ini" style="background:' + bg[0] + ';color:' + bg[1] + '">' + e(initials(n)) + '</span>', false) + '<b>' + e(n) + '</b><span>' + e(when) + '</span></a>';
+      }).join('') + '</div>';
+    }
+    var F = [['all','All'],['bands','Bands'],['venues','Venues'],['friends','Friends']];
+    html += '<div class="ap-chips">' + F.map(function(f){ return '<button type="button" class="ap-chip' + (FOLLOW_FILTER === f[0] ? ' on' : '') + '" data-ap-ff="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>';
+    var shown = list.filter(function(s){
+      if(FOLLOW_FILTER === 'bands') return showMatchesBand(s, bfs);
+      if(FOLLOW_FILTER === 'venues') return venues.indexOf(s.venue) !== -1;
+      if(FOLLOW_FILTER === 'friends') return followPeopleFor(s).length > 0;
+      return true;
+    });
+    html += shown.length ? shown.slice(0, 150).map(function(s){ return appRow(s, { chip: why(s).join(' · ') }); }).join('')
+      : '<div class="ap-empty">' + (bands.length + venues.length ? 'Nothing coming up here yet.' : 'Heart some bands and venues, or follow people from their profiles, to see their shows here.') + '</div>';
+    wrap.innerHTML = html;
+    bindCommon(wrap);
+    wrap.querySelectorAll('[data-ap-ff]').forEach(function(b){ b.addEventListener('click', function(){ FOLLOW_FILTER = b.getAttribute('data-ap-ff'); appFollowing(); }); });
+  }
+  function bindCommon(wrap){
+    var si = wrap.querySelector('[data-ap-signin]');
+    if(si) si.addEventListener('click', function(){ var b = document.getElementById('authSignInBtn'); if(b) b.click(); });
+  }
+
+  // ---- 4. Venue page (Venue.dc.html) ----
+  function appVenue(){
+    var wrap = document.getElementById('results'); if(!wrap) return;
+    var name = state.selectedVenue, t = tod();
+    var vinfo = (state.venues || []).find(function(v){ return v.name === name; }) || {};
+    var up = sortShows(state.shows.filter(function(s){ return s.venue === name && (s.date || '') >= t; }));
+    var first = up[0] || {};
+    var hd = vinfo.neighborhood || first.neighborhood || '', addr = vinfo.address || first.address || '';
+    var fk = venueFavKey(name), on = state.favorites.has(fk);
+    var mh = typeof mapsHref === 'function' ? mapsHref(addr, name) : '';
+    var ages = {}; up.forEach(function(s){ if(s.age) ages[/all/i.test(s.age) ? 'All ages' : s.age] = 1; });
+    var meta = [String(addr).replace(/,\s*Portland,?\s*OR.*$/i, '')].concat(Object.keys(ages).length === 1 ? Object.keys(ages) : []).filter(Boolean).join(' · ');
+    var html = '<div class="ap-band"><div class="ap-kick">Venue' + (hd ? ' · ' + e(hd) : '') + '</div><h2>' + e(name) + '</h2>'
+      + (meta ? '<div class="ap-sub">' + e(meta) + '</div>' : '')
+      + '<div class="ap-btns"><button type="button" class="ap-btn' + (on ? ' solid' : '') + '" data-ap-vfav>' + (on ? ICON.smHeart + ' Following' : 'Follow') + '</button>'
+      + (mh ? '<a class="ap-btn" href="' + mh + '" target="_blank" rel="noopener">Directions</a>' : '')
+      + (up.length ? '<button type="button" class="ap-btn" data-ap-vswipe>Swipe</button>' : '') + '</div></div>'
+      + '<div class="ap-k">Coming up · ' + up.length + (up.length === 1 ? ' show' : ' shows') + '</div>'
+      + (up.length ? up.slice(0, 200).map(function(s){ return appRow(s, { noVenue: true, extra: chipsOf(s).join(' · ') }); }).join('') : '<div class="ap-empty">Nothing on the calendar right now. Know a show here we’re missing? <a href="#/submit">Send it in</a>.</div>')
+      + '<div class="ap-k">Past shows</div><div class="ap-past" data-ap-vpast>Loading…</div>';
+    wrap.innerHTML = html;
+    wrap.querySelector('[data-ap-vfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appVenue(); });
+    var sw = wrap.querySelector('[data-ap-vswipe]');
+    if(sw) sw.addEventListener('click', function(){ SW.mode = 'all'; SW.sig = ''; SW.list = up; SW.idx = 0; place(); SW.open = true; ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false'); draw(); paintTabs(); });
+    Promise.resolve(typeof loadArchive === 'function' ? loadArchive() : null).then(function(a){
+      var box = wrap.querySelector('[data-ap-vpast]'); if(!box || state.selectedVenue !== name) return;
+      var past = ((a && a.shows) || []).filter(function(s){ return s.venue === name && s.date && s.date < t; }).sort(function(x, y){ return x.date < y.date ? 1 : -1; }).slice(0, 12);
+      box.innerHTML = past.length ? past.map(function(s){ s._slug = s._slug || makeSlug(s); return '<a href="#/show/' + encodeURIComponent(s._slug) + '">' + e(headliner(s)) + ' · ' + e(typeof bpShortDate === 'function' ? bpShortDate(s.date) : s.date) + '</a>'; }).join(' &nbsp;·&nbsp; ') : 'No past shows on record yet.';
+    }, function(){});
+  }
+
+  // ---- 4. Band page (Band.dc.html) ----
+  async function appBand(slug){
+    var wrap = document.getElementById('results'); if(!wrap) return;
+    var t = tod(), name = '';
+    var hit = function(s){ var a = showActs(s); for(var i = 0; i < a.length; i++){ if(bandSlug(a[i]) === slug){ if(!name) name = a[i]; return true; } } return false; };
+    var up = sortShows(state.shows.filter(function(s){ return (s.date || '') >= t && hit(s); }));
+    var arch = []; try{ var a = await loadArchive(); arch = (a && a.shows) || []; }catch(_){}
+    if(parseRoute().type !== 'band' || parseRoute().slug !== slug) return;
+    var past = arch.filter(function(s){ return s.date && s.date < t && hit(s); }).sort(function(x, y){ return x.date < y.date ? 1 : -1; });
+    if(!name) return;                                   // nothing known: keep the site's own "no shows" page
+    var p = PALS[hash(name) % PALS.length];
+    var fk = bandFavKey(name), on = state.favorites.has(fk);
+    var ver = false; try{ ver = up.concat(past).some(function(s){ return showVerKeys(s).has(ArtistResolver.actKey(name)); }); }catch(_){}
+    var tier = typeof smTier === 'function' ? smTier(name, '') : null;
+    var html = '<div class="ap-hero" style="background:' + p[0] + ';color:' + p[1] + '"><div class="sun" style="background:' + p[2] + '"></div>'
+      + '<div class="ap-kick" style="font-family:Oswald,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase">Band</div>'
+      + '<h2 style="font-family:\'Alfa Slab One\',serif;font-weight:400;font-size:30px;line-height:1.08;margin:4px 0 0;color:' + p[1] + '">' + e(name) + (ver && typeof verDrop === 'function' ? ' ' + verDrop(24) : '') + '</h2>'
+      + '<div style="font-size:14px;margin-top:6px;opacity:.9">' + up.length + (up.length === 1 ? ' show coming up' : ' shows coming up') + ' · ' + past.length + ' played before</div></div>'
+      + '<div class="ap-btns" style="margin-top:14px"><button type="button" class="ap-btn solid" style="flex:1" data-ap-bfav>' + ICON.smHeart + ' ' + (on ? 'Following' : 'Follow') + '</button>'
+      + '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>'
+      + '<div class="ap-k">Next shows</div>'
+      + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No Portland dates right now. Follow and we’ll tell you when they add one.</div>')
+      + (past.length ? '<div class="ap-note"><b>' + past.length + '</b><span>' + (past.length === 1 ? 'show' : 'shows') + ' on record from ' + e(name) + '. Seen them? Tap “I was there” on a past show.</span></div>'
+        + '<div class="ap-k">Past shows</div><div class="ap-past">' + past.slice(0, 12).map(function(s){ s._slug = s._slug || makeSlug(s); return '<a href="#/show/' + encodeURIComponent(s._slug) + '">' + e(s.venue || '') + ' · ' + e(typeof bpShortDate === 'function' ? bpShortDate(s.date) : s.date) + '</a>'; }).join(' &nbsp;·&nbsp; ') + '</div>' : '')
+      + (ver ? '' : '<a class="ap-claim" href="mailto:hello@rainorshows.com?subject=' + encodeURIComponent('Claim band page: ' + name) + '">In this band? Claim this page</a>');
+    // Keep the site's own extras (follow alerts line, moderator tools) below, hidden from view if empty.
+    wrap.innerHTML = html;
+    wrap.querySelector('[data-ap-bfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appBand(slug); });
+    wrap.querySelector('[data-ap-blisten]').addEventListener('click', function(){ if(tier && tier.tier !== 3 && typeof openSample === 'function') openSample(name, ''); });
+  }
+  if(typeof renderBandRoute === 'function'){
+    var _rbr = renderBandRoute;
+    renderBandRoute = async function(slug){
+      var r = await _rbr.apply(this, arguments);
+      try{ await appBand(slug); }catch(err){ console.warn('[app] band', err); }
+      return r;
+    };
+  }
+
+  // ---- 4. You (You.dc.html): your own profile gets the green head, Going / Hearted / Stubs tabs, phone alerts ----
+  function appYou(){
+    var page = document.querySelector('#results .pf-page'); if(!page || page.classList.contains('ap-you')) return;
+    if(!page.querySelector('.pf-you')) return;          // someone else's profile: only the cream recolour applies
+    page.classList.add('ap-you');
+    var secs = Array.prototype.slice.call(page.querySelectorAll(':scope > .pf-section'));
+    var by = {}; secs.forEach(function(s){ var h = s.querySelector('.pf-section-head'); var k = h ? h.textContent : ''; if(/^Upcoming/.test(k)) by.going = s; else if(/^Hoping/.test(k)) by.hearted = s; else if(/^Stubs/.test(k)) by.stubs = s; });
+    var ids = page.querySelector('.pf-id');
+    function count(sec){ return sec ? sec.querySelectorAll('.ar').length : 0; }
+    var nStubs = by.stubs ? (parseInt((by.stubs.querySelector('.pf-count') || {}).textContent, 10) || 0) : 0;
+    var weekEnd = addDays(tod(), 7), wk = 0;
+    if(by.going) by.going.querySelectorAll('.ar').forEach(function(a){ var sl = decodeURIComponent((a.getAttribute('href') || '').replace('#/show/', '')); var s = state.shows.find(function(x){ return x._slug === sl; }); if(s && s.date <= weekEnd) wk++; });
+    if(ids && !ids.querySelector('.ap-stat')) ids.insertAdjacentHTML('beforeend', '<div class="ap-stat">' + nStubs + (nStubs === 1 ? ' stub' : ' stubs') + ' · ' + wk + ' going this week</div>');
+    var tabs = document.createElement('div'); tabs.className = 'ap-chips';
+    var T = [['going','Going'],['hearted','Hearted'],['stubs','Stubs']], cur2 = 'going';
+    function paint(){
+      tabs.innerHTML = T.map(function(x){ var n = x[0] === 'stubs' ? nStubs : count(by[x[0]]); return '<button type="button" class="ap-chip' + (cur2 === x[0] ? ' on' : '') + '" data-ap-yt="' + x[0] + '">' + x[1] + ' · ' + n + '</button>'; }).join('');
+      if(by.going) by.going.hidden = cur2 !== 'going';
+      if(by.hearted) by.hearted.hidden = cur2 !== 'hearted';
+    }
+    // Going / Hearted swap the list; Stubs jumps to the stub wall, which is always on the page (as in the mock).
+    tabs.addEventListener('click', function(ev){ var b = ev.target.closest('[data-ap-yt]'); if(!b) return; var k = b.getAttribute('data-ap-yt');
+      if(k === 'stubs'){ if(by.stubs) by.stubs.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      cur2 = k; paint(); });
+    if(by.stubs){ var sh = by.stubs.querySelector('.pf-section-head'); if(sh) sh.insertAdjacentHTML('beforebegin', '<div class="ap-k">Stub wall</div>'); }
+    var bdg = page.querySelector('.pf-badges'); if(bdg && by.stubs) by.stubs.insertAdjacentElement('afterend', bdg);
+    var head = page.querySelector('.pf-head'); head.insertAdjacentElement('afterend', tabs);
+    paint();
+    // Hearted fills in after a second request; keep its count in step.
+    if(by.hearted) new MutationObserver(paint).observe(by.hearted, { childList: true });
+    // Stub wall heading stays visible under the tabs when Stubs is picked.
+    // Phone alerts: what the app sends, and the switch that matters (iOS permission).
+    var al = document.createElement('section'); al.className = 'ap-alerts';
+    var kinds = ['New shows from bands you follow','Messages and mentions','Free tickets (Miracles)','People who follow you'];
+    al.innerHTML = '<div class="ap-k">Phone alerts</div>'
+      + '<div class="ap-alert"><span>Notifications on this phone</span><button type="button" class="ap-tog" data-ap-push aria-label="Phone notifications"></button></div>'
+      + kinds.map(function(k){ return '<div class="ap-alert"><span>' + k + '</span><i>Included</i></div>'; }).join('')
+      + '<div class="ap-acct"><button type="button" class="ap-btn out" data-ap-settings>Account settings</button><button type="button" class="ap-btn out" data-ap-logout>Log out</button></div>';
+    page.appendChild(al);
+    var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications;
+    var tg = al.querySelector('[data-ap-push]');
+    function pushState(){ if(!P){ tg.classList.remove('on'); return; } P.checkPermissions().then(function(r){ tg.classList.toggle('on', r && r.receive === 'granted'); }, function(){}); }
+    pushState();
+    tg.addEventListener('click', function(){
+      if(!P){ if(typeof flashStub === 'function') flashStub('Phone alerts work in the iPhone app'); return; }
+      P.checkPermissions().then(function(r){
+        if(r && r.receive === 'granted'){ if(typeof flashStub === 'function') flashStub('To turn alerts off, use iPhone Settings → Rain Or Shows'); return; }
+        P.requestPermissions().then(function(x){ if(x && x.receive === 'granted') P.register(); pushState(); }, function(){});
+      }, function(){});
+    });
+    al.querySelector('[data-ap-settings]').addEventListener('click', function(ev){ ev.stopPropagation(); var b = document.getElementById('quickMenuBtn'); if(b) b.click(); });
+    al.querySelector('[data-ap-logout]').addEventListener('click', function(){ var b = document.getElementById('authLogoutBtn'); if(b) b.click(); });
+  }
+  if(typeof renderProfileRoute === 'function'){
+    var _rpr = renderProfileRoute;
+    renderProfileRoute = async function(){
+      var r = await _rpr.apply(this, arguments);
+      try{ appYou(); }catch(err){ console.warn('[app] you', err); }
+      return r;
+    };
+  }
+  // Following and venue pages come out of the feed renderer: lay them out once it has run.
+  var _render2 = render;
+  render = function(){
+    var r = _render2.apply(this, arguments);
+    try{
+      var rt = parseRoute().type;
+      if(state.view === 'venues' && state.selectedVenue && !(state.q && state.q.trim())) appVenue();
+      else if(rt === 'feed' && state.following && !(state.q && state.q.trim())) appFollowing();
+    }catch(err){ console.warn('[app] page', err); }
+    return r;
+  };
 })();
 </script>
 </body>
