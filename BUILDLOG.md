@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 53db0bd6 — Fresh Goodfoot and Strum web-reader snapshots
+
+**2026-12-13** (daily auto-repair, Sunday). Health: no zero/expired/short/stale items. The Goodfoot and Strum PDX run on web-reader snapshots from Dec 11 (two days old, stale after three). thegoodfoot.com/music/ answered the web reader: all Dec 11 listings still there through Feb 4, one new night (Jan 7 Darn Rad / Jack McGrane Band), real posters for Get On Up (Dec 26) and Jujuba (Jan 16); 45 events, good through Dec 16. strumpdx.com/shows unchanged (Dec 18, Jan 2, Jan 30, Apr 10), stamp moved to Dec 13. The strum snapshot test now reads a pinned fixture (fixtures/strum-snapshot-dec11.html) so refreshing the live snapshot can't break the suite. Left alone: HiFi Wine Bar and Norse Hall dark 8 days, Vino Veritas dark 29 days (all already may_be_empty; Bandsintown and JazzOregon show nothing upcoming for HiFi/Norse; the venues' own pages weren't readable from here); The Lyons Den quiet. Not Monday: no spot audit.
+
 ### 3d6d08fd — TONIGHT posts skip fight nights and DJ dance parties
 
 **2026-12-12.** Nick: "Rumble at the Roseland is not a live music event" -- it went out as today's Instagram TONIGHT post (Roseland is a top-tier room and the event had no buzz score). Tomorrow's queued IG pick, Church of Hive, is a goth DJ dance party, and Dec 18's, TWIRL, a DJ disco night. SKIP in tonight_post.py now covers fight nights (rumble at the, boxing, MMA, fight night, Muay Thai, kickboxing, wrestling, jiu-jitsu, roller derby) and DJ/dance nights (Church of Hive, darkwave dance, goth night, throwbacks party, EDM, HOTWAX, TWIRL). Still listed on the site. New IG picks: Dec 13 Josie Edwards (Holocene), Dec 18 Taylor Fest (Hawthorne Theatre).
