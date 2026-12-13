@@ -1076,3 +1076,6 @@ Matched cards show a muted reason chip (venue priority on a double-match), compu
 - **2026-12-01 — Heating Up = next 2 weeks (fa2b5f75)** — Nick: list the shows happening in the next 14 days that people hearted or are going to, not shows tapped in the past 2 weeks. Scores off the all-time show_tallies counts the cards already load (going x2 + hearts, 3+ to qualify, 5 shows before it appears); show_heat / show_heat_windows no longer called, no SQL to run. Banner: "shows in the next 2 weeks people hearted or said they're going to" (phones: "hottest of the next 2 weeks").
 
 - **2026-12-03 — Heating Up bar lowered (b182b878)** — only 4 shows scored 3+, so the button stayed hidden. Now score 2+ (one going or two hearts) and the button shows once 3 shows qualify.
+
+## 539a440d — schema-push: service_role grants
+The push-send function got "permission denied for table push_outbox" on its first live run. Granted service_role access to push_outbox/push_tokens (run in prod, added to the file). First test push sent OK.
