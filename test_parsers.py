@@ -1855,8 +1855,14 @@ def strum_snapshot_check():
     # reader's copy through its own parser -- only while fresh.
     import datetime as _d, tempfile, os as _os
     src = [x for x in sv.SOURCES if x["name"].startswith("Strum PDX")][0]
-    rows, f = sv.web_snapshot_rows(src, _d.date(2026, 12, 12))
-    stale, _ = sv.web_snapshot_rows(src, _d.date(2026, 12, 15))
+    # Pinned to the Dec 11 copy in fixtures/ (Dec 13: the live snapshot is
+    # refreshed by the repair task, so the test no longer reads it).
+    fx = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "fixtures", "strum-snapshot-dec11.html")
+    rows, f = sv.web_snapshot_rows(src, _d.date(2026, 12, 12), path=fx)
+    stale, _ = sv.web_snapshot_rows(src, _d.date(2026, 12, 15), path=fx)
+    live, lf = sv.web_snapshot_rows(src, _d.date.fromisoformat(
+        __import__("re").search(r"fetched: (\d{4}-\d\d-\d\d)", open(_os.path.join(
+            _os.path.dirname(_os.path.abspath(__file__)), src["snapshot"])).read()).group(1)))
     t = tempfile.NamedTemporaryFile("w", suffix=".html", delete=False)
     t.write("<table><tr><td>12/20</td><td>7:00</td><td>No header</td><td>x</td></tr></table>"); t.close()
     nohead, _ = sv.web_snapshot_rows(src, _d.date(2026, 12, 12), path=t.name)
@@ -1864,7 +1870,8 @@ def strum_snapshot_check():
     b = [r for r in rows if r["title"] == "Blast-O-Matics"]
     ok = (src.get("snapshot") == "snapshots/strum-pdx.html" and f == "2026-12-11" and len(rows) == 5
           and b and b[0]["date"] == "2026-12-18" and b[0]["time"] == "7:00 PM"
-          and all(r["venue"] == "Strum PDX" for r in rows) and stale == [] and nohead == [])
+          and all(r["venue"] == "Strum PDX" for r in rows) and stale == [] and nohead == []
+          and live and lf)
     if not ok:
         print(f"  FAIL strum snapshot               {f} {rows} {stale} {nohead}")
         print("GATE FAILURE")
