@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 399cbec1 — Email-only sign-in inside the app
+
+**2026-12-13.** Google blocks its sign-in inside app web views, and a Google/Apple redirect would leave the app, so inside the iPhone app the Google/Apple buttons are hidden and sign-in is email (as in Tomatoes). The website still shows both.
+
 ### 246ecae7 — The iPhone app gets the new design (website unchanged)
 
 **2026-12-13.** Nick: "the new design will be the app." Everything here runs only inside the iPhone app (Capacitor.isNativePlatform) or with ?app=1 for testing; rainorshows.com looks exactly as before. App home is the swipe deck (Last Call's gesture engine, Tonight / Tomorrow / This weekend / Everything) with poster cards, info over the poster (design A). Tap the poster: full-screen lightbox, pinch to zoom, "Show page" button; the ↑ button opens the show page; Back returns to the same card. Tab bar along the bottom: Swipe · Following (the ★ Following feed) · Messages (#/messages) · You (your profile). Checked at 390×844 in app mode and plain web: deck, lightbox, show page and back, all four tabs, zero page errors; web has no deck, no tabs.
