@@ -1437,6 +1437,8 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
           <option value="stories" id="phoneBrowseStories" hidden>Liner Notes</option>
         </select>
       </div>
+      <!-- Swipe mode (Dec 13 2026): phones only; opens the deck over the feed. -->
+      <button type="button" class="phone-swipe" id="swipeBtn" aria-label="Swipe mode" onclick="window.rosSwipeOpen&&window.rosSwipeOpen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg>Swipe</button>
     </div>
 
     <div class="ctl-row">
@@ -13036,5 +13038,346 @@ window.myPastGoing = myPastGoing;
   window.addEventListener('online', check);
 })();
 </script>
+<!-- SWIPE MODE (Dec 13 2026, Nick): Tinder-style browsing on phones. Left =
+     next show, right = back (browsing, not judging). Heart / Listen / I'm going
+     / Tickets sit under the card. A mode you switch into from the feed; the
+     site remembers it per browser. Deck = whatever the feed is showing. -->
+<style>
+.phone-swipe{display:none}
+@media (max-width:600px){
+  .controls-inner .phone-swipe{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:44px;box-sizing:border-box;padding:0 12px;border:0;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;border-radius:22px;cursor:pointer}
+}
+.sw-ov{position:fixed;left:0;right:0;bottom:0;top:0;z-index:39;background:#f3ead7;display:none;flex-direction:column;align-items:center;overscroll-behavior:contain;color:#4a3526;font-family:'Bitter',Georgia,serif}
+.sw-ov.on{display:flex}
+.sw-top{width:100%;max-width:440px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:10px 16px 8px}
+.sw-back{height:36px;padding:0 12px;border-radius:18px;border:1.5px solid #c9b994;background:transparent;color:#4a3526;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.05em;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.sw-ctx{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#3d574a;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-count{font-family:'Oswald',sans-serif;font-size:13px;color:#6b5444;white-space:nowrap}
+.sw-stage{position:relative;width:100%;max-width:440px;box-sizing:border-box;padding:0 16px;flex:1 1 auto;min-height:0;display:flex}
+.sw-deck{position:relative;flex:1 1 auto}
+.sw-card{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#fbf6ea;box-shadow:0 6px 22px rgba(74,53,38,.22);display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;
+  transform:translateY(calc(var(--i) * 10px)) scale(calc(1 - var(--i) * 0.045));transition:transform .25s ease,opacity .25s ease;z-index:calc(3 - var(--i));pointer-events:none}
+/* Mechanics ported from Last Call's deck (Oct 28-29 2026 fixes): cards stack by depth; the next card grows to full size
+   as you drag; the top card owns the touch (no page dip); a card in flight is nobody's top card. */
+.sw-card.is-next{transform:none !important}
+.sw-card.is-top{z-index:4;cursor:grab;touch-action:none;will-change:transform;pointer-events:auto}
+.sw-card.is-dragging{transition:none;cursor:grabbing}
+.sw-card.fly-next,.sw-card.fly-back{pointer-events:none;z-index:5}
+.sw-card.fly-next{transform:translate(-120vw,-40px) rotate(-25deg) !important;opacity:0}
+.sw-card.fly-back{transform:translate(120vw,-40px) rotate(25deg) !important;opacity:0}
+.sw-card.lean-next .sw-tag.r,.sw-card.lean-back .sw-tag.l{opacity:1}
+.sw-pic{position:relative;flex:1 1 auto;min-height:120px;overflow:hidden;background:#2f3e46}
+.sw-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.sw-art{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.sw-art .sun{position:absolute;width:220px;height:220px;border-radius:50%;right:-50px;top:38%}
+.sw-art .k{position:relative;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.sw-art .b{position:relative;font-family:'Alfa Slab One',serif;font-size:36px;line-height:1.02;text-transform:uppercase;word-break:break-word}
+.sw-tag{position:absolute;top:16px;padding:5px 12px;border:3px solid #fff;border-radius:8px;font-family:'Oswald',sans-serif;font-weight:700;font-size:20px;letter-spacing:.05em;color:#fff;opacity:0;pointer-events:none;transition:opacity .12s}
+.sw-tag.l{left:14px;background:rgba(63,101,85,.9);transform:rotate(-8deg)}
+.sw-tag.r{right:14px;background:rgba(181,86,43,.92);transform:rotate(8deg)}
+.sw-info{flex:0 0 auto;padding:14px 18px 10px;display:flex;flex-direction:column;gap:6px}
+.sw-title{font-family:'Alfa Slab One',serif;font-size:22px;line-height:1.12;color:#4a3526;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sw-venue{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:#3d574a}
+.sw-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sw-when{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;color:#b5562b}
+.sw-chip{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:10px;border:1.5px solid #c9b994;color:#4a3526}
+.sw-more{align-self:flex-end;min-height:36px;border:0;background:transparent;color:#b5562b;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:0 2px}
+.sw-acts{flex:0 0 auto;display:flex;justify-content:center;align-items:flex-start;gap:18px;padding:18px 16px 4px}
+.sw-act{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#3d574a;text-decoration:none}
+.sw-act button,.sw-act .sw-ic{width:54px;height:54px;border-radius:50%;border:2px solid #3f6555;background:#fbf6ea;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(74,53,38,.15);cursor:pointer;padding:0;box-sizing:border-box;transition:transform .1s}
+.sw-act button:active,.sw-act .sw-ic:active{transform:scale(.92)}
+.sw-act.h{color:#b5562b}
+.sw-act.h button{width:68px;height:68px;border-color:#b5562b;margin-top:-7px;box-shadow:0 3px 10px rgba(181,86,43,.3)}
+.sw-act.h.on button{background:#b5562b}
+.sw-act.g.on button{background:#3f6555}
+.sw-act.off{opacity:.4}
+.sw-act.off button,.sw-act.off .sw-ic{cursor:default}
+.sw-hint{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 0 max(10px,env(safe-area-inset-bottom))}
+.sw-hint span{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b5444}
+.sw-nav{width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#6b5444}
+.sw-empty{margin:auto;text-align:center;padding:24px}
+.sw-empty h2{font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;margin:0 0 8px}
+@media (max-width:380px){.controls-inner .phone-swipe{padding:0 11px;font-size:0;gap:0}.controls-inner .phone-swipe svg{width:18px;height:18px}}
+@media (max-height:640px){.sw-acts{padding-top:12px;gap:14px}.sw-act button,.sw-act .sw-ic{width:48px;height:48px}.sw-act.h button{width:58px;height:58px}.sw-art .b{font-size:30px}}
+</style>
+<div class="sw-ov" id="swOv" role="dialog" aria-label="Swipe through shows" aria-hidden="true">
+  <div class="sw-top">
+    <button type="button" class="sw-back" id="swClose" aria-label="Back to the feed"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Feed</button>
+    <span class="sw-ctx" id="swCtx"></span>
+    <span class="sw-count" id="swCount"></span>
+  </div>
+  <div class="sw-stage"><div class="sw-deck" id="swDeck"></div></div>
+  <div class="sw-acts" id="swActs">
+    <div class="sw-act l"><button type="button" id="swListen" aria-label="Listen"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#3f6555"/></svg></button><span>Listen</span></div>
+    <div class="sw-act h"><button type="button" id="swHeart" aria-label="Heart this show"></button><span id="swHeartLbl">Heart</span></div>
+    <div class="sw-act g"><button type="button" id="swGoing" aria-label="I&#8217;m going"></button><span>I&#8217;m going</span></div>
+    <a class="sw-act t" id="swTix" target="_blank" rel="noopener"><span class="sw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3f6555" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3.2a1.8 1.8 0 0 0 0 3.6V17H3v-3.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v9" stroke-dasharray="2 2"/></svg></span><span id="swTixLbl">Tickets</span></a>
+  </div>
+  <div class="sw-hint">
+    <button type="button" class="sw-nav" id="swPrev" aria-label="Previous show"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span>Swipe to browse</span>
+    <button type="button" class="sw-nav" id="swNext" aria-label="Next show"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'ros_swipe';
+  var ov = document.getElementById('swOv'), deck = document.getElementById('swDeck');
+  var SW = { list: [], idx: 0, open: false, resume: false, going: null, uid: null, sig: '', drag: null, busy: false, justDragged: false, renderLater: false };
+  var PALS = [['#2f3e46','#f3ead7','#b5562b'],['#5c2a3a','#f6d7c3','#8f3f1f'],['#e2c46b','#3d2a1c','#3d574a'],['#3f6555','#f3ead7','#e2c46b'],['#d9cdb4','#4a3526','#5b8a76'],['#8f3f1f','#f3ead7','#e2c46b']];
+  function remember(on){ try{ localStorage.setItem(KEY, on ? '1' : '0'); }catch(_){} }
+  function wanted(){ try{ return localStorage.getItem(KEY) === '1'; }catch(_){ return false; } }
+  function phone(){ return window.matchMedia && window.matchMedia('(max-width:600px)').matches; }
+  function e(x){ return typeof esc === 'function' ? esc(String(x == null ? '' : x)) : String(x == null ? '' : x); }
+  function hash(str){ var h = 0; for(var i = 0; i < str.length; i++){ h = (h * 31 + str.charCodeAt(i)) | 0; } return Math.abs(h); }
+  function slugOf(s){ return s._slug || (s._slug = makeSlug(s)); }
+  function showList(){ return !state.myShows && state.view !== 'venues' && !state.festivals && !/^\s*@/.test(state.q || ''); }
+  function ctxLabel(){
+    if(state.q && state.q.trim()) return '“' + state.q.trim() + '”';
+    return state.tonight ? 'Tonight' : state.thisWeek ? 'This week' : state.picks ? 'Nick’s Picks' : state.following ? 'Following'
+      : state.comedy ? 'Comedy' : state.allAges ? 'All ages' : state.outOfTown ? 'Further out' : state.heating ? 'Heating up' : 'Upcoming';
+  }
+  function topOffset(){ var h = document.getElementById('siteHeader'); var b = h ? h.getBoundingClientRect().bottom : 0; return Math.max(0, Math.round(b)); }
+  function place(){ ov.style.top = topOffset() + 'px'; }
+  function art(s){
+    var p = PALS[hash(s.title || '') % PALS.length];
+    return '<div class="sw-art" style="background:' + p[0] + ';color:' + p[1] + '"><div class="sun" style="background:' + p[2] + '"></div>'
+      + '<span class="k">' + e(s.venue) + '</span><span class="b">' + e(s.title) + '</span></div>';
+  }
+  function pic(s){
+    var h = art(s);
+    if(s.imageUrl) h += '<img src="' + e(s.imageUrl) + '" alt="" loading="eager" onerror="this.remove()">';
+    return '<div class="sw-pic">' + h + '<div class="sw-tag l">← BACK</div><div class="sw-tag r">NEXT →</div></div>';
+  }
+  function card(s, i){
+    var chips = '';
+    var age = (s.age || '').toString().trim();
+    if(age) chips += '<span class="sw-chip">' + e(/all/i.test(age) ? 'All ages' : age) + '</span>';
+    var pr = (s.price == null ? '' : String(s.price)).trim();
+    if(pr) chips += '<span class="sw-chip">' + e(/^\d/.test(pr) ? '$' + pr : pr) + '</span>';
+    var when = (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) + (s.time ? ' · ' + s.time : '');
+    return '<div class="sw-card' + (i === 0 ? ' is-top' : '') + '" style="--i:' + i + '">' + pic(s)
+      + '<div class="sw-info"><div class="sw-title">' + e(s.title) + '</div>'
+      + '<div class="sw-venue">' + e(s.venue) + (s.neighborhood ? ' · ' + e(s.neighborhood) : '') + '</div>'
+      + '<div class="sw-meta"><span class="sw-when">' + e(when) + '</span>' + chips + '</div>'
+      + '<button type="button" class="sw-more" data-sw-more>Details ↑</button></div></div>';
+  }
+  function cur(){ return SW.list[SW.idx]; }
+  function draw(){
+    if(SW.drag){ SW.renderLater = true; return; }   // Last Call 10/29: a refresh mid-drag used to wipe the card under your finger
+    SW.renderLater = false;
+    var n = SW.list.length;
+    document.getElementById('swCtx').textContent = ctxLabel();
+    if(!n){
+      document.getElementById('swCount').textContent = '';
+      deck.innerHTML = '<div class="sw-empty"><h2>Nothing to swipe</h2><p>Try another section, or clear the search.</p></div>';
+      document.getElementById('swActs').style.visibility = 'hidden';
+      return;
+    }
+    document.getElementById('swActs').style.visibility = '';
+    if(SW.idx >= n) SW.idx = 0;
+    document.getElementById('swCount').textContent = (SW.idx + 1) + ' of ' + n;
+    // Three cards deep, drawn back to front so the top card is last in the DOM.
+    var html = '', depth = Math.min(3, n);
+    for(var i = depth - 1; i >= 0; i--) html += card(SW.list[(SW.idx + i) % n], i);
+    deck.innerHTML = html;
+    for(var j = 1; j <= 2; j++){ var nx = SW.list[(SW.idx + j) % n]; if(nx && nx.imageUrl){ var im = new Image(); im.src = nx.imageUrl; } }
+    var top = deck.querySelector('.sw-card.is-top');
+    if(top){
+      top.addEventListener('pointerdown', dragStart);
+      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]')) return; details(); });
+      var more = top.querySelector('[data-sw-more]');
+      if(more){ more.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); }); more.addEventListener('click', function(ev){ ev.stopPropagation(); details(); }); }
+    }
+    paintActs();
+  }
+  function paintActs(){
+    var s = cur(); if(!s) return;
+    var on = state.favorites && state.favorites.has(favKey(s));
+    var hb = document.getElementById('swHeart');
+    hb.parentNode.classList.toggle('on', !!on);
+    hb.setAttribute('aria-pressed', String(!!on));
+    hb.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C1 8 3.2 4.5 6.8 4.5c2.2 0 3.9 1.3 5.2 3 1.3-1.7 3-3 5.2-3 3.6 0 5.8 3.5 4.4 6.8-2.1 4.6-9.6 9.2-9.6 9.2z" fill="' + (on ? '#fbf6ea' : 'none') + '" stroke="' + (on ? '#fbf6ea' : '#b5562b') + '" stroke-width="2" stroke-linejoin="round"/></svg>';
+    document.getElementById('swHeartLbl').textContent = on ? 'Hearted' : 'Heart';
+    var g = !!(SW.going && SW.going.has(slugOf(s)));
+    var gb = document.getElementById('swGoing');
+    gb.parentNode.classList.toggle('on', g);
+    gb.setAttribute('aria-pressed', String(g));
+    gb.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="' + (g ? '#fbf6ea' : '#3f6555') + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+    var t = (typeof smTier === 'function') ? smTier(s.title, s.venue) : null;
+    document.getElementById('swListen').parentNode.classList.toggle('off', !t || t.tier === 3);
+    var url = s.affiliateUrl || s.venueUrl || '';
+    var tx = document.getElementById('swTix');
+    if(url){
+      tx.href = url; tx.classList.remove('off'); tx.removeAttribute('aria-disabled');
+      tx.rel = s.affiliateUrl ? 'noopener sponsored' : 'noopener';
+      var fb = /(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(s.venueUrl).hostname; }catch(_){ return ''; } })());
+      document.getElementById('swTixLbl').textContent = fb ? 'More info' : 'Tickets';
+    } else {
+      tx.removeAttribute('href'); tx.classList.add('off'); tx.setAttribute('aria-disabled', 'true');
+      document.getElementById('swTixLbl').textContent = 'Tickets';
+    }
+  }
+  // step +1 = next show (card flies left), -1 = back (card flies right). Same flight as Last Call's deckSwipe:
+  // the card flies, the next card is full-size before it lands, and the deck redraws after 240ms.
+  function go(step){
+    var n = SW.list.length; if(n < 2 || SW.busy) return;
+    SW.busy = true;
+    var c = deck.querySelector('.sw-card.is-top');
+    if(c){
+      c.classList.add(step > 0 ? 'fly-next' : 'fly-back'); c.classList.remove('is-top');
+      if(step > 0){ var nx = c.previousElementSibling; if(nx && nx.classList.contains('sw-card')){ nx.style.transition = ''; nx.style.transform = ''; nx.classList.add('is-next'); } }
+    }
+    setTimeout(function(){ SW.busy = false; SW.idx = (SW.idx + step + n) % n; draw(); }, c ? 240 : 0);
+  }
+  function details(){
+    var s = cur(); if(!s) return;
+    SW.resume = true; hide();
+    location.hash = '#/show/' + encodeURIComponent(slugOf(s));
+  }
+  var SWIPE_PX = 90;   // Last Call's DECK_SWIPE_PX
+  function dragStart(ev){
+    // Ported from Last Call's deckDragStart (10/29 rework): sideways only, tilt from where you grabbed it, painted on
+    // animation frames, a quick flick counts short of the line, a cancelled pointer snaps back, one pointer at a time.
+    if(SW.busy || SW.drag) return;
+    if(ev.pointerType === 'mouse' && ev.button !== 0) return;
+    var c = ev.currentTarget;
+    try{ c.setPointerCapture(ev.pointerId); }catch(_){}
+    var r = c.getBoundingClientRect();
+    var nx = (c.previousElementSibling && c.previousElementSibling.classList.contains('sw-card')) ? c.previousElementSibling : null;
+    var d = SW.drag = { c: c, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, dx: 0, dy: 0, moved: false,
+      tilt: (ev.clientY < r.top + r.height / 2) ? 1 : -1, vx: 0, lx: ev.clientX, lt: performance.now(), raf: 0, nx: nx };
+    c.classList.add('is-dragging');
+    if(nx) nx.style.transition = 'none';
+    function paint(){ d.raf = 0;
+      c.style.transform = 'translate3d(' + d.dx + 'px,0,0) rotate(' + (d.tilt * d.dx / 20).toFixed(2) + 'deg)';
+      if(nx){ var q = Math.min(1, Math.abs(d.dx) / SWIPE_PX); nx.style.transform = 'translateY(' + (10 * (1 - q)).toFixed(1) + 'px) scale(' + (0.955 + 0.045 * q).toFixed(4) + ')'; }
+      c.classList.toggle('lean-back', d.dx > 30); c.classList.toggle('lean-next', d.dx < -30); }
+    function move(m){ if(m.pointerId !== d.id) return;
+      d.dx = m.clientX - d.x0; d.dy = m.clientY - d.y0;
+      if(!d.moved && Math.hypot(d.dx, d.dy) > 8) d.moved = true;   // any real drag is never a tap
+      var now = performance.now(), dt = now - d.lt; if(dt > 0){ d.vx = 0.7 * ((m.clientX - d.lx) / dt) + 0.3 * d.vx; d.lx = m.clientX; d.lt = now; }
+      if(m.cancelable) m.preventDefault();
+      if(!d.raf) d.raf = requestAnimationFrame(paint); }
+    function end(m, cancelled){ if(m && m.pointerId !== d.id) return; if(SW.drag !== d) return;
+      c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', cancel); c.removeEventListener('lostpointercapture', lost);
+      if(d.raf){ cancelAnimationFrame(d.raf); d.raf = 0; }
+      c.classList.remove('is-dragging');
+      var vx = (performance.now() - d.lt > 80) ? 0 : d.vx;   // stale velocity if the finger stopped before lifting
+      var flick = Math.abs(vx) > 0.55 && Math.abs(d.dx) > 36 && Math.sign(vx) === Math.sign(d.dx);
+      var step = 0;
+      if(!cancelled){ if(d.dx < -SWIPE_PX || (flick && d.dx < 0)) step = 1; else if(d.dx > SWIPE_PX || (flick && d.dx > 0)) step = -1; }
+      SW.drag = null; SW.justDragged = d.moved; setTimeout(function(){ SW.justDragged = false; }, 0);   // the click after this pointerup is not a tap
+      if(step && SW.list.length > 1){ go(step); }
+      else { c.style.transform = ''; c.classList.remove('lean-next', 'lean-back'); if(nx){ nx.style.transition = ''; nx.style.transform = ''; } }   // let go short: it steps back
+      if(SW.renderLater && !SW.busy) draw(); }
+    function up(m){ end(m, false); } function cancel(m){ end(m, true); } function lost(m){ end(m, false); }
+    c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', cancel); c.addEventListener('lostpointercapture', lost);
+  }
+  async function loadGoing(){
+    var sb = (typeof txClient === 'function') ? txClient() : null;
+    if(!sb){ SW.going = new Set(); return; }
+    try{
+      var sess = (await sb.auth.getSession()).data.session;
+      SW.uid = sess && sess.user ? sess.user.id : null;
+      if(!SW.uid){ SW.going = new Set(); return; }
+      var r = await sb.from('show_attendees').select('show_slug').eq('user_id', SW.uid);
+      SW.going = new Set(((r && r.data) || []).map(function(x){ return x.show_slug; }));
+    }catch(_){ SW.going = new Set(); }
+    if(SW.open) paintActs();
+  }
+  function refresh(keep){
+    var list = showList() ? filtered() : [];
+    var sig = list.length + '|' + (list[0] ? slugOf(list[0]) : '') + '|' + ctxLabel();
+    var keepSlug = keep && cur() ? slugOf(cur()) : null;
+    SW.list = list;
+    if(sig !== SW.sig){ SW.idx = 0; SW.sig = sig; }
+    if(keepSlug){ for(var i = 0; i < list.length; i++){ if(slugOf(list[i]) === keepSlug){ SW.idx = i; break; } } }
+    draw();
+  }
+  function show(keep){
+    if(!showList()){ if(typeof flashStub === 'function') flashStub('Swipe works on show lists'); return; }
+    place();
+    SW.open = true; ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
+    refresh(keep);
+    loadGoing();
+  }
+  function hide(){ SW.open = false; ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
+  function close(){
+    SW.resume = false; remember(false); hide();
+    try{ if(typeof reRenderCurrentView === 'function') reRenderCurrentView(); }catch(_){}
+  }
+  window.rosSwipeOpen = function(){ remember(true); show(false); };
+
+  document.getElementById('swClose').addEventListener('click', close);
+  document.getElementById('swPrev').addEventListener('click', function(){ go(-1); });
+  document.getElementById('swNext').addEventListener('click', function(){ go(1); });
+  document.getElementById('swListen').addEventListener('click', function(){
+    var s = cur(); if(!s || this.parentNode.classList.contains('off')) return;
+    if(typeof openSample === 'function') openSample(s.title, s.venue || '');
+  });
+  document.getElementById('swHeart').addEventListener('click', function(){
+    var s = cur(); if(!s) return;
+    toggleFavKey(favKey(s)); paintActs();
+  });
+  document.getElementById('swGoing').addEventListener('click', async function(){
+    var s = cur(); if(!s) return;
+    if(!plRequireSignIn('say you’re going')) return;
+    var sb = txClient(); if(!sb) return;
+    if(SW.going === null || !SW.uid) await loadGoing();
+    if(!SW.uid){ if(typeof flashStub === 'function') flashStub('Your sign-in expired — sign in again'); return; }
+    var sl = slugOf(s), was = SW.going.has(sl), btn = this;
+    btn.disabled = true;
+    if(was) SW.going.delete(sl); else SW.going.add(sl);
+    paintActs();
+    var res = was ? await sb.from('show_attendees').delete().eq('show_slug', sl).eq('user_id', SW.uid)
+                  : await sb.from('show_attendees').insert({ show_slug: sl });
+    btn.disabled = false;
+    if(res && res.error){
+      if(was) SW.going.add(sl); else SW.going.delete(sl);
+      paintActs();
+      if(typeof flashStub === 'function') flashStub('Couldn’t save that — try again');
+      return;
+    }
+    try{ if(typeof tallyBump === 'function') tallyBump('g', sl, was ? -1 : 1); }catch(_){}
+    if(typeof flashStub === 'function') flashStub(was ? 'Not going' : 'You’re going — ' + (s.title || 'show'));
+  });
+  document.getElementById('swTix').addEventListener('click', function(ev){ if(this.classList.contains('off')) ev.preventDefault(); });
+  ov.addEventListener('touchmove', function(ev){ ev.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', function(ev){
+    if(!SW.open) return;
+    if(ev.target && /input|textarea|select/i.test(ev.target.tagName)) return;
+    if(ev.key === 'ArrowLeft') go(-1); else if(ev.key === 'ArrowRight') go(1); else if(ev.key === 'Escape') close();
+  });
+  window.addEventListener('resize', function(){ if(SW.open) place(); });
+
+  // Keep the deck in step with the feed: any search or section change redraws it.
+  var _render = render;
+  render = function(){
+    var r = _render.apply(this, arguments);
+    try{ if(SW.open){ if(showList()) refresh(true); else hide(); } }catch(_){}
+    return r;
+  };
+  // Back from a show page: put the deck back where you left it.
+  function routeBack(){
+    setTimeout(function(){
+      if(SW.open) return;
+      if((SW.resume || (wanted() && phone())) && parseRoute().type === 'feed' && state.shows && state.shows.length) show(true);
+    }, 60);
+  }
+  window.addEventListener('hashchange', routeBack);
+  window.addEventListener('popstate', routeBack);
+  // Opening the site in swipe mode last time? Open the deck once shows load.
+  var tries = 0;
+  var boot = setInterval(function(){
+    tries++;
+    if(tries > 60){ clearInterval(boot); return; }
+    if(!state.shows || !state.shows.length) return;
+    clearInterval(boot);
+    if(wanted() && phone() && parseRoute().type === 'feed') show(false);
+  }, 250);
+})();
+</script>
+
 </body>
 </html>
