@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 36a79137 — Seattle: first venue reader (Town Hall)
+
+**2026-12-14.** From the second capture run: Town Hall Seattle's Tribe feed (49 events, mostly talks) gets `parse_townhall` in city_seattle.py. It keeps music nights only. A night stays if the title or its description says performance; it's dropped if it's in the Civics/Science series or reads as a talk. Result: 11 of 49 (Duke Ellington's Sacred Music, Yamandu Costa, Larry Carlton, Global Rhythms…). Fixture + suite case. plan/seattle-venues.md now lists what the captures showed per room: AXS rooms without AEG feeds, Tixr's bot wall, Squarespace rooms without an events collection, and Sunset Tavern on DICE (its widget's partner API is not used without an OK).
+
 ### eaaf1f39 — App: no flash of the feed between tabs
 
 **2026-12-14.** Nick: "when switching through the tabs, it sputters and briefly goes to that other screen with the gold bar." Cause: the tab handlers close the deck and send the site home before drawing the target (Following, You, a show page), so the plain feed with its Miracle banner showed for a few frames. App only: a tab tap veils the list area; any render that lands on the plain feed with the deck closed keeps it veiled (the guard then opens the deck); the target's own render (deck shown, Following, You/profile, Messages, show page, band page, search) lifts it in the same task. 2.5 s safety lift. Measured with an in-page frame sampler (elementFromPoint on the banner / day headers every animation frame) over 15 transitions — swipe↔following↔you↔messages, show page in and out, back, logo: 19 feed frames before, 0 after, no transition left veiled. Website screenshot-diffed: unchanged.
