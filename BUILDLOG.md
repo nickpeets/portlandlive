@@ -4,6 +4,16 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 7661050d — Seattle: Kremwerk and Little Red Hen readers
+
+**2026-12-14.** New readers, each with a fixture and a suite case:
+- **Kremwerk:** its Squarespace events collection at /upcoming, through the shared `_sqs_json_rows` reader (17 nights).
+- **Little Red Hen:** its hand-made monthly table, this month and next. It keeps the night's band (the line before "$N cover", with its price), the Tuesday bluegrass jam (7:30 PM), the Sunday Artist Showcase and the Bodacious Open Mic Jam. It drops karaoke, DJ nights, line-dance practice, dance lessons and the Seahawks parties. 11 rows in the rest of December.
+
+Other rooms:
+- **The Crocodile:** its calendar lives at calendar.thecrocodile.com, now captured; the reader comes next.
+- **Sunset Tavern:** /shows/ is behind a bot check on the runner, and the home page has no event data. It's marked "submit form / ask the venue". DICE's key is not used.
+
 ### ffec9bdb — Seattle: next captures (Crocodile, Kremwerk, Little Red Hen)
 
 **2026-12-14.** From the captures:
