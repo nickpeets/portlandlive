@@ -269,7 +269,7 @@
       msg.textContent = "Saving\u2026";
       const { error } = await sb.from("profiles").update({ display_name: next }).eq("id", userId);
       btn.disabled = false;
-      if (error) { msg.textContent = "Couldn't save that. Try again."; return; }
+      if (error) { msg.textContent = /objectionable_content/i.test(error.message || "") ? "That name has language we don't allow. See the Terms of Use." : "Couldn't save that. Try again."; return; }
       displayName = next;
       msg.textContent = "Saved.";
       if (el.displayName) el.displayName.textContent = next;
@@ -618,6 +618,7 @@
   // of any trigger error into a generic "Database error saving new user".
   function handleErrorMessage(error) {
     const msg = ((error && error.message) || "").toLowerCase();
+    if (msg.indexOf("objectionable_content") !== -1) return "That has language we don't allow. See the Terms of Use.";
     if (msg.indexOf("handle_taken") !== -1 || msg.indexOf("profiles_handle_lower_idx") !== -1) return "That handle is taken. Try another.";
     if (msg.indexOf("handle_reserved") !== -1) return "That handle is reserved. Try another.";
     if (msg.indexOf("handle_invalid") !== -1) return HANDLE_RULE;

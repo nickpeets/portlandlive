@@ -1391,6 +1391,8 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
             <div class="quick-menu-divider" id="a2hsDivider" aria-hidden="true" hidden></div>
             <button class="quick-menu-pill quick-menu-authitem" id="authSignInBtn" type="button">Sign In</button>
             <button class="quick-menu-pill quick-menu-authitem" id="authLogoutBtn" type="button" hidden>Log out</button>
+            <a class="quick-menu-pill quick-menu-authitem" id="acctTermsLink" href="#/terms" hidden>Terms of Use</a>
+            <button class="quick-menu-pill quick-menu-authitem acct-del-btn" id="acctDeleteBtn" type="button" hidden>Delete account</button>
           </div>
         </div>
         <!-- Retired, not removed: auth.js looks these up by id at load and calls
@@ -1564,7 +1566,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   <div style="margin-top:8px;opacity:.7">Always confirm dates &amp; times with the venue before heading out.</div>
   <div class="foot-correct">Know a show we&rsquo;re missing? <a href="#/submit">Send it in</a>. Got a correction? <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know</a>.</div>
   <div class="foot-links">Portland shows: <a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">All venues</a></div>
-  <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
+  <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
   <div class="foot-links" style="opacity:.7">&copy; 2026 Scholls Development LLC</div>
 </footer>
 <!-- GoatCounter: visit counts, no cookies, no identification. The code is
@@ -1637,6 +1639,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
             <label class="auth-label" for="authHandleInput">Handle</label>
             <input type="text" id="authHandleInput" name="handle" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="yourhandle">
             <div class="auth-hint">3&ndash;20 letters, numbers or underscores. This is how people @mention you, and it can&rsquo;t be changed later.</div>
+            <div class="auth-hint auth-terms">By creating an account you agree to the <a href="#/terms" target="_blank" rel="noopener">Terms of Use</a>: no hateful, harassing or explicit content, and no abusive behavior.</div>
           </div>
           <div class="auth-field">
             <label class="auth-label" for="authEmailInput">Email</label>
@@ -4518,6 +4521,7 @@ function parseRoute(){
   if(m) return {type:'dm', handle: decodeURIComponent(m[1])};
   if(/^#\/messages\/?$/.test(h)) return {type:'dms'};
   if(/^#\/privacy\/?$/.test(h)) return {type:'privacy'};
+  if(/^#\/terms\/?$/.test(h)) return {type:'terms'};
   m = /^#\/review\/([0-9a-f-]{36})\/([0-9a-f-]{36})\/(approved|rejected)\/?$/.exec(h);
   if(m) return {type:'review', id:m[1], token:m[2], action:m[3]};
   if(/^#\/giveaway\/?(?:\?.*)?$/.test(h)) return {type:'giveaway'};
@@ -4688,6 +4692,7 @@ async function router(){
   if(route.type === 'dms'){ await renderMessagesRoute(); return; }
   if(route.type === 'dm'){ await renderThreadRoute(route.handle); return; }
   if(route.type === 'privacy'){ renderStaticPage('privacy'); return; }
+  if(route.type === 'terms'){ renderStaticPage('terms'); return; }
   if(route.type === 'festival'){ await renderFestivalRoute(route.slug); return; }
   if(route.type === 'band'){ await renderBandRoute(route.slug); return; }
   if(route.type === 'festivals'){
@@ -4789,13 +4794,27 @@ const STATIC_PAGES = {
   privacy: {title: 'Privacy', html:
     '<p>Short version: we keep as little as possible, and we don\u2019t sell any of it.</p>'
   + '<p><strong>Without an account</strong>, nothing about you is stored on our servers. Your saved shows and stubs live in your own browser. We use GoatCounter for visit counts \u2014 it sets no cookies and doesn\u2019t identify you.</p>'
-  + '<p><strong>With an account</strong>, we store your email address, your handle, and the things you choose to make public: shows you\u2019re going to, your stub shelf, miracles you post, comments. Email us and we\u2019ll delete your account and everything with it.</p>'
+  + '<p><strong>With an account</strong>, we store your email address, your handle, and the things you choose to make public: shows you\u2019re going to, your stub shelf, miracles you post, comments. You can delete your account yourself at any time: <strong>Account settings \u2192 Delete account</strong>. That removes your profile and everything with it \u2014 follows, hearts, shows you\u2019re going to, stubs, comments, photos and videos, messages \u2014 right away.</p>'
   + '<p><strong>Photos.</strong> If you add photos to a show you attended, they appear on that show\u2019s page for anyone to see, with your display name. You can delete your own at any time, and anyone can report a photo; a reported photo is hidden while we look. Don\u2019t post photos of people who wouldn\u2019t want to be there.</p>'
   + '<p><strong>When you submit a show</strong>, we keep the submission and the email you gave so we can tell you whether it went up. We don\u2019t use that email for anything else.</p>'
   + '<p><strong>Ticket links.</strong> The Tickets button goes to the venue or its ticket seller. Where a show page offers resale tickets, that link goes through an affiliate program and the site may earn a small commission if you buy \u2014 it costs you nothing extra, and it\u2019s marked where it appears. Miracles are never affiliated.</p>'
   + '<p><strong>Third parties.</strong> Accounts run on Supabase, the site is hosted on GitHub Pages, email is sent through Resend. Each has its own privacy policy. We don\u2019t run ads.</p>'
   + '<p>Questions: <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Privacy">corrections@rainorshows.com</a>.</p>'
-  + '<p class="sub-lead" style="margin-top:18px">Last updated September 2026.</p>'}
+  + '<p>See also the <a href="#/terms">Terms of Use</a>.</p>'
+  + '<p class="sub-lead" style="margin-top:18px">Last updated December 2026.</p>'},
+  // Terms of Use (Dec 14 2026, App Store Guideline 1.2): zero tolerance for
+  // objectionable content and abusive users, reports acted on within 24 hours.
+  terms: {title: 'Terms of Use', html:
+    '<p>Rain Or Shows is a guide to live music and comedy, and a place to meet the people going. By creating an account or using the site or the app, you agree to these terms.</p>'
+  + '<p><strong>Zero tolerance.</strong> There is no place here for objectionable content or abusive people. Don\u2019t post or send anything hateful, harassing, threatening, sexually explicit, violent, illegal, or that targets someone for who they are. Don\u2019t impersonate anyone, spam, or post other people\u2019s private information. Slurs are blocked automatically and strong language is masked.</p>'
+  + '<p><strong>Reports.</strong> Anyone can report a comment, photo or video, message, profile photo or person with the flag or the \u22ef menu. A reported comment or photo is hidden while we look. <strong>We act on every report within 24 hours</strong>: we remove content that breaks these terms and suspend or delete the accounts that posted it.</p>'
+  + '<p><strong>Blocking.</strong> You can block anyone from their profile or a conversation. They can\u2019t follow you, message you or see your profile, and they aren\u2019t told.</p>'
+  + '<p><strong>Your content.</strong> You own what you post. You give Rain Or Shows permission to show it on the site and in the app. Only post photos and videos you took, of shows you were at. You can delete your own comments, photos and messages, and your whole account (Account settings \u2192 Delete account).</p>'
+  + '<p><strong>Listings.</strong> Show information comes from venue calendars and ticket sellers. Times and prices change, so confirm with the venue before you go. Tickets are sold by the venue or its seller, not by us. Miracles are spare tickets given away free, never sold.</p>'
+  + '<p><strong>Accounts.</strong> One person per account, 13 or older. We may suspend or delete accounts that break these terms.</p>'
+  + '<p>The service is provided as is. Rain Or Shows is run by Scholls Development LLC, Oregon. Questions or a report that can\u2019t wait: <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Report">corrections@rainorshows.com</a>.</p>'
+  + '<p>See also the <a href="#/privacy">Privacy</a> page.</p>'
+  + '<p class="sub-lead" style="margin-top:18px">Last updated December 2026.</p>'}
 };
 function renderStaticPage(key){
   try{ if(typeof trackView === 'function') trackView('/' + appHash()); }catch(_){}
@@ -5139,7 +5158,7 @@ async function renderThreadRoute(handle){
       if(day !== lastDay){ html += '<div class="dm-day">' + esc(day) + '</div>'; lastDay = day; }
       const mine = m.sender_id === myId;
       const seenTag = (mine && i === lastMineIdx && seenAt >= new Date(m.created_at).getTime()) ? '<div class="dm-seen">Seen</div>' : '';
-      html += '<div class="dm-msg' + (mine ? ' dm-mine' : '') + '"><div class="dm-body">' + esc(m.body) + '</div><div class="dm-time">' + esc(dmWhen(m.created_at)) + '</div></div>' + seenTag;
+      html += '<div class="dm-msg' + (mine ? ' dm-mine' : '') + '"><div class="dm-body">' + esc(m.body) + '</div><div class="dm-time">' + esc(dmWhen(m.created_at)) + (mine || typeof rpButton !== 'function' ? '' : ' ' + rpButton('dm_message', String(m.id), false, true)) + '</div></div>' + seenTag;
     });
     const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
     box.innerHTML = html || '<div class="empty">Say hello.</div>';
@@ -5160,7 +5179,7 @@ async function renderThreadRoute(handle){
     const btn = form.querySelector('button'); btn.disabled = true;
     const r = await dmSafe(sb.rpc('dm_send', { p_thread: threadId, p_body: body }));
     btn.disabled = false;
-    if(r && r.error){ console.warn('[dm] send:', r.error.message || r.error); return; }
+    if(r && r.error){ console.warn('[dm] send:', r.error.message || r.error); if((typeof ugcErrText==='function'&&ugcErrText(r.error)) && typeof flashStub === 'function') flashStub(ugcErrText(r.error)); return; }
     ta.value = ''; typing.stop(); await load(true); ta.focus();
   });
   ta.addEventListener('input', function(){ if(ta.value.trim()) typing.ping(); else typing.stop(); });
@@ -6160,7 +6179,11 @@ function blockMenu(anchor, person, onBlocked){
     const reportItem = !av ? '' : (typeof RP_MINE !== 'undefined' && RP_MINE.has(av))
       ? '<button type="button" class="blk-item" disabled>Photo reported</button>'
       : '<button type="button" class="blk-item" data-rp-type="avatar" data-rp-id="' + esc(av) + '">Report profile photo</button>';
-    panel.innerHTML = reportItem + '<button type="button" class="blk-item" data-blk-ask>Block @' + esc(person.handle) + '</button>';
+    // Report the person (Dec 14 2026, App Store 1.2): abuse in DMs, a name, a pattern.
+    const personItem = (typeof RP_MINE !== 'undefined' && RP_MINE.has(person.id))
+      ? '<button type="button" class="blk-item" disabled>@' + esc(person.handle) + ' reported</button>'
+      : '<button type="button" class="blk-item" data-rp-type="profile" data-rp-id="' + esc(person.id) + '">Report @' + esc(person.handle) + '</button>';
+    panel.innerHTML = reportItem + personItem + '<button type="button" class="blk-item" data-blk-ask>Block @' + esc(person.handle) + '</button>';
     wrap.appendChild(panel);
   });
   wrap.addEventListener('click', async function(e){
@@ -7657,6 +7680,7 @@ async function txRenderThread(panel, thread, postId, myUserId, slug, host){
     if(err){
       send.disabled = false;
       console.warn('[messaging] send failed:', err.message);
+      if((typeof ugcErrText==='function'&&ugcErrText(err)) && typeof flashStub === 'function') flashStub(ugcErrText(err));
       return;
     }
     ta.value = '';
@@ -7984,8 +8008,10 @@ function rpHiddenPlaceholder(){
     const sb = rpClient();
     try{
       // reporter_id and pending status are both forced by the insert trigger.
-      const { error } = await sb.from('content_reports')
-        .insert({ target_type: targetType, target_id: targetId, reason: reason });
+      // A DM's id is a number, not a uuid: report_dm() files it (Dec 14 2026).
+      const { error } = targetType === 'dm_message'
+        ? await sb.rpc('report_dm', { p_message_id: Number(targetId), p_reason: reason })
+        : await sb.from('content_reports').insert({ target_type: targetType, target_id: targetId, reason: reason });
       if(error){
         console.warn('[report] failed:', error.message);
         btn.disabled = false;
@@ -8792,7 +8818,7 @@ async function inboxOpenDm(idx){
         const text = input.value.trim(); if(!text) return;
         send.disabled = true;
         const rr = await dmSafe(sb.rpc('dm_send', { p_thread: threadId, p_body: text }));
-        if(rr && rr.error){ console.warn('[inbox] dm send failed:', rr.error.message || rr.error); send.disabled = false; return; }
+        if(rr && rr.error){ console.warn('[inbox] dm send failed:', rr.error.message || rr.error); if((typeof ugcErrText==='function'&&ugcErrText(rr.error)) && typeof flashStub === 'function') flashStub(ugcErrText(rr.error)); send.disabled = false; return; }
         input.value = ''; panelTyping.stop(); await load(true); input.focus();
       });
       input.focus();
@@ -9511,6 +9537,7 @@ async function wgRenderThread(panel, thread, otherUserId, myUserId, slug, host){
     if(err){
       send.disabled = false;
       console.warn('[whosgoing] send failed:', err.message);
+      if((typeof ugcErrText==='function'&&ugcErrText(err)) && typeof flashStub === 'function') flashStub(ugcErrText(err));
       return;
     }
     ta.value = '';
@@ -10455,7 +10482,7 @@ function bindComments(host, slug, myUserId){
       // sending them from here would be ignored anyway.
       const { error } = await sb.from('comments').insert({ show_slug: slug, body: body });
       if(error){
-        msg.textContent = 'Couldn’t post that comment. Try again.';
+        msg.textContent = (typeof ugcErrText==='function'&&ugcErrText(error)) || 'Couldn’t post that comment. Try again.';
         msg.hidden = false;
         postBtn.disabled = false;
         console.warn('[comments] insert failed:', error.message);
@@ -11509,7 +11536,9 @@ $('#browseSelect').addEventListener('change', e => {
   if(!signInBtn || !logoutBtn) return;
   const joinBtn = document.getElementById('mastJoinBtn');
   if(joinBtn) joinBtn.addEventListener('click', e => { e.stopPropagation(); signInBtn.click(); });
-  const sync = () => { logoutBtn.hidden = !signInBtn.hidden; if(joinBtn) joinBtn.hidden = signInBtn.hidden; };
+  const delBtn = document.getElementById('acctDeleteBtn'), termsLink = document.getElementById('acctTermsLink');
+  const sync = () => { logoutBtn.hidden = !signInBtn.hidden; if(joinBtn) joinBtn.hidden = signInBtn.hidden;
+    if(delBtn) delBtn.hidden = !signInBtn.hidden; if(termsLink) termsLink.hidden = !signInBtn.hidden; };
   sync();
   new MutationObserver(sync).observe(signInBtn, { attributes: true, attributeFilter: ['hidden'] });
 })();
@@ -13043,6 +13072,107 @@ window.myPastGoing = myPastGoing;
   window.addEventListener('online', check);
 })();
 </script>
+<!-- ACCOUNT DELETION + UGC HELPERS (Dec 14 2026, App Store Guidelines 5.1.1(v) and 1.2). Site and app.
+     "Delete account" sits in the account menu (and on the app's You screen). It explains what goes, asks
+     for DELETE to be typed, removes the person's own photo/video/avatar files through the Storage API,
+     then calls delete_my_account() (supabase/schema-account-delete.sql), which deletes the auth user and,
+     through the foreign keys, every row that is theirs. ugcErrText() turns the database's
+     'objectionable_content' refusal (supabase/schema-ugc-safety.sql) into a plain sentence. -->
+<style>
+.del-ov{position:fixed;inset:0;z-index:9000;background:rgba(20,14,10,.55);display:flex;align-items:flex-end;justify-content:center}
+.del-ov[hidden]{display:none}
+.del-card{width:100%;max-width:460px;max-height:92vh;overflow-y:auto;background:#fbf6ea;color:#3a2a1e;border-radius:18px 18px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));font-family:'Bitter',Georgia,serif;box-sizing:border-box}
+@media (min-width:600px){.del-ov{align-items:center}.del-card{border-radius:18px}}
+.del-card h3{font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;margin:0 0 8px;color:#8f3f1f}
+.del-card p{font-size:16px;line-height:1.45;margin:0 0 10px}
+.del-card ul{margin:0 0 12px 20px;padding:0;font-size:15.5px;line-height:1.5}
+.del-card label{display:block;font-size:15px;margin:12px 0 6px}
+.del-card input{width:100%;box-sizing:border-box;height:48px;border-radius:12px;border:1.5px solid #c9b994;padding:0 14px;font-size:17px;font-family:'Oswald',sans-serif;letter-spacing:2px;text-transform:uppercase;background:#fff;color:#3a2a1e}
+.del-row{display:flex;gap:10px;margin-top:16px}
+.del-row button{flex:1 1 0;height:48px;border-radius:24px;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+.del-cancel{border:1.5px solid #3f6555;background:transparent;color:#2f4a3e}
+.del-go{border:0;background:#a8321c;color:#fff}
+.del-go:disabled{opacity:.45;cursor:default}
+.del-msg{font-size:15px;color:#a8321c;margin-top:10px;min-height:1em}
+.quick-menu-list .acct-del-btn{color:#a8321c}
+</style>
+<script>
+function ugcErrText(err){
+  var m = String((err && (err.message || err.hint || err)) || '');
+  return /objectionable_content/i.test(m) ? 'That has language we don’t allow on Rain Or Shows. See the Terms of Use.' : '';
+}
+(function(){
+  var ov = null;
+  function sb(){ return window.__plAuth || null; }
+  function close(){ if(ov){ ov.hidden = true; } }
+  function build(){
+    if(ov) return ov;
+    ov = document.createElement('div'); ov.className = 'del-ov'; ov.hidden = true;
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'delTitle');
+    ov.innerHTML = '<div class="del-card">'
+      + '<h3 id="delTitle">Delete your account?</h3>'
+      + '<p>This can’t be undone. Everything that’s yours is deleted right away:</p>'
+      + '<ul><li>your profile, name, handle and photo</li><li>who you follow and who follows you</li>'
+      + '<li>hearts, shows you’re going to, and your stubs</li><li>your comments, photos and videos</li>'
+      + '<li>your messages and conversations, and miracles you posted</li><li>phone notifications and email alerts</li></ul>'
+      + '<label for="delConfirm">Type <b>DELETE</b> to confirm</label>'
+      + '<input id="delConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">'
+      + '<div class="del-msg" id="delMsg" role="status"></div>'
+      + '<div class="del-row"><button type="button" class="del-cancel" id="delCancel">Keep my account</button>'
+      + '<button type="button" class="del-go" id="delGo" disabled>Delete forever</button></div></div>';
+    document.body.appendChild(ov);
+    var inp = ov.querySelector('#delConfirm'), go = ov.querySelector('#delGo'), msg = ov.querySelector('#delMsg');
+    inp.addEventListener('input', function(){ go.disabled = inp.value.trim().toUpperCase() !== 'DELETE'; });
+    ov.querySelector('#delCancel').addEventListener('click', close);
+    ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+    go.addEventListener('click', async function(){
+      if(inp.value.trim().toUpperCase() !== 'DELETE') return;
+      var c = sb(); if(!c){ msg.textContent = 'The account service didn’t load. Reload and try again.'; return; }
+      go.disabled = true; msg.textContent = 'Deleting…';
+      try{
+        var sess = (await c.auth.getSession()).data.session; var uid = sess && sess.user ? sess.user.id : '';
+        if(!uid){ msg.textContent = 'Your sign-in expired. Sign in again, then delete.'; go.disabled = false; return; }
+        // 1. Their files, through the Storage API (each person may remove their own folder).
+        await removeFiles(c, uid);
+        // 2. The account and every row that is theirs.
+        var r = await Promise.resolve(c.rpc('delete_my_account')).catch(function(e){ return { error: e }; });
+        if(r && r.error){ msg.textContent = 'Couldn’t delete the account. Try again, or email corrections@rainorshows.com.'; go.disabled = false; console.warn('[delete]', r.error.message || r.error); return; }
+        try{ await c.auth.signOut(); }catch(_){}
+        try{ ['ros_favs','ros_stubs','favorites','stubs'].forEach(function(k){ localStorage.removeItem(k); }); }catch(_){}
+        close();
+        if(typeof flashStub === 'function') flashStub('Your account has been deleted');
+        setTimeout(function(){ try{ goHome(); }catch(_){ location.hash = ''; } location.reload(); }, 1200);
+      }catch(e){ msg.textContent = 'Something went wrong. Try again.'; go.disabled = false; console.warn('[delete]', e); }
+    });
+    return ov;
+  }
+  async function removeFiles(c, uid){
+    try{
+      for(var b of ['photos', 'videos']){
+        var st = c.storage.from(b), paths = [];
+        var top = await st.list(uid, { limit: 1000 });
+        for(var it of ((top && top.data) || [])){
+          if(it.id){ paths.push(uid + '/' + it.name); continue; }      // a file at the top
+          var sub = await st.list(uid + '/' + it.name, { limit: 1000 });   // a folder (one per show)
+          ((sub && sub.data) || []).forEach(function(f){ if(f.id) paths.push(uid + '/' + it.name + '/' + f.name); });
+        }
+        for(var i = 0; i < paths.length; i += 100) await st.remove(paths.slice(i, i + 100));
+      }
+      var av = c.storage.from('avatars'), mine = await av.list('', { limit: 100, search: uid });
+      var names = ((mine && mine.data) || []).map(function(f){ return f.name; }).filter(function(n){ return n.indexOf(uid) === 0; });
+      if(names.length) await av.remove(names);
+    }catch(e){ console.warn('[delete] files:', e); }   // the database removes any left
+  }
+  window.rosDeleteAccount = function(){
+    if(typeof window.quickMenuClose === 'function') window.quickMenuClose();
+    var o = build(); o.querySelector('#delConfirm').value = ''; o.querySelector('#delGo').disabled = true; o.querySelector('#delMsg').textContent = '';
+    o.hidden = false; setTimeout(function(){ try{ o.querySelector('#delConfirm').focus(); }catch(_){} }, 50);
+  };
+  var btn = document.getElementById('acctDeleteBtn');
+  if(btn) btn.addEventListener('click', function(e){ e.stopPropagation(); window.rosDeleteAccount(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+})();
+</script>
 <!-- APP DESIGN (Dec 13 2026, Nick: "the new design will be the app"). Runs ONLY inside the
      iPhone app (Capacitor) or with ?app=1 for testing; rainorshows.com is unchanged. Swipe deck as home,
      poster cards with the info over them, tap the poster for a lightbox, tab bar Swipe/Following/Messages/You.
@@ -13545,6 +13675,21 @@ html.ros-app .pf-page .bdg-s{font-size:13px}
 .ap-tog::after{width:26px;height:26px}
 .ap-tog.on::after{left:25px}
 .ap-acct .ap-btn{flex:1}
+html.ros-app .sub-page{color:#3a2a1e;padding:18px 0 8px}
+html.ros-app .sub-title{font-family:'Alfa Slab One',serif;font-weight:400;font-size:28px;color:#3a2a1e}
+html.ros-app .static-body p,html.ros-app .static-body li{font-size:16px;line-height:1.55;color:#3a2a1e}
+html.ros-app .static-body a,html.ros-app .sub-page a{color:#a14a23}
+html.ros-app .static-body strong{color:#2f4a3e}
+html.ros-app .static-body .sub-lead{color:#5a4636}
+.ap-guest{padding:28px 4px 8px;text-align:center;color:#3a2a1e}
+.ap-guest h2{font-family:'Alfa Slab One',serif;font-weight:400;font-size:28px;margin:0 0 10px}
+.ap-guest p{font-size:17px;line-height:1.5;margin:0 0 10px}
+.ap-guest p.sub{font-size:15px;color:#5a4636}
+.ap-guest .ap-btns{justify-content:center;margin:18px 0 6px}
+.ap-guest .ap-btn{min-width:150px}
+.ap-legal{margin:14px 0 4px;font-size:15px;color:#5a4636;text-align:center}
+.ap-legal a{color:#2f4a3e}
+.ap-legal button{border:0;background:none;padding:6px 2px;font:inherit;color:#a8321c;text-decoration:underline;cursor:pointer}
 /* Feed bits that show in the app (search results day headers) */
 html.ros-app .dayhead{font-size:19px}
 html.ros-app .dayhead .count{font-size:14px}
@@ -14084,6 +14229,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     } else if(t === 'messages'){
       location.hash = '#/messages';
     } else if(t === 'you'){
+      if(!state._signedIn && parseRoute().type !== 'feed'){ try{ goHome(); }catch(_){} }
       var my = document.getElementById('myShowsToggle'); if(my) my.click();
     }
     setTimeout(paintTabs, 150);
@@ -14622,7 +14768,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     al.innerHTML = '<div class="ap-k">Phone alerts</div>'
       + '<div class="ap-alert"><span>Notifications on this phone</span><button type="button" class="ap-tog" data-ap-push aria-label="Phone notifications"></button></div>'
       + kinds.map(function(k){ return '<div class="ap-alert"><span>' + k + '</span><i>Included</i></div>'; }).join('')
-      + '<div class="ap-acct"><button type="button" class="ap-btn out" data-ap-settings>Account settings</button><button type="button" class="ap-btn out" data-ap-logout>Log out</button></div>';
+      + '<div class="ap-acct"><button type="button" class="ap-btn out" data-ap-settings>Account settings</button><button type="button" class="ap-btn out" data-ap-logout>Log out</button></div>'
+      + '<div class="ap-legal"><a href="#/terms">Terms of Use</a> \u00b7 <a href="#/privacy">Privacy</a> \u00b7 <button type="button" data-ap-delete>Delete account</button></div>';
     page.appendChild(al);
     var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications;
     var tg = al.querySelector('[data-ap-push]');
@@ -14637,6 +14784,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     });
     al.querySelector('[data-ap-settings]').addEventListener('click', function(ev){ ev.stopPropagation(); var b = document.getElementById('quickMenuBtn'); if(b) b.click(); });
     al.querySelector('[data-ap-logout]').addEventListener('click', function(){ var b = document.getElementById('authLogoutBtn'); if(b) b.click(); });
+    al.querySelector('[data-ap-delete]').addEventListener('click', function(){ if(typeof window.rosDeleteAccount === 'function') window.rosDeleteAccount(); });
   }
 
   // =====================================================================
@@ -14849,13 +14997,34 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       return r;
     };
   }
+  // Signed out (Dec 14 2026, App Store review browses signed out): the account tabs say what an account
+  // is for and offer Sign in / Create account, with Terms and Privacy, instead of an empty list.
+  function guestCard(wrap, title, line){
+    wrap.innerHTML = '<div class="ap-guest"><h2>' + e(title) + '</h2><p>' + e(line) + '</p>'
+      + '<p class="sub">Browsing shows, venues and bands works without an account.</p>'
+      + '<div class="ap-btns"><button type="button" class="ap-btn solid" data-ap-signin>Sign in</button>'
+      + '<button type="button" class="ap-btn out" data-ap-signup>Create account</button></div>'
+      + '<div class="ap-legal"><a href="#/terms">Terms of Use</a> \u00b7 <a href="#/privacy">Privacy</a></div></div>';
+    bindCommon(wrap);
+    var su = wrap.querySelector('[data-ap-signup]');
+    if(su) su.addEventListener('click', function(){ var b = document.getElementById('authSignInBtn'); if(b) b.click(); setTimeout(function(){ var t = document.getElementById('authTabSignUp'); if(t) t.click(); }, 60); });
+  }
+  if(typeof renderMessagesRoute === 'function'){
+    var _rmr = renderMessagesRoute;
+    renderMessagesRoute = async function(){
+      var r = await _rmr.apply(this, arguments);
+      try{ if(!state._signedIn) guestCard(document.getElementById('results'), 'Messages', 'Sign in to message the people you follow, and the people going to the same shows.'); }catch(_){}
+      return r;
+    };
+  }
   // Following and venue pages come out of the feed renderer: lay them out once it has run.
   var _render2 = render;
   render = function(){
     var r = _render2.apply(this, arguments);
     try{
       var rt = parseRoute().type;
-      if(state.view === 'venues' && state.selectedVenue && !(state.q && state.q.trim())) appVenue();
+      if(state.myShows && !state._signedIn){ guestCard(document.getElementById('results'), 'You', 'Sign in to heart shows, say you\u2019re going, collect a stub for every show you make it to, and follow your friends.'); }
+      else if(state.view === 'venues' && state.selectedVenue && !(state.q && state.q.trim())) appVenue();
       else if(rt === 'feed' && state.following && !(state.q && state.q.trim())) appFollowing();
     }catch(err){ console.warn('[app] page', err); }
     return r;
