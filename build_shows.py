@@ -880,6 +880,10 @@ TITLE_RENAMES = {
     # venue calendar says just "Ezra Meredith"; the band's poster bills it this way.
     ("Switchback Saloon", "Ezra Meredith", "2026-11-07"):
         "Ezra Meredith w/ Morgan Geer (Drunken Prayer)",
+    # Dec 14 2026: Jamie Gould (corrections@) -- both bands release records
+    # that night; Dante's/TicketWeb lineup adds Proleterror and Scontro.
+    ("Dante's", "ALL OUT \u2013 ALBUM RELEASE with Not Here (Album Release),", "2027-01-22"):
+        "ALL OUT & NOT HERE \u2013 Double Album Release with Proleterror & Scontro",
 }
 
 
