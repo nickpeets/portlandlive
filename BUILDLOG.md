@@ -4,6 +4,17 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### ffec9bdb — Seattle: next captures (Crocodile, Kremwerk, Little Red Hen)
+
+**2026-12-14.** From the captures:
+- The Crocodile's home page links its room page (/the-crocodile) and Opendate.
+- Kremwerk's events live in a Squarespace collection at /upcoming.
+- Little Red Hen's calendar is a hand-made page (pages/cal.htm).
+
+These are now in the probe's capture list.
+- Comedy Underground: its site's host account is suspended and listings call it permanently closed, so it's marked likely closed (to confirm).
+- Washington Hall: a rental hall with no public calendar, so it's marked "submit form / ask the venue".
+
 ### 2b18ba57 — Seattle: Nectar/Hidden Hall, El Corazon/Funhouse and Neumos readers
 
 **2026-12-14.** Built against the runner's captures, with fixtures and a suite case:
