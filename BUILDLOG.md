@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### acacf730 — Seattle: casino rooms left out
+
+**2026-12-14.** Decision for now: the casino rooms stay out of seattle/shows.json and venues.json. These are Suquamish Clearwater, Muckleshoot, and any Tulalip or Emerald Queen room. They came in through Ticketmaster's 25-mile radius: 32 shows on Dec 14. The pattern is `EXCLUDE_VENUE` in city_seattle.py.
+
 ### 45187eb3 — Seattle: The Crocodile reader
 
 **2026-12-14.** calendar.thecrocodile.com is a Webflow list that renders each card twice, one copy hidden. The reader takes the date and time from the copy that carries the time ("Dec 15, 2026 8:00 PM") and the link from the visible copy; a TicketWeb link becomes the Tickets link. 82 shows: The Crocodile 62, Bottlerocket Social Hall 14 (the old Madame Lou's / Here-After space, open again), Hotel Crocodile, and Croc-presented shows at The Rabbit Box, Belltown Yacht Club, Washington Hall and The Showbox. Fixture + suite case.
