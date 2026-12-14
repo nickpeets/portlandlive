@@ -1118,3 +1118,6 @@ The push-send function got "permission denied for table push_outbox" on its firs
 
 ## c8766f8b — Dante's Jan 22 title fix
 Correction from Jamie Gould: All Out + Not Here double album release; TITLE_RENAMES adds Proleterror & Scontro (confirmed on Dante's/TicketWeb). Address and saves kept via slug pin.
+
+## 5095fd27 — ugc filter: Nigeria/Nigerian false positive
+Added the word-end anchor to the first slur pattern; "Nigerian highlife" was being refused.
