@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T20:28:07+00:00",
+  "at": "2026-12-14T20:33:12+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -242,12 +242,7 @@
     },
     "sunset": {
       "url": "https://sunsettavern.com/",
-      "bytes": 63819,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://sunsettavern.com/"
     },
     "clockout": {
       "url": "https://clockoutlounge.com/",
@@ -299,12 +294,7 @@
     },
     "addaball": {
       "url": "https://www.addaball.com/",
-      "bytes": 32419,
-      "via": "plain",
-      "hints": [
-        "venuepilot"
-      ],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.addaball.com/"
     },
     "fremontabbey": {
       "url": "https://fremontabbey.org/events/",
@@ -367,10 +357,7 @@
     },
     "laughs": {
       "url": "https://www.laughscomedyclub.com/",
-      "bytes": 229258,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.laughscomedyclub.com/"
     },
     "jazzalley": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp",
@@ -469,10 +456,7 @@
     },
     "laughs-wpjson": {
       "url": "https://www.laughscomedyclub.com/wp-json/",
-      "bytes": 481978,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.laughscomedyclub.com/wp-json/"
     },
     "townhall-tribe": {
       "url": "https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=50",
@@ -575,11 +559,54 @@
     },
     "sunset-2": {
       "url": "https://www.sunsettavern.com/",
-      "bytes": 63819,
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.sunsettavern.com/"
+    },
+    "sunset-shows": {
+      "url": "https://sunsettavern.com/shows/",
+      "error": "ChallengeError: challenge signature 'One moment' from https://sunsettavern.com/shows/"
+    },
+    "crocodile-page": {
+      "url": "https://www.thecrocodile.com/the-crocodile",
+      "bytes": 234130,
       "via": "plain",
       "hints": [
-        "dice.fm"
+        "squarespace",
+        "squarespace",
+        "opendate.io",
+        "squarespace"
       ],
+      "aeg_ids": []
+    },
+    "kremwerk-upcoming": {
+      "url": "https://www.kremwerk.com/upcoming?format=json",
+      "bytes": 641603,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "kremwerk-upcoming-html": {
+      "url": "https://www.kremwerk.com/upcoming",
+      "bytes": 921176,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "google.com/calendar",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "littleredhen-cal": {
+      "url": "http://www.littleredhen.com/pages/cal.htm",
+      "error": "TLSHTTPError: HTTP 404 from http://www.littleredhen.com/pages/cal.htm"
+    },
+    "littleredhen-cal2": {
+      "url": "http://www.littleredhen.com/pages/cal.html",
+      "bytes": 39853,
+      "via": "plain",
+      "hints": [],
       "aeg_ids": []
     },
     "littleredhen-2": {

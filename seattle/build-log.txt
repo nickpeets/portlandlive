@@ -1,18 +1,24 @@
 Seattle: build for 2026-12-14
   Town Hall Seattle (Tribe REST): 11 shows
+  Nectar Lounge + Hidden Hall (calendar JSON-LD): 102 shows
+  El Corazon + The Funhouse (calendar): 56 shows
+  Neumos (events): 12 shows
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
-  Ticketmaster: 498 events -> 12 matched to venue rows, 459 added
-  Ticketmaster: 122 resale-only links replaced with the venue's own page
-Wrote 470 Seattle shows across 40 venues ({'ticketmaster': 459, 'venue feed': 11}); 64 rooms in venues.json
+  Ticketmaster: 498 events -> 61 matched to venue rows, 410 added
+  Ticketmaster: 73 resale-only links replaced with the venue's own page
+Wrote 591 Seattle shows across 42 venues ({'venue feed': 181, 'ticketmaster': 410}); 64 rooms in venues.json
       77  The Neptune Theatre
+      53  Hidden Hall
+      51  Nectar Lounge
       40  Paramount Theatre
+      36  El Corazon
       35  Chop Suey
-      26  Nectar Lounge
-      24  El Corazon
       24  The Moore Theatre
       23  The Showbox
       22  Suquamish Clearwater Beach Rock Music & Sports Lounge
       22  Showbox SoDo
+      21  The Funhouse
+      18  Neumos
       18  Tractor Tavern
       18  Climate Pledge Arena
       17  Taper Auditorium
@@ -20,7 +26,6 @@ Wrote 470 Seattle shows across 40 venues ({'ticketmaster': 459, 'venue feed': 11
       11  Town Hall Seattle
       11  Clock-Out Lounge
       10  The 5th Avenue Theatre
-       8  Neumos
        7  Dimitriou's Jazz Alley
        7  Pantages Theater
        7  The Crocodile
@@ -42,5 +47,3 @@ Wrote 470 Seattle shows across 40 venues ({'ticketmaster': 459, 'venue feed': 11
        1  Bottlerocket Social Hall Seattle
        1  Temple Theatre
        1  McCaw Hall
-       1  accesso ShoWare Center
-       1  Lumen Field
