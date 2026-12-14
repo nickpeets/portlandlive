@@ -13373,6 +13373,7 @@ html.ros-app .sw-mir{position:absolute;top:14px;left:14px;z-index:3;height:34px;
 html.ros-app .ad-sheet .tx.tx-live{background:#f6dc8f;border-color:#e3b23c;box-shadow:0 0 0 3px rgba(227,178,60,.35)}
 html.ros-app .ad-sheet .tx.tx-live .tx-head h3{color:#3a2a10}
 html.ros-app .ad-sheet .tx.tx-live .tx-head .ad-txsub{color:#3a2a10;font-weight:600}
+html.ros-app.ros-veil .results-wrap{visibility:hidden}
 /* 2. Swipe card: the cream "more" button from PosterCover. */
 html.ros-app .sw-more{width:40px;height:40px;border:0;background:#f3ead7;color:#4a3526}
 html.ros-app .sw-info{padding:70px 64px 18px 18px;background:linear-gradient(180deg,rgba(20,14,10,0) 0%,rgba(20,14,10,.78) 45%,rgba(20,14,10,.92) 100%)}
@@ -14250,6 +14251,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     place();
     SW.open = true; ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
     refresh(keep);
+    try{ unveil(); }catch(_){}
     loadGoing();
   }
   function hide(){ closeMenu(); SW.open = false; ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); }
@@ -14365,6 +14367,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   document.getElementById('appTabs').addEventListener('click', function(ev){
     var b = ev.target.closest('button[data-tab]'); if(!b) return;
     var t = b.getAttribute('data-tab');
+    veil();
     lightboxClose();
     FORCE_TOP = Date.now();
     try{ ppClose(); }catch(_){}
@@ -14453,6 +14456,13 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   // already has (state.shows, filtered(), followPeopleFor, renderShowDetail's own sections, listOf...).
   // =====================================================================
   var root = document.documentElement;
+  // Dec 14 2026 (Nick: "when switching through the tabs, it sputters and briefly goes to that other screen with
+  // the gold bar"): a tab switch passes through the site's plain feed (home first, then the target). While a
+  // switch is under way, or whenever the plain feed is on screen without the deck over it, the list area is
+  // hidden; the target screen's own render lifts the veil in the same task, so the next frame is the target.
+  var VEIL_T = 0;
+  function veil(){ root.classList.add('ros-veil'); clearTimeout(VEIL_T); VEIL_T = setTimeout(unveil, 2500); }
+  function unveil(){ clearTimeout(VEIL_T); root.classList.remove('ros-veil'); }
   var ICON = {
     down: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     pin: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3ead7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
@@ -14523,6 +14533,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       var r = _router.apply(this, arguments);
       Promise.resolve(r).then(function(){
         setPageClass(); try{ paintTabs(); }catch(_){}
+        if(parseRoute().type !== 'feed' && !/^(profile|dms|show|band)$/.test(parseRoute().type)) unveil();
         if(y !== null){ var go = function(){ try{ window.scrollTo({ top: y, behavior: 'instant' }); }catch(_){ window.scrollTo(0, y); } }; go(); setTimeout(go, 60); setTimeout(go, 400); }
       }, function(){});
       return r;
@@ -14727,7 +14738,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     renderShowDetail = function(wrap, show, kind){
       var goM = window.__goMiracles;
       var r = _rsd.apply(this, arguments);
-      try{ setPageClass(); appDetail(wrap, show, kind); if(goM){ var tx = wrap.querySelector('.ad-sheet .tx'); if(tx){ tx.classList.add('ad-open'); setTimeout(function(){ try{ tx.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(_){} }, 500); } } }catch(err){ console.warn('[app] detail', err); }
+      try{ setPageClass(); appDetail(wrap, show, kind); unveil(); if(goM){ var tx = wrap.querySelector('.ad-sheet .tx'); if(tx){ tx.classList.add('ad-open'); setTimeout(function(){ try{ tx.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(_){} }, 500); } } }catch(err){ console.warn('[app] detail', err); }
       return r;
     };
   }
@@ -14898,6 +14909,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     renderBandRoute = async function(slug){
       var r = await _rbr.apply(this, arguments);
       try{ await appBand(slug); }catch(err){ console.warn('[app] band', err); }
+      unveil();
       return r;
     };
   }
@@ -15176,6 +15188,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     renderProfileRoute = async function(){
       var r = await _rpr.apply(this, arguments);
       try{ appYou(); }catch(err){ console.warn('[app] you', err); }
+      unveil();
       return r;
     };
   }
@@ -15196,6 +15209,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     renderMessagesRoute = async function(){
       var r = await _rmr.apply(this, arguments);
       try{ if(!state._signedIn) guestCard(document.getElementById('results'), 'Messages', 'Sign in to message the people you follow, and the people going to the same shows.'); }catch(_){}
+      unveil();
       return r;
     };
   }
@@ -15231,12 +15245,13 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   var _render2 = render;
   render = function(){
     var r = _render2.apply(this, arguments);
-    try{ plainGuard(); }catch(_){}
+    try{ if(!SW.open && plainFeed() && state.shows && state.shows.length) veil(); plainGuard(); }catch(_){}
     try{
       var rt = parseRoute().type;
       if(state.myShows && !state._signedIn){ guestCard(document.getElementById('results'), 'You', 'Sign in to heart shows, say you\u2019re going, collect a stub for every show you make it to, and follow your friends.'); }
       else if(state.view === 'venues' && state.selectedVenue && !(state.q && state.q.trim())) appVenue();
       else if(rt === 'feed' && state.following && !(state.q && state.q.trim())) appFollowing();
+      if(SW.open || !plainFeed()) unveil();
     }catch(err){ console.warn('[app] page', err); }
     return r;
   };
