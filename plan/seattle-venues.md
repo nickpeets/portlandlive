@@ -45,21 +45,21 @@ Legend:
 | Add-a-Ball | Fremont | 315 N 36th St | open | arcade bar, occasional shows | capture | likely skip |
 | Fremont Abbey | Fremont | 4272 Fremont Ave N | open | ? (arts nonprofit) | capture | |
 | Sea Monster Lounge | Wallingford | 2202 N 45th St | open | free nightly funk/jazz, site calendar ? | capture | |
-| Little Red Hen | Green Lake | 7115 Woodlawn Ave NE | **open** ✔ (eviction case dismissed Oct 2026) | site calendar ? | capture | |
+| Little Red Hen | Green Lake | 7115 Woodlawn Ave NE | **open** ✔ (eviction case dismissed) | hand-made site, calendar at pages/cal.htm ("updated every Tuesday") | capture `littleredhen-cal` | reader against that page |
 | Egan's Ballard Jam House | Ballard | 1707 NW Market St | open | ? | capture | |
 | Substation | Ballard | 645 NW 45th St | open | ? | capture | |
 | The Royal Room | Columbia City | 5000 Rainier Ave S | open | ? | capture | |
 | Columbia City Theater | Columbia City | 4916 Rainier Ave S | open | ? | capture | |
 | Skylark Cafe | West Seattle | 3803 Delridge Way SW | open | ? | capture | |
 | Central Saloon | Pioneer Square | 207 1st Ave S | open | ? | capture | |
-| Comedy Underground | Pioneer Square | 109 S Washington St | open | ? | capture | comedy |
+| Comedy Underground | Pioneer Square | 109 S Washington St | **likely closed** (site's host account suspended, Dec 14 2026 capture; listings say permanently closed) | n/a | n/a | confirm with Nick before dropping; Emerald City Comedy Club is the new room (on TM) |
 | Laughs Comedy Club | U District | 5220 Roosevelt Way NE | open ✔ | AXS ✔ | capture | comedy |
 | Dimitriou's Jazz Alley | Belltown | 2033 6th Ave | open | own box office (calendar.jsp) ? | capture | venue-built |
 | The Triple Door | Downtown | 216 Union St | open | ? | capture | |
 | The Vera Project | Queen Anne | 305 Harrison St | open | ? (all-ages nonprofit) | capture | |
 | Q Nightclub | Capitol Hill | 1426 Broadway | open | ? (club nights: mostly DJ) | capture | |
 | Kremwerk | Downtown | 1809 Minor Ave | open | ? (club nights) | capture | |
-| Washington Hall | Central District | 153 14th Ave | open | ? | capture | |
+| Washington Hall | Central District | 153 14th Ave | open (rental hall, run by Historic Seattle) | no public calendar (home page and /events/ have none) | n/a | **submit form / ask the venue** |
 | Belltown Yacht Club | Belltown | address to confirm | ? | ? | capture | not in the capture list yet (site URL unknown) |
 | Baba Yaga | Pioneer Square | address to confirm | open ✔ (AXS listings) | AXS ✔ | TM? / capture | |
 | Cafe Racer | (Capitol Hill, last) | — | **closed** ✔ (2024, after the 11th Ave move) | n/a | n/a | |

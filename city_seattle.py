@@ -393,6 +393,11 @@ CAPTURE = [
     # The four that failed the first pass (timeout / certificate / 404), by another door.
     ("sunset-2", "https://www.sunsettavern.com/"),
     ("sunset-shows", "https://sunsettavern.com/shows/"),   # the room's own Shows page (the home page has no event data)
+    ("crocodile-page", "https://www.thecrocodile.com/the-crocodile"),
+    ("kremwerk-upcoming", "https://www.kremwerk.com/upcoming?format=json"),
+    ("kremwerk-upcoming-html", "https://www.kremwerk.com/upcoming"),
+    ("littleredhen-cal", "http://www.littleredhen.com/pages/cal.htm"),
+    ("littleredhen-cal2", "http://www.littleredhen.com/pages/cal.html"),
     ("littleredhen-2", "http://www.littleredhen.com/"),
     ("comedyunderground-2", "http://www.comedyunderground.com/"),
     ("washingtonhall-2", "https://washingtonhall.org/"),
