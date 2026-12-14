@@ -317,7 +317,73 @@ def parse_neumos(text, today):
     return out
 
 
+# ---- Little Red Hen (Green Lake): a hand-made monthly calendar table, one cell per day ("Information updated
+# every Tuesday"); pages/cal.html is this month, pages/cal_next.html next month. Kept: the night's band (the
+# line(s) before "$10 cover"), the Tuesday bluegrass jam, the Sunday Artist Showcase and Open Mic Jam.
+# Not shows: karaoke, DJ nights, line-dance practice, dance lessons, game parties, CLOSED.
+_LRH_NOISE = _re.compile(r"(?i)^(open early.*|seahawks.*|.*\bvs?c?\b.*(eagles|49ers|cowboys|rams).*|new years? eve|party with|\d{1,2}(:\d\d)?\s*(am|pm)\b.*|-+|closed|merry christmas)$")
+
+
+def parse_littleredhen(text, today):
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    soup = BeautifulSoup(text or "", "html.parser")
+    m = _re.search(r"Entertainment Calendar\s*\|\s*([A-Za-z]+)\s+(\d{4})", soup.get_text(" "))
+    if not m:
+        return []
+    try:
+        month = _dt.datetime.strptime(m.group(1)[:3], "%b").month; year = int(m.group(2))
+    except Exception:
+        return []
+    url = "http://www.littleredhen.com/pages/cal.html"
+    out = []
+    for td in soup.find_all("td"):
+        seg = [x.strip() for x in td.get_text("|", strip=True).split("|") if x.strip()]
+        if not seg or not _re.fullmatch(r"\d{1,2}", seg[0]):
+            continue
+        try:
+            d = _dt.date(year, month, int(seg[0]))
+        except Exception:
+            continue
+        if d < today:
+            continue
+        seg = [_re.sub(r"\s+", " ", x) for x in seg[1:]]
+        body = " | ".join(seg)
+        # The night's band: the line(s) before the cover charge.
+        for i, x in enumerate(seg):
+            c = _re.match(r"(?i)^\$(\d+)\s*(cover|cash)", x)
+            if not c:
+                continue
+            names = [y for y in seg[:i] if not _LRH_NOISE.match(y)]
+            if not names:
+                break
+            title = names[-1]
+            if title.startswith("(") and len(names) > 1:
+                title = names[-2] + " " + title
+            elif i >= 1 and seg[i - 1].startswith("(") and seg[i - 1] != title:
+                title = title + " " + seg[i - 1]
+            out.append(_row("Little Red Hen", d.isoformat(), "", title, url, price="$" + c.group(1)))
+            break
+        if _re.search(r"(?i)bluegrass open jam", body):
+            t = _re.search(r"(?i)bluegrass open jam session\s*(\d{3,4}|\d{1,2}(:\d\d)?)\s*([ap]m)", body)
+            tm = ""
+            if t:
+                raw = t.group(1)
+                tm = _clock((raw[:-2] + ":" + raw[-2:] if raw.isdigit() and len(raw) >= 3 else raw) + t.group(3))
+            out.append(_row("Little Red Hen", d.isoformat(), tm, "Bluegrass Open Jam", url, price="Free"))
+        sc = _re.search(r"(?i)artist showcase\s+featuring\s*\|?\s*([^|]+)", body)
+        if sc and not _re.match(r"(?i)\s*tba\b", sc.group(1)):
+            out.append(_row("Little Red Hen", d.isoformat(), "5:00 PM", "Artist Showcase: " + sc.group(1).strip(), url))
+        if _re.search(r"(?i)bodacious\s*\|?\s*open mic jam", body):
+            out.append(_row("Little Red Hen", d.isoformat(), "7:30 PM", "Bodacious Open Mic Jam", url, price="Free"))
+    return out
+
+
 SOURCES = [
+    {"name": "Kremwerk (Squarespace events)", "parser": lambda t, d: _sv()._sqs_json_rows(t, d, "Kremwerk", "https://www.kremwerk.com"),
+     "urls": ["https://www.kremwerk.com/upcoming?format=json"]},
+    {"name": "Little Red Hen (calendar)", "parser": parse_littleredhen,
+     "urls": ["http://www.littleredhen.com/pages/cal.html", "http://www.littleredhen.com/pages/cal_next.html"]},
     {"name": "Town Hall Seattle (Tribe REST)", "parser": parse_townhall,
      "urls": ["https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=100"]},
     {"name": "Nectar Lounge + Hidden Hall (calendar JSON-LD)", "parser": parse_nectar,
@@ -394,6 +460,7 @@ CAPTURE = [
     ("sunset-2", "https://www.sunsettavern.com/"),
     ("sunset-shows", "https://sunsettavern.com/shows/"),   # the room's own Shows page (the home page has no event data)
     ("crocodile-page", "https://www.thecrocodile.com/the-crocodile"),
+    ("crocodile-calendar", "https://calendar.thecrocodile.com/"),   # the site's EVENT CALENDAR button
     ("kremwerk-upcoming", "https://www.kremwerk.com/upcoming?format=json"),
     ("kremwerk-upcoming-html", "https://www.kremwerk.com/upcoming"),
     ("littleredhen-cal", "http://www.littleredhen.com/pages/cal.htm"),

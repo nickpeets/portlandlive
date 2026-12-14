@@ -32,7 +32,7 @@ Legend:
 | Neumos | Capitol Hill | 925 E Pike St | open ✔ | AXS ✔ (no AEG feed) | `parse_neumos` ✔ (/events, first 12) | built; the list's later pages load by script, TM covers the rest |
 | Barboza | Capitol Hill | 925 E Pike St | open ✔ ("New Venue" on AXS) | AXS ✔ | AEG blob? / capture | capture decides |
 | Chop Suey | Capitol Hill | 1325 E Madison St | open ✔ | AXS ✔ | AEG blob? / capture | capture decides |
-| The Crocodile | Belltown | 2505 1st Ave | open ✔ (main room; new owners Jun 2026) | ? | capture | basement reopens as Bottlerocket Social Hall, expected 2027 |
+| The Crocodile | Belltown | 2505 1st Ave | open ✔ (main room; new owners Jun 2026) | Squarespace site; calendar at calendar.thecrocodile.com | capture `crocodile-calendar` | reader next (TM covers 7 meanwhile); basement → Bottlerocket Social Hall, 2027 |
 | Madame Lou's | Belltown | (Crocodile basement) | **closed** Dec 27 2025 ✔ | n/a | n/a | becomes Bottlerocket Social Hall (2027) |
 | Here-After | Belltown | (Crocodile basement) | **closed** Dec 20 2025 ✔ | n/a | n/a | same |
 | Tractor Tavern | Ballard | 5213 Ballard Ave NW | open ✔ | Ticketmaster ✔ (TM venue 123019 "Tractor") | TM | covered |
@@ -45,7 +45,7 @@ Legend:
 | Add-a-Ball | Fremont | 315 N 36th St | open | arcade bar, occasional shows | capture | likely skip |
 | Fremont Abbey | Fremont | 4272 Fremont Ave N | open | ? (arts nonprofit) | capture | |
 | Sea Monster Lounge | Wallingford | 2202 N 45th St | open | free nightly funk/jazz, site calendar ? | capture | |
-| Little Red Hen | Green Lake | 7115 Woodlawn Ave NE | **open** ✔ (eviction case dismissed) | hand-made site, calendar at pages/cal.htm ("updated every Tuesday") | capture `littleredhen-cal` | reader against that page |
+| Little Red Hen | Green Lake | 7115 Woodlawn Ave NE | **open** ✔ (eviction case dismissed) | hand-made monthly table, pages/cal.html + cal_next.html | `parse_littleredhen` ✔ | built: bands, bluegrass jam, showcase, open-mic jam |
 | Egan's Ballard Jam House | Ballard | 1707 NW Market St | open | ? | capture | |
 | Substation | Ballard | 645 NW 45th St | open | ? | capture | |
 | The Royal Room | Columbia City | 5000 Rainier Ave S | open | ? | capture | |
@@ -58,7 +58,7 @@ Legend:
 | The Triple Door | Downtown | 216 Union St | open | ? | capture | |
 | The Vera Project | Queen Anne | 305 Harrison St | open | ? (all-ages nonprofit) | capture | |
 | Q Nightclub | Capitol Hill | 1426 Broadway | open | ? (club nights: mostly DJ) | capture | |
-| Kremwerk | Downtown | 1809 Minor Ave | open | ? (club nights) | capture | |
+| Kremwerk | Downtown | 1809 Minor Ave | open | Squarespace events ✔ (/upcoming) | `_sqs_json_rows` ✔ | built: club/drag nights |
 | Washington Hall | Central District | 153 14th Ave | open (rental hall, run by Historic Seattle) | no public calendar (home page and /events/ have none) | n/a | **submit form / ask the venue** |
 | Belltown Yacht Club | Belltown | address to confirm | ? | ? | capture | not in the capture list yet (site URL unknown) |
 | Baba Yaga | Pioneer Square | address to confirm | open ✔ (AXS listings) | AXS ✔ | TM? / capture | |

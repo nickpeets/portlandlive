@@ -2003,6 +2003,29 @@ def seattle_rooms_check():
         sys.exit(1)
     print(f"  ok   seattle rooms                 Nectar/Hidden Hall {len(nc)}, El Corazon/Funhouse {len(ec)}, Neumos {len(nm)}")
 
+
+def seattle_rooms2_check():
+    """Kremwerk (Squarespace events, the shared reader) and Little Red Hen (hand-made month table: bands before
+    "$N cover", the bluegrass jam, showcase and open-mic jam kept; karaoke, DJ, line dance, game parties out)."""
+    import datetime as _dt
+    sys.path.insert(0, HERE)
+    import city_seattle as cs
+    T = _dt.date(2026, 12, 14)
+    kw = sv._sqs_json_rows(open(os.path.join(FIX, "seattle-kremwerk-sq.json")).read(), T, "Kremwerk", "https://www.kremwerk.com")
+    lr = cs.parse_littleredhen(open(os.path.join(FIX, "seattle-littleredhen-cal.html")).read(), T)
+    t = " | ".join(r["title"] for r in lr)
+    ok = (len(kw) == 17 and len(lr) == 11 and "Owen Evans" in t and "Buckaroosters (Buck Owens Holiday Tribute)" in t
+          and "Santa Poco" in t and not _re_any(t, r"(?i)karaoke|line dance|seahawks|DJ "))
+    if not ok:
+        print(f"  FAIL seattle rooms 2               kremwerk {len(kw)}; little red hen {len(lr)}: {t[:300]}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   seattle rooms 2               Kremwerk {len(kw)}, Little Red Hen {len(lr)} (bands, jams, showcase; no karaoke/DJ/line dance)")
+
+
+def _re_any(t, pat):
+    return re.search(pat, t) is not None
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -2040,3 +2063,4 @@ if __name__ == "__main__":
     seattle_city_check()
     seattle_townhall_check()
     seattle_rooms_check()
+    seattle_rooms2_check()
