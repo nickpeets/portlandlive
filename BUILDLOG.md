@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### eaaf1f39 — App: no flash of the feed between tabs
+
+**2026-12-14.** Nick: "when switching through the tabs, it sputters and briefly goes to that other screen with the gold bar." Cause: the tab handlers close the deck and send the site home before drawing the target (Following, You, a show page), so the plain feed with its Miracle banner showed for a few frames. App only: a tab tap veils the list area; any render that lands on the plain feed with the deck closed keeps it veiled (the guard then opens the deck); the target's own render (deck shown, Following, You/profile, Messages, show page, band page, search) lifts it in the same task. 2.5 s safety lift. Measured with an in-page frame sampler (elementFromPoint on the banner / day headers every animation frame) over 15 transitions — swipe↔following↔you↔messages, show page in and out, back, logo: 19 feed frames before, 0 after, no transition left veiled. Website screenshot-diffed: unchanged.
+
 ### 7747b51b — Seattle: second capture pass for the venue readers
 
 **2026-12-14.** The first probe run (1b931a14) found each room's platform: AXS (Showbox, Neumos, Barboza — no AEG blob), TicketWeb (Chop Suey, Clock-Out, Tractor), Tixr (Nectar, High Dive, Hidden Hall, Q), Squarespace (Crocodile, Kremwerk), Tribe (Town Hall), Wix (Sea Monster), Eventbrite (Substation, Fremont Abbey). Ticketmaster: 477 / 498 / 555 events at 15 / 25 / 35 mi (the extra at 35 is mostly Tacoma and Everett), so 25 stays. This adds the structured feeds behind those pages to the probe's capture list (WordPress REST indexes, Tribe and Squarespace JSON, Tixr group pages, calendar pages, second tries for the four that failed), so the readers can be written against real copies. Pushing this file starts the Seattle workflow, which saves them to seattle/captures/.
