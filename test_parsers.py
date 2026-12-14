@@ -160,6 +160,50 @@ NEGATIVE = [
 ]
 
 
+
+def tribe_pages_check():
+    # Dec 14 2026 Monday spot audit: Aurora Vineyards' Tribe API caps
+    # per_page at 50 and said total 167 / 4 pages, but _tribe_rows read
+    # page 1 only (feed stopped Mar 18). Page 1 is the runner's capture;
+    # pages 2 and 3 are built from its own events in the exact markup.
+    import copy
+    p1 = load("aurora-tribe-p1-dec14.json")
+    d1 = json.loads(p1)
+    live = [e for e in d1["events"] if "LIVE at Aurora" in e["title"]][:3]
+    p2e = []
+    for i, e in enumerate(live):
+        e = copy.deepcopy(e)
+        e["start_date"] = "2027-04-%02d 17:00:00" % (2 + i)
+        e["url"] = e["url"].rstrip("/") + "-apr%d/" % i
+        p2e.append(e)
+    p3e = copy.deepcopy(live[:1])
+    p3e[0]["start_date"] = "2027-08-01 17:00:00"
+    p2 = json.dumps({"events": p2e, "next_rest_url": "https://avwine.com/wp-json/tribe/events/v1/events/?page=3"})
+    p3 = json.dumps({"events": p3e, "next_rest_url": "https://avwine.com/wp-json/tribe/events/v1/events/?page=4"})
+    asked = []
+    def _f(u, *a, **k):
+        asked.append(u)
+        return p2 if "page=2" in u else p3
+    today = datetime.date(2026, 12, 14)
+    _of = sv.fetch
+    try:
+        base = sv.parse_aurora(p1, today)          # network stubbed -> page 1 only
+        sv.fetch = _f
+        rows = sv.parse_aurora(p1, today)
+    finally:
+        sv.fetch = _of
+    apr = sorted(r["date"] for r in rows if r["date"].startswith("2027-04"))
+    ok = (len(base) == 33 and max(r["date"] for r in base) == "2027-03-18"
+          and len(rows) == 36 and apr == ["2027-04-02", "2027-04-03", "2027-04-04"]
+          and not any(r["date"] >= "2027-08" for r in rows)
+          and len(asked) == 2 and "page=2" in asked[0] and "page=3" in asked[1]
+          and all(r["imageUrl"] and r["time"] for r in rows if r["date"].startswith("2027-04")))
+    if not ok:
+        print(f"  FAIL tribe pages                  base={len(base)} rows={len(rows)} apr={apr} asked={asked}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   tribe pages                   Aurora page 1 (33 to Mar 18) + next_rest_url pages to the horizon; stops past it")
+
 def main():
     fails = 0
     print(f"parser regression -- {len(CASES)} cases, today pinned to {TODAY}\n")
@@ -1912,3 +1956,4 @@ if __name__ == "__main__":
     abbey_pages_check()
     strum_tls_check()
     strum_snapshot_check()
+    tribe_pages_check()

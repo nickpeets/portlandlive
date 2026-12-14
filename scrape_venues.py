@@ -5963,18 +5963,56 @@ def _batch_row(venue, date, tm, title, url, img="", age="", comedy=False, price=
     return row
 
 
+# Dec 14 2026 (Monday spot audit): Aurora Vineyards' API said total 167,
+# total_pages 4 -- the site caps per_page at 50 whatever we ask -- and the
+# reader only ever read page 1, so the feed stopped at Mar 18 while the
+# 180-day window runs to June (the Polaris pattern). Follow next_rest_url
+# until a page starts past the horizon (cap 8 more pages). A page that
+# fails to load ends the walk and keeps what we have; a bot challenge on a
+# later page gets one try through the TLS handshake.
+TRIBE_MAX_EXTRA_PAGES = 8
+
+
+def _tribe_more_pages(data, horizon, venue=""):
+    extra = []
+    nxt = data.get("next_rest_url")
+    for _ in range(TRIBE_MAX_EXTRA_PAGES):
+        if not nxt:
+            break
+        try:
+            try:
+                body = fetch(nxt)
+            except ChallengeError:
+                body = fetch_tls(nxt)
+            more = json.loads(body)
+        except Exception as e:
+            print(f"  note: {venue}: Tribe page walk stopped ({type(e).__name__})")
+            break
+        evs = [e for e in (more.get("events") or []) if isinstance(e, dict)]
+        if not evs:
+            break
+        extra += evs
+        if (evs[0].get("start_date") or "")[:10] > horizon.isoformat():
+            break
+        nxt = more.get("next_rest_url")
+    return extra
+
+
 def _tribe_rows(text, today, venue, fallback_url, keep=None, skip=None,
                 strip=None, comedy=None, horizon_days=HORIZON_DAYS):
-    """The Events Calendar REST API (/wp-json/tribe/events/v1/events), one
-    page. keep/skip/strip/comedy are regexes on the title. Times are the
-    site's own local wall-clock, so no timezone math."""
+    """The Events Calendar REST API (/wp-json/tribe/events/v1/events), page 1
+    plus the pages after it (see _tribe_more_pages). keep/skip/strip/comedy
+    are regexes on the title. Times are the site's own local wall-clock, so
+    no timezone math."""
     out, seen = [], set()
     try:
         data = json.loads(text)
     except Exception:
         return out
     horizon = today + datetime.timedelta(days=horizon_days)
-    for e in data.get("events") or []:
+    events = list(data.get("events") or [])
+    events += _tribe_more_pages(data, horizon, venue)
+    for e in events:
         title = _unhtml(e.get("title"))
         if not title or (skip and skip.search(title)) or (keep and not keep.search(title)):
             continue
