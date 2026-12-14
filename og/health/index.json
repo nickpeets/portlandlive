@@ -1,6 +1,12 @@
 {
- "captured": "2026-12-14T14:23Z",
+ "captured": "2026-12-14T17:48Z",
  "sources": [
+  {
+   "source": "Realm (realmpdx.com)",
+   "note": "chrome: ChallengeError 202 \u00b7 safari: ChallengeError 202 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 202 \u00b7 safari retry: ChallengeError 202",
+   "file": "realm-realmpdx-com.html",
+   "bytes": 176
+  },
   {
    "source": "Alberta Abbey (page 2)",
    "note": "7 card(s), 5 in window, 0 new",
@@ -8,8 +14,18 @@
    "bytes": 184592
   },
   {
+   "source": "The Siren Theater (sirentheater.com)",
+   "note": "ChallengeError: challenge status 429 from https://www.sirentheater.com/sirentheatershows.html",
+   "file": ""
+  },
+  {
+   "source": "The Blue Diamond (bluediamondpdx.net)",
+   "note": "chrome: Timeout \u00b7 safari: Timeout \u00b7 browser: TimeoutError \u00b7 chrome retry: Timeout \u00b7 safari retry: Timeout",
+   "file": ""
+  },
+  {
    "source": "Aurora Vineyards (coverage)",
-   "note": "coverage: audit -- 33 rows, furthest 2027-03-18; source Aurora Vineyards (avwine.com)",
+   "note": "coverage: audit -- 55 rows, furthest 2027-06-12; source Aurora Vineyards (avwine.com)",
    "file": "aurora-vineyards-coverage.html",
    "bytes": 180289
   },
@@ -23,13 +39,13 @@
    "source": "The Reser (event page)",
    "note": "65 event links, 30 dated in window; an undated one",
    "file": "the-reser-event-page.html",
-   "bytes": 82694
+   "bytes": 82695
   },
   {
    "source": "The Reser (tickets page)",
    "note": "secure.thereser.org page of an undated event, also undated",
    "file": "the-reser-tickets-page.html",
-   "bytes": 99365
+   "bytes": 99366
   },
   {
    "source": "Arbor Beer Lodge (coverage)",
@@ -47,7 +63,7 @@
    "source": "Tomorrow's Verse schedule",
    "note": "side page while the Wix reader has 13 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1296103
+   "bytes": 1294849
   },
   {
    "source": "Tomorrow's Verse live-music",
@@ -66,6 +82,11 @@
    "note": "coverage: audit -- 61 rows, furthest 2027-06-10; source Portland5 (Keller/Schnitzer/Newmark/etc)",
    "file": "arlene-schnitzer-concert-hall-coverage.html",
    "bytes": 140302
+  },
+  {
+   "source": "Spare Room (spareroomrestaurantandlounge.com)",
+   "note": "ChallengeError: challenge signature 'One moment' from https://www.spareroomrestaurantandlounge.com/dec2026.htm",
+   "file": ""
   }
  ]
 }
