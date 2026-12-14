@@ -193,9 +193,139 @@ def parse_townhall(text, today):
     return _sv._tribe_rows(_json.dumps(data), today, "Town Hall Seattle", "https://townhallseattle.org/events/")
 
 
+def _sv():
+    import scrape_venues
+    return scrape_venues
+
+
+def _clock(t):
+    """'7:30pm' / '8 PM' / '20:00' -> '7:30 PM' (or '')."""
+    m = _re.search(r"(?i)\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b", t or "")
+    if m:
+        return f"{int(m.group(1)) % 12 or 12}:{m.group(2) or '00'} {m.group(3).upper()}M"
+    m = _re.search(r"\b(\d{1,2}):(\d{2})\b", t or "")
+    if m:
+        h = int(m.group(1)); return f"{h % 12 or 12}:{m.group(2)} {'AM' if h < 12 else 'PM'}"
+    return ""
+
+
+def _row(venue, date, tm, title, url, img="", age="", price="", tix=""):
+    r = _sv()._batch_row(venue, date, tm, title, url, img, age)
+    if price: r["price"] = price
+    if tix and tix.startswith("http"): r["ticketUrl"] = tix
+    return r
+
+
+# ---- Nectar Lounge + Hidden Hall (one owner; Tixr). nectarlounge.com/events/calendar/ carries every event of
+# both rooms as JSON-LD Events (103 on Dec 14 2026). startDate is UTC and is the DOORS time; the show time is
+# in the description ("6pm show"), so that wins when it's there (the Oct 21 2026 educated-guess rule).
+def parse_nectar(text, today):
+    import json as _json, html as _h, datetime as _dt
+    from zoneinfo import ZoneInfo
+    out, seen = [], set()
+    horizon = today + _dt.timedelta(days=_sv().HORIZON_DAYS)
+    for blk in _re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', text or "", _re.S):
+        try:
+            data = _json.loads(blk)
+        except Exception:
+            continue
+        for e in (data if isinstance(data, list) else [data]):
+            if not isinstance(e, dict) or e.get("@type") not in ("Event", "MusicEvent"):
+                continue
+            room = ((e.get("location") or {}).get("name") or "").strip()
+            if room not in ("Nectar Lounge", "Hidden Hall", "High Dive"):
+                continue
+            try:
+                dt = _dt.datetime.fromisoformat(e.get("startDate")).astimezone(ZoneInfo("America/Los_Angeles"))
+            except Exception:
+                continue
+            if not (today <= dt.date() <= horizon):
+                continue
+            title = _h.unescape(_h.unescape(e.get("name") or "")).replace("\\'", "'").strip()
+            desc = _h.unescape(_re.sub(r"<[^>]+>", " ", _h.unescape(e.get("description") or ""))).replace("\\'", "'")
+            m = _re.search(r"(?i)(\d{1,2}(?::\d{2})?\s*[ap]\.?m)\.?\s*(?:show|music|jam|start)", desc)
+            tm = _clock(m.group(1)) if m else _clock(dt.strftime("%H:%M"))
+            key = (dt.date().isoformat(), room, title.lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            price = (e.get("offers") or {}).get("price")
+            pr = ("$%d" % round(float(price))) if price not in (None, "", 0, "0") else ("Free" if _re.search(r"(?i)\bno cover\b", desc) else "")
+            out.append(_row(room, dt.date().isoformat(), tm, title, VENUES.get(room, ("", "", "https://www.nectarlounge.com/"))[2],
+                            e.get("image") or "", _sv()._norm_age(desc[:600]), pr, (e.get("offers") or {}).get("url") or e.get("url") or ""))
+    return out
+
+
+# ---- El Corazon + The Funhouse (one Webflow site): /calendar lists every show with headliners, supports,
+# date, doors and show time, room and poster.
+def parse_elcorazon(text, today):
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out = []
+    horizon = today + _dt.timedelta(days=_sv().HORIZON_DAYS)
+    soup = BeautifulSoup(text or "", "html.parser")
+    def f(card, cls):
+        x = card.select_one("." + cls)
+        return x.get_text(" ", strip=True) if x and not x.select_one(".w-dyn-bind-empty") else ""
+    for card in soup.select(".event-div-cal"):
+        title = f(card, "title")
+        try:
+            d = _dt.datetime.strptime(f(card, "start-date"), "%B %d, %Y").date()
+        except Exception:
+            continue
+        if not title or not (today <= d <= horizon):
+            continue
+        room = "The Funhouse" if "funhouse" in f(card, "venue").lower() else "El Corazon"
+        sup = f(card, "calendar-supports")
+        if sup and sup.lower() not in title.lower():
+            title = f"{title} (w/ {sup})"
+        a = card.select_one("a[href^='/shows/']")
+        img = card.select_one(".event-image img")
+        out.append(_row(room, d.isoformat(), _clock(f(card, "show-time-cal") or f(card, "doors-cal")), title,
+                        "https://www.elcorazonseattle.com" + (a["href"] if a else "/calendar"), img["src"] if img else ""))
+    return out
+
+
+# ---- Neumos (AXS; the room's own /events list, first page of the venue's list).
+def parse_neumos(text, today):
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out = []
+    soup = BeautifulSoup(text or "", "html.parser")
+    for it in soup.select(".eventItem"):
+        a = it.select_one("h3.title a")
+        dd = it.select_one(".date[aria-label]")
+        if not a or not dd:
+            continue
+        try:
+            d = _dt.datetime.strptime(dd["aria-label"].strip(), "%B %d %Y").date()
+        except Exception:
+            continue
+        if d < today:
+            continue
+        title = a.get_text(" ", strip=True)
+        tag = it.select_one("h4.tagline")
+        if tag and tag.get_text(strip=True):
+            title = f"{title} (w/ {_re.sub(r'(?i)^(w/|with)\s+', '', tag.get_text(' ', strip=True))})"
+        t = it.select_one(".meta .time")
+        tm = _clock(t.get_text(" ", strip=True) if t else "")
+        img = it.select_one(".thumb img")
+        tix = it.select_one("a.tickets")
+        age = it.select_one(".meta .age")
+        out.append(_row("Neumos", d.isoformat(), tm, title, a["href"], img["src"] if img else "",
+                        _sv()._norm_age(age.get_text(" ", strip=True)) if age else "", "", tix["href"] if tix else ""))
+    return out
+
+
 SOURCES = [
     {"name": "Town Hall Seattle (Tribe REST)", "parser": parse_townhall,
      "urls": ["https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=100"]},
+    {"name": "Nectar Lounge + Hidden Hall (calendar JSON-LD)", "parser": parse_nectar,
+     "urls": ["https://www.nectarlounge.com/events/calendar/"]},
+    {"name": "El Corazon + The Funhouse (calendar)", "parser": parse_elcorazon,
+     "urls": ["https://www.elcorazonseattle.com/calendar"]},
+    {"name": "Neumos (events)", "parser": parse_neumos,
+     "urls": ["https://www.neumos.com/events"]},
 ]
 
 # Pages the Actions runner saves to seattle/captures/ (the sandbox can't reach
@@ -262,6 +392,7 @@ CAPTURE = [
     ("chopsuey-cal", "https://chopsuey.com/calendar"),
     # The four that failed the first pass (timeout / certificate / 404), by another door.
     ("sunset-2", "https://www.sunsettavern.com/"),
+    ("sunset-shows", "https://sunsettavern.com/shows/"),   # the room's own Shows page (the home page has no event data)
     ("littleredhen-2", "http://www.littleredhen.com/"),
     ("comedyunderground-2", "http://www.comedyunderground.com/"),
     ("washingtonhall-2", "https://washingtonhall.org/"),

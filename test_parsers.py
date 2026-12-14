@@ -1981,6 +1981,28 @@ def seattle_townhall_check():
         sys.exit(1)
     print(f"  ok   seattle townhall              {len(rows)} music nights of 49 events (talks and civics out)")
 
+
+def seattle_rooms_check():
+    """Seattle venue readers against their Dec 14 2026 captures: Nectar + Hidden Hall (JSON-LD; show time from
+    the description, not the UTC doors), El Corazon + Funhouse (Webflow list), Neumos (AXS-skinned list)."""
+    import datetime as _dt
+    sys.path.insert(0, HERE)
+    import city_seattle as cs
+    T = _dt.date(2026, 12, 14)
+    rd = lambda f: open(os.path.join(FIX, f)).read()
+    nc = cs.parse_nectar(rd("seattle-nectar-cal.html"), T)
+    ec = cs.parse_elcorazon(rd("seattle-elcorazon-cal.html"), T)
+    nm = cs.parse_neumos(rd("seattle-neumos-events.html"), T)
+    gl = [r for r in nc if r["title"].startswith("ROBERT GLASPER")]
+    ok = (len(nc) >= 95 and {r["venue"] for r in nc} == {"Nectar Lounge", "Hidden Hall"} and gl and gl[0]["time"] == "6:00 PM"
+          and len(ec) >= 50 and {r["venue"] for r in ec} == {"El Corazon", "The Funhouse"}
+          and len(nm) == 12 and not any("w/ with" in r["title"] for r in nm) and all(r["date"] >= "2026-12-14" for r in nc + ec + nm))
+    if not ok:
+        print(f"  FAIL seattle rooms                 nectar {len(nc)} glasper {gl[:1]}; elcorazon {len(ec)}; neumos {len(nm)}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   seattle rooms                 Nectar/Hidden Hall {len(nc)}, El Corazon/Funhouse {len(ec)}, Neumos {len(nm)}")
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -2017,3 +2039,4 @@ if __name__ == "__main__":
     tribe_pages_check()
     seattle_city_check()
     seattle_townhall_check()
+    seattle_rooms_check()

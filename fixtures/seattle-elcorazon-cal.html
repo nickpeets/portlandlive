@@ -1,0 +1,499 @@
+<!DOCTYPE html><!-- This site was created in Webflow. https://webflow.com --><!-- Last Published: Sat Dec 05 2026 02:29:34 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="www.elcorazonseattle.com" data-wf-page="68b9a11df6bf88cb26318d8c" data-wf-site="68b9a11df6bf88cb26318dae" lang="en"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>Calendar | El Corazon</title><meta content="Calendar | El Corazon" property="og:title"/><meta content="Calendar | El Corazon" name="twitter:title"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Webflow" name="generator"/><link href="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/css/elcorazonseattle.webflow.shared.a0683f4a3.css" rel="stylesheet" type="text/css" integrity="sha384-oGg/SjZFVh2VpaRJo9f/RFgcVa83aux2pxQpeSAopoiqoq5NJd1lMYV3PNBzerEK" crossorigin="anonymous"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/><script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script><script type="text/javascript">WebFont.load({  google: {    families: ["Open Sans:300,300italic,400,400italic,600,600italic,700,700italic,800,800italic","Droid Sans:400,700","Unlock:300,400,500,600,700"]  }});</script><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e78_og-logo%2032.png" rel="shortcut icon" type="image/x-icon"/><link href="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e79_og-logo%20256.png" rel="apple-touch-icon"/><script src="https://www.google.com/recaptcha/api.js" type="text/javascript"></script><style>
+  .skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  background: #000;
+  color: #fff;
+  padding: 8px 12px;
+  z-index: 1000;
+}
+  .random-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* behind everything */
+    background-size: cover;
+    background-position: center;
+  }
+</style>
+
+<script src="https://app.opendate.io/packs/od_tag.js"></script>
+<script async src="https://js.onanthem.com/v1/anthem-checkout.js"
+  data-widget-id="Ee-W3NhhLLjc"
+  data-publishable-key="pk_live_3Kh16UpO54Ujvj4UQPSWVP-g">
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/1.6.4/fullcalendar.css" type="text/css">
+<script defer type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/1.6.4/fullcalendar.min.js"></script>
+
+<style>
+
+/* removed: .fc-week .fc-day min-height */
+
+.fc-event-title {
+    font-weight: bold !important;
+}
+
+
+
+.fc-event .venue {
+    font-size: 0.95em;
+    color: #555;
+    margin-top: 2px;
+}
+
+
+.fc-day {
+  border: 1px solid var(--base-light) !important;
+}
+
+
+
+.fc-day-number {
+color:var(--base-light)!important;
+}
+
+.fc-widget-content {
+padding:7px!important;
+border:1px solid #CCC!important;
+}
+
+.fc-event  {
+background-color:#FFFFFF!important;
+border-color:#FFFFFF!important;
+color:#000!important;
+margin-top:10px!important;
+float: none !important;
+  clear: both !important;
+}
+.fc-event.blue  {
+background-color:#4835d9!important;
+border-color:#4835d9!important;
+color:#fff!important;
+}
+.fc-event.multiday  {
+background-color:#FFFFFF!important;
+border-color:#FFFFFF!important;
+color:#000!important;
+}
+.fc-state-highlight {
+background-color:#000!important;
+border-color:#000!important;
+border:1px solid #222!important;
+color:#FFF!important;
+}
+.fc-widget-header {
+background-color:#000!important;
+border-color:#000!important;
+color:#000!important;
+}
+.fc-cell-overlay {
+background-color:#FFFFFF!important;
+border-color:#FFFFFF!important;
+color:#000!important;
+opacity:0.1!important;
+}
+.fc-state-default {
+padding:2px 16px 2px 16px!important;
+color:#000!important;
+border:1px solid #000!important;
+height: auto!important;
+background: #FFF!important;
+border-radius:none!important;
+}
+.fc-state-default.fc-corner-right {
+border-top-right-radius: 8px!important;
+border-bottom-right-radius: 8px!important;
+}
+.fc-state-default.fc-corner-left {
+border-top-left-radius: 8px!important;
+border-bottom-left-radius: 8px!important;
+}
+.fc-state-hover {
+background-color:#FFF!important;
+border-color:#FFF!important;
+color:#000!important;
+}
+.fc-state-active {
+background-color:#FFF!important;
+border-color:#FFF!important;
+color:#000!important;
+}
+.fc-state-down {
+background-color:rgba(0,0,0,0.45)!important;
+border-color:rgba(255,255,255,0.30)!important;
+color:#000!important;
+}
+.fc-state-disabled {
+border-color:#fff!important;
+color:#000!important;
+opacity:0.2!important;
+}
+.fc-other-month {
+background-color:rgba(0,0,0,0.05)!important;
+opacity:0.5!important;
+}
+.fc-header-title h2 {
+font-weight: 700;
+text-transform: uppercase;
+}
+.ec-col-list-wrap {display:none!important;}
+
+@media all and (max-width: 581px){
+/* responsive update 28-02-22 */
+.fc-header tr {
+display: -webkit-flex;
+display: -ms-flexbox;
+display: flex; 
+-webkit-flex-direction: row;
+-ms-flex-direction: row;
+flex-direction: row;
+-webkit-align-items: stretch;
+-ms-flex-align: stretch;
+align-items: stretch;
+-webkit-justify-content: space-between;
+-ms-flex-pack: justify;
+justify-content: space-between;
+-webkit-flex-flow:row wrap;
+-ms-flex-flow:row wrap;
+flex-flow:row wrap;
+}
+
+.fc-header tr td {
+width: 50%;
+order: 2;
+-webkit-order:2;
+}
+
+.fc-header tr td.fc-header-center {
+width: 100%;
+order: 1;
+-webkit-order:1;
+}
+
+
+
+</style>
+</head><body class="body home"><div class="code-embed-6 link-to-skip w-embed"><a href="#main-content" class="skip-link">Skip to main content</a></div><div class="flex-container"><div class="mobile-menu"><div class="w-embed w-script"><div class="mobile-menu">
+  <div class="menu-toggle">
+    <span class="menu-text">MENU</span>
+    <span class="menu-icon">&#9776;</span>
+  </div>
+  <nav class="menu-content">
+    <ul>
+      <li class="menu-group">
+        <a href="/venues-general-info" class="menu-heading">VENUES & GENERAL INFO</a>
+        <ul class="submenu">
+          <li><a href="/venues-general-info-faq">FAQ</a></li>
+          <li><a href="/venues-general-info-news">NEWS</a></li>
+          <li><a href="/venues-general-info-history">HISTORY</a></li>
+          <li><a href="/venues-general-info-contact">CONTACT</a></li>
+          <li><a href="/venues-general-info-directions">DIRECTIONS</a></li>
+          <li><a href="/venues-general-info-hotels">HOTELS</a></li>
+        </ul>
+      </li>
+      <li class="menu-heading"><a href="/ticketing">TICKETING</a></li>
+      <li class="menu-heading"><a href="/vip-program">VIP PROGRAM</a></li>
+      <li class="menu-heading"><a href="/gift-cards">GIFT CARDS</a></li>
+      <li class="menu-heading"><a href="/gallery">GALLERY</a></li>
+      <li class="menu-heading"><a href="/media">MEDIA</a></li>
+      <li class="menu-group">
+        <a href="/booking-specs" class="menu-heading">BOOKING & SPECS</a>
+        <ul class="submenu">
+          <li><a href="/booking-specs-el-corazon-specs">EL CORAZON SPECS</a></li>
+          <li><a href="/booking-specs-funhouse-specs">FUNHOUSE SPECS</a></li>
+        </ul>
+      </li>
+      <li class="menu-heading"><a href="https://pork-chop-screen-printing.printavo.com/merch/el-corazon/" target="_blank">MERCH</a></li>
+    </ul>
+  </nav>
+</div>
+
+<style>
+.mobile-menu {
+  position: relative;
+  font-family: Arial, sans-serif;
+  text-align: right;
+  z-index: 1000;
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;   /* vertical alignment */
+  justify-content: flex-end; /* align to right */
+  gap: 6px;              /* spacing between text and icon */
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: white;
+}
+
+.menu-text {
+  margin-top: 5px; /* tweak spacing if needed */
+}
+
+.menu-icon {
+  font-size: 1.4rem;     /* make the bars slightly larger */
+  line-height: 1;
+}
+
+.menu-content {
+  display: none;
+  position: absolute;
+  top: 100%; /* directly below the toggle */
+  right: 0;
+  width: 250px;
+  background: black;
+  color: white;
+  text-align: center;
+  border: 1px solid red;
+  z-index: 2000;
+}
+
+.menu-content ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-content li {
+  border-top: 1px solid red;
+  padding: 10px 0;
+}
+
+.menu-content a.active {
+  background: #c00;   /* red background */
+  color: white;
+  display: block;     /* full clickable width */
+}
+
+.menu-heading {
+  font-weight: bold;
+  text-transform: uppercase;
+  display: block;
+}
+
+.submenu li {
+  border: none;
+  font-weight: normal;
+  text-transform: none;
+  font-size: 0.9rem;
+}
+
+.submenu a, .menu-content a {
+  color: white;
+  text-decoration: none;
+}
+
+.submenu a:hover, .menu-content a:hover {
+  text-decoration: underline;
+}
+</style>
+
+<script>
+document.querySelector('.menu-toggle').addEventListener('click', function() {
+  const menu = document.querySelector('.menu-content');
+  menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const links = document.querySelectorAll(".menu-content a");
+  const currentUrl = window.location.pathname;
+
+  links.forEach(link => {
+    const href = link.getAttribute("href");
+
+    // Match exact page or when URL starts with submenu path
+    if (href === currentUrl || currentUrl.startsWith(href)) {
+      link.classList.add("active");
+
+      // Highlight parent heading if submenu item is active
+      const parentGroup = link.closest(".menu-group")?.querySelector(".menu-heading");
+      if (parentGroup) {
+        parentGroup.classList.add("active");
+      }
+    }
+  });
+});
+</script></div></div><div class="main-content"><div class="div-block-11"><div class="div-block-12"><div class="logo-holder"><a href="/" class="logo-links w-inline-block"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e9c_logos_new.avif" loading="lazy" id="image-45" alt="" class="image-45"/></a></div></div><div class="notification-bar-collection w-dyn-list"><div class="empty-state-7 w-dyn-empty"><div>No items found.</div></div></div><div data-w-id="8c62ee4b-a072-af11-f0ba-b8b0207dd764" data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="uui-navbar07_component w-nav"><div class="uui-navbar07_social"><div class="collection-list-wrapper-7 w-dyn-list"><div role="list" class="w-dyn-items"><div role="listitem" class="collection-item-5-copy w-dyn-item"><a href="https://www.facebook.com/ElCoSeattle/" target="_blank" class="uui-footer02_social-link w-inline-block"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 17.9895 4.3882 22.954 10.125 23.8542V15.4688H7.07812V12H10.125V9.35625C10.125 6.34875 11.9166 4.6875 14.6576 4.6875C15.9701 4.6875 17.3438 4.92188 17.3438 4.92188V7.875H15.8306C14.34 7.875 13.875 8.80008 13.875 9.75V12H17.2031L16.6711 15.4688H13.875V23.8542C19.6118 22.954 24 17.9895 24 12Z" fill="currentColor"/>
+</svg></div></a><a href="https://x.com/ElCorazonSEA" target="_blank" class="uui-footer02_social-link w-inline-block"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3263 1.90393H21.6998L14.3297 10.3274L23 21.7899H16.2112L10.894 14.838L4.80995 21.7899H1.43443L9.31743 12.78L1 1.90393H7.96111L12.7674 8.25826L18.3263 1.90393ZM17.1423 19.7707H19.0116L6.94539 3.81706H4.93946L17.1423 19.7707Z" fill="currentColor"/>
+</svg></div></a><a href="https://www.instagram.com/elcorazonseattle/?hl=en" target="_blank" class="uui-footer02_social-link w-inline-block"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2.16094C15.2063 2.16094 15.5859 2.175 16.8469 2.23125C18.0188 2.28281 18.6516 2.47969 19.0734 2.64375C19.6313 2.85938 20.0344 3.12188 20.4516 3.53906C20.8734 3.96094 21.1313 4.35938 21.3469 4.91719C21.5109 5.33906 21.7078 5.97656 21.7594 7.14375C21.8156 8.40937 21.8297 8.78906 21.8297 11.9906C21.8297 15.1969 21.8156 15.5766 21.7594 16.8375C21.7078 18.0094 21.5109 18.6422 21.3469 19.0641C21.1313 19.6219 20.8688 20.025 20.4516 20.4422C20.0297 20.8641 19.6313 21.1219 19.0734 21.3375C18.6516 21.5016 18.0141 21.6984 16.8469 21.75C15.5813 21.8063 15.2016 21.8203 12 21.8203C8.79375 21.8203 8.41406 21.8063 7.15313 21.75C5.98125 21.6984 5.34844 21.5016 4.92656 21.3375C4.36875 21.1219 3.96563 20.8594 3.54844 20.4422C3.12656 20.0203 2.86875 19.6219 2.65313 19.0641C2.48906 18.6422 2.29219 18.0047 2.24063 16.8375C2.18438 15.5719 2.17031 15.1922 2.17031 11.9906C2.17031 8.78438 2.18438 8.40469 2.24063 7.14375C2.29219 5.97187 2.48906 5.33906 2.65313 4.91719C2.86875 4.35938 3.13125 3.95625 3.54844 3.53906C3.97031 3.11719 4.36875 2.85938 4.92656 2.64375C5.34844 2.47969 5.98594 2.28281 7.15313 2.23125C8.41406 2.175 8.79375 2.16094 12 2.16094ZM12 0C8.74219 0 8.33438 0.0140625 7.05469 0.0703125C5.77969 0.126563 4.90313 0.332812 4.14375 0.628125C3.35156 0.9375 2.68125 1.34531 2.01563 2.01562C1.34531 2.68125 0.9375 3.35156 0.628125 4.13906C0.332812 4.90313 0.126563 5.775 0.0703125 7.05C0.0140625 8.33437 0 8.74219 0 12C0 15.2578 0.0140625 15.6656 0.0703125 16.9453C0.126563 18.2203 0.332812 19.0969 0.628125 19.8563C0.9375 20.6484 1.34531 21.3188 2.01563 21.9844C2.68125 22.65 3.35156 23.0625 4.13906 23.3672C4.90313 23.6625 5.775 23.8687 7.05 23.925C8.32969 23.9812 8.7375 23.9953 11.9953 23.9953C15.2531 23.9953 15.6609 23.9812 16.9406 23.925C18.2156 23.8687 19.0922 23.6625 19.8516 23.3672C20.6391 23.0625 21.3094 22.65 21.975 21.9844C22.6406 21.3188 23.0531 20.6484 23.3578 19.8609C23.6531 19.0969 23.8594 18.225 23.9156 16.95C23.9719 15.6703 23.9859 15.2625 23.9859 12.0047C23.9859 8.74688 23.9719 8.33906 23.9156 7.05938C23.8594 5.78438 23.6531 4.90781 23.3578 4.14844C23.0625 3.35156 22.6547 2.68125 21.9844 2.01562C21.3188 1.35 20.6484 0.9375 19.8609 0.632812C19.0969 0.3375 18.225 0.13125 16.95 0.075C15.6656 0.0140625 15.2578 0 12 0Z" fill="currentColor"/>
+<path d="M12 5.83594C8.59688 5.83594 5.83594 8.59688 5.83594 12C5.83594 15.4031 8.59688 18.1641 12 18.1641C15.4031 18.1641 18.1641 15.4031 18.1641 12C18.1641 8.59688 15.4031 5.83594 12 5.83594ZM12 15.9984C9.79219 15.9984 8.00156 14.2078 8.00156 12C8.00156 9.79219 9.79219 8.00156 12 8.00156C14.2078 8.00156 15.9984 9.79219 15.9984 12C15.9984 14.2078 14.2078 15.9984 12 15.9984Z" fill="currentColor"/>
+<path d="M19.8469 5.59214C19.8469 6.38902 19.2 7.0312 18.4078 7.0312C17.6109 7.0312 16.9688 6.38433 16.9688 5.59214C16.9688 4.79526 17.6156 4.15308 18.4078 4.15308C19.2 4.15308 19.8469 4.79995 19.8469 5.59214Z" fill="currentColor"/>
+</svg></div></a><a href="#" class="uui-footer02_social-link w-inline-block w-condition-invisible"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9633 0C5.35629 0 0 5.35614 0 11.9631C0 18.5704 5.35629 23.9261 11.9633 23.9261C18.571 23.9261 23.9267 18.5704 23.9267 11.9631C23.9267 5.35657 18.571 0.000571425 11.9631 0.000571425L11.9633 0ZM17.4496 17.2543C17.2353 17.6057 16.7753 17.7171 16.4239 17.5014C13.615 15.7857 10.079 15.3971 5.91471 16.3486C5.51343 16.44 5.11343 16.1886 5.022 15.7871C4.93014 15.3857 5.18057 14.9857 5.58286 14.8943C10.14 13.8527 14.049 14.3014 17.2024 16.2286C17.5539 16.4443 17.6653 16.9029 17.4496 17.2543ZM18.9139 13.9964C18.6439 14.4357 18.0696 14.5743 17.631 14.3043C14.4153 12.3273 9.51343 11.7549 5.70986 12.9094C5.21657 13.0584 4.69557 12.7804 4.54586 12.288C4.39729 11.7947 4.67543 11.2747 5.16786 11.1247C9.51257 9.80643 14.9139 10.445 18.6067 12.7143C19.0453 12.9843 19.1839 13.5584 18.9139 13.9964ZM19.0396 10.6044C15.1839 8.31429 8.82243 8.10371 5.14114 9.221C4.55 9.40029 3.92486 9.06657 3.74571 8.47543C3.56657 7.884 3.9 7.25929 4.49157 7.07957C8.71743 5.79671 15.7424 6.04457 20.1816 8.67986C20.7144 8.99543 20.8887 9.68214 20.573 10.2131C20.2587 10.7449 19.5701 10.9201 19.0401 10.6044H19.0396Z" fill="currentColor"/>
+</svg></div></a><a href="#" class="uui-footer02_social-link w-inline-block w-condition-invisible"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M23.7609 7.20005C23.7609 7.20005 23.5266 5.54536 22.8047 4.8188C21.8906 3.86255 20.8688 3.85786 20.4 3.80161C17.0438 3.55786 12.0047 3.55786 12.0047 3.55786H11.9953C11.9953 3.55786 6.95625 3.55786 3.6 3.80161C3.13125 3.85786 2.10938 3.86255 1.19531 4.8188C0.473438 5.54536 0.24375 7.20005 0.24375 7.20005C0.24375 7.20005 0 9.14536 0 11.086V12.9047C0 14.8454 0.239062 16.7907 0.239062 16.7907C0.239062 16.7907 0.473437 18.4454 1.19062 19.1719C2.10469 20.1282 3.30469 20.0954 3.83906 20.1985C5.76094 20.3813 12 20.4376 12 20.4376C12 20.4376 17.0438 20.4282 20.4 20.1891C20.8688 20.1329 21.8906 20.1282 22.8047 19.1719C23.5266 18.4454 23.7609 16.7907 23.7609 16.7907C23.7609 16.7907 24 14.8501 24 12.9047V11.086C24 9.14536 23.7609 7.20005 23.7609 7.20005ZM9.52031 15.1126V8.36724L16.0031 11.7516L9.52031 15.1126Z" fill="currentColor"/>
+</svg></div></a><a href="#" class="uui-footer02_social-link w-inline-block w-condition-invisible"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.0725 0H13.0278V16.3478C13.0278 18.2957 11.4722 19.8957 9.53626 19.8957C7.60034 19.8957 6.04469 18.2957 6.04469 16.3478C6.04469 14.4348 7.56577 12.8695 9.43257 12.8V8.69567C5.31872 8.7652 2 12.1391 2 16.3478C2 20.5913 5.38786 24 9.57085 24C13.7538 24 17.1416 20.5565 17.1416 16.3478V7.9652C18.6627 9.07827 20.5295 9.73913 22.5 9.77393V5.66957C19.4579 5.56522 17.0725 3.06087 17.0725 0Z" fill="currentColor"/>
+</svg></div></a></div></div></div><div class="collection-list-wrapper-7 w-dyn-list"><div role="list" class="w-dyn-items"><div role="listitem" class="collection-item-5 w-dyn-item"><a href="https://www.facebook.com/thefunhouseseattle" class="uui-footer02_social-link w-inline-block"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 17.9895 4.3882 22.954 10.125 23.8542V15.4688H7.07812V12H10.125V9.35625C10.125 6.34875 11.9166 4.6875 14.6576 4.6875C15.9701 4.6875 17.3438 4.92188 17.3438 4.92188V7.875H15.8306C14.34 7.875 13.875 8.80008 13.875 9.75V12H17.2031L16.6711 15.4688H13.875V23.8542C19.6118 22.954 24 17.9895 24 12Z" fill="currentColor"/>
+</svg></div></a><a href="https://x.com/FunhouseSeattle" class="uui-footer02_social-link w-inline-block"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3263 1.90393H21.6998L14.3297 10.3274L23 21.7899H16.2112L10.894 14.838L4.80995 21.7899H1.43443L9.31743 12.78L1 1.90393H7.96111L12.7674 8.25826L18.3263 1.90393ZM17.1423 19.7707H19.0116L6.94539 3.81706H4.93946L17.1423 19.7707Z" fill="currentColor"/>
+</svg></div></a><a href="https://www.instagram.com/funhouseseattle/" class="uui-footer02_social-link w-inline-block"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2.16094C15.2063 2.16094 15.5859 2.175 16.8469 2.23125C18.0188 2.28281 18.6516 2.47969 19.0734 2.64375C19.6313 2.85938 20.0344 3.12188 20.4516 3.53906C20.8734 3.96094 21.1313 4.35938 21.3469 4.91719C21.5109 5.33906 21.7078 5.97656 21.7594 7.14375C21.8156 8.40937 21.8297 8.78906 21.8297 11.9906C21.8297 15.1969 21.8156 15.5766 21.7594 16.8375C21.7078 18.0094 21.5109 18.6422 21.3469 19.0641C21.1313 19.6219 20.8688 20.025 20.4516 20.4422C20.0297 20.8641 19.6313 21.1219 19.0734 21.3375C18.6516 21.5016 18.0141 21.6984 16.8469 21.75C15.5813 21.8063 15.2016 21.8203 12 21.8203C8.79375 21.8203 8.41406 21.8063 7.15313 21.75C5.98125 21.6984 5.34844 21.5016 4.92656 21.3375C4.36875 21.1219 3.96563 20.8594 3.54844 20.4422C3.12656 20.0203 2.86875 19.6219 2.65313 19.0641C2.48906 18.6422 2.29219 18.0047 2.24063 16.8375C2.18438 15.5719 2.17031 15.1922 2.17031 11.9906C2.17031 8.78438 2.18438 8.40469 2.24063 7.14375C2.29219 5.97187 2.48906 5.33906 2.65313 4.91719C2.86875 4.35938 3.13125 3.95625 3.54844 3.53906C3.97031 3.11719 4.36875 2.85938 4.92656 2.64375C5.34844 2.47969 5.98594 2.28281 7.15313 2.23125C8.41406 2.175 8.79375 2.16094 12 2.16094ZM12 0C8.74219 0 8.33438 0.0140625 7.05469 0.0703125C5.77969 0.126563 4.90313 0.332812 4.14375 0.628125C3.35156 0.9375 2.68125 1.34531 2.01563 2.01562C1.34531 2.68125 0.9375 3.35156 0.628125 4.13906C0.332812 4.90313 0.126563 5.775 0.0703125 7.05C0.0140625 8.33437 0 8.74219 0 12C0 15.2578 0.0140625 15.6656 0.0703125 16.9453C0.126563 18.2203 0.332812 19.0969 0.628125 19.8563C0.9375 20.6484 1.34531 21.3188 2.01563 21.9844C2.68125 22.65 3.35156 23.0625 4.13906 23.3672C4.90313 23.6625 5.775 23.8687 7.05 23.925C8.32969 23.9812 8.7375 23.9953 11.9953 23.9953C15.2531 23.9953 15.6609 23.9812 16.9406 23.925C18.2156 23.8687 19.0922 23.6625 19.8516 23.3672C20.6391 23.0625 21.3094 22.65 21.975 21.9844C22.6406 21.3188 23.0531 20.6484 23.3578 19.8609C23.6531 19.0969 23.8594 18.225 23.9156 16.95C23.9719 15.6703 23.9859 15.2625 23.9859 12.0047C23.9859 8.74688 23.9719 8.33906 23.9156 7.05938C23.8594 5.78438 23.6531 4.90781 23.3578 4.14844C23.0625 3.35156 22.6547 2.68125 21.9844 2.01562C21.3188 1.35 20.6484 0.9375 19.8609 0.632812C19.0969 0.3375 18.225 0.13125 16.95 0.075C15.6656 0.0140625 15.2578 0 12 0Z" fill="currentColor"/>
+<path d="M12 5.83594C8.59688 5.83594 5.83594 8.59688 5.83594 12C5.83594 15.4031 8.59688 18.1641 12 18.1641C15.4031 18.1641 18.1641 15.4031 18.1641 12C18.1641 8.59688 15.4031 5.83594 12 5.83594ZM12 15.9984C9.79219 15.9984 8.00156 14.2078 8.00156 12C8.00156 9.79219 9.79219 8.00156 12 8.00156C14.2078 8.00156 15.9984 9.79219 15.9984 12C15.9984 14.2078 14.2078 15.9984 12 15.9984Z" fill="currentColor"/>
+<path d="M19.8469 5.59214C19.8469 6.38902 19.2 7.0312 18.4078 7.0312C17.6109 7.0312 16.9688 6.38433 16.9688 5.59214C16.9688 4.79526 17.6156 4.15308 18.4078 4.15308C19.2 4.15308 19.8469 4.79995 19.8469 5.59214Z" fill="currentColor"/>
+</svg></div></a><a href="#" class="uui-footer02_social-link w-inline-block w-condition-invisible"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9633 0C5.35629 0 0 5.35614 0 11.9631C0 18.5704 5.35629 23.9261 11.9633 23.9261C18.571 23.9261 23.9267 18.5704 23.9267 11.9631C23.9267 5.35657 18.571 0.000571425 11.9631 0.000571425L11.9633 0ZM17.4496 17.2543C17.2353 17.6057 16.7753 17.7171 16.4239 17.5014C13.615 15.7857 10.079 15.3971 5.91471 16.3486C5.51343 16.44 5.11343 16.1886 5.022 15.7871C4.93014 15.3857 5.18057 14.9857 5.58286 14.8943C10.14 13.8527 14.049 14.3014 17.2024 16.2286C17.5539 16.4443 17.6653 16.9029 17.4496 17.2543ZM18.9139 13.9964C18.6439 14.4357 18.0696 14.5743 17.631 14.3043C14.4153 12.3273 9.51343 11.7549 5.70986 12.9094C5.21657 13.0584 4.69557 12.7804 4.54586 12.288C4.39729 11.7947 4.67543 11.2747 5.16786 11.1247C9.51257 9.80643 14.9139 10.445 18.6067 12.7143C19.0453 12.9843 19.1839 13.5584 18.9139 13.9964ZM19.0396 10.6044C15.1839 8.31429 8.82243 8.10371 5.14114 9.221C4.55 9.40029 3.92486 9.06657 3.74571 8.47543C3.56657 7.884 3.9 7.25929 4.49157 7.07957C8.71743 5.79671 15.7424 6.04457 20.1816 8.67986C20.7144 8.99543 20.8887 9.68214 20.573 10.2131C20.2587 10.7449 19.5701 10.9201 19.0401 10.6044H19.0396Z" fill="currentColor"/>
+</svg></div></a><a href="#" class="uui-footer02_social-link w-inline-block w-condition-invisible"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M23.7609 7.20005C23.7609 7.20005 23.5266 5.54536 22.8047 4.8188C21.8906 3.86255 20.8688 3.85786 20.4 3.80161C17.0438 3.55786 12.0047 3.55786 12.0047 3.55786H11.9953C11.9953 3.55786 6.95625 3.55786 3.6 3.80161C3.13125 3.85786 2.10938 3.86255 1.19531 4.8188C0.473438 5.54536 0.24375 7.20005 0.24375 7.20005C0.24375 7.20005 0 9.14536 0 11.086V12.9047C0 14.8454 0.239062 16.7907 0.239062 16.7907C0.239062 16.7907 0.473437 18.4454 1.19062 19.1719C2.10469 20.1282 3.30469 20.0954 3.83906 20.1985C5.76094 20.3813 12 20.4376 12 20.4376C12 20.4376 17.0438 20.4282 20.4 20.1891C20.8688 20.1329 21.8906 20.1282 22.8047 19.1719C23.5266 18.4454 23.7609 16.7907 23.7609 16.7907C23.7609 16.7907 24 14.8501 24 12.9047V11.086C24 9.14536 23.7609 7.20005 23.7609 7.20005ZM9.52031 15.1126V8.36724L16.0031 11.7516L9.52031 15.1126Z" fill="currentColor"/>
+</svg></div></a><a href="#" class="uui-footer02_social-link w-inline-block w-condition-invisible"><div class="uui-footer02_social-icon w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.0725 0H13.0278V16.3478C13.0278 18.2957 11.4722 19.8957 9.53626 19.8957C7.60034 19.8957 6.04469 18.2957 6.04469 16.3478C6.04469 14.4348 7.56577 12.8695 9.43257 12.8V8.69567C5.31872 8.7652 2 12.1391 2 16.3478C2 20.5913 5.38786 24 9.57085 24C13.7538 24 17.1416 20.5565 17.1416 16.3478V7.9652C18.6627 9.07827 20.5295 9.73913 22.5 9.77393V5.66957C19.4579 5.56522 17.0725 3.06087 17.0725 0Z" fill="currentColor"/>
+</svg></div></a></div></div></div></div><div class="uui-navbar07_container"><nav role="navigation" class="uui-navbar07_menu w-nav-menu"><div class="uui-navbar07_menu-left"><a href="/venues-general-info" id="venues-info" class="uui-navbar07_link w-nav-link">venues &amp; general info</a><a href="/ticketing" class="uui-navbar07_link w-nav-link">Ticketing</a><a href="/vip-program" class="uui-navbar07_link w-nav-link">VIP Program</a><a href="/gift-cards" class="uui-navbar07_link">Gift Cards</a><a href="/gallery" class="uui-navbar07_link w-nav-link">Gallery</a><a href="/media" class="uui-navbar07_link w-nav-link">Media</a><a href="/booking-specs" id="booking-specs" class="uui-navbar07_link w-nav-link">Booking &amp; Specs</a><a href="https://pork-chop-screen-printing.printavo.com/merch/el-corazon/" target="_blank" class="uui-navbar07_link w-nav-link">Merch</a></div></nav><div class="uui-navbar07_menu-button w-nav-button"><div class="menu-icon_component"><div class="menu-icon_line-top"></div><div class="menu-icon_line-middle"><div class="menu-icon_line-middle-inner"></div></div><div class="menu-icon_line-bottom"></div></div></div></div><div class="sub-menu-container"><div class="uui-navbar07_container_sub"><nav role="navigation" class="uui-navbar07_menu w-nav-menu"><div class="uui-navbar07_menu-left"><a href="/venues-general-info-faq" class="uui-navbar07_link_sub w-nav-link">FAQ</a><a href="/venues-general-info-news" class="uui-navbar07_link_sub w-nav-link">news</a><a href="/venues-general-info-history" class="uui-navbar07_link_sub w-nav-link">history</a><a href="/venues-general-info-contact" class="uui-navbar07_link_sub w-nav-link">Contact</a><a href="/venues-general-info-directions" class="uui-navbar07_link_sub w-nav-link">Directions</a><a href="/venues-general-info-hotels" class="uui-navbar07_link_sub w-nav-link">Hotels</a></div></nav><div class="uui-navbar07_menu-button w-nav-button"><div class="menu-icon_component"><div class="menu-icon_line-top"></div><div class="menu-icon_line-middle"><div class="menu-icon_line-middle-inner"></div></div><div class="menu-icon_line-bottom"></div></div></div></div></div><div class="sub-menu-container"><div class="uui-navbar07_container_sub_2"><nav role="navigation" class="uui-navbar07_menu w-nav-menu"><div class="uui-navbar07_menu-left"><a href="/booking-specs-el-corazon-specs" class="uui-navbar07_link_sub w-nav-link">El Corazon Specs</a><a href="/booking-specs-funhouse-specs" class="uui-navbar07_link_sub w-nav-link">Funhouse Specs</a></div></nav><div class="uui-navbar07_menu-button w-nav-button"><div class="menu-icon_component"><div class="menu-icon_line-top"></div><div class="menu-icon_line-middle"><div class="menu-icon_line-middle-inner"></div></div><div class="menu-icon_line-bottom"></div></div></div></div></div></div></div><div class="calendar"><section class="uui-page-padding"><div class="uui-padding-vertical-xlarge"><div class="uui-container-large"><div class="container"><div class="heading-container"><h2 id="main-content" class="heading-left-align">Calendar<br/></h2></div><div class="uui-space-large"></div><div class="events-calender-wrap"><div id="divCalendar" class="divcalendar"></div></div><div class="ec-col-list-wrap w-dyn-list"><div role="list" class="ec-col-list w-dyn-items"><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>KARAOKE</div></div><div class="calendar-headliners"><div>KARAOKE</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>December 15, 2026</div></div><div class="end-date"><div>December 15, 2026</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>7:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6aff647e6c898923ffc75ffc_KARAOKE_DECEMBER_2026.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/karaoke-15-dec" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>The Home Team - 10 Year Anniversary</div></div><div class="calendar-headliners"><div>The Home Team</div></div><div class="calendar-supports"><div>Instant Crush, Palettes, Pine Box</div></div><div class="start-date"><div>December 17, 2026</div></div><div class="end-date"><div>December 17, 2026</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b062adfabeffcbf9dc942e2_1217THE_HOME_TEAM.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/the-home-team-17-dec" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>RAIN CITY DOOM FEST 2026</div></div><div class="calendar-headliners"><div class="w-dyn-bind-empty"></div></div><div class="calendar-supports"><div>YOB, King Woman, Earthless, Christian Mistress, Early Moods, Hell, Witch Ripper, Moon Destroys, Sorcia, Nott, Heiress, Death Parade, Sun Crow, Vacancy Floor, Mount Saturn, Bathypelagic, Tigers On Opium, Bonney Rubble</div></div><div class="start-date"><div>December 18, 2026</div></div><div class="end-date"><div>December 18, 2026</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>6:30 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6a00d93a5109785575227932_Unknown-6.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/rain-city-doom-fest-2026-18-dec" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>RAIN CITY DOOM FEST 2026 (DAY 2)</div></div><div class="calendar-headliners"><div>RAIN CITY DOOM FEST 2026 (DAY 2)</div></div><div class="calendar-supports"><div>YOB, Christian Mistress, Early Moods, Witch Ripper, Sorcia, Heiress, Sun Crow, Vacancy Floor, Bathypelagic, Tigers On Opium</div></div><div class="start-date"><div>December 19, 2026</div></div><div class="end-date"><div>December 19, 2026</div></div><div class="url"><div>https://app.opendate.io/e/rain-city-doom-fest-2026-december-18-2026-709054</div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>5:30 pm</div></div><div class="show-time-cal"><div>6:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ae14dc54d3c809ee409e9b1_RCDF2026-v2-FULL-IG.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/rain-city-doom-fest-2026-day-2-19-dec" class="webflow-link opendate w-inline-block w-condition-invisible"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>KARAOKE</div></div><div class="calendar-headliners"><div>KARAOKE</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>December 22, 2026</div></div><div class="end-date"><div>December 22, 2026</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>7:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6aff69317adf35df9003b468_1222KARAOKE.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/karaoke-22-dec" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Boydream</div></div><div class="calendar-headliners"><div>BOYDREAM, Splitshift, Modern Bird</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>December 26, 2026</div></div><div class="end-date"><div>December 26, 2026</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6afd2196789ce7daf85f1f31_1226BOYDREAM.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/boydream-26-dec" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>KARAOKE</div></div><div class="calendar-headliners"><div>KARAOKE</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>December 29, 2026</div></div><div class="end-date"><div>December 29, 2026</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>7:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6aff680b64c6c5d59b02d750_1229KARAOKE.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/karaoke-29-dec" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>New Year’s Eve Bollywood Dance Party w/ DJ Prashant &amp; Friends</div></div><div class="calendar-headliners"><div>DJ Prashant</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>December 31, 2026</div></div><div class="end-date"><div>December 31, 2026</div></div><div class="url"><div>https://www.eventbrite.com/e/new-years-eve-bollywood-party-dj-prashant-seattle-tickets-2005084503726?aff=ebdsoporgprofile</div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>9:00 pm</div></div><div class="show-time-cal"><div>9:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b0a7294913d61f08db2eee3_1231DJ_PRASHANT2026_BANNER.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/new-year-s-eve-bollywood-dance-party-w-dj-prashant-friends-31-dec" class="webflow-link opendate w-inline-block w-condition-invisible"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Veriteras </div></div><div class="calendar-headliners"><div>Veriteras</div></div><div class="calendar-supports"><div>Gravewitch, psyclops, Newlore</div></div><div class="start-date"><div>January 8, 2027</div></div><div class="end-date"><div>January 8, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>7:30 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6afbd26f2d5d7a5aa6cadc01_0108VERITERAS.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/veriteras-08-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Punchis Punchis: Banda Rave Experience </div></div><div class="calendar-headliners"><div>Punchis Punchis Banda Rave</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>January 8, 2027</div></div><div class="end-date"><div>January 8, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>8:30 pm</div></div><div class="show-time-cal"><div>9:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6a7164efbc9dce6319a1210f_1114PUNCHIS_BANDA_RAVE.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/punchis-punchis-banda-rave-experience-15-nov" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>The Basement / RockMomEnough / Brake Down</div></div><div class="calendar-headliners"><div>Brake Down, RockMomEnough, The Basement Seattle</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>January 10, 2027</div></div><div class="end-date"><div>January 10, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>3:00 pm</div></div><div class="show-time-cal"><div>3:30 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6af672a9f2b433588540984c_773932242_122134804467205209_4871864107826232654_n.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/the-basement-rockmomenough-brake-down-10-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Mustard Plug</div></div><div class="calendar-headliners"><div>Mustard Plug</div></div><div class="calendar-supports"><div>The Planet Smashers, The Venomous Pinks, Mister Blank</div></div><div class="start-date"><div>January 14, 2027</div></div><div class="end-date"><div>January 14, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>7:30 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ac9e4cc33d14fdd8b35918b_MUSTARD_PLUG_TOUR_2027.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/mustard-plug-14-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Riot in Rhythm</div></div><div class="calendar-headliners"><div>Riot in Rhythm</div></div><div class="calendar-supports"><div>Motion For Contempt, BrandiWyne, Cherry Dragon</div></div><div class="start-date"><div>January 16, 2027</div></div><div class="end-date"><div>January 16, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6a8e590d73a77eb169b9741e_0116RIOTINRHYTHM.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/riot-in-rhythm-16-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Preacher’s Daughters – Lisbeth vs. Ethel Night</div></div><div class="calendar-headliners"><div>Preacher’s Daughters – Lisbeth vs. Ethel Night</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>January 16, 2027</div></div><div class="end-date"><div>January 16, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>8:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b187a61f0d5181c61f28ba9_0116PD_-_SEATTLE_-_SQUARE.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/preacher-s-daughters-lisbeth-vs-ethel-night-16-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Red Sky Riot / Machete Picnic / No More Enemies</div></div><div class="calendar-headliners"><div>Red Sky Riot, Machete Picnic, No More Enemies</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>January 17, 2027</div></div><div class="end-date"><div>January 17, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:30 pm</div></div><div class="show-time-cal"><div>7:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6aaf290fefbfa59359fa1d63_12611.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/red-sky-riot-drop-sea-no-more-enemies-17-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Black Flag</div></div><div class="calendar-headliners"><div>Black Flag</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>January 19, 2027</div></div><div class="end-date"><div>January 19, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6a5417c6686a4f26d722aae2_open-uri20250903-122-1o31epk.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/black-flag-19-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Stevie Stone - Goat Talk Tour</div></div><div class="calendar-headliners"><div>Stevie Stone</div></div><div class="calendar-supports"><div>Don Diesle, RVSH, Swisher Sleep, OG Mambo, Dxth Cvbb, White Bear</div></div><div class="start-date"><div>January 20, 2027</div></div><div class="end-date"><div>January 20, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ac9d7e89a3dcab168ff3bb0_STEVIE_STONE_GOAT_TALK_TOUR_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/stevie-stone-goat-talk-tour-24-nov" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Girl of Glass - Some Tours Were Never Enough – Act Two</div></div><div class="calendar-headliners"><div>Girl of Glass</div></div><div class="calendar-supports"><div>Azshara, Surfaced</div></div><div class="start-date"><div>January 27, 2027</div></div><div class="end-date"><div>January 27, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>6:30 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b0a44e0169db201977d8fc1_GIRL_OF_GLASS_P2.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/girl-of-glass-some-tours-were-never-enough-act-two-27-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Burton C. Bell and the Void</div></div><div class="calendar-headliners"><div>Burton C. Bell</div></div><div class="calendar-supports"><div>96 Bitter Beings, Witches Ride</div></div><div class="start-date"><div>January 29, 2027</div></div><div class="end-date"><div>January 29, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6afe586d205c3548cbe152ed_0129Burton_C_Bell_and_The_Void__96_Bitter_Beings__Witches_Ride_-_Friday_January_27_2027_-_event_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/burton-c-bell-and-the-void-29-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Escape From The Zoo - If You’re Treadin’ Water You’re Still Kickin’!!! 2027 Tour</div></div><div class="calendar-headliners"><div>Escape From The Zoo</div></div><div class="calendar-supports"><div>Nil Desperandum, The Moray</div></div><div class="start-date"><div>January 30, 2027</div></div><div class="end-date"><div>January 30, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ae80b11ed0cd14eebee7439_ESCAPE_FROM_THE_ZOO_TOUR_2027.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/escape-from-the-zoo-if-you-re-treadin-water-you-re-still-kickin-2027-tour-30-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Saidan - Three Stars Glimmering Between Astral Spacing Tour</div></div><div class="calendar-headliners"><div>Saidan</div></div><div class="calendar-supports"><div>Trhä, Barbelith, Hellslaught</div></div><div class="start-date"><div>January 31, 2027</div></div><div class="end-date"><div>January 31, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>7:30 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6afbcb684a676635207f8e30_SAIDAN_three_stars_FB_header.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/saidan-three-stars-glimmering-between-astral-spacing-tour-31-jan" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Haunt Me </div></div><div class="calendar-headliners"><div>Haunt me</div></div><div class="calendar-supports"><div>Midi Memory, Stare Away, Datura</div></div><div class="start-date"><div>February 6, 2027</div></div><div class="end-date"><div>February 6, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6afbd01958c9672d9fe2dc9e_HAUNT_ME_2027.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/haunt-me-07-feb" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Reverend Horton Heat - The Sub Pop Years</div></div><div class="calendar-headliners"><div>Reverend Horton Heat</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>February 12, 2027</div></div><div class="end-date"><div>February 12, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6abb030bb726b1cb52989848_RHH_SEATAC_BLANK.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/reverend-horton-heat-the-sub-pop-years-12-feb" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Divorced Dad Rock Night - “Lips of an Angel Edition”</div></div><div class="calendar-headliners"><div>Divorced Dad Rock Night</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>February 13, 2027</div></div><div class="end-date"><div>February 13, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>8:00 pm</div></div><div class="show-time-cal"><div>9:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6afbd4c8e7f3e3e0b9f23c1d_0213DIVORCED_DAD.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/divorced-dad-rock-night-lips-of-an-angel-edition-13-feb" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Beyond Creation - “The Aura” 15th Anniversary Tour – Live in its Entirety</div></div><div class="calendar-headliners"><div>Beyond Creation</div></div><div class="calendar-supports"><div>Decrepit Birth, Vulvodynia, THE DEVILS OF LOUDUN</div></div><div class="start-date"><div>February 16, 2027</div></div><div class="end-date"><div>February 16, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:30 pm</div></div><div class="show-time-cal"><div>7:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b04be6c2d5668983fd31df8_Beyond_Creation_NA_2027_dates.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/beyond-creation-the-aura-15th-anniversary-tour-live-in-its-entirety-16-feb" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Jeffrey Nothing - The Purifuckation Tour</div></div><div class="calendar-headliners"><div>Jeffrey Nothing</div></div><div class="calendar-supports"><div>Sister Kill Cycle, Arsenic Grin</div></div><div class="start-date"><div>February 17, 2027</div></div><div class="end-date"><div>February 17, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>7:30 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b07742da99327ecb4bc6500_JEFFREY_NOTHING_TOUR_2027.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/jeffrey-nothing-the-purifuckation-tour-17-feb" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>CODEFENDANTS + Jakob Nowell and THE CASTLE </div></div><div class="calendar-headliners"><div>Codefendants, Jakob Nowell and THE CASTLE, Visitor Coach</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>February 24, 2027</div></div><div class="end-date"><div>February 24, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>Mammoth NW Presents - El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b10741595fd6cb82a0b51bd_0224Codefendants_x_Jakob_SEA_2027_w_support_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/codefendants-jakob-nowell-and-the-castle-24-feb" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Madball</div></div><div class="calendar-headliners"><div>Madball</div></div><div class="calendar-supports"><div>Cutthroat, Brick by Brick, Wicked Game</div></div><div class="start-date"><div>February 25, 2027</div></div><div class="end-date"><div>February 25, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>7:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b171bfe974de3b789285a88_Madball_-_Rebel_Admat_%2528Main%2529_w__Cutthroat_and_Brick_By_Brick.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/madball-25-feb" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Beast In Black - North American Tour 2027</div></div><div class="calendar-headliners"><div>Beast in Black</div></div><div class="calendar-supports"><div>Gloryhammer</div></div><div class="start-date"><div>February 26, 2027</div></div><div class="end-date"><div>February 26, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>Mammoth NW Presents - El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6adc2f9d53c4c246e3b4cdcd_BEAST_IN_BLACK_2027_FTB_promo_A3_HORIZONTAL.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/beast-in-black-north-american-tour-2027-26-feb" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Eluveitie</div></div><div class="calendar-headliners"><div>Eluveitie</div></div><div class="calendar-supports"><div>NiNi, ILLUMISHADE</div></div><div class="start-date"><div>February 27, 2027</div></div><div class="end-date"><div>February 27, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>Mammoth NW Presents - El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6aa46724938350ba1ef4edd2_ELUVEITIE2022.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/eluveitie-27-feb" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Caskets</div></div><div class="calendar-headliners"><div>Caskets</div></div><div class="calendar-supports"><div>Nerv, True North</div></div><div class="start-date"><div>February 28, 2027</div></div><div class="end-date"><div>February 28, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:30 pm</div></div><div class="show-time-cal"><div>7:30 pm</div></div><div class="venue"><div>Mammoth NW Presents - El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ae810a141c717bbc684aacc_CASKETS-Raleigh-Promos_%25284_of_6%2529_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/caskets-28-feb" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Jack Kays - Jack Kays And His Band</div></div><div class="calendar-headliners"><div>Jack Kays</div></div><div class="calendar-supports"><div>Willowake, Dear Cincinnati</div></div><div class="start-date"><div>March 3, 2027</div></div><div class="end-date"><div>March 3, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>Mammoth NW Presents - El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ab6dd519ea0a6d81e8d60e7_JACK_KAYS_2026.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/jack-kays-jack-kays-and-his-band-03-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>DUUNES - The Airwaves World Tour</div></div><div class="calendar-headliners"><div>DUUNES</div></div><div class="calendar-supports"><div>Holy Death Temple, Hospital Lies, Noir Addiction</div></div><div class="start-date"><div>March 5, 2027</div></div><div class="end-date"><div>March 5, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>7:30 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ae15aa707da00eb2532c0f0_0305DUUNES_2027-03-05_seattle-wa.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/duunes-the-airwaves-world-tour-05-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Boundaries</div></div><div class="calendar-headliners"><div>Boundaries</div></div><div class="calendar-supports"><div>Spite, The Callous Daoboys, Your Spirit Dies</div></div><div class="start-date"><div>March 10, 2027</div></div><div class="end-date"><div>March 10, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>7:00 pm</div></div><div class="venue"><div>Mammoth NW Presents - El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6af68d9d7c69fdea579b64d6_0310Boundaries_SEA_2026_4x6_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/boundaries-10-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>The Lemonheads - The Love Chant Tour</div></div><div class="calendar-headliners"><div>The Lemonheads</div></div><div class="calendar-supports"><div>The Moon is Flat</div></div><div class="start-date"><div>March 11, 2027</div></div><div class="end-date"><div>March 11, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:30 pm</div></div><div class="show-time-cal"><div>8:30 pm</div></div><div class="venue"><div>Mammoth NW Presents - El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6aa841dc1c11cd307f8ed06b_Lemonheads-2025-1_5x4_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/the-lemonheads-the-love-chant-tour-11-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>NERVOSA - Slave Machine Tour 2027</div></div><div class="calendar-headliners"><div>Nervosa</div></div><div class="calendar-supports"><div>Castrator, Anger Within</div></div><div class="start-date"><div>March 12, 2027</div></div><div class="end-date"><div>March 12, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>6:45 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6a5ee1e26e51439c2724980c_NERVOSA_TOUR_2027_FEED_1080x1350_MRCH_8-20.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/nervosa-slave-machine-tour-2027-12-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Nile / Coroner</div></div><div class="calendar-headliners"><div>Nile, Coroner</div></div><div class="calendar-supports"><div>Slackjaw, Syn Absence</div></div><div class="start-date"><div>March 14, 2027</div></div><div class="end-date"><div>March 14, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>6:30 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b0b84cf842b9826e7f870b0_0314NILE.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/nile-coroner-14-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Chamber</div></div><div class="calendar-headliners"><div>Chamber</div></div><div class="calendar-supports"><div>Concealer, Dream Fatigue, Forced To Watch</div></div><div class="start-date"><div>March 14, 2027</div></div><div class="end-date"><div>March 14, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>7:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b1719a46ae43c94ce899055_CHAMBER_C27_CONCEALER.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/chamber-14-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Escape The Fate - The Last Goodbye Tour</div></div><div class="calendar-headliners"><div>Escape the Fate</div></div><div class="calendar-supports"><div>The Word Alive, Eyes Set to Kill, The Haunt, Renesans</div></div><div class="start-date"><div>March 15, 2027</div></div><div class="end-date"><div>March 15, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>6:30 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b077a088704a23629492a3b_ESCAPE_THE_FATE_TOUR_2027.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/escape-the-fate-the-last-goodbye-tour-15-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>TYR / Dynazty</div></div><div class="calendar-headliners"><div>Dynazty, TYR</div></div><div class="calendar-supports"><div>Dominum, Edge of Paradise</div></div><div class="start-date"><div>March 24, 2027</div></div><div class="end-date"><div>March 24, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>6:30 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6afbc58c3b113ddec70e6207_TYR_AmericanTour2027_Poster.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/tyr-dynazty-24-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Forever Grey</div></div><div class="calendar-headliners"><div>Forever Grey</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>March 26, 2027</div></div><div class="end-date"><div>March 26, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b0a4be9d31ff5bf8c4d8133_FOREVER_GREY_A_SILENCE_LIKE_ETERNITY_TOUR_FLYER_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/forever-grey-26-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Delta Sleep - TWIN GALAXIES anniversary tour performing the album in its entirety</div></div><div class="calendar-headliners"><div>Delta Sleep</div></div><div class="calendar-supports"><div>Pure Hex</div></div><div class="start-date"><div>March 28, 2027</div></div><div class="end-date"><div>March 28, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6af7d10b12192c32c6eeaf69_DELTA_SLEEP_US_Dates_2027.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/delta-sleep-twin-galaxies-anniversary-tour-performing-the-album-in-its-entirety-28-mar" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Primer 55 - Shattered Schemes &amp; Broken Dreams Tour </div></div><div class="calendar-headliners"><div>Primer 55</div></div><div class="calendar-supports"><div>This Soil is Diseased</div></div><div class="start-date"><div>March 30, 2027</div></div><div class="end-date"><div>March 30, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6a39148a3ba706406e36d53a_P55schemesadmatfinalABLOCK.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/primer-55-shattered-schemes-broken-dreams-tour-04-oct" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Tim Cappello</div></div><div class="calendar-headliners"><div>Tim Cappello</div></div><div class="calendar-supports"><div>DJ Zero</div></div><div class="start-date"><div>April 2, 2027</div></div><div class="end-date"><div>April 2, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ab1b24bcd91bda2a77ed806_TIM_CAPPELLO_2026.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/tim-cappello-02-apr" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Four Year Strong: Rise or Die Trying 25 Year Anniversary Tour</div></div><div class="calendar-headliners"><div>Four Year Strong</div></div><div class="calendar-supports"><div>Drug Church, Heart Attack Man, sunbloc</div></div><div class="start-date"><div>April 3, 2027</div></div><div class="end-date"><div>April 3, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>7:00 pm</div></div><div class="venue"><div>Mammoth NW Presents - El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ad2d32d4d54ef62d40d0d55_FOUR_YEAR_STRONG_2027.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/four-year-strong-rise-or-die-trying-25-year-anniversary-tour-03-apr" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Aesthetic Perfection</div></div><div class="calendar-headliners"><div>Aesthetic Perfection</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>April 12, 2027</div></div><div class="end-date"><div>April 12, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>8:00 pm</div></div><div class="show-time-cal"><div>8:30 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ac58931b12d5e2b49d77887_0412AESTHETICPERFECTION.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/aesthetic-perfection-13-apr" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>&quot;Dad Rock Night” (2000s Rock Tribute) presented by Council Hill</div></div><div class="calendar-headliners"><div>Council Hill</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>April 14, 2027</div></div><div class="end-date"><div>April 14, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6a3c8f28d2d25c5add15d688_0414DAD_ROCK.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/dad-rock-night-2000s-rock-tribute-presented-by-council-hill-14-apr" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Drakulas - Midnight City Dispatch Tour 2027</div></div><div class="calendar-headliners"><div>Drakulas</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>April 14, 2027</div></div><div class="end-date"><div>April 14, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6afe66829beaa582262ef0da_Drakulas_MC_2027.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/drakulas-midnight-city-dispatch-tour-2027-14-apr" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Aurelio Voltaire - The Music For Monsters Tour</div></div><div class="calendar-headliners"><div>Aurelio Voltaire</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>April 23, 2027</div></div><div class="end-date"><div>April 23, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b1883be8ca0ab908fc4b4a0_0423AurelioVoltaireFliers_2027_Seattle_150DPI_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/aurelio-voltaire-the-music-for-monsters-tour-23-apr" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Macseal</div></div><div class="calendar-headliners"><div>Macseal</div></div><div class="calendar-supports"><div>Kerosene Heights, Flycatcher, Park National</div></div><div class="start-date"><div>April 25, 2027</div></div><div class="end-date"><div>April 25, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>7:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b14b717906d9c83ed7c8fac_MACSEAL_Spring2027_Feed.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/macseal-25-apr" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Point North - The Monument World Tour</div></div><div class="calendar-headliners"><div>Point North</div></div><div class="calendar-supports"><div>NOT ENOUGH SPACE, Royale Lynn</div></div><div class="start-date"><div>April 28, 2027</div></div><div class="end-date"><div>April 28, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:30 pm</div></div><div class="show-time-cal"><div>7:30 pm</div></div><div class="venue"><div>Mammoth NW Presents - El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b133c94cec9f96fb2922863_Point_North_Promo_4_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/point-north-the-monument-world-tour-28-apr" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Haiden Henderson - The Dumblond Tour</div></div><div class="calendar-headliners"><div>Haiden Henderson</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>May 11, 2027</div></div><div class="end-date"><div>May 11, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>Mammoth NW Presents - El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ab19f97d58ae0ffba4aecb5_HAIDEN_HENDERSON_2026.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/haiden-henderson-the-dumblond-tour-11-may" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Seven Spires &amp; Aether Realm - The Pale Bones and Bloodshed Tour 2027</div></div><div class="calendar-headliners"><div>Seven Spires, Æther Realm</div></div><div class="calendar-supports"><div>Lords of the Trident</div></div><div class="start-date"><div>May 13, 2027</div></div><div class="end-date"><div>May 13, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>6:00 pm</div></div><div class="show-time-cal"><div>6:30 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6b0b814bb95c09906ea2be27_0513SEVENSPIRES.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/seven-spires-aether-realm-the-pale-bones-and-bloodshed-tour-2027-13-may" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>The Meteors</div></div><div class="calendar-headliners"><div>The Meteors</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>May 21, 2027</div></div><div class="end-date"><div>May 21, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6a9b69e439aaae51c50b18d1_THEMETEORS_2025__2_PHOTO_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/the-meteors-02-dec" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Vandenberg - My Whitesnake Years</div></div><div class="calendar-headliners"><div>Vandenberg</div></div><div class="calendar-supports"><div>Vinnie Moore, Marco Mendoza, Deraps</div></div><div class="start-date"><div>May 22, 2027</div></div><div class="end-date"><div>May 22, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>El Corazón</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6ad6ef79c17d9f783c717c78_Vandenberg_My_Whitesnake_Years_Val_Poster_%2528002%2529.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/vandenberg-my-whitesnake-years-22-may" class="webflow-link opendate w-inline-block"></a></div></div><div role="listitem" class="ec-col-item w-dyn-item"><div class="event-div-cal"><div class="title"><div>Uncle Strut</div></div><div class="calendar-headliners"><div>Uncle Strut</div></div><div class="calendar-supports"><div class="w-dyn-bind-empty"></div></div><div class="start-date"><div>June 11, 2027</div></div><div class="end-date"><div>June 11, 2027</div></div><div class="url"><div class="w-dyn-bind-empty"></div></div><div class="allday"><div>This is some text inside of a div block.</div></div><div class="doors-cal"><div>7:00 pm</div></div><div class="show-time-cal"><div>8:00 pm</div></div><div class="venue"><div>The Funhouse</div></div><div class="event-image"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dbb/6afa800b26da89c066fb0bd8_open-uri20261116-887-ls6pkk.jpeg" loading="lazy" alt=""/></div><div class="classname"><div>This is some text inside of a div block.</div></div><a href="/shows/uncle-strut-11-jun" class="webflow-link opendate w-inline-block"></a></div></div></div></div></div></div></div></section></div><footer class="uui-footer02_component"><div class="uui-page-padding"><div class="uui-container-large"><div class="uui-footer02_bottom-wrapper"><div class="div-block-10"><div class="uui-footer02_legal-list-wrapper"><div class="uui-text-size-small w-embed w-script"><span>
+© <script type="text/javascript">
+  document.write(new Date().getFullYear());
+</script>, El Corazon / Funhouse
+</span></div><div class="footer-location"><img src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e8c_Map_marker_font_awesome.svg.avif" loading="lazy" alt="" class="image-46"/><div class="rich-text-block-2 w-richtext"><p>109 Eastlake Avenue East | Seattle, WA 98109 | <a href="https://www.google.com/maps?ll=47.617505,-122.317658&amp;z=13&amp;t=m&amp;hl=en-US&amp;gl=US&amp;mapclient=embed&amp;q=109+Eastlake+Ave+E+Seattle,+WA+98109" target="_blank">map</a>‍</p><p>Office (206) 262-0482 | <a href="mailto:&lt;info@elcorazonseattle.com">info@elcorazonseattle.com</a></p></div></div></div><div class="uui-space-xxsmall"></div><div class="w-layout-grid uui-footer02_legal-list-2"><a href="https://www.opendate.io/" target="_blank" class="uui-footer02_legal-link-2">Powered by Opendate</a><a href="/privacy" class="uui-footer02_legal-link-2">Privacy</a></div></div></div></div></div></footer></div></div><script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=68b9a11df6bf88cb26318dae" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/js/webflow.schunk.36b8fb49256177c8.js" type="text/javascript" integrity="sha384-4abIlA5/v7XaW1HMXKBgnUuhnjBYJ/Z9C1OSg4OhmVw9O3QeHJ/qJqFBERCDPv7G" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/js/webflow.schunk.2c66067338deada1.js" type="text/javascript" integrity="sha384-9A4Z7TvkczlqTY+K4Ai9qZmHXCBhPMvTanrKB7sTm4YqOTo6EYCMfCLd7GjNKyo0" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/js/webflow.942bddc3.7d4948edfbdecf98.js" type="text/javascript" integrity="sha384-X5VxRLQ6sBN68T45PGSPVCojyO3aILa4QjmqKTo551NapO+9Fo9XeF3lYwP+8FH+" crossorigin="anonymous"></script><div class="random-bg"></div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const images = [
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e96_background_1.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e93_background_2.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e97_background_3.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e95_background_4.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e98_background_5.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e99_background_6.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e9d_background_7.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e9e_background_8.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e9f_background_9.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318ea0_background_10.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318ea1_background_11.avif",
+      "https://cdn.prod.website-files.com/68b9a11df6bf88cb26318dae/68b9a11df6bf88cb26318e94_bg-01_overlay.avif"
+    ];
+
+    const randomImage = images[Math.floor(Math.random() * images.length)];
+
+    // Apply to the background div
+    document.querySelector(".random-bg").style.backgroundImage = `url(${randomImage})`;
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    if (/Mobi|Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+      window.location.href = "/"; // replace with your mobile page slug
+    }
+  });
+</script>
+
+
+<script type="text/javascript">
+    var myEvents = [];
+
+    $(document).ready(function () {
+        // Collect events
+        $('.ec-col-item').each(function() {
+            var eventTitle = $(this).find('.title').text();
+            var startDate = $(this).find('.start-date').text().trim();
+            var startEnd = $(this).find('.end-date').text().trim();
+            
+            var webflowLink = $(this).find('.webflow-link').attr('href');
+            var eventAllday = $(this).find('.allday').text();
+            var eventClassName = $(this).find('.classname').text();
+            var eventDoors = $(this).find('.doors-cal').text();
+            var eventTime = $(this).find('.show-time-cal').text();
+            var venueName = $(this).find('.venue').text();
+            var eventImage = $(this).find('.event-image img').attr('src');
+            var headliners = $(this).find('.calendar-headliners').text();
+            var supports = $(this).find('.calendar-supports').text();
+            
+            myEvents.push({
+                title: eventTitle,
+                start: new Date(startDate),
+                end: new Date(startEnd),
+                url: webflowLink,
+                allDay: eventAllday,
+                className: eventClassName,
+                doors: eventDoors,
+                showTime: eventTime,
+                venue: venueName,
+                image: eventImage,
+                headliners: headliners,
+                supports: supports
+            });
+        });
+
+        // Init calendar
+        var calendar = $('#divCalendar').fullCalendar({
+            header: {
+                left: 'prev,next today',
+                center: 'title',
+                right: ''
+            },
+            buttonText: {
+                prev: '&#9664;',
+                next: '&#9654;'
+            },
+            selectable: true,
+            events: myEvents,
+
+            contentHeight: "auto", 
+            aspectRatio: 1.3,
+
+            eventRender: function(event, element) {
+                // ✅ Headliner
+                if (event.headliners) {
+                    element.find('.fc-event-title').hide();
+                    element.append(
+                        '<div class="supports-div" style="font-weight:bold;">' +
+                        event.headliners +
+                        '</div>'
+                    );
+                }
+                
+                // ✅ Supporting artist(s)
+                if (event.supports) {
+                    element.append(
+                        '<div class="supports-div" style="font-weight:bold;">' +
+                        '<span>Supporting Talent:</span> ' +
+                        event.supports +
+                        '</div>'
+                    );
+                }
+                
+                if (event.doors) {
+                    element.append('<div class="doors"><span style="font-weight:bold;">Doors:</span> ' + event.doors + '</div>');
+                }
+                
+                if (event.showTime) {
+                    element.append('<div class="doors"><span style="font-weight:bold;">Show:</span> ' + event.showTime + '</div>');
+                }
+
+                if (event.venue) {
+                    element.append('<div class="venue" style="font-weight:bold;">' + event.venue + '</div>');
+                }
+
+                if (event.image) {
+                    element.prepend(
+                        '<img src="' + event.image + '" style="width:100%; height:auto; margin-bottom:4px; border-radius:4px;" />'
+                    );
+                }
+            }
+        });
+
+        // Handle tab link (trigger immediately instead of waiting 150ms)
+        $(document).on('click', '#tab-link', function() {
+            $('.fc-button-today').click();
+        });
+
+        // Fix layout after assets load (no delay needed)
+        $(window).on("load", function() {
+            $('#divCalendar').fullCalendar('render');
+            $('#divCalendar').fullCalendar('rerenderEvents');
+            window.dispatchEvent(new Event("resize"));
+        });
+    });
+</script>
+</body></html>

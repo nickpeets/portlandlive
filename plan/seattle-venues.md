@@ -29,7 +29,7 @@ Legend:
 | WaMu Theater | SoDo | 800 Occidental Ave S | open | Ticketmaster ? | TM | covered |
 | Benaroya Hall | Downtown | 200 University St | open ✔ | Seattle Symphony's own box office (on AXS ✔) | capture | buildable later (symphony calendar) |
 | Town Hall Seattle | First Hill | 1119 8th Ave | open | own site ? | capture | many talks, few shows: filter like Portland's not-a-show gate |
-| Neumos | Capitol Hill | 925 E Pike St | open ✔ | AXS ✔ | AEG blob? / capture | capture decides |
+| Neumos | Capitol Hill | 925 E Pike St | open ✔ | AXS ✔ (no AEG feed) | `parse_neumos` ✔ (/events, first 12) | built; the list's later pages load by script, TM covers the rest |
 | Barboza | Capitol Hill | 925 E Pike St | open ✔ ("New Venue" on AXS) | AXS ✔ | AEG blob? / capture | capture decides |
 | Chop Suey | Capitol Hill | 1325 E Madison St | open ✔ | AXS ✔ | AEG blob? / capture | capture decides |
 | The Crocodile | Belltown | 2505 1st Ave | open ✔ (main room; new owners Jun 2026) | ? | capture | basement reopens as Bottlerocket Social Hall, expected 2027 |
@@ -38,10 +38,10 @@ Legend:
 | Tractor Tavern | Ballard | 5213 Ballard Ave NW | open ✔ | Ticketmaster ✔ (TM venue 123019 "Tractor") | TM | covered |
 | Sunset Tavern | Ballard | 5433 Ballard Ave NW | open ✔ (took ex-Madame Lou's bookings) | Tractor-presented nights on TM ✔; own nights ? | TM + capture | TM first, then the capture |
 | Clock-Out Lounge | Beacon Hill | 4864 Beacon Ave S | open ✔ | ? | capture | |
-| El Corazon / The Funhouse | Eastlake | 109 Eastlake Ave E | open ✔ (setlists Oct 2026; Songkick lists 27 upcoming; demolition planned, owner says it keeps operating) | venue-built site (`/shows/<slug>-dd-mon`) ✔ | capture | one reader for both rooms |
-| Nectar Lounge | Fremont | 412 N 36th St | open | ? | capture | |
+| El Corazon / The Funhouse | Eastlake | 109 Eastlake Ave E | open ✔ (setlists Oct 2026; demolition planned, owner says it keeps operating) | Webflow site + Opendate ✔ | `parse_elcorazon` ✔ | built: both rooms |
+| Nectar Lounge | Fremont | 412 N 36th St | open ✔ | Tixr ✔ | `parse_nectar` ✔ (calendar JSON-LD) | built: covers Hidden Hall too |
 | High Dive | Fremont | 513 N 36th St | open | ? | capture | |
-| Hidden Hall | Fremont | 400 N 35th St | open ✔ | AXS ✔ | capture | |
+| Hidden Hall | Fremont | 400 N 35th St | open ✔ | Tixr ✔ | `parse_nectar` ✔ | built |
 | Add-a-Ball | Fremont | 315 N 36th St | open | arcade bar, occasional shows | capture | likely skip |
 | Fremont Abbey | Fremont | 4272 Fremont Ave N | open | ? (arts nonprofit) | capture | |
 | Sea Monster Lounge | Wallingford | 2202 N 45th St | open | free nightly funk/jazz, site calendar ? | capture | |
