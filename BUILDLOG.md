@@ -4,6 +4,15 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2b18ba57 — Seattle: Nectar/Hidden Hall, El Corazon/Funhouse and Neumos readers
+
+**2026-12-14.** Built against the runner's captures, with fixtures and a suite case:
+- **Nectar Lounge + Hidden Hall:** read from nectarlounge.com's calendar JSON-LD, 102 shows. Its startDate is UTC doors, so the show time comes from the description ("6pm show") when it's there. Prices are from the offer, "No cover" reads as Free, and ages come from the text.
+- **El Corazon + The Funhouse:** read from the Webflow /calendar, 56 shows with supports, show time and poster.
+- **Neumos:** read from its /events list, the first 12. The rest of that list loads by script, and Ticketmaster covers those dates.
+
+Sunset Tavern: DICE's widget key is not ours, so it isn't used. The probe captures Sunset's own /shows/ page instead, and if that has no event data the room is marked "submit form / ask the venue" in plan/seattle-venues.md.
+
 ### 36a79137 — Seattle: first venue reader (Town Hall)
 
 **2026-12-14.** From the second capture run: Town Hall Seattle's Tribe feed (49 events, mostly talks) gets `parse_townhall` in city_seattle.py. It keeps music nights only. A night stays if the title or its description says performance; it's dropped if it's in the Civics/Science series or reads as a talk. Result: 11 of 49 (Duke Ellington's Sacred Music, Yamandu Costa, Larry Carlton, Global Rhythms…). Fixture + suite case. plan/seattle-venues.md now lists what the captures showed per room: AXS rooms without AEG feeds, Tixr's bot wall, Squarespace rooms without an events collection, and Sunset Tavern on DICE (its widget's partner API is not used without an OK).
