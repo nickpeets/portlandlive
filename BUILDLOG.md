@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 7747b51b — Seattle: second capture pass for the venue readers
+
+**2026-12-14.** The first probe run (1b931a14) found each room's platform: AXS (Showbox, Neumos, Barboza — no AEG blob), TicketWeb (Chop Suey, Clock-Out, Tractor), Tixr (Nectar, High Dive, Hidden Hall, Q), Squarespace (Crocodile, Kremwerk), Tribe (Town Hall), Wix (Sea Monster), Eventbrite (Substation, Fremont Abbey). Ticketmaster: 477 / 498 / 555 events at 15 / 25 / 35 mi (the extra at 35 is mostly Tacoma and Everett), so 25 stays. This adds the structured feeds behind those pages to the probe's capture list (WordPress REST indexes, Tribe and Squarespace JSON, Tixr group pages, calendar pages, second tries for the four that failed), so the readers can be written against real copies. Pushing this file starts the Seattle workflow, which saves them to seattle/captures/.
+
 ### cdc010db — App: free tickets (Miracles) first in the swipe deck
 
 **2026-12-14.** Nick: "if there are miracles actively on the site, maybe show those first in swipe for that day of show". App only. On Tonight / Tomorrow / This weekend, shows with an open Miracle (MIRACLES: free tickets offered, not all handed off — the same data as the site's gold banner) go first within their day, then the usual order. The order is a snapshot taken when the deck is built or the day changes; counts arriving while you swipe never reshuffle the cards (the first deck waits for the list behind the launch splash). Cards with one get a gold "🎟 Free ticket" chip over the poster (the Miracle banner's #e3b23c); tapping it opens the show page with Miracles open and scrolled to. On the show page an open Miracle turns the Miracles card gold. Website screenshot-diffed: unchanged.
