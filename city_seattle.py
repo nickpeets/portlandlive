@@ -76,6 +76,10 @@ VENUES = {
     "Q Nightclub": ("Capitol Hill", "1426 Broadway, Seattle, WA 98122", "https://www.qnightclub.com/"),
     "Kremwerk": ("Downtown", "1809 Minor Ave, Seattle, WA 98101", "https://www.kremwerk.com/"),
     "Washington Hall": ("Central District", "153 14th Ave, Seattle, WA 98122", "https://washingtonhall.org/"),
+    # The Crocodile building (2505 1st Ave): the hotel and the basement room that replaced Madame Lou's / Here-After.
+    "Bottlerocket Social Hall Seattle": ("Belltown", "2505 1st Ave, Seattle, WA 98121", "https://calendar.thecrocodile.com/"),
+    "Hotel Crocodile": ("Belltown", "2505 1st Ave, Seattle, WA 98121", "https://www.thehotelcrocodile.com/"),
+    "Belltown Yacht Club": ("Belltown", "", "https://calendar.thecrocodile.com/"),   # address to confirm
     # --- outside the city, inside the radius
     "Marymoor Park": ("Redmond", "6046 W Lake Sammamish Pkwy NE, Redmond, WA 98052", "https://www.marymoorlive.com/"),
     "Chateau Ste. Michelle": ("Woodinville", "14111 NE 145th St, Woodinville, WA 98072", "https://www.ste-michelle.com/"),
@@ -117,6 +121,7 @@ TM_ALIASES = {
     "Marymoor Live": "Marymoor Park",
     "Chateau Ste Michelle Winery": "Chateau Ste. Michelle",
     "Chateau Ste. Michelle Winery": "Chateau Ste. Michelle",
+    "Federal Way Performing Arts and Event Center": "Federal Way PAEC",
 }
 
 # Seattle ZIP -> neighborhood (the room's own ZIP when it has no VENUES row).
