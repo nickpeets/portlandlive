@@ -1,0 +1,56 @@
+name: Seattle listings (data only)
+# Phase 1 of Seattle (Dec 14 2026, Nick: "expansion minded -- start working on
+# getting Seattle"). Builds seattle/shows.json + seattle/venues.json with
+# build_city.py; nothing on the site reads them yet. Portland's workflow
+# (main.yml) is untouched and this job only ever commits seattle/.
+# The probe (Ticketmaster counts at 15/25/35 mi, AEG venue ids, and copies of
+# the venue pages for writing readers) runs when this is started by hand or by
+# a push to the Seattle files -- not on the nightly schedule, so the captures
+# don't churn the repo every day.
+"on":
+  schedule:
+    - cron: '40 14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - build_city.py
+      - city_seattle.py
+      - .github/workflows/seattle.yml
+concurrency:
+  group: refresh-seattle
+  cancel-in-progress: false
+jobs:
+  seattle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install requests beautifulsoup4 python-dateutil curl_cffi pillow
+      - name: Probe (radius counts, AEG ids, page captures)
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
+        run: python3 build_city.py seattle --probe
+      - name: Build seattle/shows.json
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
+        run: mkdir -p seattle && python3 build_city.py seattle 2>&1 | tee seattle/build-log.txt
+      - name: Commit if changed
+        run: |
+          git config user.name "portlandlive-bot"
+          git config user.email "bot@portlandlive.local"
+          git add seattle
+          git diff --staged --quiet && echo "no changes" && exit 0
+          git commit -m "Seattle listings $(date -u +%F)"
+          pushed=0
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin main && git push; then pushed=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed, retrying"; sleep 5
+          done
+          if [ "$pushed" -ne 1 ]; then echo "::error::push failed after 3 attempts"; exit 1; fi

@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""
+build_city.py -- the listings build for a city other than Portland (Dec 14 2026).
+
+    python3 build_city.py seattle            # writes seattle/shows.json + seattle/venues.json
+    python3 build_city.py seattle --probe    # Ticketmaster counts at 15/25/35 mi, AEG ids,
+                                             # and captures of the venue pages -> seattle/
+
+Nick: "expansion minded -- start working on getting Seattle." Phase 1 is data
+only: nothing on rainorshows.com reads seattle/ yet, and Portland's build,
+feed and workflow are untouched. The city is a parameter (city_<key>.py), not
+a fork: every pass below is Portland's own code, imported from build_shows.py
+and scrape_venues.py --
+  * Ticketmaster: tm_fetch (latlong + radius), tm_fetch_guarded (a failed or
+    shrunken pull keeps the last good one; cache in <city>/tm_cache.json),
+    _tm_normalize (add-ons/parking/VIP dropped, comedy tagged, verified acts),
+    tm_apply (venue feed rows win, TM fills blanks; dedupe by date+venue+title)
+  * the venue feeds: each SOURCES entry runs through scrape_venues.fetch and
+    its parser, like Portland's; AEG venues use _aeg_rows (Stumptown's reader)
+  * then the same cleanup Portland runs: not-a-show gate, title cleanup, age
+    from title, resale (Z) links -> venue page, ticketer, dedupe, dawn times,
+    sold out, ids, firstSeen (by slug, from the last good <city>/shows.json).
+Unlike Portland, every Ticketmaster event in the radius becomes a row: the
+city has no scraped calendars yet, so there is no "covered venues" list to
+hold it to. The rooms are named in the venue directory as they appear.
+"""
+import datetime
+import importlib
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build_shows as bs   # noqa: E402  (main() only runs as a script)
+
+
+def _city(key):
+    return importlib.import_module("city_" + key)
+
+
+def _today():
+    from zoneinfo import ZoneInfo
+    return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date()
+
+
+def _slim(ev):
+    """Portland's cache slim plus the room's address and ZIP: a city with no
+    venue table needs them to place a room on the map."""
+    out = bs._tm_slim(ev)
+    v = (((ev.get("_embedded") or {}).get("venues")) or [{}])[0]
+    out["_embedded"] = {"venues": [{
+        "name": v.get("name"), "city": v.get("city"), "state": v.get("state"),
+        "address": v.get("address"), "postalCode": v.get("postalCode"), "location": v.get("location")}]}
+    if ev.get("classifications"):
+        out["classifications"] = ev["classifications"][:1]
+    return out
+
+
+def _vfield(v, k):
+    x = v.get(k)
+    if isinstance(x, dict):
+        return x.get("name") or x.get("line1") or x.get("stateCode") or ""
+    return x or ""
+
+
+def tm_venue_info(city, events):
+    """{canonical name: (neighborhood, address)} for every room in the pull, and
+    rename each event's venue to its canonical name (in place)."""
+    info = {n: (v[0], v[1]) for n, v in city.VENUES.items()}
+    for ev in events:
+        vs = ((ev.get("_embedded") or {}).get("venues")) or []
+        if not vs:
+            continue
+        v = vs[0]
+        name = city.clean_tm_venue(v.get("name") or "")
+        if not name:
+            continue
+        v["name"] = name
+        if name in info:
+            continue
+        line = _vfield(v, "address")
+        town = _vfield(v, "city")
+        st = (v.get("state") or {}).get("stateCode") if isinstance(v.get("state"), dict) else (v.get("state") or "")
+        z = (v.get("postalCode") or "")[:5]
+        addr = ", ".join(x for x in (line, town, (st + " " + z).strip()) if x)
+        info[name] = (city.neighborhood(name, addr, town, z), addr)
+    return info
+
+
+def aeg_rows(text, today, ids):
+    """One AEG venue feed -> rows, venue named from each event's own venue
+    title (mapped through ids when the venue id is known)."""
+    sv = bs._sv()
+    try:
+        data = json.loads(text)
+    except Exception:
+        return []
+    by = {}
+    for e in data.get("events") or []:
+        v = e.get("venue") or {}
+        name = ids.get(str(v.get("venueId") or "")) or (v.get("title") or "").strip()
+        if name:
+            by.setdefault(name, []).append(e)
+    out = []
+    for name, evs in by.items():
+        out += sv._aeg_rows(json.dumps({"events": evs}), today, name, "")
+    return out
+
+
+def run_sources(city, today):
+    sv = bs._sv()
+    rows = []
+    srcs = list(city.SOURCES)
+    ids = dict(getattr(city, "AEG_IDS", {}) or {})
+    try:
+        found = json.load(open(os.path.join(HERE, city.KEY, "probe.json"))).get("aeg_ids") or []
+    except Exception:
+        found = []
+    for vid in sorted(set(list(ids) + [str(x) for x in found])):
+        srcs.append({"name": f"AEG feed {vid}", "aeg": vid,
+                     "urls": [f"https://aegwebprod.blob.core.windows.net/json/events/{vid}/events.json"]})
+    for src in srcs:
+        got = []
+        for url in src["urls"]:
+            try:
+                page = sv.fetch_tls(url) if src.get("tls") else sv.fetch(url)
+                got += aeg_rows(page, today, ids) if src.get("aeg") else (src["parser"](page, today) or [])
+            except Exception as e:
+                print(f"  WARN: {src['name']}: {type(e).__name__}: {str(e)[:160]} ({url})")
+        print(f"  {src['name']}: {len(got)} shows")
+        rows += got
+    for r in rows:   # the city's own neighborhood / address for each room
+        v = city.VENUES.get(r.get("venue") or "")
+        if v:
+            if not (r.get("neighborhood") or "").strip(): r["neighborhood"] = v[0]
+            if not (r.get("address") or "").strip(): r["address"] = v[1]
+            if not (r.get("venueUrl") or "").strip(): r["venueUrl"] = v[2]
+    return rows
+
+
+def first_seen(shows, prev_path, today):
+    """firstSeen by slug from the last good feed; new slugs get today."""
+    prev = {}
+    try:
+        for r in json.load(open(prev_path)).get("shows") or []:
+            prev[bs.make_slug(r)] = r.get("firstSeen") or ""
+    except Exception:
+        pass
+    t = today.isoformat()
+    for s in shows:
+        s["firstSeen"] = prev.get(bs.make_slug(s)) or t
+
+
+def finish(shows, today, city=None):
+    """Portland's cleanup passes, in Portland's order."""
+    shows = bs.drop_non_shows(shows)
+    for s in shows:
+        if s.get("title"):
+            s["title"] = bs.clean_title(s["title"])
+        if not (s.get("age") or "").strip():
+            s["age"] = bs.detect_age(s.get("title", ""))
+    n = bs.tm_resale_links(shows)
+    if city is not None:   # a resale (Z) link the learned homes could not replace: the room's own site
+        for s in shows:
+            if bs._TM_RESALE.search(s.get("venueUrl") or "") and s.get("venue") in city.VENUES:
+                s["venueUrl"] = city.VENUES[s["venue"]][2]
+                if bs._TM_RESALE.search(s.get("ticketUrl") or ""):
+                    s["ticketUrl"] = ""
+                n += 1
+    if n:
+        print(f"  Ticketmaster: {n} resale-only links replaced with the venue's own page")
+    bs.apply_ticketers(shows)
+    shows = [s for s in shows if (s.get("date") or "") >= today.isoformat()]
+    deduped, _coll = bs.dedupe_shows(shows)
+    bs.fix_dawn_times(deduped)
+    try:
+        bs._sv().mark_sold_out(deduped)
+    except Exception as e:
+        print(f"  WARN: sold-out pass skipped ({type(e).__name__}: {e})")
+    deduped.sort(key=lambda s: (s["date"], s.get("venue", ""), s.get("title", "")))
+    for i, s in enumerate(deduped, 1):
+        s["id"] = i
+    return deduped
+
+
+def public(rows):
+    return [{k: v for k, v in s.items()
+             if not k.startswith("_") and not (k == "contentType" and not v) and not (k == "actsV" and not v)}
+            for s in rows]
+
+
+def build(key):
+    city = _city(key)
+    out_dir = os.path.join(HERE, city.KEY)
+    os.makedirs(out_dir, exist_ok=True)
+    today = _today()
+    print(f"{city.LABEL}: build for {today}")
+    rows = run_sources(city, today)
+    pulls = [(f"{city.KEY}|music", {"latlong": city.CENTER, "radius": city.RADIUS}),
+             (f"{city.KEY}|comedy", {"classification": "comedy", "latlong": city.CENTER, "radius": city.RADIUS})]
+    events = bs.tm_fetch_guarded(today, pulls, os.path.join(out_dir, "tm_cache.json"), slim=_slim)
+    info = {n: (v[0], v[1]) for n, v in city.VENUES.items()}
+    if events:
+        info = tm_venue_info(city, events)
+        saved = bs._sv().VENUE_INFO
+        bs._sv().VENUE_INFO = info
+        try:
+            m, a, _u = bs.tm_apply(rows, events, today)
+        finally:
+            bs._sv().VENUE_INFO = saved
+        print(f"  Ticketmaster: {len(events)} events -> {m} matched to venue rows, {a} added")
+    shows = finish(rows, today, city)
+    path = os.path.join(out_dir, "shows.json")
+    try:
+        prev_n = len(json.load(open(path)).get("shows") or [])
+    except Exception:
+        prev_n = 0
+    # Same spirit as Portland's build guard: never replace a good feed with a
+    # collapsed one (a dead key, an API outage past the cache's 7 days).
+    if prev_n >= 50 and len(shows) < 0.5 * prev_n:
+        print(f"::warning::{city.LABEL}: {len(shows)} shows vs {prev_n} last time -- not written, last good feed kept")
+        return 1
+    if not shows and not prev_n:
+        print(f"{city.LABEL}: no shows yet (no Ticketmaster key / no feeds answered) -- nothing written")
+        return 0
+    first_seen(shows, path, today)
+    from collections import Counter
+    by_src = Counter("ticketmaster" if s.get("_tm") else "venue feed" for s in shows)
+    pub = public(shows)
+    rooms = Counter(s.get("venue") for s in pub)
+    venues = []
+    for name in sorted(set(info) | set(rooms), key=str.lower):
+        nb, addr = info.get(name, ("", ""))
+        if not nb or not addr:
+            r = next((s for s in pub if s.get("venue") == name), {})
+            nb, addr = nb or r.get("neighborhood", ""), addr or r.get("address", "")
+        venues.append({"name": name, "neighborhood": nb, "address": addr, "shows": rooms.get(name, 0)})
+    gen = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    with open(path, "w") as f:
+        json.dump({"generated": gen, "city": city.LABEL, "source": "Ticketmaster + venue feeds",
+                   "counts": dict(by_src), "shows": pub}, f, indent=2, ensure_ascii=False)
+    with open(os.path.join(out_dir, "venues.json"), "w") as f:
+        json.dump({"generated": gen, "city": city.LABEL, "venues": venues}, f, indent=2, ensure_ascii=False)
+    print(f"Wrote {len(pub)} {city.LABEL} shows across {len(rooms)} venues ({dict(by_src)}); "
+          f"{len(venues)} rooms in venues.json")
+    for v, c in rooms.most_common(40):
+        print(f"    {c:4d}  {v}")
+    return 0
+
+
+def probe(key):
+    """Radius counts, AEG venue ids and page captures -> <city>/probe.json and
+    <city>/captures/. Run by the workflow; never fatal."""
+    city = _city(key)
+    out_dir = os.path.join(HERE, city.KEY)
+    cap_dir = os.path.join(out_dir, "captures")
+    os.makedirs(cap_dir, exist_ok=True)
+    today = _today()
+    rep = {"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "center": city.CENTER, "radius": {}}
+    from collections import Counter
+    for rad in (15, 25, 35):
+        evs = []
+        for cls in ("music", "comedy"):
+            st = {}
+            got = bs.tm_fetch(today, classification=cls, latlong=city.CENTER, radius=rad, status=st)
+            if st.get("skipped"):
+                rep["radius"] = "TM_API_KEY not set"
+                break
+            evs += [e for e in got if not bs._TM_ADDON.search(e.get("name") or "")]
+        if not isinstance(rep["radius"], dict):
+            break
+        towns = Counter(((((e.get("_embedded") or {}).get("venues")) or [{}])[0].get("city") or {}).get("name", "?") for e in evs)
+        rooms = Counter(city.clean_tm_venue(((((e.get("_embedded") or {}).get("venues")) or [{}])[0].get("name") or "")) for e in evs)
+        rep["radius"][str(rad)] = {"events": len(evs), "rooms": len(rooms), "towns": dict(towns.most_common(25)),
+                                   "top_rooms": dict(rooms.most_common(60))}
+        print(f"  radius {rad} mi: {len(evs)} events at {len(rooms)} rooms; towns {dict(towns.most_common(12))}")
+    sv = bs._sv()
+    aeg, caps = set(), {}
+    for name, url in city.CAPTURE:
+        try:
+            try:
+                page = sv.fetch(url)
+                how = "plain"
+            except Exception:
+                page = sv.fetch_tls(url)
+                how = "tls"
+            page = page if isinstance(page, str) else str(page)
+            with open(os.path.join(cap_dir, name + ".html"), "w") as f:
+                f.write(page[:600000])
+            ids = set(re.findall(r"aegwebprod\.blob\.core\.windows\.net/json/events/(\d+)", page))
+            aeg |= ids
+            hints = sorted(set(re.findall(r"(?i)(wp-json/tribe|tribe-events|squarespace|static\.wixstatic|ticketweb\.com|etix\.com|eventbrite\.com|dice\.fm|axs\.com|seetickets\.us|tixr\.com|ticketmaster\.com|spothopperapp|crowdwork|opendate\.io|venuepilot|prekindle|showclix|holdmyticket|rhp-event|turntabletickets|eventim|universe\.com|tockify|google\.com/calendar)", page)))
+            caps[name] = {"url": url, "bytes": len(page), "via": how, "hints": [h.lower() for h in hints], "aeg_ids": sorted(ids)}
+            print(f"  capture {name}: {len(page)} bytes via {how}; hints {caps[name]['hints']}; aeg {sorted(ids)}")
+        except Exception as e:
+            caps[name] = {"url": url, "error": f"{type(e).__name__}: {str(e)[:160]}"}
+            print(f"  capture {name}: FAILED {caps[name]['error']}")
+    rep["aeg_ids"] = sorted(aeg)
+    rep["captures"] = caps
+    with open(os.path.join(out_dir, "probe.json"), "w") as f:
+        json.dump(rep, f, indent=2, ensure_ascii=False)
+    return 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print(__doc__)
+        sys.exit(2)
+    k = sys.argv[1].lower()
+    sys.exit(probe(k) if "--probe" in sys.argv else build(k))

@@ -1,0 +1,202 @@
+"""Seattle: the city file for build_city.py (phase 1, data only -- Dec 14 2026).
+
+Nick: "expansion minded -- start working on getting Seattle." Nothing here
+touches Portland: build_shows.py / scrape_venues.py are imported for their
+shared readers and passes, and everything Seattle writes goes to seattle/.
+
+What a city file holds:
+  KEY, LABEL, TZ          -- folder name, display name
+  CENTER, RADIUS          -- the Ticketmaster pull (miles; see RADIUS below)
+  VENUES                  -- canonical room name -> (neighborhood, address, home page)
+  TM_ALIASES              -- Ticketmaster's spelling -> canonical name
+  neighborhood(...)       -- a room we have no row for: ZIP / city -> neighborhood
+  SOURCES                 -- the venue's own feeds (same shape as scrape_venues.SOURCES)
+  CAPTURE                 -- pages the Actions runner saves to seattle/captures/ so
+                             readers can be written against real copies (the dev
+                             sandbox can't reach venue sites)
+
+The research behind VENUES and the source plan is plan/seattle-venues.md.
+"""
+
+KEY = "seattle"
+LABEL = "Seattle"
+CENTER = "47.6062,-122.3321"     # downtown Seattle
+# 25 miles reaches Bellevue/Redmond/Kirkland/Woodinville, Renton and Lynnwood,
+# and stops short of Tacoma (32 mi) and Everett (25-27 mi: the edge). The
+# probe (build_city.py seattle --probe) prints the counts at 15/25/35 so the
+# radius is chosen on numbers; see seattle/probe.json.
+RADIUS = 25
+
+# name -> (neighborhood, address, home page). Addresses: venue sites / listings,
+# Dec 2026. "?" in plan/seattle-venues.md marks the ones still to confirm.
+VENUES = {
+    # --- AEG / Showbox Presents
+    "The Showbox": ("Downtown", "1426 1st Ave, Seattle, WA 98101", "https://www.showboxpresents.com/"),
+    "Showbox SoDo": ("SoDo", "1700 1st Ave S, Seattle, WA 98134", "https://www.showboxpresents.com/"),
+    # --- Seattle Theatre Group
+    "Paramount Theatre": ("Downtown", "911 Pine St, Seattle, WA 98101", "https://www.stgpresents.org/"),
+    "The Moore Theatre": ("Belltown", "1932 2nd Ave, Seattle, WA 98101", "https://www.stgpresents.org/"),
+    "The Neptune Theatre": ("U District", "1303 NE 45th St, Seattle, WA 98105", "https://www.stgpresents.org/"),
+    # --- big rooms
+    "Climate Pledge Arena": ("Queen Anne", "334 1st Ave N, Seattle, WA 98109", "https://climatepledgearena.com/"),
+    "WaMu Theater": ("SoDo", "800 Occidental Ave S, Seattle, WA 98134", "https://www.lumenfield.com/"),
+    "Lumen Field": ("SoDo", "800 Occidental Ave S, Seattle, WA 98134", "https://www.lumenfield.com/"),
+    "T-Mobile Park": ("SoDo", "1250 1st Ave S, Seattle, WA 98134", "https://www.mlb.com/mariners/ballpark"),
+    "Benaroya Hall": ("Downtown", "200 University St, Seattle, WA 98101", "https://www.seattlesymphony.org/"),
+    "Town Hall Seattle": ("First Hill", "1119 8th Ave, Seattle, WA 98101", "https://townhallseattle.org/"),
+    "McCaw Hall": ("Queen Anne", "321 Mercer St, Seattle, WA 98109", "https://www.mccawhall.com/"),
+    # --- clubs
+    "Neumos": ("Capitol Hill", "925 E Pike St, Seattle, WA 98122", "https://www.neumos.com/"),
+    "Barboza": ("Capitol Hill", "925 E Pike St, Seattle, WA 98122", "https://www.thebarboza.com/"),
+    "The Crocodile": ("Belltown", "2505 1st Ave, Seattle, WA 98121", "https://www.thecrocodile.com/"),
+    "Chop Suey": ("Capitol Hill", "1325 E Madison St, Seattle, WA 98122", "https://chopsuey.com/"),
+    "Tractor Tavern": ("Ballard", "5213 Ballard Ave NW, Seattle, WA 98107", "https://www.tractortavern.com/"),
+    "Sunset Tavern": ("Ballard", "5433 Ballard Ave NW, Seattle, WA 98107", "https://sunsettavern.com/"),
+    "Clock-Out Lounge": ("Beacon Hill", "4864 Beacon Ave S, Seattle, WA 98108", "https://clockoutlounge.com/"),
+    "El Corazon": ("Eastlake", "109 Eastlake Ave E, Seattle, WA 98109", "https://www.elcorazonseattle.com/"),
+    "The Funhouse": ("Eastlake", "109 Eastlake Ave E, Seattle, WA 98109", "https://www.elcorazonseattle.com/"),
+    "Nectar Lounge": ("Fremont", "412 N 36th St, Seattle, WA 98103", "https://www.nectarlounge.com/"),
+    "High Dive": ("Fremont", "513 N 36th St, Seattle, WA 98103", "https://highdiveseattle.com/"),
+    "Hidden Hall": ("Fremont", "400 N 35th St, Seattle, WA 98103", "https://www.hiddenhall.com/"),
+    "Add-a-Ball": ("Fremont", "315 N 36th St, Seattle, WA 98103", "https://www.addaball.com/"),
+    "Fremont Abbey": ("Fremont", "4272 Fremont Ave N, Seattle, WA 98103", "https://fremontabbey.org/"),
+    "Sea Monster Lounge": ("Wallingford", "2202 N 45th St, Seattle, WA 98103", "https://www.seamonsterlounge.com/"),
+    "Little Red Hen": ("Green Lake", "7115 Woodlawn Ave NE, Seattle, WA 98115", "https://www.littleredhen.com/"),
+    "Egan's Ballard Jam House": ("Ballard", "1707 NW Market St, Seattle, WA 98107", "https://www.ballardjamhouse.com/"),
+    "Substation": ("Ballard", "645 NW 45th St, Seattle, WA 98107", "https://www.substationseattle.com/"),
+    "The Royal Room": ("Columbia City", "5000 Rainier Ave S, Seattle, WA 98118", "https://theroyalroomseattle.com/"),
+    "Columbia City Theater": ("Columbia City", "4916 Rainier Ave S, Seattle, WA 98118", "https://columbiacitytheater.com/"),
+    "Skylark Cafe": ("West Seattle", "3803 Delridge Way SW, Seattle, WA 98106", "https://www.skylarkcafe.com/"),
+    "Central Saloon": ("Pioneer Square", "207 1st Ave S, Seattle, WA 98104", "https://www.centralsaloon.com/"),
+    "Comedy Underground": ("Pioneer Square", "109 S Washington St, Seattle, WA 98104", "https://www.comedyunderground.com/"),
+    "Laughs Comedy Club": ("U District", "5220 Roosevelt Way NE, Seattle, WA 98105", "https://www.laughscomedyclub.com/"),
+    "Dimitriou's Jazz Alley": ("Belltown", "2033 6th Ave, Seattle, WA 98121", "https://www.jazzalley.com/"),
+    "The Triple Door": ("Downtown", "216 Union St, Seattle, WA 98101", "https://thetripledoor.net/"),
+    "The Vera Project": ("Queen Anne", "305 Harrison St, Seattle, WA 98109", "https://theveraproject.org/"),
+    "Q Nightclub": ("Capitol Hill", "1426 Broadway, Seattle, WA 98122", "https://www.qnightclub.com/"),
+    "Kremwerk": ("Downtown", "1809 Minor Ave, Seattle, WA 98101", "https://www.kremwerk.com/"),
+    "Washington Hall": ("Central District", "153 14th Ave, Seattle, WA 98122", "https://washingtonhall.org/"),
+    # --- outside the city, inside the radius
+    "Marymoor Park": ("Redmond", "6046 W Lake Sammamish Pkwy NE, Redmond, WA 98052", "https://www.marymoorlive.com/"),
+    "Chateau Ste. Michelle": ("Woodinville", "14111 NE 145th St, Woodinville, WA 98072", "https://www.ste-michelle.com/"),
+    "White River Amphitheatre": ("Auburn", "40601 Auburn Enumclaw Rd, Auburn, WA 98092", "https://www.whiteriveramphitheatre.com/"),
+}
+
+# Ticketmaster's spellings -> the canonical names above. Anything not listed
+# keeps Ticketmaster's name (cleaned by clean_tm_venue below).
+TM_ALIASES = {
+    "Showbox at the Market": "The Showbox",
+    "The Showbox at the Market": "The Showbox",
+    "Showbox": "The Showbox",
+    "Showbox SODO": "Showbox SoDo",
+    "Paramount Theatre - WA": "Paramount Theatre",
+    "Paramount Theatre-WA": "Paramount Theatre",
+    "Moore Theatre": "The Moore Theatre",
+    "Neptune Theatre": "The Neptune Theatre",
+    "Neumo's": "Neumos",
+    "Neumos Crystal Ball Reading Room": "Neumos",
+    "The Crocodile - Seattle": "The Crocodile",
+    "Crocodile": "The Crocodile",
+    "Tractor": "Tractor Tavern",
+    "The Tractor Tavern": "Tractor Tavern",
+    "The Sunset Tavern": "Sunset Tavern",
+    "Sunset Tavern - Seattle": "Sunset Tavern",
+    "High Dive - Seattle": "High Dive",
+    "El Corazon - Seattle": "El Corazon",
+    "El Corazón": "El Corazon",
+    "Funhouse": "The Funhouse",
+    "Jazz Alley": "Dimitriou's Jazz Alley",
+    "Triple Door": "The Triple Door",
+    "Royal Room": "The Royal Room",
+    "Laughs Comedy Spot": "Laughs Comedy Club",
+    "Comedy Underground - Seattle": "Comedy Underground",
+    "WAMU Theater": "WaMu Theater",
+    "WaMu Theater at Lumen Field Event Center": "WaMu Theater",
+    "Climate Pledge Arena - Seattle": "Climate Pledge Arena",
+    "Marymoor Park Concerts": "Marymoor Park",
+    "Marymoor Live": "Marymoor Park",
+    "Chateau Ste Michelle Winery": "Chateau Ste. Michelle",
+    "Chateau Ste. Michelle Winery": "Chateau Ste. Michelle",
+}
+
+# Seattle ZIP -> neighborhood (the room's own ZIP when it has no VENUES row).
+# Coarse on purpose: a ZIP spans several neighborhoods, so this names the one
+# most of its music rooms sit in; VENUES rows always win.
+ZIP_HOODS = {
+    "98101": "Downtown", "98104": "Pioneer Square", "98154": "Downtown", "98164": "Downtown", "98174": "Downtown",
+    "98121": "Belltown", "98102": "Capitol Hill", "98112": "Capitol Hill", "98122": "Capitol Hill",
+    "98103": "Fremont", "98107": "Ballard", "98117": "Ballard", "98105": "U District",
+    "98109": "Queen Anne", "98119": "Queen Anne", "98199": "Magnolia",
+    "98115": "Green Lake", "98125": "Lake City", "98133": "Bitter Lake", "98177": "Broadview",
+    "98134": "SoDo", "98108": "Georgetown", "98144": "Beacon Hill", "98118": "Columbia City",
+    "98116": "West Seattle", "98126": "West Seattle", "98136": "West Seattle", "98106": "West Seattle",
+    "98146": "White Center", "98168": "Tukwila", "98178": "Rainier Beach",
+}
+
+
+def clean_tm_venue(name):
+    """Ticketmaster's venue name -> canonical (alias table, then light cleanup)."""
+    import re
+    n = (name or "").strip()
+    if n in TM_ALIASES:
+        return TM_ALIASES[n]
+    n2 = re.sub(r"\s*[-,]\s*(Seattle|WA|Seattle,\s*WA)$", "", n).strip()
+    return TM_ALIASES.get(n2, n2)
+
+
+def neighborhood(name, address="", city="", postal=""):
+    """Neighborhood for a room: VENUES first, then its Seattle ZIP, then the
+    town (Bellevue, Redmond, Tacoma...) for rooms outside the city."""
+    if name in VENUES:
+        return VENUES[name][0]
+    z = (postal or "")[:5]
+    if (city or "").strip().lower() in ("seattle", "") and z in ZIP_HOODS:
+        return ZIP_HOODS[z]
+    c = (city or "").strip()
+    return c if c and c.lower() != "seattle" else (ZIP_HOODS.get(z, "") or "Seattle")
+
+
+# The venue's own feeds. AEG's public JSON (the Stumptown Music Hall reader)
+# is wired by build_city.py from the venue IDs the capture run finds on
+# showboxpresents.com (seattle/probe.json "aeg_ids"); AEG_IDS here is the
+# hand-confirmed list once known.
+AEG_IDS = {}          # {"<venueId>": "The Showbox", ...} -- filled from the first capture
+SOURCES = []          # indie readers land here as their captures come in (plan/seattle-venues.md)
+
+# Pages the Actions runner saves to seattle/captures/ (the sandbox can't reach
+# venue sites). Each is fetched once per probe run, capped at 1.5 MB.
+CAPTURE = [
+    ("showbox", "https://www.showboxpresents.com/events"),
+    ("showbox-home", "https://www.showboxpresents.com/"),
+    ("neumos", "https://www.neumos.com/"),
+    ("barboza", "https://www.thebarboza.com/"),
+    ("crocodile", "https://www.thecrocodile.com/"),
+    ("chopsuey", "https://chopsuey.com/"),
+    ("tractor", "https://www.tractortavern.com/"),
+    ("sunset", "https://sunsettavern.com/"),
+    ("clockout", "https://clockoutlounge.com/"),
+    ("elcorazon", "https://www.elcorazonseattle.com/"),
+    ("nectar", "https://www.nectarlounge.com/"),
+    ("highdive", "https://highdiveseattle.com/"),
+    ("hiddenhall", "https://www.hiddenhall.com/"),
+    ("addaball", "https://www.addaball.com/"),
+    ("fremontabbey", "https://fremontabbey.org/events/"),
+    ("seamonster", "https://www.seamonsterlounge.com/"),
+    ("littleredhen", "https://www.littleredhen.com/"),
+    ("egans", "https://www.ballardjamhouse.com/"),
+    ("substation", "https://www.substationseattle.com/"),
+    ("royalroom", "https://theroyalroomseattle.com/"),
+    ("columbiacity", "https://columbiacitytheater.com/"),
+    ("skylark", "https://www.skylarkcafe.com/"),
+    ("centralsaloon", "https://www.centralsaloon.com/"),
+    ("comedyunderground", "https://www.comedyunderground.com/"),
+    ("laughs", "https://www.laughscomedyclub.com/"),
+    ("jazzalley", "https://www.jazzalley.com/www-home/calendar.jsp"),
+    ("tripledoor", "https://thetripledoor.net/"),
+    ("vera", "https://theveraproject.org/events/"),
+    ("qnightclub", "https://www.qnightclub.com/"),
+    ("kremwerk", "https://www.kremwerk.com/"),
+    ("washingtonhall", "https://washingtonhall.org/events/"),
+    ("townhall", "https://townhallseattle.org/events/"),
+    ("stg", "https://www.stgpresents.org/events"),
+]

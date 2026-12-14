@@ -1748,7 +1748,7 @@ def _tm_slim(ev):
 TM_HEALTH = []   # Ticketmaster pulls that fell back to the cache this build (-> shows.json "health")
 
 
-def tm_fetch_guarded(today, pulls, cache_path=None, fetch=None):
+def tm_fetch_guarded(today, pulls, cache_path=None, fetch=None, slim=None):
     """Run each Ticketmaster pull; when one fails or comes back far smaller
     than last time, use the last good pull for it instead of losing its shows.
 
@@ -1789,7 +1789,7 @@ def tm_fetch_guarded(today, pulls, cache_path=None, fetch=None):
         else:
             events += got
             if got or not prev_ev:
-                cache[key] = {"at": today_s, "events": [_tm_slim(e) for e in got]}
+                cache[key] = {"at": today_s, "events": [(slim or _tm_slim)(e) for e in got]}
                 changed = True
     if changed:
         try:

@@ -1923,6 +1923,47 @@ def strum_snapshot_check():
     print("  ok   strum snapshot                walled -> Dec 11 web-reader copy, 5 rows; stale/unstamped ignored")
 
 
+
+def seattle_city_check():
+    """Seattle phase 1 (Dec 14 2026): build_city.py turns a Ticketmaster pull
+    into Seattle rows through Portland's own passes -- aliases to canonical
+    rooms, neighborhoods from the city table / ZIP / town, add-ons and past
+    shows out, comedy tagged, a resale (Z) link sent to the room's own site --
+    and the AEG reader splits a feed by venue. No network."""
+    import datetime as _dt, copy
+    sys.path.insert(0, HERE)
+    import build_city as bc
+    city = bc._city("seattle")
+    today = _dt.date(2026, 12, 14)
+    evs = json.load(open(os.path.join(FIX, "seattle-tm-sample.json")))["events"]
+    info = bc.tm_venue_info(city, copy.deepcopy(evs))
+    want = {"Neumos": "Capitol Hill", "Paramount Theatre": "Downtown", "Tractor Tavern": "Ballard",
+            "Ballard Tiny Bar": "Ballard", "Meydenbauer Theatre": "Bellevue"}
+    bad = {k: info.get(k, ("?",))[0] for k, v in want.items() if info.get(k, ("?",))[0] != v}
+    evs2 = copy.deepcopy(evs)
+    info = bc.tm_venue_info(city, evs2)
+    rows = []
+    saved = bc.bs._sv().VENUE_INFO
+    bc.bs._sv().VENUE_INFO = info
+    try:
+        bc.bs.tm_apply(rows, evs2, today)
+    finally:
+        bc.bs._sv().VENUE_INFO = saved
+    shows = bc.finish(rows, today, city)
+    titles = sorted(s["title"] for s in shows)
+    com = [s for s in shows if s.get("contentType") == "comedy"]
+    z = [s for s in shows if s["venue"] == "Tractor Tavern"]
+    aeg = bc.aeg_rows(open(os.path.join(FIX, "stumptownmusichall-aeg.json")).read(), _dt.date(2026, 12, 7), {"135169": "Test Room"})
+    ok = (not bad and titles == ["Bellevue Jazz Night", "Resale Echo", "Some Band", "Taylor Tomlinson: Save Me", "Wolf Alice"]
+          and len(com) == 1 and z and z[0]["venueUrl"] == "https://www.tractortavern.com/" and not z[0].get("ticketUrl")
+          and aeg and all(r["venue"] == "Test Room" for r in aeg)
+          and city.neighborhood("x", "", "Seattle", "98118") == "Columbia City" and city.neighborhood("x", "", "Tacoma", "98402") == "Tacoma")
+    if not ok:
+        print(f"  FAIL seattle city                 hoods off {bad}; titles {titles}; comedy {len(com)}; tractor {z[:1]}; aeg {len(aeg)}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   seattle city                  TM sample -> {len(shows)} rows (parking + past out, comedy tagged, Z -> venue site); AEG split {len(aeg)} rows")
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1957,3 +1998,4 @@ if __name__ == "__main__":
     strum_tls_check()
     strum_snapshot_check()
     tribe_pages_check()
+    seattle_city_check()
