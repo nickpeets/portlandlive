@@ -13614,6 +13614,19 @@ html.ros-app.ros-people body{overflow:hidden}
 .ad-sheet .wg-more{font-size:15px;color:#a14a23;background:none;border:0;padding:6px 0;font-family:'Oswald',sans-serif;letter-spacing:.5px;text-transform:uppercase}
 .ad-sheet .wg-others{font-size:15px;color:#5a4636}
 </style>
+<style>
+/* ROUND 4 (Dec 14 2026): the show page's action bar exists only in show-page mode, and a past show's stub
+   status sits at the top of its sheet. App only. */
+html.ros-app:not(.ros-detail) .ad-bar{display:none !important}
+.ad-dym{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;border-radius:14px;background:#fdf0e6;border:1.5px solid #e3b79a}
+.ad-dym.done{background:#e8f0ea;border-color:#c9d8cd}
+html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;color:#fbf6ea;opacity:1}
+.ad-dym .tk{font-size:28px;line-height:1}
+.ad-dym .m{flex:1 1 0;min-width:180px;display:flex;flex-direction:column;gap:2px}
+.ad-dym b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:19px;color:#3a2a1e}
+.ad-dym .m span{font-size:16px;color:#5a4636}
+.ad-dym-go{flex:1 1 100%;height:48px;border-radius:24px;border:0;background:#b5562b;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+</style>
 <nav id="appTabs" aria-label="App sections">
   <button type="button" data-tab="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg>Swipe</button>
   <button type="button" data-tab="following"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Following</button>
@@ -13921,6 +13934,8 @@ html.ros-app.ros-people body{overflow:hidden}
     draw();
   }
   function show(keep){
+    if(parseRoute().type !== 'feed') return;
+    root.classList.remove('ros-detail');
     if(!showList()){ if(typeof flashStub === 'function') flashStub('Swipe works on show lists'); return; }
     if(!keep) SW.mode = sectionOn() ? 'all' : 'tonight';
     place();
@@ -14017,7 +14032,7 @@ html.ros-app.ros-people body{overflow:hidden}
       P.addListener('registration', function(t){ if(t && t.value) sb.rpc('register_push_token', { p_token: t.value, p_platform: 'ios' }).then(function(){}, function(){}); });
       P.addListener('pushNotificationActionPerformed', function(a){
         var d = a && a.notification && a.notification.data; var u = d && d.url;
-        if(u && /^\//.test(u)) location.href = u;
+        if(u && /^\//.test(u)) appGo(u);
       });
       P.requestPermissions().then(function(r){ if(r && r.receive === 'granted') P.register(); }, function(){});
     }catch(_){ }
@@ -14124,6 +14139,9 @@ html.ros-app.ros-people body{overflow:hidden}
   var SEARCHING = false;
   function setPageClass(){
     var t = parseRoute().type;
+    // Round 4 (Nick's screenshot: a show page's bar and a missing header under the deck): the deck only
+    // lives on the feed. Any other route closes it, and show-page mode is on only on a show route.
+    if(t !== 'feed' && SW.open) hide();
     root.classList.toggle('ros-search', t === 'feed' && !SW.open && !state.following && (SEARCHING || !!(state.q && state.q.trim())));
     root.classList.toggle('ros-detail', t === 'show');
     root.classList.toggle('ros-thread', t === 'dm');
@@ -14245,6 +14263,17 @@ html.ros-app.ros-people body{overflow:hidden}
     var rest = hd.querySelector('.ad-slot-rest'); rest.style.cssText = 'display:flex;flex-direction:column;gap:14px';
     Array.prototype.slice.call(grid.children).forEach(function(n){ if(n.matches && n.matches('section, .ph, .cmts, .mod-panel, .rp-mod')) rest.appendChild(n); });
     if(kind !== 'upcoming'){ var iwt = grid.querySelector('.iwt-btn'); if(iwt) hd.querySelector('.ad-slot-iwt').appendChild(iwt); }
+    // Round 4: a past show says plainly whether its stub is yours, and the claim is one big button
+    // (it presses this page's own "I was there", so the stub is minted for this show and no other).
+    var iwtB = hd.querySelector('.ad-bar .iwt-btn');
+    if(iwtB){
+      var done = !!iwtB.disabled, dc = document.createElement('div');
+      dc.className = 'ad-dym' + (done ? ' done' : '');
+      dc.innerHTML = done ? '<span class="tk">\ud83c\udf9f\ufe0f</span><span class="m"><b>On your shelf</b><span>Your stub for ' + e(headliner(s)) + ' is on your stub wall.</span></span>'
+        : '<span class="tk">\ud83c\udf9f\ufe0f</span><span class="m"><b>Did you make it?</b><span>Say so and keep the stub for ' + e(headliner(s)) + '.</span></span><button type="button" class="ad-dym-go">I was there</button>';
+      var dg = dc.querySelector('.ad-dym-go'); if(dg) dg.addEventListener('click', function(){ iwtB.click(); });
+      hd.querySelector('.ad-top').insertAdjacentElement('afterend', dc);
+    }
     var hint = document.createElement('div'); hint.className = 'ad-hint'; hint.textContent = 'Swipe down to go back'; hd.querySelector('.ad-sheet').appendChild(hint);
     // Wiring
     hd.querySelector('.ad-back').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); back(); });
@@ -14265,6 +14294,21 @@ html.ros-app.ros-people body{overflow:hidden}
   }
   // Back from a show page: the previous screen if we came from one in the app, else the deck.
   var ROUTES = 0;
+  // Round 4: links into the app from a phone notification (/show/<slug>/, /#/u/<handle>) or an in-page
+  // link to a show's share page open the show inside the app, never the static share page.
+  function appGo(u){
+    var m = /^\/show\/([^\/?#]+)\/?(?:[?#].*)?$/.exec(u || '');
+    if(m && !/^(tonight|this-week|this-weekend)$/.test(m[1])){ try{ lightboxClose(); }catch(_){} if(SW.open) hide(); location.hash = '#/show/' + m[1]; return; }
+    var h = /^\/(#\/.*)$/.exec(u || '');
+    if(h){ if(SW.open) hide(); location.hash = h[1]; return; }
+    location.href = u;
+  }
+  window.rosAppGo = appGo;
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest && ev.target.closest('a[href^="/show/"]'); if(!a || a.target === '_blank') return;
+    var u = a.getAttribute('href'); if(/^\/show\/(tonight|this-week|this-weekend)\/?$/.test(u)) return;
+    ev.preventDefault(); appGo(u);
+  }, true);
   function back(){ if(ROUTES > 1) history.back(); else { try{ goHome(); }catch(_){ location.hash = ''; } } }
   // Miracles folds to one line ("1 free ticket offered") and opens on tap. Its own renders replace the
   // head, so the summary is put back whenever the section redraws.
@@ -14461,13 +14505,12 @@ html.ros-app.ros-people body{overflow:hidden}
     var html = '<div class="ap-hero" style="background:' + p[0] + ';color:' + p[1] + '"><div class="sun" style="background:' + p[2] + '"></div>'
       + '<div class="ap-kick" style="font-family:Oswald,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase">Band</div>'
       + '<h2 style="font-family:\'Alfa Slab One\',serif;font-weight:400;font-size:30px;line-height:1.08;margin:4px 0 0;color:' + p[1] + '">' + e(name) + (ver && typeof verDrop === 'function' ? ' ' + verDrop(24) : '') + '</h2>'
-      + '<div style="font-size:14px;margin-top:6px;opacity:.9">' + up.length + (up.length === 1 ? ' show coming up' : ' shows coming up') + ' · ' + past.length + ' played before</div></div>'
+      + '<div style="font-size:14px;margin-top:6px;opacity:.9">' + up.length + (up.length === 1 ? ' show coming up' : ' shows coming up') + '</div></div>'
       + '<div class="ap-btns" style="margin-top:14px"><button type="button" class="ap-btn solid" style="flex:1" data-ap-bfav>' + ICON.smHeart + ' ' + (on ? 'Following' : 'Follow') + '</button>'
       + '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>'
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No Portland dates right now. Follow and we’ll tell you when they add one.</div>')
-      + (past.length ? '<div class="ap-note"><b>' + past.length + '</b><span>' + (past.length === 1 ? 'show' : 'shows') + ' on record from ' + e(name) + '. Seen them? Tap “I was there” on a past show.</span></div>'
-        + '<div class="ap-k">Past shows</div><div class="ap-past">' + past.slice(0, 12).map(function(s){ s._slug = s._slug || makeSlug(s); return '<a href="#/show/' + encodeURIComponent(s._slug) + '">' + e(s.venue || '') + ' · ' + e(typeof bpShortDate === 'function' ? bpShortDate(s.date) : s.date) + '</a>'; }).join(' &nbsp;·&nbsp; ') + '</div>' : '')
+      + (past.length ? '<div class="ap-k">Past shows</div><div class="ap-past">' + past.slice(0, 12).map(function(s){ s._slug = s._slug || makeSlug(s); return '<a href="#/show/' + encodeURIComponent(s._slug) + '">' + e(s.venue || '') + ' · ' + e(typeof bpShortDate === 'function' ? bpShortDate(s.date) : s.date) + '</a>'; }).join(' &nbsp;·&nbsp; ') + '</div>' : '')
       + (ver ? '' : '<a class="ap-claim" href="mailto:hello@rainorshows.com?subject=' + encodeURIComponent('Claim band page: ' + name) + '">In this band? Claim this page</a>');
     // Keep the site's own extras (follow alerts line, moderator tools) below, hidden from view if empty.
     wrap.innerHTML = html;
