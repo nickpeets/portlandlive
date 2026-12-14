@@ -13368,6 +13368,11 @@ html.ros-app .header-utility{margin-left:auto}   /* the right end of the header 
 html.ros-app .ph-strip-head{background:#fffaf0;border:1px solid #e4d8bd;color:#3a2a1e;border-radius:14px}
 html.ros-app .ph-strip-head .pf-count,html.ros-app .ph-strip-caret{color:#5a4636;opacity:1}
 html.ros-app .ph-strip-pill{border-color:#b9a77f;color:#2f4a3e;opacity:1}
+/* Open Miracle: gold chip on the poster (the site's Miracle gold), gold card on the show page. */
+html.ros-app .sw-mir{position:absolute;top:14px;left:14px;z-index:3;height:34px;padding:0 13px;border-radius:17px;border:0;background:#e3b23c;color:#3a2a10;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.4px;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+html.ros-app .ad-sheet .tx.tx-live{background:#f6dc8f;border-color:#e3b23c;box-shadow:0 0 0 3px rgba(227,178,60,.35)}
+html.ros-app .ad-sheet .tx.tx-live .tx-head h3{color:#3a2a10}
+html.ros-app .ad-sheet .tx.tx-live .tx-head .ad-txsub{color:#3a2a10;font-weight:600}
 /* 2. Swipe card: the cream "more" button from PosterCover. */
 html.ros-app .sw-more{width:40px;height:40px;border:0;background:#f3ead7;color:#4a3526}
 html.ros-app .sw-info{padding:70px 64px 18px 18px;background:linear-gradient(180deg,rgba(20,14,10,0) 0%,rgba(20,14,10,.78) 45%,rgba(20,14,10,.92) 100%)}
@@ -13884,8 +13889,19 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var base = filtered();
     var r = range(mode);
     if(!r) return base;
-    return sortShows(base.filter(function(s){ return (s.date || '') >= r[0] && (s.date || '') <= r[1]; }));
+    var list = sortShows(base.filter(function(s){ return (s.date || '') >= r[0] && (s.date || '') <= r[1]; }));
+    // Dec 14 2026 (Nick): shows with a free ticket still up for grabs (an open Miracle) go first on their
+    // day. Read from a snapshot taken when the deck is built or the day changes, so counts that land while
+    // you're swiping never reshuffle the cards on screen.
+    var mir = SW.mir || {};
+    return list.map(function(s, i){ return [s, i]; }).sort(function(a, b){
+      var da = a[0].date || '', db = b[0].date || '';
+      if(da !== db) return da < db ? -1 : 1;
+      var ma = mir[slugOf(a[0])] ? 1 : 0, mb = mir[slugOf(b[0])] ? 1 : 0;
+      return mb - ma || a[1] - b[1];
+    }).map(function(x){ return x[0]; });
   }
+  function mirSnap(){ SW.mir = Object.assign({}, (typeof MIRACLES !== 'undefined' && MIRACLES) || {}); }
   function topOffset(){ var h = document.getElementById('siteHeader'); var b = h ? h.getBoundingClientRect().bottom : 0; return Math.max(0, Math.round(b)); }
   function place(){ ov.style.top = topOffset() + 'px'; }
   // The drawn stand-in poster (no imageUrl, or it fails): kicker, big slab name, a sun, a stripe band -- like the mock.
@@ -13927,7 +13943,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var r = range(SW.mode), oneDay = r && r[0] === r[1];
     var dl = typeof shortDate === 'function' ? shortDate(s.date) : s.date;
     var when = oneDay ? (s.time || dl) : dl + (s.time ? ' · ' + s.time : '');
-    return '<div class="sw-card' + (i === 0 ? ' is-top' : '') + '" style="--i:' + i + '">' + pic(s)
+    var mchip = mirChip(s);
+    return '<div class="sw-card' + (i === 0 ? ' is-top' : '') + '" style="--i:' + i + '">' + pic(s) + mchip
       + '<div class="sw-info"><div class="sw-title">' + e(s.title) + '</div>'
       + '<div class="sw-venue">' + e(s.venue) + (s.neighborhood ? ' · ' + e(s.neighborhood) : '') + '</div>'
       + '<div class="sw-meta"><span class="sw-when">' + e(when) + '</span>' + chips + '</div>'
@@ -13936,6 +13953,26 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + '</div></div>';
   }
   function cur(){ return SW.list[SW.idx]; }
+  // The gold "Free ticket" chip (an open Miracle). Synced in place when the counts change, never by
+  // rebuilding the card, so the poster under it doesn't flicker.
+  function mirChip(s){
+    var mn = (typeof MIRACLES !== 'undefined' && s && MIRACLES[slugOf(s)]) || 0;
+    return mn ? '<button type="button" class="sw-mir" data-sw-mir aria-label="' + e(miracleWord(mn)) + ' \u2014 claim on the show page">\ud83c\udf9f\ufe0f ' + (mn === 1 ? 'Free ticket' : mn + ' free tickets') + '</button>' : '';
+  }
+  function syncMirChips(){
+    var cards = deck.querySelectorAll('.sw-card'), n = SW.list.length;
+    for(var k = 0; k < cards.length; k++){
+      var c = cards[k], i = +(c.style.getPropertyValue('--i') || 0), s = SW.list[(SW.idx + i) % n];
+      var want = mirChip(s), have = c.querySelector('.sw-mir');
+      if(have && !want) have.remove();
+      else if(want && (!have || have.outerHTML !== want)){ if(have) have.remove(); c.insertAdjacentHTML('afterbegin', want); }
+    }
+  }
+  deck.addEventListener('pointerdown', function(ev){ if(ev.target.closest('[data-sw-mir]')) ev.stopPropagation(); }, true);
+  deck.addEventListener('click', function(ev){
+    if(!ev.target.closest('[data-sw-mir]')) return;
+    ev.stopPropagation(); var c = cur(); if(c) window.__goMiracles = slugOf(c); details();
+  }, true);
   // First time only: a small "swipe" hint over the first card, then never again (no permanent row).
   function coach(top){
     if(!top || SW.list.length < 2) return;
@@ -13977,7 +14014,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var dsig = SW.mode + '|' + SW.idx + '|' + n;
     for(var q = 0; q < Math.min(3, n); q++){ var qs = SW.list[(SW.idx + q) % n]; dsig += '|' + slugOf(qs) + '|' + (qs.imageUrl || '') + '|' + (qs.title || '') + '|' + (qs.time || ''); }
     if(dsig === SW.drawnSig && deck.querySelector('.sw-card.is-top') && !deck.querySelector('.fly-next, .fly-back')){
-      paintTally(); paintActs(); return;
+      paintTally(); paintActs(); syncMirChips(); return;
     }
     SW.drawnSig = dsig;
     // Three cards deep, drawn back to front so the top card is last in the DOM.
@@ -13989,7 +14026,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     coach(top);
     if(top){
       top.addEventListener('pointerdown', dragStart);
-      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]')) return; lightbox(); });
+      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]')) return; lightbox(); });
       var more = top.querySelector('[data-sw-more]');
       if(more){ more.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); }); more.addEventListener('click', function(ev){ ev.stopPropagation(); details(); }); }
     }
@@ -14209,7 +14246,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     if(parseRoute().type !== 'feed') return;
     root.classList.remove('ros-detail');
     if(!showList()){ if(typeof flashStub === 'function') flashStub('Swipe works on show lists'); return; }
-    if(!keep) SW.mode = sectionOn() ? 'all' : 'tonight';
+    if(!keep){ SW.mode = sectionOn() ? 'all' : 'tonight'; mirSnap(); }
     place();
     SW.open = true; ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
     refresh(keep);
@@ -14237,7 +14274,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     menu.style.left = Math.max(8, pill.offsetLeft) + 'px';
     menu.classList.add('on'); pill.setAttribute('aria-expanded', 'true');
   }
-  function setMode(m){ closeMenu(); if(m === SW.mode && SW.list.length) return; SW.mode = m; SW.sig = ''; refresh(false); }
+  function setMode(m){ closeMenu(); if(m === SW.mode && SW.list.length) return; SW.mode = m; SW.sig = ''; mirSnap(); refresh(false); }
   pill.addEventListener('click', function(ev){ ev.stopPropagation(); if(menuOpen()) closeMenu(); else openMenu(); });
   ov.addEventListener('click', function(ev){
     var b = ev.target.closest && ev.target.closest('[data-sw-mode]');
@@ -14367,6 +14404,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   // its poster is decoded, the first counts are in (or 1.5s passed), and the fonts are loaded -- or once a
   // non-deck page (a deep link) has drawn. After that, updates patch in place; nothing fades.
   var REVEALED = !document.documentElement.classList.contains('ros-boot');
+  var MIR0 = (typeof MIRACLES !== 'undefined') ? MIRACLES : null;
   function reveal(){ if(REVEALED) return; REVEALED = true; document.documentElement.classList.remove('ros-boot'); }
   function fontsThen(fn){ var done = false, go = function(){ if(!done){ done = true; fn(); } }; try{ document.fonts.ready.then(go, go); }catch(_){ go(); } setTimeout(go, 800); }
   var firstAt = 0, waiting = false;
@@ -14381,7 +14419,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
         if(!firstAt) firstAt = Date.now();
         var img = top.querySelector('.sw-pic img');
         var counts = typeof TALLIES !== 'undefined' && TALLIES && (Object.keys(TALLIES.g || {}).length || Object.keys(TALLIES.h || {}).length);
-        if((!img || img.complete) && (counts || Date.now() - firstAt > 400)){
+        var mirIn = typeof MIRACLES === 'undefined' || MIRACLES !== MIR0;   // the free-ticket list has loaded (it leads the deck)
+        if(mirIn && JSON.stringify(MIRACLES) !== JSON.stringify(SW.mir || {}) && SW.idx === 0){ mirSnap(); SW.sig = ''; refresh(false); }
+        if((!img || img.complete) && ((counts && mirIn) || Date.now() - firstAt > 1200)){
           waiting = true;
           var p = (img && img.decode) ? img.decode().catch(function(){}) : Promise.resolve();
           var cap = new Promise(function(ok){ setTimeout(ok, 600); });
@@ -14393,6 +14433,12 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     setTimeout(bootReady, 80);
   })();
   setTimeout(reveal, 12000);
+  // Miracles that load before the deck is on screen still lead the first deck (no one has seen it yet).
+  (function mirEarly(){
+    if(REVEALED) return;
+    try{ if(SW.open && SW.idx === 0 && typeof MIRACLES !== 'undefined' && JSON.stringify(MIRACLES) !== JSON.stringify(SW.mir || {})){ mirSnap(); SW.sig = ''; refresh(false); } }catch(_){}
+    setTimeout(mirEarly, 200);
+  })();
   var boot = setInterval(function(){
     tries++;
     if(tries > 60){ clearInterval(boot); return; }
@@ -14679,8 +14725,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   if(typeof renderShowDetail === 'function'){
     var _rsd = renderShowDetail;
     renderShowDetail = function(wrap, show, kind){
+      var goM = window.__goMiracles;
       var r = _rsd.apply(this, arguments);
-      try{ setPageClass(); appDetail(wrap, show, kind); }catch(err){ console.warn('[app] detail', err); }
+      try{ setPageClass(); appDetail(wrap, show, kind); if(goM){ var tx = wrap.querySelector('.ad-sheet .tx'); if(tx){ tx.classList.add('ad-open'); setTimeout(function(){ try{ tx.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(_){} }, 500); } } }catch(err){ console.warn('[app] detail', err); }
       return r;
     };
   }
