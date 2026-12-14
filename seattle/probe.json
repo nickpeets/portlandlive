@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T20:05:22+00:00",
+  "at": "2026-12-14T20:28:07+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -182,7 +182,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 80178,
+      "bytes": 80385,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -308,17 +308,11 @@
     },
     "fremontabbey": {
       "url": "https://fremontabbey.org/events/",
-      "bytes": 252343,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com",
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1102334,
+      "bytes": 1102246,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -338,7 +332,7 @@
     },
     "substation": {
       "url": "https://www.substationseattle.com/",
-      "bytes": 148299,
+      "bytes": 148322,
       "via": "plain",
       "hints": [
         "eventbrite.com"
@@ -347,10 +341,7 @@
     },
     "royalroom": {
       "url": "https://theroyalroomseattle.com/",
-      "bytes": 71639,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
     },
     "columbiacity": {
       "url": "https://columbiacitytheater.com/",
@@ -368,10 +359,7 @@
     },
     "centralsaloon": {
       "url": "https://www.centralsaloon.com/",
-      "bytes": 284414,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
     },
     "comedyunderground": {
       "url": "https://www.comedyunderground.com/",
@@ -393,7 +381,7 @@
     },
     "tripledoor": {
       "url": "https://thetripledoor.net/",
-      "bytes": 256893,
+      "bytes": 257905,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
@@ -441,12 +429,7 @@
     },
     "stg": {
       "url": "https://www.stgpresents.org/events",
-      "bytes": 461566,
-      "via": "tls",
-      "hints": [
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge status 202 from https://www.stgpresents.org/events"
     },
     "tractor-wpjson": {
       "url": "https://www.tractortavern.com/wp-json/",
@@ -471,10 +454,7 @@
     },
     "royalroom-wpjson": {
       "url": "https://theroyalroomseattle.com/wp-json/",
-      "bytes": 534636,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
     },
     "vera-wpjson": {
       "url": "https://theveraproject.org/wp-json/",
@@ -485,10 +465,7 @@
     },
     "centralsaloon-wpjson": {
       "url": "https://www.centralsaloon.com/wp-json/",
-      "bytes": 758224,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/wp-json/"
     },
     "laughs-wpjson": {
       "url": "https://www.laughscomedyclub.com/wp-json/",
@@ -559,12 +536,7 @@
     },
     "fremontabbey-cal": {
       "url": "https://fremontabbey.org/calendar",
-      "bytes": 27903,
-      "via": "plain",
-      "hints": [
-        "google.com/calendar"
-      ],
-      "aeg_ids": []
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
     },
     "skylark-cal": {
       "url": "https://www.skylarkcafe.com/calendar",
@@ -577,7 +549,7 @@
     },
     "tripledoor-cal": {
       "url": "https://thetripledoor.net/mainstage-calendar",
-      "bytes": 256893,
+      "bytes": 257905,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
@@ -585,7 +557,7 @@
     "neumos-events": {
       "url": "https://www.neumos.com/events",
       "bytes": 35818,
-      "via": "plain",
+      "via": "tls",
       "hints": [
         "axs.com"
       ],
