@@ -1964,6 +1964,23 @@ def seattle_city_check():
         sys.exit(1)
     print(f"  ok   seattle city                  TM sample -> {len(shows)} rows (parking + past out, comedy tagged, Z -> venue site); AEG split {len(aeg)} rows")
 
+
+def seattle_townhall_check():
+    """Town Hall Seattle (Dec 14 2026 capture): the Tribe feed is 49 events, mostly talks; the reader keeps
+    the concerts (music words in the title or description, never Civics / Science)."""
+    import datetime as _dt
+    sys.path.insert(0, HERE)
+    import city_seattle as cs
+    rows = cs.parse_townhall(open(os.path.join(FIX, "seattle-townhall-tribe.json")).read(), _dt.date(2026, 12, 14))
+    t = " | ".join(r["title"] for r in rows)
+    ok = (5 <= len(rows) <= 20 and "Duke Ellington" in t and "Larry Carlton" in t and "Global Rhythms" in t
+          and "Behind the Byline" not in t and "Psychedelic" not in t and all(r["venue"] == "Town Hall Seattle" for r in rows))
+    if not ok:
+        print(f"  FAIL seattle townhall              {len(rows)} rows: {t[:300]}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   seattle townhall              {len(rows)} music nights of 49 events (talks and civics out)")
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -1999,3 +2016,4 @@ if __name__ == "__main__":
     strum_snapshot_check()
     tribe_pages_check()
     seattle_city_check()
+    seattle_townhall_check()

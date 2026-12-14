@@ -161,7 +161,42 @@ def neighborhood(name, address="", city="", postal=""):
 # showboxpresents.com (seattle/probe.json "aeg_ids"); AEG_IDS here is the
 # hand-confirmed list once known.
 AEG_IDS = {}          # {"<venueId>": "The Showbox", ...} -- filled from the first capture
-SOURCES = []          # indie readers land here as their captures come in (plan/seattle-venues.md)
+# ---- Town Hall Seattle (Tribe REST). Mostly talks, readings and civics nights; only the music is kept:
+# a music word in the title or the event's own description, and never the Civics / Science series.
+import re as _re
+_TH_MUSIC = _re.compile(r"(?i)\b(concert|music|musician|jazz|orchestra|symphon|opera|quartet|trio|quintet|ensemble|choir|chorus|"
+                        r"guitar|guitarist|pianist|piano|violin|cellist|singer|songwriter|band|sings?|vocalist|oud|global rhythms|son jarocho|bluegrass|folk)\b")
+_TH_NOT = {"civics", "science"}
+# The description has to say it's a performance; a book talk with a musician on stage is still a talk.
+_TH_DESC = _re.compile(r"(?i)\b(concert|virtuoso|guitar|jazz|orchestra|orquesta|quartet|symphony|choir|evening of music|night of music|live music)\b")
+_TH_TALK = _re.compile(r"(?i)\b(joins us to discuss|in conversation|discuss(es|ing)?|memoir|debut novel|new book|author of|reading from|lecture|panel)\b")
+
+
+def parse_townhall(text, today):
+    import json as _json, html as _h
+    try:
+        data = _json.loads(text)
+    except Exception:
+        return []
+    def music(e):
+        cats = {_h.unescape(c.get("name") or "").lower() for c in (e.get("categories") or [])}
+        if cats & _TH_NOT:
+            return False
+        title = _h.unescape(e.get("title") or "")
+        desc = _h.unescape(_re.sub(r"<[^>]+>", " ", e.get("description") or ""))[:600]
+        if _TH_TALK.search(desc) or _TH_TALK.search(title):
+            return False
+        return bool(_TH_MUSIC.search(title) or _TH_DESC.search(desc))
+    data["events"] = [e for e in data.get("events") or [] if music(e)]
+    data.pop("next_rest_url", None)
+    import scrape_venues as _sv
+    return _sv._tribe_rows(_json.dumps(data), today, "Town Hall Seattle", "https://townhallseattle.org/events/")
+
+
+SOURCES = [
+    {"name": "Town Hall Seattle (Tribe REST)", "parser": parse_townhall,
+     "urls": ["https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=100"]},
+]
 
 # Pages the Actions runner saves to seattle/captures/ (the sandbox can't reach
 # venue sites). Each is fetched once per probe run, capped at 1.5 MB.
