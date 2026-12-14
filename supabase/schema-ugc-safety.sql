@@ -150,7 +150,7 @@ create or replace function public.ros_ugc_has_slur(p text)
 returns boolean language sql immutable as $$
   select public.ros_ugc_norm(p) ~ (
     '\m('
-    || 'n+i+g+(e|a)+r+s?|n+i+g+g+(a|u)+(s|z|h)?\M|n+i+g+l+e+t+s?'
+    || 'n+i+g+(e|a)+r+s?\M|n+i+g+g+(a|u)+(s|z|h)?\M|n+i+g+l+e+t+s?'
     || '|f+a+g+s?\M|f+a+g+g+(o|e)+t+s?|f+a+g+g+e+r+s?|f+a+g+g+y\M'
     || '|k+i+k+e+s?\M|k+y+k+e+s?\M|c+h+i+n+k+s?\M|g+o+o+k+s?\M|s+p+i+c+k?s?\M|w+e+t+b+a+c+k+s?'
     || '|b+e+a+n+e+r+s?\M|r+a+g+h+e+a+d+s?|t+o+w+e+l+h+e+a+d+s?|c+o+o+n+s?\M|p+a+k+i+s?\M|j+i+g+a+b+o+o+s?'
