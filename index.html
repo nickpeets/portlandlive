@@ -5184,7 +5184,8 @@ async function renderThreadRoute(handle){
   });
   ta.addEventListener('input', function(){ if(ta.value.trim()) typing.ping(); else typing.stop(); });
   ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
-  ta.focus();
+  // In the iPhone app the keyboard waits for a tap (Dec 14 2026, Nick: "messages defaults to keyboard on").
+  if(!document.documentElement.classList.contains('ros-app')) ta.focus();
 }
 
 function peopleRow(u, removable, unfollowable){
@@ -8821,7 +8822,7 @@ async function inboxOpenDm(idx){
         if(rr && rr.error){ console.warn('[inbox] dm send failed:', rr.error.message || rr.error); if((typeof ugcErrText==='function'&&ugcErrText(rr.error)) && typeof flashStub === 'function') flashStub(ugcErrText(rr.error)); send.disabled = false; return; }
         input.value = ''; panelTyping.stop(); await load(true); input.focus();
       });
-      input.focus();
+      if(!document.documentElement.classList.contains('ros-app')) input.focus();
     } else if(body){
       body.outerHTML = html;
     }
@@ -13166,7 +13167,7 @@ function ugcErrText(err){
   window.rosDeleteAccount = function(){
     if(typeof window.quickMenuClose === 'function') window.quickMenuClose();
     var o = build(); o.querySelector('#delConfirm').value = ''; o.querySelector('#delGo').disabled = true; o.querySelector('#delMsg').textContent = '';
-    o.hidden = false; setTimeout(function(){ try{ o.querySelector('#delConfirm').focus(); }catch(_){} }, 50);
+    o.hidden = false; if(!document.documentElement.classList.contains('ros-app')) setTimeout(function(){ try{ o.querySelector('#delConfirm').focus(); }catch(_){} }, 50);
   };
   var btn = document.getElementById('acctDeleteBtn');
   if(btn) btn.addEventListener('click', function(e){ e.stopPropagation(); window.rosDeleteAccount(); });
@@ -13527,6 +13528,8 @@ html.ros-app .dm-who{font-family:'Bitter',Georgia,serif;font-weight:600;color:#4
 html.ros-app .dm-snippet{color:#6b5444}
 html.ros-app .dm-when{color:#7c6a55;font-family:'Oswald',sans-serif}
 html.ros-app.ros-thread body{padding-bottom:0}
+html.ros-app.ros-kb .dm-thread{bottom:var(--kb,0px)}
+html.ros-app.ros-kb .dm-compose{padding-bottom:10px}
 html.ros-app .dm-thread{position:fixed;left:0;right:0;top:calc(56px + var(--sat));bottom:0;z-index:30;display:flex;flex-direction:column;margin:0;border-radius:0;box-shadow:none;background:#f3ead7 repeating-radial-gradient(circle at 50% -10%,transparent 0 22px,rgba(201,185,148,.22) 22px 23px)}
 html.ros-app .dm-head{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#3d574a;border:0;color:#f3ead7}
 html.ros-app .dm-back{width:36px;height:36px;border-radius:50%;background:rgba(243,234,215,.15);color:#f3ead7;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;flex:0 0 auto}
@@ -14550,6 +14553,25 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   });
   document.getElementById('appTabs').addEventListener('click', function(){ SEARCHING = false; setTimeout(setPageClass, 0); }, true);
 
+  // ---- Keyboard (Dec 14 2026): nothing focuses itself in the app (see the thread/inbox/delete guards). When the
+  // person taps the message box, the thread's bottom follows the keyboard (visualViewport) so the composer sits
+  // just above it and the newest message stays in view.
+  (function(){
+    var vv = window.visualViewport; if(!vv) return;
+    function fit(){
+      var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      root.style.setProperty('--kb', kb + 'px');
+      root.classList.toggle('ros-kb', kb > 80);
+      var box = document.getElementById('dmMsgs');
+      if(box && kb > 80) box.scrollTop = box.scrollHeight;
+    }
+    vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+    document.addEventListener('focusin', function(){ setTimeout(fit, 60); setTimeout(fit, 350); });
+    document.addEventListener('focusout', function(){ setTimeout(fit, 60); });
+  })();
+  // A freshly opened thread lands on the newest message.
+  new MutationObserver(function(){ var b = document.getElementById('dmMsgs'); if(b && !b.__atEnd && b.querySelector('.dm-msg')){ b.__atEnd = 1; b.scrollTop = b.scrollHeight; } })
+    .observe(document.getElementById('results') || document.body, { childList: true, subtree: true });
   // ---- "I'm going": one function for the deck and the show page ----
   async function toggleGoing(s, btn){
     if(!s) return;
