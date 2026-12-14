@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- APP BOOT SPLASH (Dec 14 2026, Nick: "right when you open the app, the poster kind of sputters"). Only in the
+     iPhone app (or ?app=1): the page stays behind a plain green splash with the raindrop until the deck's first
+     card is ready, so the website, the half-styled page and each data load are never seen being drawn.
+     The app block at the end of the page removes ros-boot. The website never gets these classes. -->
+<script>(function(){try{var a=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());if(/[?&]app=1(&|$)/.test(location.search))sessionStorage.setItem('ros_app','1');if(sessionStorage.getItem('ros_app')==='1')a=true;if(a){document.documentElement.classList.add('ros-app','ros-boot');setTimeout(function(){document.documentElement.classList.remove('ros-boot');},15000);}}catch(e){}})();</script>
+<style>html.ros-boot{background:#3f6555 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center 45%/44px 55px no-repeat;height:100%;overflow:hidden}html.ros-boot body{visibility:hidden}</style>
 <!-- Impact.com publisher verification: proves ownership of the domain for the affiliate
      account. A passive meta tag -- no script, no tracking, no data leaves the page. -->
 <meta name="impact-site-verification" value="761df07f-38db-47ff-941c-d6ba0e7c1887">
@@ -13620,6 +13626,9 @@ html.ros-app.ros-people body{overflow:hidden}
 html.ros-app:not(.ros-detail) .ad-bar{display:none !important}
 .ad-dym{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;border-radius:14px;background:#fdf0e6;border:1.5px solid #e3b79a}
 .ad-dym.done{background:#e8f0ea;border-color:#c9d8cd}
+/* Round 5: the going/hearts line keeps its room while empty, so the counts land without moving the card's text. */
+html.ros-app .sw-tally:empty{display:block;visibility:hidden}
+html.ros-app .sw-tally:empty::before{content:'\00a0'}
 html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;color:#fbf6ea;opacity:1}
 .ad-dym .tk{font-size:28px;line-height:1}
 .ad-dym .m{flex:1 1 0;min-width:180px;display:flex;flex-direction:column;gap:2px}
@@ -13791,6 +13800,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     paintTop();
     if(!n){
       document.getElementById('swCount').textContent = '';
+      SW.drawnSig = '';
       deck.innerHTML = emptyHtml();
       document.getElementById('swActs').style.visibility = 'hidden';
       return;
@@ -13799,6 +13809,15 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     if(SW.idx >= n) SW.idx = 0;
     var w = modeInfo(SW.mode)[3];
     document.getElementById('swCount').innerHTML = (SW.idx + 1) + ' of ' + n + (w ? '<span class="sw-cw"> ' + w + '</span>' : '');
+    // Round 5 (cold-launch "sputter"): every data load (tallies, session, follows) re-ran draw() and rebuilt
+    // the cards, so the poster <img> was re-made and re-decoded each time. If the same shows, in the same
+    // order, with the same posters and titles, are already on screen, patch the numbers and keep the DOM.
+    var dsig = SW.mode + '|' + SW.idx + '|' + n;
+    for(var q = 0; q < Math.min(3, n); q++){ var qs = SW.list[(SW.idx + q) % n]; dsig += '|' + slugOf(qs) + '|' + (qs.imageUrl || '') + '|' + (qs.title || '') + '|' + (qs.time || ''); }
+    if(dsig === SW.drawnSig && deck.querySelector('.sw-card.is-top') && !deck.querySelector('.fly-next, .fly-back')){
+      paintTally(); paintActs(); return;
+    }
+    SW.drawnSig = dsig;
     // Three cards deep, drawn back to front so the top card is last in the DOM.
     var html = '', depth = Math.min(3, n);
     for(var i = depth - 1; i >= 0; i--) html += card(SW.list[(SW.idx + i) % n], i);
@@ -14081,6 +14100,36 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   window.addEventListener('popstate', routeBack);
   // Opening the site in swipe mode last time? Open the deck once shows load.
   var tries = 0;
+  // Round 5: lift the boot splash once, when the first screen is really ready -- the deck's top card is drawn,
+  // its poster is decoded, the first counts are in (or 1.5s passed), and the fonts are loaded -- or once a
+  // non-deck page (a deep link) has drawn. After that, updates patch in place; nothing fades.
+  var REVEALED = !document.documentElement.classList.contains('ros-boot');
+  function reveal(){ if(REVEALED) return; REVEALED = true; document.documentElement.classList.remove('ros-boot'); }
+  function fontsThen(fn){ var done = false, go = function(){ if(!done){ done = true; fn(); } }; try{ document.fonts.ready.then(go, go); }catch(_){ go(); } setTimeout(go, 800); }
+  var firstAt = 0, waiting = false;
+  (function bootReady(){
+    if(REVEALED || waiting) return;
+    var rt = parseRoute().type, have = state.shows && state.shows.length;
+    if(have && (rt !== 'feed' || state.following || state.myShows) && document.querySelector('#results > *')){ waiting = true; fontsThen(reveal); return; }
+    if(SW.open){
+      if(deck.querySelector('.sw-empty')){ waiting = true; fontsThen(reveal); return; }
+      var top = deck.querySelector('.sw-card.is-top');
+      if(top){
+        if(!firstAt) firstAt = Date.now();
+        var img = top.querySelector('.sw-pic img');
+        var counts = typeof TALLIES !== 'undefined' && TALLIES && (Object.keys(TALLIES.g || {}).length || Object.keys(TALLIES.h || {}).length);
+        if((!img || img.complete) && (counts || Date.now() - firstAt > 400)){
+          waiting = true;
+          var p = (img && img.decode) ? img.decode().catch(function(){}) : Promise.resolve();
+          var cap = new Promise(function(ok){ setTimeout(ok, 600); });
+          Promise.race([p, cap]).then(function(){ fontsThen(reveal); });
+          return;
+        }
+      }
+    }
+    setTimeout(bootReady, 80);
+  })();
+  setTimeout(reveal, 12000);
   var boot = setInterval(function(){
     tries++;
     if(tries > 60){ clearInterval(boot); return; }
