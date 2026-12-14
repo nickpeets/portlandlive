@@ -134,6 +134,10 @@ ZIP_HOODS = {
 }
 
 
+# Rooms left out for now (Dec 14 2026: the casino rooms across the water and south of the city).
+EXCLUDE_VENUE = __import__("re").compile(r"(?i)\b(casino|suquamish|muckleshoot|tulalip|emerald queen)\b")
+
+
 def clean_tm_venue(name):
     """Ticketmaster's venue name -> canonical (alias table, then light cleanup)."""
     import re

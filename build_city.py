@@ -212,6 +212,13 @@ def build(key):
             bs._sv().VENUE_INFO = saved
         print(f"  Ticketmaster: {len(events)} events -> {m} matched to venue rows, {a} added")
     shows = finish(rows, today, city)
+    ex = getattr(city, "EXCLUDE_VENUE", None)
+    if ex is not None:
+        n0 = len(shows)
+        shows = [r for r in shows if not ex.search(r.get("venue") or "")]
+        if n0 != len(shows):
+            print(f"  Left out: {n0 - len(shows)} show(s) at excluded rooms")
+        info = {k: v for k, v in info.items() if not ex.search(k)}
     path = os.path.join(out_dir, "shows.json")
     try:
         prev_n = len(json.load(open(path)).get("shows") or [])
