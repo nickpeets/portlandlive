@@ -379,7 +379,58 @@ def parse_littleredhen(text, today):
     return out
 
 
+# ---- The Crocodile: calendar.thecrocodile.com, a Webflow list (title, date, room, poster, show-page link).
+# The list carries no start time; the show page has it, so time stays blank and Ticketmaster fills it where
+# it lists the show.
+def parse_crocodile(text, today):
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out, seen = [], set()
+    horizon = today + _dt.timedelta(days=_sv().HORIZON_DAYS)
+    soup = BeautifulSoup(text or "", "html.parser")
+    for it in soup.select("[role=listitem]"):
+        links = it.select("a")
+        vis = next((x for x in links if "w-condition-invisible" not in (x.get("class") or [])), None)
+        if vis is None:
+            continue
+        # Webflow renders the card twice and hides one; the long-date copy has no time, the short one
+        # ("Dec 15, 2026 8:00 PM") does. Read the date/time from whichever has it, the link from the visible one.
+        d = None; tm = ""; room = ""
+        for x in links:
+            vals = [y.get_text(" ", strip=True) for y in x.select(".cal-start-date")]
+            if not vals:
+                continue
+            for fmt in ("%b %d, %Y %I:%M %p", "%B %d, %Y"):
+                try:
+                    dt = _dt.datetime.strptime(vals[0], fmt)
+                except Exception:
+                    continue
+                if d is None or "%I" in fmt:
+                    d = dt.date(); tm = dt.strftime("%-I:%M %p") if "%I" in fmt else tm
+                break
+            room = room or (vals[1] if len(vals) > 1 else "")
+        h = vis.select_one("h3")
+        if not h or d is None:
+            continue
+        a = vis
+        if not room or room.lower() in ("the crocodile", "crocodile"):
+            room = "The Crocodile"
+        title = h.get_text(" ", strip=True)
+        if not (today <= d <= horizon) or (d, title.lower()) in seen:
+            continue
+        seen.add((d, title.lower()))
+        img = a.select_one("img")
+        href = a.get("href") or ""
+        url = ("https://calendar.thecrocodile.com" + href) if href.startswith("/") else "https://calendar.thecrocodile.com/"
+        tix = href if href.startswith("http") else ""
+        if tix:
+            url = "https://calendar.thecrocodile.com/"
+        out.append(_row(room, d.isoformat(), tm, title, url, img["src"] if img else "", tix=tix))
+    return out
+
+
 SOURCES = [
+    {"name": "The Crocodile (calendar)", "parser": parse_crocodile, "urls": ["https://calendar.thecrocodile.com/"]},
     {"name": "Kremwerk (Squarespace events)", "parser": lambda t, d: _sv()._sqs_json_rows(t, d, "Kremwerk", "https://www.kremwerk.com"),
      "urls": ["https://www.kremwerk.com/upcoming?format=json"]},
     {"name": "Little Red Hen (calendar)", "parser": parse_littleredhen,

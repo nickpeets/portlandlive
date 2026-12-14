@@ -2011,16 +2011,19 @@ def seattle_rooms2_check():
     sys.path.insert(0, HERE)
     import city_seattle as cs
     T = _dt.date(2026, 12, 14)
+    cr = cs.parse_crocodile(open(os.path.join(FIX, "seattle-crocodile-calendar.html")).read(), T)
     kw = sv._sqs_json_rows(open(os.path.join(FIX, "seattle-kremwerk-sq.json")).read(), T, "Kremwerk", "https://www.kremwerk.com")
     lr = cs.parse_littleredhen(open(os.path.join(FIX, "seattle-littleredhen-cal.html")).read(), T)
     t = " | ".join(r["title"] for r in lr)
-    ok = (len(kw) == 17 and len(lr) == 11 and "Owen Evans" in t and "Buckaroosters (Buck Owens Holiday Tribute)" in t
+    sp = [r for r in cr if r["title"].startswith("SPELL SLAYERS") and r["date"] == "2026-12-15"]
+    ok = (len(cr) >= 75 and sp and sp[0]["time"] == "8:00 PM" and sum(r["venue"] == "The Crocodile" for r in cr) >= 55
+          and len(kw) == 17 and len(lr) == 11 and "Owen Evans" in t and "Buckaroosters (Buck Owens Holiday Tribute)" in t
           and "Santa Poco" in t and not _re_any(t, r"(?i)karaoke|line dance|seahawks|DJ "))
     if not ok:
         print(f"  FAIL seattle rooms 2               kremwerk {len(kw)}; little red hen {len(lr)}: {t[:300]}")
         print("GATE FAILURE")
         sys.exit(1)
-    print(f"  ok   seattle rooms 2               Kremwerk {len(kw)}, Little Red Hen {len(lr)} (bands, jams, showcase; no karaoke/DJ/line dance)")
+    print(f"  ok   seattle rooms 2               Crocodile calendar {len(cr)}, Kremwerk {len(kw)}, Little Red Hen {len(lr)} (bands, jams, showcase; no karaoke/DJ/line dance)")
 
 
 def _re_any(t, pat):

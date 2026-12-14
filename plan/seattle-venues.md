@@ -32,7 +32,7 @@ Legend:
 | Neumos | Capitol Hill | 925 E Pike St | open ✔ | AXS ✔ (no AEG feed) | `parse_neumos` ✔ (/events, first 12) | built; the list's later pages load by script, TM covers the rest |
 | Barboza | Capitol Hill | 925 E Pike St | open ✔ ("New Venue" on AXS) | AXS ✔ | AEG blob? / capture | capture decides |
 | Chop Suey | Capitol Hill | 1325 E Madison St | open ✔ | AXS ✔ | AEG blob? / capture | capture decides |
-| The Crocodile | Belltown | 2505 1st Ave | open ✔ (main room; new owners Jun 2026) | Squarespace site; calendar at calendar.thecrocodile.com | capture `crocodile-calendar` | reader next (TM covers 7 meanwhile); basement → Bottlerocket Social Hall, 2027 |
+| The Crocodile | Belltown | 2505 1st Ave | open ✔ (main room; new owners Jun 2026) | Squarespace site; calendar at calendar.thecrocodile.com (Webflow) ✔ | `parse_crocodile` ✔ | built: 82 shows incl. Bottlerocket Social Hall (now open downstairs), Hotel Crocodile and Croc-presented shows at other rooms |
 | Madame Lou's | Belltown | (Crocodile basement) | **closed** Dec 27 2025 ✔ | n/a | n/a | becomes Bottlerocket Social Hall (2027) |
 | Here-After | Belltown | (Crocodile basement) | **closed** Dec 20 2025 ✔ | n/a | n/a | same |
 | Tractor Tavern | Ballard | 5213 Ballard Ave NW | open ✔ | Ticketmaster ✔ (TM venue 123019 "Tractor") | TM | covered |
