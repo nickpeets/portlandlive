@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T20:36:22+00:00",
+  "at": "2026-12-14T20:42:19+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -172,7 +172,7 @@
   "captures": {
     "showbox": {
       "url": "https://www.showboxpresents.com/events",
-      "bytes": 59019,
+      "bytes": 59219,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -308,11 +308,17 @@
     },
     "fremontabbey": {
       "url": "https://fremontabbey.org/events/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 252343,
+      "via": "plain",
+      "hints": [
+        "eventbrite.com",
+        "ticketweb.com"
+      ],
+      "aeg_ids": []
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1102246,
+      "bytes": 1102334,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -332,7 +338,7 @@
     },
     "substation": {
       "url": "https://www.substationseattle.com/",
-      "bytes": 148322,
+      "bytes": 148323,
       "via": "plain",
       "hints": [
         "eventbrite.com"
@@ -341,7 +347,10 @@
     },
     "royalroom": {
       "url": "https://theroyalroomseattle.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 71639,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "columbiacity": {
       "url": "https://columbiacitytheater.com/",
@@ -359,7 +368,10 @@
     },
     "centralsaloon": {
       "url": "https://www.centralsaloon.com/",
-      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
+      "bytes": 284414,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
     },
     "comedyunderground": {
       "url": "https://www.comedyunderground.com/",
@@ -419,7 +431,7 @@
     },
     "townhall": {
       "url": "https://townhallseattle.org/events/",
-      "bytes": 204864,
+      "bytes": 204856,
       "via": "plain",
       "hints": [
         "tribe-events",
@@ -429,7 +441,12 @@
     },
     "stg": {
       "url": "https://www.stgpresents.org/events",
-      "error": "ChallengeError: challenge status 202 from https://www.stgpresents.org/events"
+      "bytes": 461566,
+      "via": "tls",
+      "hints": [
+        "ticketmaster.com"
+      ],
+      "aeg_ids": []
     },
     "tractor-wpjson": {
       "url": "https://www.tractortavern.com/wp-json/",
@@ -454,7 +471,10 @@
     },
     "royalroom-wpjson": {
       "url": "https://theroyalroomseattle.com/wp-json/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 534636,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "vera-wpjson": {
       "url": "https://theveraproject.org/wp-json/",
@@ -465,7 +485,10 @@
     },
     "centralsaloon-wpjson": {
       "url": "https://www.centralsaloon.com/wp-json/",
-      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/wp-json/"
+      "bytes": 758224,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
     },
     "laughs-wpjson": {
       "url": "https://www.laughscomedyclub.com/wp-json/",
@@ -536,7 +559,12 @@
     },
     "fremontabbey-cal": {
       "url": "https://fremontabbey.org/calendar",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 27903,
+      "via": "plain",
+      "hints": [
+        "google.com/calendar"
+      ],
+      "aeg_ids": []
     },
     "skylark-cal": {
       "url": "https://www.skylarkcafe.com/calendar",
@@ -557,7 +585,7 @@
     "neumos-events": {
       "url": "https://www.neumos.com/events",
       "bytes": 35818,
-      "via": "tls",
+      "via": "plain",
       "hints": [
         "axs.com"
       ],
@@ -625,7 +653,7 @@
     },
     "kremwerk-upcoming-html": {
       "url": "https://www.kremwerk.com/upcoming",
-      "bytes": 870969,
+      "bytes": 921176,
       "via": "plain",
       "hints": [
         "squarespace",
