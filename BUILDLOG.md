@@ -1111,3 +1111,6 @@ Matched cards show a muted reason chip (venue priority on a double-match), compu
 
 ## 539a440d — schema-push: service_role grants
 The push-send function got "permission denied for table push_outbox" on its first live run. Granted service_role access to push_outbox/push_tokens (run in prod, added to the file). First test push sent OK.
+
+## c8766f8b — Dante's Jan 22 title fix
+Correction from Jamie Gould: All Out + Not Here double album release; TITLE_RENAMES adds Proleterror & Scontro (confirmed on Dante's/TicketWeb). Address and saves kept via slug pin.
