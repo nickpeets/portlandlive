@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 01363b6b — App: keyboard only when you tap
+
+**2026-12-14.** Nick: "messages defaults to keyboard on... should show the thread and have text box at bottom?" App only. A DM thread (page or inbox panel) no longer focuses its message box on open, and neither does the Delete account sheet. The thread opens scrolled to the newest message with the composer pinned at the bottom. When you tap the box, the thread's bottom follows the keyboard (visualViewport), so the composer sits right above it and the newest message stays in view. Search still focuses when you tap the magnifier, and comments never autofocused. Checked: thread open → nothing focused, scrolled to the end, composer at the bottom; show page → nothing focused; magnifier → search focused. Website screenshot-diffed: unchanged.
+
 ### acacf730 — Seattle: casino rooms left out
 
 **2026-12-14.** Decision for now: the casino rooms stay out of seattle/shows.json and venues.json. These are Suquamish Clearwater, Muckleshoot, and any Tulalip or Emerald Queen room. They came in through Ticketmaster's 25-mile radius: 32 shows on Dec 14. The pattern is `EXCLUDE_VENUE` in city_seattle.py.
