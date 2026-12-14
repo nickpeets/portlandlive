@@ -13299,7 +13299,15 @@ html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
 #appTabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;min-height:52px;justify-content:center;border:0;background:transparent;cursor:pointer;color:#7c6a55;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0}
 #appTabs button.on{color:#b5562b;font-weight:600}
 #appTabs svg{width:24px;height:24px}
-#swLight.on{display:flex;position:fixed;inset:0;z-index:60;background:#0f0c0a;flex-direction:column}
+#swLight.on{display:block;position:fixed;inset:0;z-index:60;background:rgba(15,12,10,var(--lbbg,1));overscroll-behavior:contain}
+/* Poster lightbox, rebuilt Dec 14 2026 (Nick: "can't pinch, can't get out of this other than the red button").
+   Zoom/pan/swipe-down are done in JS on the image (the page itself doesn't zoom in the app). */
+#swLight .slb-stage{position:absolute;left:0;right:0;top:calc(var(--sat,0px) + 56px);bottom:calc(var(--sab,0px) + 84px);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+#swLight .slb-stage img{display:block;max-width:none;max-height:none;transform-origin:50% 50%;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:auto}
+#swLight .slb-top{position:absolute;left:0;right:0;top:0;padding-top:var(--sat,0px);height:calc(var(--sat,0px) + 56px);box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-left:16px;padding-right:8px;pointer-events:none}
+#swLight .slb-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#b9ad97;opacity:calc(var(--lbbg,1))}
+#swLight .slb-x{pointer-events:auto;width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:0;background:rgba(243,234,215,.16);color:#f3ead7;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#swLight .slb-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 16px calc(18px + var(--sab,0px));opacity:calc(var(--lbbg,1))}
 #swLight .lb-top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + var(--sat,0px)) 14px 12px}
 #swLight .lb-top span{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#b9ad97}
 #swLight .lb-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,234,215,.14);color:#f3ead7;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -13352,6 +13360,14 @@ html.ros-app.ros-search .controls .search-pill input{color:#4a3526;font-size:16p
 html.ros-app.ros-search .controls .search-pill input::placeholder{color:#8a7863}
 html.ros-app .stub-flash{bottom:calc(var(--tabbar) + 16px) !important}
 html.ros-app #swLight .lb-go{white-space:nowrap;flex:0 0 auto}
+html.ros-app #inbox{display:none !important}
+html.ros-app .header-utility{margin-left:auto}   /* the right end of the header is kept for the city switch */
+#appTabs .tab-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#b5562b;color:#fff;font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;line-height:18px;text-align:center;letter-spacing:0}
+#appTabs .tab-badge[hidden]{display:none}
+/* The feed-top folds (Latest photos, People you may know) were drawn for the green site: white-on-cream ghosts here. */
+html.ros-app .ph-strip-head{background:#fffaf0;border:1px solid #e4d8bd;color:#3a2a1e;border-radius:14px}
+html.ros-app .ph-strip-head .pf-count,html.ros-app .ph-strip-caret{color:#5a4636;opacity:1}
+html.ros-app .ph-strip-pill{border-color:#b9a77f;color:#2f4a3e;opacity:1}
 /* 2. Swipe card: the cream "more" button from PosterCover. */
 html.ros-app .sw-more{width:40px;height:40px;border:0;background:#f3ead7;color:#4a3526}
 html.ros-app .sw-info{padding:70px 64px 18px 18px;background:linear-gradient(180deg,rgba(20,14,10,0) 0%,rgba(20,14,10,.78) 45%,rgba(20,14,10,.92) 100%)}
@@ -13788,9 +13804,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   <button type="button" data-tab="you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</button>
 </nav>
 <div id="swLight" role="dialog" aria-label="Poster" aria-hidden="true">
-  <div class="lb-top"><span>Pinch to zoom</span><button type="button" class="lb-x" id="swLightX" aria-label="Close poster"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="lb-img"><img id="swLightImg" alt=""></div>
-  <div class="lb-foot"><div class="lb-t"><b id="swLightT"></b><span id="swLightS"></span></div><button type="button" class="lb-go" id="swLightGo">Show page</button></div>
+  <div class="slb-stage" id="swLightStage"><img id="swLightImg" alt="" draggable="false"></div>
+  <div class="slb-top"><span>Pinch to zoom &middot; swipe down to close</span><button type="button" class="slb-x" id="swLightX" aria-label="Close poster"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="slb-foot"><div class="lb-t"><b id="swLightT"></b><span id="swLightS"></span></div><button type="button" class="lb-go" id="swLightGo">Show page</button></div>
+</div>
 </div>
 <script>
 (function(){
@@ -14028,9 +14045,100 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     document.getElementById('swLightT').textContent = s.title || '';
     document.getElementById('swLightS').textContent = (s.venue || '') + (s.date ? ' \u00b7 ' + (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) : '') + (s.time ? ' \u00b7 ' + s.time : '');
     lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false');
+    LBZ.reset(); var im = document.getElementById('swLightImg'); if(im.complete && im.naturalWidth) LBZ.fit();
   }
-  function lightboxClose(){ var lb = document.getElementById('swLight'); lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); }
+  function lightboxClose(){ var lb = document.getElementById('swLight'); if(!lb.classList.contains('on')) return; lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); LBZ.reset(); }
   document.getElementById('swLightX').addEventListener('click', lightboxClose);
+  // ---- Zoom / pan / swipe-down for the poster (Dec 14 2026). Pointer events, one transform on the <img>:
+  // two fingers pinch (1x-4x, anchored between the fingers), one finger pans when zoomed, double-tap toggles
+  // 1x / 2.5x at the tap, one finger down at 1x drags the poster and dims the backdrop -- far enough closes.
+  // Tapping the dark area around the poster closes; so does any route change.
+  var LBZ = (function(){
+    var lb = document.getElementById('swLight'), st = document.getElementById('swLightStage'), img = document.getElementById('swLightImg');
+    var S = 1, X = 0, Y = 0, P = new Map(), g = null, lastTap = 0, lastXY = null, W = 0, H = 0;
+    function fit(){
+      var sw = st.clientWidth, sh = st.clientHeight, nw = img.naturalWidth || sw, nh = img.naturalHeight || sh;
+      var k = Math.min(sw / nw, sh / nh); W = nw * k; H = nh * k;
+      img.style.width = W + 'px'; img.style.height = H + 'px';
+    }
+    function clamp(){
+      var mx = Math.max(0, (W * S - st.clientWidth) / 2), my = Math.max(0, (H * S - st.clientHeight) / 2);
+      X = Math.min(mx, Math.max(-mx, X)); Y = Math.min(my, Math.max(-my, Y));
+    }
+    function paint(anim){ img.style.transition = anim ? 'transform .22s ease' : 'none'; img.style.transform = 'translate(' + X + 'px,' + Y + 'px) scale(' + S + ')'; }
+    function bg(v){ lb.style.setProperty('--lbbg', String(v)); }
+    function reset(){ S = 1; X = 0; Y = 0; P.clear(); g = null; bg(1); paint(false); }
+    function center(){ var r = st.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+    function zoomAt(ns, px, py){   // keep the content point under (px,py) where it is
+      var c = center(), cx = px - c.x, cy = py - c.y;
+      X = cx - (cx - X) * (ns / S); Y = cy - (cy - Y) * (ns / S); S = ns; clamp();
+    }
+    img.addEventListener('load', function(){ fit(); reset(); });
+    window.addEventListener('resize', function(){ if(lb.classList.contains('on')){ fit(); clamp(); paint(false); } });
+    st.addEventListener('pointerdown', function(ev){
+      try{ st.setPointerCapture(ev.pointerId); }catch(_){}
+      P.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      var pts = Array.from(P.values());
+      if(pts.length === 2){
+        var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+        g = { kind: 'pinch', d0: d, s0: S, mx: (pts[0].x + pts[1].x) / 2, my: (pts[0].y + pts[1].y) / 2 };
+      } else if(pts.length === 1){
+        g = { kind: S > 1.01 ? 'pan' : 'drag', x0: ev.clientX, y0: ev.clientY, X0: X, Y0: Y, t0: performance.now(), moved: false, onImg: ev.target === img };
+      }
+    });
+    st.addEventListener('pointermove', function(ev){
+      if(!P.has(ev.pointerId) || !g) return;
+      P.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      var pts = Array.from(P.values());
+      if(g.kind === 'pinch' && pts.length >= 2){
+        var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+        var mx = (pts[0].x + pts[1].x) / 2, my = (pts[0].y + pts[1].y) / 2;
+        var ns = Math.min(4, Math.max(1, g.s0 * d / g.d0));
+        zoomAt(ns, mx, my);
+        X += mx - g.mx; Y += my - g.my; g.mx = mx; g.my = my; clamp(); paint(false);
+        return;
+      }
+      if(pts.length !== 1) return;
+      var dx = ev.clientX - g.x0, dy = ev.clientY - g.y0;
+      if(Math.hypot(dx, dy) > 8) g.moved = true;
+      if(g.kind === 'pan'){ X = g.X0 + dx; Y = g.Y0 + dy; clamp(); paint(false); }
+      else if(g.kind === 'drag' && g.moved){ X = 0; Y = dy; paint(false); bg(Math.max(.15, 1 - Math.abs(dy) / 380)); }
+    });
+    function up(ev){
+      if(!P.has(ev.pointerId)) return;
+      P.delete(ev.pointerId);
+      if(!g) return;
+      if(g.kind === 'pinch'){
+        if(P.size === 1){ var p = Array.from(P.values())[0]; g = { kind: S > 1.01 ? 'pan' : 'drag', x0: p.x, y0: p.y, X0: X, Y0: Y, t0: performance.now(), moved: true }; }
+        else { g = null; if(S < 1.02){ S = 1; X = 0; Y = 0; } clamp(); paint(true); }
+        return;
+      }
+      var k = g; g = null;
+      if(k.kind === 'drag' && k.moved){
+        var dt = performance.now() - k.t0, v = Y / Math.max(dt, 1);
+        if(Math.abs(Y) > 110 || Math.abs(v) > 0.6){ lightboxClose(); return; }
+        X = 0; Y = 0; bg(1); paint(true); return;
+      }
+      if(k.moved) return;
+      // A tap. Double-tap toggles zoom; a single tap off the poster closes.
+      var now = performance.now();
+      if(now - lastTap < 320 && lastXY && Math.hypot(ev.clientX - lastXY.x, ev.clientY - lastXY.y) < 40){
+        lastTap = 0;
+        if(S > 1.01){ S = 1; X = 0; Y = 0; } else zoomAt(2.5, ev.clientX, ev.clientY);
+        paint(true); return;
+      }
+      lastTap = now; lastXY = { x: ev.clientX, y: ev.clientY };
+      if(!k.onImg && S <= 1.01){ var t = now; setTimeout(function(){ if(lastTap === t) lightboxClose(); }, 330); }
+    }
+    st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+    // The browser's own pinch/double-tap zoom stays out of it while the poster is open.
+    ['gesturestart', 'gesturechange', 'dblclick'].forEach(function(n){ st.addEventListener(n, function(ev){ ev.preventDefault(); }, { passive: false }); });
+    window.addEventListener('hashchange', function(){ lightboxClose(); });
+    window.addEventListener('popstate', function(){ lightboxClose(); });
+    document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape') lightboxClose(); });
+    return { reset: reset, fit: fit, state: function(){ return { S: S, X: X, Y: Y, W: W, H: H }; } };
+  })();
+  window.__rosLBZ = LBZ;
   document.getElementById('swLightGo').addEventListener('click', function(){ lightboxClose(); if(!LB_FROM_PAGE) details(); });
   function details(){
     var s = cur(); if(!s) return;
@@ -14211,10 +14319,19 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     document.querySelectorAll('#appTabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === t); });
   }
   function setTab(t){ TAB = t; paintTabs(); }
+  // Dec 14 2026 (Nick: "when you click Following, it starts mid-feed... send to the top"): a tab tap -- even on
+  // the tab you're on, like iOS -- lands at the top once its page has drawn. Going BACK restores the old spot
+  // (see the router wrapper below).
+  function toTop(){ try{ window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); }
+    document.querySelectorAll('.pp-body, .dm-msgs').forEach(function(el){ if(!el.classList.contains('dm-msgs')) el.scrollTop = 0; }); }
+  var FORCE_TOP = 0;
   document.getElementById('appTabs').addEventListener('click', function(ev){
     var b = ev.target.closest('button[data-tab]'); if(!b) return;
     var t = b.getAttribute('data-tab');
     lightboxClose();
+    FORCE_TOP = Date.now();
+    try{ ppClose(); }catch(_){}
+    toTop(); [120, 300, 700].forEach(function(ms){ setTimeout(function(){ if(Date.now() - FORCE_TOP < 1500) toTop(); }, ms); });
     if(t === 'swipe'){
       TAB = 'swipe';
       var ft = document.getElementById('followingToggle'); if(state.following && ft) ft.click();
@@ -14346,7 +14463,24 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   window.addEventListener('popstate', setPageClass);
   if(typeof router === 'function'){
     var _router = router;
-    router = function(){ ROUTES++; setPageClass(); var r = _router.apply(this, arguments); Promise.resolve(r).then(function(){ setPageClass(); try{ paintTabs(); }catch(_){} }, function(){}); return r; };
+    // Scroll memory per screen: a new screen starts at the top; going back to the one before restores its spot.
+    var HIST = [{ k: location.pathname + location.hash, y: 0 }], _yT = 0;
+    window.addEventListener('scroll', function(){ clearTimeout(_yT); _yT = setTimeout(function(){ HIST[HIST.length - 1].y = window.scrollY; }, 80); }, { passive: true });
+    router = function(){
+      ROUTES++; setPageClass();
+      var k = location.pathname + location.hash, top = HIST[HIST.length - 1], y = null;
+      if(k !== top.k){
+        if(HIST.length > 1 && HIST[HIST.length - 2].k === k){ HIST.pop(); y = HIST[HIST.length - 1].y; }   // back
+        else { HIST.push({ k: k, y: 0 }); if(HIST.length > 60) HIST.shift(); y = 0; }                    // a new screen
+      }
+      if(Date.now() - FORCE_TOP < 1500) y = 0;
+      var r = _router.apply(this, arguments);
+      Promise.resolve(r).then(function(){
+        setPageClass(); try{ paintTabs(); }catch(_){}
+        if(y !== null){ var go = function(){ try{ window.scrollTo({ top: y, behavior: 'instant' }); }catch(_){ window.scrollTo(0, y); } }; go(); setTimeout(go, 60); setTimeout(go, 400); }
+      }, function(){});
+      return r;
+    };
   }
   setInterval(setPageClass, 400);
   setPageClass();
@@ -14845,6 +14979,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   async function appPeople(target, tab){
     // target: { id, handle, name, me, followers, following }
     var d = ppEl();
+    d.querySelector('.pp-body').scrollTop = 0;
     PP.target = target; PP.tab = tab || 'followers'; PP.q = ''; PP.lists = {}; PP.reqs = []; PP.mine = {};
     PP.counts = { followers: target.followers, following: target.following };
     d.querySelector('.pp-title b').textContent = target.name || ('@' + target.handle);
@@ -15017,10 +15152,39 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       return r;
     };
   }
+  // ---- Dec 14 2026: the app never sits on the website's plain list (Nick tapped the logo and got the site's
+  // feed, banners and all, with FOLLOWING lit). The plain feed is the Swipe screen: whenever a render lands
+  // there with the deck closed, the deck opens and the Swipe tab lights up. Screens that deliberately use the
+  // list -- Following, You (signed out), a search, venues, festivals -- are left alone.
+  function plainFeed(){
+    return parseRoute().type === 'feed' && !state.following && !state.myShows && state.view !== 'venues' && !state.festivals
+      && !state.selectedVenue && !(state.q && state.q.trim()) && !SEARCHING && !(document.getElementById('apPeople') && !document.getElementById('apPeople').hidden);
+  }
+  var _plainT = 0;
+  function plainGuard(){
+    clearTimeout(_plainT);
+    // A tab on its way to another screen (Following toggles 120ms after going home) gets a moment first.
+    _plainT = setTimeout(function(){
+      if(SW.open || !plainFeed() || !state.shows || !state.shows.length) return;
+      TAB = 'swipe'; show(false); paintTabs();
+    }, TAB === 'swipe' ? 0 : 600);
+  }
+  // The logo: the Swipe screen, like the Swipe tab (the site's own handler still runs; the guard turns its feed into the deck).
+  document.addEventListener('click', function(ev){ if(ev.target.closest && ev.target.closest('.masthead-brand')){ TAB = 'swipe'; SEARCHING = false; FORCE_TOP = Date.now(); } }, true);
+  // The header's envelope goes (Messages is a tab; that corner is for the city switch). Its unread count moves
+  // onto the Messages tab.
+  (function(){
+    var src = document.getElementById('inboxBadge'), tab = document.querySelector('#appTabs [data-tab=messages]');
+    if(!src || !tab) return;
+    var bd = document.createElement('span'); bd.className = 'tab-badge'; bd.hidden = true; tab.appendChild(bd);
+    function sync(){ var n = (src.textContent || '').trim(); bd.hidden = src.hidden || !n || n === '0'; bd.textContent = n; }
+    sync(); new MutationObserver(sync).observe(src, { attributes: true, childList: true, characterData: true, subtree: true });
+  })();
   // Following and venue pages come out of the feed renderer: lay them out once it has run.
   var _render2 = render;
   render = function(){
     var r = _render2.apply(this, arguments);
+    try{ plainGuard(); }catch(_){}
     try{
       var rt = parseRoute().type;
       if(state.myShows && !state._signedIn){ guestCard(document.getElementById('results'), 'You', 'Sign in to heart shows, say you\u2019re going, collect a stub for every show you make it to, and follow your friends.'); }
