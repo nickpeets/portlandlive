@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T20:33:12+00:00",
+  "at": "2026-12-14T20:36:22+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -182,7 +182,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 80385,
+      "bytes": 80178,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -242,7 +242,12 @@
     },
     "sunset": {
       "url": "https://sunsettavern.com/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://sunsettavern.com/"
+      "bytes": 63819,
+      "via": "plain",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
     },
     "clockout": {
       "url": "https://clockoutlounge.com/",
@@ -294,7 +299,12 @@
     },
     "addaball": {
       "url": "https://www.addaball.com/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://www.addaball.com/"
+      "bytes": 32419,
+      "via": "plain",
+      "hints": [
+        "venuepilot"
+      ],
+      "aeg_ids": []
     },
     "fremontabbey": {
       "url": "https://fremontabbey.org/events/",
@@ -331,7 +341,7 @@
     },
     "royalroom": {
       "url": "https://theroyalroomseattle.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
     },
     "columbiacity": {
       "url": "https://columbiacitytheater.com/",
@@ -357,7 +367,10 @@
     },
     "laughs": {
       "url": "https://www.laughscomedyclub.com/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://www.laughscomedyclub.com/"
+      "bytes": 229258,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "jazzalley": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp",
@@ -456,7 +469,10 @@
     },
     "laughs-wpjson": {
       "url": "https://www.laughscomedyclub.com/wp-json/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://www.laughscomedyclub.com/wp-json/"
+      "bytes": 481978,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "townhall-tribe": {
       "url": "https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=50",
@@ -559,11 +575,21 @@
     },
     "sunset-2": {
       "url": "https://www.sunsettavern.com/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://www.sunsettavern.com/"
+      "bytes": 63819,
+      "via": "plain",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
     },
     "sunset-shows": {
       "url": "https://sunsettavern.com/shows/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://sunsettavern.com/shows/"
+      "bytes": 50378,
+      "via": "plain",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
     },
     "crocodile-page": {
       "url": "https://www.thecrocodile.com/the-crocodile",
@@ -574,6 +600,17 @@
         "squarespace",
         "opendate.io",
         "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "crocodile-calendar": {
+      "url": "https://calendar.thecrocodile.com/",
+      "bytes": 234411,
+      "via": "plain",
+      "hints": [
+        "axs.com",
+        "opendate.io",
+        "ticketweb.com"
       ],
       "aeg_ids": []
     },
@@ -588,7 +625,7 @@
     },
     "kremwerk-upcoming-html": {
       "url": "https://www.kremwerk.com/upcoming",
-      "bytes": 921176,
+      "bytes": 870969,
       "via": "plain",
       "hints": [
         "squarespace",
