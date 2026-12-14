@@ -199,4 +199,35 @@ CAPTURE = [
     ("washingtonhall", "https://washingtonhall.org/events/"),
     ("townhall", "https://townhallseattle.org/events/"),
     ("stg", "https://www.stgpresents.org/events"),
+    # Round 2 (Dec 14 2026): the structured feeds behind the pages the first captures identified.
+    # WordPress rooms: the REST index names the events plugin (tribe / rhp / etc.), then Tribe's own feed.
+    ("tractor-wpjson", "https://www.tractortavern.com/wp-json/"),
+    ("chopsuey-wpjson", "https://chopsuey.com/wp-json/"),
+    ("clockout-wpjson", "https://clockoutlounge.com/wp-json/"),
+    ("royalroom-wpjson", "https://theroyalroomseattle.com/wp-json/"),
+    ("vera-wpjson", "https://theveraproject.org/wp-json/"),
+    ("centralsaloon-wpjson", "https://www.centralsaloon.com/wp-json/"),
+    ("laughs-wpjson", "https://www.laughscomedyclub.com/wp-json/"),
+    ("townhall-tribe", "https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=50"),
+    ("clockout-tribe", "https://clockoutlounge.com/wp-json/tribe/events/v1/events?per_page=50"),
+    # Squarespace rooms: the events collection as JSON.
+    ("crocodile-sqs", "https://www.thecrocodile.com/events?format=json"),
+    ("crocodile-sqs2", "https://www.thecrocodile.com/calendar?format=json"),
+    ("kremwerk-sqs", "https://www.kremwerk.com/upcoming-events?format=json"),
+    # Tixr (Nectar / High Dive / Hidden Hall share one owner) and the calendar pages.
+    ("nectar-cal", "https://www.nectarlounge.com/events/calendar/"),
+    ("tixr-nectar", "https://www.tixr.com/groups/nectarlounge"),
+    ("tixr-hiddenhall", "https://www.tixr.com/groups/hiddenhall"),
+    ("tixr-highdive", "https://www.tixr.com/groups/highdive"),
+    ("elcorazon-cal", "https://www.elcorazonseattle.com/calendar"),
+    ("fremontabbey-cal", "https://fremontabbey.org/calendar"),
+    ("skylark-cal", "https://www.skylarkcafe.com/calendar"),
+    ("tripledoor-cal", "https://thetripledoor.net/mainstage-calendar"),
+    ("neumos-events", "https://www.neumos.com/events"),
+    ("chopsuey-cal", "https://chopsuey.com/calendar"),
+    # The four that failed the first pass (timeout / certificate / 404), by another door.
+    ("sunset-2", "https://www.sunsettavern.com/"),
+    ("littleredhen-2", "http://www.littleredhen.com/"),
+    ("comedyunderground-2", "http://www.comedyunderground.com/"),
+    ("washingtonhall-2", "https://washingtonhall.org/"),
 ]
