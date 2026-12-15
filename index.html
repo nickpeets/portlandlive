@@ -5401,7 +5401,7 @@ function mentionAutocomplete(input, after){
       const r = await safeRpc(sb.rpc('search_profiles', { p_q: q, p_limit: 6 }));
       const cur = tokenAtCaret();
       if(!cur || cur.q.toLowerCase() !== q) return;          // typed on
-      rows = ((r && !r.error && r.data) || []).filter(function(u){ return !isHiddenHandle(u.handle); });
+      rows = ((r && !r.error && r.data) || []).filter(function(u){ return !isHiddenHandle(u.handle) && !(typeof MY_BLOCKS !== 'undefined' && MY_BLOCKS.has(u.id)); });
       rows.forEach(function(u){ if(typeof AV_CACHE !== 'undefined') AV_CACHE[u.id] = { id: u.id, display_name: u.display_name, avatar_url: u.avatar_url }; });
       sel = 0; token = cur; draw();
     }, 160);
@@ -8302,6 +8302,17 @@ async function inboxLoad(){
         });
       }
     }catch(e){ console.warn('[inbox] board threw:', e); }
+    try{
+      const q = await sb.rpc('board_mentions_mine', { p_limit: 50 });
+      if(!q.error){
+        const seenNow = txSeenMap();
+        (q.data || []).forEach(function(b){
+          items.push({ kind: 'board', seenKey: 'bm:' + b.mention_id, postId: b.post_id, otherId: b.author_id,
+            who: b.display_name || b.handle || 'Someone', kindLabel: 'Mentioned you on the Board',
+            snippet: String(b.body || '').slice(0, 80), at: b.created_at, unread: !seenNow['bm:' + b.mention_id], empty: false });
+        });
+      }
+    }catch(e){ console.warn('[inbox] board mentions threw:', e); }
 
     // ---- New followers (Stage 10 Part 4) -----------------------------
     // Notification only: no accept, no decline. Same bypass as mentions.
@@ -13256,9 +13267,14 @@ function ugcErrText(err){
 .bd-reply .bub .rp-btn,.bd-reply .bub .bd-rdel{margin-left:6px;vertical-align:middle;border:0;background:none;color:#7c6a55;font-size:12px;cursor:pointer;padding:0}
 .bd-compose{display:flex;gap:10px;align-items:flex-end;padding:10px 0 12px}
 .bd-compose textarea{flex:1;min-height:44px;max-height:140px;border-radius:22px;border:1.5px solid #c9b994;background:#fff;padding:11px 16px;font-family:'Bitter',Georgia,serif;font-size:16px;color:#3a2a1e;resize:none;box-sizing:border-box}
-.bd-compose button{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;background:var(--rust);color:#fff;font-size:20px;cursor:pointer}
-.bd-compose button:disabled{opacity:.5}
+.bd-compose > button{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;background:var(--rust);color:#fff;font-size:20px;cursor:pointer}
+.bd-compose > button:disabled{opacity:.5}
 .bd-msg{font-size:14.5px;color:#a8321c;min-height:0}
+.bd-text a.mention,.bd-reply .bub a.mention{color:#a14a23;font-weight:600;text-decoration:none}
+.bd-compose{position:relative}
+.bd-compose .mac-list{left:0;right:56px;top:auto;bottom:100%;margin:0 0 6px}
+html.ros-app .bd-compose .mac-list{left:14px;right:70px}
+.bd-sheet .mac-list{position:relative;left:auto;right:auto}
 .bd-sheet-bg{position:fixed;inset:0;z-index:9000;background:rgba(20,14,10,.5);display:flex;align-items:flex-end;justify-content:center}
 .bd-sheet-bg[hidden]{display:none}
 .bd-sheet{width:100%;max-width:520px;background:#fbf6ea;color:#3a2a1e;border-radius:20px 20px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto;box-sizing:border-box}
@@ -13307,6 +13323,17 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     var n = (typeof MIRACLES !== 'undefined' && MIRACLES[slug]) || 0;
     return n ? '<a class="bd-mir" href="#/show/' + encodeURIComponent(slug) + '" data-go-miracles="' + esc(slug) + '">🎟️ <span><b>' + esc(miracleWord(n)) + '</b> on this show’s Miracles — claim it there</span></a>' : '';
   }
+  // @mentions (Dec 15 2026): the database resolves them (schema-board-mentions.sql); the page links
+  // exactly the handles that resolved, like comments.
+  var MEN = {};
+  async function loadMentions(ids){
+    var c = sb(); ids = ids.filter(function(id){ return id && !MEN[id]; });
+    if(!c || !ids.length) return;
+    var r = await safe(c.rpc('board_mentions_for', { p_ids: ids }));
+    ids.forEach(function(id){ MEN[id] = new Set(); });
+    ((r && !r.error && r.data) || []).forEach(function(m){ (MEN[m.src_id] = MEN[m.src_id] || new Set()).add(String(m.handle || '').toLowerCase()); });
+  }
+  function bodyHtml(id, body){ var e = esc(body || ''); return typeof cmtLinkify === 'function' ? cmtLinkify(e, MEN[id]) : e; }
   function seed(r){ if(r.author_id) AV_CACHE[r.author_id] = { id: r.author_id, display_name: r.display_name, avatar_url: r.avatar_url }; }
   function card(p, inThread){
     seed(p);
@@ -13317,7 +13344,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     return '<div class="bd-card' + (inThread ? '' : ' link') + '" data-bd-post="' + esc(p.id) + '" data-bd-author="' + esc(p.author_id) + '" data-bd-handle="' + esc(p.handle || '') + '"' + (p.mine ? ' data-bd-mine="1"' : '') + '>'
       + '<div class="bd-top">' + avImg(p.author_id, p.display_name) + '<a class="bd-who" href="#/u/' + encodeURIComponent(p.handle || '') + '"><b>' + esc(p.display_name || p.handle || 'Someone') + '</b><span>' + esc(ago(p.created_at)) + (p.edited_at ? ' · edited' : '') + '</span></a>'
       + '<span class="bd-cat ' + esc(p.category) + '">' + esc(catName(p.category)) + '</span></div>'
-      + '<p class="bd-text">' + esc(p.body) + '</p>'
+      + '<p class="bd-text">' + bodyHtml(p.id, p.body) + '</p>'
       + (s ? showChip(s) : '') + (p.show_slug ? mirLine(p.show_slug) : '')
       + foot + '</div>';
   }
@@ -13357,6 +13384,8 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     if(parseRoute().type !== 'board') return;
     if(r.error){ list.innerHTML = '<div class="bd-empty">Couldn’t load the Board. Reload to try again.</div>'; console.warn('[board]', r.error.message || r.error); return; }
     var rows = r.data || [];
+    await loadMentions(rows.map(function(p){ return p.id; }));
+    if(parseRoute().type !== 'board') return;
     BD.rows = BD.rows.concat(rows); BD.more = rows.length === 30;
     if(!BD.rows.length){
       list.innerHTML = '<div class="bd-empty"><b>' + (BD.filter === 'all' ? 'Be the first' : 'Nothing here yet') + '</b>' + (BD.filter === 'all' ? 'Share a show, find a ride, find your people.' : 'Be the first to post in ' + esc(FILTERS.find(function(f){ return f[0] === BD.filter; })[1]) + '.') + '</div>';
@@ -13378,19 +13407,22 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     if(r.error || !r.data || !r.data.post){ box.innerHTML = '<a class="bd-back" href="#/board">‹ Board</a><div class="bd-empty"><b>Post not found</b>It may have been deleted.</div>'; return; }
     var p = r.data.post, reps = r.data.replies || [];
     reps.forEach(seed);
+    await loadMentions([p.id].concat(reps.map(function(x){ return x.id; })));
+    if(parseRoute().type !== 'boardpost' || parseRoute().id !== id) return;
     box.innerHTML = '<a class="bd-back" href="#/board">‹ Board</a>' + card(p, true)
       + '<div class="bd-k">Replies · ' + reps.length + '</div>'
       + '<div class="bd-replies">' + (reps.length ? reps.map(function(x){
           return '<div class="bd-reply" data-bd-reply="' + esc(x.id) + '">' + avImg(x.author_id, x.display_name)
             + '<div class="bub"><b>' + esc(x.display_name || x.handle || 'Someone') + '<i>' + esc(ago(x.created_at)) + '</i>'
             + (x.mine ? '<button type="button" class="bd-rdel" data-bd-rdel="' + esc(x.id) + '">Delete</button>' : (typeof rpButton === 'function' ? rpButton('board_reply', x.id, false, !!state._signedIn) : ''))
-            + '</b>' + esc(x.body) + '</div></div>';
+            + '</b>' + bodyHtml(x.id, x.body) + '</div></div>';
         }).join('') : '<div class="bd-empty" style="padding:10px 0">No replies yet.</div>') + '</div>'
       + '<form class="bd-compose"><textarea rows="1" maxlength="1000" placeholder="' + (state._signedIn ? 'Reply to ' + esc((p.display_name || p.handle || '').split(' ')[0]) + '…' : 'Sign in to reply') + '"></textarea><button type="submit" aria-label="Send">→</button></form>'
       + '<div class="bd-msg" role="status"></div>';
     var form = box.querySelector('.bd-compose'), ta = form.querySelector('textarea'), msg = box.querySelector('.bd-msg');
     ta.addEventListener('focus', function(){ if(!state._signedIn){ ta.blur(); needIn('reply on the Board'); } });
-    ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
+    if(typeof mentionAutocomplete === 'function') mentionAutocomplete(ta);
+    ta.addEventListener('keydown', function(e){ if(e.defaultPrevented) return; if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
     form.addEventListener('submit', async function(e){
       e.preventDefault();
       var body = ta.value.trim(); if(!body) return;
@@ -13420,7 +13452,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       SH = document.createElement('div'); SH.className = 'bd-sheet-bg'; SH.hidden = true;
       SH.innerHTML = '<div class="bd-sheet" role="dialog" aria-modal="true" aria-label="New post"><div class="grab"></div>'
         + '<h3>New post <button type="button" data-bd-cancel>Cancel</button></h3>'
-        + '<textarea maxlength="2000" placeholder="What’s up? A show you’re going to, a ride, a spare ticket, a rec…"></textarea>'
+        + '<textarea maxlength="2000" placeholder="What’s up? A show you’re going to, a ride, a spare ticket, a rec… @handle to tag someone"></textarea>'
         + '<div class="bd-k">Category</div><div class="bd-chips bd-cats">' + CATS.map(function(c){ return '<button type="button" class="bd-chip" data-bd-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>'
         + '<div class="bd-k">Attach a show <span style="text-transform:none;letter-spacing:0;font-family:Bitter,serif;color:#5a4636">(optional)</span></div>'
         + '<input type="search" placeholder="Search shows" autocomplete="off"><div class="bd-pick"></div>'
@@ -13431,6 +13463,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       function close(){ SH.hidden = true; }
       function ok(){ go.disabled = !ta.value.trim(); }
       ta.addEventListener('input', ok);
+      if(typeof mentionAutocomplete === 'function') mentionAutocomplete(ta, ok);
       SH.addEventListener('click', function(e){ if(e.target === SH || e.target.closest('[data-bd-cancel]')) close(); });
       SH.querySelector('.bd-cats').addEventListener('click', function(e){ var b = e.target.closest('[data-bd-cat]'); if(!b) return; SH._cat = b.getAttribute('data-bd-cat'); SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.toggle('on', x === b); }); });
       function results(){
