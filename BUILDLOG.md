@@ -4,6 +4,36 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### ec305aa7 — Show kinds and band names: a labelled test set for both cities
+
+**2026-12-14.** Nick: "keep training our tools to be able to identify band names and sort out non music and comedy, and be able to put comedy in its place accurately." There is now a hand-labelled test set. It has 593 Seattle rows covering all 44 rooms, plus 106 Portland rows. Each row records whether it is music, comedy or not a show, and which acts are on the bill. `eval_kinds.py` scores what a visitor actually gets against it: the build's gate, then the build's contentType, then the site's own classifier and band-page act list (read out of index.html, which is unchanged).
+
+Before → after:
+- **Seattle comedy:** recall 85% → 98%, precision 98%.
+- **Seattle not-a-show:** recall 23% → 81%, precision 100%.
+- **Seattle exact act lists:** 65% → 83%.
+- **Portland comedy:** recall 92% → 100%.
+- **Portland not-a-show:** recall 54% → 100%.
+- **Portland exact act lists:** 69% → 87%.
+
+What changed, shared by both builds:
+- **Comedians are learned across cities.** An act either city files as comedy is comedy at any room. That moved Michelle Wolf, Will Burkart, Nish Kumar, Jason Cheny, Christina P., Nataly Aukar and Luke Kidgell out of Portland's music feed. In Seattle it moved Ray Lau, Dustin Nickerson, Alistair Ogden and Janet McNamara (the Crocodile and The Rabbit Box).
+- **Ticketmaster's classification comes first.** A Film event isn't comedy, and a Music event is never sniffed into comedy.
+- **Themed dance parties with no live act are "not music".** Examples: decades nights, throwback nights, raves, emo nite, NYE parties. A band named on the bill keeps the row, and so do named DJs.
+- **Other things that aren't shows:** karaoke (Karaoke From Hell stays music), sound baths and book fairs.
+- **Drag follows your Nov 30 pins (not music),** unless a band or a comedy word is on the bill.
+- **Nothing overrides an index.html pin or a moderator's call, and no title changes.**
+
+Band pages:
+- **Openers are kept after tour names.** "Mod Sun: … Tour (w/ Public Works)" now has both acts. That fixed about 40 Portland bills.
+- **Promoters are dropped,** as in "Clock-Out Lounge Presents:".
+- **New bill splitters:** "plus", " / " and "followed by".
+- **Known names stay whole,** for example "Clap Your Hands, Say Yeah" and "Earth, Wind & Fire".
+- **"&" splits only between band-like names.** Two people's names stay one act, which keeps your sideman edits working.
+- **Film concerts and School of Rock showcases get no act.**
+
+Portland feed check: 27 rows change kind or drop and 135 rows change act lists, every one listed by `python3 eval_kinds.py --portland-diff <old checkout>`. A local Seattle rebuild (captures + Ticketmaster cache) gives 660 shows, down from 663 (three karaoke nights). Comedy goes from 66 to 73 and not-music from 0 to 40. The suite gains `show_kinds_check` with the JS bill cases, 29 pinned rows and floors on the eval numbers.
+
 ### 23a49ddc — The Board (inside Messages, site and app)
 
 **2026-12-15.** Nick approved the Board mock. Messages now has a Board | Direct switch, in the app's Messages tab and on the website's #/messages page. Direct is the existing inbox, unchanged, and the site's header mail popup stays DMs only. #/board lists posts with filters: All, Tonight (a linked show that's today), Rides, Extra tickets, Looking for crew, Recs. #/board/<id> opens one post with its replies and a reply box at the bottom, which doesn't focus itself. The New post sheet takes text, a category (Rides, Extra tickets, Looking for crew, Recs, Chat) and an optional show, searched from the upcoming feed. A show chip opens the show page. If that show has an open Miracle, a gold line says "1 free ticket on this show's Miracles — claim it there". Each post can be hearted, replied to, reported (post or person) and blocked from its ⋯ menu, and you can delete your own. The Board starts empty with "Be the first: share a show, find a ride, find your people". Signed out, you can read it. Posting, replying and hearting ask you to sign in, and posting needs a handle. When someone replies to your post you get a bell notification (and a push), and it opens the thread. In the app, Messages opens whichever side you used last, Board by default. Checked with the fake client, with zero page errors: posting, the filters, hearts, the menu, the language filter refusing a reply, the bell opening the thread and the chip opening the show. Website screenshot-diffed: only #/messages changed (the switch).
