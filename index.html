@@ -4517,6 +4517,10 @@ function parseRoute(){
   if(/^#\/about\/?$/.test(h)) return {type:'about'};
   m = h.match(/^#\/ghost\/([^\/?#]+)\/?$/);
   if(m) return {type:'ghost', slug: decodeURIComponent(m[1])};
+  // The Board (Dec 15 2026): #/board is the list, #/board/<id> one post and its replies.
+  m = /^#\/board\/([0-9a-f-]{36})\/?$/.exec(h);
+  if(m) return {type:'boardpost', id: m[1]};
+  if(/^#\/board\/?$/.test(h)) return {type:'board'};
   m = /^#\/messages\/([^?#]+)/.exec(h);
   if(m) return {type:'dm', handle: decodeURIComponent(m[1])};
   if(/^#\/messages\/?$/.test(h)) return {type:'dms'};
@@ -4690,6 +4694,8 @@ async function router(){
   if(route.type === 'about'){ renderStaticPage('about'); return; }
   if(route.type === 'ghost'){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); } await renderGhostRoute(route.slug); return; }
   if(route.type === 'dms'){ await renderMessagesRoute(); return; }
+  if(route.type === 'board'){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); } await renderBoardRoute(); return; }
+  if(route.type === 'boardpost'){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); } await renderBoardThreadRoute(route.id); return; }
   if(route.type === 'dm'){ await renderThreadRoute(route.handle); return; }
   if(route.type === 'privacy'){ renderStaticPage('privacy'); return; }
   if(route.type === 'terms'){ renderStaticPage('terms'); return; }
@@ -5037,20 +5043,23 @@ function dmClearPills(){
     .forEach(id => { const el = document.getElementById(id); if(el) el.classList.remove('on'); });
 }
 async function renderMessagesRoute(){
-  const wrap = $('#results'); wrap.innerHTML = ''; dmClearPills();
+  // The Board | Direct switch (Dec 15 2026) sits on top of the inbox; the inbox itself is unchanged.
+  const SEG = typeof rosBoardSeg === 'function' ? rosBoardSeg('direct') : '';
+  try{ localStorage.setItem('ros_msg_tab', 'direct'); }catch(_){}
+  const wrap = $('#results'); wrap.innerHTML = SEG; dmClearPills();
   $('#resultCount').textContent = 'Messages';
   try{ if(typeof trackView === 'function') trackView('/#/messages'); }catch(_){}
   const sb = profileClient();
-  if(!state._signedIn || !sb){ wrap.innerHTML = '<div class="empty">Sign in to see your messages.</div>'; return; }
-  wrap.innerHTML = '<div class="empty">Loading\u2026</div>';
+  if(!state._signedIn || !sb){ wrap.innerHTML = SEG + '<div class="empty">Sign in to see your messages.</div>'; return; }
+  wrap.innerHTML = SEG + '<div class="empty">Loading\u2026</div>';
   const r = await dmSafe(sb.rpc('dm_threads_mine', { p_limit: 100 }));
-  if(r && r.error){ wrap.innerHTML = '<div class="empty">Couldn\u2019t load messages. Reload to try again.</div>'; console.warn('[dm] list:', r.error.message || r.error); return; }
+  if(r && r.error){ wrap.innerHTML = SEG + '<div class="empty">Couldn\u2019t load messages. Reload to try again.</div>'; console.warn('[dm] list:', r.error.message || r.error); return; }
   const rows = r.data || [];
   rows.forEach(function(u){ AV_CACHE[u.other_id] = { id: u.other_id, display_name: u.display_name, avatar_url: u.avatar_url }; });
   const me = (await sb.auth.getSession()).data.session; const myId = me && me.user ? me.user.id : null;
-  wrap.innerHTML = ''; $('#resultCount').textContent = 'Messages';
-  if(!rows.length){ wrap.innerHTML = '<div class="empty">No conversations yet. Open someone\u2019s profile and tap Message.</div>'; return; }
-  wrap.innerHTML = '<div class="dm-card"><div class="dm-card-head">Messages</div><div class="dm-list">' + rows.map(function(t){
+  wrap.innerHTML = SEG; $('#resultCount').textContent = 'Messages';
+  if(!rows.length){ wrap.innerHTML = SEG + '<div class="empty">No conversations yet. Open someone\u2019s profile and tap Message.</div>'; return; }
+  wrap.innerHTML = SEG + '<div class="dm-card"><div class="dm-card-head">Messages</div><div class="dm-list">' + rows.map(function(t){
     const mine = t.last_sender === myId;
     return '<a class="dm-row' + (t.unread ? ' dm-unread' : '') + '" href="#/messages/' + encodeURIComponent(t.handle) + '">'
       + avImg(t.other_id, t.display_name, 'av-sm')
@@ -8281,6 +8290,19 @@ async function inboxLoad(){
       }
     }catch(e){ console.warn('[inbox] mentions threw:', e); }
 
+    // ---- Board replies (Dec 15 2026): someone replied to your Board post.
+    try{
+      const q = await sb.rpc('board_activity_mine', { p_limit: 50 });
+      if(!q.error){
+        const seenNow = txSeenMap();
+        (q.data || []).forEach(function(b){
+          items.push({ kind: 'board', seenKey: 'bd:' + b.reply_id, postId: b.post_id, otherId: b.author_id,
+            who: b.display_name || b.handle || 'Someone', kindLabel: 'Replied to your Board post',
+            snippet: String(b.body || '').slice(0, 80), at: b.created_at, unread: !seenNow['bd:' + b.reply_id], empty: false });
+        });
+      }
+    }catch(e){ console.warn('[inbox] board threw:', e); }
+
     // ---- New followers (Stage 10 Part 4) -----------------------------
     // Notification only: no accept, no decline. Same bypass as mentions.
     // The key includes created_at on purpose: follows has no id, and
@@ -8492,7 +8514,7 @@ async function inboxLoad(){
     // own unread flag from dm_threads_mine, and the ticket/show pass below
     // does not know about it -- without this line DMs were dropped here, so
     // the badge never counted them.
-    const direct = items.filter(function(i){ return i.kind === 'report' || i.kind === 'mention' || i.kind === 'follow' || i.kind === 'followreq' || i.kind === 'didyou' || i.kind === 'photolike' || i.kind === 'commentlike' || i.kind === 'dm' || i.kind === 'bandnew'; });
+    const direct = items.filter(function(i){ return i.kind === 'report' || i.kind === 'mention' || i.kind === 'follow' || i.kind === 'followreq' || i.kind === 'didyou' || i.kind === 'photolike' || i.kind === 'commentlike' || i.kind === 'dm' || i.kind === 'bandnew' || i.kind === 'board'; });
     INBOX.items = items.filter(function(i){ return i.kind === 'ticket' || i.kind === 'show'; }).map(function(i){
       const m = latest[(i.kind === 'ticket' ? 't:' : 's:') + i.threadId];
       const unread = !!(m && m.sender_id !== uid
@@ -8606,7 +8628,7 @@ function inboxRenderList(){
 // bones"): picture with a small icon for what happened, who + what in one
 // line, the snippet, then how long ago.
 const IB_KIND = { dm:['msg','✉'], show:['go','✓'], ticket:['tix','★'], follow:['fol','+'], followreq:['fol','+'],
-  photolike:['heart','♥'], commentlike:['heart','♥'], mention:['at','@'], bandnew:['band','♪'], didyou:['photo','?'], report:['rep','!'] };
+  photolike:['heart','♥'], commentlike:['heart','♥'], mention:['at','@'], bandnew:['band','♪'], didyou:['photo','?'], report:['rep','!'], board:['at','✉'] };
 function inboxAgo(at){
   if(!at) return '';
   const t = new Date(at).getTime(); if(!t) return '';
@@ -8670,6 +8692,7 @@ async function inboxOpenThread(idx){
   if(item.kind === 'mention'){ inboxOpenMention(idx); return; }
   if(item.kind === 'follow'){ inboxOpenFollow(idx); return; }
   if(item.kind === 'followreq'){ inboxOpenFollowReq(idx); return; }
+  if(item.kind === 'board'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); location.hash = '#/board/' + item.postId; return; }
   if(item.kind === 'didyou'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); location.hash = '#/show/' + item.slug; return; }
   if(item.kind === 'photolike' || item.kind === 'commentlike' || item.kind === 'bandnew'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); if(item.slug) location.hash = slugHref(item.slug); return; }
   if(item.kind === 'dm'){ inboxOpenDm(idx); return; }
@@ -13174,6 +13197,332 @@ function ugcErrText(err){
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
 })();
 </script>
+<!-- THE BOARD (Dec 15 2026; Anita: a message board "like Music Friends on FB"; Nick: inside Messages as
+     Board | Direct). Site and app. #/board is the list, #/board/<id> a thread; #/messages stays the DM
+     inbox. Everything goes through supabase/schema-board.sql's functions (board_list / board_thread /
+     board_post / board_reply / board_heart / board_delete_own); the language filter, reports and blocks
+     apply there. Free tickets live on Miracles: a post can point at a show's Miracle, never sell. -->
+<style>
+.bd-wrap{max-width:640px;background:var(--cream);color:var(--ink);border-radius:16px;padding:14px 14px 6px;box-shadow:0 10px 28px rgba(0,0,0,.22);margin:6px 0 10px}
+.bd-seg{display:flex;max-width:640px;margin:6px 0 12px;padding:4px;border-radius:14px;background:rgba(0,0,0,.18)}
+.bd-seg a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:11px;text-decoration:none;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.8px;text-transform:uppercase;color:var(--cream)}
+.bd-seg a.on{background:var(--cream);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.bd-seg i{font-style:normal;min-width:18px;height:18px;line-height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--rust);color:#fff;font-size:11px;text-align:center}
+.bd-seg i[hidden]{display:none}
+.bd-new{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 4px;padding:12px 14px;border-radius:14px;border:1.5px dashed #b9a77f;background:#fffaf0;text-align:left;font-family:'Bitter',Georgia,serif;font-size:16px;color:#5a4636;cursor:pointer}
+.bd-new .av{width:40px;height:40px;font-size:16px;flex:0 0 auto}
+.bd-new b{white-space:nowrap;flex:0 0 auto;margin-left:auto;height:36px;padding:0 14px;border-radius:18px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.6px;text-transform:uppercase;display:flex;align-items:center}
+.bd-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.bd-chips::-webkit-scrollbar{display:none}
+.bd-chip{flex:0 0 auto;height:36px;padding:0 15px;border-radius:18px;border:1.5px solid #b9a77f;background:transparent;color:#3a2a1e;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
+.bd-chip.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.bd-card{background:#fffaf0;border:1px solid #e4d8bd;border-radius:16px;padding:14px;margin:0 0 10px;position:relative}
+.bd-card.link{cursor:pointer}
+.bd-top{display:flex;align-items:center;gap:10px}
+.bd-top .av{width:42px;height:42px;font-size:16px;flex:0 0 auto}
+.bd-who{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;text-decoration:none}
+.bd-who b{font-family:'Bitter',Georgia,serif;font-weight:600;font-size:17px;color:#3a2a1e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-who span{font-size:14px;color:#5a4636}
+.bd-cat{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:10px;background:#e3ece4;color:#2f4a3e;white-space:nowrap}
+.bd-cat.rides{background:#e1e9f3;color:#1f4a7a}.bd-cat.tickets{background:#f6dc8f;color:#3a2a10}.bd-cat.crew{background:#f4dccb;color:#8f3f1f}.bd-cat.recs{background:#ece3f3;color:#5a3a7a}
+.bd-text{font-size:16.5px;line-height:1.45;color:#3a2a1e;margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.bd-show{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px;border-radius:12px;background:#f3ead7;border:1px solid #e4d8bd;text-decoration:none;color:inherit;cursor:pointer;width:100%;box-sizing:border-box;text-align:left;font:inherit}
+.bd-show .th{width:44px;height:56px;border-radius:7px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:'Alfa Slab One',serif;font-size:14px;overflow:hidden;position:relative}
+.bd-show .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bd-show .m{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bd-show .m b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:15px;color:#3a2a1e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-show .m span{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.3px;text-transform:uppercase;color:#a14a23}
+.bd-show .m em{font-style:normal;font-size:13.5px;color:#2f4a3e}
+.bd-show.sel{border:2px solid var(--rust)}
+.bd-mir{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:12px;background:#f6dc8f;color:#3a2a10;font-size:14.5px;text-decoration:none}
+.bd-foot{display:flex;align-items:center;gap:16px;margin-top:12px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.4px;text-transform:uppercase;color:#5a4636}
+.bd-foot button{border:0;background:none;padding:6px 2px;font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit;text-transform:inherit}
+.bd-foot .bd-heart{color:var(--rust)}
+.bd-foot .bd-heart.on{font-weight:700}
+.bd-foot .bd-more{margin-left:auto;font-size:20px;letter-spacing:0;padding:0 6px}
+.bd-menu{position:absolute;right:10px;bottom:46px;z-index:5;background:#fffaf0;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px;min-width:210px}
+.bd-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;font-family:'Bitter',Georgia,serif;font-size:16px;color:#3a2a1e;border-radius:10px;cursor:pointer}
+.bd-menu button.red{color:#a8321c}
+.bd-empty{text-align:center;padding:34px 12px 30px;color:#5a4636;font-size:16px;line-height:1.5}
+.bd-empty b{display:block;font-family:'Alfa Slab One',serif;font-weight:400;font-size:21px;color:#3a2a1e;margin-bottom:6px}
+.bd-older{display:block;margin:4px auto 12px;height:40px;padding:0 18px;border-radius:20px;border:1.5px solid #3f6555;background:transparent;color:#2f4a3e;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+.bd-k{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;color:#2f4a3e;margin:16px 0 10px}
+.bd-back{display:inline-flex;align-items:center;gap:6px;margin:2px 0 10px;font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.6px;text-transform:uppercase;color:#2f4a3e;text-decoration:none}
+.bd-reply{display:flex;gap:10px;margin:0 0 12px;align-items:flex-start}
+.bd-reply .av{width:34px;height:34px;font-size:13px;flex:0 0 auto}
+.bd-reply .bub{background:#fffaf0;border:1px solid #e4d8bd;border-radius:4px 16px 16px 16px;padding:9px 12px;font-size:16px;line-height:1.4;color:#3a2a1e;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.bd-reply .bub b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:#2f4a3e;margin-bottom:2px;white-space:normal}
+.bd-reply .bub b i{font-style:normal;font-size:12.5px;color:#7c6a55;margin-left:6px;text-transform:none;letter-spacing:0;font-weight:400;font-family:'Bitter',serif}
+.bd-reply .bub .rp-btn,.bd-reply .bub .bd-rdel{margin-left:6px;vertical-align:middle;border:0;background:none;color:#7c6a55;font-size:12px;cursor:pointer;padding:0}
+.bd-compose{display:flex;gap:10px;align-items:flex-end;padding:10px 0 12px}
+.bd-compose textarea{flex:1;min-height:44px;max-height:140px;border-radius:22px;border:1.5px solid #c9b994;background:#fff;padding:11px 16px;font-family:'Bitter',Georgia,serif;font-size:16px;color:#3a2a1e;resize:none;box-sizing:border-box}
+.bd-compose button{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;background:var(--rust);color:#fff;font-size:20px;cursor:pointer}
+.bd-compose button:disabled{opacity:.5}
+.bd-msg{font-size:14.5px;color:#a8321c;min-height:0}
+.bd-sheet-bg{position:fixed;inset:0;z-index:9000;background:rgba(20,14,10,.5);display:flex;align-items:flex-end;justify-content:center}
+.bd-sheet-bg[hidden]{display:none}
+.bd-sheet{width:100%;max-width:520px;background:#fbf6ea;color:#3a2a1e;border-radius:20px 20px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto;box-sizing:border-box}
+@media (min-width:600px){.bd-sheet-bg{align-items:center}.bd-sheet{border-radius:20px}}
+.bd-sheet .grab{width:40px;height:5px;border-radius:3px;background:#c9b994;margin:0 auto 12px}
+.bd-sheet h3{font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+.bd-sheet h3 button{border:0;background:none;font-family:'Oswald',sans-serif;font-size:15px;color:#5a4636;letter-spacing:.5px;text-transform:uppercase;cursor:pointer}
+.bd-sheet textarea{width:100%;box-sizing:border-box;min-height:110px;border-radius:14px;border:1.5px solid #c9b994;background:#fff;padding:12px 14px;font-family:'Bitter',Georgia,serif;font-size:17px;line-height:1.45;color:#3a2a1e;resize:vertical}
+.bd-sheet .bd-chips{flex-wrap:wrap;padding-top:0}
+.bd-sheet input[type=search]{width:100%;box-sizing:border-box;height:46px;border-radius:23px;border:1.5px solid #c9b994;background:#fff;padding:0 16px;font-family:'Bitter',Georgia,serif;font-size:16px;color:#3a2a1e}
+.bd-pick{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.bd-note{font-size:14px;line-height:1.4;color:#5a4636;margin-top:12px}
+.bd-post{width:100%;height:50px;border-radius:25px;border:0;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:17px;letter-spacing:.8px;text-transform:uppercase;margin-top:14px;cursor:pointer}
+.bd-post:disabled{opacity:.5}
+/* App: the cream page is the card. */
+html.ros-app .bd-wrap{background:transparent;box-shadow:none;padding:0;margin:0;max-width:none}
+html.ros-app .bd-seg{background:#e4d8bd;max-width:none;margin:12px 0 10px}
+html.ros-app .bd-seg a{color:#5a4636}
+html.ros-app .bd-seg a.on{background:#fffaf0;color:#3a2a1e}
+html.ros-app .bd-sheet{padding-bottom:calc(18px + var(--sab,0px))}
+html.ros-app.ros-thread .bd-compose{position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:31;padding:10px 14px calc(10px + var(--sab,0px));background:#fbf6ea;border-top:1px solid #ddd0b2}
+html.ros-app.ros-kb.ros-thread .bd-compose{padding-bottom:10px}
+html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
+</style>
+<script>
+(function(){
+  var CATS = [['rides','Rides'],['tickets','Extra tickets'],['crew','Looking for crew'],['recs','Recs'],['chat','Chat']];
+  var FILTERS = [['all','All'],['tonight','Tonight'],['rides','Rides'],['tickets','Extra tickets'],['crew','Looking for crew'],['recs','Recs']];
+  var BD = { filter: 'all', rows: [], more: false };
+  function sb(){ return window.__plAuth || null; }
+  function needIn(what){ if(state._signedIn) return true; if(typeof flashStub === 'function') flashStub('Sign in to ' + what); var b = document.getElementById('authSignInBtn'); if(b) b.click(); return false; }
+  function safe(p){ return Promise.resolve(p).catch(function(e){ return { error: e }; }); }
+  function catName(c){ for(var i = 0; i < CATS.length; i++) if(CATS[i][0] === c) return CATS[i][1]; return 'Chat'; }
+  function ago(iso){ return typeof cmtRelTime === 'function' ? cmtRelTime(iso) : ''; }
+  function showBy(slug){ return slug ? (state.shows || []).find(function(s){ return s._slug === slug; }) : null; }
+  function pal(t){ var P = [['#2f3e46','#f3ead7'],['#5c2a3a','#f6d7c3'],['#e2c46b','#3d2a1c'],['#3f6555','#f3ead7'],['#d9cdb4','#4a3526'],['#8f3f1f','#f3ead7']]; var h = 0; t = String(t || ''); for(var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return P[Math.abs(h) % P.length]; }
+  function inits(t){ var w = String(t || '').replace(/^the\s+/i, '').split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
+  function showChip(s, extra){
+    var p = pal(s.title), when = (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) + (s.time ? ' · ' + s.time : '');
+    if(s.date === pacificTodayISO()) when = 'Tonight' + (s.time ? ' · ' + s.time : '');
+    return '<button type="button" class="bd-show' + (extra || '') + '" data-bd-show="' + esc(s._slug) + '"><span class="th" style="background:' + p[0] + ';color:' + p[1] + '">' + esc(inits(s.title))
+      + (s.imageUrl ? '<img src="' + esc(s.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>'
+      + '<span class="m"><b>' + esc(soldStrip(s.title || '')) + '</b><span>' + esc(when) + '</span><em>' + esc(s.venue || '') + '</em></span></button>';
+  }
+  function mirLine(slug){
+    var n = (typeof MIRACLES !== 'undefined' && MIRACLES[slug]) || 0;
+    return n ? '<a class="bd-mir" href="#/show/' + encodeURIComponent(slug) + '" data-go-miracles="' + esc(slug) + '">🎟️ <span><b>' + esc(miracleWord(n)) + '</b> on this show’s Miracles — claim it there</span></a>' : '';
+  }
+  function seed(r){ if(r.author_id) AV_CACHE[r.author_id] = { id: r.author_id, display_name: r.display_name, avatar_url: r.avatar_url }; }
+  function card(p, inThread){
+    seed(p);
+    var s = showBy(p.show_slug);
+    var foot = '<div class="bd-foot">' + (inThread ? '' : '<span>💬 ' + (p.replies || 0) + (p.replies === 1 ? ' reply' : ' replies') + '</span>')
+      + '<button type="button" class="bd-heart' + (p.i_hearted ? ' on' : '') + '" data-bd-heart="' + esc(p.id) + '" aria-pressed="' + !!p.i_hearted + '">' + (p.i_hearted ? '♥' : '♡') + ' ' + (p.hearts || 0) + '</button>'
+      + '<button type="button" class="bd-more" data-bd-more aria-label="More">⋯</button></div>';
+    return '<div class="bd-card' + (inThread ? '' : ' link') + '" data-bd-post="' + esc(p.id) + '" data-bd-author="' + esc(p.author_id) + '" data-bd-handle="' + esc(p.handle || '') + '"' + (p.mine ? ' data-bd-mine="1"' : '') + '>'
+      + '<div class="bd-top">' + avImg(p.author_id, p.display_name) + '<a class="bd-who" href="#/u/' + encodeURIComponent(p.handle || '') + '"><b>' + esc(p.display_name || p.handle || 'Someone') + '</b><span>' + esc(ago(p.created_at)) + (p.edited_at ? ' · edited' : '') + '</span></a>'
+      + '<span class="bd-cat ' + esc(p.category) + '">' + esc(catName(p.category)) + '</span></div>'
+      + '<p class="bd-text">' + esc(p.body) + '</p>'
+      + (s ? showChip(s) : '') + (p.show_slug ? mirLine(p.show_slug) : '')
+      + foot + '</div>';
+  }
+  // The Board | Direct switch, on both Messages screens.
+  function seg(which){
+    var b = document.getElementById('inboxBadge'), n = b && !b.hidden ? (b.textContent || '') : '';
+    return '<nav class="bd-seg" aria-label="Messages"><a href="#/board" class="' + (which === 'board' ? 'on' : '') + '">Board</a>'
+      + '<a href="#/messages" class="' + (which === 'direct' ? 'on' : '') + '">Direct<i' + (n && n !== '0' ? '' : ' hidden') + '>' + esc(n) + '</i></a></nav>';
+  }
+  window.rosBoardSeg = seg;
+  // The Direct count follows the inbox badge live (the inbox loads after the page draws).
+  (function(){
+    var src = document.getElementById('inboxBadge'); if(!src) return;
+    function sync(){ var n = (src.textContent || '').trim(), on = !src.hidden && n && n !== '0';
+      document.querySelectorAll('.bd-seg i').forEach(function(i){ i.hidden = !on; i.textContent = on ? n : ''; }); }
+    new MutationObserver(sync).observe(src, { attributes: true, childList: true, characterData: true, subtree: true });
+  })();
+  function remember(t){ try{ localStorage.setItem('ros_msg_tab', t); }catch(_){} }
+  window.rosMsgTab = function(){ try{ return localStorage.getItem('ros_msg_tab') === 'direct' ? 'direct' : 'board'; }catch(_){ return 'board'; } };
+
+  async function renderBoard(append){
+    var wrap = $('#results');
+    remember('board');
+    try{ if(typeof trackView === 'function') trackView('/#/board'); }catch(_){}
+    try{ dmClearPills(); }catch(_){}
+    $('#resultCount').textContent = 'Board';
+    if(!append){
+      wrap.innerHTML = seg('board') + '<div class="bd-wrap"><button type="button" class="bd-new" data-bd-new>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '') + 'Share a show, find a ride, find your people…<b>New post</b></button>'
+        + '<div class="bd-chips">' + FILTERS.map(function(f){ return '<button type="button" class="bd-chip' + (BD.filter === f[0] ? ' on' : '') + '" data-bd-filter="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>'
+        + '<div class="bd-list"><div class="bd-empty">Loading…</div></div></div>';
+      BD.rows = [];
+    }
+    var c = sb(), list = wrap.querySelector('.bd-list');
+    if(!c){ list.innerHTML = '<div class="bd-empty">The Board didn’t load. Reload to try again.</div>'; return; }
+    var before = append && BD.rows.length ? BD.rows[BD.rows.length - 1].created_at : null;
+    var r = await safe(c.rpc('board_list', { p_category: BD.filter, p_before: before, p_limit: 30 }));
+    if(parseRoute().type !== 'board') return;
+    if(r.error){ list.innerHTML = '<div class="bd-empty">Couldn’t load the Board. Reload to try again.</div>'; console.warn('[board]', r.error.message || r.error); return; }
+    var rows = r.data || [];
+    BD.rows = BD.rows.concat(rows); BD.more = rows.length === 30;
+    if(!BD.rows.length){
+      list.innerHTML = '<div class="bd-empty"><b>' + (BD.filter === 'all' ? 'Be the first' : 'Nothing here yet') + '</b>' + (BD.filter === 'all' ? 'Share a show, find a ride, find your people.' : 'Be the first to post in ' + esc(FILTERS.find(function(f){ return f[0] === BD.filter; })[1]) + '.') + '</div>';
+      return;
+    }
+    list.innerHTML = BD.rows.map(function(p){ return card(p, false); }).join('') + (BD.more ? '<button type="button" class="bd-older" data-bd-older>Older posts</button>' : '');
+  }
+
+  async function renderThread(id){
+    var wrap = $('#results');
+    try{ dmClearPills(); }catch(_){}
+    try{ if(typeof trackView === 'function') trackView('/#/board/post'); }catch(_){}
+    $('#resultCount').textContent = 'Board';
+    wrap.innerHTML = '<div class="bd-wrap bd-thread"><a class="bd-back" href="#/board">‹ Board</a><div class="bd-empty">Loading…</div></div>';
+    var c = sb(); if(!c) return;
+    var r = await safe(c.rpc('board_thread', { p_post: id }));
+    if(parseRoute().type !== 'boardpost' || parseRoute().id !== id) return;
+    var box = wrap.querySelector('.bd-thread');
+    if(r.error || !r.data || !r.data.post){ box.innerHTML = '<a class="bd-back" href="#/board">‹ Board</a><div class="bd-empty"><b>Post not found</b>It may have been deleted.</div>'; return; }
+    var p = r.data.post, reps = r.data.replies || [];
+    reps.forEach(seed);
+    box.innerHTML = '<a class="bd-back" href="#/board">‹ Board</a>' + card(p, true)
+      + '<div class="bd-k">Replies · ' + reps.length + '</div>'
+      + '<div class="bd-replies">' + (reps.length ? reps.map(function(x){
+          return '<div class="bd-reply" data-bd-reply="' + esc(x.id) + '">' + avImg(x.author_id, x.display_name)
+            + '<div class="bub"><b>' + esc(x.display_name || x.handle || 'Someone') + '<i>' + esc(ago(x.created_at)) + '</i>'
+            + (x.mine ? '<button type="button" class="bd-rdel" data-bd-rdel="' + esc(x.id) + '">Delete</button>' : (typeof rpButton === 'function' ? rpButton('board_reply', x.id, false, !!state._signedIn) : ''))
+            + '</b>' + esc(x.body) + '</div></div>';
+        }).join('') : '<div class="bd-empty" style="padding:10px 0">No replies yet.</div>') + '</div>'
+      + '<form class="bd-compose"><textarea rows="1" maxlength="1000" placeholder="' + (state._signedIn ? 'Reply to ' + esc((p.display_name || p.handle || '').split(' ')[0]) + '…' : 'Sign in to reply') + '"></textarea><button type="submit" aria-label="Send">→</button></form>'
+      + '<div class="bd-msg" role="status"></div>';
+    var form = box.querySelector('.bd-compose'), ta = form.querySelector('textarea'), msg = box.querySelector('.bd-msg');
+    ta.addEventListener('focus', function(){ if(!state._signedIn){ ta.blur(); needIn('reply on the Board'); } });
+    ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var body = ta.value.trim(); if(!body) return;
+      if(!needIn('reply on the Board')) return;
+      var btn = form.querySelector('button'); btn.disabled = true; msg.textContent = '';
+      var x = await safe(c.rpc('board_reply', { p_post: id, p_body: body }));
+      btn.disabled = false;
+      if(x.error){ msg.textContent = errText(x.error); return; }
+      ta.value = ''; await renderThread(id);
+    });
+  }
+  function errText(err){
+    var m = String((err && (err.message || err)) || '');
+    if(typeof ugcErrText === 'function' && ugcErrText(err)) return ugcErrText(err);
+    if(/rate_limited/.test(m)) return 'That’s a lot of posting for one day. Try again tomorrow.';
+    if(/handle_required/.test(m)) return 'Pick a handle in your account menu first.';
+    if(/blocked/.test(m)) return 'You can’t reply to this post.';
+    if(/sign_in/.test(m)) return 'Sign in first.';
+    return 'Couldn’t send that. Try again.';
+  }
+
+  // ---- New post sheet
+  var SH = null;
+  function openSheet(){
+    if(!needIn('post on the Board')) return;
+    if(!SH){
+      SH = document.createElement('div'); SH.className = 'bd-sheet-bg'; SH.hidden = true;
+      SH.innerHTML = '<div class="bd-sheet" role="dialog" aria-modal="true" aria-label="New post"><div class="grab"></div>'
+        + '<h3>New post <button type="button" data-bd-cancel>Cancel</button></h3>'
+        + '<textarea maxlength="2000" placeholder="What’s up? A show you’re going to, a ride, a spare ticket, a rec…"></textarea>'
+        + '<div class="bd-k">Category</div><div class="bd-chips bd-cats">' + CATS.map(function(c){ return '<button type="button" class="bd-chip" data-bd-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>'
+        + '<div class="bd-k">Attach a show <span style="text-transform:none;letter-spacing:0;font-family:Bitter,serif;color:#5a4636">(optional)</span></div>'
+        + '<input type="search" placeholder="Search shows" autocomplete="off"><div class="bd-pick"></div>'
+        + '<div class="bd-note">Spare tickets go on the show’s <b>Miracles</b>, free only — the Board can point to them but never sell. Posts follow the <a href="#/terms">Terms</a>: slurs are blocked, and anyone can report or block.</div>'
+        + '<div class="bd-msg" role="status"></div><button type="button" class="bd-post" disabled>Post</button></div>';
+      document.body.appendChild(SH);
+      var ta = SH.querySelector('textarea'), q = SH.querySelector('input'), pick = SH.querySelector('.bd-pick'), go = SH.querySelector('.bd-post'), msg = SH.querySelector('.bd-msg');
+      function close(){ SH.hidden = true; }
+      function ok(){ go.disabled = !ta.value.trim(); }
+      ta.addEventListener('input', ok);
+      SH.addEventListener('click', function(e){ if(e.target === SH || e.target.closest('[data-bd-cancel]')) close(); });
+      SH.querySelector('.bd-cats').addEventListener('click', function(e){ var b = e.target.closest('[data-bd-cat]'); if(!b) return; SH._cat = b.getAttribute('data-bd-cat'); SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.toggle('on', x === b); }); });
+      function results(){
+        var t = q.value.trim().toLowerCase(), today = pacificTodayISO();
+        if(!t){ pick.innerHTML = SH._show ? showChip(SH._show, ' sel') : ''; return; }
+        var hits = (state.shows || []).filter(function(s){ return (s.date || '') >= today && ((s.title || '') + ' ' + (s.venue || '')).toLowerCase().indexOf(t) !== -1; }).slice(0, 6);
+        pick.innerHTML = hits.length ? hits.map(function(s){ return showChip(s, SH._show && SH._show._slug === s._slug ? ' sel' : ''); }).join('') : '<div class="bd-note" style="margin:4px 0">No upcoming show matches.</div>';
+      }
+      q.addEventListener('input', results);
+      pick.addEventListener('click', function(e){
+        var b = e.target.closest('[data-bd-show]'); if(!b) return; e.preventDefault(); e.stopPropagation();
+        var s = showBy(b.getAttribute('data-bd-show'));
+        SH._show = (SH._show && s && SH._show._slug === s._slug) ? null : s;
+        q.value = ''; results();
+      }, true);
+      go.addEventListener('click', async function(){
+        var body = ta.value.trim(); if(!body) return;
+        var c = sb(); if(!c) return;
+        go.disabled = true; msg.textContent = '';
+        var s = SH._show;
+        var r = await safe(c.rpc('board_post', { p_body: body, p_category: SH._cat || 'chat', p_show_slug: s ? s._slug : null, p_show_date: s ? s.date : null }));
+        go.disabled = false;
+        if(r.error){ msg.textContent = errText(r.error); return; }
+        close(); ta.value = ''; SH._show = null; SH._cat = null;
+        BD.filter = 'all';
+        if(parseRoute().type === 'board') renderBoard(false); else location.hash = '#/board';
+      });
+      SH._reset = function(){ ta.value = ''; q.value = ''; SH._show = null; SH._cat = null; msg.textContent = ''; pick.innerHTML = ''; go.disabled = true;
+        SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.remove('on'); }); };
+    }
+    SH._reset(); SH.hidden = false;
+  }
+  window.rosBoardNew = openSheet;
+
+  // ---- One delegated handler for both screens
+  document.addEventListener('click', async function(e){
+    var r = parseRoute().type; if(r !== 'board' && r !== 'boardpost') return;
+    var t = e.target;
+    var openMenu = document.querySelector('.bd-menu');
+    if(openMenu && !t.closest('.bd-menu')) openMenu.remove();
+    if(t.closest('[data-bd-new]')){ e.preventDefault(); openSheet(); return; }
+    var f = t.closest('[data-bd-filter]'); if(f){ BD.filter = f.getAttribute('data-bd-filter'); renderBoard(false); return; }
+    if(t.closest('[data-bd-older]')){ renderBoard(true); return; }
+    var sh = t.closest('.bd-card [data-bd-show]'); if(sh){ e.preventDefault(); e.stopPropagation(); location.hash = '#/show/' + encodeURIComponent(sh.getAttribute('data-bd-show')); return; }
+    var c = sb();
+    var h = t.closest('[data-bd-heart]');
+    if(h){
+      e.stopPropagation();
+      if(!needIn('heart a post') || !c) return;
+      h.disabled = true;
+      var x = await safe(c.rpc('board_heart', { p_post: h.getAttribute('data-bd-heart') }));
+      h.disabled = false;
+      if(!x.error && x.data){ h.classList.toggle('on', !!x.data.on); h.setAttribute('aria-pressed', String(!!x.data.on)); h.textContent = (x.data.on ? '♥' : '♡') + ' ' + x.data.hearts; }
+      return;
+    }
+    var more = t.closest('[data-bd-more]');
+    if(more){
+      e.stopPropagation();
+      var cd = more.closest('.bd-card'), mine = cd.hasAttribute('data-bd-mine'), hd = cd.getAttribute('data-bd-handle');
+      var m = document.createElement('div'); m.className = 'bd-menu';
+      m.innerHTML = mine ? '<button type="button" class="red" data-bd-del>Delete post</button>'
+        : (state._signedIn
+          ? '<button type="button" data-rp-type="board_post" data-rp-id="' + esc(cd.getAttribute('data-bd-post')) + '">Report post</button>'
+            + '<button type="button" data-rp-type="profile" data-rp-id="' + esc(cd.getAttribute('data-bd-author')) + '">Report @' + esc(hd) + '</button>'
+            + '<button type="button" class="red" data-bd-block>Block @' + esc(hd) + '</button>'
+          : '<button type="button" data-bd-signin>Sign in to report or block</button>');
+      cd.appendChild(m);
+      return;
+    }
+    if(t.closest('[data-bd-signin]')){ needIn('report or block'); return; }
+    if(t.closest('[data-bd-del]')){
+      var cd2 = t.closest('.bd-card'); if(!c || !confirm('Delete this post?')) return;
+      await safe(c.rpc('board_delete_own', { p_kind: 'post', p_id: cd2.getAttribute('data-bd-post') }));
+      if(r === 'boardpost') location.hash = '#/board'; else renderBoard(false);
+      return;
+    }
+    if(t.closest('[data-bd-block]')){
+      var cd3 = t.closest('.bd-card'); if(!c || !confirm('Block @' + cd3.getAttribute('data-bd-handle') + '? You won’t see each other’s posts, and they can’t message or follow you.')) return;
+      var b = await safe(c.rpc('block_user', { p_other: cd3.getAttribute('data-bd-author') }));
+      if(!b.error){ try{ MY_BLOCKS.add(cd3.getAttribute('data-bd-author')); }catch(_){} if(typeof flashStub === 'function') flashStub('Blocked'); if(r === 'boardpost') location.hash = '#/board'; else renderBoard(false); }
+      return;
+    }
+    var rd = t.closest('[data-bd-rdel]');
+    if(rd){ if(!c || !confirm('Delete your reply?')) return; await safe(c.rpc('board_delete_own', { p_kind: 'reply', p_id: rd.getAttribute('data-bd-rdel') })); renderThread(parseRoute().id); return; }
+    if(t.closest('a, button, textarea, input, .bd-menu')) return;
+    var post = t.closest('.bd-card.link');
+    if(post){ location.hash = '#/board/' + encodeURIComponent(post.getAttribute('data-bd-post')); }
+  });
+  window.renderBoardRoute = function(){ return renderBoard(false); };
+  window.renderBoardThreadRoute = renderThread;
+})();
+</script>
 <!-- APP DESIGN (Dec 13 2026, Nick: "the new design will be the app"). Runs ONLY inside the
      iPhone app (Capacitor) or with ?app=1 for testing; rainorshows.com is unchanged. Swipe deck as home,
      poster cards with the info over them, tap the poster for a lightbox, tab bar Swipe/Following/Messages/You.
@@ -14357,7 +14706,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   var TAB = 'swipe';
   function paintTabs(){
     var rt = parseRoute().type, h = (typeof appHash === 'function' ? appHash() : location.hash) || '';
-    var t = SW.open ? 'swipe' : /^#\/messages/.test(h) ? 'messages' : (/^#\/u\//.test(h) && TAB === 'you') ? 'you' : (rt === 'feed' && state.following) ? 'following' : TAB;
+    var t = SW.open ? 'swipe' : /^#\/(messages|board)/.test(h) ? 'messages' : (/^#\/u\//.test(h) && TAB === 'you') ? 'you' : (rt === 'feed' && state.following) ? 'following' : TAB;
     document.querySelectorAll('#appTabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === t); });
   }
   function setTab(t){ TAB = t; paintTabs(); }
@@ -14387,7 +14736,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       var go = function(){ var ft = document.getElementById('followingToggle'); if(ft && !state.following) ft.click(); else render(); paintTabs(); };
       if(parseRoute().type !== 'feed'){ try{ goHome(); }catch(_){ location.hash = ''; } setTimeout(go, 120); } else go();
     } else if(t === 'messages'){
-      location.hash = '#/messages';
+      location.hash = (typeof rosMsgTab === 'function' && rosMsgTab() === 'direct') ? '#/messages' : '#/board';
     } else if(t === 'you'){
       if(!state._signedIn && parseRoute().type !== 'feed'){ try{ goHome(); }catch(_){} }
       var my = document.getElementById('myShowsToggle'); if(my) my.click();
@@ -14515,7 +14864,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     if(t !== 'feed' && SW.open) hide();
     root.classList.toggle('ros-search', t === 'feed' && !SW.open && !state.following && (SEARCHING || !!(state.q && state.q.trim())));
     root.classList.toggle('ros-detail', t === 'show');
-    root.classList.toggle('ros-thread', t === 'dm');
+    root.classList.toggle('ros-thread', t === 'dm' || t === 'boardpost');
   }
   // Routes change by hash and by history.pushState (clean /show/ URLs): follow both, via the router itself.
   window.addEventListener('hashchange', setPageClass);
@@ -15230,7 +15579,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var _rmr = renderMessagesRoute;
     renderMessagesRoute = async function(){
       var r = await _rmr.apply(this, arguments);
-      try{ if(!state._signedIn) guestCard(document.getElementById('results'), 'Messages', 'Sign in to message the people you follow, and the people going to the same shows.'); }catch(_){}
+      try{ if(!state._signedIn && parseRoute().type === 'dms'){ var gw = document.getElementById('results'); guestCard(gw, 'Messages', 'Sign in to message the people you follow, and the people going to the same shows.'); if(typeof rosBoardSeg === 'function') gw.insertAdjacentHTML('afterbegin', rosBoardSeg('direct')); } }catch(_){}
       unveil();
       return r;
     };
