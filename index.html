@@ -4697,8 +4697,8 @@ async function router(){
   if(route.type === 'about'){ renderStaticPage('about'); return; }
   if(route.type === 'ghost'){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); } await renderGhostRoute(route.slug); return; }
   if(route.type === 'dms'){ await renderMessagesRoute(); return; }
-  if(route.type === 'board'){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); } await renderBoardRoute(); return; }
-  if(route.type === 'boardpost'){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); } await renderBoardThreadRoute(route.id); return; }
+  if(route.type === 'board'){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); } await bdReady(); if(window.renderBoardRoute) await window.renderBoardRoute(); return; }
+  if(route.type === 'boardpost'){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); } await bdReady(); if(window.renderBoardThreadRoute) await window.renderBoardThreadRoute(route.id); return; }
   if(route.type === 'dm'){ await renderThreadRoute(route.handle); return; }
   if(route.type === 'privacy'){ renderStaticPage('privacy'); return; }
   if(route.type === 'terms'){ renderStaticPage('terms'); return; }
@@ -4746,6 +4746,8 @@ async function router(){
   if(appHash()) setTimeout(wiDeepLink, 60);
 }
 
+// The Board's script sits further down the page; a first load straight onto #/board can route before it runs.
+function bdReady(){ return window.renderBoardRoute || document.readyState !== 'loading' ? Promise.resolve() : new Promise(function(r){ document.addEventListener('DOMContentLoaded', r, { once: true }); }); }
 async function renderShowRoute(slug){
   try{ if(typeof trackView === 'function') trackView('/' + appHash()); }catch(_){}
   var wrap = $('#results');
@@ -13290,12 +13292,40 @@ function ugcErrText(err){
 .bd-show .m em{font-style:normal;font-size:13.5px;color:#2f4a3e}
 .bd-show.sel{border:2px solid var(--rust)}
 .bd-mir{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:12px;background:#f6dc8f;color:#3a2a10;font-size:14.5px;text-decoration:none}
+.bd-pin{background:#fffaf0;border:1px solid #e4d8bd;border-left:4px solid var(--rust);border-radius:16px;padding:12px 14px;margin:0 0 10px}
+.bd-pin .k{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;color:#a14a23;display:flex;align-items:center;gap:6px}
+.bd-pin h4{font-family:'Alfa Slab One',serif;font-weight:400;font-size:19px;color:#3a2a1e;margin:4px 0 6px}
+.bd-pin p{margin:0 0 6px;font-size:15.5px;line-height:1.45;color:#3a2a1e}
+.bd-pin ol{margin:4px 0 6px;padding-left:22px;font-size:15.5px;line-height:1.5;color:#3a2a1e}
+.bd-pin .tog{border:0;background:none;padding:2px 0;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:#2f4a3e;cursor:pointer}
+.bd-pin.closed .body{display:none}
+.bd-quick{display:flex;gap:8px;margin:8px 0 2px}
+.bd-quick button{flex:1 1 0;min-width:0;height:40px;border-radius:12px;border:0;background:#efe5cf;color:#3a2a1e;font-family:'Oswald',sans-serif;font-weight:600;font-size:13.5px;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-title{font-family:'Bitter',Georgia,serif;font-weight:700;font-size:18px;color:#3a2a1e;margin:10px 0 0}
+.bd-seemore{border:0;background:none;padding:0;font:inherit;font-weight:600;color:#5a4636;cursor:pointer}
+.bd-counts{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:#5a4636}
+.bd-counts button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.bd-acts{display:flex;border-top:1px solid #e4d8bd;border-bottom:1px solid #e4d8bd;margin-top:6px}
+.bd-acts > button{flex:1 1 0;min-width:0;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px;height:42px;padding:0 2px;border:0;background:none;font-family:'Oswald',sans-serif;font-weight:600;font-size:14.5px;letter-spacing:.5px;text-transform:uppercase;color:#5a4636;cursor:pointer}
+.bd-acts > button.on{color:var(--rust)}
+.bd-acts > button svg{flex:0 0 auto}
+.bd-acts > .bd-more{flex:0 0 36px;font-size:20px;letter-spacing:0}
+.bd-cmts{margin-top:8px}
+.bd-cmts .bd-reply{margin-bottom:8px}
+.bd-cmts .bd-reply .av{width:30px;height:30px;font-size:12px}
+.bd-cmts .bd-reply .bub{font-size:15px;padding:7px 11px}
+.bd-vmore{border:0;background:none;padding:2px 0 6px;font-family:'Bitter',Georgia,serif;font-weight:600;font-size:14.5px;color:#5a4636;cursor:pointer}
+.bd-qc{display:flex;align-items:center;gap:8px;margin-top:6px}
+.bd-qc .av{width:30px;height:30px;font-size:12px;flex:0 0 auto}
+.bd-qc input{flex:1;min-width:0;height:38px;border-radius:19px;border:1.5px solid #ddd0b2;background:#fff;padding:0 14px;font-family:'Bitter',Georgia,serif;font-size:15px;color:#3a2a1e;box-sizing:border-box}
+.bd-qc button{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;background:var(--rust);color:#fff;font-size:17px;cursor:pointer}
+.bd-qc button[hidden]{display:none}
 .bd-foot{display:flex;align-items:center;gap:16px;margin-top:12px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.4px;text-transform:uppercase;color:#5a4636}
 .bd-foot button{border:0;background:none;padding:6px 2px;font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit;text-transform:inherit}
 .bd-foot .bd-heart{color:var(--rust)}
 .bd-foot .bd-heart.on{font-weight:700}
 .bd-foot .bd-more{margin-left:auto;font-size:20px;letter-spacing:0;padding:0 6px}
-.bd-menu{position:absolute;right:10px;bottom:46px;z-index:5;background:#fffaf0;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px;min-width:210px}
+.bd-menu{position:absolute;right:10px;bottom:auto;top:56px;z-index:5;background:#fffaf0;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px;min-width:210px}
 .bd-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;font-family:'Bitter',Georgia,serif;font-size:16px;color:#3a2a1e;border-radius:10px;cursor:pointer}
 .bd-menu button.red{color:#a8321c}
 .bd-empty{text-align:center;padding:34px 12px 30px;color:#5a4636;font-size:16px;line-height:1.5}
@@ -13379,16 +13409,69 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
   }
   function bodyHtml(id, body){ var e = esc(body || ''); return typeof cmtLinkify === 'function' ? cmtLinkify(e, MEN[id]) : e; }
   function seed(r){ if(r.author_id) AV_CACHE[r.author_id] = { id: r.author_id, display_name: r.display_name, avatar_url: r.avatar_url }; }
+  // Built like Music Friends! on Facebook (Dec 15 2026, Nick: "make sure the community board behaves like
+  // MusicFriends group on FB ... want to make it obvious on how to use it"): a pinned welcome post with the
+  // rules, a "Write something…" box with quick buttons, a bold first line as the title, Like / Comment / Share
+  // under every post, the latest comments shown under it, and a comment box right on the post.
+  var BDI = { off: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>', on: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>', cmt: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>', shr: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>' };
+  function pinCard(){
+    // Open the first time; after that it stays folded to its title (like Facebook's Featured) unless they open it.
+    var closed = false; try{ var pv = localStorage.getItem('ros_bd_pin'); closed = pv === 'closed' || pv === 'seen'; if(!pv) localStorage.setItem('ros_bd_pin', 'seen'); }catch(_){}
+    return '<div class="bd-pin' + (closed ? ' closed' : '') + '"><div class="k">📌 Pinned · Welcome</div>'
+      + '<h4>Music friends in Portland. Keep it kind.</h4>'
+      + '<div class="body"><p>This is the Board: the place to find people to go to shows with.</p>'
+      + '<ol><li>Tap <b>Write something…</b> to post. Tag a show so people can tap through to it.</li>'
+      + '<li><b>Like</b> a post or <b>Comment</b> on it right there. Type @ to tag someone.</li>'
+      + '<li>Rides, extra tickets, who’s going, recs, old show memories: all welcome.</li></ol>'
+      + '<p><b>House rules:</b> keep it to the music, keep it kind, no selling tickets. Spare tickets go free on the show’s Miracles. Tap ⋯ on any post to report or block.</p></div>'
+      + '<button type="button" class="tog" data-bd-pin>' + (closed ? 'Show' : 'Hide') + '</button></div>';
+  }
+  function cmtHtml(x){
+    seed(x);
+    return '<div class="bd-reply" data-bd-reply="' + esc(x.id) + '">' + avImg(x.author_id, x.display_name)
+      + '<div class="bub"><b>' + esc(x.display_name || x.handle || 'Someone') + '<i>' + esc(ago(x.created_at)) + '</i>'
+      + (x.mine ? '<button type="button" class="bd-rdel" data-bd-rdel="' + esc(x.id) + '">Delete</button>' : (typeof rpButton === 'function' ? rpButton('board_reply', x.id, false, !!state._signedIn) : ''))
+      + '</b>' + bodyHtml(x.id, x.body) + '</div></div>';
+  }
+  // The last two comments under each post in the list (first 12 posts with comments), like Facebook.
+  async function loadInlineComments(rows){
+    var c = sb(); if(!c) return;
+    var want = rows.filter(function(p){ return (p.replies || 0) > 0; }).slice(0, 12);
+    await Promise.all(want.map(async function(p){
+      var r = await safe(c.rpc('board_thread', { p_post: p.id }));
+      if(r.error || !r.data) return;
+      var reps = (r.data.replies || []).slice(-2);
+      await loadMentions(reps.map(function(x){ return x.id; }));
+      var box = document.querySelector('.bd-card[data-bd-post="' + p.id + '"] .bd-cmts');
+      if(!box) return;
+      var more = (r.data.replies || []).length - reps.length;
+      box.innerHTML = (more > 0 ? '<button type="button" class="bd-vmore" data-bd-open>View ' + more + ' more comment' + (more === 1 ? '' : 's') + '</button>' : '') + reps.map(cmtHtml).join('');
+    }));
+  }
+  function splitTitle(body){
+    // A short first line followed by more text reads as the post's title (Music Friends' "Stumptown: There will be extras").
+    var t = String(body || ''), i = t.indexOf('\n');
+    if(i > 0 && i <= 80 && t.slice(i + 1).trim()) return [t.slice(0, i).trim(), t.slice(i + 1).replace(/^\s*\n/, '')];
+    return ['', t];
+  }
   function card(p, inThread){
     seed(p);
     var s = showBy(p.show_slug);
-    var foot = '<div class="bd-foot">' + (inThread ? '' : '<span>💬 ' + (p.replies || 0) + (p.replies === 1 ? ' reply' : ' replies') + '</span>')
-      + '<button type="button" class="bd-heart' + (p.i_hearted ? ' on' : '') + '" data-bd-heart="' + esc(p.id) + '" aria-pressed="' + !!p.i_hearted + '">' + (p.i_hearted ? '♥' : '♡') + ' ' + (p.hearts || 0) + '</button>'
-      + '<button type="button" class="bd-more" data-bd-more aria-label="More">⋯</button></div>';
+    var nr = p.replies || 0, nh = p.hearts || 0;
+    var foot = '<div class="bd-counts"><span class="bd-hc">' + (nh ? '♥ ' + nh : '') + '</span>'
+      + (nr && !inThread ? '<button type="button" data-bd-open>' + nr + (nr === 1 ? ' comment' : ' comments') + '</button>' : '<span></span>') + '</div>'
+      + '<div class="bd-acts"><button type="button" class="bd-heart' + (p.i_hearted ? ' on' : '') + '" data-bd-heart="' + esc(p.id) + '" aria-pressed="' + !!p.i_hearted + '">' + (p.i_hearted ? BDI.on : BDI.off) + '<span>Like</span></button>'
+      + '<button type="button" data-bd-comment>' + BDI.cmt + '<span>Comment</span></button>'
+      + '<button type="button" data-bd-share>' + BDI.shr + '<span>Share</span></button>'
+      + '<button type="button" class="bd-more" data-bd-more aria-label="More">⋯</button></div>'
+      + (inThread ? '' : '<div class="bd-cmts"></div><form class="bd-qc" data-bd-qc>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '')
+          + '<input type="text" maxlength="1000" enterkeyhint="send" placeholder="' + (state._signedIn ? 'Write a comment…' : 'Sign in to comment') + '"><button type="submit" aria-label="Send" hidden>→</button></form>');
+    var tb = splitTitle(p.body), body = tb[1], long = !inThread && body.length > 320;
     return '<div class="bd-card' + (inThread ? '' : ' link') + '" data-bd-post="' + esc(p.id) + '" data-bd-author="' + esc(p.author_id) + '" data-bd-handle="' + esc(p.handle || '') + '"' + (p.mine ? ' data-bd-mine="1"' : '') + '>'
       + '<div class="bd-top">' + avImg(p.author_id, p.display_name) + '<a class="bd-who" href="#/u/' + encodeURIComponent(p.handle || '') + '"><b>' + esc(p.display_name || p.handle || 'Someone') + '</b><span>' + esc(ago(p.created_at)) + (p.edited_at ? ' · edited' : '') + '</span></a>'
       + '<span class="bd-cat ' + esc(p.category) + '">' + esc(catName(p.category)) + '</span></div>'
-      + '<p class="bd-text">' + bodyHtml(p.id, p.body) + '</p>'
+      + (tb[0] ? '<div class="bd-title">' + bodyHtml(p.id, tb[0]) + '</div>' : '')
+      + '<p class="bd-text">' + bodyHtml(p.id, long ? body.slice(0, 280).replace(/\s+\S*$/, '') + '…' : body) + (long ? ' <button type="button" class="bd-seemore" data-bd-open>See more</button>' : '') + '</p>'
       + (s ? showChip(s) : '') + (p.show_slug ? mirLine(p.show_slug) : '')
       + foot + '</div>';
   }
@@ -13416,7 +13499,9 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     try{ dmClearPills(); }catch(_){}
     $('#resultCount').textContent = 'Board';
     if(!append){
-      wrap.innerHTML = seg('board') + '<div class="bd-wrap"><button type="button" class="bd-new" data-bd-new>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '') + 'Share a show, find a ride, find your people…<b>New post</b></button>'
+      wrap.innerHTML = seg('board') + '<div class="bd-wrap">' + pinCard()
+        + '<button type="button" class="bd-new" data-bd-new>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '') + 'Write something…<b>Post</b></button>'
+        + '<div class="bd-quick"><button type="button" data-bd-quick="show">🎵 Show</button><button type="button" data-bd-quick="rides">🚗 Ride</button><button type="button" data-bd-quick="tickets">🎟️ Extra tix</button></div>'
         + '<div class="bd-chips">' + FILTERS.map(function(f){ return '<button type="button" class="bd-chip' + (BD.filter === f[0] ? ' on' : '') + '" data-bd-filter="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>'
         + '<div class="bd-list"><div class="bd-empty">Loading…</div></div></div>';
       BD.rows = [];
@@ -13436,6 +13521,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       return;
     }
     list.innerHTML = BD.rows.map(function(p){ return card(p, false); }).join('') + (BD.more ? '<button type="button" class="bd-older" data-bd-older>Older posts</button>' : '');
+    loadInlineComments(rows);
   }
 
   async function renderThread(id){
@@ -13454,17 +13540,18 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     await loadMentions([p.id].concat(reps.map(function(x){ return x.id; })));
     if(parseRoute().type !== 'boardpost' || parseRoute().id !== id) return;
     box.innerHTML = '<a class="bd-back" href="#/board">‹ Board</a>' + card(p, true)
-      + '<div class="bd-k">Replies · ' + reps.length + '</div>'
+      + '<div class="bd-k">Comments · ' + reps.length + '</div>'
       + '<div class="bd-replies">' + (reps.length ? reps.map(function(x){
           return '<div class="bd-reply" data-bd-reply="' + esc(x.id) + '">' + avImg(x.author_id, x.display_name)
             + '<div class="bub"><b>' + esc(x.display_name || x.handle || 'Someone') + '<i>' + esc(ago(x.created_at)) + '</i>'
             + (x.mine ? '<button type="button" class="bd-rdel" data-bd-rdel="' + esc(x.id) + '">Delete</button>' : (typeof rpButton === 'function' ? rpButton('board_reply', x.id, false, !!state._signedIn) : ''))
             + '</b>' + bodyHtml(x.id, x.body) + '</div></div>';
-        }).join('') : '<div class="bd-empty" style="padding:10px 0">No replies yet.</div>') + '</div>'
-      + '<form class="bd-compose"><textarea rows="1" maxlength="1000" placeholder="' + (state._signedIn ? 'Reply to ' + esc((p.display_name || p.handle || '').split(' ')[0]) + '…' : 'Sign in to reply') + '"></textarea><button type="submit" aria-label="Send">→</button></form>'
+        }).join('') : '<div class="bd-empty" style="padding:10px 0">No comments yet. Be the first.</div>') + '</div>'
+      + '<form class="bd-compose"><textarea rows="1" maxlength="1000" placeholder="' + (state._signedIn ? 'Write a comment…' : 'Sign in to comment') + '"></textarea><button type="submit" aria-label="Send">→</button></form>'
       + '<div class="bd-msg" role="status"></div>';
     var form = box.querySelector('.bd-compose'), ta = form.querySelector('textarea'), msg = box.querySelector('.bd-msg');
-    ta.addEventListener('focus', function(){ if(!state._signedIn){ ta.blur(); needIn('reply on the Board'); } });
+    ta.addEventListener('focus', function(){ if(!state._signedIn){ ta.blur(); needIn('comment on the Board'); } });
+    if(BD.focusReply){ BD.focusReply = false; if(state._signedIn) setTimeout(function(){ ta.focus(); }, 60); }
     if(typeof mentionAutocomplete === 'function') mentionAutocomplete(ta);
     ta.addEventListener('keydown', function(e){ if(e.defaultPrevented) return; if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
     form.addEventListener('submit', async function(e){
@@ -13490,15 +13577,15 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 
   // ---- New post sheet
   var SH = null;
-  function openSheet(){
+  function openSheet(preset){
     if(!needIn('post on the Board')) return;
     if(!SH){
       SH = document.createElement('div'); SH.className = 'bd-sheet-bg'; SH.hidden = true;
       SH.innerHTML = '<div class="bd-sheet" role="dialog" aria-modal="true" aria-label="New post"><div class="grab"></div>'
-        + '<h3>New post <button type="button" data-bd-cancel>Cancel</button></h3>'
-        + '<textarea maxlength="2000" placeholder="What’s up? A show you’re going to, a ride, a spare ticket, a rec… @handle to tag someone"></textarea>'
+        + '<h3>Create post <button type="button" data-bd-cancel>Cancel</button></h3>'
+        + '<textarea maxlength="2000" placeholder="Write something… (the first line is the title)\n\nA show you’re going to, a ride, a spare ticket, a rec. @handle to tag someone."></textarea>'
         + '<div class="bd-k">Category</div><div class="bd-chips bd-cats">' + CATS.map(function(c){ return '<button type="button" class="bd-chip" data-bd-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>'
-        + '<div class="bd-k">Attach a show <span style="text-transform:none;letter-spacing:0;font-family:Bitter,serif;color:#5a4636">(optional)</span></div>'
+        + '<div class="bd-k">Tag a show <span style="text-transform:none;letter-spacing:0;font-family:Bitter,serif;color:#5a4636">(optional)</span></div>'
         + '<input type="search" placeholder="Search shows" autocomplete="off"><div class="bd-pick"></div>'
         + '<div class="bd-note">Spare tickets go on the show’s <b>Miracles</b>, free only — the Board can point to them but never sell. Posts follow the <a href="#/terms">Terms</a>: slurs are blocked, and anyone can report or block.</div>'
         + '<div class="bd-msg" role="status"></div><button type="button" class="bd-post" disabled>Post</button></div>';
@@ -13539,6 +13626,9 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
         SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.remove('on'); }); };
     }
     SH._reset(); SH.hidden = false;
+    if(preset && preset !== 'show'){ var pb = SH.querySelector('[data-bd-cat="' + preset + '"]'); if(pb) pb.click(); }
+    if(preset === 'show'){ var qi = SH.querySelector('input[type=search]'); if(qi) setTimeout(function(){ qi.focus(); }, 60); }
+    else { var tx = SH.querySelector('textarea'); if(tx) setTimeout(function(){ tx.focus(); }, 60); }
   }
   window.rosBoardNew = openSheet;
 
@@ -13549,6 +13639,27 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     var openMenu = document.querySelector('.bd-menu');
     if(openMenu && !t.closest('.bd-menu')) openMenu.remove();
     if(t.closest('[data-bd-new]')){ e.preventDefault(); openSheet(); return; }
+    var qk = t.closest('[data-bd-quick]'); if(qk){ e.preventDefault(); openSheet(qk.getAttribute('data-bd-quick')); return; }
+    var pn = t.closest('[data-bd-pin]');
+    if(pn){ var pc = pn.closest('.bd-pin'), cl = !pc.classList.contains('closed'); pc.classList.toggle('closed', cl); pn.textContent = cl ? 'Show' : 'Hide';
+      try{ localStorage.setItem('ros_bd_pin', cl ? 'closed' : 'open'); }catch(_){} return; }
+    var op = t.closest('[data-bd-open]');
+    if(op){ var oc = op.closest('.bd-card'); if(oc){ e.preventDefault(); location.hash = '#/board/' + encodeURIComponent(oc.getAttribute('data-bd-post')); } return; }
+    var cm = t.closest('[data-bd-comment]');
+    if(cm){ e.preventDefault(); var cc = cm.closest('.bd-card');
+      if(r === 'boardpost'){ var tta = document.querySelector('.bd-compose textarea'); if(!needIn('comment on the Board')) return; if(tta) tta.focus(); return; }
+      if(!needIn('comment on the Board')) return;
+      var qi = cc.querySelector('.bd-qc input'); if(qi) qi.focus(); return; }
+    var shr = t.closest('[data-bd-share]');
+    if(shr){ e.preventDefault(); var sc = shr.closest('.bd-card'), tl = (sc.querySelector('.bd-title') || sc.querySelector('.bd-text') || {}).textContent || 'A post on the Rain Or Shows Board';
+      var url = 'https://rainorshows.com/#/board/' + encodeURIComponent(sc.getAttribute('data-bd-post'));
+      var Pl = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+      var done = function(){ if(typeof flashStub === 'function') flashStub('Link copied — paste it anywhere.'); };
+      var copy = function(){ try{ navigator.clipboard.writeText(url).then(done, function(){ if(typeof flashStub === 'function') flashStub(url); }); }catch(_){ if(typeof flashStub === 'function') flashStub(url); } };
+      if(Pl && Pl.share) Pl.share({ title: 'Rain Or Shows Board', text: tl.slice(0, 120), url: url }).catch(function(err){ if(!/cancel/i.test(String(err && (err.message || err)))) copy(); });
+      else if(navigator.share) navigator.share({ title: 'Rain Or Shows Board', text: tl.slice(0, 120), url: url }).catch(function(err){ if(!(err && err.name === 'AbortError')) copy(); });
+      else copy();
+      return; }
     var f = t.closest('[data-bd-filter]'); if(f){ BD.filter = f.getAttribute('data-bd-filter'); renderBoard(false); return; }
     if(t.closest('[data-bd-older]')){ renderBoard(true); return; }
     var sh = t.closest('.bd-card [data-bd-show]'); if(sh){ e.preventDefault(); e.stopPropagation(); location.hash = '#/show/' + encodeURIComponent(sh.getAttribute('data-bd-show')); return; }
@@ -13560,7 +13671,8 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       h.disabled = true;
       var x = await safe(c.rpc('board_heart', { p_post: h.getAttribute('data-bd-heart') }));
       h.disabled = false;
-      if(!x.error && x.data){ h.classList.toggle('on', !!x.data.on); h.setAttribute('aria-pressed', String(!!x.data.on)); h.textContent = (x.data.on ? '♥' : '♡') + ' ' + x.data.hearts; }
+      if(!x.error && x.data){ h.classList.toggle('on', !!x.data.on); h.setAttribute('aria-pressed', String(!!x.data.on)); h.innerHTML = (x.data.on ? BDI.on : BDI.off) + '<span>Like</span>';
+        var hc = h.closest('.bd-card').querySelector('.bd-hc'); if(hc) hc.textContent = x.data.hearts ? '♥ ' + x.data.hearts : ''; }
       return;
     }
     var more = t.closest('[data-bd-more]');
@@ -13591,10 +13703,33 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       return;
     }
     var rd = t.closest('[data-bd-rdel]');
-    if(rd){ if(!c || !confirm('Delete your reply?')) return; await safe(c.rpc('board_delete_own', { p_kind: 'reply', p_id: rd.getAttribute('data-bd-rdel') })); renderThread(parseRoute().id); return; }
+    if(rd){ if(!c || !confirm('Delete your reply?')) return; await safe(c.rpc('board_delete_own', { p_kind: 'reply', p_id: rd.getAttribute('data-bd-rdel') })); if(r === 'board') renderBoard(false); else renderThread(parseRoute().id); return; }
     if(t.closest('a, button, textarea, input, .bd-menu')) return;
     var post = t.closest('.bd-card.link');
     if(post){ location.hash = '#/board/' + encodeURIComponent(post.getAttribute('data-bd-post')); }
+  });
+  document.addEventListener('focusin', function(e){
+    var i = e.target.closest && e.target.closest('.bd-qc input'); if(!i) return;
+    if(!state._signedIn){ i.blur(); needIn('comment on the Board'); return; }
+    if(!i._men && typeof mentionAutocomplete === 'function'){ i._men = true; try{ mentionAutocomplete(i); }catch(_){} }
+  });
+  document.addEventListener('input', function(e){
+    var i = e.target.closest && e.target.closest('.bd-qc input'); if(!i) return;
+    i.parentNode.querySelector('button').hidden = !i.value.trim();
+  });
+  document.addEventListener('submit', async function(e){
+    var f = e.target.closest && e.target.closest('[data-bd-qc]'); if(!f) return;
+    e.preventDefault();
+    var i = f.querySelector('input'), body = i.value.trim(), cd = f.closest('.bd-card'); if(!body || !cd) return;
+    if(!needIn('comment on the Board')) return;
+    var c = sb(); if(!c) return;
+    var btn = f.querySelector('button'); btn.disabled = true; i.disabled = true;
+    var x = await safe(c.rpc('board_reply', { p_post: cd.getAttribute('data-bd-post'), p_body: body }));
+    btn.disabled = false; i.disabled = false;
+    if(x.error){ if(typeof flashStub === 'function') flashStub(errText(x.error)); return; }
+    i.value = ''; btn.hidden = true;
+    var me = AV_CACHE[state._uid] || {};
+    cd.querySelector('.bd-cmts').insertAdjacentHTML('beforeend', cmtHtml({ id: (typeof x.data === 'string' && x.data) || ('new' + Date.now()), author_id: state._uid, display_name: me.display_name || 'You', handle: '', created_at: new Date().toISOString(), body: body, mine: true }));
   });
   window.renderBoardRoute = function(){ return renderBoard(false); };
   window.renderBoardThreadRoute = renderThread;
