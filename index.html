@@ -894,6 +894,9 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 /* ===== WHO'S IN? share-to-plan (ported from /plan/) ===== */
 .plan-btn{flex:0 0 auto;border:0;cursor:pointer;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:11px;color:var(--rust);background:transparent;border:1px solid rgba(181,86,43,.5);border-radius:999px;padding:6px 12px;white-space:nowrap;transition:background .15s,color .15s}
 .plan-btn:hover{background:var(--rust);color:#fff}
+.share-btn{flex:0 0 auto;cursor:pointer;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:11px;color:var(--rust);background:transparent;border:1px solid rgba(181,86,43,.5);border-radius:999px;padding:6px 12px;white-space:nowrap;transition:background .15s,color .15s}
+.share-btn:hover{background:var(--rust);color:#fff}
+@media (max-width:600px){.share-btn{padding:6px 10px;font-size:10.5px}}
 .list--a .s-foot .plan-btn,.list--b .s-foot .plan-btn{align-self:flex-end}
 .list--b .s-foot .plan-btn{order:2}
 .scard.wi-flash{animation:wiFlash 2.2s ease-out}
@@ -6672,6 +6675,7 @@ function renderShowDetail(wrap, show, kind){
       + ((!show.affiliateUrl && !show.venueUrl && show.reserveEmail) ? '<button type="button" class="tix tix-reserve">More info</button>' : '')
       + heartBtn(show)
       + planBtn(show)
+      + '<button type="button" class="share-btn" data-share-show aria-label="Share this show">Share</button>'
       + '</div>'
       + ((!show.affiliateUrl && !show.venueUrl && show.reserveEmail) ? '<div class="reserve-line" hidden>By reservation \u2014 email <span class="reserve-addr">' + esc(show.reserveEmail) + '</span> <button type="button" class="reserve-copy">Copy</button></div>' : '')
       + resaleLine(show);
@@ -6684,6 +6688,7 @@ function renderShowDetail(wrap, show, kind){
       + '</div>';
   }
   card.innerHTML = media + '<div class="s-body">' + actions + '</div>';
+  { const _sb = card.querySelector('[data-share-show]'); if(_sb) _sb.addEventListener('click', function(){ rosShareShow(show); }); }
   (function(){
     var b = card.querySelector('.tix-reserve'), line = card.querySelector('.reserve-line');
     if(!b || !line) return;
@@ -11658,6 +11663,45 @@ function wiShare(){
     wiSetToast("No share sheet on this device \u2014 use Copy or Messages below.");
   }
 }
+// SHARE A SHOW (Dec 15 2026, Nick: "where is the share feature on the app???").
+// Sends the show's clean rainorshows.com link (its preview card carries the poster).
+// App: Capacitor's Share plugin when the build has it; then the system share sheet;
+// then copy the link (Android's WebView has no navigator.share).
+function rosShowUrl(show){
+  var sl = show._slug || show.slug || (typeof makeSlug === 'function' ? makeSlug(show) : '');
+  return 'https://rainorshows.com/show/' + sl + '/';
+}
+function rosShareShow(show){
+  if(!show) return;
+  var url = rosShowUrl(show);
+  var when = show.date ? (typeof wiFriendlyDate === 'function' ? wiFriendlyDate(show.date) : show.date) : '';
+  var text = (show.title || 'Live music') + (show.venue ? ' at ' + show.venue : '') + (when ? ', ' + when : '');
+  function say(m){ if(typeof flashStub === 'function') flashStub(m); }
+  function copy(){
+    var done = function(){ say('Link copied — paste it anywhere.'); };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done, legacy); return; }
+    }catch(_){}
+    legacy();
+    function legacy(){
+      try{ var t = document.createElement('textarea'); t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select(); var ok = document.execCommand('copy'); document.body.removeChild(t);
+        say(ok ? 'Link copied — paste it anywhere.' : url); }catch(_){ say(url); }
+    }
+  }
+  var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+  if(P && typeof P.share === 'function'){
+    P.share({ title: show.title || 'Rain Or Shows', text: text, url: url, dialogTitle: 'Share this show' })
+      .catch(function(err){ if(!/cancel/i.test(String(err && (err.message || err)))) copy(); });
+    return;
+  }
+  if(navigator.share){
+    navigator.share({ title: show.title || 'Rain Or Shows', text: text, url: url })
+      .catch(function(err){ if(!(err && err.name === 'AbortError')) copy(); });
+    return;
+  }
+  copy();
+}
 function wiLegacyCopy(){
   try{
     var ta = document.getElementById("wiInviteText");
@@ -13633,7 +13677,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 .sw-more:active{transform:scale(.93)}
 .sw-coach{position:absolute;left:50%;top:42%;z-index:3;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:22px;background:rgba(20,14,10,.72);color:#f3ead7;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;pointer-events:none;animation:swCoach 4.2s ease forwards}
 @keyframes swCoach{0%,80%{opacity:1}100%{opacity:0}}
-.sw-acts{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:20px;padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+.sw-acts{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:14px;padding:12px 16px max(12px,env(safe-area-inset-bottom))}
 .sw-act{display:flex;flex-direction:column;align-items:center;text-decoration:none}
 .sw-act > span:not(.sw-ic){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* labels for screen readers only: Tinder-style icon row */
 .sw-act button,.sw-act .sw-ic{width:48px;height:48px;border-radius:50%;border:2px solid #3f6555;background:#fbf6ea;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(74,53,38,.15);cursor:pointer;padding:0;box-sizing:border-box;transition:transform .1s}
@@ -13650,7 +13694,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 @media (max-width:400px){.sw-cw{display:none}.sw-top{gap:6px;padding-left:14px;padding-right:14px}.sw-pill{padding:0 12px}}
 @media (max-width:380px){.sw-date .dl{display:none}.sw-date .ds{display:inline}}
 @media (max-width:380px){.controls-inner .phone-swipe{padding:0 11px;font-size:0;gap:0}.controls-inner .phone-swipe svg{width:18px;height:18px}}
-@media (max-height:700px){.sw-top{padding-top:8px;padding-bottom:6px}.sw-acts{padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));gap:16px}.sw-act button,.sw-act .sw-ic{width:44px;height:44px}.sw-act.h button{width:54px;height:54px}.sw-title{font-size:21px}.sw-art .b{font-size:30px !important}}
+@media (max-height:700px){.sw-top{padding-top:8px;padding-bottom:6px}.sw-acts{padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));gap:10px}.sw-act button,.sw-act .sw-ic{width:44px;height:44px}.sw-act.h button{width:54px;height:54px}.sw-title{font-size:21px}.sw-art .b{font-size:30px !important}}
 </style>
 <div class="sw-ov" id="swOv" role="dialog" aria-label="Swipe through shows" aria-hidden="true">
   <div class="sw-top">
@@ -13668,6 +13712,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     <div class="sw-act h"><button type="button" id="swHeart" aria-label="Heart this show"></button><span id="swHeartLbl">Heart</span></div>
     <div class="sw-act g"><button type="button" id="swGoing" aria-label="I&#8217;m going"></button><span>I&#8217;m going</span></div>
     <a class="sw-act t" id="swTix" target="_blank" rel="noopener"><span class="sw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3f6555" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3.2a1.8 1.8 0 0 0 0 3.6V17H3v-3.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v9" stroke-dasharray="2 2"/></svg></span><span id="swTixLbl">Tickets</span></a>
+    <div class="sw-act s"><button type="button" id="swShare" aria-label="Share this show"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#3f6555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><span>Share</span></div>
   </div>
 </div>
 <style>
@@ -13827,6 +13872,7 @@ html.ros-app.ros-detail .show-grid{display:none}
 .ad-hero .k{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f3ead7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ad-hero .b{font-family:'Alfa Slab One',serif;font-size:40px;line-height:1;color:#f3ead7;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .ad-hero.has-img .b,.ad-hero.has-img .k{text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.ad-share{position:absolute;right:12px;top:calc(12px + var(--sat));z-index:2;width:44px;height:44px;border-radius:22px;border:0;background:rgba(243,234,215,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .ad-back{position:absolute;left:12px;top:calc(12px + var(--sat));z-index:2;width:44px;height:44px;border-radius:22px;border:0;background:rgba(243,234,215,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .ad-sheet{position:relative;margin-top:-20px;border-radius:20px 20px 0 0;background:#f3ead7;padding:10px 20px 8px;display:flex;flex-direction:column;gap:14px;min-height:50vh}
 .ad-grab{width:40px;height:5px;border-radius:3px;background:#c9b994;margin:0 auto 0}
@@ -14687,6 +14733,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     toggleFavKey(favKey(s)); paintActs();
   });
   document.getElementById('swGoing').addEventListener('click', function(){ toggleGoing(cur(), this); });
+  document.getElementById('swShare').addEventListener('click', function(){ rosShareShow(cur()); });
   document.getElementById('swTix').addEventListener('click', function(ev){ if(this.classList.contains('off')) ev.preventDefault(); });
   ov.addEventListener('touchmove', function(ev){ ev.preventDefault(); }, { passive: false });
   document.addEventListener('keydown', function(ev){
@@ -15018,6 +15065,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
         + '<div class="sun" style="background:' + p[2] + '"></div>'
         + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" onerror="this.parentNode.classList.remove(\'has-img\');this.nextSibling.remove();this.remove()"><div class="shade"></div>' : '')
         + '<button type="button" class="ad-back" aria-label="Back">' + ICON.down + '</button>'
+        + '<button type="button" class="ad-share" aria-label="Share this show"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>'
         + '<div class="txt"><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div></div>'
       + '<div class="ad-sheet"><div class="ad-grab"></div>'
         + '<div class="ad-top"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
@@ -15067,8 +15115,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var hint = document.createElement('div'); hint.className = 'ad-hint'; hint.textContent = 'Swipe down to go back'; hd.querySelector('.ad-sheet').appendChild(hint);
     // Wiring
     hd.querySelector('.ad-back').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); back(); });
+    hd.querySelector('.ad-share').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); rosShareShow(s); });
     var hero = hd.querySelector('.ad-hero');
-    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back')) return; if(s.imageUrl) lightbox(s, true); });
+    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back') || ev.target.closest('.ad-share')) return; if(s.imageUrl) lightbox(s, true); });
     hd.querySelector('[data-ad-listen]').addEventListener('click', function(ev){ ev.stopPropagation(); if(this.classList.contains('off')) return; if(typeof openSample === 'function') openSample(s.title, s.venue || ''); });
     hd.querySelector('[data-ad-heart]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(favKey(s)); paintBar(); paintActs(); });
     var gb = hd.querySelector('[data-ad-going]'); if(gb) gb.addEventListener('click', function(ev){ ev.stopPropagation(); toggleGoing(s, this); });
