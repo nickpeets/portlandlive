@@ -8,9 +8,14 @@ Seattle: build for 2026-12-14
   Neumos (events): 12 shows
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
   Ticketmaster: 500 events -> 69 matched to venue rows, 404 added
+  Not shows: 3 row(s) dropped
+      - The Funhouse: KARAOKE
+      - The Funhouse: KARAOKE
+      - The Funhouse: KARAOKE
+  Show kinds: {'comedy': 8, 'other': 40}
   Ticketmaster: 70 resale-only links replaced with the venue's own page
   Left out: 32 show(s) at excluded rooms
-Wrote 663 Seattle shows across 44 venues ({'venue feed': 291, 'ticketmaster': 372}); 63 rooms in venues.json
+Wrote 660 Seattle shows across 44 venues ({'venue feed': 288, 'ticketmaster': 372}); 63 rooms in venues.json
       77  The Neptune Theatre
       63  The Crocodile
       53  Hidden Hall
@@ -21,9 +26,9 @@ Wrote 663 Seattle shows across 44 venues ({'venue feed': 291, 'ticketmaster': 37
       24  The Showbox
       24  The Moore Theatre
       22  Showbox SoDo
-      21  The Funhouse
       18  Neumos
       18  Tractor Tavern
+      18  The Funhouse
       18  Climate Pledge Arena
       17  Kremwerk
       17  Taper Auditorium
