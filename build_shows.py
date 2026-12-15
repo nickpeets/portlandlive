@@ -1708,6 +1708,7 @@ OUT_OF_TOWN_VENUES = {
     "McDonald Theatre",           # Eugene
     "Cuthbert Amphitheater",      # Eugene
     "WOW Hall",                   # Eugene
+    "PRAx",                       # Corvallis (Oregon State, Dec 15 2026)
     "The Pickled Fish",           # Long Beach WA
     "Hayden Homes Amphitheater",  # Bend
     "Gorge Amphitheatre",         # George WA

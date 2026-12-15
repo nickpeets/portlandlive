@@ -141,6 +141,7 @@ VENUE_INFO = {
     "Domino Room": ("Bend", "51 NW Greenwood Ave, Bend, OR 97701"),
     "45 East": ("Central Eastside", "315 SE 3rd Ave, Portland, OR 97214"),
     "WOW Hall": ("Eugene", "291 W 8th Ave, Eugene, OR 97401"),
+    "PRAx": ("Corvallis", "470 SW 15th St, Corvallis, OR 97331"),   # Oregon State arts center (Dec 15 2026)
     "Lola's Room": ("Downtown", "1332 W Burnside St (upstairs at the Crystal)"),
     "Haymaker": ("Overlook", "1223 N Killingsworth St, Portland, OR 97217"),
     "Strum PDX": ("Buckman", "1415 SE Stark St #C, Portland, OR 97214"),
@@ -8327,6 +8328,75 @@ def parse_wowhall(text, today):
 
 
 
+# ---- PRAx (Patricia Valian Reser Center for the Creative Arts, Oregon State,
+# Corvallis). Dec 15 2026: Kerstan Ruffer (Bernese Mountain Series) asked for
+# it -- "Detrick Concert Hall ... I'm going Friday for Alex and Tatiana
+# Hargreaves". Drupal 11 "Upcoming Events" view, filtered to the site's own
+# Music category (171), 30 cards a page, ?page=0.. Each card:
+#   h3.card-title / p.text-uppercase (categories) / span "Friday, Dec. 18, 7 p.m."
+#   (next year's dates carry the year: "Jan. 6, 2027, 7:30 p.m.") / span hall /
+#   a "Find Out More" -> /events/<slug>; poster in the card's first <img>.
+# One venue, "PRAx" (its halls -- Detrick Hall, Ray Theater -- share the address).
+_PRAX_BASE = "https://prax.oregonstate.edu"
+_PRAX_DATE = re.compile(r"(?:[A-Za-z]+day,\s+)?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})"
+                        r"(?:,\s*(20\d\d))?(?:,\s*(\d{1,2})(?::(\d{2}))?\s*(?:[–-]\s*\d{1,2}(?::\d{2})?\s*)?([ap])\.?m\.?)?", re.I)
+_PRAX_SKIP = re.compile(r"(?i)\bcancel+ed\b|\bpostponed\b|\bfor students\b|\bperformance for students\b|\bworkshop\b|\bclass\b|\bmasterclass\b")
+
+
+def parse_prax(text, today):
+    soup = BeautifulSoup(text or "", "html.parser")
+    nb, addr = VENUE_INFO.get("PRAx", ("Corvallis", ""))
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    out = []
+    for card in soup.select(".card"):
+        h = card.select_one(".card-title")
+        if not h:
+            continue
+        title = re.sub(r"\s+", " ", h.get_text(" ", strip=True))
+        if not title or _PRAX_SKIP.search(title):
+            continue
+        title = re.sub(r"(?i)^rescheduled:\s*", "", title)
+        cats = (card.select_one("p.text-uppercase") or h).get_text(" ", strip=True).lower()
+        if "music" not in cats:
+            continue
+        spans = [sp.get_text(" ", strip=True) for sp in card.select(".card-body span")]
+        m = None
+        for sp in spans:
+            m = _PRAX_DATE.search(sp)
+            if m:
+                break
+        if not m:
+            continue
+        mon = MONTHS[m.group(1)[:3].title()]
+        day_n = int(m.group(2))
+        if m.group(3):
+            yr = int(m.group(3))
+        else:
+            yr = today.year if (mon, day_n) >= (today.month, today.day) else today.year + 1
+        try:
+            d = datetime.date(yr, mon, day_n)
+        except ValueError:
+            continue
+        if not (today <= d <= horizon):
+            continue
+        tm = ""
+        if m.group(4):
+            hh = int(m.group(4)) % 12 + (12 if m.group(6).lower() == "p" else 0)
+            tm = _hhmm(hh, int(m.group(5) or 0))
+        a = card.select_one('a[href*="/events/"]') or h.find("a")
+        href = a.get("href") if a else ""
+        if href and href.startswith("/"):
+            href = _PRAX_BASE + href
+        img = card.find("img")
+        src = (img.get("src") or "") if img else ""
+        if src.startswith("/"):
+            src = _PRAX_BASE + src
+        out.append({"title": title, "venue": "PRAx", "neighborhood": nb, "address": addr,
+                    "date": d.isoformat(), "time": tm,
+                    "venueUrl": href or _PRAX_BASE + "/upcoming-events", "imageUrl": src, "age": "All ages"})
+    return out
+
+
 # ---- Stumptown Music Hall (1310 NE 9th Ave, Lloyd). AEG's venue sites load
 # their calendar from one public JSON blob per venue (415 = this room); every
 # event carries local wall-clock times, the AXS ticket link, an age line, the
@@ -8547,6 +8617,10 @@ SOURCES = [
      "urls": ["https://cascadetickets.com/cuthbert-amphitheater/"]},
     {"name": "Lola's Room (cascadetickets.com)", "parser": parse_lolasroom,
      "urls": ["https://cascadetickets.com/mcmenamins-lolas-room/"]},
+    # PRAx, Corvallis (Dec 15 2026): the Music-category pages of the Upcoming
+    # Events view; empty later pages are normal.
+    {"name": "PRAx (prax.oregonstate.edu)", "parser": parse_prax,
+     "urls": ["https://prax.oregonstate.edu/upcoming-events?field_event_category_target_id=171&page=%d" % i for i in range(6)]},
     {"name": "WOW Hall (wowhall.org)", "parser": parse_wowhall,
      "urls": ["https://wowhall.org/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Haymaker (haymakerportland.com)", "parser": parse_haymaker,
