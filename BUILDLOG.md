@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 430badfc — App show page: tickets in the page; Board welcome title
+
+**2026-12-15** (Nick: "ticket link to external page from show page, not nav bar" -> move it off the bottom bar; "don't call the board Music friends"). The app's show page has a full-width GET TICKETS (or More info / Sold out) button under the date, linking out to the ticket site; the bottom bar is Listen / Heart / I'm going. The Board's pinned post is now titled "Welcome to the Board". Checked at 375x812.
+
 ### d84d2cbc — Festival: Biamp Portland Jazz Festival 2027
 
 **2026-12-15** (Nick: "go"). Added to festivals.json: Mar 4-13 2027, PDX Jazz, poster = the 2027 lineup banner. 24 sets taken from pdxjazz.org/lineup and each artist's page, which gives the date and venue; times only where the venue's own row has them. A dry run of festival_apply tagged 22 existing feed rows and added 2 new ones (The Old Church: Christopher Brown on 3/5, and Helen Sung + Kerry Politzer on 3/9). Not included: the generic "Biamp Portland Jazz Festival Presented by PDX Jazz" row at the Schnitz on 3/5, which is left untagged beside Emmylou Harris. Add more sets as PDX Jazz announces them.
