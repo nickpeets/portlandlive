@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 858cbcff — New venue: PRAx, Corvallis (Further Out)
+
+**2026-12-15** (Nick, from Kerstan Ruffer's email). PRAx (Patricia Valian Reser Center for the Creative Arts, Oregon State, 470 SW 15th St) added as an out-of-town venue. parse_prax reads prax.oregonstate.edu/upcoming-events filtered to Music (category 171), pages 0-5: title, date, time, event page, poster; cancelled, student-only and non-music cards skipped. On Dec 15 the Music view listed about 60 events across 3 pages, starting with Alex and Tatiana Hargreaves (Fri Dec 18, Detrick Hall). Test: fixtures/prax-upcoming.html.
+
 ### cc68a845 — Share button for shows (app + site)
 
 **2026-12-15** (Nick: "where is the share feature on the app???"). There was no way to share a show. New rosShareShow() shares the show's clean rainorshows.com link: the Capacitor Share plugin when the app build has it, else the system share sheet, else it copies the link and says so (Android's WebView has no share sheet). Added a Share button to the swipe card row (after Tickets; gap 20 -> 14px so five fit at 375px), a share button top-right on the app show page (opposite Back), and a SHARE pill on the site's show page. Checked at 375x812 in the app layout: the row fits, and both buttons copy the right link.
