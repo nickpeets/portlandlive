@@ -13835,6 +13835,8 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 .sw-venue{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.4px;text-transform:uppercase;color:#e8dcc2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sw-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .sw-when{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;color:#f0a36b}
+.sw-tixpill{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:#b5562b;color:#fff;text-decoration:none;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.sw-act.t{display:none !important}
 .sw-chip{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:10px;border:1.5px solid rgba(243,234,215,.55);color:#f3ead7}
 .sw-tally{font-size:13px;color:#e8dcc2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sw-tally:empty{display:none}
@@ -14545,12 +14547,18 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     return '<div class="sw-card' + (i === 0 ? ' is-top' : '') + '" style="--i:' + i + '">' + pic(s) + mchip
       + '<div class="sw-info"><div class="sw-title">' + e(s.title) + '</div>'
       + '<div class="sw-venue">' + e(s.venue) + (s.neighborhood ? ' · ' + e(s.neighborhood) : '') + '</div>'
-      + '<div class="sw-meta"><span class="sw-when">' + e(when) + '</span>' + chips + '</div>'
+      + '<div class="sw-meta"><span class="sw-when">' + e(when) + '</span>' + chips + tixPill(s) + '</div>'
       + '<span class="sw-tally">' + e(tallyTxt(s)) + '</span>'
       + '<button type="button" class="sw-more" data-sw-more aria-label="Show details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>'
       + '</div></div>';
   }
   function cur(){ return SW.list[SW.idx]; }
+  // Tickets ride on the card, not the button row (Nick, Dec 15 2026): opens the ticket site.
+  function tixPill(s){
+    var u = s.affiliateUrl || s.venueUrl || ''; if(!u) return '';
+    var fb = /(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(s.venueUrl).hostname; }catch(_){ return ''; } })());
+    return '<a class="sw-tixpill" data-sw-tix href="' + e(u) + '" target="_blank" rel="' + (s.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">' + (fb ? 'More info' : s.soldOut ? 'Sold out' : 'Tickets') + ' ↗</a>';
+  }
   // The gold "Free ticket" chip (an open Miracle). Synced in place when the counts change, never by
   // rebuilding the card, so the poster under it doesn't flicker.
   function mirChip(s){
@@ -14566,7 +14574,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       else if(want && (!have || have.outerHTML !== want)){ if(have) have.remove(); c.insertAdjacentHTML('afterbegin', want); }
     }
   }
-  deck.addEventListener('pointerdown', function(ev){ if(ev.target.closest('[data-sw-mir]')) ev.stopPropagation(); }, true);
+  deck.addEventListener('pointerdown', function(ev){ if(ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) ev.stopPropagation(); }, true);
   deck.addEventListener('click', function(ev){
     if(!ev.target.closest('[data-sw-mir]')) return;
     ev.stopPropagation(); var c = cur(); if(c) window.__goMiracles = slugOf(c); details();
@@ -14624,7 +14632,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     coach(top);
     if(top){
       top.addEventListener('pointerdown', dragStart);
-      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]')) return; lightbox(); });
+      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; lightbox(); });
       var more = top.querySelector('[data-sw-more]');
       if(more){ more.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); }); more.addEventListener('click', function(ev){ ev.stopPropagation(); details(); }); }
     }
