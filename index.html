@@ -14725,7 +14725,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var sb = (typeof txClient === 'function') ? txClient() : null; if(!sb) return;
     PUSH_DONE = true;
     try{
-      P.addListener('registration', function(t){ if(t && t.value) sb.rpc('register_push_token', { p_token: t.value, p_platform: 'ios' }).then(function(){}, function(){}); });
+      P.addListener('registration', function(t){ if(t && t.value) sb.rpc('register_push_token', { p_token: t.value, p_platform: (window.Capacitor && typeof window.Capacitor.getPlatform === 'function' && window.Capacitor.getPlatform() === 'android') ? 'android' : 'ios' }).then(function(){}, function(){}); });
       P.addListener('pushNotificationActionPerformed', function(a){
         var d = a && a.notification && a.notification.data; var u = d && d.url;
         if(u && /^\//.test(u)) appGo(u);
@@ -15373,9 +15373,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     function pushState(){ if(!P){ tg.classList.remove('on'); return; } P.checkPermissions().then(function(r){ tg.classList.toggle('on', r && r.receive === 'granted'); }, function(){}); }
     pushState();
     tg.addEventListener('click', function(){
-      if(!P){ if(typeof flashStub === 'function') flashStub('Phone alerts work in the iPhone app'); return; }
+      if(!P){ if(typeof flashStub === 'function') flashStub('Phone alerts work in the Rain Or Shows app'); return; }
       P.checkPermissions().then(function(r){
-        if(r && r.receive === 'granted'){ if(typeof flashStub === 'function') flashStub('To turn alerts off, use iPhone Settings → Rain Or Shows'); return; }
+        if(r && r.receive === 'granted'){ if(typeof flashStub === 'function') flashStub((window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android') ? 'To turn alerts off, use Android Settings → Apps → Rain Or Shows' : 'To turn alerts off, use iPhone Settings → Rain Or Shows'); return; }
         P.requestPermissions().then(function(x){ if(x && x.receive === 'granted') P.register(); pushState(); }, function(){});
       }, function(){});
     });
