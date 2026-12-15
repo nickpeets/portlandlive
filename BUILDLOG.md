@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 0b9b2eca — Android phone notifications (sender side)
+
+**2026-12-15.** Nick: "android doesn't do phone notifications on apps????" push-send now sends Android alerts through Firebase Cloud Messaging (HTTP v1) next to Apple's, using an FCM_SERVICE_ACCOUNT secret; until that secret is set, Android rows just log "FCM_SERVICE_ACCOUNT not set" and iPhone alerts are unaffected. The app now registers its token with its real platform (android or ios) instead of always "ios". Alert-switch hints mention Android Settings on Android.
+
 ### b5639355 — Board: @mentions work
 
 **2026-12-15.** Nick: "the @ isn't working on the message board." Typing @ in the Board's new-post box or reply box now opens the same people list as comments: handle matches first, then names, with blocked people left out. Picking someone fills in @handle, and Enter picks rather than sending while the list is open. In posts and replies, each @handle that matches a real person links to their profile, on the site and in the app. Someone mentioned gets "Mentioned you on the Board" in the bell, which opens the thread, plus a push sent by the database. Checked with the fake client, with zero page errors: the list in both boxes, blocked people left out, links rendered (unknown handles and me@x stay plain text), the bell opening the thread, and a link opening the profile. Website screenshot-diffed: unchanged outside the Board.
