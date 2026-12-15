@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### cc68a845 — Share button for shows (app + site)
+
+**2026-12-15** (Nick: "where is the share feature on the app???"). There was no way to share a show. New rosShareShow() shares the show's clean rainorshows.com link: the Capacitor Share plugin when the app build has it, else the system share sheet, else it copies the link and says so (Android's WebView has no share sheet). Added a Share button to the swipe card row (after Tickets; gap 20 -> 14px so five fit at 375px), a share button top-right on the app show page (opposite Back), and a SHARE pill on the site's show page. Checked at 375x812 in the app layout: the row fits, and both buttons copy the right link.
+
 ### 8cd9af71 — Show everything a venue has announced (180 -> 730 days)
 
 **2026-12-15** (Nick). Stumptown Music Hall's feed had Joe Russo's Almost Dead (Aug 13 2027) plus Hum, Nathaniel Rateliff, All Time Low, Leon Bridges, Death Cab, King Gizzard and Sienna Spiro, all scraped but hidden past the 180-day window. Nick chose "show everything" over a one-year window. HORIZON_DAYS 180 -> 730 (the same ~2-year typo cap build_shows already uses); Ticketmaster pull 180 -> 730 days; new CRAWL_DAYS 400 caps the calendar walkers that spend a request per week or month (Jack London, Laurelthirst, CitySpark). Fixture counts in test_parsers updated for the far-out rows now kept (Den, Curious, Walters, Chehalem, Helium, Kelly's, Reser); all pass.
