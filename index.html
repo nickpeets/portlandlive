@@ -13418,7 +13418,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     // Open the first time; after that it stays folded to its title (like Facebook's Featured) unless they open it.
     var closed = false; try{ var pv = localStorage.getItem('ros_bd_pin'); closed = pv === 'closed' || pv === 'seen'; if(!pv) localStorage.setItem('ros_bd_pin', 'seen'); }catch(_){}
     return '<div class="bd-pin' + (closed ? ' closed' : '') + '"><div class="k">📌 Pinned · Welcome</div>'
-      + '<h4>Music friends in Portland. Keep it kind.</h4>'
+      + '<h4>Welcome to the Board</h4>'
       + '<div class="body"><p>This is the Board: the place to find people to go to shows with.</p>'
       + '<ol><li>Tap <b>Write something…</b> to post. Tag a show so people can tap through to it.</li>'
       + '<li><b>Like</b> a post or <b>Comment</b> on it right there. Type @ to tag someone.</li>'
@@ -14023,6 +14023,7 @@ html.ros-app.ros-detail .show-grid{display:none}
 .ad-sheet .act-about-k{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3d574a;margin-bottom:6px}
 .ad-sheet .act-about p{font-size:14px;line-height:1.5;color:#4a3526;margin:0 0 6px}
 .ad-sheet .act-about-more{color:#b5562b;background:none;border:0;padding:0;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer}
+.ad-tix{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;margin:0 0 14px;border-radius:25px;background:#b5562b;color:#fff;text-decoration:none;font-family:'Oswald',sans-serif;font-weight:600;font-size:17px;letter-spacing:.8px;text-transform:uppercase;box-shadow:0 3px 10px rgba(181,86,43,.3)}
 .ad-dir{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#3d574a;text-decoration:none}
 .ad-dir .m{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
 .ad-dir .m span:first-child{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#cfe0d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -15206,6 +15207,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
         + '<div class="ad-top"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
           + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'
           + '<div class="ad-when"><b>' + e(dl + (s.time ? ' · ' + (typeof showTimes === 'function' ? showTimes(s) : s.time) : '')) + '</b>' + chips + '</div></div>'
+        // Tickets live on the page, not the bottom bar (Nick, Dec 15 2026): the bar is Listen / Heart / I'm going.
+        + (kind === 'upcoming' && url ? '<a class="ad-tix" href="' + e(url) + '" target="_blank" rel="' + (s.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">' + (fb ? 'More info' : s.soldOut ? 'Sold out · venue page' : 'Get tickets') + ' <span aria-hidden="true">↗</span></a>' : '')
         + '<div class="ad-slot-about"></div>'
         + (mh ? '<a class="ad-dir" href="' + mh + '" target="_blank" rel="noopener">' + ICON.pin + '<span class="m"><span>' + e(s.venue || 'Directions') + '</span><span>' + e(s.address || hood(s) || 'Open in Maps') + '</span></span><span class="go">Directions</span></a>' : '')
         + '<div class="ad-slot-bill"></div>'
@@ -15216,7 +15219,6 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
         + '<button type="button" class="c' + (!tier || tier.tier === 3 ? ' off' : '') + '" data-ad-listen aria-label="Listen">' + ICON.play + '</button>'
         + '<button type="button" class="c h" data-ad-heart aria-label="Heart this show"></button>'
         + (kind === 'upcoming' ? '<button type="button" class="w" data-ad-going>I’m going</button>' : '<span class="ad-slot-iwt" style="display:contents"></span>')
-        + (kind === 'upcoming' ? (url ? '<a class="w tix" href="' + e(url) + '" target="_blank" rel="' + (s.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">' + (fb ? 'More info' : s.soldOut ? 'Sold out' : 'Tickets') + '</a>' : '<span class="w tix off" aria-disabled="true">Tickets</span>') : '')
       + '</div>';
     wrap.appendChild(hd);
     // Move the page's own live sections in (they keep their handlers and re-render in place).
