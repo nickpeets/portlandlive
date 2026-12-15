@@ -1787,7 +1787,7 @@ function loadMiracles(tries){
       if(left) m[p.show_slug] = (m[p.show_slug] || 0) + left;
     });
     const changed = JSON.stringify(m) !== JSON.stringify(MIRACLES);
-    MIRACLES = m;
+    MIRACLES = m; window.__mirLoaded = true;
     if(changed && isFeedRoute(parseRoute().type)) reRenderCurrentView();
   }).catch(function(){});
 }
@@ -5049,7 +5049,7 @@ function dmClearPills(){
 }
 async function renderMessagesRoute(){
   // The Board | Direct switch (Dec 15 2026) sits on top of the inbox; the inbox itself is unchanged.
-  const SEG = typeof rosBoardSeg === 'function' ? rosBoardSeg('direct') : '';
+  let SEG = typeof rosBoardSeg === 'function' ? rosBoardSeg('direct') : '';
   try{ localStorage.setItem('ros_msg_tab', 'direct'); }catch(_){}
   const wrap = $('#results'); wrap.innerHTML = SEG; dmClearPills();
   $('#resultCount').textContent = 'Messages';
@@ -5060,10 +5060,21 @@ async function renderMessagesRoute(){
   const r = await dmSafe(sb.rpc('dm_threads_mine', { p_limit: 100 }));
   if(r && r.error){ wrap.innerHTML = SEG + '<div class="empty">Couldn\u2019t load messages. Reload to try again.</div>'; console.warn('[dm] list:', r.error.message || r.error); return; }
   const rows = r.data || [];
+  // New message (Dec 15 2026): type a name, pick them, go to the thread. Same @ search as mentions.
+  const NEW = '<form class="dm-new" data-dm-new><input type="text" autocomplete="off" placeholder="New message: type @ and a name" aria-label="New message to"><button type="submit">Go</button></form>';
+  setTimeout(function(){
+    const f = document.querySelector('[data-dm-new]'); if(!f) return;
+    const i = f.querySelector('input');
+    if(typeof mentionAutocomplete === 'function') mentionAutocomplete(i, function(){ const m = /@([A-Za-z0-9_]{2,30})\s*$/.exec(i.value); if(m) location.hash = '#/messages/' + encodeURIComponent(m[1]); });
+    i.addEventListener('focus', function(){ if(!i.value) i.value = '@'; });
+    f.addEventListener('submit', function(e){ e.preventDefault(); const h = i.value.replace(/^@+/, '').trim(); if(/^[A-Za-z0-9_]{2,30}$/.test(h)) location.hash = '#/messages/' + encodeURIComponent(h); });
+    if(window.__dmNew){ window.__dmNew = false; i.focus(); }
+  }, 0);
+  const SEG0 = SEG; SEG = SEG0 + NEW;
   rows.forEach(function(u){ AV_CACHE[u.other_id] = { id: u.other_id, display_name: u.display_name, avatar_url: u.avatar_url }; });
   const me = (await sb.auth.getSession()).data.session; const myId = me && me.user ? me.user.id : null;
   wrap.innerHTML = SEG; $('#resultCount').textContent = 'Messages';
-  if(!rows.length){ wrap.innerHTML = SEG + '<div class="empty">No conversations yet. Open someone\u2019s profile and tap Message.</div>'; return; }
+  if(!rows.length){ wrap.innerHTML = SEG + '<div class="empty">No conversations yet. Start one above, or open someone\u2019s profile and tap Message.</div>'; return; }
   wrap.innerHTML = SEG + '<div class="dm-card"><div class="dm-card-head">Messages</div><div class="dm-list">' + rows.map(function(t){
     const mine = t.last_sender === myId;
     return '<a class="dm-row' + (t.unread ? ' dm-unread' : '') + '" href="#/messages/' + encodeURIComponent(t.handle) + '">'
@@ -8606,6 +8617,9 @@ function inboxRenderList(){
     +   '<button type="button" class="inbox-tab' + (tab === 'unread' ? ' on' : '') + '" data-inbox-tab="unread">Unread</button>'
     +   (which === 'notif' && all.length ? '<button type="button" class="inbox-tab inbox-clear" data-inbox-clear title="Clear notifications">Clear</button>' : '')
     + '</span></div>'
+    // Site parity with the app's Messages tab (Dec 15 2026, Nick: the website has to do what the app does,
+    // in the site's own look): the mail panel opens the full Board and Direct pages.
+    + (which === 'mail' ? '<div class="inbox-go"><a href="#/board" data-inbox-go>Board</a><a href="#/messages" data-inbox-go>Direct messages</a><a href="#/messages" data-inbox-go data-dm-new-go>+ New message</a></div>' : '')
     ;
   if(!pool.length){
     list.innerHTML = head + '<div class="inbox-state">' + (tab === 'unread' ? 'Nothing unread.' : (which === 'mail' ? 'No messages yet.' : 'No notifications yet.')) + '</div>';
@@ -9067,6 +9081,9 @@ function inboxWire(){
       // Re-rendering the panel detaches e.target; the outside-click handler
       // would then read it as a click outside and close us. Stop it here.
       e.stopPropagation();
+      const goA = e.target.closest('[data-inbox-go]');
+      if(goA){ e.preventDefault(); const nw = goA.hasAttribute('data-dm-new-go'); if(nw) window.__dmNew = true; inboxClose();
+        const to = goA.getAttribute('href'); if(location.hash === to){ if(to === '#/messages' && typeof renderMessagesRoute === 'function') renderMessagesRoute(); } else location.hash = to; return; }
       const tab = e.target.closest('[data-inbox-tab]');
       if(tab){ INBOX.tab[which] = tab.getAttribute('data-inbox-tab'); INBOX.shown[which] = INBOX_PAGE; inboxRenderList(); return; }
       if(e.target.closest('[data-inbox-more]')){ INBOX.shown[which] += INBOX_PAGE; inboxRenderList(); return; }
@@ -11286,7 +11303,12 @@ $('#outOfTownToggle') && $('#outOfTownToggle').addEventListener('click',()=>{
     // Text, unless the line carries a url -- only the build's miracle lines
     // do, because a spare ticket is worth a tap. Nick's hand-written lines
     // and the venue/festival lines stay text (Sep 2026).
-    const i = items[k % items.length];
+    // A Miracle line whose tickets are all handed off is skipped as soon as the live count loads
+    // (news.json is written nightly; Dec 15 2026, the Bodhi Mojo ticket was gone but still ticking).
+    const open = items.filter(function(x){ var kk = String(x.key || ''); return !(window.__mirLoaded && kk.indexOf('miracle:') === 0 && !(typeof MIRACLES !== 'undefined' && MIRACLES[kk.slice(8)])); });
+    if(!open.length){ bar.hidden = true; return 7000; }
+    bar.hidden = false;
+    const i = open[k % open.length];
     el.innerHTML = '';
     const run = document.createElement('span');
     run.className = 'ticker-run';
@@ -12318,6 +12340,9 @@ load();
 .inbox-list[hidden]{display:none}
 
 .inbox-state{font-family:'Bitter',Georgia,serif;font-size:12.5px;color:var(--ink);opacity:.75;padding:10px}
+.inbox-go{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.08);flex-wrap:wrap}
+.inbox-go a{flex:1 1 auto;text-align:center;padding:7px 10px;border-radius:999px;border:1px solid rgba(181,86,43,.5);color:var(--rust);font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.inbox-go a:hover{background:var(--rust);color:#fff}
 .inbox-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 8px;border-bottom:1px solid rgba(0,0,0,.08);margin-bottom:4px}
 /* Room for All / Unread / Clear beside the title in the narrow panel (Clear was cut off). */
 #notifList .inbox-head{flex-wrap:wrap;gap:4px}
@@ -12969,6 +12994,11 @@ a.fest-artist:hover{text-decoration:underline}
 .inbox-reply input{padding:9px 14px;font-size:13.5px}
 .inbox-reply button{background:var(--rust);padding:8px 16px}
 /* #/messages list */
+.dm-new{display:flex;gap:8px;max-width:640px;margin:0 0 10px}
+.dm-new input{flex:1;min-width:0;height:42px;border-radius:21px;border:1.5px solid #c9b994;background:#fff;padding:0 16px;font-family:'Bitter',Georgia,serif;font-size:15px;color:#3a2a1e;box-sizing:border-box}
+.dm-new button{flex:0 0 auto;height:42px;padding:0 18px;border-radius:21px;border:0;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.dm-new{position:relative}
+.dm-new .mac-list{left:0;right:70px;top:46px}
 .dm-card{padding:0;overflow:hidden;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .dm-card-head{margin:0;padding:14px 18px;background:var(--forest);color:var(--cream);opacity:1;font-family:'Alfa Slab One',serif;font-weight:400;font-size:20px;letter-spacing:.01em;text-transform:none}
 .dm-list{gap:0;padding:4px 0}

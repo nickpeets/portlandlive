@@ -2583,12 +2583,25 @@ def fetch_miracles():
         return []
     try:
         import urllib.request, urllib.parse
-        q = urllib.parse.urlencode({"select": "show_slug,quantity,price_type,created_at",
+        q = urllib.parse.urlencode({"select": "id,show_slug,quantity,price_type,created_at",
                                     "order": "created_at.desc", "limit": "50"})
         req = urllib.request.Request(f"{url}/rest/v1/ticket_posts?{q}",
                                      headers={"apikey": key, "Authorization": "Bearer " + key})
         with urllib.request.urlopen(req, timeout=20) as r:
-            return json.loads(r.read().decode("utf-8")) or []
+            posts = json.loads(r.read().decode("utf-8")) or []
+        # Dec 15 2026 (Anita: the Bodhi Mojo ticket was taken but the ticker still ran it): subtract
+        # tickets already handed off, the same count the site uses (handoff_counts_for_posts).
+        ids = [p["id"] for p in posts if p.get("id")]
+        if ids:
+            req = urllib.request.Request(f"{url}/rest/v1/rpc/handoff_counts_for_posts",
+                                         data=json.dumps({"post_ids": ids}).encode(),
+                                         headers={"apikey": key, "Authorization": "Bearer " + key,
+                                                  "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                done = {x["ticket_post_id"]: int(x.get("handed_off") or 0) for x in (json.loads(r.read().decode("utf-8")) or [])}
+            for p in posts:
+                p["left"] = max(0, int(p.get("quantity") or 1) - done.get(p.get("id"), 0))
+        return posts
     except Exception as e:
         print(f"  note: miracles not fetched for the ticker ({type(e).__name__})")
         return []
@@ -2739,8 +2752,14 @@ def update_news(shows, venues, today):
         sl = make_slug(r)
         if sl:
             by_slug[sl] = r
-    for m in fetch_miracles():
+    mir = fetch_miracles()
+    mir_open = set()
+    for m in mir:
         sl = (m.get("show_slug") or "").strip()
+        if m.get("left", 1) > 0 and m.get("price_type") == "free":
+            mir_open.add("miracle:" + sl)
+        if m.get("left", 1) <= 0:
+            continue                                   # every ticket on it has been handed off
         row = by_slug.get(sl)
         key = "miracle:" + sl
         if not row or key in seen or (row.get("date") or "") < today.isoformat():
@@ -2749,7 +2768,7 @@ def update_news(shows, venues, today):
             continue                                   # the page would not show it
         if m.get("price_type") != "free":
             continue                                   # free only since Sep 17 2026; older face-value posts are not advertised
-        n = int(m.get("quantity") or 1)
+        n = int(m.get("left", m.get("quantity") or 1) or 1)
         new_lines[key] = {"text": f"Miracle: {n} free ticket{'s' if n != 1 else ''} for {row.get('title','a show')} at {row.get('venue','')}.",
                           "url": f"#/show/{sl}", "until": row["date"]}
 
@@ -2803,6 +2822,11 @@ def update_news(shows, venues, today):
             cap = (datetime.date.fromisoformat(auto[k]["from"]) + datetime.timedelta(days=VENUE_RUN_DAYS)).isoformat()
             if (auto[k].get("until") or "9999") > cap:
                 auto[k]["until"] = cap
+    # A miracle line lives only while a ticket on it is still open (Dec 15 2026). Only when the
+    # fetch worked: a failed fetch returns nothing and must not wipe the running lines.
+    if mir:
+        for k in [k for k in auto if str(k).startswith("miracle:") and k not in mir_open]:
+            del auto[k]
     # A festival line lives exactly while its festival does (see above).
     for k in [k for k in auto if str(k).startswith("fest:") and k not in fest_live]:
         del auto[k]
