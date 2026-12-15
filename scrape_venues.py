@@ -4246,10 +4246,8 @@ def goodfoot_snapshot_events(today, path=None):
 MM_URL = "https://musicmillennium.com/InStore"
 _MM_DATE = re.compile(r"(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,\s+([A-Z][a-z]+)\s+(\d{1,2})")
 
-def parse_musicmillennium(html, today):
-    from fetch_headless import fetch_headless
-    page = fetch_headless(MM_URL, wait_s=30)
-    soup = BeautifulSoup(page, "html.parser")
+def _mm_rows(page, today):
+    soup = BeautifulSoup(page or "", "html.parser")
     nb, addr = VENUE_INFO.get("Music Millennium", ("Kerns", "3158 E Burnside St"))
     out, seen = [], set()
     date, title = "", ""
@@ -4277,6 +4275,45 @@ def parse_musicmillennium(html, today):
                             "time": "", "venueUrl": url, "imageUrl": ""})
             title = ""
     return out
+
+
+# Dec 15 2026 (daily auto-repair): the Dec 15 build read 0 rows ("fetched OK
+# but the parser found no events") a run after reading 10, while the web
+# reader saw the normal 10-event table the same morning -- a WAF hiccup, not
+# a new layout. og/health/ held no page for it, because this parser fetches
+# for itself and never handed its page over. Now: an empty first read gets
+# one more try in a WINDOWED browser after a short pause (the move that
+# cleared The Goodfoot), a challenge page counts as a failed try, and when
+# both come back empty the last page seen is saved to og/health/.
+MM_RETRY_PAUSE_S = 10
+
+
+def parse_musicmillennium(html, today, fetcher=None, pause_s=None):
+    if fetcher is None:
+        from fetch_headless import fetch_headless as fetcher
+    pause_s = MM_RETRY_PAUSE_S if pause_s is None else pause_s
+    last, notes = "", []
+    for i, headed in enumerate((False, True)):
+        if i:
+            time.sleep(pause_s)
+        try:
+            page = fetcher(MM_URL, wait_s=30, headed=headed)
+        except Exception as e:
+            last = getattr(e, "page_html", "") or last
+            notes.append(f"{'window' if headed else 'headless'}: {type(e).__name__}")
+            continue
+        rows = _mm_rows(page, today)
+        notes.append(f"{'window' if headed else 'headless'}: {len(rows)} rows")
+        if rows:
+            EARLY_STOP_PAGES.pop("Music Millennium", None)
+            if i:
+                FETCH_NOTES["Music Millennium"] = " \u00b7 ".join(notes)
+            return rows
+        last = page or last
+    FETCH_NOTES["Music Millennium"] = " \u00b7 ".join(notes)
+    if last:
+        EARLY_STOP_PAGES["Music Millennium"] = last
+    return []
 
 
 def parse_novapdx(html, today):

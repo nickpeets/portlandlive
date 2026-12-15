@@ -204,6 +204,42 @@ def tribe_pages_check():
         sys.exit(1)
     print("  ok   tribe pages                   Aurora page 1 (33 to Mar 18) + next_rest_url pages to the horizon; stops past it")
 
+def mm_retry_check():
+    # Dec 15 2026 daily auto-repair: Music Millennium read 0 rows on the
+    # scheduled build a run after reading 10; the page the web reader saw
+    # that morning was the usual table. First empty read -> one windowed
+    # retry; both empty -> the page is kept for og/health/. Markup is the
+    # store's InStore table: <th> date row, <td colspan=4> title, /Event/N row.
+    good = ("<table><tr><th>Tuesday, December  15</th><td></td></tr>"
+            "<tr><td colspan='4'>Swervedriver Autograph Session</td></tr>"
+            "<tr><td><a href='/Event/65195'>INFO</a></td></tr>"
+            "<tr><th>Saturday, January 9</th></tr>"
+            "<tr><td colspan='4'>White Lightning Company In-Store Performance + Signing</td></tr>"
+            "<tr><td>Music Millennium</td><td><a href='/Event/65210'>INFO</a></td></tr></table>")
+    blank = "<html><head><title>Music Millennium</title></head><body></body></html>"
+    calls = []
+    def f1(url, wait_s=30, headed=False):
+        calls.append(headed)
+        return blank if not headed else good
+    today = datetime.date(2026, 12, 15)
+    sv.EARLY_STOP_PAGES.pop("Music Millennium", None)
+    rows = sv.parse_musicmillennium(None, today, fetcher=f1, pause_s=0)
+    ok1 = (calls == [False, True] and [r["date"] for r in rows] == ["2026-12-15", "2027-01-09"]
+           and rows[0]["venueUrl"].endswith("/Event/65195")
+           and "Music Millennium" not in sv.EARLY_STOP_PAGES)
+    def f2(url, wait_s=30, headed=False):
+        if headed:
+            e = Exception("challenge"); e.page_html = "<title>Access Denied</title>"; raise e
+        return blank
+    rows2 = sv.parse_musicmillennium(None, today, fetcher=f2, pause_s=0)
+    kept = sv.EARLY_STOP_PAGES.pop("Music Millennium", "")
+    ok2 = rows2 == [] and "Access Denied" in kept and "window: Exception" in sv.FETCH_NOTES.get("Music Millennium", "")
+    if not (ok1 and ok2):
+        print(f"  FAIL music millennium retry      calls={calls} rows={rows} kept={kept[:60]!r}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   music millennium retry        empty read -> windowed retry; both empty -> page kept for og/health")
+
 def main():
     fails = 0
     print(f"parser regression -- {len(CASES)} cases, today pinned to {TODAY}\n")
@@ -2144,6 +2180,7 @@ if __name__ == "__main__":
     strum_tls_check()
     strum_snapshot_check()
     tribe_pages_check()
+    mm_retry_check()
     seattle_city_check()
     seattle_townhall_check()
     seattle_rooms_check()
