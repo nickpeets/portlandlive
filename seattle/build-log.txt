@@ -1,32 +1,32 @@
-Seattle: build for 2026-12-14
+Seattle: build for 2026-12-15
   The Crocodile (calendar): 82 shows
   Kremwerk (Squarespace events): 17 shows
   Little Red Hen (calendar): 11 shows
   Town Hall Seattle (Tribe REST): 11 shows
-  Nectar Lounge + Hidden Hall (calendar JSON-LD): 102 shows
-  El Corazon + The Funhouse (calendar): 56 shows
-  Neumos (events): 12 shows
+  Nectar Lounge + Hidden Hall (calendar JSON-LD): 103 shows
+  El Corazon + The Funhouse (calendar): 57 shows
+  WARN: Neumos (events): HTTPError: 406 Client Error: Not Acceptable for url: https://www.neumos.com/events (https://www.neumos.com/events)
+  Neumos (events): 0 shows
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
-  Ticketmaster: 500 events -> 69 matched to venue rows, 404 added
+  Ticketmaster: 502 events -> 67 matched to venue rows, 408 added
   Not shows: 3 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
-  Show kinds: {'comedy': 8, 'other': 40}
-  Ticketmaster: 70 resale-only links replaced with the venue's own page
+  Show kinds: {'comedy': 9, 'other': 37}
+  Ticketmaster: 72 resale-only links replaced with the venue's own page
   Left out: 32 show(s) at excluded rooms
-Wrote 660 Seattle shows across 44 venues ({'venue feed': 288, 'ticketmaster': 372}); 63 rooms in venues.json
-      77  The Neptune Theatre
+Wrote 654 Seattle shows across 44 venues ({'ticketmaster': 376, 'venue feed': 278}); 63 rooms in venues.json
+      78  The Neptune Theatre
       63  The Crocodile
-      53  Hidden Hall
-      51  Nectar Lounge
+      55  Hidden Hall
+      50  Nectar Lounge
       40  Paramount Theatre
       37  Chop Suey
-      36  El Corazon
+      37  El Corazon
       24  The Showbox
       24  The Moore Theatre
       22  Showbox SoDo
-      18  Neumos
       18  Tractor Tavern
       18  The Funhouse
       18  Climate Pledge Arena
@@ -38,11 +38,12 @@ Wrote 660 Seattle shows across 44 venues ({'venue feed': 288, 'ticketmaster': 37
       11  Town Hall Seattle
       11  Clock-Out Lounge
       10  The 5th Avenue Theatre
+       8  Neumos
        7  Dimitriou's Jazz Alley
        7  Pantages Theater
        6  Union Arts Center
        6  Benaroya Hall
-       5  Admiral Theatre
+       6  Admiral Theatre
        3  Rialto Theater
        3  Emerald City Comedy Club
        2  The Rabbit Box
