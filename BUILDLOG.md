@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### d84d2cbc — Festival: Biamp Portland Jazz Festival 2027
+
+**2026-12-15** (Nick: "go"). Added to festivals.json: Mar 4-13 2027, PDX Jazz, poster = the 2027 lineup banner. 24 sets taken from pdxjazz.org/lineup and each artist's page, which gives the date and venue; times only where the venue's own row has them. A dry run of festival_apply tagged 22 existing feed rows and added 2 new ones (The Old Church: Christopher Brown on 3/5, and Helen Sung + Kerry Politzer on 3/9). Not included: the generic "Biamp Portland Jazz Festival Presented by PDX Jazz" row at the Schnitz on 3/5, which is left untagged beside Emmylou Harris. Add more sets as PDX Jazz announces them.
+
 ### 5e335e42 — Board works like Music Friends! on Facebook
 
 **2026-12-15** (Nick: "make sure the community board behaves like MusicFriends group on FB ... want to make it obvious on how to use it"). Modeled on the group itself (looked at it in Nick's Chrome). Added: a pinned welcome post with how-to and house rules (open on first visit, then folded to its title); a "Write something..." box with Show / Ride / Extra tix buttons; a short first line as the post's bold title, with See more on long posts; a Like / Comment / Share row with counts above it; the last two comments under each post (board_thread for the first 12 posts with comments), View N more, and a comment box on the post itself; "Comments" wording on the post page. Front end only, no SQL. Also fixed a load race where opening straight onto #/board threw renderBoardRoute is not defined. Checked at 375x812 with mocked data.
