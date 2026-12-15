@@ -111,6 +111,7 @@ VENUE_INFO = {
     # Dec 3 2026 batch from Nick's Facebook sweep ("Yes to all"):
     "Aurora Vineyards": ("Aurora", "21338 Oak Ln NE, Aurora, OR 97002"),
     "Covert Café": ("Montavilla", "803 SE 82nd Ave, Portland, OR 97216"),
+    "Dublin Pub": ("Raleigh Hills", "6821 SW Beaverton-Hillsdale Hwy, Portland, OR 97225"),   # Dec 15 2026
     "The Common Loon": ("Lents", "5836 SE 92nd Ave, Portland, OR 97266"),
     "Norse Hall": ("Kerns", "111 NE 11th Ave, Portland, OR 97232"),
     "The Coffin Club": ("Central Eastside", "421 SE Grand Ave, Portland, OR 97214"),
@@ -7635,6 +7636,19 @@ def parse_covert(ics, today):
                        skip=_COVERT_SKIP, strip=_COVERT_TAIL, price="Free", age="21+", repeat_days=28)
 
 
+# Dublin Pub (6821 SW Beaverton-Hillsdale Hwy, Raleigh Hills). Dec 15 2026, Nick sent
+# dubpubpdx.com/musicandevents; the page embeds the pub's public Google Calendar
+# (dublinpubpdx@gmail.com). Bands Fri/Sat and some weeknights, a Wednesday blues jam
+# hosted by The Fabulous Badcats and a Thursday Irish session -- both kept, they're
+# live music. Dropped: food/drink specials, closures, DJ nights.
+_DUBLIN_SKIP = re.compile(r"(?i)\btaco|\bburger|happy hour|funday|\bclosed\b|\bDJ\b|\btrivia|karaoke|\btimbers\b|\bwatch party|\bbingo|\bspecial\b")
+
+
+def parse_dublinpub(ics, today):
+    return _gcal_venue(ics, today, "Dublin Pub", "https://www.dubpubpdx.com/musicandevents",
+                       skip=_DUBLIN_SKIP, age="21+", repeat_days=28)
+
+
 # Norse Hall (111 NE 11th, Kerns): Sons of Norway's Grieg Lodge, rented out
 # most nights for dance socials, meetings and classes. Two public calendars
 # (lodge events + rentals); only nights that read as a concert or band are kept.
@@ -8560,6 +8574,8 @@ SOURCES = [
     {"name": "Swan Dive (swandivepdx.com)", "parser": parse_swandive,
      "urls": ["https://www.swandivepdx.com/events-2-1?format=json"]},
     # Dec 3 2026 batch (Nick's Facebook sweep):
+    {"name": "Dublin Pub (Google Calendar)", "parser": parse_dublinpub,
+     "urls": ["https://calendar.google.com/calendar/ical/dublinpubpdx%40gmail.com/public/basic.ics"]},
     {"name": "Covert Café (Google Calendar)", "parser": parse_covert,
      "urls": ["https://calendar.google.com/calendar/ical/de42e10d42a1224d73d34a9fbbe11022a1252e01f5583768ebc96c7fe6b0f1fb%40group.calendar.google.com/public/basic.ics"]},
     {"name": "Norse Hall (Google Calendar)", "parser": parse_norsehall, "may_be_empty": True,

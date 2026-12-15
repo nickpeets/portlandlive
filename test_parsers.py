@@ -1848,6 +1848,10 @@ def dec3_batch_check():
     if len(cov) != 3 or any(re.search(r"(?i)open today|trivia|dragons|movies|poetry|free, 21\+|\d-\d", r["title"]) for r in cov) \
             or any(r.get("price") != "Free" or r.get("age") != "21+" for r in cov):
         problems.append(f"covert {[r['title'] for r in cov]}")
+    dub = sv.parse_dublinpub(load("dublinpub.ics"), TODAY)
+    if sorted(r["title"] for r in dub) != sorted(["Blues Jam w/ The Fabulous Badcats", "Irish Traditional Music Session", "Paul Lesinski", "Bart & Ted Ferguson", "Josh & Erin"]) \
+            or any(r["venue"] != "Dublin Pub" or r.get("age") != "21+" or not r.get("time") for r in dub):
+        problems.append(f"dublin {[(r['title'], r.get('time')) for r in dub]}")
     if [r["title"] for r in nor] != ["Portland Nordic Chorus Christmas Concert", "Hardanger Fiddle Concert with Loretta Kelley"]:
         problems.append(f"norse {[r['title'] for r in nor]}")
     if [r["title"] for r in aur] != ["Scott Austin", "Michelle Van Kleef", "Music by Jon", "Joni Harms"] or not aur[0].get("about"):
