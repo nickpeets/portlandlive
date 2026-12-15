@@ -15489,14 +15489,13 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + (meta ? '<div class="ap-sub">' + e(meta) + '</div>' : '')
       + '<div class="ap-btns"><button type="button" class="ap-btn' + (on ? ' solid' : '') + '" data-ap-vfav>' + (on ? ICON.smHeart + ' Following' : 'Follow') + '</button>'
       + (mh ? '<a class="ap-btn" href="' + mh + '" target="_blank" rel="noopener">Directions</a>' : '')
-      + (up.length ? '<button type="button" class="ap-btn" data-ap-vswipe>Swipe</button>' : '') + '</div></div>'
+      + '</div></div>'
       + '<div class="ap-k">Coming up · ' + up.length + (up.length === 1 ? ' show' : ' shows') + '</div>'
       + (up.length ? up.slice(0, 200).map(function(s){ return appRow(s, { noVenue: true, extra: chipsOf(s).join(' · ') }); }).join('') : '<div class="ap-empty">Nothing on the calendar right now. Know a show here we’re missing? <a href="#/submit">Send it in</a>.</div>')
       + '<div class="ap-k">Past shows</div><div class="ap-past" data-ap-vpast>Loading…</div>';
     wrap.innerHTML = html;
     wrap.querySelector('[data-ap-vfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appVenue(); });
-    var sw = wrap.querySelector('[data-ap-vswipe]');
-    if(sw) sw.addEventListener('click', function(){ SW.mode = 'all'; SW.sig = ''; SW.list = up; SW.idx = 0; place(); SW.open = true; ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false'); draw(); paintTabs(); });
+    // The venue page's Swipe button is gone (Nick, Dec 15 2026: "doesn't work, and we don't need it").
     Promise.resolve(typeof loadArchive === 'function' ? loadArchive() : null).then(function(a){
       var box = wrap.querySelector('[data-ap-vpast]'); if(!box || state.selectedVenue !== name) return;
       var past = ((a && a.shows) || []).filter(function(s){ return s.venue === name && s.date && s.date < t; }).sort(function(x, y){ return x.date < y.date ? 1 : -1; }).slice(0, 12);
