@@ -1,12 +1,6 @@
 {
- "captured": "2026-12-15T17:45Z",
+ "captured": "2026-12-15T19:50Z",
  "sources": [
-  {
-   "source": "Realm (realmpdx.com)",
-   "note": "chrome: ChallengeError 202 \u00b7 safari: ChallengeError 202 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 202 \u00b7 safari retry: ChallengeError 202",
-   "file": "realm-realmpdx-com.html",
-   "bytes": 177
-  },
   {
    "source": "Alberta Abbey (page 2)",
    "note": "13 card(s), 11 in window, 0 new",
@@ -14,18 +8,23 @@
    "bytes": 218428
   },
   {
-   "source": "The Scout Wine Bar (thescoutwinebar.com)",
-   "note": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.thescoutwinebar.com/events?format=json",
-   "file": ""
-  },
-  {
    "source": "The Blue Diamond (bluediamondpdx.net)",
    "note": "chrome: Timeout \u00b7 safari: Timeout \u00b7 browser: TimeoutError \u00b7 chrome retry: Timeout \u00b7 safari retry: Timeout",
    "file": ""
   },
   {
+   "source": "Winona Grange (events.ics)",
+   "note": "ChallengeError: challenge status 403 from https://winonagrange271.org/events.ics",
+   "file": ""
+  },
+  {
+   "source": "WOW Hall (wowhall.org)",
+   "note": "ChallengeError: challenge status 403 from https://wowhall.org/wp-json/tribe/events/v1/events?per_page=50",
+   "file": ""
+  },
+  {
    "source": "The Reser (event page)",
-   "note": "65 event links, 30 dated in window; an undated one",
+   "note": "65 event links, 31 dated in window; an undated one",
    "file": "the-reser-event-page.html",
    "bytes": 82695
   },
@@ -37,19 +36,24 @@
   },
   {
    "source": "Tomorrow's Verse schedule",
-   "note": "side page while the Wix reader has 13 rows",
+   "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1294780
+   "bytes": 1296673
   },
   {
    "source": "Tomorrow's Verse live-music",
-   "note": "side page while the Wix reader has 13 rows",
+   "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-live-music.html",
-   "bytes": 1183790
+   "bytes": 1184862
   },
   {
    "source": "Laurelthirst (laurelthirst.com)",
    "note": "ConnectTimeout: HTTPSConnectionPool(host='laurelthirst.com', port=443): Max retries exceeded with url: /music-calendar/ (Caused by Conne",
+   "file": ""
+  },
+  {
+   "source": "Spare Room (spareroomrestaurantandlounge.com)",
+   "note": "ChallengeError: challenge signature 'One moment' from https://www.spareroomrestaurantandlounge.com/dec2026.htm",
    "file": ""
   }
  ]
