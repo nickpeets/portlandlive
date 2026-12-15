@@ -4,6 +4,30 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### b5639355 — Board: @mentions work
+
+**2026-12-15.** Nick: "the @ isn't working on the message board." Typing @ in the Board's new-post box or reply box now opens the same people list as comments: handle matches first, then names, with blocked people left out. Picking someone fills in @handle, and Enter picks rather than sending while the list is open. In posts and replies, each @handle that matches a real person links to their profile, on the site and in the app. Someone mentioned gets "Mentioned you on the Board" in the bell, which opens the thread, plus a push sent by the database. Checked with the fake client, with zero page errors: the list in both boxes, blocked people left out, links rendered (unknown handles and me@x stay plain text), the bell opening the thread, and a link opening the profile. Website screenshot-diffed: unchanged outside the Board.
+
+### 42341e82 — Board @mentions backend (supabase/schema-board-mentions.sql)
+
+**2026-12-15.** Run after schema-board.sql. It is safe to re-run. It adds a board_mentions table, filled by an after-insert trigger on posts and replies using the same parser as comments. Limits:
+- Up to 10 mentions per post or reply.
+- Never stored or notified: yourself, people blocked either way, and on a reply, the post's author (they already get "replied to your post").
+
+Each mention queues a push, "X mentioned you on the Board", linked to /#/board/<post>. The functions board_mentions_for (links) and board_mentions_mine (the bell) read the mentions back. search_profiles now leaves out blocked people (both ways), which also covers comments. Tested on local Postgres with throwaway users. Passed:
+- Case-insensitive match
+- Duplicates and self ignored
+- Unknown handles and me@x ignored
+- Push URL correct
+- Post author skipped on a reply
+- Blocked person skipped and dropped from the bell
+- Cap of 10
+- A deleted post leaves the bell
+- Readable while signed out
+- Account deletion cascades
+- Autocomplete hides blocked people both ways
+- Clean re-run
+
 ### ec305aa7 — Show kinds and band names: a labelled test set for both cities
 
 **2026-12-14.** Nick: "keep training our tools to be able to identify band names and sort out non music and comedy, and be able to put comedy in its place accurately." There is now a hand-labelled test set. It has 593 Seattle rows covering all 44 rooms, plus 106 Portland rows. Each row records whether it is music, comedy or not a show, and which acts are on the bill. `eval_kinds.py` scores what a visitor actually gets against it: the build's gate, then the build's contentType, then the site's own classifier and band-page act list (read out of index.html, which is unchanged).
