@@ -25,7 +25,12 @@ except ImportError:
 
 MONTHS = {m: i for i, m in enumerate(
     ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], 1)}
-HORIZON_DAYS = 180  # Dec 3 2026, Nick: 90 -> 180 (Doug Fir had 21 shows past 90 days)
+HORIZON_DAYS = 730  # Dec 15 2026, Nick: "show everything" a venue has announced, however
+                    # far out (Stumptown had JRAD Aug 13 2027 hidden by the old 180-day
+                    # window). 730 = the same ~2-year sanity cap build_shows uses for typos.
+                    # History: Dec 3 2026 90 -> 180 (Doug Fir had 21 shows past 90 days).
+CRAWL_DAYS = 400    # Dec 15 2026: parsers that spend one request per week/month walking a
+                    # calendar stop here, so the wider window doesn't double their requests.
 
 # Shared Pacific tzinfo for the Squarespace-derived parsers (Alberta
 # Street Pub, Havalina, etc.) -- these all call .astimezone(_ASP_PDT) on
@@ -2339,7 +2344,7 @@ def parse_jlr(html, today):
     nonce, params, monthview = args
     parts = []
     first = today.replace(day=1)
-    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    horizon = today + datetime.timedelta(days=CRAWL_DAYS)
     while first <= horizon:
         nxt = (first + datetime.timedelta(days=32)).replace(day=1)
         start = max(first, today)
@@ -2743,7 +2748,7 @@ def parse_showdown(html, today):
 LAUREL_BASE = "https://laurelthirst.com"
 LAUREL_CAL = LAUREL_BASE + "/music-calendar/"
 LAUREL_AJAX = LAUREL_BASE + "/?evo-ajax=eventon_get_events"
-LAUREL_HORIZON_DAYS = HORIZON_DAYS      # matches the other parsers; scrape() then clips
+LAUREL_HORIZON_DAYS = CRAWL_DAYS        # one fetch per month (Dec 15 2026); scrape() then clips
                                # everything to the global HORIZON_DAYS (90)
 LAUREL_PAUSE = 0.6             # seconds between month requests - be a good guest
 
@@ -5931,7 +5936,7 @@ def parse_cityspark(_html, today):
     """Ignore the GET body passed by scrape(); drive the CitySpark JSON API
     directly with Start/End windows. Yields show dicts for our two venues."""
     by_pid = {}
-    for i in range(0, HORIZON_DAYS + 1, 7):
+    for i in range(0, CRAWL_DAYS + 1, 7):   # one request a week (Dec 15 2026)
         s = today + datetime.timedelta(days=i)
         e = today + datetime.timedelta(days=i + 7)
         for ev in _cs_fetch_window(s, e):

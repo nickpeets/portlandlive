@@ -81,7 +81,7 @@ CASES = [
     ("hawthorne-events.html",  sv.parse_mammoth,        61, {"time": 61, "age": 61, "imageUrl": 61},  "RHP; Hawthorne Lounge label; titles must not double"),
     ("dantes.html",            sv.parse_dantes,         48, {"time": 48, "ticketUrl": 48, "imageUrl": 48}, "TicketWeb; time and poster one level above .tw-name"),
     ("jlr.html",               sv.parse_jacklondonrevue, 56, {"age": 32, "ticketUrl": 56},  "two-fragment merge; age in .tw-description"),
-    ("den-events.json",        sv.parse_den,  21, {"time": 21, "imageUrl": 21, "ticketUrl": 16, "age": 19}, "Squarespace events JSON; genre tag dropped; Eventim tickets; 21+ from the body"),
+    ("den-events.json",        sv.parse_den,  23, {"time": 23, "imageUrl": 23, "ticketUrl": 18, "age": 21}, "Squarespace events JSON; genre tag dropped; Eventim tickets; 21+ from the body"),
     ("star-theater.html",      sv.parse_startheater,    50, {"time": 50, "ticketUrl": 50},  "TicketWeb .tw-section"),
     ("rose-quarter.html",      sv.parse_rosequarter,    25, {"time": 23, "imageUrl": 25},   "time from .card-date-time, skipping w-condition-invisible; poster is the card img"),
     ("portland5.html",         sv.parse_portland5,      10, {"time": 7},                    "time from .teaser__body next to the date"),
@@ -110,14 +110,14 @@ CASES = [
     ("wildhare.ics",            sv.parse_wildhare,       21, {"time": 21, "age": 21},       "Google iCal; one-off bands only (trivia/bingo are RRULEs); '(OC)' stripped; UTC -> Pacific"),
     ("tigardville-sh.json",     sv.parse_tigardville,    15, {"time": 15},                  "SpotHopper; food-holiday promos skipped; duplicate DJ Tony row collapsed"),
     ("chehalemvalley-sh.json",  sv.parse_chehalemvalley,  5, {"time": 5, "imageUrl": 5},    "SpotHopper; only 'Live Music' rows, act read from the text; poster from linked.images"),
-    ("curious-cw.json",         sv.parse_curious, 123, {"time": 123, "imageUrl": 123, "contentType": 123}, "Crowdwork; every date expanded; improv jams skipped; all tagged comedy"),
+    ("curious-cw.json",         sv.parse_curious, 158, {"time": 158, "imageUrl": 158, "contentType": 158}, "Crowdwork; every date expanded; improv jams skipped; all tagged comedy"),
     ("kickstand-cw.json",       sv.parse_kickstand, 105, {"time": 105, "imageUrl": 105, "contentType": 105}, "Crowdwork; per-date name/poster overrides; jams and the writers' meetup skipped"),
     # Sep 17 2026 batch 3 -- HTML pages captured from the Codespace on 2026-09-16 Pacific.
     ("turnturnturn.html",       sv.parse_turnturnturn,   24, {"time": 22, "imageUrl": 24, "age": 22}, "hand-typed WordPress media-text blocks; date line found in any paragraph; undated weekly series skipped"),
     ("offbeat.html",            sv.parse_offbeat,        10, {"time": 10, "imageUrl": 10, "age": 10}, "Astro cards; '9/19 ' title prefix stripped; all-ages from the age-policy line"),
     ("siren.html",              sv.parse_siren,          13, {"time": 13, "imageUrl": 12, "contentType": 13}, "Weebly headings in document order: date heading, show heading, ticket button; cancelled skipped; all comedy"),
-    ("walters.html",            sv.parse_walters,  12, {"time": 12, "imageUrl": 12},     "City of Hillsboro Granicus tiles; puppetry, circus and dance-only nights skipped"),
-    ("chehalemcc.html",         sv.parse_chehalemcc,  12, {"time": 12, "imageUrl": 12, "contentType": 4}, "Squarespace carousel; 'October 16 & 17' makes two rows; early-bird slide skipped; comedy/vaudeville tagged"),
+    ("walters.html",            sv.parse_walters,  14, {"time": 14, "imageUrl": 14},     "City of Hillsboro Granicus tiles; puppetry, circus and dance-only nights skipped"),
+    ("chehalemcc.html",         sv.parse_chehalemcc,  13, {"time": 13, "imageUrl": 13, "contentType": 4}, "Squarespace carousel; 'October 16 & 17' makes two rows; early-bird slide skipped; comedy/vaudeville tagged"),
     ("trinity.html",            sv.parse_trinity,        17, {"time": 17, "imageUrl": 17},   "Wix Events, all three widgets from the warmup blob; worship services skipped"),
     ("corner14.html",           sv.parse_corner14,        6, {"time": 6, "imageUrl": 6},     "Wix Events warmup; trivia skipped"),
     ("bluediamond-tribe.json",  sv.parse_bluediamond,  50, {"time": 50, "imageUrl": 50, "age": 50}, "Tribe REST, per_page=100; weekly regulars dominate the listing, Fri/Sat one-offs posted nearer the date (captured 2026-09-20)"),
@@ -133,14 +133,14 @@ CASES = [
     ("cascade-mcmenamins-lolas-room.html", sv.parse_lolasroom,   5, {"time": 5, "age": 5},               "Cascade Tickets RHP page (captured 2026-09-21)"),
     ("wowhall-tribe.json",      sv.parse_wowhall,        23, {"time": 23, "imageUrl": 23},       "Tribe REST; classes, meetings and talks dropped (captured 2026-09-21)"),
     ("lavernes.html",           sv.parse_lavernes,        5, {"time": 5, "age": 5, "imageUrl": 5},  "hand-typed Squarespace page (past rows returned too since Sep 25 2026; the loop drops them): h2 title + 'Day, Month Nth | 8pm | 21+ | $' line; poster in the neighbouring image block; TICKETS button link (captured 2026-09-19)"),
-    ("helium.html",             sv.parse_helium, 236, {"time": 236, "imageUrl": 236, "contentType": 236}, "JSON-LD Place.Events on the homepage; UTC -> Pacific; Special Event/Helium Presents prefixes dropped; Neon Room sets tagged; all comedy (captured 2026-09-18)"),
+    ("helium.html",             sv.parse_helium, 255, {"time": 255, "imageUrl": 255, "contentType": 255}, "JSON-LD Place.Events on the homepage; UTC -> Pacific; Special Event/Helium Presents prefixes dropped; Neon Room sets tagged; all comedy (captured 2026-09-18)"),
     ("haymaker.html",           sv.parse_haymaker,      20, {"time": 20, "imageUrl": 20}, "Squarespace event list (shared reader with No Fun); comedy nights kept for the comedy bin"),
-    ("kellys-shows.html",      sv.parse_kellys_olympian,  35, {"time": 35, "imageUrl": 35}, "rebuilt site Oct 27 2026: /shows articles, no year (inferred); postponed skipped; Eventbrite ticketUrl; captured 2026-10-28"),
+    ("kellys-shows.html",      sv.parse_kellys_olympian,  47, {"time": 47, "imageUrl": 47}, "rebuilt site Oct 27 2026: /shows articles, no year (inferred); postponed skipped; Eventbrite ticketUrl; captured 2026-10-28"),
     ("process.html",            sv.parse_process,        6, {"time": 4, "age": 6},       "Webflow schedule; event -- artists; RA ticket links; year inferred"),
     ("realm-events.html",       sv.parse_realm,         34, {"imageUrl": 34, "age": 34}, "Elementor event list via the TLS tier; multi-night runs split per night"),
     ("barrel-room.html",        sv.parse_barrelroom,     6, {"time": 6, "imageUrl": 6},  "Eventbrite organizer page: upcomingEvents JSON; mailing-list entries skipped"),
     ("headliners-tribe.json",   sv.parse_headliners,    29, {"time": 29, "imageUrl": 29, "age": 28}, "Tribe REST page 1 (network stubbed, so no page 2); weekly karaoke/cornhole skipped"),
-    ("reser-tribe.json",        sv.parse_reser,          3, {"time": 3, "imageUrl": 3},  "Tribe REST; kept by the venue's own Concert/Dance categories, not keywords"),
+    ("reser-tribe.json",        sv.parse_reser,          4, {"time": 4, "imageUrl": 4},  "Tribe REST; kept by the venue's own Concert/Dance categories, not keywords"),
     ("armory-sq.json",          sv.parse_armory,         4, {"time": 4, "imageUrl": 4, "age": 4}, "Squarespace events; age from the body, not the 21+ bar line (captured 2026-09-29)"),
     ("talentclub.html",         sv.parse_talentclub,    16, {"time": 16, "imageUrl": 16, "age": 16, "contentType": 2}, "Elementor loop; venue's own live-music/comedy categories; room is 21+ (captured 2026-09-29)"),
     ("britt-events.html",       sv.parse_britt,          1, {"time": 1, "imageUrl": 1},  "Pavilion tiles only, grid+calendar deduped, year inferred; off-site events dropped (captured 2026-09-29)"),
@@ -177,7 +177,7 @@ def tribe_pages_check():
         e["url"] = e["url"].rstrip("/") + "-apr%d/" % i
         p2e.append(e)
     p3e = copy.deepcopy(live[:1])
-    p3e[0]["start_date"] = "2027-08-01 17:00:00"
+    p3e[0]["start_date"] = "2029-01-01 17:00:00"   # past the 730-day window (Dec 15 2026)
     p2 = json.dumps({"events": p2e, "next_rest_url": "https://avwine.com/wp-json/tribe/events/v1/events/?page=3"})
     p3 = json.dumps({"events": p3e, "next_rest_url": "https://avwine.com/wp-json/tribe/events/v1/events/?page=4"})
     asked = []
@@ -195,7 +195,7 @@ def tribe_pages_check():
     apr = sorted(r["date"] for r in rows if r["date"].startswith("2027-04"))
     ok = (len(base) == 33 and max(r["date"] for r in base) == "2027-03-18"
           and len(rows) == 36 and apr == ["2027-04-02", "2027-04-03", "2027-04-04"]
-          and not any(r["date"] >= "2027-08" for r in rows)
+          and not any(r["date"] >= "2029" for r in rows)
           and len(asked) == 2 and "page=2" in asked[0] and "page=3" in asked[1]
           and all(r["imageUrl"] and r["time"] for r in rows if r["date"].startswith("2027-04")))
     if not ok:
@@ -397,10 +397,10 @@ def main():
         return load("jlr.html") if len(calls) == 1 else ""
     sv._jlr_post = _stub
     rows = sv.parse_jlr(shell, TODAY)
-    ok = (args and args[0] and '"type":"calendar2"' in args[1] and len(calls) == 7
+    ok = (args and args[0] and '"type":"calendar2"' in args[1] and len(calls) == 14
           and calls[0] == "2026-9-14 00:00:00" and len(rows) == 56)
     if ok:
-        print(f"  ok   jlr-calendar-shell.html      {len(rows):3d} rows  -- nonce + params from the shell; 7 month POSTs to the 180-day horizon; TicketWeb reader on the response")
+        print(f"  ok   jlr-calendar-shell.html      {len(rows):3d} rows  -- nonce + params from the shell; 14 month POSTs to the 400-day crawl limit; TicketWeb reader on the response")
     else:
         fails += 1
         print(f"  FAIL jlr-calendar-shell.html     args {bool(args)} calls {calls} rows {len(rows)}")
