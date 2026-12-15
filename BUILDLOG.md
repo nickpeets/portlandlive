@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 483ee50f0 — Music Millennium: windowed retry on an empty read
+
+**2026-12-15** (daily auto-repair, Tuesday). Health: Music Millennium zero (scraped 0 on the scheduled build, held by the safety net, drops Dec 22). Its run history flaps (1, 1, 10, 0 over the last four builds) and the log said "fetched OK but the parser found no events", but the web reader read musicmillennium.com/InStore normally the same morning: 10 events, Dec 15 Swervedriver through Feb 19 Black Moth Super Rainbow, same table shape. So a WAF hiccup, not a new layout; og/health/ had no page because the parser fetches for itself. Now an empty first read gets one windowed-browser retry after 10 s, and when both are empty the page is saved to og/health/ (test mm_retry_check). Left alone: HiFi Wine Bar and Norse Hall dark 10 days (may_be_empty, as on Dec 13/14); The Goodfoot and Strum PDX on their Dec 13 snapshots. Not Monday: no spot audit (next: venues 11-15 after Aurora Vineyards).
+
 ### 0b9b2eca — Android phone notifications (sender side)
 
 **2026-12-15.** Nick: "android doesn't do phone notifications on apps????" push-send now sends Android alerts through Firebase Cloud Messaging (HTTP v1) next to Apple's, using an FCM_SERVICE_ACCOUNT secret; until that secret is set, Android rows just log "FCM_SERVICE_ACCOUNT not set" and iPhone alerts are unaffected. The app now registers its token with its real platform (android or ios) instead of always "ios". Alert-switch hints mention Android Settings on Android.
