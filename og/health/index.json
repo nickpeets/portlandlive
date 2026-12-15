@@ -1,11 +1,27 @@
 {
- "captured": "2026-12-15T14:27Z",
+ "captured": "2026-12-15T17:45Z",
  "sources": [
   {
+   "source": "Realm (realmpdx.com)",
+   "note": "chrome: ChallengeError 202 \u00b7 safari: ChallengeError 202 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 202 \u00b7 safari retry: ChallengeError 202",
+   "file": "realm-realmpdx-com.html",
+   "bytes": 177
+  },
+  {
    "source": "Alberta Abbey (page 2)",
-   "note": "9 card(s), 7 in window, 0 new",
+   "note": "13 card(s), 11 in window, 0 new",
    "file": "alberta-abbey-page-2.html",
-   "bytes": 195365
+   "bytes": 218428
+  },
+  {
+   "source": "The Scout Wine Bar (thescoutwinebar.com)",
+   "note": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.thescoutwinebar.com/events?format=json",
+   "file": ""
+  },
+  {
+   "source": "The Blue Diamond (bluediamondpdx.net)",
+   "note": "chrome: Timeout \u00b7 safari: Timeout \u00b7 browser: TimeoutError \u00b7 chrome retry: Timeout \u00b7 safari retry: Timeout",
+   "file": ""
   },
   {
    "source": "The Reser (event page)",
@@ -17,7 +33,7 @@
    "source": "The Reser (tickets page)",
    "note": "secure.thereser.org page of an undated event, also undated",
    "file": "the-reser-tickets-page.html",
-   "bytes": 99366
+   "bytes": 99365
   },
   {
    "source": "Tomorrow's Verse schedule",
@@ -29,11 +45,11 @@
    "source": "Tomorrow's Verse live-music",
    "note": "side page while the Wix reader has 13 rows",
    "file": "tomorrow-s-verse-live-music.html",
-   "bytes": 1182608
+   "bytes": 1183790
   },
   {
-   "source": "Music Millennium",
-   "note": "",
+   "source": "Laurelthirst (laurelthirst.com)",
+   "note": "ConnectTimeout: HTTPSConnectionPool(host='laurelthirst.com', port=443): Max retries exceeded with url: /music-calendar/ (Caused by Conne",
    "file": ""
   }
  ]
