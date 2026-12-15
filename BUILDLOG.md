@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 0ced494f — New venue: Dublin Pub (Raleigh Hills)
+
+**2026-12-15** (Nick sent dubpubpdx.com/musicandevents). The page embeds the pub's public Google Calendar, dublinpubpdx@gmail.com, which is read through _gcal_venue. Kept: bands (Paul Lesinski, Bart & Ted Ferguson, Josh & Erin...), the Wednesday blues jam with The Fabulous Badcats, and the Thursday Irish trad session. Skipped: Taco Tuesday, burger/happy-hour specials, closures and DJ nights. Weekly regulars show 4 weeks out. 21+, 6821 SW Beaverton-Hillsdale Hwy. Test: dublinpub.ics, built from the real Dec 2026 titles.
+
 ### d271619d — App venue page: Swipe button removed
 
 **2026-12-15** (Nick: "doesn't work, and we don't need it"). Took the Swipe button off the app's venue page. The page now has just Follow and Directions.
