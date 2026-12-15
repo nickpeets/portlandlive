@@ -4,6 +4,23 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 23a49ddc — The Board (inside Messages, site and app)
+
+**2026-12-15.** Nick approved the Board mock. Messages now has a Board | Direct switch, in the app's Messages tab and on the website's #/messages page. Direct is the existing inbox, unchanged, and the site's header mail popup stays DMs only. #/board lists posts with filters: All, Tonight (a linked show that's today), Rides, Extra tickets, Looking for crew, Recs. #/board/<id> opens one post with its replies and a reply box at the bottom, which doesn't focus itself. The New post sheet takes text, a category (Rides, Extra tickets, Looking for crew, Recs, Chat) and an optional show, searched from the upcoming feed. A show chip opens the show page. If that show has an open Miracle, a gold line says "1 free ticket on this show's Miracles — claim it there". Each post can be hearted, replied to, reported (post or person) and blocked from its ⋯ menu, and you can delete your own. The Board starts empty with "Be the first: share a show, find a ride, find your people". Signed out, you can read it. Posting, replying and hearting ask you to sign in, and posting needs a handle. When someone replies to your post you get a bell notification (and a push), and it opens the thread. In the app, Messages opens whichever side you used last, Board by default. Checked with the fake client, with zero page errors: posting, the filters, hearts, the menu, the language filter refusing a reply, the bell opening the thread and the chip opening the show. Website screenshot-diffed: only #/messages changed (the switch).
+
+### 6a57b844 — Board backend (supabase/schema-board.sql)
+
+**2026-12-15.** Run after schema-ugc-safety.sql. It is safe to re-run. It adds the tables board_posts, board_replies and board_hearts, with RLS on and no direct table access. Everything goes through SECURITY DEFINER functions:
+- board_list: paginated, with a category filter. Posts older than 30 days drop off the list, but their threads stay reachable.
+- board_thread
+- board_post: about 10 a day per person
+- board_reply: about 60 a day per person. It sends a push and a bell notification to the post's author, with a link to /#/board/<id>.
+- board_heart
+- board_delete_own
+- board_activity_mine: feeds the bell
+
+The language filter triggers cover both bodies. Blocks hide posts and replies both ways. content_reports accepts board_post and board_reply. report_queue and resolve_report keep every earlier case, and upholding a Board report deletes the post or reply. Account deletion cascades. Tested on a local Postgres built from supabase/*.sql with two fake users. Passed: post, reply (push queued with the thread URL), heart, the Tonight, Rides and Recs filters, masking, a slur refused, a block hiding posts both ways, a report hiding the post and upholding it deleting the post, the 11th post in a day refused, deleting your own, signed-out reading (with posting refused), account deletion clearing all three tables, and a clean re-run.
+
 ### f91731cb — Seattle: room details tidied
 
 **2026-12-14.** Bottlerocket Social Hall and Hotel Crocodile now sit at 2505 1st Ave, Belltown, the Crocodile building. Belltown Yacht Club is set to Belltown, with its address still to confirm. Ticketmaster's two spellings of the Federal Way Performing Arts and Event Center now map to one name. This leaves The Rabbit Box (2 shows) as the only Seattle room without a neighborhood, because its address isn't confirmed.
