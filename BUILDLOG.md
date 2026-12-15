@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 077315ad — Swipe: no ticket link
+
+**2026-12-15** (Nick: "just put the external get tickets link on the show page, not on the swipe page"). Took the TICKETS pill off the swipe card (the round button was already gone from the row). The only ticket link is GET TICKETS on the show page, which you reach by tapping ^ on the card.
+
 ### 94552ab9 — Swipe screen: Tickets moves onto the card
 
 **2026-12-15** (Nick: "you haven't fixed the nav bar that has the external ticket link", meaning the swipe screen). The round Tickets button is gone from the row under the swipe card, which now has Listen / Heart / I'm going / Share. A TICKETS pill (or More info / Sold out) sits on the card next to the time and price and opens the ticket site. Dragging the card and tapping the poster both ignore the pill. Checked at 375x812.
