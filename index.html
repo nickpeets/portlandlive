@@ -14547,13 +14547,14 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     return '<div class="sw-card' + (i === 0 ? ' is-top' : '') + '" style="--i:' + i + '">' + pic(s) + mchip
       + '<div class="sw-info"><div class="sw-title">' + e(s.title) + '</div>'
       + '<div class="sw-venue">' + e(s.venue) + (s.neighborhood ? ' · ' + e(s.neighborhood) : '') + '</div>'
-      + '<div class="sw-meta"><span class="sw-when">' + e(when) + '</span>' + chips + tixPill(s) + '</div>'
+      + '<div class="sw-meta"><span class="sw-when">' + e(when) + '</span>' + chips + '</div>'
       + '<span class="sw-tally">' + e(tallyTxt(s)) + '</span>'
       + '<button type="button" class="sw-more" data-sw-more aria-label="Show details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>'
       + '</div></div>';
   }
   function cur(){ return SW.list[SW.idx]; }
-  // Tickets ride on the card, not the button row (Nick, Dec 15 2026): opens the ticket site.
+  // Swipe has no ticket link at all (Nick, Dec 15 2026: "just put the external get tickets link on the
+  // show page, not on the swipe page"). Kept unused in case it comes back.
   function tixPill(s){
     var u = s.affiliateUrl || s.venueUrl || ''; if(!u) return '';
     var fb = /(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(s.venueUrl).hostname; }catch(_){ return ''; } })());
