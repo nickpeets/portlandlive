@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### bc6de76e — Ticker: taken Miracles drop off; site Messages get Board + Direct
+
+**2026-12-15** (Nick, relaying Anita and his own report). (1) The ticker still advertised the Bodhi Mojo Miracle at The Goodfoot, which Anita had handed off to Auprah on Dec 8. Ticker lines are written into news.json nightly and were never re-checked. Now fetch_miracles subtracts handed-off tickets, update_news drops miracle lines with none left (only when the fetch worked), and the page skips such a line as soon as the live MIRACLES count loads. (2) The website had no way into the Board or direct messages; only the app's Messages tab did. The site's Messages panel now has Board / Direct messages / + New message links, and the Direct page on both site and app has a "New message" box (@ search, pick a person, opens the thread). Standing rule: the site gets the app's features in the site's own look.
+
 ### 430badfc — App show page: tickets in the page; Board welcome title
 
 **2026-12-15** (Nick: "ticket link to external page from show page, not nav bar" -> move it off the bottom bar; "don't call the board Music friends"). The app's show page has a full-width GET TICKETS (or More info / Sold out) button under the date, linking out to the ticket site; the bottom bar is Listen / Heart / I'm going. The Board's pinned post is now titled "Welcome to the Board". Checked at 375x812.
