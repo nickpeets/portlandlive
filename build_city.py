@@ -156,6 +156,12 @@ def first_seen(shows, prev_path, today):
 def finish(shows, today, city=None):
     """Portland's cleanup passes, in Portland's order."""
     shows = bs.drop_non_shows(shows)
+    # Show kinds (Dec 14 2026, shared with Portland): comedy rooms, comedians
+    # known in either city, Ticketmaster's classification, drag, dance
+    # parties, talks -> contentType where it is blank.
+    nk = bs.show_kinds(shows, others=bs.kind_context(HERE, getattr(city, "KEY", "seattle")))
+    if nk:
+        print(f"  Show kinds: {dict(nk)}")
     for s in shows:
         if s.get("title"):
             s["title"] = bs.clean_title(s["title"])

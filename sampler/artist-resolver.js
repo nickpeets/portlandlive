@@ -54,7 +54,7 @@ var NOISE = /[:!]|\bhosted by\b|\bvariety show\b|\bvs\b|\bpresents?\b|\bannivers
 var DAYS = '(?:mon|tues?|wednes|thurs?|fri|satur|sun)days?';
 var LABEL = new RegExp('\\b' + DAYS + '\\b|\\bni(?:ght|te)s?\\s*[!.]*$|\\bnight (?:special|social)\\b|\\w*fest\\b|\\bresidency\\b|\\blive music\\b|\\blive from\\b|' +
   '\\bhappy[- ]hour\\b|\\bsuperjam\\b|\\bvaudeville\\b|\\bsounds of\\b|\\bseries\\b|\\bshowcase\\b|\\bpresents?\\b|' +
-  '\\bspecial\\b|\\bsocial\\b|\\bbenefit\\b|\\banniversary\\b|\\bfundraiser\\b|\\bbrunch\\b|\\bjam session\\b|\\bopen stage\\b|\\bfest(ival)?\\b|' +
+  '\\bspecial\\b|\\bsocial\\b|\\bparty\\s*[!.]*$|\\bglobal rhythms\\b|\\bbenefit\\b|\\banniversary\\b|\\bfundraiser\\b|\\bbrunch\\b|\\bjam session\\b|\\bopen stage\\b|\\bfest(ival)?\\b|' +
   '^live\\s+(?:music|bluegrass|jazz|blues|country|folk|band|dj)\\b|^djs?$', 'i');
 function isLabel(s){
   s = (s || '').trim();
@@ -95,7 +95,7 @@ var TAILS = [
 // What's left after a series label that still isn't an act.
 var NOT_ACT = /^(?:cigars?|dominos?|music|dancing|food|drinks|games|djs?|friends|special guests?|guests?|tba|tbd|and more|lessons?|karaoke)$/i;
 
-function stripPromo(s){
+function stripPromo(s, keepSupports){
   // A parenthetical with more act-text after it ends the first act (Sep 22
   // 2026: "Constant Debauchery (Depeche Mode tribute) Kiss Me Kiss Me Kiss").
   s = s.replace(/^([^(]*\w[^(]*?)\s+\([^)]*\)\s+(?=[A-Za-z]).*$/, '$1');
@@ -106,7 +106,11 @@ function stripPromo(s){
   s = s.replace(/^\s*(?:portland|pdx)[- ]based\s+/i, ' ');
   s = s.replace(/^\s*(?:canceled|cancelled|postponed|sold out|moved)\s*[:!\-\u2013]+\s*/i, ' ');
   s = s.replace(/\bdoors\s+\d{1,2}(?::\d\d)?\s*[ap]m\b/ig, ' ');
-  s = s.replace(/[-\u2013:]\s*[^-\u2013:]*\b(tour|all ages|seated show|phase\s*\d+|record release|album release|matinee)\b.*$/i, ' ');
+  // ...and stops at the supports: "Mod Sun: Don't Be A Poet Tour (w/ Public
+  // Works)" kept only Mod Sun (Dec 14 2026 eval: 40+ bills lost their openers).
+  // (billActs only; deriveArtist still drops the whole tail.)
+  s = s.replace(keepSupports ? /[-\u2013:]\s*[^-\u2013:]*\b(tour|all ages|seated show|phase\s*\d+|record release|album release|matinee)\b(?:(?!\s(?:w\/|with|feat[.:]?|featuring|ft[.:]?|plus)\s).)*/i
+                             : /[-\u2013:]\s*[^-\u2013:]*\b(tour|all ages|seated show|phase\s*\d+|record release|album release|matinee)\b.*$/i, ' ');
   s = s.replace(/\b(tour|all ages|21\+|18\+|free|sold out|early show|late show)\b\!*/ig, ' ');
   return s;
 }
@@ -201,18 +205,21 @@ function sampleFor(title, venue){
 // title's own words. Unlike deriveArtist it does NOT split on "&" or a bare
 // "and" ("Heather Christie & The Starlettes", "Rob & Victor" are one act);
 // it splits on + , w/ with feat. | // and a spaced " / ".
-var ACT_SPLIT = /\s+(?:with|feat\.?|featuring|ft\.?|accompanied by|backed by|and\s+(?:special\s+)?guests?)\s+|\s+w\/\s*|\s*(?:\/\/|\+|,|;|•|·|\||\s\*\s)\s*|\s+\/\s+/i;
+var ACT_SPLIT = /\s+(?:with|feat[.:]?|featuring:?|ft[.:]?|plus|b2b|followed by|accompanied by|backed by|and\s+(?:special\s+)?guests?)\s+|\s+w\/\s*|\s*(?:\/\/|\+|,|;|•|·|\||\s\*\s)\s*|\s+\/\s+/i;
 // Words that make a name an event, a series or a production, not a band
 // (Dec 11 2026, Nick: "we only want bands"). Whole words, case-insensitive.
+// Dec 14 2026 (eval_kinds.py, both cities): student showcases, film and game
+// "in concert" nights, a symphony's programme, festival weekenders.
 var NOT_BAND = new RegExp('\\b(?:' + [
   'comedy','comedian','improv(?:ised|ise)?','stand[- ]?up','roast','cabaret','burlesque','drag','revue','variety',
   'musical','parody','mystery','theat(?:er|re) history','history','lecture','reading','podcast','webcast','screening','film',
   'dueling','piano show','karaoke','trivia','bingo','quiz','cribbage','game night','match','lessons?','class','workshop',
   'sing[- ]?along','singalong','sharing circle','circle','open mic','open jam','jam session','recital','carols? sing',
-  'party','parties','night','nite','nights','flashback','dance (?:party|night|society|class|lessons?)','square dance','line dancing',
+  'party','parties','night','nite(?=\\s*$)','nights','flashback','dance (?:party|night|society|class|lessons?)','square dance','line dancing',
   'brunch','happy hour','pints?','brews?','wine','tasting','market','fair','festival','fest','benefit','fundraiser','gala',
   'busking','zoonights','ghost tour','tour of','webcast','watch party','listening party','affair','social',
-  'drum (?:&|and) bass','dnb','championships?','commentary','songwriters','small batch','touring band','caller','breakfast','lunch','dinner','santa','signing','in-store','covers only','art trail','trail','carols'
+  'drum (?:&|and) bass','dnb','championships?','commentary','songwriters','small batch','touring band','caller','breakfast','lunch','dinner','santa','signing','in-store','covers only','art trail','trail','carols',
+  'school of rock','in concert','concert(?!\\s+band)','conversations?','battle of the bands','symphony no','weekender','solstice'
 ].join('|') + ')\\b', 'i');
 // A clipped fragment of a title, not a name: "the Next Generation", "their Six Pack".
 var FRAGMENT = /^(?:the\s+[a-z]|(?:their|his|her|our|a|an|and|or|of|on|in|at|to|for|amazing|special|very)\s)/;
@@ -220,32 +227,144 @@ function isBandName(n){
   if (!n) return false;
   if (/[$@#~]/.test(n)) return false;
   if (FRAGMENT.test(n)) return false;                // lowercase start only (no /i)
-  if (NOT_BAND.test(n.replace(/happy hour band\s*$/i, 'band'))) return false;
+  if (NOT_BAND.test(n.replace(/(?:happy hour|party) band\s*$/i, 'band'))) return false;   // "Taska Party Band"
   if (/^(?:live|music|songs?|tunes?)\b/i.test(n)) return false;
   return true;
 }
 // A night's name, not an act ("An Evening with ...", "UGLY SWEATER SHOW! with").
-var NOT_BILLED = /^(?:an evening|a night|an afternoon|nye|new year.?s(?: eve)?|.*\b(?:show|party|bash|celebration|dancing|eve|match|benefit|fundraiser|reunion|showcase|night)s?)\s*[!.]*$/i;
+var NOT_BILLED = /^(?:an? (?:[\w-]+ )?(?:evening|night|afternoon)|nye|new year.?s(?: eve)?|.*\b(?:show|party|bash|celebration|dancing|eve|match|benefit|fundraiser|reunion|showcase|night|holidays?)s?|.*\b(?:eve|masquerade|gras|annual|holiday|charity|winter|prom|valentine['\u2019]?s(?: day)?)\s+ball)\s*[!.]*$/i;
+// ---- Dec 14 2026 (Seattle + Portland eval, eval_kinds.py) -----------------
+// Names with a comma, "&", "+" or "and" in them that are ONE act. Matched
+// case-insensitively and protected before the bill is split.
+var KNOWN_ACTS = [
+  'Earth, Wind & Fire', 'Earth Wind & Fire', 'Crosby, Stills, Nash & Young', 'Crosby, Stills & Nash', 'Emerson, Lake & Palmer',
+  'Blood, Sweat & Tears', 'Peter, Paul and Mary', 'Peter, Paul & Mary', 'Clap Your Hands, Say Yeah', 'Clap Your Hands Say Yeah',
+  'Tyler, the Creator', 'Florence + the Machine', 'Florence and the Machine', 'Dan + Shay', 'Simon & Garfunkel', 'Hall & Oates',
+  'Daryl Hall & John Oates', 'Medeski, Martin & Wood', 'Medeski Martin & Wood', 'Ben & Jerry\'s', 'Brooks & Dunn', 'Big & Rich',
+  'Above & Beyond', 'Iron & Wine', 'Mumford & Sons', 'Belle & Sebastian', 'Chase & Status', 'Sly & Robbie', 'Delaney & Bonnie',
+  'Booker T. & the M.G.\'s', 'Sergio Mendes & Brasil \'66', 'Rodrigo y Gabriela', 'Of Monsters and Men', 'Run, River North',
+  'Me, Myself & I', 'Stop, Look & Listen'
+];
+var KNOWN_RE = new RegExp('(?:^|\\b)(' + KNOWN_ACTS.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=$|[^\\w])', 'ig');
+function protectKnown(s){
+  return s.replace(KNOWN_RE, function(m){ return m.replace(/,/g, '\u0001').replace(/&/g, '\u0002').replace(/\+/g, '\u0003').replace(/\band\b/gi, function(a){ return a[0] === 'A' ? '\u0005' : '\u0004'; }); });
+}
+function restoreKnown(s){
+  return s.replace(/\u0001/g, ',').replace(/\u0002/g, '&').replace(/\u0003/g, '+').replace(/\u0004/g, 'and').replace(/\u0005/g, 'And');
+}
+// A venue, booker or promoter "presents" the act; an act can also present its
+// own show ("Liquid Stranger Presents: Electric Helix"), so only these go.
+var PROMOTER = /\b(?:presents?|productions?|booking|entertainment|events|promotions?|concerts|live nation|insomniac|stg|aeg|lounge|tavern|club|hall|theat(?:er|re)|ballroom|saloon|records|radio|kexp|school of rock|ceremony|el corazon|tractor|neumos|crocodile|showbox|monqui|pdx jazz)\b/i;
+function isPromoter(l, venue){
+  if (PROMOTER.test(l)) return true;
+  var v = (venue || '').toLowerCase().replace(/^the\s+/, ''), x = l.toLowerCase().replace(/^the\s+/, '');
+  return !!v && (v === x || v.split(/\s+/)[0] === x);
+}
+// The event the bill sits under, not an act ("CASCADIA WINTER SOLSTICE
+// WEEKENDER Ft ...", "Tractor Square Dance! ...", "10th Annual Valentine's Day Ball: ...").
+var EVENT_HEAD = /\b(?:square dance|weekend(?:er)?|solstice|showcase|festival|fest|annual|ball|party|celebration|benefit|extravaganza|takeover)\b/i;
+var BILL_TAILS = [
+  /\s+(?:nye|new year[’']?s eve)(?:\s+20\d\d)?$/i,
+  /\s+(?:world|north american?|u\.?s\.?a?|european|international|farewell|reunion|headline|arena|anniversary|winter|spring|summer|fall)\s+tour\b.*$/i,
+  /\s+20[2-3]\d$/,                                             // "WONHO 2027" (never "Death From Above 1979")
+  /\s+seattle(?:,?\s+wa)?!?$/i,                               // "LEVEL UP WAMU THEATER SEATTLE" (not "Bossa PDX")
+  /\s+-\s+[A-Z][a-z]+(?:,\s*(?:WA|OR))?$/,                     // "Pat Barrett - Everett, WA"
+  /\s+returns?\s+to\b.*$/i, /\s+save the date\b.*$/i,                                    // "Bonnie Prince Billy Returns to the Tractor"
+  /(?:^|\s+)AT\s+(?:THE\s+)?[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’.-]*)*$/,  // "Dan and Peggy Reeder AT Neumos" (capital AT only)
+  /\s+(?:&|and)\s+(?:his\s+|her\s+)?band$/i,               // "Richard Thompson & Band"
+  /[\u2019']s\s+(?:album|ep|record)\s+(?:pre-?)?release\b.*$/i,     // "HARDY'S ALBUM PRE-RELEASE"
+  /\s+en concierto\b.*$/i,
+  /\s+play\s+(?:the\s+)?(?:music|songs|album)\b.*$/i, /\s+play\s+[A-Z0-9].*$/
+];
+function billTails(p, venue){
+  var prev;
+  do {
+    prev = p;
+    for (var i = 0; i < BILL_TAILS.length; i++) p = cleanup(p.replace(BILL_TAILS[i], ''));
+    if (venue) {
+      var v = venue.replace(/^the\s+/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      p = cleanup(p.replace(new RegExp('\\s+(?:the\\s+)?' + v + '\\s*$', 'i'), ''));
+    }
+  } while (p !== prev);
+  return p;
+}
+// One "&" / "and" between two names (Dec 14 2026). Never before "the / his /
+// her / their / friends" ("Heather Christie & The Starlettes"), and never
+// between two two-word names: a duo or a leader and a sideman is one act on
+// Portland's band pages ("Mary Flower and Leon Cotter", "Steve Wilkinson &
+// Grant Cumpston" -- Nick's own edits are keyed on the joined name; "Rob &
+// Victor", "Nat & Alex Wolff", "Angus and Julia Stone"). It splits when both
+// sides are two words or more and one is three or more: "Def Leppard and Goo
+// Goo Dolls", "That Handsome Devil & Moon Walker", "Linda Lee Michelet & John
+// Gilmore". Ticketmaster's own act list (actsV) covers the rest.
+var PERSON = /^(?:[A-Z][a-z\u00c0-\u024f'\u2019-]+|[A-Z]\.)(?:\s+(?:[A-Z][a-z\u00c0-\u024f'\u2019-]+|[A-Z]\.)){1,2}$/;
+var BAND_WORD = /\b(?:band|co\.?|center|club|society|brothers|sisters|boys|girls|dolls|kids|collective|project|crew|machine|orchestra|ensemble|quartet|trio|quintet|all-stars|stars|polish|union|trading|company|family)\b/i;
+function ampSplit(p, support){
+  if (NOT_BILLED.test(p) || NOT_BAND.test(p)) return [p];        // "NW Women Rhythm & Blues Tribute Show"
+  var base = billTails(stripTails(p), '');
+  var m = /\s+(&|and)\s+/i.exec(base);
+  if (!m) return [p];
+  p = base;
+  var l = cleanup(p.slice(0, m.index)), r = cleanup(p.slice(m.index + m[0].length));
+  if (!l || !r) return [p];
+  if (/^(?:the|his|her|their|a|an|friends|family|guests?|special|co\.?|company|sons|daughters|orchestra|band|crew|gang|more)\b/i.test(r)) return [p];
+  // Two people's names: a duo, or a leader and a sideman (Nick's edits).
+  if (PERSON.test(l) && PERSON.test(r.replace(/\s+(?:&|and)\s+friends$/i, '')) && !BAND_WORD.test(l + ' ' + r)) return [p];
+  var r2 = r.replace(/\s+(?:&|and)\s+friends$/i, '');
+  var lw = stripTails(l).split(/\s+/).length, rw = stripTails(r2).split(/\s+/).length;   // "... Leon Cotter CD Release" is two words
+  var ok = lw >= 2 && rw >= 2 && Math.max(lw, rw) >= 3;
+  return ok ? [l].concat(ampSplit(r, support)) : [p];
+}
 function billActs(rawTitle, venue){
+  // A student showcase has no band to follow (Dec 14 2026).
+  if (/\bschool of rock\b/i.test(rawTitle || '')) return [];
+  // "Nite Wave's 80s Prom Party": the band throwing the party.
+  var own = /^\s*([A-Z][A-Za-z.&-]*(?:\s+[A-Z][A-Za-z.&-]*){0,3})['\u2019]s\s+.*\bparty\s*[!.]*$/i.exec(rawTitle || '');
+  if (own && !/^(?:new year|valentine|mother|father|st\.?|saint|halloween|santa|the|portland|seattle|pdx|oregon)\b/i.test(own[1]) && !/[$@#~]/.test(own[1])) return applyEdits([own[1]]);
   var d = deriveArtist(rawTitle, venue);
   if (!d.isArtist) return [];
   // "(w/ A, B)" names support acts -- keep them before stripPromo drops
   // the parentheses; stray backslashes come from some calendars' escaping.
-  var title = (rawTitle||'').toString().replace(/\\/g, '').replace(/\(\s*(?:w\/|with)\s+([^)]*)\)/ig, ' w/ $1 ')
+  var title = (rawTitle||'').toString().replace(/\\/g, '')
+    .replace(/\*[^*]{1,40}\*/g, ' ')                                    // *SOLD OUT*, *Vinyl Release Show*
+    .replace(/\bBonnie\s+["\u201c]Prince["\u201d]\s+Billy\b/ig, 'Bonnie Prince Billy')
+    .replace(/'[^']*\btour\b[^']*'/ig, ' ')                              // 'Born To Be Tour'
+    .replace(/\s*\|\s*(?:ticket|vip|hotel)[^|]*$/i, '')                  // | Ticket + Hotel Packages
+    .replace(/(\S+)\s+(?:(?:\d+(?:st|nd|rd|th)|20[2-3]\d)\s+)?(?:world|north american?|u\.?s\.?a?|european|international|farewell|reunion|headline|arena|anniversary)\s+tour\b/ig,
+             function(all, prev){ return /^eat$/i.test(prev) ? all : prev + ' Tour'; })   // "Stray Kids World Tour" (not "Jimmy Eat World")
+    .replace(/(\bpresents?:\s*)the\s+[^:|]{0,40}?\btour\s*[:\u2013]\s*/i, '$1')       // "El Corazon presents: The Sea-Tac Tour: REVEREND HORTON HEAT"
+    .replace(/\btour\s+(?:winter|spring|summer|fall|autumn)\b/ig, 'Tour')                  // "The Movement Tour Winter 2027"
+    .replace(/\(\s*(?:w\/|with)\s+([^)]*)\)/ig, ' w/ $1 ')
     .replace(/\s*\([^)]*\)\s+(?=[A-Z0-9])/g, ' + ')   // "A (tribute) B": two acts
     .replace(/\s*\([^)]*\)\s*/g, ' ');
-  var work = cleanup(stripVenue(stripPromo(title), venue));
+  title = protectKnown(title);
+  var work = cleanup(stripVenue(stripPromo(title, true), venue));
+  // "Clock-Out Lounge Presents: The Drowns", "STG Presents & EXEM Entertainment
+  // Welcomes: Valery Meladze": the promoter isn't on the bill. (An orchestra
+  // "presents" its programme -- "Oregon Symphony presents Bizet and Bolero" --
+  // so the orchestra leads, as before.)
+  for (var hop = 0; hop < 3; hop++) {
+    var pm = /^(.{2,60}?)\s+(?:presents?|welcomes?)\b\s*[:\-–]?\s+(.+)$/i.exec(work);
+    if (!pm) break;
+    var pl = cleanup(pm[1]);
+    if (isPromoter(pl, venue)) work = cleanup(pm[2]);
+    else break;
+  }
+  // "Tractor Square Dance! Gabe Morehouse and Friends": the night, then the band.
+  var bang = /^([^!:]{3,50})!\s+(?![wW]\/|with\b)(.+)$/.exec(work);
+  if (bang && (NOT_BAND.test(bang[1]) || EVENT_HEAD.test(bang[1]))) work = cleanup(bang[2]);
   var m = SERIES_SPLIT.exec(work);
   if (m) {
     var left = cleanup(work.slice(0, m.index)), right = cleanup(work.slice(m.index + m[0].length));
     var byBill = /^\s+(?:w\/|with|featuring|feat\.?)\s+$/i.test(m[0]);
-    if (isLabel(left) && right) work = right;
-    else if (isLabel(right) && left) work = left;
-    else if (!byBill && left) {
-      // "CLUTCH: Tour Name w/ A, B": the act leads, the support follows w/.
-      var wm = /\s(?:w\/|with)\s+/i.exec(right);
-      work = wm ? left + ' w/ ' + right.slice(wm.index + wm[0].length) : left;
-    }
+    var wm = /\s(?:w\/|with)\s+/i.exec(right);
+    var keep = function(l){ return wm ? l + ' w/ ' + right.slice(wm.index + wm[0].length) : l; };
+    if ((isLabel(left) || (!byBill && EVENT_HEAD.test(left) && !EVENT_HEAD.test(right))) && right) work = right;
+    else if (byBill) { /* "A with Special Guest B": both are on the bill; ACT_SPLIT splits */ }
+    else if (/^\s+\/\s+$/.test(m[0])) { /* "Nile / Coroner": a bill, ACT_SPLIT splits it */ }
+    else if (isLabel(right) && left) work = keep(left);            // "The Home Team - 10 Year Anniversary (w/ ...)"
+    // "CLUTCH: Tour Name w/ A, B": the act leads, the support follows w/.
+    else if (!byBill && left) work = keep(left);
   }
   // Whole-title events with no act ("White Eagle Ghost Tour",
   // "Wildwood: Follow the Crows Art Trail", "Breakfast with Santa").
@@ -268,27 +387,41 @@ function billActs(rawTitle, venue){
     var last = parts[parts.length - 1], am = /\s+and\s+(?!the\s)/i.exec(last);
     if (am) parts.splice(parts.length - 1, 1, last.slice(0, am.index), last.slice(am.index + am[0].length));
   }
+  // One "&" / "and" between two names (ampSplit).
+  var split = [];
+  for (var s2 = 0; s2 < parts.length; s2++) split = split.concat(ampSplit(cleanup(parts[s2] || ''), s2 > 0));
+  parts = split;
   var out = [], seen = {};
   // "Emo Night w Reggie": after an event's name, a lone first name is its host.
   var firstEvent = NOT_BAND.test(parts[0] || '');
   for (var i = 0; i < parts.length; i++) {
-    var raw = parts[i].replace(/^\s*(?:tickets?\s+(?:going fast|on sale(?: now)?|available)|low tickets|limited tickets|sold out|just announced|new date)\s*[!:.\-\u2013]*\s*/i, '');
-    var p = (/happy hour band\s*$/i.test(raw) ? function(x){ return x; } : stripTails)(cleanup(raw.replace(/^the music of\s+/i, '').replace(/^(?:featuring|feat\.?|ft\.?|hosted by|host|with|starring)\s+/i, '')));
+    var raw = restoreKnown(parts[i]).replace(/^\s*(?:tickets?\s+(?:going fast|on sale(?: now)?|available)|low tickets|limited tickets|sold out|just announced|new date)\s*[!:.\-–]*\s*/i, '');
+    var pre = cleanup(raw);
+    // "Mo' Jam Mondays": a weekly night, whatever is left after its tail.
+    if (/\bjam\b/i.test(pre) && new RegExp('\\b' + DAYS + '\\b', 'i').test(pre) && pre.split(/\s+/).length <= 4) continue;
+    if (/\b(?:calling|caller)\s*$/i.test(pre)) continue;           // the square-dance caller
+    var p = (/happy hour band\s*$/i.test(raw) ? function(x){ return x; } : stripTails)(cleanup(raw.replace(/^the music of\s+/i, '').replace(/^(?:featuring|feat[.:]?|ft[.:]?|hosted by|host|with|starring|plus|live music (?:by|from)|(?:with\s+)?(?:special\s+guests?|guests)(?:\s+by)?)\s+/i, '')));
+    if (NOT_BILLED.test(p) || /^happy new year\b/i.test(p)) continue;   // "Eastcoast New Years Eve" before its tail goes
+    p = billTails(p, venue);
     // "Two-Step Lessons and The James Sasser Quintet": the act is the half
     // that isn't the event.
     var hm = /\s+(?:and|&)\s+/i.exec(p);
     var hr = hm ? p.slice(hm.index + hm[0].length) : '';
     if (hm && NOT_BAND.test(p.slice(0, hm.index)) && !NOT_BAND.test(hr) && hr.trim().split(/\s+/).length >= 2) p = cleanup(hr);
     p = cleanup(p.replace(/\s+in-store(?:\s+performance)?\b.*$/i, ''));
+    p = p.replace(/^(.*(?:\b(?:choir|chorale|chorus|orchestra|symphony|ensemble|band|quartet|trio|singers|polyphony|consort|camerata|chamber|voices)\b|cantori).*?)\s+in concert\b.*$/i, '$1');   // "St. Olaf Choir in Concert"
     if (/^the\s+[A-Z]/.test(p)) p = 'The' + p.slice(3);   // "with the Mel Brown Organ Trio"
     if (!p || p.length < 2 || (p.match(/[a-z]/ig) || []).length < 2) continue;
     var pl = p.toLowerCase();
-    if (NOT_ACT.test(p) || /^(?:and\s+)?(?:more|friends|many more|others|special guests?|tba|tbd)$/i.test(p)) continue;
+    if (NOT_ACT.test(p) || /^(?:and\s+)?(?:more|friends|many more|others|special guests?|guests?(?:\s+tba)?|tba|tbd)$/i.test(p)) continue;
+    if (/^(?:WA|OR|USA?)!?$/.test(p)) continue;                    // "..., WA"
+    if (/^\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?$/i.test(p)) continue;  // "Officer Steak Night, 5PM, with ..."
+    if (/\btour\s*(?:20\d\d)?$/i.test(p)) continue;                // a tour's name, not an act
     if (isLabel(p) && (WHOLE_NIGHT.test(p) || NIGHT_END.test(p) || p.split(/\s+/).length <= 3)) continue;
     if (NOT_BILLED.test(p)) continue;
     if (!isBandName(p)) continue;
     if (/^djs?\b|\bdj\b/i.test(p)) continue;                  // DJs aren't bands
-    if (firstEvent && i > 0 && !/\s/.test(p)) continue;
+    if (firstEvent && parts.length === 2 && i > 0 && !/\s/.test(p)) continue;
     var skip = false;
     for (var g = 0; g < GENERIC.length; g++) if (pl === GENERIC[g]) skip = true;
     for (var n = 0; n < NON_ARTIST.length; n++) if (pl.indexOf(NON_ARTIST[n]) >= 0) skip = true;

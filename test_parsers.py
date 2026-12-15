@@ -2029,6 +2029,87 @@ def seattle_rooms2_check():
 def _re_any(t, pat):
     return re.search(pat, t) is not None
 
+
+def show_kinds_check():
+    """Dec 14 2026 (Nick: "keep training our tools to be able to identify band names and sort out non music
+    and comedy, and be able to put comedy in its place accurately"). Three gates:
+      1. sampler/test_artists.js -- the act resolver's pinned bills (Seattle + Portland cases, Dec 14).
+      2. Pinned rows through the whole pipeline (gate -> build show_kinds -> the site's classifyType).
+      3. The labelled sets (fixtures/seattle-labels.json, fixtures/portland-labels.json) scored by
+         eval_kinds.py must not fall below the Dec 14 2026 numbers."""
+    import subprocess
+    sys.path.insert(0, HERE)
+    import eval_kinds as ek
+    bs = ek.load_bs(HERE)
+    probs = []
+    r = subprocess.run(["node", os.path.join(HERE, "sampler", "test_artists.js")], capture_output=True, text=True, timeout=120)
+    if r.returncode != 0:
+        probs.append("test_artists.js: " + (r.stdout.strip().splitlines() or ["?"])[-1])
+    ctx = [{"title": "Ray Lau", "venue": "The Neptune Theatre", "contentType": "comedy"},
+           {"title": "Will Burkart", "venue": "The Neptune Theatre", "contentType": "comedy"},
+           {"title": "New Year's Eve Comedy Spectacular", "venue": "Helium Comedy Club", "contentType": "comedy"},
+           {"title": "An Evening with Peter Sagal", "venue": "Revolution Hall", "contentType": "comedy"},
+           {"title": "Open Mic Night", "venue": "Helium Comedy Club", "contentType": "comedy"},
+           {"title": "Reality Gays Podcast", "venue": "Mission Theater", "contentType": "comedy"}]
+    pins = [  # (title, venue, tm (class, segment, genre), expected kind)
+        ("RAY LAU", "The Crocodile", None, "comedy"),                 # a comedian Ticketmaster knows at another room
+        ("Will Burkart", "Aladdin Theater", None, "comedy"),          # ...in the other city
+        ("MOHANAD ELSHIEKY", "The Crocodile", None, "comedy"),        # KNOWN_COMEDIANS
+        ("Tuesday Night Standup", "Laughs Comedy Club", None, "comedy"),
+        ("Jeff Arcuri", "Laughs Comedy Club", None, "comedy"),        # a comedy room
+        ("REALITY GAYS -Same Gays, New Wigs", "The Crocodile", None, "comedy"),
+        ("ANNIE with Original Star Aileen Quinn", "The 5th Avenue Theatre", ("comedy", "Film", "Comedy"), "drop"),
+        ("KARAOKE", "The Funhouse", None, "drop"),
+        ("KARAOKE FROM HELL", "Dante's", None, "music"),
+        ("Winter Solstice Sound Bath", "McDonald Theatre", None, "drop"),
+        ("90s & 2000s LEGENDZ: A RETRO DANCE PARTY", "Chop Suey", ("music", "Music", "Dance/Electronic"), "drop"),
+        ("Candi Pop! (Christmas Party!)", "Chop Suey", ("music", "Music", "Pop"), "drop"),
+        ("Dancing with the Stars: Live! - 2027 Tour", "Climate Pledge Arena", ("music", "Music", "Rock"), "drop"),
+        ("BACK TO THE 80s NEW YEAR'S EVE PARTY featuring Nite Wave", "Nectar Lounge", None, "music"),
+        ("Nite Wave\u2019s 80s Prom Party", "The Crocodile", None, "music"),
+        ("HOTWAX disco~glam~metal~punk~hiphop", "Dante's", None, "music"),
+        ("Radical Revolution (80s Party Hits)", "The Headliners Club", None, "music"),
+        ("STRAGGLERS' JAM New Year's Eve Party", "Laurelthirst Public House", None, "music"),
+        ("Electric Disco Night: Kidd Nostalgia \u2022 Shaneco \u2022 DJ Joshy D", "No Fun", None, "music"),
+        ("Niall Horan: Dinner Party Live On Tour", "Climate Pledge Arena", ("music", "Music", "Rock"), "music"),
+        ("La Krem Drag Presents: LA KREM CHRISTMAS", "Kremwerk", None, "drop"),
+        ("Drag in the New Year with Never Come Down, Tradwife Stringband, Silk & Steel", "Trout Lake Hall", None, "music"),
+        ("BERTHA: Grateful Drag Grateful Dead Tribute Band", "The Neptune Theatre", ("music", "Music", "Rock"), "music"),
+        ("VACILANDO followed by Sinferno Cabaret", "Dante's", None, "music"),
+        ("New Year's Eve with Beethoven's Ninth", "Arlene Schnitzer Concert Hall", None, "music"),   # not a comedian's name
+        ("AN EVENING WITH YO LA TENGO", "Revolution Hall", None, "music"),
+        ("Open Mic Night", "Barrel Room", None, "drop"),                 # not comedy: a comedy room's open mic teaches nothing (the site bins a bare open mic 'other')
+        ("CMG Improv Summit", "Holocene", None, "music"),                # the site's FORCE_MUSIC pin is left alone
+        ("Swervedriver (w/ Waves Crashing)", "Neumos", None, "music"),
+    ]
+    rows = []
+    for t, v, tm, _k in pins:
+        x = {"title": t.encode().decode("unicode_escape") if "\\u" in t else t, "venue": v}
+        if tm:
+            x.update(tmClass=tm[0], tmSeg=tm[1], tmGenre=tm[2])
+        rows.append(x)
+    got = ek.predict([ek.feed_row(x) for x in rows], bs, HERE, "seattle", extra=ctx)
+    for (t, v, _tm, want), (k, _a) in zip(pins, got):
+        if k != want:
+            probs.append(f"{t!r} at {v}: {k} (want {want})")
+    floors = {"seattle": {"comedy": (0.95, 0.95), "drop": (0.95, 0.75), "acts": 0.80},
+              "portland": {"comedy": (0.95, 0.95), "drop": (0.80, 0.95), "acts": 0.84}}
+    import io, contextlib
+    for city, fl in floors.items():
+        lab = json.load(open(os.path.join(FIX, f"{city}-labels.json")))["rows"]
+        with contextlib.redirect_stdout(io.StringIO()):
+            res = ek.score(lab, ek.predict([ek.feed_row(x) for x in lab], bs, HERE, city), quiet=True, label=city)
+        for c in ("comedy", "drop"):
+            if res[c][0] < fl[c][0] or res[c][1] < fl[c][1]:
+                probs.append(f"{city} {c} precision/recall {res[c][0]:.1%}/{res[c][1]:.1%} below {fl[c][0]:.0%}/{fl[c][1]:.0%}")
+        if res["acts"][0] < fl["acts"]:
+            probs.append(f"{city} acts exact {res['acts'][0]:.1%} below {fl['acts']:.0%}")
+    if probs:
+        print("  FAIL show kinds                    " + "; ".join(probs))
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -2067,3 +2148,4 @@ if __name__ == "__main__":
     seattle_townhall_check()
     seattle_rooms_check()
     seattle_rooms2_check()
+    show_kinds_check()

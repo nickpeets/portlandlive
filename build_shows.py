@@ -1136,6 +1136,9 @@ def _tm_normalize(ev, venue_info):
         pick = imgs[0].get("url") or ""
     note = " ".join(x for x in ((ev.get("pleaseNote") or ""), (ev.get("info") or "")) if x)
     nb, addr = venue_info[venue]
+    cl = (ev.get("classifications") or [{}])[0] or {}
+    tmk = {"_tmClass": ev.get("_ros_class") or "", "_tmSeg": ((cl.get("segment") or {}).get("name") or ""),
+           "_tmGenre": ((cl.get("genre") or {}).get("name") or ""), "_tmSub": ((cl.get("subGenre") or {}).get("name") or "")}
     return {"title": name.strip(), "venue": venue, "neighborhood": nb, "address": addr,
             "date": date, "time": tm, "venueUrl": ev.get("url") or "",
             "ticketUrl": ev.get("url") or "", "imageUrl": pick,
@@ -1143,8 +1146,10 @@ def _tm_normalize(ev, venue_info):
             "age": _sv().__dict__["_age_in_text"](note) if note else "", "_tm": True,
             # Ticketmaster says what this is; the app's keyword sniff never
             # has to guess whether "Matt Rife: Stay Golden World Tour" is a
-            # band (audit, 2026-09-17).
-            "contentType": "comedy" if ev.get("_ros_class") == "comedy" else "",
+            # band (audit, 2026-09-17). Dec 14 2026: its classification, not
+            # just which pull it came from -- a Film event in the comedy pull
+            # ("ANNIE with Original Star Aileen Quinn") is a screening.
+            "contentType": tm_content_type(tmk), **tmk,
             "actsV": _tm_acts(ev) if ev.get("_ros_class") != "comedy" else []}
 
 
@@ -1167,6 +1172,7 @@ DROP_SHOWS = [
 # tuned from the Actions log.
 _NOT_A_SHOW = re.compile(r"""(?ix)
     \b(trivia|pub\s+quiz|quiz\s+night|bingo|cribbage|board\s+games?\s+night)\b
+  | \b(karaoke)\b | \b(private\s+(?:event|party)|buyout|venue\s+rental|sound\s+bath)\b
   | \b(watch\s+party|game\s+day|viewing\s+party)\b
   | \b(patriots|seahawks|blazers|timbers|thorns|ducks|beavers|49ers|nfl|nba|mlb|nhl|ufc|monday\s+night\s+football)\b
   | \b(vegan\s+market|farmers?\s+market|craft\s+(?:fair|market)|flea\s+market|swap\s+meet|clothing\s+swap|plant\s+swap|art\s+trail|art\s+walk|gallery\s+opening|maker'?s?\s+market|holiday\s+market|night\s+market)\b
@@ -1183,7 +1189,7 @@ _NOT_A_SHOW = re.compile(r"""(?ix)
 """)
 _MUSIC_SIGNAL = re.compile(r"""(?ix)
     \b(band|live\s+music|music|musical|dj|djs|jam|open\s+mic|concert|orchestra|symphony|quartet|trio|quintet|ensemble|choir|chorus
-      |acoustic|unplugged|songwriter|singer|sing[\s-]?along|shanty|karaoke\s+from\s+hell|record\s+release|album\s+release|listening\s+party
+      |acoustic|unplugged|songwriter|singer|sing[\s-]?along|shanty|karaoke\s+from\s+hell|live\s+band\s+karaoke|record\s+release|album\s+release|listening\s+party
       |comedy|comedian|stand[\s-]?up|improv|burlesque|drag\s+(?:show|brunch|night)|cabaret|showcase|tribute|tour\b|fest(?:ival)?|jazz|blues|bluegrass|punk|metal|hip[\s-]?hop|soul|funk|folk|rock)\b
 """)
 
@@ -1225,6 +1231,251 @@ def drop_non_shows(shows):
             print(f"      - {r.get('venue')}: {r.get('title')}")
     return keep
 
+
+# ===== SHOW KINDS (Dec 14 2026) ============================================
+# Nick: "keep training our tools to be able to identify band names and sort
+# out non music and comedy, and be able to put comedy in its place
+# accurately." The site's own title sniff (classifyType in index.html) still
+# runs for every row this leaves blank; this pass writes contentType only
+# where the build knows more than a title can say -- the room, Ticketmaster's
+# classification, a comedian already known from either city's listings --
+# and is measured by eval_kinds.py against hand-labelled rows from both cities
+# (fixtures/seattle-labels.json, fixtures/portland-labels.json). It never
+# changes a title (slugs are permanent) and never overrides a contentType a
+# source or a moderator already set.
+#
+# The rules, strongest first:
+#   1. Ticketmaster's classification (tm_content_type): Arts & Theatre/Comedy
+#      -> comedy, Film or Sports -> not music. A Ticketmaster MUSIC event is
+#      never filed as comedy by a word in its title.
+#   2. Pins (KIND_PINS): "Karaoke From Hell" stays music (Nick, Sep 15 2026);
+#      a band "followed by" a cabaret/burlesque set is music.
+#   3. Comedy rooms (COMEDY_ROOMS): everything there is comedy.
+#   4. Comedians: an act either city's listings already file as comedy
+#      (Ticketmaster's comedy pull, a comedy room, a moderator) is comedy at
+#      any room -- RAY LAU at the Crocodile, Will Burkart at the Aladdin.
+#   5. The comedy sniff (the site's words plus podcast, live taping, roast,
+#      sketch; "improv" and "podcast" not when the title is about music).
+#   6. Drag: follows Nick's Nov 30 2026 audit pins ("Dungeons & Drag Queens",
+#      "drag brunch", "drag • burlesque" -> not music): a drag night is not
+#      music; with a comedy word (podcast, comedy, roast) it is comedy; a drag
+#      tribute band or a drag act on a Ticketmaster music tour stays music.
+#      Burlesque stays out of music. (Open question for Nick, Dec 14 2026:
+#      whether drag nights belong in the Comedy bin instead.)
+#   7. Not music: a themed dance party / club night / rave with no live act
+#      named (the site's danceOnly rule, widened: decades, throwback, Y2K,
+#      "Playing X, Y and more!", NYE parties); talks, book events, sound baths.
+#      A named DJ or producer is music (Portland's rule: DJ is a music word).
+COMEDY_ROOMS = {
+    # Seattle
+    "Laughs Comedy Club", "Comedy Underground", "Emerald City Comedy Club", "Here-After", "Unexpected Productions",
+    "Jet City Improv", "Bremerton Comedy Club",
+    # Portland
+    "Helium Comedy Club", "Curious Comedy Theater", "Kickstand Comedy", "The Siren Theater", "Harvey's Comedy Club",
+}
+# Comedians to know before either city's Ticketmaster pull has seen them.
+# Each line: a name as it heads a title, lowercase. (Every one was filed as
+# music in a feed on Dec 14 2026.)
+KNOWN_COMEDIANS = {
+    "mohanad elshieky",   # Crocodile (Seattle), Revolution Hall (Portland)
+    "luke kidgell",       # Washington Hall (Seattle), Polaris Hall (Portland)
+    "edi patterson",      # Crocodile, "EDI PATTERSON: PLAYGIRL"
+}
+# (title fragment, kind) -- a fragment of the lowercased title.
+KIND_PINS = [
+    ("karaoke from hell", "music"),       # Dante's: karaoke with a live band (Nick, Sep 15 2026)
+    ("dancing with the stars", "other"),  # the TV dance tour; Ticketmaster files it under Music
+]
+_TM_KIND_OTHER = {"film", "sports"}
+
+
+def tm_content_type(r):
+    """contentType from a Ticketmaster row's classification: 'comedy',
+    'other' or ''. r carries _tmClass (which pull), _tmSeg, _tmGenre."""
+    seg = (r.get("_tmSeg") or "").lower()
+    genre = (r.get("_tmGenre") or "").lower()
+    if seg in _TM_KIND_OTHER:
+        return "other"                     # "ANNIE with Original Star Aileen Quinn" (Film/Comedy): a screening
+    if seg == "music":
+        return ""
+    if genre == "comedy" or r.get("_tmClass") == "comedy":
+        return "comedy"
+    return ""
+
+
+# The site's comedy words (classifyByKeyword) plus podcast / live taping.
+_COMEDY_SNIFF = re.compile(r"(?i)\bcomedy\b|stand[\s-]?up|standup|\bimprov\b|\bsketch\b|\broast\b|\bfunny\b|\bcomedian|"
+                           r"\bcomics?\b(?!\s*(?:book|con)\b)|\btaping\b|\bjokes?\b|\blaugh|\bpodcast\b|\bwhose\s+(?:line|live)\b|\bpuppet up\b")
+# The site's own comedy regex, to know when a Ticketmaster music event's
+# title would be mis-filed by it ("... Laughing ...").
+_APP_COMEDY = re.compile(r"(?i)\bcomedy\b|stand[\s-]?up|standup|\bimprov\b|\bsketch\b|\broast\b|comedy showcase|comedy night|"
+                         r"comedy tour|\bfunny\b|\bcomedian|\bcomics?\b(?!\s*book)|\btaping\b|\bjokes?\b|\blaugh")
+# "Improv" and "podcast" that are music: Creative Music Guild's improvised
+# music, a music podcast's live show.
+_MUSIC_CONTEXT = re.compile(r"(?i)\b(music|musical|musician|jazz|orchestra|ensemble|guild|band|concert|songs?|album|symphony|quartet|trio)\b")
+_DRAG = re.compile(r"(?i)\bdrag\b(?!\s*(?:race\s+watch|racing|strip))")
+_DRAG_NOT_SHOW = re.compile(r"(?i)\bdrag\s+(?:brunch|bingo|story\s*time)\b")
+_DRAG_MUSIC = re.compile(r"(?i)\btribute\b|band\b|\bsings?\b|\bconcert\b|\bquartet\b|\btrio\b|\borchestra\b")   # "Drag in the New Year with ... Tradwife Stringband\"
+_FOLLOWED_BY_SET = re.compile(r"(?i)^(.{2,60}?)\s+followed by\s+.*\b(cabaret|burlesque|drag|variety)\b")
+# Themed dance nights: the site's danceOnly words widened by the Dec 14 2026
+# eval. A live act named on the bill keeps the row (_LIVE_ACT).
+_DANCE_NIGHT = re.compile(r"""(?ix)
+    \bdance\s+(?:party|night)\b | \bclub\s+night\b | \bday\s+club\b | \brave\b(?!\s+(?:on|up)\b) | (?<!\()\bdisco\b(?!\s+(?:biscuits|inferno\s+band))
+  | \bsilent\s+disco\b | \bdiscotheque\b | \bdj\s+night\b | \bemo\s+nite?\b | \bemo\s+night\b | \bglee\s+night\b
+  | \bthrowbacks?\b | \by2k\b | \brecession\s+pop\b | \bbangers\b | \banthems\b | \bdance\s+the\s+decades\b | \bdecades\s+(?:dance|party|night)\b | \bmusic\s+video\s+party\b
+  | \bplaying\b[^()]*\band\s+more\b | \ba\s+night\s+(?:of|for)\s+the\b | \bx\s+[\w'.-]+(?:\s+[\w'.-]+)?\s+night\b
+  | \bparty\s*[!.)]*\s*$ | \bparty\s*[-:(] | \bparty(?=\s+(?:w/|with|feat\.?|featuring|ft\.?)\s) | \b(?:nye|new\s+years?'?\s+eve|christmas|holiday|halloween|launch|kids|dance|club|throwback|retro|pop|emo|hip\s+hop|r&b|y2k|(?:19|20)?\d0'?s)\s+party\b
+""")
+_PARTY_OK = re.compile(r"(?i)\b(?:record|album|ep|single|cd|vinyl|tape|cassette|lp|video)\s+release\b|\blistening\s+party\b|\brelease\s+party\b|\bparty\s+(?:band|hits)\b|\bjam\b|\bband\b|\blive\s+music\b|\bconcert\b|\borchestra\b"
+                       # the site's genre-tag rule: "HOTWAX disco~glam~metal~punk~hiphop" is music-night branding
+                       r"|\b(?:disco|glam|metal|punk|hip-?hop|funk|soul|techno|house|indie|rock|pop|jazz|blues|folk|country|emo|synth|wave|garage)\s*[~/]\s*(?:disco|glam|metal|punk|hip-?hop|funk|soul|techno|house|indie|rock|pop|jazz|blues|folk|country|emo|synth|wave|garage)\b")
+# A live act on the bill: "featuring Nite Wave", "with The Wayside", "plus
+# Kid Hops" -- but not "w/ DJ ...", "w/ special guests", "with friends".
+_LIVE_ACT = re.compile(r"(?i)(?:(?:\bw/\s*|\bwith\s+|\bfeat(?:uring)?\.?:?\s+|\bft\.?\s+|\bplus\s+|\+\s+)"
+                       r"(?!(?:feat\.?\s+)?(?:dj|djs|mc|special\s+guests?|guests?|friends|more|dancing|drinks|food|prizes|costume)\b)[A-Z0-9\"'“]"
+                       r"|:\s+[A-Z0-9][^:]*\s(?:•|·|,)\s*[A-Z0-9])")    # "Electric Disco Night: Kidd Nostalgia • Shaneco • DJ Joshy D": named DJs
+_OWNER_PARTY = re.compile(r"^\s*(?!(?:new\s+year|valentine|mother|father|st\.?\s|saint|halloween|santa)\w*)[A-Z][A-Za-z.&-]*(?:\s+[A-Z][A-Za-z.&-]*){0,3}(?:['’]s|s['’])\s+.*\b[Pp][Aa][Rr][Tt][Yy]\b", re.I)    # "Nite Wave's 80s Prom Party": the band's party
+_NOT_MUSIC_TALK = re.compile(r"(?i)\bin\s+conversation\b|\bconversation\s+with\b|\bbook\s+(?:launch|signing|reading|faire?)\b|"
+                             r"\bsound\s+bath\b|\bdate\s+night\b|\bauthor\s+(?:talk|event|reading)\b|\bpanel\s+discussion\b")
+# Ticketmaster attractions that are the event's name, not an act.
+_ACTSV_JUNK = re.compile(r"(?i)\b(?:in concert|orchestral concert|party|nite|night|rave|superstars|dancing with the stars|club 90s|back to the)\b")
+
+
+def _head_key(title):
+    """The headliner of a title as a lowercase key: up to the first ':', ' - ',
+    '(', ' w/ ', ' with ', ' presents', ' live'."""
+    t = re.sub(r"(?i)^\s*(?:sold\s+out|rescheduled[^:]*|moved[^:]*|canceled|cancelled|postponed)\s*[:!\-–]+\s*", "", title or "")
+    t = re.sub(r"[\"\u201c\u201d]", "", t)
+    t = re.sub(r"(?i)^\s*(?:an?\s+(?:[\w-]+\s+)?(?:evening|night|afternoon)\s+(?:with|of)\s+)", "", t)   # "An Evening with X" -> X
+    head = re.split(r"(?i)\s*[:(\[|]|\s+[-–—]\s*|\s+(?:w/|with|feat\.?|featuring|presents?|live\b|in\s+concert|standing\s+up\b)", t, maxsplit=1)[0]
+    k = re.sub(r"[^0-9a-z]+", " ", head.lower()).strip()
+    k = re.sub(r"(?:\s+(?:podcast|live|show|tour|the|in|usa|us))+$", "", k)   # "Reality Gays Podcast" = "REALITY GAYS"
+    return re.sub(r"^the\s+", "", k)
+
+
+# A comedy row's head that is a night, not a person ("Open Mic Night",
+# "New Year's Eve with ..."): never learned as a comedian.
+_NOT_A_NAME = re.compile(r"\b(?:open|mic|night|nite|eve|years?|nye|christmas|xmas|holiday|holidays|showcase|party|special|show|shows|"
+                         r"presents|comedy|improv|jam|brunch|hour|tonight|weekly|monthly|late|early|sunday|monday|tuesday|wednesday|"
+                         r"thursday|friday|saturday|best|of|and|vs|live|night|tour|festival|fest|contest|competition|class|workshop|"
+                         r"team|teams|hosted|series|edition|anniversary|celebration|evening|afternoon|an|a)\b|\d")
+
+
+def known_comedians(rows):
+    """Headliner keys of every row filed as comedy (by a source, Ticketmaster,
+    a comedy room or a moderator) -- the comedians either city already knows.
+    A key is a name: 2-4 words, no digits, none of the night/series words."""
+    out = set(KNOWN_COMEDIANS)
+    for r in rows:
+        if r.get("contentType") == "comedy" or r.get("venue") in COMEDY_ROOMS:
+            k = _head_key(r.get("title"))
+            if 2 <= len(k.split()) <= 4 and len(k) >= 6 and not _NOT_A_NAME.search(k) and not _COMEDY_SNIFF.search(k):
+                out.add(k)
+    return out
+
+
+def _kind_of(r, comics):
+    """'comedy' / 'other' / 'music' / '' for one row with no contentType."""
+    t = (r.get("title") or "").strip()
+    low = t.lower()
+    tm_music = (r.get("_tmSeg") or "").lower() == "music"
+    for frag, k in KIND_PINS:
+        if frag in low:
+            return k
+    m = _FOLLOWED_BY_SET.match(t)
+    if m and not _COMEDY_SNIFF.search(m.group(1)):
+        return "music"                          # "VACILANDO followed by Sinferno Cabaret"
+    if r.get("venue") in COMEDY_ROOMS:
+        return "comedy"
+    if _DANCE_NIGHT.search(t) and not _PARTY_OK.search(t) and not _OWNER_PARTY.match(t) and not _LIVE_ACT.search(t):
+        # A theme night, Ticketmaster's Music segment or not (Chop Suey's are
+        # Music/Dance), unless Ticketmaster names a real act on it.
+        acts = [a for a in (r.get("actsV") or []) if not _ACTSV_JUNK.search(a.get("n") or "")]
+        if not acts:
+            return "other"
+    if tm_music:
+        # Ticketmaster says music; only keep the site's sniff from saying otherwise.
+        return "music" if _APP_COMEDY.search(t) else ""
+    if _head_key(t) in comics:
+        return "comedy"
+    hit = _COMEDY_SNIFF.search(t)
+    if _DRAG.search(t) and not _DRAG_MUSIC.search(t) and not hit:
+        return "other"                          # Nick's Nov 30 2026 audit: drag nights aren't music
+
+    if hit:
+        w = hit.group(0).lower()
+        if not (w in ("improv", "podcast", "taping") and _MUSIC_CONTEXT.search(t)):
+            return "comedy"
+    if _NOT_MUSIC_TALK.search(t):
+        return "other"
+    return ""
+
+
+_APP_PINS = None
+
+
+def _app_pins():
+    """The site's own FORCE_MUSIC / FORCE_NON_MUSIC title fragments (read
+    from index.html, never written). A title Nick pinned there is left to the
+    site: a contentType written here would override his pin."""
+    global _APP_PINS
+    if _APP_PINS is None:
+        _APP_PINS = []
+        try:
+            src = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
+            for name in ("FORCE_MUSIC", "FORCE_NON_MUSIC"):
+                m = re.search(r"^const " + name + r" = \[(.*?)^\];", src, re.S | re.M)
+                if m:
+                    body = re.sub(r"//[^\n]*", "", m.group(1))
+                    _APP_PINS += [json.loads('"' + x + '"').lower() for x in re.findall(r'"((?:[^"\\]|\\.)*)"', body)
+                                  if x not in ("music", "comedy", "other", "trivia")]
+        except Exception:
+            pass
+    return _APP_PINS
+
+
+def show_kinds(rows, others=()):
+    """Write contentType where the build knows the kind (see the block above);
+    clear Ticketmaster's act list on rows that aren't music, and drop its
+    event-name entries ("Twilight In Concert") on the ones that are.
+    others: the other city's rows (comedians known there). Returns a Counter."""
+    from collections import Counter
+    comics = known_comedians(list(rows) + list(others or []))
+    n = Counter()
+    pins = [p for p in _app_pins() if p]
+    for r in rows:
+        nt = re.sub(r"\s+", " ", (r.get("title") or "").lower()).strip()
+        # A band "followed by" a cabaret set is music even where the cabaret
+        # itself is pinned out (Nick pinned "Baz Moto followed by" and "Rhea
+        # C. Arachne followed by" one at a time).
+        if not r.get("contentType") and _FOLLOWED_BY_SET.match(r.get("title") or "") and not _COMEDY_SNIFF.search(r.get("title") or ""):
+            r["contentType"] = "music"
+            n["music"] += 1
+        elif not r.get("contentType") and not any(p in nt for p in pins):
+            k = _kind_of(r, comics)
+            if k:
+                r["contentType"] = k
+                n[k] += 1
+        if r.get("actsV"):
+            if r.get("contentType") in ("comedy", "other"):
+                r["actsV"] = []
+            else:
+                r["actsV"] = [a for a in r["actsV"] if not _ACTSV_JUNK.search(a.get("n") or "")]
+    return n
+
+
+def kind_context(root, city):
+    """Rows the comedian list learns from besides the city's own: the other
+    city's feed and Portland's archive (rows carry their contentType).
+    city: 'portland' or 'seattle'. Missing files are skipped."""
+    files = ["archive.json"] + (["seattle/shows.json"] if city == "portland" else ["shows.json"])
+    out = []
+    for f in files:
+        try:
+            out += json.load(open(os.path.join(root, f))).get("shows") or []
+        except Exception:
+            pass
+    return out
 
 # ===== LINK AUDIT (Sep 21 2026) =============================================
 # Every night, every show's outbound link is compared with its title. Only
@@ -1736,7 +1987,7 @@ def tm_fetch(today, days=180, classification="music", latlong="45.5152,-122.6784
 # Matthew Knight gone -- and the site quietly lost ~100 shows). Kept in og/ so
 # the nightly workflow commits it with everything else.
 TM_CACHE = os.path.join(HERE, "og", "tm_cache.json")
-_TM_KEEP = ("id", "name", "url", "info", "pleaseNote", "dates", "priceRanges", "_ros_class")
+_TM_KEEP = ("id", "name", "url", "info", "pleaseNote", "dates", "priceRanges", "_ros_class", "classifications")
 
 
 def _tm_slim(ev):
@@ -1882,7 +2133,10 @@ def tm_apply(shows, events, today):
                 if not (best.get(k) or "").strip() and n.get(k):
                     best[k] = n[k]
             if n.get("actsV") and not best.get("actsV"):
-                best["actsV"] = n["actsV"]      # verified acts (Dec 11 2026)          # contentType: Ticketmaster's comedy pull labels a matched row too (Sep 18 2026)
+                best["actsV"] = n["actsV"]      # verified acts (Dec 11 2026)
+            for k in ("_tmClass", "_tmSeg", "_tmGenre", "_tmSub"):    # Ticketmaster's classification, for show_kinds (Dec 14 2026)
+                if n.get(k) and not best.get(k):
+                    best[k] = n[k]          # contentType: Ticketmaster's comedy pull labels a matched row too (Sep 18 2026)
             continue
         # No row on that date. Reschedule check: the venue lists the same
         # headliner on another date that Ticketmaster does NOT list. Beck
@@ -2648,6 +2902,12 @@ def main():
             if u and r.get("imageUrl") != u:
                 r["imageUrl"] = u; _n += 1
         print(f"  Posters: {_n} override(s) applied")
+    # Show kinds (Dec 14 2026): comedy rooms, comedians known in either
+    # city, Ticketmaster's classification, drag, dance parties, talks. Writes
+    # contentType only where it is blank; the moderator pass below still wins.
+    _nk = show_kinds(shows, others=kind_context(HERE, "portland"))
+    if _nk:
+        print(f"  Show kinds: {dict(_nk)}")
     # Music / Comedy / Not music, set by a moderator on the show page (Sep 22
     # 2026). Wins over every classifier; "music" is written out so the page's
     # title sniff can't re-file it.
