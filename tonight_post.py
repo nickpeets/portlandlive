@@ -12,6 +12,7 @@ import os
 import re
 
 SITE = "https://rainorshows.com"
+SKIPS_IN_POSTS = False  # see the end of build()
 
 # Biggest rooms first. Matched as substrings of the venue name.
 TIERS = [
@@ -137,11 +138,16 @@ VENUE_FB = [
     "Doug Fir", "Alberta Rose", "Hawthorne Theatre", "Star Theater", "Holocene",
 ]
 _FB_RE = re.compile(r"facebook\.com/(?:pg/)?([A-Za-z0-9.\-]{2,80})/?$")
+# Dec 14 2026: LaurelThirst (10K-follower Page) was missing, so its shows could
+# never qualify. More venues get added to og/tonight/fb_venues.json (a list of
+# venue names) by the morning keeper task after it checks Facebook itself.
+VENUE_FB += ["LaurelThirst"]
+_EXTRA_VENUES = []
 
 
 def venue_fb(venue):
     v = (venue or "").lower()
-    return any(k.lower() in v for k in VENUE_FB)
+    return any(k.lower() in v for k in VENUE_FB + _EXTRA_VENUES)
 
 
 def _act_fb(act, fetch):
@@ -190,7 +196,8 @@ def acts_of(title):
     """'Frankie and the Witch Fingers + Gibby Haynes w/ Spoon Benders, X' ->
     ['Frankie and the Witch Fingers', 'Gibby Haynes', 'Spoon Benders', 'X']."""
     head = headline(title)
-    parts = re.split(r"\s+w/\s+|\s+with\s+(?:the\s+)?|\s+\+\s+|,\s*|\s+&\s+|\s+x\s+", head)
+    # " / " too (Dec 14 2026: "Graham Hunt / 9Million" was looked up as one act)
+    parts = re.split(r"\s+w/\s+|\s+with\s+(?:the\s+)?|\s+\+\s+|,\s*|\s+&\s+|\s+x\s+|\s+/\s+", head)
     return [p.strip() for p in parts if len(p.strip()) > 1][:6]
 
 
@@ -265,6 +272,8 @@ def headline(title):
     Flames, & Save Us)' -> 'Saosin w/ Silent Planet, Like Moths To Flames &
     Save Us'."""
     t = re.sub(r"\s+", " ", title or "").strip()
+    # "Taylor Fest *RESCHEDULED DATE*" (Dec 14 2026): status notes aren't the act
+    t = re.sub(r"\s*\*[^*]{2,40}\*\s*", " ", t).strip()
     openers = ""
     m = re.search(r"\((?:w/|with)\s*([^)]*)\)", t, re.I)
     if m:
@@ -285,7 +294,7 @@ def headline(title):
     return f"{t} w/ {openers}" if openers else t
 
 
-def pick(shows, day, recent_acts=(), need_image=False, genres=None, ok=None):
+def pick(shows, day, recent_acts=(), need_image=False, genres=None, ok=None, relaxed=False):
     cands = []
     for s in shows:
         if s.get("date") != day or s.get("outOfTown"):
@@ -309,11 +318,14 @@ def pick(shows, day, recent_acts=(), need_image=False, genres=None, ok=None):
             continue
         if ok is not None and not ok(s):
             continue
-        if s.get("buzz") is not None and s["buzz"] < MIN_BUZZ:
+        if not relaxed and s.get("buzz") is not None and s["buzz"] < MIN_BUZZ:
             continue
         # Outside the listed rooms, only a known act (Nick wants popular acts):
         # an unscored bar night like "Bluegrass & Brews" never gets the post.
-        if _tier(s.get("venue")) >= len(TIERS) and (s.get("buzz") or 0) < MIN_BUZZ:
+        # relaxed (Dec 14 2026): the Facebook rule (band Page + venue Page +
+        # picture) left no big-room show, and Nick never wants a missed day --
+        # then any band show that passes the rule may go up.
+        if not relaxed and _tier(s.get("venue")) >= len(TIERS) and (s.get("buzz") or 0) < MIN_BUZZ:
             continue
         rank = _tier(s.get("venue")) + (METAL_PENALTY if is_metal(s, genres or {}) else 0)
         cands.append((rank, comedy, -(s.get("buzz") or 0), s.get("title", ""), s))
@@ -371,6 +383,37 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
         fbpages = json.load(open(fpath))
     except Exception:  # noqa: BLE001
         fbpages = {}
+    # When each act's Page lookup last came back empty. A miss used to be
+    # cached forever (Almost Monday, a band with a Page, stayed "none"); now
+    # it's looked up again after 14 days.
+    cpath = os.path.join(here, "og", "tonight", "fb_checked.json")
+    try:
+        fbchecked = json.load(open(cpath))
+    except Exception:  # noqa: BLE001
+        fbchecked = {}
+    stale = (today - datetime.timedelta(days=14)).isoformat()
+    for k in [k for k, v in fbpages.items() if not v and fbchecked.get(k, "") < stale]:
+        del fbpages[k]
+    _EXTRA_VENUES[:] = []
+    try:
+        _EXTRA_VENUES.extend(json.load(open(os.path.join(here, "og", "tonight", "fb_venues.json"))))
+    except Exception:  # noqa: BLE001
+        pass
+    # Acts already posted (Dec 10 and 11 2026 both went out as Angine de
+    # Poitrine: each build started with an empty "recent" list, so yesterday's
+    # post was forgotten). history.json keeps what each day featured.
+    hist_path = os.path.join(here, "og", "tonight", "history.json")
+    try:
+        history = json.load(open(hist_path))
+    except Exception:  # noqa: BLE001
+        history = {}
+    for d0 in sorted(history):
+        if d0 < today.isoformat() and d0 >= (today - datetime.timedelta(days=14)).isoformat():
+            h = history[d0]
+            if h.get("fb"):
+                recent.append(h["fb"])
+            if h.get("ig"):
+                recent_ig.append(h["ig"])
     fbudget = [80]  # new Facebook Page lookups per build
     hbudget = [60]  # new act lookups per build (MusicBrainz: 1 request/second)
     try:
@@ -400,17 +443,26 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
             if k not in fbpages and fbudget[0] > 0:
                 fbpages[k] = _act_fb(head, api_fetch)
                 fbudget[0] -= 1
+                if not fbpages[k]:
+                    fbchecked[k] = today.isoformat()
             return bool(fbpages.get(k))   # band has no known official Page
         s = (pick(shows, day, recent[-14:] + recent_ig[-14:], genres=genres, ok=fb_ok)
-             or pick(shows, day, recent[-14:], genres=genres, ok=fb_ok))
-        if not s:
-            continue
-        act = headline(s["title"])
-        fb_key = act.split(" w/ ")[0].lower()
-        recent.append(fb_key)
-        fb_tags = ig_mentions(s, handles, api_fetch, hbudget)  # kept for when FB tagging is approved
-        entry = {"date": day, "act": act, "venue": s.get("venue", ""), "tags": fb_tags,
-                 "link": f"{SITE}/show/{make_slug(s)}/", "message": msg(s, act), "image": None}
+             or pick(shows, day, recent[-14:], genres=genres, ok=fb_ok)
+             or pick(shows, day, recent[-14:], genres=genres, ok=fb_ok, relaxed=True))
+        if s:
+            act = headline(s["title"])
+            fb_key = act.split(" w/ ")[0].lower()
+            recent.append(fb_key)
+            fb_tags = ig_mentions(s, handles, api_fetch, hbudget)  # kept for when FB tagging is approved
+            entry = {"date": day, "act": act, "venue": s.get("venue", ""), "tags": fb_tags,
+                     "link": f"{SITE}/show/{make_slug(s)}/", "message": msg(s, act), "image": None}
+        else:
+            # No show passed the Facebook rule. Facebook skips the night (the
+            # noon job reads message = null as "skip" and emails Nick why), but
+            # Instagram still posts -- Dec 14 2026 it was silently skipped too.
+            entry = {"date": day, "act": None, "venue": None, "tags": "", "link": None,
+                     "message": None, "image": None,
+                     "fb_skip": "no show tonight has a band Facebook Page, a venue Facebook Page and a picture"}
         # Instagram features a DIFFERENT show than Facebook (Nick, Nov 26
         # 2026): the next-biggest show that night with a poster.
         g = (pick(shows, day, recent_ig[-14:] + recent[-14:], need_image=True, genres=genres)
@@ -436,6 +488,9 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
             except Exception as e:  # noqa: BLE001
                 print(f"WARN tonight ig card {day}: {e}")
         out.append(entry)
+        if day == today.isoformat():
+            history[day] = {"fb": (entry.get("act") or "").split(" w/ ")[0].lower() or None,
+                            "ig": (entry.get("ig_act") or "").split(" w/ ")[0].lower() or None}
     d = os.path.join(here, "og", "tonight")
     os.makedirs(d, exist_ok=True)
     keep = {f"{p['date']}{suf}.jpg" for p in out for suf in ("", "-ig")}
@@ -444,6 +499,9 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
             os.remove(os.path.join(d, fn))
     try:
         json.dump(fbpages, open(fpath, "w"), indent=0, sort_keys=True)
+        json.dump(fbchecked, open(cpath, "w"), indent=0, sort_keys=True)
+        cut = (today - datetime.timedelta(days=30)).isoformat()
+        json.dump({k: v for k, v in history.items() if k >= cut}, open(hist_path, "w"), indent=0, sort_keys=True)
     except Exception as e:  # noqa: BLE001
         print(f"WARN fb pages cache: {e}")
     try:
@@ -451,7 +509,12 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
     except Exception as e:  # noqa: BLE001
         print(f"WARN handles cache: {e}")
     with open(os.path.join(d, "posts.json"), "w", encoding="utf-8") as f:
-        json.dump({"generated": today.isoformat(), "posts": out}, f, indent=1, ensure_ascii=False)
+        # Nights Facebook skips go in "skipped" until supabase/schema-fb-skip-reason.sql
+        # is live (the older noon job would try to post their null message).
+        # Once it is, set SKIPS_IN_POSTS = True so Instagram posts those nights.
+        posts = out if SKIPS_IN_POSTS else [e for e in out if e.get("message")]
+        json.dump({"generated": today.isoformat(), "posts": posts,
+                   "skipped": [e for e in out if not e.get("message")]}, f, indent=1, ensure_ascii=False)
     print(f"Wrote og/tonight/posts.json ({len(out)} nights)")
     return out
 
