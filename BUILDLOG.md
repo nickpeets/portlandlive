@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### d271619d — App venue page: Swipe button removed
+
+**2026-12-15** (Nick: "doesn't work, and we don't need it"). Took the Swipe button off the app's venue page. The page now has just Follow and Directions.
+
 ### 077315ad — Swipe: no ticket link
 
 **2026-12-15** (Nick: "just put the external get tickets link on the show page, not on the swipe page"). Took the TICKETS pill off the swipe card (the round button was already gone from the row). The only ticket link is GET TICKETS on the show page, which you reach by tapping ^ on the card.
