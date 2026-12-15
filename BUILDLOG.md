@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 94552ab9 — Swipe screen: Tickets moves onto the card
+
+**2026-12-15** (Nick: "you haven't fixed the nav bar that has the external ticket link", meaning the swipe screen). The round Tickets button is gone from the row under the swipe card, which now has Listen / Heart / I'm going / Share. A TICKETS pill (or More info / Sold out) sits on the card next to the time and price and opens the ticket site. Dragging the card and tapping the poster both ignore the pill. Checked at 375x812.
+
 ### bc6de76e — Ticker: taken Miracles drop off; site Messages get Board + Direct
 
 **2026-12-15** (Nick, relaying Anita and his own report). (1) The ticker still advertised the Bodhi Mojo Miracle at The Goodfoot, which Anita had handed off to Auprah on Dec 8. Ticker lines are written into news.json nightly and were never re-checked. Now fetch_miracles subtracts handed-off tickets, update_news drops miracle lines with none left (only when the fetch worked), and the page skips such a line as soon as the live MIRACLES count loads. (2) The website had no way into the Board or direct messages; only the app's Messages tab did. The site's Messages panel now has Board / Direct messages / + New message links, and the Direct page on both site and app has a "New message" box (@ search, pick a person, opens the thread). Standing rule: the site gets the app's features in the site's own look.
