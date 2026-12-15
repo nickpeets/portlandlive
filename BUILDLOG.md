@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 5e335e42 — Board works like Music Friends! on Facebook
+
+**2026-12-15** (Nick: "make sure the community board behaves like MusicFriends group on FB ... want to make it obvious on how to use it"). Modeled on the group itself (looked at it in Nick's Chrome). Added: a pinned welcome post with how-to and house rules (open on first visit, then folded to its title); a "Write something..." box with Show / Ride / Extra tix buttons; a short first line as the post's bold title, with See more on long posts; a Like / Comment / Share row with counts above it; the last two comments under each post (board_thread for the first 12 posts with comments), View N more, and a comment box on the post itself; "Comments" wording on the post page. Front end only, no SQL. Also fixed a load race where opening straight onto #/board threw renderBoardRoute is not defined. Checked at 375x812 with mocked data.
+
 ### 858cbcff — New venue: PRAx, Corvallis (Further Out)
 
 **2026-12-15** (Nick, from Kerstan Ruffer's email). PRAx (Patricia Valian Reser Center for the Creative Arts, Oregon State, 470 SW 15th St) added as an out-of-town venue. parse_prax reads prax.oregonstate.edu/upcoming-events filtered to Music (category 171), pages 0-5: title, date, time, event page, poster; cancelled, student-only and non-music cards skipped. On Dec 15 the Music view listed about 60 events across 3 pages, starting with Alex and Tatiana Hargreaves (Fri Dec 18, Detrick Hall). Test: fixtures/prax-upcoming.html.
