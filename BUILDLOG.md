@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### da6ef8dbd — Fresh Goodfoot and Strum web-reader snapshots
+
+**2026-12-16** (daily auto-repair, Wednesday). Health: no zero/expired/short/stale items. The Goodfoot and Strum PDX snapshots (Dec 13) reached their 3-day limit with Cloudflare still walling the runner. thegoodfoot.com/music/ answered the web reader: the same 41 listings Dec 16 - Feb 4 as Dec 13 (nothing new, none gone; trivia still skipped by the parser). strumpdx.com/shows unchanged (Dec 18 Blast-O-Matics, Jan 2 THMPR, Jan 30 Kelly Jones, Apr 10 Luke Winslow-King). Past nights dropped, stamps moved to Dec 16, good through Dec 19. Left alone: HiFi Wine Bar and Norse Hall dark 11 days (may_be_empty; JazzOregon lists nothing upcoming at Norse Hall, Bandsintown nothing dated for HiFi; the venues' own pages needed a permission nobody was there to give); Showdown Saloon page 2 hit one 504 but still read 32 rows (self-heals). Not Monday: no spot audit (next: venues 11-15 after Aurora Vineyards).
+
 ### 0ced494f — New venue: Dublin Pub (Raleigh Hills)
 
 **2026-12-15** (Nick sent dubpubpdx.com/musicandevents). The page embeds the pub's public Google Calendar, dublinpubpdx@gmail.com, which is read through _gcal_venue. Kept: bands (Paul Lesinski, Bart & Ted Ferguson, Josh & Erin...), the Wednesday blues jam with The Fabulous Badcats, and the Thursday Irish trad session. Skipped: Taco Tuesday, burger/happy-hour specials, closures and DJ nights. Weekly regulars show 4 weeks out. 21+, 6821 SW Beaverton-Hillsdale Hwy. Test: dublinpub.ics, built from the real Dec 2026 titles.
