@@ -32,9 +32,13 @@ out, h = run([show("2026-12-14", "Laurelthirst Public House", "Portland Country 
              {"portland country underground": "pcu"})
 assert out[0]["act"] == "Portland Country Underground", out[0]; ok += 1
 assert h["2026-12-14"]["fb"] == "portland country underground"; ok += 1
-# no band Page -> Facebook skips with a reason, Instagram still picked
+# no band Page -> Facebook still posts (venue Page + picture fallback, Dec 16 2026)
 out, _ = run([show("2026-12-14", "Polaris Hall", "Graham Hunt / 9Million (w/ Amulets)")], {})
-assert out[0]["message"] is None and out[0]["fb_skip"] and out[0]["ig_act"], out[0]; ok += 1
+assert out[0]["message"] and out[0]["venue"] == "Polaris Hall", out[0]; ok += 1
+# a show passing the full rule still wins over a no-band-Page show
+out, _ = run([show("2026-12-14", "Crystal Ballroom", "No Page Band"),
+              show("2026-12-14", "Polaris Hall", "Paged Band")], {"paged band": "pb"})
+assert out[0]["act"] == "Paged Band", out[0]; ok += 1
 # act posted yesterday is not picked again
 out, _ = run([show("2026-12-14", "Crystal Ballroom", "Angine de Poitrine"),
               show("2026-12-14", "Aladdin Theater", "Other Band")],
@@ -45,7 +49,7 @@ assert out[0]["act"] == "Other Band", out[0]; ok += 1
 t.SKIPS_IN_POSTS = False
 d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "og", "tonight"))
 t.build([show("2026-12-14", "Polaris Hall", "No Page Band")], slug, d, today=datetime.date(2026, 12, 14), days=1,
-        fetch=lambda u: b"{}", api_fetch=lambda u: b"{}", cards=None)
+        fetch=lambda u: b"{}", api_fetch=lambda u: b"{}", cards=set())   # no picture -> only real skip left
 pj = json.load(open(os.path.join(d, "og", "tonight", "posts.json")))
 assert all(e.get("message") for e in pj["posts"]) and pj["skipped"], pj; ok += 1
 shutil.rmtree(d)

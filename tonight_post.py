@@ -12,7 +12,7 @@ import os
 import re
 
 SITE = "https://rainorshows.com"
-SKIPS_IN_POSTS = False  # see the end of build()
+SKIPS_IN_POSTS = True  # schema-fb-skip-reason.sql is live (Dec 16 2026 alert used its wording)
 
 # Biggest rooms first. Matched as substrings of the venue name.
 TIERS = [
@@ -446,9 +446,22 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
                 if not fbpages[k]:
                     fbchecked[k] = today.isoformat()
             return bool(fbpages.get(k))   # band has no known official Page
-        s = (pick(shows, day, recent[-14:] + recent_ig[-14:], genres=genres, ok=fb_ok)
-             or pick(shows, day, recent[-14:], genres=genres, ok=fb_ok)
-             or pick(shows, day, recent[-14:], genres=genres, ok=fb_ok, relaxed=True))
+        # Dec 16 2026 (Nick: "the program is not working correctly"): the
+        # band-Page lookup only knows ~1 act in 3, so the strict rule skipped
+        # Facebook three nights in one week. Never miss a day: strict rule
+        # first, then venue Page + our picture, then any show with our picture.
+        def venue_ok(x):
+            return (cards is None or make_slug(x) in cards) and venue_fb(x.get("venue"))
+
+        def pic_ok(x):
+            return cards is None or make_slug(x) in cards
+        s = None
+        for ok in (fb_ok, venue_ok, pic_ok):
+            s = (pick(shows, day, recent[-14:] + recent_ig[-14:], genres=genres, ok=ok)
+                 or pick(shows, day, recent[-14:], genres=genres, ok=ok)
+                 or pick(shows, day, recent[-14:], genres=genres, ok=ok, relaxed=True))
+            if s:
+                break
         if s:
             act = headline(s["title"])
             fb_key = act.split(" w/ ")[0].lower()
@@ -462,7 +475,7 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
             # Instagram still posts -- Dec 14 2026 it was silently skipped too.
             entry = {"date": day, "act": None, "venue": None, "tags": "", "link": None,
                      "message": None, "image": None,
-                     "fb_skip": "no show tonight has a band Facebook Page, a venue Facebook Page and a picture"}
+                     "fb_skip": "no show tonight has a picture we host"}
         # Instagram features a DIFFERENT show than Facebook (Nick, Nov 26
         # 2026): the next-biggest show that night with a poster.
         g = (pick(shows, day, recent_ig[-14:] + recent[-14:], need_image=True, genres=genres)
