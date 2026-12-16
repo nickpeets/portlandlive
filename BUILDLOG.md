@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 32f45dcb — App: sections in the Swipe menu
+
+**2026-12-16** (Nick: "show me in mocks", then "ok that's cool. it should reopen from the start default"). The Swipe pill's menu has a Sections group under Tonight / Tomorrow / This weekend / Everything: Nick's Picks, All Ages, Further Out, Festivals, each with a count (counted with the site's own filtered(), section on, no search). Picking Picks, All Ages or Further Out clicks the site's hidden section toggle, so the deck shows that section, starting on Everything; the date choices still narrow it. A chip beside the pill ("Picks x", "All Ages x", "Further Out x") leaves the section and goes back to the date you were on. Festivals hides the deck and opens the festival list; the Swipe tab now also leaves Festivals and returns to the deck. Moderators get Pin/Unpin and x Drop over the card in Nick's Picks (setPickPin). Nothing is stored: every launch opens on Tonight with no section. Checked in app mode at 390x844 and 375x812 (menu, Further Out + Weekend, leave, Picks, Festivals, back via Swipe tab; no page errors); the site at 390, 820 and 1280 shows no deck and no errors. Pin/Drop not tried signed in.
+
 ### 4b6987d76 — TONIGHT post never skips a day
 
 Dec 16 2026. No Facebook TONIGHT post went up: the Dec 13 rule (band Facebook Page + venue Page + our picture) passed none of 38 shows, because the MusicBrainz/Wikidata band-Page lookup only finds about 1 act in 3 (it skipped Dec 14, 16 and 19). Nick: "the program is not working correctly." The picker now tries the full rule first, then venue Page + our picture, then any show with our picture; it only skips when no show has a picture we host. SKIPS_IN_POSTS is now True, so a skipped night lands in posts.json "posts" with its fb_skip reason (the live fb_tonight_tick() reads that), which also lets Instagram post those nights and stops the alert wrongly blaming the nightly build.
