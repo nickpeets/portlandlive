@@ -1,59 +1,58 @@
-Seattle: build for 2026-12-15
-  The Crocodile (calendar): 82 shows
+Seattle: build for 2026-12-16
+  The Crocodile (calendar): 83 shows
   Kremwerk (Squarespace events): 17 shows
-  Little Red Hen (calendar): 11 shows
-  Town Hall Seattle (Tribe REST): 11 shows
-  Nectar Lounge + Hidden Hall (calendar JSON-LD): 103 shows
-  El Corazon + The Funhouse (calendar): 57 shows
+  Little Red Hen (calendar): 10 shows
+  Town Hall Seattle (Tribe REST): 12 shows
+  Nectar Lounge + Hidden Hall (calendar JSON-LD): 107 shows
+  El Corazon + The Funhouse (calendar): 64 shows
   WARN: Neumos (events): HTTPError: 406 Client Error: Not Acceptable for url: https://www.neumos.com/events (https://www.neumos.com/events)
   Neumos (events): 0 shows
-  Ticketmaster: 0 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
-  Ticketmaster: 502 events -> 67 matched to venue rows, 408 added
-  Not shows: 3 row(s) dropped
+  Ticketmaster: 0 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
+  Ticketmaster: 564 events -> 68 matched to venue rows, 467 added
+  Not shows: 2 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
-      - The Funhouse: KARAOKE
-  Show kinds: {'comedy': 9, 'other': 37}
-  Ticketmaster: 72 resale-only links replaced with the venue's own page
-  Left out: 32 show(s) at excluded rooms
-Wrote 654 Seattle shows across 44 venues ({'ticketmaster': 376, 'venue feed': 278}); 63 rooms in venues.json
-      78  The Neptune Theatre
+  Show kinds: {'comedy': 9, 'other': 32}
+  Ticketmaster: 77 resale-only links replaced with the venue's own page
+  Left out: 34 show(s) at excluded rooms
+Wrote 724 Seattle shows across 48 venues ({'ticketmaster': 433, 'venue feed': 291}); 65 rooms in venues.json
+      85  The Neptune Theatre
       63  The Crocodile
-      55  Hidden Hall
+      57  Hidden Hall
+      50  Chop Suey
       50  Nectar Lounge
-      40  Paramount Theatre
-      37  Chop Suey
-      37  El Corazon
-      24  The Showbox
-      24  The Moore Theatre
-      22  Showbox SoDo
+      44  Paramount Theatre
+      39  El Corazon
+      27  The Showbox
+      27  The Moore Theatre
+      25  Showbox SoDo
+      24  The Funhouse
+      23  Taper Auditorium
+      21  Climate Pledge Arena
       18  Tractor Tavern
-      18  The Funhouse
-      18  Climate Pledge Arena
       17  Kremwerk
-      17  Taper Auditorium
-      14  WaMu Theater
-      14  Bottlerocket Social Hall Seattle
-      11  Little Red Hen
-      11  Town Hall Seattle
-      11  Clock-Out Lounge
-      10  The 5th Avenue Theatre
+      16  WaMu Theater
+      15  Bottlerocket Social Hall Seattle
+      12  Town Hall Seattle
+      12  Clock-Out Lounge
+      12  The 5th Avenue Theatre
+      10  Little Red Hen
        8  Neumos
        7  Dimitriou's Jazz Alley
        7  Pantages Theater
+       7  Benaroya Hall
        6  Union Arts Center
-       6  Benaroya Hall
        6  Admiral Theatre
+       4  Remlinger Farms
        3  Rialto Theater
        3  Emerald City Comedy Club
+       3  T-Mobile Park
        2  The Rabbit Box
        2  Barboza
        2  The Shop
        2  Vashon Center for the Arts
+       2  Lumen Field
+       2  Chateau Ste. Michelle
        1  Hotel Crocodile
        1  Belltown Yacht Club
        1  Cannonball Arts
-       1  Substation
-       1  New Life Church
-       1  Federal Way PAEC
-       1  Temple Theatre
