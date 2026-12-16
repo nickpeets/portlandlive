@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 4b6987d76 — TONIGHT post never skips a day
+
+Dec 16 2026. No Facebook TONIGHT post went up: the Dec 13 rule (band Facebook Page + venue Page + our picture) passed none of 38 shows, because the MusicBrainz/Wikidata band-Page lookup only finds about 1 act in 3 (it skipped Dec 14, 16 and 19). Nick: "the program is not working correctly." The picker now tries the full rule first, then venue Page + our picture, then any show with our picture; it only skips when no show has a picture we host. SKIPS_IN_POSTS is now True, so a skipped night lands in posts.json "posts" with its fb_skip reason (the live fb_tonight_tick() reads that), which also lets Instagram post those nights and stops the alert wrongly blaming the nightly build.
+
 ### da6ef8dbd — Fresh Goodfoot and Strum web-reader snapshots
 
 **2026-12-16** (daily auto-repair, Wednesday). Health: no zero/expired/short/stale items. The Goodfoot and Strum PDX snapshots (Dec 13) reached their 3-day limit with Cloudflare still walling the runner. thegoodfoot.com/music/ answered the web reader: the same 41 listings Dec 16 - Feb 4 as Dec 13 (nothing new, none gone; trivia still skipped by the parser). strumpdx.com/shows unchanged (Dec 18 Blast-O-Matics, Jan 2 THMPR, Jan 30 Kelly Jones, Apr 10 Luke Winslow-King). Past nights dropped, stamps moved to Dec 16, good through Dec 19. Left alone: HiFi Wine Bar and Norse Hall dark 11 days (may_be_empty; JazzOregon lists nothing upcoming at Norse Hall, Bandsintown nothing dated for HiFi; the venues' own pages needed a permission nobody was there to give); Showdown Saloon page 2 hit one 504 but still read 32 rows (self-heals). Not Monday: no spot audit (next: venues 11-15 after Aurora Vineyards).
