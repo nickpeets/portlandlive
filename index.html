@@ -33,6 +33,7 @@
      under the notch. -->
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#3f6555">
+<meta name="apple-itunes-app" content="app-id=6846834797">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <meta name="apple-mobile-web-app-title" content="ROS">
@@ -699,6 +700,21 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 .a2hs-steps li{margin-bottom:7px}
 .a2hs-steps b{font-weight:600}
 .a2hs-close{width:100%;border:0;border-radius:8px;background:var(--rust);color:var(--cream);font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:12px;cursor:pointer}
+/* "We're an app" popup (Dec 17 2026): shown once per visitor, never inside the app */
+.app-ov{position:fixed;inset:0;background:rgba(36,26,18,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:75}
+.app-ov.on{display:flex}
+.app-card{position:relative;background:var(--cream);color:var(--ink);width:100%;max-width:360px;border-radius:16px;padding:26px 22px 18px;text-align:center;font-family:'Bitter',Georgia,serif;box-shadow:0 18px 44px rgba(0,0,0,.35);border-top:4px solid #1a5fb4}
+.app-x{position:absolute;top:8px;right:10px;border:0;background:none;cursor:pointer;font-size:24px;line-height:1;color:rgba(74,53,38,.5)}
+.app-icon{width:72px;height:72px;margin:0 auto 12px;border-radius:17px;background:#f3ead7;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.18);overflow:hidden;position:relative}
+.app-icon::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--forest)}
+.app-icon svg{width:34px;height:42px;position:relative;z-index:1;margin-bottom:8px}
+.app-kicker{font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1a5fb4;margin-bottom:4px}
+.app-card h3{font-family:'Alfa Slab One',serif;font-weight:400;font-size:21px;line-height:1.15;margin:0 0 8px}
+.app-card p{font-size:14px;line-height:1.45;margin:0 0 16px;color:rgba(74,53,38,.85)}
+.app-go{display:block;text-decoration:none;border-radius:10px;background:#111;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.03em;padding:12px;margin-bottom:8px}
+.app-go:hover{background:#1a5fb4}
+.app-note{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:rgba(74,53,38,.55);margin-bottom:6px}
+.app-later{border:0;background:none;cursor:pointer;font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:rgba(74,53,38,.6);padding:8px}
 /* The feed is scraped, so it will be wrong sometimes. Saying so plainly and
    giving people a way to report it is the honest version. Stopgap until the
    Submission API lands -- swap the mailto for the form then. */
@@ -1560,6 +1576,19 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   </div>
 </div>
 
+<div class="app-ov" id="appOv" role="dialog" aria-modal="true" aria-labelledby="appOvTitle">
+  <div class="app-card">
+    <button type="button" class="app-x" id="appOvX" aria-label="Close">&#215;</button>
+    <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#1a5fb4"/></svg></div>
+    <div class="app-kicker">New &middot; free</div>
+    <h3 id="appOvTitle">Rain Or Shows is now an iPhone app</h3>
+    <p>Swipe through tonight&rsquo;s shows, follow bands and friends, message people, and get alerts right on your phone.</p>
+    <a class="app-go" id="appOvGo" href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">Download on the App Store</a>
+    <div class="app-note">Android coming soon</div>
+    <button type="button" class="app-later" id="appOvLater">Maybe later</button>
+  </div>
+</div>
+
 <footer class="foot-bar">
   <div class="brand">
     <span class="foot-mark" aria-hidden="true"></span>
@@ -1569,7 +1598,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   <div style="margin-top:8px;opacity:.7">Always confirm dates &amp; times with the venue before heading out.</div>
   <div class="foot-correct">Know a show we&rsquo;re missing? <a href="#/submit">Send it in</a>. Got a correction? <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know</a>.</div>
   <div class="foot-links">Portland shows: <a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">All venues</a></div>
-  <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
+  <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone app</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
   <div class="foot-links" style="opacity:.7">&copy; 2026 Scholls Development LLC</div>
 </footer>
 <!-- GoatCounter: visit counts, no cookies, no identification. The code is
@@ -11467,6 +11496,21 @@ $('#browseSelect').addEventListener('change', e => {
   // screen is a phone concept and the menu entry just reads as noise there.
   // Same 699px breakpoint the banner uses, so the two never disagree.
   var isSmall = window.matchMedia && window.matchMedia('(max-width: 699px)').matches;
+  // iPhone/iPad: there is a real app now (Dec 17 2026), so the menu entry
+  // sends people to the App Store and the add-to-home-screen bar stays off
+  // (the app popup and Safari's own app banner cover it).
+  if(isIOS){
+    if(isSmall){
+      btn.textContent = 'Get the iPhone app';
+      btn.hidden = false;
+      if(divider) divider.hidden = false;
+      btn.addEventListener('click', function(){
+        var ql = document.getElementById('quickMenuList'); if(ql) ql.hidden = true;
+        window.open('https://apps.apple.com/app/rain-or-shows/id6846834797', '_blank');
+      });
+    }
+    return;
+  }
   if(isSmall){
     btn.hidden = false;
     if(divider) divider.hidden = false;
@@ -11536,6 +11580,54 @@ $('#browseSelect').addEventListener('change', e => {
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && ov.classList.contains('on')) close();
   });
+})();
+
+// ===== "WE'RE AN APP" POPUP =====
+// Dec 17 2026: the iPhone app is live. Tell every website visitor once
+// (iPhone, iPad, desktop); never inside the app itself, never on Android
+// (no public Play listing yet), and never on top of another open dialog.
+(function(){
+  var ov = document.getElementById('appOv');
+  if(!ov) return;
+  var KEY = 'ros:appPromoSeen';
+  function inApp(){
+    return document.documentElement.classList.contains('ros-app')
+      || !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+  }
+  var ua = navigator.userAgent || '';
+  if(/Android/i.test(ua)) return;
+  try { if(localStorage.getItem(KEY) === '1') return; } catch(e){ return; }
+  if(/[?&]noapp=1(&|$)/.test(location.search)) return;
+  function busy(){
+    return !!document.querySelector('.a2hs-ov.on, .ov.on, .auth-overlay.open, .wi-overlay.open, .ghost-pop, [aria-modal="true"].on, [aria-modal="true"].open');
+  }
+  function close(){
+    ov.classList.remove('on');
+    document.removeEventListener('keydown', onKey);
+  }
+  function onKey(e){ if(e.key === 'Escape') close(); }
+  var tries = 0;
+  function show(){
+    if(inApp()) return;
+    if(/^#\/review\//.test(location.hash)) return;
+    if(busy()){ if(++tries < 6) setTimeout(show, 5000); return; }
+    try { localStorage.setItem(KEY, '1'); } catch(e){}
+    ov.classList.add('on');
+    document.addEventListener('keydown', onKey);
+    if(typeof window.goatcounter === 'object' && window.goatcounter.count){
+      try { window.goatcounter.count({ path: 'app-popup-shown', title: 'App popup shown', event: true }); } catch(e){}
+    }
+  }
+  document.getElementById('appOvX').addEventListener('click', close);
+  document.getElementById('appOvLater').addEventListener('click', close);
+  document.getElementById('appOvGo').addEventListener('click', function(){
+    if(typeof window.goatcounter === 'object' && window.goatcounter.count){
+      try { window.goatcounter.count({ path: 'app-popup-click', title: 'App popup click', event: true }); } catch(e){}
+    }
+    setTimeout(close, 300);
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  setTimeout(show, 4000);
 })();
 
 // Corrections link: build the mailto at click time so the subject says what
