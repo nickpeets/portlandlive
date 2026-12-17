@@ -2436,7 +2436,8 @@ def festival_summaries(shows):
         lineup = f.get("lineup") or []
         out.append({k: f.get(k, "") for k in ("slug", "name", "edition", "start", "end", "neighborhood", "url", "imageUrl", "blurb", "free")}
                    | {"sets": len(lineup), "venues": len({l.get("venue") for l in lineup if l.get("venue")}),
-                      "upcoming": sum(1 for r in shows if r.get("festival") == f["slug"])})
+                      "upcoming": sum(1 for r in shows if r.get("festival") == f["slug"]),
+                      "acts": len(f.get("bill") or [])})
     return out
 
 

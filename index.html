@@ -3619,7 +3619,8 @@ function festCard(f, past){
   c.className = 'fest-card' + (past ? ' past' : '');
   c.href = '#/festival/' + encodeURIComponent(f.slug);
   const where = [f.neighborhood, f.venues ? `${f.venues} room${f.venues===1?'':'s'}` : '', f.sets ? `${f.sets} sets` : ''].filter(Boolean).join(' \u00b7 ');
-  c.innerHTML = (f.imageUrl ? `<div class="fest-media"><img src="${esc(f.imageUrl)}" alt="" loading="lazy"></div>` : '')
+  c.innerHTML = (f.imageUrl ? `<div class="fest-media"><img src="${esc(f.imageUrl)}" alt="" loading="lazy"></div>`
+      : `<div class="fest-media fest-noimg"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#8fb4e0"/></svg><span class="fn-name">${esc(f.name)}</span>${(f.sets || f.acts) ? '' : '<span class="fn-tba">Lineup coming soon</span>'}</div>`)
     + `<div class="fest-body">`
     +   `<div class="fest-when">${esc(festDates(f))}${f.free ? ' <span class="chip chip-age">Free</span>' : ''}</div>`
     +   `<div class="fest-name">${esc(f.name)}${f.edition ? ` <span class="fest-ed">${esc(f.edition)}</span>` : ''}</div>`
@@ -4058,7 +4059,8 @@ async function renderFestivalRoute(slug){
   $('#resultCount').textContent = f.name;
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const head = document.createElement('div'); head.className = 'fest-head';
-  head.innerHTML = (f.imageUrl ? `<div class="fest-hero"><img src="${esc(f.imageUrl)}" alt=""></div>` : '')
+  head.innerHTML = (f.imageUrl ? `<div class="fest-hero"><img src="${esc(f.imageUrl)}" alt=""></div>`
+      : `<div class="fest-hero fest-media fest-noimg" style="aspect-ratio:16/7"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#8fb4e0"/></svg><span class="fn-name">${esc(f.name)}</span>${((f.lineup||[]).length || (f.bill||[]).length) ? '' : '<span class="fn-tba">Lineup coming soon</span>'}</div>`)
     + `<h2 class="venue-name">${esc(f.name)}${f.edition ? ` <span class="fest-ed">${esc(f.edition)}</span>` : ''}</h2>`
     + `<div class="venue-info">${esc(festDates(f))}${f.neighborhood ? ' \u00b7 ' + esc(f.neighborhood) : ''}${f.free ? ' <span class="chip chip-age">Free</span>' : ''}</div>`
     + (f.blurb ? `<p class="fest-blurb">${esc(f.blurb)}</p>` : '')
@@ -12917,6 +12919,11 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .fest-card.past{opacity:.78}
 .fest-media{aspect-ratio:16/9;overflow:hidden;background:#d9d0bb}
 .fest-media img{width:100%;height:100%;object-fit:cover;display:block}
+/* Dec 17 2026: a festival with no poster yet gets a drawn panel, not a blank box */
+.fest-media.fest-noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,#3f6555,#2c4a3e);color:#f3ead7;text-align:center;padding:14px}
+.fest-noimg svg{width:26px;height:33px}
+.fest-noimg .fn-name{font-family:'Alfa Slab One',serif;font-size:22px;line-height:1.1;max-width:90%}
+.fest-noimg .fn-tba{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .fest-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
 .fest-when{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
 .fest-name{font-family:'Bitter',Georgia,serif;font-weight:700;font-size:19px;line-height:1.15}
@@ -14075,6 +14082,13 @@ html.ros-app .results-wrap{background:#f3ead7;padding:0 0 28px;min-height:0}
 html.ros-app .results-inner{max-width:none;padding:0 16px}
 html.ros-app .dayhead{color:#4a3526;text-shadow:none;border-bottom-color:#ddd0b2;font-size:17px}
 html.ros-app .dayhead .count{color:#6b5444}
+/* Dec 17 2026: festival pages in the app sit on cream, so their cream-on-green text vanished */
+html.ros-app .fest-blurb,html.ros-app .fest-artist,html.ros-app .fest-venue{color:#4a3526}
+html.ros-app .fest-bill-head,html.ros-app .fest-time{color:#6b5444;opacity:1}
+html.ros-app .fest-act{background:#e9dfc8;color:#4a3526}
+html.ros-app .fest-set{background:#efe6d2}
+html.ros-app .fest-head .venue-dir{color:#b5532a}
+html.ros-app .fest-head .venue-name{color:#4a3526}
 html.ros-app .empty{color:#4a3526}
 html.ros-app .empty h2{color:#4a3526}
 html.ros-app .empty a{color:#b5562b}
