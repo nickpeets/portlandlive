@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Seattle preview (Dec 16 2026, Nick: "populate rainorshows.com/seattle, only available to those who
+     have that url"). Unlisted: nothing on the site links here, it is kept out of search engines and the
+     sitemap, and it reads seattle/shows.json, which the nightly Seattle workflow writes. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Rain Or Shows · Seattle (preview)</title>
+<meta name="theme-color" content="#3f6555">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@400;500;600;700&family=Bitter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a3526;--soft:#6b5444;--rust:#b5562b;--green:#3f6555;--deep:#2f4a3e;--cream:#f3ead7;--card:#fbf6ea;--line:#d9cdb4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Bitter',Georgia,serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+a{color:var(--rust)}
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.mast{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.mast img{width:30px;height:30px;border-radius:50%;background:#fff;padding:3px}
+.mast .wm{font-family:'Bitter',serif;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.mast .city{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--rust);border-radius:12px;padding:3px 10px}
+.mast .tag{margin-left:auto;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.controls{max-width:980px;margin:0 auto;padding:14px 16px 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{height:38px;padding:0 14px;border-radius:19px;border:1.5px solid #c9b994;background:var(--card);color:var(--ink);font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.pill.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.search{flex:1 1 220px;min-width:0;height:40px;border-radius:20px;border:1.5px solid #c9b994;background:#fff;padding:0 16px;font:16px 'Bitter',Georgia,serif;color:var(--ink)}
+.count{max-width:980px;margin:0 auto;padding:4px 16px 0;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+main{max-width:980px;margin:0 auto;padding:0 16px 60px}
+.day{font-family:'Alfa Slab One',serif;font-size:22px;color:var(--deep);margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
+.day span{font-family:'Oswald',sans-serif;font-size:13px;color:var(--soft);letter-spacing:.05em}
+.row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.row .pic{width:88px;height:110px;border-radius:8px;background:#d9cdb4 center/cover no-repeat}
+.row .t{font-family:'Oswald',sans-serif;font-weight:600;font-size:18px;line-height:1.2;color:var(--ink)}
+.row .v{font-size:15px;margin-top:3px}
+.row .v button{all:unset;cursor:pointer;color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.row .w{font-size:14px;margin-top:2px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.chip{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:10px;border:1px solid #c9b994;color:var(--soft)}
+.tix{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;background:var(--green);color:#fff;border-radius:14px;padding:5px 12px}
+.venues{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:16px}
+.venue{all:unset;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.venue b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:17px}
+.venue span{font-size:14px;color:var(--soft)}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+footer{max-width:980px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--soft)}
+@media (max-width:420px){.row{grid-template-columns:72px minmax(0,1fr)}.row .pic{width:72px;height:92px}.mast .tag{display:none}}
+</style>
+</head>
+<body>
+<header><div class="mast"><img src="/logo_mark.svg" alt=""><span class="wm">Rain Or Shows</span><span class="city">Seattle</span><span class="tag">Preview</span></div></header>
+<div class="controls" role="toolbar" aria-label="Sections">
+  <button type="button" class="pill on" data-sec="tonight">Tonight</button>
+  <button type="button" class="pill" data-sec="week">This week</button>
+  <button type="button" class="pill" data-sec="all">Everything</button>
+  <button type="button" class="pill" data-sec="comedy">Comedy</button>
+  <button type="button" class="pill" data-sec="venues">Venues</button>
+  <input class="search" id="q" type="search" placeholder="Search bands, venues…" aria-label="Search Seattle shows" autocomplete="off">
+</div>
+<div class="count" id="count"></div>
+<main id="out"><div class="empty">Loading Seattle shows…</div></main>
+<footer id="foot"></footer>
+<script>
+(function(){
+  var SHOWS = [], GEN = '', sec = 'tonight', venue = null, q = '';
+  var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function today(){ return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  function addDays(iso, n){ var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10); }
+  function dayLabel(iso){
+    var t = today(); if(iso === t) return 'Tonight'; if(iso === addDays(t, 1)) return 'Tomorrow';
+    var p = iso.split('-'), d = new Date(iso + 'T12:00:00Z');
+    return DOW[d.getUTCDay()] + ', ' + MON[+p[1] - 1] + ' ' + (+p[2]);
+  }
+  function mins(t){ var m = /(\d+):(\d+)\s*([AP])M/i.exec(t || ''); if(!m) return 9999; var h = (+m[1]) % 12 + (/p/i.test(m[3]) ? 12 : 0); return h * 60 + (+m[2]); }
+  function isComedy(s){ return s.contentType === 'comedy'; }
+  function safeUrl(u){ return /^https?:\/\//i.test(u || '') ? u : ''; }
+  function list(){
+    var t = today(), wk = addDays(t, 6), needle = q.trim().toLowerCase();
+    return SHOWS.filter(function(s){
+      if((s.date || '') < t) return false;
+      if(s.contentType === 'other') return false;
+      if(needle) return ((s.title || '') + ' ' + (s.venue || '') + ' ' + (s.neighborhood || '')).toLowerCase().indexOf(needle) >= 0;
+      if(venue) return s.venue === venue;
+      if(sec === 'comedy') return isComedy(s);
+      if(isComedy(s)) return false;
+      if(sec === 'tonight') return s.date === t;
+      if(sec === 'week') return s.date <= wk;
+      return true;
+    }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : mins(a.time) - mins(b.time); });
+  }
+  function rowHtml(s){
+    var img = safeUrl(s.imageUrl), tix = safeUrl(s.ticketUrl) || safeUrl(s.venueUrl);
+    var chips = (s.age ? '<span class="chip">' + esc(s.age === 'all-ages' ? 'All ages' : s.age) + '</span>' : '')
+      + (s.price ? '<span class="chip">' + esc(s.price) + '</span>' : '')
+      + (s.soldOut ? '<span class="chip">Sold out</span>' : '')
+      + (tix ? '<a class="tix" href="' + esc(tix) + '" target="_blank" rel="noopener">' + (s.soldOut ? 'Info' : 'Tickets') + ' ↗</a>' : '');
+    return '<article class="row"><div class="pic"' + (img ? ' style="background-image:url(&quot;' + esc(img) + '&quot;)"' : '') + '></div><div>'
+      + '<div class="t">' + esc(s.title) + '</div>'
+      + '<div class="v"><button type="button" data-venue="' + esc(s.venue) + '">' + esc(s.venue) + '</button>' + (s.neighborhood ? ' · ' + esc(s.neighborhood) : '') + '</div>'
+      + '<div class="w">' + esc(dayLabel(s.date)) + (s.time ? ' · ' + esc(s.time) : '') + '</div>'
+      + '<div class="chips">' + chips + '</div></div></article>';
+  }
+  function draw(){
+    var out = document.getElementById('out'), cnt = document.getElementById('count');
+    document.querySelectorAll('.pill').forEach(function(b){ b.classList.toggle('on', !q && !venue && b.getAttribute('data-sec') === sec); });
+    if(sec === 'venues' && !venue && !q){
+      var by = {};
+      SHOWS.forEach(function(s){ if((s.date || '') >= today() && s.contentType !== 'other'){ var v = by[s.venue] || (by[s.venue] = { n: 0, hood: s.neighborhood || '' }); v.n++; } });
+      var names = Object.keys(by).sort(function(a, b){ return by[b].n - by[a].n || a.localeCompare(b); });
+      cnt.textContent = names.length + ' venues';
+      out.innerHTML = '<div class="venues">' + names.map(function(n){
+        return '<button type="button" class="venue" data-venue="' + esc(n) + '"><b>' + esc(n) + '</b><span>' + esc(by[n].hood) + (by[n].hood ? ' · ' : '') + by[n].n + ' show' + (by[n].n === 1 ? '' : 's') + '</span></button>';
+      }).join('') + '</div>';
+      return;
+    }
+    var L = list(), html = '', last = '';
+    cnt.innerHTML = (venue ? esc(venue) + ' · <button type="button" class="pill" id="clearVenue" style="height:28px;font-size:12px">All venues</button> · ' : '') + L.length + ' show' + (L.length === 1 ? '' : 's');
+    if(!L.length){ out.innerHTML = '<div class="empty">' + (q ? 'No Seattle shows match that.' : sec === 'tonight' ? 'Nothing listed for tonight yet.' : 'Nothing here yet.') + '</div>'; return; }
+    L.slice(0, 400).forEach(function(s){
+      if(s.date !== last){ last = s.date; html += '<h2 class="day">' + esc(dayLabel(s.date)) + (dayLabel(s.date) === 'Tonight' || dayLabel(s.date) === 'Tomorrow' ? ' <span>' + esc(s.date.slice(5).replace('-', '/')) + '</span>' : '') + '</h2>'; }
+      html += rowHtml(s);
+    });
+    if(L.length > 400) html += '<div class="empty">Showing the first 400. Search to narrow it down.</div>';
+    out.innerHTML = html;
+  }
+  document.querySelector('.controls').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-sec]'); if(!b) return;
+    sec = b.getAttribute('data-sec'); venue = null; q = ''; document.getElementById('q').value = '';
+    draw(); window.scrollTo(0, 0);
+  });
+  document.body.addEventListener('click', function(ev){
+    var v = ev.target.closest('[data-venue]');
+    if(v){ venue = v.getAttribute('data-venue'); q = ''; document.getElementById('q').value = ''; draw(); window.scrollTo(0, 0); return; }
+    if(ev.target.closest('#clearVenue')){ venue = null; sec = 'venues'; draw(); }
+  });
+  document.getElementById('q').addEventListener('input', function(){ q = this.value; venue = null; draw(); });
+  fetch('/seattle/shows.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      SHOWS = (d && d.shows) || []; GEN = (d && d.generated) || '';
+      var g = GEN ? new Date(GEN) : null;
+      document.getElementById('foot').textContent = 'Seattle preview, not public yet. Listings from Ticketmaster and the venues’ own calendars' + (g ? ', updated ' + g.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '') + '.';
+      draw();
+    })
+    .catch(function(){ document.getElementById('out').innerHTML = '<div class="empty">Couldn’t load the Seattle listings. Try again in a minute.</div>'; });
+})();
+</script>
+</body>
+</html>
