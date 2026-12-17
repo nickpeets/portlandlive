@@ -13369,6 +13369,12 @@ function ugcErrText(err){
 .bd-reply .bub b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:#2f4a3e;margin-bottom:2px;white-space:normal}
 .bd-reply .bub b i{font-style:normal;font-size:12.5px;color:#7c6a55;margin-left:6px;text-transform:none;letter-spacing:0;font-weight:400;font-family:'Bitter',serif}
 .bd-reply .bub .rp-btn,.bd-reply .bub .bd-rdel{margin-left:6px;vertical-align:middle;border:0;background:none;color:#7c6a55;font-size:12px;cursor:pointer;padding:0}
+.bd-rcol{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.bd-rheart{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 6px 0 10px;min-height:28px;font-family:'Oswald',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;color:#7c6a55;cursor:pointer}
+.bd-rheart i{font-style:normal;font-size:15px;line-height:1;color:var(--rust)}
+.bd-rheart.on{color:var(--rust)}
+.bd-rheart b{font-weight:600;color:#5a4636;margin-left:2px}
+.bd-rheart:disabled{opacity:.5}
 .bd-compose{display:flex;gap:10px;align-items:flex-end;padding:10px 0 12px}
 .bd-compose textarea{flex:1;min-height:44px;max-height:140px;border-radius:22px;border:1.5px solid #c9b994;background:#fff;padding:11px 16px;font-family:'Bitter',Georgia,serif;font-size:16px;color:#3a2a1e;resize:none;box-sizing:border-box}
 .bd-compose > button{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;background:var(--rust);color:#fff;font-size:20px;cursor:pointer}
@@ -13437,6 +13443,21 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     ids.forEach(function(id){ MEN[id] = new Set(); });
     ((r && !r.error && r.data) || []).forEach(function(m){ (MEN[m.src_id] = MEN[m.src_id] || new Set()).add(String(m.handle || '').toLowerCase()); });
   }
+  // Hearts on comments (Dec 17 2026, Nick): counts public, who hearted never listed (schema-board-reply-hearts.sql).
+  var RH = {};
+  async function loadReplyHearts(ids){
+    var c = sb(); ids = ids.filter(function(id){ return id && !/^new/.test(id); });
+    if(!c || !ids.length) return;
+    var r = await safe(c.rpc('board_reply_hearts_for', { p_ids: ids }));
+    if(r.error) return;
+    ids.forEach(function(id){ RH[id] = { n: 0, on: false }; });
+    (r.data || []).forEach(function(h){ RH[h.reply_id] = { n: h.hearts | 0, on: !!h.i_hearted }; });
+  }
+  function rHeart(id){
+    if(!id || /^new/.test(id)) return '';
+    var h = RH[id] || { n: 0, on: false };
+    return '<button type="button" class="bd-rheart' + (h.on ? ' on' : '') + '" data-bd-rheart="' + esc(id) + '" aria-pressed="' + h.on + '" title="' + (h.on ? 'Unlike' : 'Like') + '"><i aria-hidden="true">' + (h.on ? '\u2665' : '\u2661') + '</i>Like' + (h.n ? '<b>' + h.n + '</b>' : '') + '</button>';
+  }
   function bodyHtml(id, body){ var e = esc(body || ''); return typeof cmtLinkify === 'function' ? cmtLinkify(e, MEN[id]) : e; }
   function seed(r){ if(r.author_id) AV_CACHE[r.author_id] = { id: r.author_id, display_name: r.display_name, avatar_url: r.avatar_url }; }
   // Built like Music Friends! on Facebook (Dec 15 2026, Nick: "make sure the community board behaves like
@@ -13459,9 +13480,9 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
   function cmtHtml(x){
     seed(x);
     return '<div class="bd-reply" data-bd-reply="' + esc(x.id) + '">' + avImg(x.author_id, x.display_name)
-      + '<div class="bub"><b>' + esc(x.display_name || x.handle || 'Someone') + '<i>' + esc(ago(x.created_at)) + '</i>'
+      + '<div class="bd-rcol"><div class="bub"><b>' + esc(x.display_name || x.handle || 'Someone') + '<i>' + esc(ago(x.created_at)) + '</i>'
       + (x.mine ? '<button type="button" class="bd-rdel" data-bd-rdel="' + esc(x.id) + '">Delete</button>' : (typeof rpButton === 'function' ? rpButton('board_reply', x.id, false, !!state._signedIn) : ''))
-      + '</b>' + bodyHtml(x.id, x.body) + '</div></div>';
+      + '</b>' + bodyHtml(x.id, x.body) + '</div>' + rHeart(x.id) + '</div></div>';
   }
   // The last two comments under each post in the list (first 12 posts with comments), like Facebook.
   async function loadInlineComments(rows){
@@ -13471,7 +13492,8 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       var r = await safe(c.rpc('board_thread', { p_post: p.id }));
       if(r.error || !r.data) return;
       var reps = (r.data.replies || []).slice(-2);
-      await loadMentions(reps.map(function(x){ return x.id; }));
+      var rids = reps.map(function(x){ return x.id; });
+      await Promise.all([loadMentions(rids), loadReplyHearts(rids)]);
       var box = document.querySelector('.bd-card[data-bd-post="' + p.id + '"] .bd-cmts');
       if(!box) return;
       var more = (r.data.replies || []).length - reps.length;
@@ -13567,16 +13589,11 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     if(r.error || !r.data || !r.data.post){ box.innerHTML = '<a class="bd-back" href="#/board">‹ Board</a><div class="bd-empty"><b>Post not found</b>It may have been deleted.</div>'; return; }
     var p = r.data.post, reps = r.data.replies || [];
     reps.forEach(seed);
-    await loadMentions([p.id].concat(reps.map(function(x){ return x.id; })));
+    await Promise.all([loadMentions([p.id].concat(reps.map(function(x){ return x.id; }))), loadReplyHearts(reps.map(function(x){ return x.id; }))]);
     if(parseRoute().type !== 'boardpost' || parseRoute().id !== id) return;
     box.innerHTML = '<a class="bd-back" href="#/board">‹ Board</a>' + card(p, true)
       + '<div class="bd-k">Comments · ' + reps.length + '</div>'
-      + '<div class="bd-replies">' + (reps.length ? reps.map(function(x){
-          return '<div class="bd-reply" data-bd-reply="' + esc(x.id) + '">' + avImg(x.author_id, x.display_name)
-            + '<div class="bub"><b>' + esc(x.display_name || x.handle || 'Someone') + '<i>' + esc(ago(x.created_at)) + '</i>'
-            + (x.mine ? '<button type="button" class="bd-rdel" data-bd-rdel="' + esc(x.id) + '">Delete</button>' : (typeof rpButton === 'function' ? rpButton('board_reply', x.id, false, !!state._signedIn) : ''))
-            + '</b>' + bodyHtml(x.id, x.body) + '</div></div>';
-        }).join('') : '<div class="bd-empty" style="padding:10px 0">No comments yet. Be the first.</div>') + '</div>'
+      + '<div class="bd-replies">' + (reps.length ? reps.map(cmtHtml).join('') : '<div class="bd-empty" style="padding:10px 0">No comments yet. Be the first.</div>') + '</div>'
       + '<form class="bd-compose"><textarea rows="1" maxlength="1000" placeholder="' + (state._signedIn ? 'Write a comment…' : 'Sign in to comment') + '"></textarea><button type="submit" aria-label="Send">→</button></form>'
       + '<div class="bd-msg" role="status"></div>';
     var form = box.querySelector('.bd-compose'), ta = form.querySelector('textarea'), msg = box.querySelector('.bd-msg');
@@ -13694,6 +13711,19 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     if(t.closest('[data-bd-older]')){ renderBoard(true); return; }
     var sh = t.closest('.bd-card [data-bd-show]'); if(sh){ e.preventDefault(); e.stopPropagation(); location.hash = '#/show/' + encodeURIComponent(sh.getAttribute('data-bd-show')); return; }
     var c = sb();
+    var rh = t.closest('[data-bd-rheart]');
+    if(rh){
+      e.preventDefault(); e.stopPropagation();
+      if(!needIn('heart a comment') || !c) return;
+      var rid = rh.getAttribute('data-bd-rheart');
+      rh.disabled = true;
+      var y = await safe(c.rpc('board_reply_heart', { p_reply: rid }));
+      rh.disabled = false;
+      if(y.error || !y.data){ if(typeof flashStub === 'function') flashStub(/blocked/.test(String((y.error && (y.error.message || y.error)) || '')) ? 'You can’t heart this comment.' : 'Couldn’t save that. Try again.'); return; }
+      RH[rid] = { n: y.data.hearts | 0, on: !!y.data.on };
+      rh.outerHTML = rHeart(rid);
+      return;
+    }
     var h = t.closest('[data-bd-heart]');
     if(h){
       e.stopPropagation();
