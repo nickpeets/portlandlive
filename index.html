@@ -14027,7 +14027,7 @@ html.ros-app .sw-ov{bottom:var(--tabbar)}
 html.ros-app .sw-x{display:none}
 /* In the app, sign-in is email only: Google blocks its sign-in inside app web views, and an
    Apple/Google redirect would leave the app (Tomatoes does the same). */
-html.ros-app #authOAuth{display:none !important}
+html.ros-app:not(.ros-native-login) #authOAuth{display:none !important}
 html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tabbar);padding-bottom:var(--tabpad);box-sizing:border-box;background:#fbf6ea;border-top:1px solid #ddd0b2;justify-content:space-around;align-items:center}
 #appTabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;min-height:52px;justify-content:center;border:0;background:transparent;cursor:pointer;color:#7c6a55;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0}
 #appTabs button.on{color:#b5562b;font-weight:600}

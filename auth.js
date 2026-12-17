@@ -838,17 +838,82 @@
   // buttons. If the lookup fails, the sheet is just email, as before.
   const OAUTH_BACK = "ros_oauth_back";
   const oauthBtns = Array.prototype.slice.call(document.querySelectorAll("[data-oauth]"));
+  // Dec 17 2026: the iPhone and Android apps sign in with the phone's own Apple /
+  // Google sheet (the SocialLogin plugin) and hand the ID token to Supabase
+  // (signInWithIdToken) -- same as Tomatoes. Google refuses sign-in inside an
+  // app's web view, so the app never uses the redirect flow. On the website
+  // the redirect flow needs each provider's web secret in Supabase; until
+  // that is saved, WEB_OAUTH keeps the website's buttons off.
+  const WEB_OAUTH = { google: false, apple: false };
+  const NATIVE = (function () {
+    try {
+      const C = window.Capacitor;
+      if (!C || typeof C.isNativePlatform !== "function" || !C.isNativePlatform()) return null;
+      const P = C.Plugins && C.Plugins.SocialLogin;
+      if (!P) return null;   // an older app build without the plugin: email only
+      const os = typeof C.getPlatform === "function" ? C.getPlatform() : "";
+      return { P, os };
+    } catch (_) { return null; }
+  })();
+  const GOOGLE_WEB_CLIENT = "797704437771-an02bvn183nb6kpk8e7r7lmc7e82dp78.apps.googleusercontent.com";
+  const GOOGLE_IOS_CLIENT = "797704437771-b0270vut91i1j0vvn3a96lpee4ebbcdu.apps.googleusercontent.com";
+  function allowed(provider) {
+    if (NATIVE) return provider === "google" || (provider === "apple" && NATIVE.os === "ios");
+    return !!WEB_OAUTH[provider];
+  }
+  if (NATIVE) document.documentElement.classList.add("ros-native-login");
   fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_ANON_KEY } })
     .then((r) => (r.ok ? r.json() : null))
     .then((s) => {
       const ext = (s && s.external) || {};
-      oauthBtns.forEach((b) => { b.hidden = !ext[b.getAttribute("data-oauth")]; });
+      oauthBtns.forEach((b) => { const p = b.getAttribute("data-oauth"); b.hidden = !(ext[p] && allowed(p)); });
       oauthOn = oauthBtns.some((b) => !b.hidden);
       const box = document.getElementById("authOAuth");
       if (box) box.hidden = !oauthOn || mode === "reset" || mode === "newpass";
     })
     .catch(() => {});
+  let nativeReady = null;
+  function nativeInit() {
+    if (!nativeReady) {
+      const cfg = { google: { webClientId: GOOGLE_WEB_CLIENT, iOSClientId: GOOGLE_IOS_CLIENT, iOSServerClientId: GOOGLE_WEB_CLIENT, mode: "online" } };
+      if (NATIVE.os === "ios") cfg.apple = { clientId: "com.rainorshows.app" };
+      nativeReady = NATIVE.P.initialize(cfg).catch((e) => { nativeReady = null; throw e; });
+    }
+    return nativeReady;
+  }
+  function nonceRaw() { const a = new Uint8Array(24); crypto.getRandomValues(a); return Array.from(a, (x) => x.toString(16).padStart(2, "0")).join(""); }
+  async function sha256(t) { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(d), (x) => x.toString(16).padStart(2, "0")).join(""); }
+  async function nativeSignIn(provider) {
+    const name = provider === "apple" ? "Apple" : "Google";
+    oauthBtns.forEach((x) => { x.disabled = true; });
+    setMsg("Opening " + name + "\u2026");
+    try {
+      await nativeInit();
+      const raw = nonceRaw(), hashed = await sha256(raw);
+      const r = await NATIVE.P.login({ provider, options: provider === "apple" ? { scopes: ["name", "email"], nonce: hashed } : { nonce: hashed } });
+      const res = (r && r.result) || {};
+      if (!res.idToken) { setMsg(name + " sign-in didn\u2019t come back. Try again, or use email.", true); return; }
+      const { error } = await sb.auth.signInWithIdToken({ provider, token: res.idToken, nonce: raw });
+      if (error) { console.warn("[auth] " + provider + " id token:", error.message); setMsg(name + " sign-in didn\u2019t take. Try again, or use email.", true); return; }
+      if (provider === "apple") {
+        try { const pr = res.profile || {}; const full = [pr.givenName, pr.familyName].filter(Boolean).join(" "); if (full) await sb.auth.updateUser({ data: { full_name: full } }); } catch (_) {}
+      }
+      setMsg("");
+    } catch (e) {
+      const why = String((e && (e.message || e.code)) || e || "");
+      if (/cancel/i.test(why)) { setMsg(""); return; }
+      console.warn("[auth] native " + provider + ":", why);
+      setMsg(name + " sign-in didn\u2019t work. Try again, or use email.", true);
+    } finally {
+      oauthBtns.forEach((x) => { x.disabled = false; });
+    }
+  }
   oauthBtns.forEach((b) => b.addEventListener("click", async () => {
+    if (NATIVE) {
+      try { sessionStorage.setItem(OAUTH_BACK, JSON.stringify({ to: (typeof window.appHash === "function" ? window.appHash() : location.hash) || "#/", at: Date.now() })); } catch (_) {}
+      await nativeSignIn(b.getAttribute("data-oauth"));
+      return;
+    }
     // Come back to the page you were on. The return trip lands on "/" (the
     // address Supabase already allows) with the sign-in in the #, which the
     // router would read as the home feed -- so the page is remembered here
