@@ -1346,3 +1346,6 @@ Dec 17 2026, Nick: let site visitors know Rain Or Shows is on the App Store. Pop
 
 ## 08c6805e7 — Festivals filled out for 2027
 Dec 17 2026, Nick: "festival section is lacking on both sides." Upcoming went from 2 to 8: Wintergrass (Feb 18-21, Bellevue), Newgrass (Mar 12, Newberg), Oregon Country Fair (Jul 9-11), Pickathon (Aug 4-8), Bass Canyon (Aug 13-15), Tygh Valley Bluegrass Jamboree (Sep 17-19). Drawn raindrop panel for festivals without a poster; app festival page text was cream on cream (fixed). Waterfront Blues Festival announced Dec 15 it will not return in 2027 — not listed.
+
+## c4880fb97 — Social login in the apps
+Dec 17 2026, Nick: "a social login on both iPhone and Android app are next" (bootstrapped from Tomatoes). auth.js: native SocialLogin sheet → signInWithIdToken (nonce hashed for the provider, raw to Supabase); Apple on iPhone, Google on both. Google Cloud project rain-or-shows: new clients Rain Or Shows iOS (…b0270vut), Android (Play key SHA-1 67:63:3C…) and Android (upload key 71:26:CF…). Supabase: Google on (client IDs web + iOS, no web secret yet), Apple on (client ID com.rainorshows.app, no web secret). WEB_OAUTH in auth.js keeps the website buttons off until web secrets exist.
