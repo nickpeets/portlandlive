@@ -1343,3 +1343,6 @@ Nick: comments on Board posts can now be hearted, like show comments (counts pub
 
 ## 2ef23287b — "We're an app" popup
 Dec 17 2026, Nick: let site visitors know Rain Or Shows is on the App Store. Popup shown once per visitor after 4s (iPhone, iPad, desktop; skipped inside the app, on Android until Play is public, on review pages, and while another dialog is open; ?noapp=1 skips it). Safari smart app banner (app-id 6846834797), footer "iPhone app" link, iOS menu entry "Get the iPhone app" replaces Add to home screen. GoatCounter events app-popup-shown / app-popup-click.
+
+## 08c6805e7 — Festivals filled out for 2027
+Dec 17 2026, Nick: "festival section is lacking on both sides." Upcoming went from 2 to 8: Wintergrass (Feb 18-21, Bellevue), Newgrass (Mar 12, Newberg), Oregon Country Fair (Jul 9-11), Pickathon (Aug 4-8), Bass Canyon (Aug 13-15), Tygh Valley Bluegrass Jamboree (Sep 17-19). Drawn raindrop panel for festivals without a poster; app festival page text was cream on cream (fixed). Waterfront Blues Festival announced Dec 15 it will not return in 2027 — not listed.
