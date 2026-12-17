@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### c3cab234 — Swipe menu: a day choice leaves the section
+
+**2026-12-16** (Nick, with a screenshot of "Nothing left tonight" under a Picks chip: "if I'm going away from Nick's picks and want to look at tonight… the filter should automatically go away"). In the Swipe menu, picking Tonight / Tomorrow / This weekend / Everything while in Picks, All Ages or Further Out now leaves the section, through its toggle, and shows all of that day. The empty-deck buttons do the same. Checked at 390 in app mode: Picks, then Tonight, gives picks=false, no chip, and all 24 of tonight's shows.
+
 ### 67a623e9 — Seattle preview page (unlisted)
 
 **2026-12-16** (Nick: "can you populate rainorshows.com/seattle? only available to those who have that url"). seattle/index.html is a standalone page that reads seattle/shows.json, which the Seattle workflow writes each night. It has Tonight / This week / Everything / Comedy / Venues, search, shows grouped by day (poster, venue link, neighborhood, time, age, price, Tickets), and a venue directory where tapping a room filters to it. Music is the default and Comedy is its own section. Rows tagged "other" are hidden. Unlisted: a noindex/nofollow meta tag, no link from the site, not in the sitemap, not in robots.txt (listing it there would advertise it). There are no accounts, hearts or show pages yet. That comes with the city switch in the main app. Checked at 390, 820 and 1280 with no page errors: Tonight 6, This week 42, Everything 608, 48 venues. Portland is untouched.
