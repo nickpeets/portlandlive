@@ -1355,3 +1355,6 @@ Dec 17 2026, Nick: "what about comedy on the apps?" The Swipe menu sections now 
 
 ## b27d34e4b — Google/Apple sign-in on the website
 Dec 17 2026, Nick: "go". No secrets needed after all: Google Identity Services button + Apple JS popup → signInWithIdToken (nonce hashed for the provider, raw to Supabase). Apple: Services ID com.rainorshows.web (primary App ID com.rainorshows.app, domain rainorshows.com, return https://rainorshows.com/), added to Supabase Apple client IDs. Google: existing web client (origin https://rainorshows.com).
+
+## 3f5775d93 — City switch + full Seattle
+Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full". App: PDX ▾ pill before the bell; menu Portland / Seattle; choice saved (ros:city), feed from cityBase()/shows.json. rainorshows.com/seattle: seattle/index.html loads /index.html (always current) with noindex; a history/link guard keeps every address under /seattle (clean show/venue/band paths → /seattle/#/…). Website pill held while Seattle is unlisted. auth.js now loaded from /auth.js.
