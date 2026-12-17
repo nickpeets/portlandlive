@@ -991,8 +991,73 @@ def parse_msstudios(html, today):
 # <h4> support, "Doors : 7 pm, Show : 8 pm", and an etix ticket link.
 WB_DATE = re.compile(r'(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2}),\s+(\d{4})')
 
+def _wonder_rhp_rows(soup, today):
+    """Dec 17 2026: wonderballroom.com moved to the RHP events theme (same as
+    Doug Fir / Alberta Rose): one .rhpSingleEvent card per show, a month
+    separator ("January 2027") before each month's cards, the date as
+    "Sat, Jan 09" with no year, "Show: 6 pm", age in .eventAgeRestriction,
+    price in .eventCost, an etix BUY TICKETS button, poster in the card.
+    Event links are now /event/<slug>/wonder-ballroom/portland-oregon/.
+    The old dated-anchor reader needed "Jan 9, 2027" and found nothing."""
+    nb, addr = VENUE_INFO.get("Wonder Ballroom", ("Eliot/Boise", "128 NE Russell St"))
+    shows, seen = [], set()
+    year_hint = None
+    for el in soup.select(".rhp-events-list-separator-month, .rhpSingleEvent"):
+        if "rhpSingleEvent" not in (el.get("class") or []):
+            m = re.search(r"([A-Za-z]+)\s+(\d{4})", clean(el.get_text(" ")))
+            if m and MONTHS.get(m.group(1)[:3].title()):
+                year_hint = (MONTHS[m.group(1)[:3].title()], int(m.group(2)))
+            continue
+        de = el.select_one(".singleEventDate") or el.select_one("#eventDate")
+        a = el.select_one("a#eventTitle") or el.select_one("a.url")
+        if not de or not a:
+            continue
+        dm = re.search(r"([A-Z][a-z]{2})[a-z]*\.?\s+(\d{1,2})(?:,\s*(\d{4}))?", clean(de.get_text(" ")))
+        mo = MONTHS.get(dm.group(1).title()) if dm else None
+        if not mo:
+            continue
+        if dm.group(3):
+            yr = int(dm.group(3))
+        elif year_hint and year_hint[0] == mo:
+            yr = year_hint[1]
+        else:
+            yr = infer_year(mo, today)
+        date = f"{yr:04d}-{mo:02d}-{int(dm.group(2)):02d}"
+        h2 = a.select_one("h2")
+        title = clean(h2.get_text(" ")) if h2 else clean(a.get("title") or a.get_text(" "))
+        title = re.sub(r"^(SOLD OUT|CANCELLED|POSTPONED)[:\s-]*", "", title, flags=re.I).strip()
+        if not title or (date, title.lower()) in seen:
+            continue
+        seen.add((date, title.lower()))
+        url = a.get("href", "").split("?")[0]
+        tix = ""
+        for b in el.select("a[href]"):
+            if "etix.com" in b["href"]:
+                tix = b["href"]
+                break
+        te = el.select_one(".eventDateDetails") or el.select_one(".eventDoorStartDate")
+        sm = re.search(r"Show:?\s*([\d:]+\s*[ap]\.?m)", clean(te.get_text(" ")) if te else "", re.I)
+        im = el.select_one("img")
+        img = ((im.get("src") or im.get("data-src") or "").strip()) if im else ""
+        if img.startswith("data:"):
+            img = ""
+        row = {"title": title, "venue": "Wonder Ballroom", "neighborhood": nb, "address": addr,
+               "date": date, "time": to_time(sm.group(1)) if sm else "",
+               "venueUrl": tix or url, "imageUrl": img, "age": _age_from(el)}
+        ce = el.select_one(".eventCost")
+        pr = _price_in_text(clean(ce.get_text(" "))) if ce else ""
+        if pr:
+            row["price"] = pr
+        shows.append(row)
+    return shows
+
+
 def parse_wonder(html, today):
     soup = BeautifulSoup(html, "html.parser")
+    if soup.select_one(".rhpSingleEvent"):
+        rows = _wonder_rhp_rows(soup, today)
+        if rows:
+            return rows
     events = {}
     for a in soup.find_all("a", href=True):
         if "/event/" not in a["href"]:

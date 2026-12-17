@@ -241,6 +241,27 @@ def mm_retry_check():
         sys.exit(1)
     print("  ok   music millennium retry        empty read -> windowed retry; both empty -> page kept for og/health")
 
+def wonder_rhp_check():
+    # Dec 17 2026 daily auto-repair: Wonder Ballroom scraped 0 (held by the
+    # safety net). wonderballroom.com moved to the RHP events theme -- cards
+    # dated "Sat, Jan 09" under "January 2027" month separators, no year in
+    # the date -- and the old reader wanted "Jan 9, 2027". Fixture is the page
+    # the runner saved to og/health/ that morning.
+    rows = sv.parse_wonder(load("wonder-rhp-dec2026.html"), datetime.date(2026, 12, 17))
+    first = rows[0] if rows else {}
+    ok = (len(rows) == 29 and first.get("date") == "2027-01-09"
+          and first.get("title", "").startswith("Earlybirds Club")
+          and first.get("time") == "6:00 PM" and first.get("age") == "21+"
+          and "etix.com" in first.get("venueUrl", "")
+          and all(r["imageUrl"] and r["time"] for r in rows)
+          and rows[-1]["date"] == "2027-06-18"
+          and [r["date"] for r in rows] == sorted(r["date"] for r in rows))
+    if not ok:
+        print(f"  FAIL wonder rhp                   {len(rows)} rows, first {first}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   wonder rhp                    {len(rows)} rows Jan 9 -> Jun 18 2027, all with poster + time")
+
 def main():
     fails = 0
     print(f"parser regression -- {len(CASES)} cases, today pinned to {TODAY}\n")
@@ -2186,6 +2207,7 @@ if __name__ == "__main__":
     strum_snapshot_check()
     tribe_pages_check()
     mm_retry_check()
+    wonder_rhp_check()
     seattle_city_check()
     seattle_townhall_check()
     seattle_rooms_check()
