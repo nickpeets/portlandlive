@@ -1337,3 +1337,6 @@ Added the word-end anchor to the first slur pattern; "Nigerian highlife" was bei
 
 ## e8e1b3f2 — TONIGHT picker bug sweep
 Dec 14 2026: Facebook skipped the night and emailed "no music show" with 17 shows on. Fixes: " / " splits acts (Graham Hunt / 9Million), LaurelThirst counts as a venue with a Page (more via og/tonight/fb_venues.json), a relaxed pass lets a smaller room go up when no big room passes the band Page + venue Page + picture rule, Page misses are looked up again after 14 days (fb_checked.json), history.json stops the same act two days running (Angine de Poitrine Dec 10 and 11), "*RESCHEDULED DATE*" notes are stripped from act names. Skip nights are written to "skipped" until supabase/schema-fb-skip-reason.sql is live (then SKIPS_IN_POSTS = True lets Instagram still post those nights). test_tonight.py added.
+
+## e0ae8310 — Hearts on Board comments
+Nick: comments on Board posts can now be hearted, like show comments (counts public, who hearted never listed). Like button under each comment bubble, list and thread. supabase/schema-board-reply-hearts.sql adds board_reply_hearts, board_reply_heart(reply), board_reply_hearts_for(ids). Thread view now reuses the list comment renderer.
