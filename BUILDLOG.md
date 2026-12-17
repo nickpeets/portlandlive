@@ -1349,3 +1349,6 @@ Dec 17 2026, Nick: "festival section is lacking on both sides." Upcoming went fr
 
 ## c4880fb97 — Social login in the apps
 Dec 17 2026, Nick: "a social login on both iPhone and Android app are next" (bootstrapped from Tomatoes). auth.js: native SocialLogin sheet → signInWithIdToken (nonce hashed for the provider, raw to Supabase); Apple on iPhone, Google on both. Google Cloud project rain-or-shows: new clients Rain Or Shows iOS (…b0270vut), Android (Play key SHA-1 67:63:3C…) and Android (upload key 71:26:CF…). Supabase: Google on (client IDs web + iOS, no web secret yet), Apple on (client ID com.rainorshows.app, no web secret). WEB_OAUTH in auth.js keeps the website buttons off until web secrets exist.
+
+## 1a4214fa9 — Comedy in the app
+Dec 17 2026, Nick: "what about comedy on the apps?" The Swipe menu sections now include Comedy (stand-up, improv, sketch; ~750 shows) between Further Out and Festivals; it drives the site's own Comedy toggle, so the deck shows comedy only.
