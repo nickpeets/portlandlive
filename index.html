@@ -8,6 +8,30 @@
      card is ready, so the website, the half-styled page and each data load are never seen being drawn.
      The app block at the end of the page removes ros-boot. The website never gets these classes. -->
 <script>(function(){try{var a=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());if(/[?&]app=1(&|$)/.test(location.search))sessionStorage.setItem('ros_app','1');if(sessionStorage.getItem('ros_app')==='1')a=true;if(a){document.documentElement.classList.add('ros-app','ros-boot');setTimeout(function(){document.documentElement.classList.remove('ros-boot');},15000);}}catch(e){}})();</script>
+<script>
+/* rainorshows.com/seattle (Dec 17 2026, Nick: "make it full"): /seattle/index.html loads this same page, so the
+   whole site runs there on Seattle's feed. Every place that writes an address ("/", "/show/x/") is kept under
+   /seattle: clean show/venue/band paths become /seattle/#/show/x (Seattle has no prebuilt pages), and same-site
+   links to Portland paths are caught the same way. Portland's own pages are untouched. */
+(function(){try{
+  if(!/^\/seattle(\/|$)/.test(location.pathname)) return;
+  function fix(u){
+    if(typeof u !== 'string' || u.charAt(0) !== '/' || /^\/seattle(\/|$|[?#])/.test(u)) return u;
+    var m = /^([^?#]*)(\?[^#]*)?(#.*)?$/.exec(u) || [], path = m[1] || '/', q = m[2] || '', h = m[3] || '', k;
+    if((k = /^\/(show|venue|band)\/([^\/]+)\/?$/.exec(path))) h = '#/' + k[1] + '/' + k[2];
+    else if(/^\/giveaway\/?$/.test(path)) h = '#/giveaway';
+    else if(path !== '/') return u;
+    return '/seattle/' + q + h;
+  }
+  ['pushState','replaceState'].forEach(function(n){ var o = history[n]; history[n] = function(st, t, u){ return o.call(history, st, t, fix(u)); }; });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="/"]'); if(!a || a.target === '_blank') return;
+    var h = a.getAttribute('href'), f = fix(h); if(f !== h){ e.preventDefault(); location.assign(f); }
+  }, true);
+  document.documentElement.classList.add('ros-city-sea');
+}catch(_){}})();
+</script>
+<style>html.ros-city-sea .foot-pdx{display:none}</style>
 <style>html.ros-boot{background:#3f6555 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center 45%/44px 55px no-repeat;height:100%;overflow:hidden}html.ros-boot body{visibility:hidden}</style>
 <!-- Impact.com publisher verification: proves ownership of the domain for the affiliate
      account. A passive meta tag -- no script, no tracking, no data leaves the page. -->
@@ -1342,6 +1366,17 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </button>
       <div class="header-utility" id="headerUtility">
+        <!-- City switch (Dec 17 2026, Nick approved the mock): app only for now; the website stays Portland
+             (Seattle is unlisted there). PDX / SEA pill; picking a city reloads the app on that city's feed. -->
+        <div class="city-sw" id="citySw" hidden>
+          <button type="button" class="city-pill" id="cityPill" aria-haspopup="true" aria-expanded="false" aria-label="Change city, now Portland"><span id="cityCode">PDX</span><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="city-menu" id="cityMenu" role="menu" aria-label="Choose your city" hidden>
+            <div class="city-menu-head">Choose your city</div>
+            <button type="button" class="city-opt" role="menuitemradio" data-city="pdx" aria-checked="false"><span class="city-dot city-dot-pdx" aria-hidden="true"></span><span class="city-txt"><b>Portland</b><em>Oregon</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="#3f6555" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="city-opt" role="menuitemradio" data-city="sea" aria-checked="false"><span class="city-dot city-dot-sea" aria-hidden="true"></span><span class="city-txt"><b>Seattle</b><em>Washington</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="#3f6555" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="city-more">More cities coming. <a href="mailto:nick@rainorshows.com?subject=Rain%20Or%20Shows%20in%20my%20city">Want yours next?</a></div>
+          </div>
+        </div>
         <!-- Unified menu (Aug 23 doc): one trigger, one dropdown, replacing the
              separate quick-menu + sign-in-gated account menu from the previous
              pass. Saved + Following are account-scoped as of Fork Stage 7 and
@@ -1597,7 +1632,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   <div>Every night of live music in Portland, OR · Updated every morning from the venues&rsquo; own calendars</div>
   <div style="margin-top:8px;opacity:.7">Always confirm dates &amp; times with the venue before heading out.</div>
   <div class="foot-correct">Know a show we&rsquo;re missing? <a href="#/submit">Send it in</a>. Got a correction? <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know</a>.</div>
-  <div class="foot-links">Portland shows: <a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">All venues</a></div>
+  <div class="foot-links foot-pdx">Portland shows: <a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">All venues</a></div>
   <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone app</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
   <div class="foot-links" style="opacity:.7">&copy; 2026 Scholls Development LLC</div>
 </footer>
@@ -2842,6 +2877,16 @@ function showStalenessBanner(generatedDate){
   }catch(e){ /* never let the banner break the page */ }
 }
 
+// City (Dec 17 2026): the app can switch to Seattle; the website stays Portland (Seattle unlisted there).
+const CITIES = { pdx: { code: 'PDX', name: 'Portland', base: '' }, sea: { code: 'SEA', name: 'Seattle', base: '/seattle' } };
+function currentCity(){
+  try{
+    if(/^\/seattle(\/|$)/.test(location.pathname)) return 'sea';   // rainorshows.com/seattle: the full site on Seattle's feed (unlisted)
+    if(!document.documentElement.classList.contains('ros-app')) return 'pdx';
+    const c = localStorage.getItem('ros:city'); return CITIES[c] ? c : 'pdx';
+  }catch(_){ return 'pdx'; }
+}
+function cityBase(){ return CITIES[currentCity()].base; }
 async function load(){
   try{
     // cache:'no-store' asks the browser not to cache, but a tab that loaded
@@ -2851,7 +2896,7 @@ async function load(){
     // makes every load a new resource, which no cache can satisfy from an
     // older one. The value is coarse on purpose (one per minute) so the CDN
     // still coalesces bursts.
-    const res = await fetch('/shows.json?v=' + Math.floor(Date.now()/60000),{cache:'no-store'});
+    const res = await fetch(cityBase() + '/shows.json?v=' + Math.floor(Date.now()/60000),{cache:'no-store'});
     const data = await res.json();
     state.shows = data.shows || [];
     // Every known venue, not just the ones with a show this week. Used by the
@@ -11584,6 +11629,34 @@ $('#browseSelect').addEventListener('change', e => {
   });
 })();
 
+// ===== CITY SWITCH (app) =====
+(function(){
+  var sw = document.getElementById('citySw'), pill = document.getElementById('cityPill'), menu = document.getElementById('cityMenu');
+  if(!sw || !pill || !menu) return;
+  if(!document.documentElement.classList.contains('ros-app')) return;
+  var cur = currentCity();
+  sw.hidden = false;
+  document.getElementById('cityCode').textContent = CITIES[cur].code;
+  pill.setAttribute('aria-label', 'Change city, now ' + CITIES[cur].name);
+  menu.querySelectorAll('.city-opt').forEach(function(b){ b.setAttribute('aria-checked', b.getAttribute('data-city') === cur ? 'true' : 'false'); });
+  var scrim = null;
+  function close(){ menu.hidden = true; pill.setAttribute('aria-expanded','false'); if(scrim){ scrim.remove(); scrim = null; } }
+  function open(){
+    menu.hidden = false; pill.setAttribute('aria-expanded','true');
+    scrim = document.createElement('div'); scrim.className = 'city-scrim'; scrim.addEventListener('click', close);
+    document.body.appendChild(scrim); document.body.appendChild(menu);
+  }
+  pill.addEventListener('click', function(e){ e.stopPropagation(); if(menu.hidden) open(); else close(); });
+  menu.addEventListener('click', function(e){
+    var b = e.target.closest('.city-opt'); if(!b) return;
+    var c = b.getAttribute('data-city');
+    if(c === cur){ close(); return; }
+    try{ localStorage.setItem('ros:city', c); }catch(_){}
+    location.replace('/' + location.search);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !menu.hidden) close(); });
+})();
+
 // ===== "WE'RE AN APP" POPUP =====
 // Dec 17 2026: the iPhone app is live. Tell every website visitor once
 // (iPhone, iPad, desktop); never inside the app itself, never on Android
@@ -13197,7 +13270,7 @@ a.fest-artist:hover{text-decoration:underline}
 })();
 </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-    <script src="auth.js?v=20261217b" defer></script>
+    <script src="/auth.js?v=20261217b" defer></script>
 <script>
 // ===== DID YOU MAKE IT? from your going marks (Sep 18 2026) =====
 // The shows you marked "I'm going" whose date has passed and that have no
@@ -14102,7 +14175,27 @@ html.ros-app.ros-search .controls .search-pill input::placeholder{color:#8a7863}
 html.ros-app .stub-flash{bottom:calc(var(--tabbar) + 16px) !important}
 html.ros-app #swLight .lb-go{white-space:nowrap;flex:0 0 auto}
 html.ros-app #inbox{display:none !important}
-html.ros-app .header-utility{margin-left:auto}   /* the right end of the header is kept for the city switch */
+html.ros-app .header-utility{margin-left:auto}
+.city-sw{display:none}
+html.ros-app .city-sw{display:block;position:relative;order:0;margin-right:2px}
+html.ros-app .city-sw[hidden]{display:none}
+html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
+.city-pill{display:flex;align-items:center;gap:5px;height:34px;min-width:44px;padding:0 10px 0 12px;border-radius:999px;border:1px solid rgba(243,234,215,.45);background:rgba(243,234,215,.12);color:#f3ead7;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;cursor:pointer}
+.city-pill[aria-expanded="true"] svg{transform:rotate(180deg)}
+.city-menu{position:fixed;top:calc(56px + var(--sat,0px) + 4px);right:10px;width:272px;background:#fbf5e8;color:#4a3526;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.3);padding:8px;display:flex;flex-direction:column;gap:4px;z-index:2000}
+.city-menu[hidden]{display:none}
+.city-menu-head{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b5444;padding:8px 12px 4px}
+.city-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border:0;border-radius:12px;background:transparent;text-align:left;cursor:pointer;color:#4a3526}
+.city-opt[aria-checked="true"]{background:#efe3c8}
+.city-dot{width:34px;height:34px;border-radius:50%;flex:0 0 auto;background:#3f6555 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center/12px 15px no-repeat}
+.city-dot-sea{background-color:#1a5fb4}
+.city-txt{flex:1 1 auto;display:flex;flex-direction:column}
+.city-txt b{font-family:'Bitter',serif;font-weight:700;font-size:17px}
+.city-txt em{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}
+.city-tick{visibility:hidden}.city-opt[aria-checked="true"] .city-tick{visibility:visible}
+.city-more{border-top:1px solid #e6dbc3;margin:4px 8px 0;padding:10px 4px 6px;font-family:'Bitter',serif;font-size:13px;color:#6b5444}
+.city-more a{color:#b5532a}
+.city-scrim{position:fixed;inset:0;background:rgba(36,26,18,.45);z-index:1999}   /* the right end of the header is kept for the city switch */
 #appTabs .tab-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#b5562b;color:#fff;font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;line-height:18px;text-align:center;letter-spacing:0}
 #appTabs .tab-badge[hidden]{display:none}
 /* The feed-top folds (Latest photos, People you may know) were drawn for the green site: white-on-cream ghosts here. */
