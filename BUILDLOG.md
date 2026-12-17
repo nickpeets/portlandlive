@@ -1340,3 +1340,6 @@ Dec 14 2026: Facebook skipped the night and emailed "no music show" with 17 show
 
 ## e0ae8310 — Hearts on Board comments
 Nick: comments on Board posts can now be hearted, like show comments (counts public, who hearted never listed). Like button under each comment bubble, list and thread. supabase/schema-board-reply-hearts.sql adds board_reply_hearts, board_reply_heart(reply), board_reply_hearts_for(ids). Thread view now reuses the list comment renderer.
+
+## 2ef23287b — "We're an app" popup
+Dec 17 2026, Nick: let site visitors know Rain Or Shows is on the App Store. Popup shown once per visitor after 4s (iPhone, iPad, desktop; skipped inside the app, on Android until Play is public, on review pages, and while another dialog is open; ?noapp=1 skips it). Safari smart app banner (app-id 6846834797), footer "iPhone app" link, iOS menu entry "Get the iPhone app" replaces Add to home screen. GoatCounter events app-popup-shown / app-popup-click.
