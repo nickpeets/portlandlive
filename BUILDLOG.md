@@ -1358,3 +1358,5 @@ Dec 17 2026, Nick: "go". No secrets needed after all: Google Identity Services b
 
 ## 3f5775d93 — City switch + full Seattle
 Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full". App: PDX ▾ pill before the bell; menu Portland / Seattle; choice saved (ros:city), feed from cityBase()/shows.json. rainorshows.com/seattle: seattle/index.html loads /index.html (always current) with noindex; a history/link guard keeps every address under /seattle (clean show/venue/band paths → /seattle/#/…). Website pill held while Seattle is unlisted. auth.js now loaded from /auth.js.
+
+- 2026-12-17: App header fix d7bcf52f9: signed-out button reads "Sign in", tighter spacing, nothing past the right edge.
