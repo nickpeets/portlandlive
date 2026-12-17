@@ -1352,3 +1352,6 @@ Dec 17 2026, Nick: "a social login on both iPhone and Android app are next" (boo
 
 ## 1a4214fa9 — Comedy in the app
 Dec 17 2026, Nick: "what about comedy on the apps?" The Swipe menu sections now include Comedy (stand-up, improv, sketch; ~750 shows) between Further Out and Festivals; it drives the site's own Comedy toggle, so the deck shows comedy only.
+
+## b27d34e4b — Google/Apple sign-in on the website
+Dec 17 2026, Nick: "go". No secrets needed after all: Google Identity Services button + Apple JS popup → signInWithIdToken (nonce hashed for the provider, raw to Supabase). Apple: Services ID com.rainorshows.web (primary App ID com.rainorshows.app, domain rainorshows.com, return https://rainorshows.com/), added to Supabase Apple client IDs. Google: existing web client (origin https://rainorshows.com).
