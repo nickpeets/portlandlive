@@ -14608,7 +14608,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   }
   function emptyHtml(){
     var head = SW.mode === 'tonight' ? 'Nothing left tonight' : SW.mode === 'tomorrow' ? 'Nothing tomorrow yet' : SW.mode === 'weekend' ? 'Nothing this weekend yet' : 'Nothing to swipe';
-    var tip = SW.mode === 'all' ? 'Try another section, or clear the search.' : 'Pick another day:';
+    var tip = SW.mode === 'all' ? 'Try another section, or clear the search.' : curSec() ? 'Leave ' + secInfo(curSec())[1] + ' for:' : 'Pick another day:';
     var btns = '';
     MODES.forEach(function(m){ if(m[0] !== SW.mode) btns += '<button type="button" class="sw-pill" data-sw-mode="' + m[0] + '">' + m[1] + '</button>'; });
     return '<div class="sw-empty"><h2>' + head + '</h2><p>' + tip + '</p><div>' + btns + '</div></div>';
@@ -14965,7 +14965,14 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     menu.style.left = Math.max(8, pill.offsetLeft) + 'px';
     menu.classList.add('on'); pill.setAttribute('aria-expanded', 'true');
   }
-  function setMode(m){ closeMenu(); if(m === SW.mode && SW.list.length) return; SW.mode = m; SW.sig = ''; mirSnap(); refresh(false); }
+  // Dec 16 2026 (Nick): picking a day (or Everything) from the top of the menu leaves the section you're in --
+  // the sections are a separate place, so Tonight means all of tonight, not tonight's Picks.
+  function setMode(m){
+    closeMenu();
+    var k = curSec(), info = k && secInfo(k), el = info && document.getElementById(info[3]);
+    if(el){ SW.preMode = null; SW.mode = m; SW.sig = ''; mirSnap(); el.click(); return; }
+    if(m === SW.mode && SW.list.length) return; SW.mode = m; SW.sig = ''; mirSnap(); refresh(false);
+  }
   pill.addEventListener('click', function(ev){ ev.stopPropagation(); if(menuOpen()) closeMenu(); else openMenu(); });
   ov.addEventListener('click', function(ev){
     var b = ev.target.closest && ev.target.closest('[data-sw-mode]');
