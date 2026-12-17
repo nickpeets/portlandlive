@@ -15021,9 +15021,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   // that section (the site's own section, through its hidden toggle); Festivals leaves the deck for the
   // festival list. The app always opens on Tonight with no section (nothing here is saved between launches).
   var SECS = [['picks','Nick\u2019s Picks','Big shows worth the ticket','picksToggle'],['allAges','All Ages','Confirmed all-ages only','allAgesToggle'],
-              ['outOfTown','Further Out','An hour or more away','outOfTownToggle'],['festivals','Festivals','Opens the festival list','festivalsToggle']];
+              ['outOfTown','Further Out','An hour or more away','outOfTownToggle'],['comedy','Comedy','Stand-up, improv and sketch','comedyToggle'],['festivals','Festivals','Opens the festival list','festivalsToggle']];
   var SEC_FLAGS = ['tonight','thisWeek','picks','following','comedy','allAges','outOfTown','heating','festivals','byHood','myShows'];
-  function curSec(){ return state.picks ? 'picks' : state.allAges ? 'allAges' : state.outOfTown ? 'outOfTown' : null; }
+  function curSec(){ return state.picks ? 'picks' : state.allAges ? 'allAges' : state.outOfTown ? 'outOfTown' : state.comedy ? 'comedy' : null; }
   function secInfo(k){ for(var i = 0; i < SECS.length; i++) if(SECS[i][0] === k) return SECS[i]; return null; }
   function secCount(k){
     if(k === 'festivals'){
