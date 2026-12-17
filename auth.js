@@ -844,7 +844,14 @@
   // app's web view, so the app never uses the redirect flow. On the website
   // the redirect flow needs each provider's web secret in Supabase; until
   // that is saved, WEB_OAUTH keeps the website's buttons off.
-  const WEB_OAUTH = { google: false, apple: false };
+  // Dec 17 2026 (later): the website signs in the same way, without the
+  // redirect: Google's own button (Google Identity Services) and Sign in with
+  // Apple JS (popup, Services ID com.rainorshows.web) hand their ID token to
+  // signInWithIdToken -- no provider secrets needed, and nothing shows the
+  // supabase.co address (the Tomatoes "sign in on our own domain" approach).
+  // If either library can't load, that button just stays hidden.
+  const WEB_OAUTH = { google: true, apple: true };
+  const APPLE_SERVICES_ID = "com.rainorshows.web";
   const NATIVE = (function () {
     try {
       const C = window.Capacitor;
@@ -862,11 +869,84 @@
     return !!WEB_OAUTH[provider];
   }
   if (NATIVE) document.documentElement.classList.add("ros-native-login");
+  function loadScript(src) {
+    return new Promise((res, rej) => { const t = document.createElement("script"); t.src = src; t.async = true; t.onload = () => res(); t.onerror = () => rej(new Error("load " + src)); document.head.appendChild(t); });
+  }
+  const WEB = { gNonce: null, aNonce: null, gsi: false, apple: false };
+  function webBack() {
+    try { sessionStorage.setItem(OAUTH_BACK, JSON.stringify({ to: (typeof window.appHash === "function" ? window.appHash() : location.hash) || "#/", at: Date.now() })); } catch (_) {}
+  }
+  async function gsiArm() {
+    const g = window.google && google.accounts && google.accounts.id;
+    const raw = nonceRaw(); WEB.gNonce = raw;
+    g.initialize({ client_id: GOOGLE_WEB_CLIENT, callback: gsiCallback, nonce: await sha256(raw), ux_mode: "popup", use_fedcm_for_button: true, itp_support: true, context: "signin" });
+  }
+  async function gsiInit(btn) {
+    await loadScript("https://accounts.google.com/gsi/client");
+    if (!(window.google && google.accounts && google.accounts.id)) throw new Error("no google.accounts.id");
+    await gsiArm();
+    let host = document.getElementById("authGsi");
+    if (!host) { host = document.createElement("div"); host.id = "authGsi"; host.className = "auth-gsi"; btn.parentNode.insertBefore(host, btn); }
+    const w = Math.max(200, Math.min(400, Math.round(btn.parentNode.getBoundingClientRect().width || 320)));
+    google.accounts.id.renderButton(host, { type: "standard", theme: "outline", size: "large", shape: "rectangular", text: "continue_with", logo_alignment: "center", width: w });
+    btn.hidden = true; host.hidden = false; WEB.gsi = true;
+  }
+  async function gsiCallback(resp) {
+    const tok = resp && resp.credential;
+    if (!tok) { setMsg("Google sign-in didn\u2019t come back. Try again, or use email.", true); return; }
+    webBack();
+    const { error } = await sb.auth.signInWithIdToken({ provider: "google", token: tok, nonce: WEB.gNonce });
+    gsiArm().catch(() => {});
+    if (error) { console.warn("[auth] google id token:", error.message); setMsg("Google sign-in didn\u2019t take. Try again, or use email.", true); }
+  }
+  async function appleArm() {
+    // hashed before the tap, so the popup opens inside the tap (Safari blocks a popup after an await)
+    const raw = nonceRaw(); WEB.aNonce = raw;
+    AppleID.auth.init({ clientId: APPLE_SERVICES_ID, scope: "name email", redirectURI: location.origin + "/", usePopup: true, nonce: await sha256(raw), state: raw.slice(0, 16) });
+  }
+  async function appleInit(btn) {
+    await loadScript("https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js");
+    if (!(window.AppleID && AppleID.auth)) throw new Error("no AppleID.auth");
+    await appleArm(); WEB.apple = true;
+  }
+  async function appleWebSignIn() {
+    if (!WEB.apple) { setMsg("Apple sign-in isn\u2019t ready yet. Try again in a moment, or use email.", true); return; }
+    let r = null;
+    try { r = await AppleID.auth.signIn(); }
+    catch (e) {
+      const why = (e && (e.error || e.message)) || "";
+      if (!/popup_closed_by_user|user_cancelled_authorize/.test(why)) { console.warn("[auth] apple popup:", why); setMsg("Apple sign-in didn\u2019t work. Try again, or use email.", true); }
+      appleArm().catch(() => {});
+      return;
+    }
+    const nonce = WEB.aNonce; appleArm().catch(() => {});
+    const tok = r && r.authorization && r.authorization.id_token;
+    if (!tok) { setMsg("Apple sign-in didn\u2019t come back. Try again, or use email.", true); return; }
+    webBack();
+    const { error } = await sb.auth.signInWithIdToken({ provider: "apple", token: tok, nonce });
+    if (error) { console.warn("[auth] apple id token:", error.message); setMsg("Apple sign-in didn\u2019t take. Try again, or use email.", true); return; }
+    try { const n = r.user && r.user.name; const full = n ? [n.firstName, n.lastName].filter(Boolean).join(" ") : ""; if (full) await sb.auth.updateUser({ data: { full_name: full } }); } catch (_) {}
+  }
   fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_ANON_KEY } })
     .then((r) => (r.ok ? r.json() : null))
     .then((s) => {
       const ext = (s && s.external) || {};
       oauthBtns.forEach((b) => { const p = b.getAttribute("data-oauth"); b.hidden = !(ext[p] && allowed(p)); });
+      if (!NATIVE && window.crypto && crypto.subtle) {
+        oauthBtns.forEach((b) => {
+          if (b.hidden) return;
+          const p = b.getAttribute("data-oauth");
+          // the button stays hidden until its library is ready, so it never leads nowhere
+          b.hidden = true;
+          (p === "google" ? gsiInit(b) : appleInit(b).then(() => { b.hidden = false; }))
+            .catch((e) => { console.warn("[auth] " + p + " button unavailable:", e && e.message); })
+            .then(() => {
+              oauthOn = oauthBtns.some((x) => !x.hidden) || WEB.gsi;
+              const box = document.getElementById("authOAuth");
+              if (box) box.hidden = !oauthOn || mode === "reset" || mode === "newpass";
+            });
+        });
+      }
       oauthOn = oauthBtns.some((b) => !b.hidden);
       const box = document.getElementById("authOAuth");
       if (box) box.hidden = !oauthOn || mode === "reset" || mode === "newpass";
@@ -909,6 +989,7 @@
     }
   }
   oauthBtns.forEach((b) => b.addEventListener("click", async () => {
+    if (!NATIVE && b.getAttribute("data-oauth") === "apple") { await appleWebSignIn(); return; }
     if (NATIVE) {
       try { sessionStorage.setItem(OAUTH_BACK, JSON.stringify({ to: (typeof window.appHash === "function" ? window.appHash() : location.hash) || "#/", at: Date.now() })); } catch (_) {}
       await nativeSignIn(b.getAttribute("data-oauth"));
