@@ -14920,13 +14920,31 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   }
   // step +1 = next show (card flies left), -1 = back (card flies right). Same flight as Last Call's deckSwipe:
   // the card flies, the next card is full-size before it lands, and the deck redraws after 240ms.
+  // Dec 17 2026 (Nick: swiping right flashed the NEXT show underneath). Going back needs the PREVIOUS show under
+  // the top card, so it's built on demand and shown only while the card is headed right; the forward stack hides.
+  function nxOf(c){ var x = c.previousElementSibling; while(x && x.classList.contains('sw-prev')) x = x.previousElementSibling; return (x && x.classList.contains('sw-card')) ? x : null; }
+  function backCard(c){
+    var n = SW.list.length; if(n < 2) return null;
+    var b = deck.querySelector('.sw-card.sw-prev');
+    if(!b){ var t = document.createElement('div'); t.innerHTML = card(SW.list[(SW.idx - 1 + n) % n], 1); b = t.firstChild; b.classList.add('sw-prev'); c.parentNode.insertBefore(b, c); }
+    return b;
+  }
+  function under(c, back){
+    var b = back ? backCard(c) : null;
+    deck.querySelectorAll('.sw-card').forEach(function(x){
+      if(x === c || x.classList.contains('fly-next') || x.classList.contains('fly-back')) return;
+      x.style.visibility = (x.classList.contains('sw-prev') === !!back) ? '' : 'hidden';
+    });
+    return back ? b : nxOf(c);
+  }
+  function dropBack(){ var b = deck.querySelector('.sw-card.sw-prev'); if(b) b.remove(); deck.querySelectorAll('.sw-card').forEach(function(x){ x.style.visibility = ''; }); }
   function go(step){
     var n = SW.list.length; if(n < 2 || SW.busy) return;
     SW.busy = true;
     var c = deck.querySelector('.sw-card.is-top');
     if(c){
       c.classList.add(step > 0 ? 'fly-next' : 'fly-back'); c.classList.remove('is-top');
-      if(step > 0){ var nx = c.previousElementSibling; if(nx && nx.classList.contains('sw-card')){ nx.style.transition = ''; nx.style.transform = ''; nx.classList.add('is-next'); } }
+      var nx = under(c, step < 0); if(nx){ nx.style.transition = ''; nx.style.transform = ''; nx.classList.add('is-next'); }
     }
     setTimeout(function(){ SW.busy = false; SW.idx = (SW.idx + step + n) % n; draw(); }, c ? 240 : 0);
   }
@@ -15050,13 +15068,15 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var c = ev.currentTarget;
     try{ c.setPointerCapture(ev.pointerId); }catch(_){}
     var r = c.getBoundingClientRect();
-    var nx = (c.previousElementSibling && c.previousElementSibling.classList.contains('sw-card')) ? c.previousElementSibling : null;
+    var nx = nxOf(c);
     var d = SW.drag = { c: c, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, dx: 0, dy: 0, moved: false,
       tilt: (ev.clientY < r.top + r.height / 2) ? 1 : -1, vx: 0, lx: ev.clientX, lt: performance.now(), raf: 0, nx: nx };
     c.classList.add('is-dragging');
     if(nx) nx.style.transition = 'none';
     function paint(){ d.raf = 0;
       c.style.transform = 'translate3d(' + d.dx + 'px,0,0) rotate(' + (d.tilt * d.dx / 20).toFixed(2) + 'deg)';
+      var u = under(c, d.dx > 0);
+      if(u !== nx){ if(nx){ nx.style.transition = ''; nx.style.transform = ''; } nx = d.nx = u; if(nx) nx.style.transition = 'none'; }
       if(nx){ var q = Math.min(1, Math.abs(d.dx) / SWIPE_PX); nx.style.transform = 'translateY(' + (10 * (1 - q)).toFixed(1) + 'px) scale(' + (0.955 + 0.045 * q).toFixed(4) + ')'; }
       c.classList.toggle('lean-back', d.dx > 30); c.classList.toggle('lean-next', d.dx < -30); }
     function move(m){ if(m.pointerId !== d.id) return;
@@ -15075,7 +15095,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       if(!cancelled){ if(d.dx < -SWIPE_PX || (flick && d.dx < 0)) step = 1; else if(d.dx > SWIPE_PX || (flick && d.dx > 0)) step = -1; }
       SW.drag = null; SW.justDragged = d.moved; setTimeout(function(){ SW.justDragged = false; }, 0);   // the click after this pointerup is not a tap
       if(step && SW.list.length > 1){ go(step); }
-      else { c.style.transform = ''; c.classList.remove('lean-next', 'lean-back'); if(nx){ nx.style.transition = ''; nx.style.transform = ''; } }   // let go short: it steps back
+      else { c.style.transform = ''; c.classList.remove('lean-next', 'lean-back'); if(nx){ nx.style.transition = ''; nx.style.transform = ''; } dropBack(); }   // let go short: it steps back
       if(SW.renderLater && !SW.busy) draw(); }
     function up(m){ end(m, false); } function cancel(m){ end(m, true); } function lost(m){ end(m, false); }
     c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', cancel); c.addEventListener('lostpointercapture', lost);
