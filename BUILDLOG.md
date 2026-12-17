@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+## da430e25 — Swipe back: no flash of the next show
+
+Dec 17 2026, Nick: "when you swipe right on the app, another blip of another show comes up." Swiping right (back) flew the top card off over the NEXT show's card, then redrew to the previous show. Now, as soon as the card heads right, the previous show's card is built underneath and the forward stack is hidden; dragging back left swaps them again, and a short drag snaps back and removes it. Checked at 390 in app mode: drag right shows "Pop-Up Performance" (the previous show) underneath, lands on 1 of 35; forward swipes unchanged; no page errors.
+
 ### f24326465 — Wonder Ballroom reads the new RHP event cards
 
 **2026-12-17** (daily auto-repair, Thursday). Health: Wonder Ballroom zero (scraped 0 on Dec 16 and 17, 29 rows held by the safety net, would drop Dec 24). The og/health capture showed real listings: wonderballroom.com moved to the RHP events theme (og:site_name even reads "Doug Fir Lounge"), 30 .rhpSingleEvent cards dated "Sat, Jan 09" under "January 2027"..."June 2027" month separators, no year in the date, so the old "Jan 9, 2027" reader found nothing. parse_wonder now reads the cards first (year from the separator, Show time, age, price, etix button, poster) and keeps the old path as fallback. Against the capture: 29 rows Jan 9 - Jun 18 2027, the same titles and dates as the held rows (slugs unchanged), 29 posters, 29 times, 28 prices, 6 ages (only those cards print one). No pager on the page; nothing posted for December. Test wonder_rhp (fixtures/wonder-rhp-dec2026.html). Left alone: Norse Hall dark 12 days (may_be_empty, as on Dec 13-16); The Goodfoot on its Dec 16 snapshot. Not Monday: no spot audit (next: venues 11-15 after Aurora Vineyards).
