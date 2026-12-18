@@ -201,6 +201,43 @@ def public(rows):
             for s in rows]
 
 
+def write_pages(city, shows, venues, out_dir):
+    """The city's clean show/venue pages (<base>/show/<slug>/, <base>/venue/<slug>/, tonight/week/weekend hubs),
+    with Portland's builder: real link previews for shared shows and a way back into the app."""
+    import shutil
+    import seo_pages
+    base = getattr(city, "BASE", "/" + city.KEY)
+    sdir, vdir = os.path.join(out_dir, "show"), os.path.join(out_dir, "venue")
+    shutil.rmtree(sdir, ignore_errors=True)
+    shutil.rmtree(vdir, ignore_errors=True)
+    pages = seo_pages.Pages(sdir, vdir, bs.make_slug, bs._venue_slug, bs.clean_title, base=base, city=city.LABEL,
+                            region=getattr(city, "REGION", ""), noindex=not getattr(city, "LISTED", True))
+    seen, n = set(), 0
+    for s in shows:
+        slug = bs.make_slug(s)
+        if not slug or slug in seen:
+            continue
+        seen.add(slug)
+        img = (s.get("imageUrl") or "").strip()
+        pages.show_page(s, img if img.startswith("http") else bs.DEFAULT_OG_IMAGE)
+        n += 1
+    nv = 0
+    for v in venues:
+        name = v.get("name") or ""
+        if not name or not bs._venue_slug(name):
+            continue
+        upcoming = [s for s in shows if s.get("venue") == name]
+        img = next((s.get("imageUrl") for s in upcoming if (s.get("imageUrl") or "").startswith("http")), bs.DEFAULT_OG_IMAGE)
+        pages.venue_page(v, sorted(upcoming, key=seo_pages.sort_key), img)
+        nv += 1
+    counts = {}
+    for s in shows:
+        counts[s.get("venue")] = counts.get(s.get("venue"), 0) + 1
+    pages.venue_index(venues, counts)
+    t, w, we = pages.hubs(shows)
+    print(f"  Pages: {n} show pages, {nv} venue pages; hubs tonight {t}, week {w}, weekend {we} ({base})")
+
+
 def build(key):
     city = _city(key)
     out_dir = os.path.join(HERE, city.KEY)
@@ -242,10 +279,27 @@ def build(key):
     if not shows and not prev_n:
         print(f"{city.LABEL}: no shows yet (no Ticketmaster key / no feeds answered) -- nothing written")
         return 0
-    first_seen(shows, path, today)
+    # Resale links (Vivid via Impact), same as Portland: Picks needs one of our links on a show.
+    try:
+        _vf = bs.vivid_fetch_feed()
+        if _vf:
+            print(f"  Vivid: {bs.vivid_apply(shows, bs.vivid_index(_vf, {r.get('venue') for r in shows}))} resale links")
+    except Exception as e:
+        print(f"  Vivid skipped ({type(e).__name__}: {e})")
     from collections import Counter
     by_src = Counter("ticketmaster" if s.get("_tm") else "venue feed" for s in shows)
     pub = public(shows)
+    # Act-level firstSeen + <city>/new-acts.json for band alerts (Portland's pass); the slug pass is the fallback.
+    try:
+        bs.stamp_acts_first_seen(pub, path, out_path=os.path.join(out_dir, "new-acts.json"))
+    except Exception as e:
+        print(f"  Act keys skipped ({type(e).__name__}: {e}); firstSeen by slug")
+        first_seen(pub, path, today)
+    if getattr(city, "PICK_ROOMS", None):
+        try:
+            bs.mark_pick_candidates(pub, today, rooms=city.PICK_ROOMS)
+        except Exception as e:
+            print(f"  Picks skipped ({type(e).__name__}: {e})")
     rooms = Counter(s.get("venue") for s in pub)
     venues = []
     for name in sorted(set(info) | set(rooms), key=str.lower):
@@ -260,6 +314,10 @@ def build(key):
                    "counts": dict(by_src), "shows": pub}, f, indent=2, ensure_ascii=False)
     with open(os.path.join(out_dir, "venues.json"), "w") as f:
         json.dump({"generated": gen, "city": city.LABEL, "venues": venues}, f, indent=2, ensure_ascii=False)
+    try:
+        write_pages(city, pub, venues, out_dir)
+    except Exception as e:
+        print(f"  WARN: {city.LABEL} show/venue pages not written ({type(e).__name__}: {e})")
     print(f"Wrote {len(pub)} {city.LABEL} shows across {len(rooms)} venues ({dict(by_src)}); "
           f"{len(venues)} rooms in venues.json")
     for v, c in rooms.most_common(40):

@@ -120,7 +120,7 @@ def postal(address, venue):
     m = _ADDR_RE.match(address or "")
     if not m:
         return {"@type": "PostalAddress", "streetAddress": address or venue,
-                "addressLocality": "Portland", "addressRegion": "OR", "addressCountry": "US"}
+                "addressLocality": "§CITY§", "addressRegion": "§REGION§", "addressCountry": "US"}
     a = {"@type": "PostalAddress", "streetAddress": m["street"].strip(),
          "addressLocality": m["city"].strip(), "addressRegion": m["state"], "addressCountry": "US"}
     if m["zip"]:
@@ -151,7 +151,11 @@ def ticket_link(s):
 
 
 class Pages:
-    def __init__(self, show_dir, venue_dir, make_slug, venue_slug, clean_title):
+    def __init__(self, show_dir, venue_dir, make_slug, venue_slug, clean_title, base="", city="Portland", region="OR", noindex=False):
+        # Cities (Dec 17 2026, Nick: Seattle should work like Portland, "same every new city"): `base` is the
+        # city's path ("" for Portland, "/seattle"), `city`/`region` fill the page text. Page code writes
+        # Portland-rooted paths and §CITY§ / §REGION§ tokens; write() localizes them.
+        self.base, self.city, self.region, self.noindex = base, city, region, noindex   # noindex: a city still unlisted
         self.show_dir, self.venue_dir = show_dir, venue_dir
         self.make_slug, self.venue_slug, self.clean_title = make_slug, venue_slug, clean_title
         self.today = today_pt()
@@ -209,7 +213,7 @@ class Pages:
         return f"<header class=\"top\"><a class=\"mark\" href=\"/\">Rain Or Shows</a><nav>{nav}</nav></header>"
 
     def footer(self):
-        return ("<footer><p>Rain Or Shows lists every night of live music in Portland, OR &mdash; big rooms, bars "
+        return ("<footer><p>Rain Or Shows lists every night of live music in §CITY§, §REGION§ &mdash; big rooms, bars "
                 "and basements &mdash; pulled every morning from the venues&rsquo; own calendars. Always confirm with "
                 "the venue before heading out.</p><p style=\"margin-top:8px\"><a href=\"/\">Open the full listings</a> &middot; "
                 "<a href=\"/show/tonight/\">Tonight</a> &middot; <a href=\"/show/this-week/\">This week</a> &middot; "
@@ -263,7 +267,19 @@ class Pages:
                             *rel.split("/")[1:], "index.html")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
-            f.write(html)
+            f.write(self.localize(html))
+
+    def localize(self, html):
+        html = html.replace("\u00a7CITY\u00a7", self.city).replace("\u00a7REGION\u00a7", self.region)
+        if self.noindex and '<meta name="robots"' not in html:
+            html = html.replace("<head>", '<head><meta name="robots" content="noindex, nofollow">', 1)
+        b = self.base
+        if not b:
+            return html
+        for a in ('href="/show/', 'href="/venue/', 'href="/#/', f'{SITE}/show/', f'{SITE}/venue/'):
+            html = html.replace(a, a.replace("/show/", b + "/show/").replace("/venue/", b + "/venue/").replace('"/#/', '"' + b + "/#/"))
+        html = html.replace('href="/"', f'href="{b}/"').replace(json.dumps(SITE + "/"), json.dumps(SITE + b + "/"))
+        return html.replace(f'href="{b}/show/assets/', 'href="/show/assets/')   # one shared stylesheet
 
     def write_css(self):
         os.makedirs(os.path.join(self.show_dir, "assets"), exist_ok=True)
@@ -281,7 +297,7 @@ class Pages:
               "location": {"@type": "Place", "name": s.get("venue") or "",
                            "address": postal(s.get("address"), s.get("venue"))},
               "url": f"{SITE}/show/{slug}/",
-              "description": f"{self.title_of(s)} at {s.get('venue','')} in Portland, OR on "
+              "description": f"{self.title_of(s)} at {s.get('venue','')} in §CITY§, §REGION§ on "
                              f"{nice_date(s.get('date'))}" + (f" at {s['time']}" if s.get("time") else "") + "."}
         if image and not image.endswith("/logo_share.png"):
             ev["image"] = [image]
@@ -305,7 +321,7 @@ class Pages:
         venue = s.get("venue") or ""
         upcoming = (s.get("date") or "") >= self.today.isoformat()
         when = nice_date(s.get("date"), "%A, %B %-d, %Y")
-        desc = f"{title} at {venue}, Portland, OR \u2014 {when}" + (f", {s['time']}" if s.get("time") else "")
+        desc = f"{title} at {venue}, §CITY§, §REGION§ \u2014 {when}" + (f", {s['time']}" if s.get("time") else "")
         if s.get("price"):
             desc += f". {s['price']}"
         if s.get("age"):
@@ -351,7 +367,7 @@ class Pages:
         if upcoming:
             d = s.get("date") or ""
             if d == self.today.isoformat():
-                more.insert(0, "<a href=\"/show/tonight/\">Everything in Portland tonight</a>")
+                more.insert(0, "<a href=\"/show/tonight/\">Everything in §CITY§ tonight</a>")
             more.append("<a href=\"/show/this-week/\">This week</a>")
             more.append("<a href=\"/show/this-weekend/\">This weekend</a>")
         body += "<p style=\"margin-top:22px\">" + " &middot; ".join(more) + "</p>"
@@ -370,7 +386,7 @@ class Pages:
         desc += ". Dates, times, ages and tickets, updated every morning."
         ld = {"@context": "https://schema.org", "@type": "MusicVenue", "name": name,
               "url": f"{SITE}/venue/{vs}/", "address": postal(addr, name)}
-        head = self.head(f"{name} Portland \u2014 Upcoming Shows & Calendar | Rain Or Shows", desc,
+        head = self.head(f"{name} §CITY§ \u2014 Upcoming Shows & Calendar | Rain Or Shows", desc,
                          f"{SITE}/venue/{vs}/", image, app_hash=f"#/venue/{vs}", jsonld=ld)
         body = (f"{self.topbar('venues')}<main><h1>{esc(name)}</h1>"
                 f"<p class=\"lede\">{esc(addr)}{' &middot; ' + esc(hood) if hood else ''}</p>"
@@ -389,11 +405,11 @@ class Pages:
             f"<li><a href=\"/venue/{self.venue_slug(v['name'])}/\">{esc(v['name'])}</a>"
             f" <small>{esc(v.get('neighborhood') or '')}{' · ' + str(counts.get(v['name'], 0)) + ' upcoming' if counts.get(v['name']) else ''}</small></li>"
             for v in rows if v.get("name") and self.venue_slug(v["name"]))
-        desc = (f"{len(rows)} Portland-area live music venues and comedy rooms, from the Crystal Ballroom to "
+        desc = (f"{len(rows)} §CITY§-area live music venues and comedy rooms, from the Crystal Ballroom to "
                 "neighborhood bars, each with its upcoming show calendar.")
-        head = self.head("Portland Live Music Venues \u2014 Every Room's Calendar | Rain Or Shows", desc,
+        head = self.head("§CITY§ Live Music Venues \u2014 Every Room's Calendar | Rain Or Shows", desc,
                          f"{SITE}/venue/", f"{SITE}/logo_share.png")
-        body = (f"{self.topbar('venues')}<main><h1>Portland music venues</h1><p class=\"lede\">{esc(desc)}</p>"
+        body = (f"{self.topbar('venues')}<main><h1>§CITY§ music venues</h1><p class=\"lede\">{esc(desc)}</p>"
                 f"<ul class=\"venues\">{lis}</ul></main>")
         self.write("venue/", head + body + self.footer())
 
@@ -444,21 +460,21 @@ class Pages:
         sample = ", ".join(rooms[:4])
         day = t.strftime("%A, %B %-d")
         self.hub("tonight", "/show/tonight/",
-                 f"Live Music in Portland Tonight \u2014 {t.strftime('%a, %b %-d')} | Rain Or Shows",
-                 "What\u2019s happening in Portland tonight",
-                 f"{len(tonight)} shows in Portland, OR tonight ({day}): concerts, bar gigs and comedy"
+                 f"Live Music in §CITY§ Tonight \u2014 {t.strftime('%a, %b %-d')} | Rain Or Shows",
+                 "What\u2019s happening in §CITY§ tonight",
+                 f"{len(tonight)} shows in §CITY§, §REGION§ tonight ({day}): concerts, bar gigs and comedy"
                  + (f" at {sample} and more" if sample else "") + ". Updated every morning.",
                  tonight, by_day=False, stamp_date=tiso)
         self.hub("week", "/show/this-week/",
-                 f"Portland Concerts This Week \u2014 {t.strftime('%b %-d')}\u2013"
+                 f"§CITY§ Concerts This Week \u2014 {t.strftime('%b %-d')}\u2013"
                  f"{(t + datetime.timedelta(days=6)).strftime('%b %-d')} | Rain Or Shows",
-                 "Portland live music this week",
-                 f"{len(week)} concerts, shows and comedy nights in Portland, OR over the next seven days, "
+                 "§CITY§ live music this week",
+                 f"{len(week)} concerts, shows and comedy nights in §CITY§, §REGION§ over the next seven days, "
                  "night by night. Updated every morning.", week, by_day=True, stamp_date=tiso)
         self.hub("weekend", "/show/this-weekend/",
-                 f"Things to Do in Portland This Weekend: Live Music & Comedy \u2014 "
+                 f"Things to Do in §CITY§ This Weekend: Live Music & Comedy \u2014 "
                  f"{start.strftime('%b %-d')}\u2013{sun.strftime('%b %-d')} | Rain Or Shows",
-                 "Portland live music this weekend",
-                 f"{len(weekend)} shows in Portland, OR from {start.strftime('%A, %B %-d')} through "
+                 "§CITY§ live music this weekend",
+                 f"{len(weekend)} shows in §CITY§, §REGION§ from {start.strftime('%A, %B %-d')} through "
                  f"{sun.strftime('%A, %B %-d')}. Updated every morning.", weekend, by_day=True, stamp_date=tiso)
         return len(tonight), len(week), len(weekend)

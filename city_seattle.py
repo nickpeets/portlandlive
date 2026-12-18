@@ -20,6 +20,17 @@ The research behind VENUES and the source plan is plan/seattle-venues.md.
 
 KEY = "seattle"
 LABEL = "Seattle"
+# Every city gets Portland's features (Dec 17 2026, Nick: "same every new city"): its path on the site, its
+# state for page text, whether search engines may list it yet, and its big rooms for Nick's Picks.
+BASE = "/seattle"
+REGION = "WA"
+LISTED = False          # unlisted until the launch announcement (Nick, Dec 17 2026)
+PICK_ROOMS = {
+    "Climate Pledge Arena", "WaMu Theater", "Paramount Theatre", "The Moore Theatre", "The Neptune Theatre",
+    "The Showbox", "Showbox SoDo", "Benaroya Hall", "The Crocodile", "Neumos", "Tractor Tavern",
+    "El Corazon", "Nectar Lounge", "Hidden Hall", "Dimitriou's Jazz Alley", "The Triple Door",
+    "Marymoor Park", "Chateau Ste. Michelle", "White River Amphitheatre", "Lumen Field", "T-Mobile Park",
+}
 CENTER = "47.6062,-122.3321"     # downtown Seattle
 # 25 miles reaches Bellevue/Redmond/Kirkland/Woodinville, Renton and Lynnwood,
 # and stops short of Tacoma (32 mi) and Everett (25-27 mi: the edge). The

@@ -11,22 +11,34 @@
 <script>
 /* rainorshows.com/seattle (Dec 17 2026, Nick: "make it full"): /seattle/index.html loads this same page, so the
    whole site runs there on Seattle's feed. Every place that writes an address ("/", "/show/x/") is kept under
-   /seattle: clean show/venue/band paths become /seattle/#/show/x (Seattle has no prebuilt pages), and same-site
-   links to Portland paths are caught the same way. Portland's own pages are untouched. */
+   /seattle: show/venue paths become /seattle/show/x/ (prebuilt per city since Dec 17 2026), band and giveaway
+   paths ride the hash, and same-site links to Portland paths are caught the same way. Portland is untouched. */
 (function(){try{
-  if(!/^\/seattle(\/|$)/.test(location.pathname)) return;
+  // Every city but Portland lives under its own path (Dec 17 2026, Nick: "same every new city"). Add a city
+  // here and in CITIES below. Show and venue pages are prebuilt per city (<base>/show/<slug>/), so clean
+  // addresses stay clean; band pages and the giveaway still ride the hash.
+  var CITY_PATHS = ['seattle'];
+  var mc = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), cb = mc && CITY_PATHS.indexOf(mc[1]) >= 0 ? '/' + mc[1] : '';
+  if(!cb) return;
+  var mine = new RegExp('^' + cb + '(\\/|$|[?#])');
   function fix(u){
-    if(typeof u !== 'string' || u.charAt(0) !== '/' || /^\/seattle(\/|$|[?#])/.test(u)) return u;
+    if(typeof u !== 'string' || u.charAt(0) !== '/' || mine.test(u)) return u;
     var m = /^([^?#]*)(\?[^#]*)?(#.*)?$/.exec(u) || [], path = m[1] || '/', q = m[2] || '', h = m[3] || '', k;
-    if((k = /^\/(show|venue|band)\/([^\/]+)\/?$/.exec(path))) h = '#/' + k[1] + '/' + k[2];
+    if((k = /^\/(show|venue)\/([^\/]+)\/?$/.exec(path))) return cb + '/' + k[1] + '/' + k[2] + '/' + q;
+    if((k = /^\/band\/([^\/]+)\/?$/.exec(path))) h = '#/band/' + k[1];
     else if(/^\/giveaway\/?$/.test(path)) h = '#/giveaway';
     else if(path !== '/') return u;
-    return '/seattle/' + q + h;
+    return cb + '/' + q + h;
   }
   ['pushState','replaceState'].forEach(function(n){ var o = history[n]; history[n] = function(st, t, u){ return o.call(history, st, t, fix(u)); }; });
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href^="/"]'); if(!a || a.target === '_blank') return;
-    var h = a.getAttribute('href'), f = fix(h); if(f !== h){ e.preventDefault(); location.assign(f); }
+    var h = a.getAttribute('href'), f = fix(h), k;
+    if(f === h) return;
+    e.preventDefault();
+    // A click stays inside the running app (hash route); only the address bar shows the clean page path.
+    if((k = new RegExp('^' + cb + '\\/(show|venue)\\/([^\\/?#]+)').exec(f))) location.hash = '#/' + k[1] + '/' + k[2];
+    else location.assign(f);
   }, true);
   document.documentElement.classList.add('ros-city-sea');
 }catch(_){}})();

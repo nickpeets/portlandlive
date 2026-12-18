@@ -1565,12 +1565,14 @@ def _deezer_fans(act, get=None):
     return 0
 
 
-def mark_pick_candidates(shows, today, get=None, acts=None):
-    """Flag Picks candidates in place; returns how many. `get`/`acts` are for tests."""
+def mark_pick_candidates(shows, today, get=None, acts=None, rooms=None):
+    """Flag Picks candidates in place; returns how many. `get`/`acts` are for tests.
+    `rooms`: a city's own big rooms (city_<key>.PICK_ROOMS); Portland's by default."""
     import time as _time
+    rooms = PICK_ROOMS if rooms is None else rooms
     lo, hi = today.isoformat(), (today + datetime.timedelta(days=PICK_DAYS)).isoformat()
     cands = [s for s in shows
-             if s.get("venue") in PICK_ROOMS and lo <= (s.get("date") or "") <= hi
+             if s.get("venue") in rooms and lo <= (s.get("date") or "") <= hi
              and not s.get("outOfTown") and s.get("contentType") not in ("comedy", "other")
              and (s.get("affiliateUrl") or s.get("resaleUrl"))]
     if not cands:
@@ -3504,7 +3506,7 @@ def _bill_keys(pairs):
     return json.loads(r.stdout)
 
 
-def stamp_acts_first_seen(shows, prev_path):
+def stamp_acts_first_seen(shows, prev_path, out_path=None):
     from zoneinfo import ZoneInfo
     today = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
     prev, prev_day = [], today
@@ -3550,8 +3552,9 @@ def stamp_acts_first_seen(shows, prev_path):
     # og/ is already committed by the workflow; Supabase reads this file once
     # a day (band_alert_sweep) instead of the whole feed.
     try:
-        os.makedirs(os.path.join(HERE, "og"), exist_ok=True)
-        with open(os.path.join(HERE, "og", "new-acts.json"), "w") as f:
+        out_path = out_path or os.path.join(HERE, "og", "new-acts.json")   # a city build passes <city>/new-acts.json
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        with open(out_path, "w") as f:
             json.dump({"day": today, "shows": fresh}, f, ensure_ascii=False)
     except Exception as e:
         print(f"  new-acts.json not written ({type(e).__name__}: {e})")

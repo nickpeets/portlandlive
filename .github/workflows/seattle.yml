@@ -39,6 +39,8 @@ jobs:
       - name: Build seattle/shows.json
         env:
           TM_API_KEY: ${{ secrets.TM_API_KEY }}
+          IMPACT_FTP_USER: ${{ secrets.IMPACT_FTP_USER }}
+          IMPACT_FTP_PASS: ${{ secrets.IMPACT_FTP_PASS }}
         run: mkdir -p seattle && python3 build_city.py seattle 2>&1 | tee seattle/build-log.txt
       - name: Commit if changed
         run: |
