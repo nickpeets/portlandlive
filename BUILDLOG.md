@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### ced8b526 — Ghost venues for Seattle
+
+**2026-12-17** (Nick: "also ghost rooms for seattle"). Seattle now has 11 ghost rooms (GHOSTS_SEA): OK Hotel, The Vogue (First Ave), RKCNDY, The Off Ramp (alias Graceland), Velvet Elvis, Gorilla Gardens, Re-bar, Moe's Mo'Roc'N Cafe, the original Crocodile Cafe on 2nd Ave (aliases avoid the live room's name), High Dive, and Madame Lou's & Here-After. Each fact was checked against the sources linked on its card (HistoryLink, Seattle Times, KEXP, The Stranger, Seattle Weekly, Cascade PBS, KOMO, MoPOP, KNKX, Wikipedia). Cafe Racer was left out because of the 2012 shooting. The ghost list follows the city: rainorshows.com/seattle and the app set to SEA get Seattle's, everything else keeps Portland's 14. Keeper of the Flame now means finding every ghost in your city. Tested: "ok hotel" shows the card on /seattle and nothing on Portland, and "satyricon" still works on Portland.
+
 ### 12c76092 — Raindrop is the primary logo, Mount Signal the secondary
 
 **2026-12-17** (Nick: "incorporate the Raindrop as our official logo with the old Mount Signal logo as a secondary"). logo_raindrop.svg (and a 1024px logo_raindrop.png) is the app icon's mark: a cream disc with the Crater Lake blue drop (#1a5fb4). It now appears in the masthead, favicon-32, apple-touch-icon, icon-192 and icon-512 (manifest), and in the header logo on the TONIGHT Instagram cards (tonight_post._raindrop) and the Seattle cards. Icon links carry ?v=drop so browsers pick up the change. Mount Signal (logo_mark.svg / logo_trans.png) stays as the secondary mark: in the footer brand, as the cards' faint background, and as the add-to-home-screen bar mark. test_tonight: ALL PASS.
