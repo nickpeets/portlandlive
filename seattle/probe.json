@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T03:19:51+00:00",
+  "at": "2026-12-18T03:23:34+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -199,7 +199,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 81168,
+      "bytes": 81375,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -259,12 +259,7 @@
     },
     "sunset": {
       "url": "https://sunsettavern.com/",
-      "bytes": 63774,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
     },
     "clockout": {
       "url": "https://clockoutlounge.com/",
@@ -335,7 +330,7 @@
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1106429,
+      "bytes": 1102312,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -620,21 +615,11 @@
     },
     "sunset-2": {
       "url": "https://www.sunsettavern.com/",
-      "bytes": 63774,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
     },
     "sunset-shows": {
       "url": "https://sunsettavern.com/shows/",
-      "bytes": 50333,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
     },
     "crocodile-page": {
       "url": "https://www.thecrocodile.com/the-crocodile",
@@ -830,18 +815,24 @@
     },
     "darrells": {
       "url": "https://www.darrellstavern.com/",
-      "bytes": 139317,
+      "bytes": 139240,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
     "timstavern": {
       "url": "https://www.timslivemusic.com/",
-      "error": "ChallengeError: challenge status 403 from https://www.timslivemusic.com/"
+      "bytes": 333968,
+      "via": "tls",
+      "hints": [
+        "dice.fm",
+        "venuepilot"
+      ],
+      "aeg_ids": []
     },
     "slims": {
       "url": "https://www.slimslastchance.com/",
-      "bytes": 668242,
+      "bytes": 668160,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -862,14 +853,14 @@
     "eganscal": {
       "url": "https://www.ballardjamhouse.com/schedule.html",
       "bytes": 6272,
-      "via": "plain",
+      "via": "tls",
       "hints": [],
       "aeg_ids": []
     },
     "jazzalley-2": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp?page=2",
       "bytes": 38451,
-      "via": "tls",
+      "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
