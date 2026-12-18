@@ -15,7 +15,7 @@ def card(W, H, path, big, sub, rooms_rows, foot_line):
     im.paste(faint, ((W - faint.width) // 2, (H - faint.height) // 2), faint)
     d = ImageDraw.Draw(im)
     s = W / 1080
-    lg = tp._logo(int(92 * s), CREAM); im.paste(lg, (int(44 * s), int(34 * s)), lg)
+    lg = tp._raindrop(int(92 * s)); im.paste(lg, (int(44 * s), int(34 * s)), lg)
     d.text((int(150 * s), int(58 * s)), "RAIN OR SHOWS", font=tp._font(int(40 * s)), fill=CREAM)
     FOOT = int(118 * s) if H > 700 else 96
     # headline

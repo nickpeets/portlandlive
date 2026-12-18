@@ -588,6 +588,15 @@ def _logo(size, color):
     return out
 
 
+def _raindrop(size):
+    """The primary mark in full colour (Dec 17 2026, Nick: the Raindrop is the official logo, Mount Signal
+    the secondary): cream disc, Crater Lake blue drop."""
+    from PIL import Image
+    here = os.path.dirname(os.path.abspath(__file__))
+    im = Image.open(os.path.join(here, "logo_raindrop.png")).convert("RGBA")
+    return im.resize((size, size), Image.LANCZOS)
+
+
 def make_card(show, act, path, fetch=None):
     """1080x1350 Instagram picture, v3 (Nick, Nov 27 2026: too much empty
     space, odd torn border, no logo). Blurred poster fills the background;
@@ -614,7 +623,7 @@ def make_card(show, act, path, fetch=None):
     AMBER = (233, 160, 102)
 
     # Top bar: logo + RAIN OR SHOWS, date pill on the right.
-    lg = _logo(92, CREAM)
+    lg = _raindrop(92)
     im.paste(lg, (44, 34), lg)
     fn = _font(40)
     d.text((150, 58), "RAIN OR SHOWS", font=fn, fill=CREAM)
