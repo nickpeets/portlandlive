@@ -45,6 +45,10 @@ def _today():
     return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date()
 
 
+_KEYS = re.compile(r"\b(?:[sp]k\.eyJ[A-Za-z0-9_\-]{20,}\.[A-Za-z0-9_\-]{10,}|AIza[0-9A-Za-z_\-]{35}|sk_live_[0-9A-Za-z]{16,}|"
+                   r"xox[abpr]-[0-9A-Za-z\-]{10,}|gh[pousr]_[0-9A-Za-z]{30,}|AKIA[0-9A-Z]{16})")
+
+
 def _slim(ev):
     """Portland's cache slim plus the room's address and ZIP: a city with no
     venue table needs them to place a room on the map."""
@@ -300,6 +304,9 @@ def probe(key):
                 page = sv.fetch_tls(url)
                 how = "tls"
             page = page if isinstance(page, str) else str(page)
+            # Venue pages carry their own map / analytics keys (Tim's Tavern's Mapbox token, Dec 17 2026), and
+            # GitHub's push protection refuses a commit holding one. Blank them before the copy is saved.
+            page = _KEYS.sub("[key removed]", page)
             with open(os.path.join(cap_dir, name + ".html"), "w") as f:
                 f.write(page[:600000])
             ids = set(re.findall(r"aegwebprod\.blob\.core\.windows\.net/json/events/(\d+)", page))
