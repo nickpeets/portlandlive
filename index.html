@@ -2896,7 +2896,8 @@ function showStalenessBanner(generatedDate){
 const CITIES = { pdx: { code: 'PDX', name: 'Portland', base: '' }, sea: { code: 'SEA', name: 'Seattle', base: '/seattle' } };
 function currentCity(){
   try{
-    if(/^\/seattle(\/|$)/.test(location.pathname)) return 'sea';   // rainorshows.com/seattle: the full site on Seattle's feed (unlisted)
+    // <base>/...: the full site on that city's feed (any city but Portland; Seattle unlisted for now)
+    for(const k in CITIES){ const b = CITIES[k].base; if(b && (location.pathname === b || location.pathname.indexOf(b + '/') === 0)) return k; }
     if(!document.documentElement.classList.contains('ros-app')) return 'pdx';
     const c = localStorage.getItem('ros:city'); return CITIES[c] ? c : 'pdx';
   }catch(_){ return 'pdx'; }
@@ -8570,7 +8571,7 @@ async function inboxLoad(){
           let when = '';
           try{ when = new Date(b.show_date + 'T12:00:00').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'}); }catch(_){}
           items.push({
-            kind: 'bandnew', seenKey: key, slug: b.show_slug || '',
+            kind: 'bandnew', seenKey: key, slug: b.show_slug || '', base: b.base || '',
             otherId: null, who: b.act_name || 'A band you follow', handle: '',
             kindLabel: 'New show',
             snippet: [b.venue, when, b.show_time].filter(Boolean).join(' \u00b7 '),
@@ -8872,7 +8873,18 @@ async function inboxOpenThread(idx){
   if(item.kind === 'followreq'){ inboxOpenFollowReq(idx); return; }
   if(item.kind === 'board'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); location.hash = '#/board/' + item.postId; return; }
   if(item.kind === 'didyou'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); location.hash = '#/show/' + item.slug; return; }
-  if(item.kind === 'photolike' || item.kind === 'commentlike' || item.kind === 'bandnew'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); if(item.slug) location.hash = slugHref(item.slug); return; }
+  if(item.kind === 'photolike' || item.kind === 'commentlike' || item.kind === 'bandnew'){
+    txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose();
+    // A band alert can be for another city's show (Dec 17 2026): switch the app to that city, or on the
+    // website go to that city's show page.
+    if(item.kind === 'bandnew' && item.slug && (item.base || '') !== cityBase()){
+      let c = 'pdx'; for(const k in CITIES){ if(CITIES[k].base === (item.base || '')) c = k; }
+      if(document.documentElement.classList.contains('ros-app')){ try{ localStorage.setItem('ros:city', c); }catch(_){} location.replace('/#/show/' + item.slug); }
+      else location.assign((item.base || '') + '/show/' + item.slug + '/');
+      return;
+    }
+    if(item.slug) location.hash = slugHref(item.slug); return;
+  }
   if(item.kind === 'dm'){ inboxOpenDm(idx); return; }
 
   const sb = inboxClient();
