@@ -1198,6 +1198,7 @@ def spare_room_runon_check():
     try:
         obj = object.__new__(type("X", (), {"write": seo_pages_write()}))
         obj.show_dir = obj.venue_dir = d
+        obj.localize = lambda html: html   # Dec 18 2026: write() now localizes (64bc1319); stub it here
         obj.write("show/" + "a" * 600, "x")
         obj.write("show/ok-slug", "x")
         if not os.path.exists(os.path.join(d, "ok-slug", "index.html")):
