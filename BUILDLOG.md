@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 12c76092 — Raindrop is the primary logo, Mount Signal the secondary
+
+**2026-12-17** (Nick: "incorporate the Raindrop as our official logo with the old Mount Signal logo as a secondary"). logo_raindrop.svg (and a 1024px logo_raindrop.png) is the app icon's mark: a cream disc with the Crater Lake blue drop (#1a5fb4). It now appears in the masthead, favicon-32, apple-touch-icon, icon-192 and icon-512 (manifest), and in the header logo on the TONIGHT Instagram cards (tonight_post._raindrop) and the Seattle cards. Icon links carry ?v=drop so browsers pick up the change. Mount Signal (logo_mark.svg / logo_trans.png) stays as the secondary mark: in the footer brand, as the cards' faint background, and as the add-to-home-screen bar mark. test_tonight: ALL PASS.
+
 ### 56156aeb — On This Day (Portland + Seattle live music history)
 
 **2026-12-17** (Nick: "THIS DAY IN SEATTLE LIVE MUSIC HISTORY...get on it, add it to the app for both cities, and make a schedule for each city to troll for content in that section and post daily as well along side the daily show"). There is now one history file per city, history/portland.json and history/seattle.json. Each entry has date, mmdd, artist, title, body, sources and image, and each city's daily history task writes its file. The new route #/history (and #/history/<date>) opens on today's piece for the current city, matching by date or else by month and day, shows earlier days below, and takes comments (key history-<city>-<date>). It's reachable from the desktop "On This Day" pill, phone Browse, and the app's Sections menu, where it leaves the deck. history/import_doc.py loads the Portland log (project doc claude/history-posts.md) into portland.json. Seeded: Portland Dec 17, Queens of the Stone Age at the Roseland (12.17.07), and Seattle Dec 17, Soundgarden at Mercer Arena (12.17.96). Checked at 390 and 1280 and in the app (?app=1, Sections → On This Day): no page errors.
