@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### c82ae7a7 — Seattle: The Royal Room; Central Saloon fixed
+
+**2026-12-17.** The first round-3 build gave Seattle 894 shows (from 738) at 51 rooms: Substation 54, Jazz Alley 85 nights, Triple Door 11, Skylark 7. Central Saloon came back with 0 because its server dropped the runner's plain request. The probe got in with the TLS fetch, so the source now sets `tls: True`. New: The Royal Room reads WP Event Manager's list on /calendar/ (47 upcoming, poster and time on each); fixture and suite case added. Round-4 captures: Conor Byrne's Squarespace calendar by month (collection 676e3ce0982ca631ce4061ca) and Darrell's calendar page. Seen in round 3: The Chapel Lounge's domain serves a gambling spam page, Tim's Tavern sits behind a bot wall, and Blue Moon and Slim's are Wix sites.
+
 ### 4d668927 — Seattle: keys blanked in captures; /seattle link preview
 
 **2026-12-17.** The round-3 probe run was refused by GitHub's push protection because Tim's Tavern's page carries the venue's Mapbox token (seattle/captures/timstavern.html). build_city.py now blanks key-shaped strings (Mapbox, Google, Stripe live, Slack, GitHub, AWS) before a capture is saved. rainorshows.com/seattle had no preview tags, so a shared link would have shown no picture. seattle/index.html now has og/twitter tags pointing at og/seattle/og-seattle.jpg (1200x630: NOW IN SEATTLE, five rooms, GO SEE LIVE MUSIC!). og/seattle/announce-ig.jpg is the 1080x1350 Instagram picture for the launch post, and og/seattle/make_cards.py redraws both. The page is still noindex until Nick approves the announcement.
