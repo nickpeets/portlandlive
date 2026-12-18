@@ -625,6 +625,32 @@ def parse_skylark(text, today):
                         src))
     return out
 
+
+# The Royal Room (Columbia City): /calendar/ is WP Event Manager's list -- title, "Thursday, December 17, 2026
+# @ 07:30 PM", poster as the banner's background, the event page as the link (55 events, Dec 17 2026).
+def parse_royalroom(text, today):
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out, seen = [], set()
+    horizon = today + _dt.timedelta(days=_sv().HORIZON_DAYS)
+    soup = BeautifulSoup(text or "", "html.parser")
+    for card in soup.select(".event_listing"):
+        h = card.select_one(".wpem-event-title h3"); w = card.select_one(".wpem-event-date-time-text")
+        if not h or not w:
+            continue
+        try:
+            dt = _dt.datetime.strptime(_re.sub(r"\s+", " ", w.get_text(" ", strip=True)), "%A, %B %d, %Y @ %I:%M %p")
+        except Exception:
+            continue
+        title = h.get_text(" ", strip=True)
+        if not (today <= dt.date() <= horizon) or (dt, title.lower()) in seen:
+            continue
+        seen.add((dt, title.lower()))
+        a = card.select_one("a.wpem-event-action-url"); b = card.select_one(".wpem-event-banner-img")
+        out.append(_row("The Royal Room", dt.date().isoformat(), dt.strftime("%-I:%M %p"), title,
+                        a["href"] if a else "https://theroyalroomseattle.com/calendar/", (b.get("data-back") if b else "") or ""))
+    return out
+
 SOURCES = [
     {"name": "The Crocodile (calendar)", "parser": parse_crocodile, "urls": ["https://calendar.thecrocodile.com/"]},
     {"name": "Kremwerk (Squarespace events)", "parser": lambda t, d: _sv()._sqs_json_rows(t, d, "Kremwerk", "https://www.kremwerk.com"),
@@ -640,7 +666,8 @@ SOURCES = [
     {"name": "Neumos (events)", "parser": parse_neumos,
      "urls": ["https://www.neumos.com/events"]},
     # Round 3 (Dec 17 2026)
-    {"name": "Central Saloon (JSON-LD)", "parser": parse_centralsaloon, "urls": ["https://www.centralsaloon.com/"]},
+    {"name": "Central Saloon (JSON-LD)", "parser": parse_centralsaloon, "tls": True, "urls": ["https://www.centralsaloon.com/"]},   # plain requests get dropped from the runner
+    {"name": "The Royal Room (calendar)", "parser": parse_royalroom, "urls": ["https://theroyalroomseattle.com/calendar/"]},
     {"name": "Substation (event feed)", "parser": parse_substation, "urls": ["https://www.substationseattle.com/"]},
     {"name": "Dimitriou's Jazz Alley (calendar)", "parser": parse_jazzalley, "urls": ["https://www.jazzalley.com/www-home/calendar.jsp"]},
     {"name": "The Triple Door (mainstage calendar)", "parser": parse_tripledoor, "urls": ["https://thetripledoor.net/mainstage-calendar"]},
@@ -746,4 +773,8 @@ CAPTURE = [
     ("chapel", "https://www.thechapellounge.com/"),
     ("eganscal", "https://www.ballardjamhouse.com/schedule.html"),
     ("jazzalley-2", "https://www.jazzalley.com/www-home/calendar.jsp?page=2"),
+    # Round 4: Conor Byrne's Squarespace calendar by month; Darrell's calendar page.
+    ("conorbyrne-dec", "https://www.conorbyrnepub.com/api/open/GetItemsByMonth?month=12-2026&collectionId=676e3ce0982ca631ce4061ca"),
+    ("conorbyrne-jan", "https://www.conorbyrnepub.com/api/open/GetItemsByMonth?month=01-2027&collectionId=676e3ce0982ca631ce4061ca"),
+    ("darrells-cal", "https://darrellstavern.com/live-music-calendar/"),
 ]
