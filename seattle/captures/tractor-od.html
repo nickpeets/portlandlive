@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta content='text/html; charset=UTF-8' http-equiv='Content-Type'>
+<meta charset='utf-8'>
+<meta content='width=device-width, initial-scale=1, shrink-to-fit=no' name='viewport'>
+<script src="https://js.sentry-cdn.com/a8335de451bc4658917a3b0e84304cd8.min.js" crossorigin="anonymous"></script>
+<script>
+  window.sentryOnLoad = function () {
+    // Browser-only noise filters for #sentry-alerts (O-4667). Intentionally narrow:
+    // keep JSON parse failures, ReactOnRails render errors, and real app TypeErrors.
+    var EXTENSION_URL = /^(chrome|chrome-extension|moz-extension|safari-extension|safari-web-extension|webkit-masked-url):/i;
+  
+    function exceptionValues(event) {
+      return (event.exception && event.exception.values) || [];
+    }
+  
+    function framesFor(exception) {
+      return (exception.stacktrace && exception.stacktrace.frames) || [];
+    }
+  
+    function isExtensionFilename(filename) {
+      return typeof filename === "string" && EXTENSION_URL.test(filename);
+    }
+  
+    function isNoisySyntaxError(exception) {
+      if (!exception || exception.type !== "SyntaxError") return false;
+  
+      var message = exception.value || "";
+      // Keep real JSON.parse failures ("Unexpected end of JSON input", etc.).
+      if (/JSON/i.test(message)) return false;
+  
+      var frames = framesFor(exception);
+      // Truncated / mangled scripts often arrive with no usable frames.
+      if (frames.length === 0) return true;
+  
+      // Drop when every frame is from a browser extension.
+      if (frames.every(function (frame) { return isExtensionFilename(frame.filename); })) {
+        return true;
+      }
+  
+      return false;
+    }
+  
+    Sentry.init({
+      dsn: "https://a8335de451bc4658917a3b0e84304cd8@o375671.ingest.us.sentry.io/5195506",
+      // Alternatively, use `process.env.npm_package_version` for a dynamic release version
+      // if your build tool supports it.
+      release: "opendate@1.0.0",
+      environment: "production",
+      integrations: [
+        Sentry.browserTracingIntegration(),
+        Sentry.replayIntegration(),
+      ],
+      // Set tracesSampleRate to 1.0 to capture 100%
+      // of transactions for tracing.
+      // We recommend adjusting this value in production
+      // Learn more at
+      // https://docs.sentry.io/platforms/javascript/configuration/options/#traces-sample-rate
+      tracesSampleRate: 1.0,
+      // Set `tracePropagationTargets` to control for which URLs trace propagation should be enabled
+      tracePropagationTargets: [],
+      // Capture Replay for 10% of all sessions,
+      // plus for 100% of sessions with an error
+      // Learn more at
+      // https://docs.sentry.io/platforms/javascript/session-replay/configuration/#general-integration-configuration
+      replaysSessionSampleRate: 0.1,
+      replaysOnErrorSampleRate: 1.0,
+  
+      // Message matchers for junk that is never actionable for us.
+      // Exact strings / tight regexes only — avoid broad "Unexpected token" catches.
+      ignoreErrors: [
+        // Truncated or mangled scripts (network, adblock, mid-deploy cache).
+        "Unexpected end of input",
+        "Invalid or unexpected token",
+        /^Invalid regular expression: missing \//,
+        // Classic cross-origin script noise (also matches Sentry's
+        // "Event ErrorEvent captured as exception with message Script error." form).
+        /Script error\.?/,
+        // Ancient / odd WebViews.
+        "Can't find variable: HTMLDialogElement",
+        "HTMLDialogElement is not defined",
+        // Wallet / extension fights over window.ethereum.
+        /Cannot set property ethereum of #<Window> which has only a getter/,
+        /Cannot redefine property:\s*ethereum/,
+        // Third-party ads / GTM / native WebView bridges seen in recent alerts.
+        /iframeBridge/,
+        /adsParams/,
+        "gtmObject is not defined",
+        /Java bridge method invocation/,
+        "shared Env not inited yet",
+      ],
+  
+      // Never attribute extension-injected stacks to our app.
+      // Prefer scheme matching only — a path regex like /extensions\// would
+      // also match any future first-party URL containing that segment.
+      denyUrls: [
+        EXTENSION_URL,
+      ],
+  
+      beforeSend: function (event) {
+        var values = exceptionValues(event);
+        var i;
+  
+        for (i = 0; i < values.length; i++) {
+          if (isNoisySyntaxError(values[i])) {
+            return null;
+          }
+        }
+  
+        // Drop events whose stack is exclusively extension frames (any error type).
+        var allFrames = [];
+        for (i = 0; i < values.length; i++) {
+          allFrames = allFrames.concat(framesFor(values[i]));
+        }
+        if (allFrames.length > 0 && allFrames.every(function (frame) {
+          return isExtensionFilename(frame.filename);
+        })) {
+          return null;
+        }
+  
+        return event;
+      },
+    });
+  };
+</script>
+
+<title>Conor Byrne Pub | Seattle, WA | Shows</title>
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="xUiMh1e6FWAWLyKCHhkw2RMjpSLHKLOi9DXaYRJ1DhHbROhFXelRXkmg6yCPsv3N2mGuwBVUGOrBMq5teg8lZQ" />
+
+<link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96-9599d63751d297eb138305f34a185d0537e37ee377316d1de4704de0ee665d7a.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon-d0fb1d999265c53ce4d50ea73aabfff438519eb88c210afe52b793fbde1163ff.svg" />
+<link rel="shortcut icon" href="/assets/favicon/favicon-41f178d13ae1a8561fd6a50cab6b1eb4d2a543532bb804ecffc54cf8cc0748d9.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon-e5bd8154a542d0fe11fc1ec3a466eeed2ddbc3ebab6e7f6648583dc7314dc307.png" />
+<link rel="manifest" href="/assets/favicon/site-74a83d3ae62f7cd7efc3b0b9be2e68554428214d55eeaa1d4c49a34d63569503.webmanifest" />
+<link rel="stylesheet" href="/assets/public-59599096d9f473a2394db16ee9455c85d2031d602468fd8d14cfa2235898cf9c.css" media="all" />
+<link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700' rel='stylesheet'>
+
+
+
+<style>
+  html, body {
+    background: #FFFFFF !important;
+    color: #333333;
+  }
+  
+  .public-listing-text {
+    color: #333333 !important;
+  }
+  
+  .public-listing-date {
+    color: #1982c4;
+  }
+  
+  .confirm-card:hover {
+    border: 2px solid #f6f6f6 !important;
+  }
+  
+  .page-link {
+    background: none !important;
+  }
+</style>
+<style>
+  .venue-hero-section {
+    background: #000000;
+  }
+</style>
+
+
+</head>
+<body class='d-flex flex-column min-vh-100'>
+
+<div class='container'>
+<div class='row'>
+<div class='col-12'>
+<a target="_blank" href="https://www.opendate.io/"><img class="img-fluid" style="max-width: 160px;" src="/assets/Alt@3x-f4777c73dcdccad3159060581f50b37e84c5d2e8fc44f17b59020bfb0cf2f21b.png" />
+</a></div>
+</div>
+</div>
+<div class='container-fluid'>
+<div class='row venue-hero-section'>
+<div class='col-12'>
+<div class='card border-0' style='margin: 80px auto; max-width: 624px; border-radius: 16px;'>
+<div class='card-body text-center' style='padding: 40px;'>
+<p class='mb-0' style='font-size: 40px;'>
+<strong>Conor Byrne Pub</strong>
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class='container'>
+<div class='row'>
+<div class='col-12' style='margin-top: 24px;'>
+<p class='mb-0' style='font-size: 28px;'>
+<strong>
+Events
+</strong>
+</p>
+<ul class='list-group list-group-horizontal' style='margin-top: 10px;'>
+<li class='list-group-item bg-transparent border-0 pl-0 pr-2'>
+<a class="btn btn-link public-listing-text text-decoration-none" style="font-size: 12.8px; font-weight: 600; border-radius: 32px; padding: 9px 30px;" href="/v/conor-byrne-pub-1213">UPCOMING
+</a></li>
+<li class='list-group-item bg-transparent border-0 pl-0 pr-2'>
+<a class="btn btn-link public-listing-text text-decoration-none" style="font-size: 12.8px; font-weight: 600; border-radius: 32px; padding: 9px 30px;" href="/v/conor-byrne-pub-1213/past">PAST
+</a></li>
+</ul>
+</div>
+</div>
+<div class='form-row' style='margin-top: 12px;'>
+<div class='col-12 col-sm-6 col-md-4 col-xl-3' style='margin-bottom: 58px;'>
+<div class='card confirm-card' style='border-radius: 16px; border: 2px solid transparent; background: transparent;'>
+<div class='card-body' style='padding: 15px;'>
+<div style='margin-bottom: 20px;'>
+<img alt='Bess Atwell AT Conor Byrne Pub' class='consumer-order-img img-fluid' src='https://s3.amazonaws.com/opendate-aws-assets/confirms/main_event_images/000/778/526/compressed/bess_1.2.jpg?1791596470' style='border-radius: 16px;'>
+</div>
+<p class='mb-0 public-listing-text' style='font-size: 20px; line-height: 20px;'>
+<a target="_parent" class="public-listing-text stretched-link text-decoration-none" href="https://app.opendate.io/e/bess-atwell-at-conor-byrne-pub-march-12-2027-778526?default_theme=true"><strong>
+Bess Atwell AT Conor Byrne Pub
+</strong>
+</a></p>
+<p class='mb-0 public-listing-date' style='font-size: 13.6px; font-weight: 600; margin-top: 3px;'>
+March 12, 2027
+</p>
+<p class='mb-0 public-listing-date' style='font-size: 13.6px; font-weight: 600; margin-top: 3px;'>
+Doors: 8:00 PM - Show: 9:00 PM
+</p>
+<p class='mb-0 text-truncate public-listing-text' style='font-size: 13.6px; opacity: .85; margin-top: 3px;' title='Conor Byrne Pub • Seattle, WA'>
+Conor Byrne Pub • Seattle, WA
+</p>
+</div>
+</div>
+</div>
+<div class='col-12 col-sm-6 col-md-4 col-xl-3' style='margin-bottom: 58px;'>
+<div class='card confirm-card' style='border-radius: 16px; border: 2px solid transparent; background: transparent;'>
+<div class='card-body' style='padding: 15px;'>
+<div style='margin-bottom: 20px;'>
+<img alt='Tractor Presents: Sweet Megg w/ guests AT Conor Byrne Pub' class='consumer-order-img img-fluid' src='https://s3.amazonaws.com/opendate-aws-assets/confirms/main_event_images/000/803/740/compressed/_MG_3355.jpg?1797027623' style='border-radius: 16px;'>
+</div>
+<p class='mb-0 public-listing-text' style='font-size: 20px; line-height: 20px;'>
+<a target="_parent" class="public-listing-text stretched-link text-decoration-none" href="https://app.opendate.io/e/tractor-presents-sweet-megg-w-guests-at-conor-byrne-pub-april-23-2027-803740?default_theme=true"><strong>
+Tractor Presents: Sweet Megg w/ guests AT Conor Byrne Pub
+</strong>
+</a></p>
+<p class='mb-0 public-listing-date' style='font-size: 13.6px; font-weight: 600; margin-top: 3px;'>
+April 23, 2027
+</p>
+<p class='mb-0 public-listing-date' style='font-size: 13.6px; font-weight: 600; margin-top: 3px;'>
+Doors: 8:00 PM - Show: 9:00 PM
+</p>
+<p class='mb-0 text-truncate public-listing-text' style='font-size: 13.6px; opacity: .85; margin-top: 3px;' title='Conor Byrne Pub • Seattle, WA'>
+Conor Byrne Pub • Seattle, WA
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class='container-fluid mt-auto' style='padding-top: 24px;'>
+<div class='row'>
+<div class='col-12' style='background: #333333;'>
+<div class='text-center' style='padding: 77px 0;'>
+<a target="_blank" href="https://www.opendate.io/"><img class="img-fluid" style="max-width: 195px;" src="/assets/Logo-Horizontal-White@3x-9c50be3a5d43a31d7a52af0d0c766da5c568847e09f532074a3edcbf97e2cf7a.png" />
+</a><p class='text-white mb-0' style='font-size: 16px; margin-top: 15px;'>© 2026 Opendate</p>
+<p class='mb-0' style='font-size: 14px; margin-top: 10px;'>
+<a target="_blank" class="text-white" style="text-decoration: underline;" href="https://www.opendate.io/privacy">Privacy Policy</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+<script>
+//<![CDATA[
+window.gon={};gon.google_api_key="[key removed]";gon.google_static_maps_api_key="[key removed]";gon.turnstile_site_key="0x4AAAAAADrBO1OpuLnaSIHo";gon.ckeditor_license_key="eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NzA0MjIzOTksImp0aSI6ImE5ZGI4ZDBlLTJkMTAtNDMzZS05NmQzLTViZDZjZmU0OTQ4YSIsImxpY2Vuc2VkSG9zdHMiOlsiKi5vcGVuZGF0ZS5pbyIsIm9wZW5kYXRlLnRlc3QiXSwiZGlzdHJpYnV0aW9uQ2hhbm5lbCI6WyJzaCIsImRydXBhbCJdLCJ3aGl0ZUxhYmVsIjp0cnVlLCJmZWF0dXJlcyI6WyJEUlVQIiwiRE8iLCJGUCIsIlNDIiwiVE9DIiwiVFBMIiwiUE9FIiwiQ0MiLCJNRiIsIlNFRSIsIkVDSCIsIkVJUyIsIkxIIiwiRk9PIl0sInZjIjoiM2FkMmJhNjUifQ.3-tVmYpvunttEVz0pt_y89R4Qn5HyPsffrPrOvO_rEiKCNKeA-Hq_UWOmgtztd8TEL2eDT6gvpyyB-tEyvCzNw";gon.show_slot_chains={"show_slots":{"full":["early","late"],"early":["early"],"late":["late"]},"full_night":{"full":["full"],"early":["full"],"late":["full"]}};gon.timeZone="America/Los_Angeles";
+//]]>
+</script>
+<script src="//kit.fontawesome.com/688ba73e1b.js"></script>
+<meta data-ctx-id='1213' data-ctx-touch='true' data-ctx-type='venue_ownership' name='od-attribution'>
+
+
+<script src="/packs/od_embed.js" defer="defer"></script>
+<script src="/packs/od_attribution-5c2d4996d397c117.js" defer="defer"></script>
+<script src="/packs/lodash-883d5edc534841b3.js" defer="defer"></script>
+<script src="/packs/vendor-4f0998375d31ee65.js" defer="defer"></script>
+<script src="/packs/common-689d2f08dc7bddcd.js" defer="defer"></script>
+<script src="/packs/public-18c79bbdeb3ad4ad.js" defer="defer"></script>
+<script src="/assets/public-56a8800a89101b62e626adb42fbade602971348e13bd678b5f609d53a2fc776a.js"></script>
+
+
+
+</body>
+</html>

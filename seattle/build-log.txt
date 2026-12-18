@@ -3,41 +3,58 @@ Seattle: build for 2026-12-17
   Kremwerk (Squarespace events): 19 shows
   Little Red Hen (calendar): 10 shows
   Town Hall Seattle (Tribe REST): 12 shows
-  Nectar Lounge + Hidden Hall (calendar JSON-LD): 105 shows
-  El Corazon + The Funhouse (calendar): 66 shows
+  Nectar Lounge + Hidden Hall (calendar JSON-LD): 107 shows
+  El Corazon + The Funhouse (calendar): 70 shows
   Neumos (events): 12 shows
-  Ticketmaster: 0 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
-  Ticketmaster: 565 events -> 69 matched to venue rows, 466 added
+  WARN: Central Saloon (JSON-LD): ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) (https://www.centralsaloon.com/)
+  Central Saloon (JSON-LD): 0 shows
+  Substation (event feed): 53 shows
+  Dimitriou's Jazz Alley (calendar): 85 shows
+  The Triple Door (mainstage calendar): 18 shows
+  Skylark Cafe (calendar): 7 shows
+  note: Ticketmaster says 2026-12-26 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2026-12-27 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2026-12-28 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2026-12-28 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2026-12-29 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2026-12-30 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  Ticketmaster: 7 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
+  Ticketmaster: 566 events -> 74 matched to venue rows, 460 added
   Not shows: 2 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
-  Show kinds: {'comedy': 9, 'other': 35}
-  Ticketmaster: 74 resale-only links replaced with the venue's own page
+  Show kinds: {'comedy': 9, 'other': 37}
+  Ticketmaster: 68 resale-only links replaced with the venue's own page
+  Multi-show nights: 7 row(s) carry more than one show time (early + late)
   Left out: 35 show(s) at excluded rooms
-Wrote 738 Seattle shows across 48 venues ({'venue feed': 307, 'ticketmaster': 431}); 65 rooms in venues.json
+Wrote 894 Seattle shows across 51 venues ({'venue feed': 469, 'ticketmaster': 425}); 66 rooms in venues.json
+      85  Dimitriou's Jazz Alley
       85  The Neptune Theatre
       63  The Crocodile
       56  Hidden Hall
+      54  Substation
       52  Chop Suey
-      49  Nectar Lounge
+      51  Nectar Lounge
       44  Paramount Theatre
-      40  El Corazon
+      43  El Corazon
       27  The Moore Theatre
       26  The Showbox
+      26  The Funhouse
       25  Showbox SoDo
-      25  The Funhouse
       23  Taper Auditorium
       21  Climate Pledge Arena
       19  Kremwerk
       18  Neumos
       17  Tractor Tavern
-      17  Bottlerocket Social Hall Seattle
+      17  Bottlerocket Social Hall
       16  WaMu Theater
       12  Town Hall Seattle
       12  Clock-Out Lounge
       12  The 5th Avenue Theatre
+      11  The Triple Door
       10  Little Red Hen
-       7  Dimitriou's Jazz Alley
+       7  Skylark Cafe
        7  Pantages Theater
        7  Benaroya Hall
        6  Admiral Theatre
@@ -52,6 +69,3 @@ Wrote 738 Seattle shows across 48 venues ({'venue feed': 307, 'ticketmaster': 43
        2  Vashon Center for the Arts
        2  Lumen Field
        2  Chateau Ste. Michelle
-       1  Hotel Crocodile
-       1  Belltown Yacht Club
-       1  Cannonball Arts
