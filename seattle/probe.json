@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T00:41:04+00:00",
+  "at": "2026-12-18T00:44:51+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -335,7 +335,7 @@
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1103241,
+      "bytes": 1102312,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -755,7 +755,7 @@
     },
     "clockout-events": {
       "url": "https://clockoutlounge.com/events/",
-      "error": "TLSHTTPError: HTTP 404 from https://clockoutlounge.com/events/"
+      "error": "Timeout: Failed to perform, curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
     },
     "chopsuey-events": {
       "url": "https://chopsuey.com/events/",
@@ -821,7 +821,7 @@
     },
     "bluemoon": {
       "url": "https://www.thebluemoonseattle.com/",
-      "bytes": 709005,
+      "bytes": 709003,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -830,18 +830,24 @@
     },
     "darrells": {
       "url": "https://www.darrellstavern.com/",
-      "bytes": 139166,
+      "bytes": 139240,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
     "timstavern": {
       "url": "https://www.timslivemusic.com/",
-      "error": "ChallengeError: challenge status 403 from https://www.timslivemusic.com/"
+      "bytes": 333954,
+      "via": "tls",
+      "hints": [
+        "dice.fm",
+        "venuepilot"
+      ],
+      "aeg_ids": []
     },
     "slims": {
       "url": "https://www.slimslastchance.com/",
-      "bytes": 668242,
+      "bytes": 668160,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -869,6 +875,27 @@
     "jazzalley-2": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp?page=2",
       "bytes": 38451,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "conorbyrne-dec": {
+      "url": "https://www.conorbyrnepub.com/api/open/GetItemsByMonth?month=12-2026&collectionId=676e3ce0982ca631ce4061ca",
+      "bytes": 2,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "conorbyrne-jan": {
+      "url": "https://www.conorbyrnepub.com/api/open/GetItemsByMonth?month=01-2027&collectionId=676e3ce0982ca631ce4061ca",
+      "bytes": 2,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "darrells-cal": {
+      "url": "https://darrellstavern.com/live-music-calendar/",
+      "bytes": 104719,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
