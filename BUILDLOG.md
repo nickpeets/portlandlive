@@ -4,6 +4,17 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### f48e4d73 — Band alerts for every city
+
+**2026-12-17** (Nick: "same every new city"). This is the Supabase side of band alerts per city. **supabase/schema-band-alerts-cities.sql** runs once after schema-band-alerts.sql.
+
+- `band_alert_cities` holds base, name and file. Portland is '' with /og/new-acts.json and Seattle is /seattle with /seattle/new-acts.json. A new city is one row.
+- `band_alert_runs` is now keyed by (day, base). The fetch asks for every active city's file and the sweep handles each one.
+- A city's first ok day only records the baseline, so Seattle's first file (where every act is new) sends nothing.
+- `band_alerts.base` is new. Email links go to rainorshows.com<base>/show/<slug>/, and the one-alert subject names the city.
+- `my_band_alerts` returns base. In the app, the bell switches to that city, or on the website it goes to that city's show page.
+- currentCity() now detects any city base from CITIES.
+
 ### 64bc1319 — Cities get Portland's features (pages, Picks, resale links, new-acts)
 
 **2026-12-17** (Nick, on Seattle missing Picks, band alerts and show link pages: "yes" / "same every new city"). Everything is driven by the city file. city_seattle.py now sets BASE "/seattle", REGION "WA", LISTED False and PICK_ROOMS (Climate Pledge, WaMu, Paramount, Moore, Neptune, both Showboxes, Benaroya, Crocodile, Neumos, Tractor, El Corazon, Nectar, Hidden Hall, Jazz Alley, Triple Door, Marymoor, Ste. Michelle, White River, Lumen, T-Mobile).
