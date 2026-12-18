@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 56004fe92 — Daily auto-repair: Goodfoot snapshot, test suite green again
+
+**2026-12-18** (daily auto-repair, Friday). Health: no zero/expired/short/stale items. The Goodfoot still walled from the runner, on its Dec 16 snapshot (2 days old); thegoodfoot.com/music/ answered the web reader with the same listings Dec 18 - Feb 4 as Dec 16 (nothing new, none gone), so the two past nights were dropped and the stamp moved to Dec 18 (39 events, good through Dec 21). test_parsers.py had been stopping before ALL PASS since the cities change (64bc1319): seo_pages' write() now calls self.localize and spare_room_runon_check's bare writer object had none; the test now stubs it. Left alone: Norse Hall dark 13 days (may_be_empty; Grieg Lodge's special-events page lists only the Dec 5/12 Christmas parties, Syttende Mai May 17 and the Nov 2027 lutefisk dinner, no concerts). Not Monday: no spot audit (next: venues 11-15 after Aurora Vineyards).
+
 ### f48e4d73 — Band alerts for every city
 
 **2026-12-17** (Nick: "same every new city"). This is the Supabase side of band alerts per city. **supabase/schema-band-alerts-cities.sql** runs once after schema-band-alerts.sql.
