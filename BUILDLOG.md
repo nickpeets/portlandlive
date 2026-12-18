@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 7c558b56 — Seattle: five more rooms + round-3 captures
+
+**2026-12-17** (Nick: "start promoting seattle shows to seattle audience and getting more granular on seattle venues/bands/festivals"). New readers in city_seattle.py, written against seattle/captures/: Central Saloon (JSON-LD; time/price/age from the description), Substation (the Astro EventFeed props: Eventbrite ids, local start, ticket link, poster), Dimitriou's Jazz Alley (a run becomes one row a night, dark Mondays, 7:30 PM first set as the educated guess), The Triple Door (mainstage month grid, "Closed" cells skipped), Skylark Cafe (Webflow list; its "7:00 AM" evening sets are read as PM). On the captures: 9 / 49 / 85 nights / 18 / 6. Suite: seattle_rooms3_check. The capture list gains round 3 (Royal Room, Vera, Laughs REST feeds; Tractor, Clock-Out, Chop Suey event pages; Sunset on DICE; Sea Monster; Fremont Abbey; Triple Door's next month; Jazz Alley page 2) and rooms new to the list: Conor Byrne Pub, Blue Moon Tavern, Darrell's Tavern, Tim's Tavern, Slim's Last Chance, Baba Yaga, The Chapel Lounge, Egan's schedule. plan/seattle-venues.md: High Dive closed (2025, the owners moved to Hidden Hall); Columbia City Theater's domain serves a casino spam page; no Seattle festival had a 2027 lineup out yet (watch list added). Portland untouched.
+
 ## da430e25 — Swipe back: no flash of the next show
 
 Dec 17 2026, Nick: "when you swipe right on the app, another blip of another show comes up." Swiping right (back) flew the top card off over the NEXT show's card, then redrew to the previous show. Now, as soon as the card heads right, the previous show's card is built underneath and the forward stack is hidden; dragging back left swaps them again, and a short drag snaps back and removes it. Checked at 390 in app mode: drag right shows "Pop-Up Performance" (the previous show) underneath, lands on 1 of 35; forward swipes unchanged; no page errors.
