@@ -25,6 +25,19 @@ LABEL = "Seattle"
 BASE = "/seattle"
 REGION = "WA"
 LISTED = False          # unlisted until the launch announcement (Nick, Dec 17 2026)
+# Resale (Vivid via Impact): only catalog rows with a Seattle-area ZIP, plus the catalog's spellings of our rooms
+# where the loose match can't tell (Dec 17 2026, Nick: "make sure second market tickets ... are wired in").
+VIVID_ZIPS = ("980", "981", "982", "983", "984")
+VIVID_ALIASES = {
+    "Showbox at the Market": "The Showbox",
+    "The Showbox at the Market": "The Showbox",
+    "Showbox SODO": "Showbox SoDo",
+    "Jazz Alley": "Dimitriou's Jazz Alley",
+    "Benaroya Hall - Taper Auditorium": "Taper Auditorium",
+    "Benaroya Hall - S. Mark Taper Foundation Auditorium": "Taper Auditorium",
+    "WaMu Theater at Lumen Field Event Center": "WaMu Theater",
+    "5th Avenue Theatre": "The 5th Avenue Theatre",
+}
 PICK_ROOMS = {
     "Climate Pledge Arena", "WaMu Theater", "Paramount Theatre", "The Moore Theatre", "The Neptune Theatre",
     "The Showbox", "Showbox SoDo", "Benaroya Hall", "The Crocodile", "Neumos", "Tractor Tavern",
