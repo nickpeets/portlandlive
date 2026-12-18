@@ -37,6 +37,8 @@ VIVID_ALIASES = {
     "Benaroya Hall - S. Mark Taper Foundation Auditorium": "Taper Auditorium",
     "WaMu Theater at Lumen Field Event Center": "WaMu Theater",
     "5th Avenue Theatre": "The 5th Avenue Theatre",
+    "Rialto Theater Tacoma": "Rialto Theater",
+    "Cannonball Arts Center": "Cannonball Arts",
 }
 PICK_ROOMS = {
     "Climate Pledge Arena", "WaMu Theater", "Paramount Theatre", "The Moore Theatre", "The Neptune Theatre",
