@@ -12134,7 +12134,7 @@ $('.masthead-brand').addEventListener('click', function(){
 // here was checked against the sources linked on the card before it went in.
 // Nothing about these rooms appears in the feed, the venue list, or the
 // Latest photos strip -- finding them is the fun.
-const GHOSTS = [
+const GHOSTS_PDX = [
   { slug:'satyricon', name:'Satyricon', where:'125 NW Sixth Ave \u00b7 Old Town', years:'1983\u20132010',
     line:'The longest-running punk club in the West \u2014 the one they called the CBGB of the West Coast.',
     facts:['The building was a horse stable in the early 1900s.', 'Named after the 1969 Fellini film.', 'Where Kurt Cobain and Courtney Love are said to have first met.', 'Closed in 2003, came back all-ages in 2006, closed for good in 2010, and was torn down in 2011.'],
@@ -12206,6 +12206,66 @@ const GHOSTS = [
     src:[['BarFly','http://www.barflymag.com/portland/bar/green-room']],
     alias:['green room','the green room','greenroom'] }
 ];
+// Seattle's ghost rooms (Dec 17 2026, Nick: "also ghost rooms for seattle"). Same rules: every fact checked
+// against the linked sources; they only answer searches on rainorshows.com/seattle (and the app set to SEA).
+const GHOSTS_SEA = [
+  { slug:'sea-ok-hotel', name:'OK Hotel', where:'212 Alaskan Way S \u00b7 Pioneer Square', years:'1987\u20132001',
+    line:'The all-ages club under the viaduct where Nirvana played \u201cSmells Like Teen Spirit\u201d for the first time.',
+    facts:['Nirvana debuted \u201cSmells Like Teen Spirit\u201d here on April 17, 1991, a gas-money gig before they drove to L.A. to record Nevermind.', 'Mudhoney, Tad, Mother Love Bone and Soundgarden all played it.', 'The 2001 Nisqually earthquake damaged the building and closed the club.', 'The building became apartments and artist studios.'],
+    src:[['HistoryLink','https://www.historylink.org/file/11002'],['Cascade PBS','https://www.cascadepbs.org/culture/2022/05/seattles-iconic-grunge-venue-ok-hotel-goes-vegan/']],
+    alias:['ok hotel','the ok hotel','o.k. hotel','the o.k. hotel'] },
+  { slug:'sea-the-vogue', name:'The Vogue', where:'2018 1st Ave \u00b7 Belltown', years:'1983\u20131999 on First Ave',
+    line:'Belltown\u2019s dance club that put rock bands on stage on its off nights.',
+    facts:['Became the Vogue in 1983, a post-disco dance club that still booked live bands on its off nights.', 'Nirvana played a Sub Pop Sunday showcase here with Blood Circus on April 24, 1988, often called its first real Seattle show.', 'The club moved to 11th Ave on Capitol Hill; the First Ave space became the hair salon Vain.'],
+    src:[['HistoryLink','https://www.historylink.org/file/22527'],['The Stranger','https://www.thestranger.com/columns/2000/10/12/5211/i-bet-you-didnt-know'],['Seattle Music Map','https://seattle.gov/documents/Departments/FilmAndMusic/SeattleMusicMapComplete.pdf']],
+    alias:['the vogue','vogue','vogue seattle'] },
+  { slug:'sea-rkcndy', name:'RKCNDY', where:'Eastlake, by the Denny Way overpass', years:'1991\u20131999',
+    line:'The punk and rock club that bookended the Denny overpass with the Off Ramp.',
+    facts:['Pearl Jam and Soundgarden played it, repeatedly.', 'One of the few reliable rooms for Seattle hip-hop in the \u201990s.', 'Closed on Halloween night, 1999.'],
+    src:[['KEXP','https://kexp.org/read/2019/7/9/independent-venue-week-rkcndy-conversation-gaylon-henry-k-streetnative/'],['Seattle Times','https://archive.seattletimes.com/archive/19990915/2983164/all-ages-rkcndy-club-to-close-its-doors-oct-31']],
+    alias:['rkcndy','rock candy','rkcndy seattle'] },
+  { slug:'sea-off-ramp', name:'The Off Ramp', where:'109 Eastlake Ave E \u00b7 Eastlake', years:'closed March 1999',
+    line:'The grunge mecca on the other side of the overpass.',
+    facts:['The address has been a bar or music room since 1910: Cafe Au Go Go, Sub-Zero, the Off Ramp, Graceland, and now El Corazon.', 'Pearl Jam played its first show in this building.', 'Graceland opened in the space after the Off Ramp closed in 1999.'],
+    src:[['Seattle Times','https://archive.seattletimes.com/archive/19990915/2983164/all-ages-rkcndy-club-to-close-its-doors-oct-31'],['KOMO','https://komonews.com/news/local/seattle-nightclub-el-corazon-site-of-pearl-jams-first-show-is-getting-demolished']],
+    alias:['off ramp','the off ramp','offramp','off ramp cafe','graceland','graceland seattle'] },
+  { slug:'sea-velvet-elvis', name:'Velvet Elvis Arts Lounge', where:'Pioneer Square', years:'1993\u20131999',
+    line:'Six years of all-ages punk matinees in Pioneer Square.',
+    facts:['Future members of Modest Mouse and 764-HERO came up through its all-ages shows.', 'It closed at the end of June 1999.'],
+    src:[['Seattle Times','https://archive.seattletimes.com/archive/19990915/2983164/all-ages-rkcndy-club-to-close-its-doors-oct-31'],['Seattle Weekly','https://www.seattleweekly.com/?p=109226']],
+    alias:['velvet elvis','the velvet elvis','velvet elvis arts lounge'] },
+  { slug:'sea-gorilla-gardens', name:'Gorilla Gardens', where:'Edge of Chinatown-International District', years:'1980s',
+    line:'Two auditoriums of punk on the edge of Chinatown.',
+    facts:['A two-room space that hosted some of Seattle\u2019s great early punk shows.', 'One of the first victims of the city\u2019s Teen Dance Ordinance: a police raid closed it.'],
+    src:[['Seattle Weekly','https://www.seattleweekly.com/?p=109226']],
+    alias:['gorilla gardens','gorilla garden','the gorilla gardens'] },
+  { slug:'sea-re-bar', name:'Re-bar', where:'1114 Howell St \u00b7 Denny Triangle', years:'1990\u20132020',
+    line:'Nightclub, cabaret, theater and queer refuge for thirty years.',
+    facts:['Opened in January 1990.', 'Hosted Nirvana\u2019s Nevermind release party on September 13, 1991.', 'Disco nights, art shows, theater, drag, burlesque and live bands.', 'Closed its Howell Street home for good during the 2020 shutdown.'],
+    src:[['Wikipedia','https://en.wikipedia.org/wiki/Re-bar_(Seattle)'],['KEXP','https://kexp.org/podcasts/sound-vision/2020/5/12/nirvana-dina-martina-memories-seattles-re-bar'],['MoPOP','https://mopop.emuseum.com/objects/38142/rebar-exterior-seattle-wa--april-1997']],
+    alias:['re-bar','rebar','re bar','the re-bar'] },
+  { slug:'sea-moes', name:'Moe\u2019s Mo\u2019Roc\u2019N Cafe', where:'10th Ave & E Pike St \u00b7 Capitol Hill', years:'mid-\u201990s',
+    line:'The clown-crazy Capitol Hill room that came back as Neumos.',
+    facts:['A destination for thousands of indie and alternative acts in the \u201990s.', 'Wire sculptures, art shows and a clown-faced archway.', 'Relaunched in 2003 as Neumos, pronounced \u201cnew Moe\u2019s.\u201d'],
+    src:[['MoPOP','https://hiddenworlds.mopop.org/about-mopop/the-mopop-blog/posts/2019/may/mo-roc-a-closer-look-at-the-moe-arch']],
+    alias:['moes','moe\'s','moe\'s mo\'roc\'n','moes moroccan','moe\'s mo\'roc\'n cafe','mo roc n cafe','moes cafe'] },
+  { slug:'sea-crocodile-cafe', name:'The Crocodile Cafe (2nd Ave)', where:'2200 2nd Ave \u00b7 Belltown', years:'1991\u20132020',
+    line:'The living room of grunge, before the Croc moved up the street.',
+    facts:['Opened in 1991, two weeks after Nirvana debuted \u201cSmells Like Teen Spirit\u201d at the OK Hotel.', 'Closed in 2007 for money troubles, then came back.', 'Moved four blocks north in 2020; the Crocodile lives on at 2505 1st Ave.'],
+    src:[['Cascade PBS','https://www.cascadepbs.org/culture/2020/11/crocodile-was-always-more-seattle-music-venue'],['KOMO','https://komonews.com/news/local/gallery/crocodile-cafe-living-room-of-grunge-closes?photo=1']],
+    alias:['crocodile cafe','the crocodile cafe','croc cafe','old crocodile','old croc'] },
+  { slug:'sea-high-dive', name:'High Dive', where:'513 N 36th St \u00b7 Fremont', years:'closed 2025',
+    line:'The dive with the neon diving lady, kitty-corner from the Lenin statue.',
+    facts:['Nectar Lounge\u2019s sister room: a long bar, then a big dance floor and stage.', 'Its people moved the show around the corner to Hidden Hall in 2025.'],
+    src:[['KNKX','https://www.knkx.org/jazz/2025-04-11/hidden-hall-nectar-high-dive-live-music-brouwers-fremont-seattle-jazz-funk'],['Seattle Times','https://theticket.seattletimes.com/top-picks/where-to-see-concerts-in-fremont-and-ballard-high-dive/']],
+    alias:['high dive','the high dive','highdive'] },
+  { slug:'sea-madame-lous', name:'Madame Lou\u2019s & Here-After', where:'2505 1st Ave (downstairs) \u00b7 Belltown', years:'closed December 2025',
+    line:'The Crocodile\u2019s two little basement rooms.',
+    facts:['Both closed in December 2025, leaving the main Crocodile room upstairs.'],
+    src:[['getmorestreams','https://getmorestreams.com/?p=9061']],
+    alias:['madame lous','madame lou\'s','here-after','here after','hereafter'] }
+];
+const GHOSTS = (typeof currentCity === 'function' && currentCity() === 'sea') ? GHOSTS_SEA : GHOSTS_PDX;
 const GHOST_BY_SLUG = {}; GHOSTS.forEach(function(g){ GHOST_BY_SLUG[g.slug] = g; });
 function ghostNorm(s){ return String(s || '').toLowerCase().replace(/[\u2018\u2019']/g, '\'').replace(/\s+/g, ' ').trim(); }
 function ghostForQuery(q){
@@ -12326,7 +12386,7 @@ function flyerMode(){
 // ---- The ghost card that floats up from a search ---------------------------
 let _ghostShown = '';
 // Ghost ranks (Sep 25 2026, Nick picked ranks + ghost stubs over one counter).
-const GHOST_RANKS = [[1, 'Wanderer', '\ud83d\udd6f\ufe0f'], [5, 'Medium', '\ud83d\udd2e'], [10, 'S\u00e9ance', '\ud83d\udc7b'], [14, 'Keeper of the Flame', '\ud83d\udd25']];
+const GHOST_RANKS = [[1, 'Wanderer', '\ud83d\udd6f\ufe0f'], [5, 'Medium', '\ud83d\udd2e'], [10, 'S\u00e9ance', '\ud83d\udc7b'], [GHOSTS.length, 'Keeper of the Flame', '\ud83d\udd25']];
 function ghostRank(n){ let r = null; GHOST_RANKS.forEach(function(x){ if(n >= x[0]) r = x; }); return r; }
 // The ghost from the card, with the number of rooms found inside (Sep 25
 // 2026, Nick). Cream until all 14 are found, then gold.
@@ -12446,7 +12506,7 @@ async function eggProfileSection(page, p, isMe, withheld){
     return '<div class="egg-pin' + (done ? ' gold' : '') + '"><span class="egg-pin-e">' + emoji + '</span><b>' + label + '</b><span>' + n + ' of ' + of + '</span></div>';
   };
   // Rooms found: the ghost with the count inside, and the rank it's reached
-  // (Wanderer 1, Medium 5, Seance 10, Keeper of the Flame 14).
+  // (Wanderer 1, Medium 5, Seance 10, Keeper of the Flame = every ghost in your city: 14 Portland, 11 Seattle).
   const nF = found.length, rank = ghostRank(nF);
   const ghostPin = '<div class="egg-pin ghost-pin' + (nF >= GHOSTS.length ? ' gold' : '') + '">' + ghostSvg(nF, 44)
     + '<b>' + esc(rank ? rank[1] : 'Ghost hunter') + '</b><span>' + nF + ' of ' + GHOSTS.length + ' found</span></div>';
