@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 56156aeb — On This Day (Portland + Seattle live music history)
+
+**2026-12-17** (Nick: "THIS DAY IN SEATTLE LIVE MUSIC HISTORY...get on it, add it to the app for both cities, and make a schedule for each city to troll for content in that section and post daily as well along side the daily show"). There is now one history file per city, history/portland.json and history/seattle.json. Each entry has date, mmdd, artist, title, body, sources and image, and each city's daily history task writes its file. The new route #/history (and #/history/<date>) opens on today's piece for the current city, matching by date or else by month and day, shows earlier days below, and takes comments (key history-<city>-<date>). It's reachable from the desktop "On This Day" pill, phone Browse, and the app's Sections menu, where it leaves the deck. history/import_doc.py loads the Portland log (project doc claude/history-posts.md) into portland.json. Seeded: Portland Dec 17, Queens of the Stone Age at the Roseland (12.17.07), and Seattle Dec 17, Soundgarden at Mercer Arena (12.17.96). Checked at 390 and 1280 and in the app (?app=1, Sections → On This Day): no page errors.
+
 ### c82ae7a7 — Seattle: The Royal Room; Central Saloon fixed
 
 **2026-12-17.** The first round-3 build gave Seattle 894 shows (from 738) at 51 rooms: Substation 54, Jazz Alley 85 nights, Triple Door 11, Skylark 7. Central Saloon came back with 0 because its server dropped the runner's plain request. The probe got in with the TLS fetch, so the source now sets `tls: True`. New: The Royal Room reads WP Event Manager's list on /calendar/ (47 upcoming, poster and time on each); fixture and suite case added. Round-4 captures: Conor Byrne's Squarespace calendar by month (collection 676e3ce0982ca631ce4061ca) and Darrell's calendar page. Seen in round 3: The Chapel Lounge's domain serves a gambling spam page, Tim's Tavern sits behind a bot wall, and Blue Moon and Slim's are Wix sites.
