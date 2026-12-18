@@ -2237,7 +2237,25 @@ def vivid_fetch_feed():
         return ""
 
 
-def vivid_index(feed_text, venue_names):
+_VIVID_CITY_TAIL = re.compile(r"\s*(?:-|,|at)?\s*(?:seattle|portland|wa|or|washington|oregon)\s*$")
+
+
+def _vivid_norm(name):
+    """Loose venue key so 'Paramount Theatre - Seattle' meets 'Paramount Theatre' and 'Showbox at the
+    Market' meets 'The Showbox' only through VIVID_VENUE_MAP (Dec 17 2026: Seattle's big rooms had no
+    resale links because the catalog spells them differently)."""
+    n = (name or "").lower().replace("&", " and ").replace("theater", "theatre")
+    n = re.sub(r"[\u2019'`.]", "", n)
+    for _ in range(3):
+        n = _VIVID_CITY_TAIL.sub("", n.strip())
+    n = re.sub(r"^the\s+", "", n)
+    return re.sub(r"[^a-z0-9]+", " ", n).strip()
+
+
+VIVID_UNMATCHED = {}   # in-area catalog venues the site doesn't know, with counts (written to the build log)
+
+
+def vivid_index(feed_text, venue_names, zips=None):
     """{(venue, date): (tracked_url, lowest_price)} for Portland-area rows at
     venues the site knows. Pure; used by the suite against a saved sample."""
     lines = feed_text.splitlines()
@@ -2250,6 +2268,10 @@ def vivid_index(feed_text, venue_names):
         print(f"  WARN: Vivid: feed columns changed; missing {[k for k in need if k not in ix]}")
         return {}
     known = set(venue_names)
+    loose = {}
+    for k in known:
+        loose.setdefault(_vivid_norm(k), set()).add(k)
+    VIVID_UNMATCHED.clear()
     out = {}
     for line in lines[1:]:
         cols = line.split("\t")
@@ -2258,9 +2280,18 @@ def vivid_index(feed_text, venue_names):
         addr = cols[ix["Text3"]]
         if not _VIVID_AREA.search(addr):
             continue
+        if zips:
+            mz = re.search(r"\b(\d{5})\b", addr)
+            if not mz or not mz.group(1).startswith(tuple(zips)):
+                continue
         venue = VIVID_VENUE_MAP.get(cols[ix["Text1"]], cols[ix["Text1"]])
         if venue not in known:
-            continue
+            cand = loose.get(_vivid_norm(venue)) or set()
+            if len(cand) == 1:
+                venue = next(iter(cand))
+            else:
+                VIVID_UNMATCHED[cols[ix["Text1"]]] = VIVID_UNMATCHED.get(cols[ix["Text1"]], 0) + 1
+                continue
         url = cols[ix["Product URL"]]
         try:
             import urllib.parse
@@ -2965,6 +2996,9 @@ def main():
         _vi = vivid_index(_vf, {r.get("venue") for r in shows})
         _vn = vivid_apply(shows, _vi)
         print(f"  Vivid: {len(_vi)} Portland-area events in the catalog -> {_vn} rows linked")
+        _top = sorted(VIVID_UNMATCHED.items(), key=lambda kv: -kv[1])[:25]
+        if _top:
+            print("  Vivid venues we don't carry (top): " + "; ".join(f"{k} {v}" for k, v in _top))
 
     # drop past shows
     # Drop past shows using US Pacific time (venues' local zone), not the

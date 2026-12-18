@@ -283,7 +283,12 @@ def build(key):
     try:
         _vf = bs.vivid_fetch_feed()
         if _vf:
-            print(f"  Vivid: {bs.vivid_apply(shows, bs.vivid_index(_vf, {r.get('venue') for r in shows}))} resale links")
+            bs.VIVID_VENUE_MAP.update(getattr(city, "VIVID_ALIASES", {}))
+            _vi = bs.vivid_index(_vf, {r.get('venue') for r in shows}, zips=getattr(city, "VIVID_ZIPS", None))
+            print(f"  Vivid: {len(_vi)} catalog nights at our rooms -> {bs.vivid_apply(shows, _vi)} resale links")
+            _top = sorted(bs.VIVID_UNMATCHED.items(), key=lambda kv: -kv[1])[:30]
+            if _top:
+                print("  Vivid venues we don't carry (top): " + "; ".join(f"{k} {v}" for k, v in _top))
     except Exception as e:
         print(f"  Vivid skipped ({type(e).__name__}: {e})")
     from collections import Counter
