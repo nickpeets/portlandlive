@@ -1496,6 +1496,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
           <option value="festivals" id="phoneBrowseFestivals" hidden>Festivals</option>
           <option value="allages">All Ages</option>
           <option value="outoftown">Further Out</option>
+          <option value="history">On This Day</option>
           <option value="stories" id="phoneBrowseStories" hidden>Liner Notes</option>
         </select>
       </div>
@@ -1525,6 +1526,8 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
       </label>
       <!-- Liner Notes (the Stories section; named Sep 23 2026): writers only until it goes public. -->
       <a class="pill pill-when" id="storiesPill" href="#/stories" hidden><span>Liner Notes</span></a>
+      <!-- On This Day (Dec 17 2026): the city's live music history piece for today. -->
+      <a class="pill pill-when" id="historyPill" href="#/history"><span>On This Day</span></a>
       <!-- All Ages: a door-policy filter, not a taste judgement. Deliberately
            narrows to shows we KNOW are all-ages; it never hides 21+ shows on the
            strength of a guess, because most of the feed has no age published at
@@ -4610,6 +4613,8 @@ function parseRoute(){
   if(/^#\/giveaway\/?(?:\?.*)?$/.test(h)) return {type:'giveaway'};
   if(/^#\/requests\/?$/.test(h)) return {type:'requests'};
   if(/^#\/stories\/?$/.test(h)) return {type:'stories'};
+  m = /^#\/history(?:\/(\d{4}-\d{2}-\d{2}))?\/?$/.exec(h);
+  if(m) return {type:'history', date:m[1] || ''};
   m = /^#\/stories\/edit\/([A-Za-z0-9-]+)\/?$/.exec(h);
   if(m) return {type:'storyedit', id:m[1]};
   m = /^#\/story\/([A-Za-z0-9-]+)\/?$/.exec(h);
@@ -4799,6 +4804,7 @@ async function router(){
     return;
   }
   if(route.type === 'stories'){ await renderStoriesRoute(); return; }
+  if(route.type === 'history'){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); } await renderHistoryRoute(route.date); return; }
   if(route.type === 'story'){ await renderStoryRoute(route.key); return; }
   if(route.type === 'storyedit'){ await renderStoryEditRoute(route.id); return; }
   if(route.type === 'venue'){
@@ -5771,6 +5777,58 @@ function srMountShows(root){
 }
 function srNotFound(wrap){
   wrap.innerHTML = '<div class="sub-page"><h1 class="sub-title">Nothing here</h1><p class="sub-lead">That page isn\u2019t available. <a href="#">Back to shows</a></p></div>';
+}
+// On This Day (Dec 17 2026, Nick: "THIS DAY IN SEATTLE LIVE MUSIC HISTORY...add it to the app for both
+// cities"). history/<city>.json is written by each city's daily history task (verified pieces: the bill,
+// date, venue, a few lines of colour, setlist, lineup). The page opens on today's piece for the city
+// you're in, with the earlier days below.
+const HIST_FILE = { pdx: 'portland', sea: 'seattle' };
+let HIST_CACHE = {};
+async function histLoad(){
+  const c = currentCity();
+  if(HIST_CACHE[c]) return HIST_CACHE[c];
+  try{
+    const r = await fetch('/history/' + HIST_FILE[c] + '.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
+    HIST_CACHE[c] = r.ok ? await r.json() : { entries: [] };
+  }catch(_){ HIST_CACHE[c] = { entries: [] }; }
+  return HIST_CACHE[c];
+}
+function histBody(t){
+  return String(t || '').split(/\n\s*\n/).map(function(b, i){
+    const lines = b.split('\n');
+    if(i === 0) return '<p class="hs-bill"><b>' + esc(lines[0]) + '</b>' + lines.slice(1).map(function(l){ return '<br>' + esc(l); }).join('') + '</p>';
+    if(lines.length > 1 && /:$/.test(lines[0])) return '<p><b>' + esc(lines[0]) + '</b>' + lines.slice(1).map(function(l){ return '<br>' + esc(l); }).join('') + '</p>';
+    return '<p>' + lines.map(esc).join('<br>') + '</p>';
+  }).join('');
+}
+async function renderHistoryRoute(date){
+  const wrap = $('#results');
+  const city = CITIES[currentCity()].name;
+  $('#resultCount').textContent = 'On This Day';
+  clearTogglePills();
+  wrap.innerHTML = '<div class="sub-page"><p class="sub-lead">One moment\u2026</p></div>';
+  try{ if(typeof trackView === 'function') trackView('/#/history' + (date ? '/' + date : '')); }catch(_){}
+  const d = await histLoad();
+  if(parseRoute().type !== 'history') return;
+  const all = (d.entries || []).slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+  const today = (typeof pacificTodayISO === 'function' ? pacificTodayISO() : new Date().toISOString().slice(0, 10));
+  let e = date ? all.find(function(x){ return x.date === date; }) : (all.find(function(x){ return x.date === today; }) || all.find(function(x){ return x.mmdd === today.slice(5); }));
+  let html = '<article class="sr-page sr-article hs-page"><div class="sr-kicker">On This Day \u00b7 ' + esc(city) + '</div>';
+  if(e){
+    html += '<h1 class="sr-title">' + esc(e.title) + '</h1>'
+      + (e.image ? '<img class="sr-cover" src="' + esc(e.image) + '" alt="">' : '')
+      + '<div class="sr-paper">' + histBody(e.body) + (e.sources ? '<p class="hs-src">Sources: ' + esc(e.sources) + '</p>' : '') + '</div>';
+  } else {
+    html += '<h1 class="sr-title">This Day in ' + esc(city) + ' Live Music History</h1><p class="sub-lead">Today\u2019s piece isn\u2019t up yet. Check back later today.</p>';
+  }
+  const rest = all.filter(function(x){ return !e || x.date !== e.date; });
+  if(rest.length){
+    html += '<div class="hs-more"><div class="sr-kicker">More days</div>' + rest.map(function(x){
+      return '<a class="sr-draft" href="#/history/' + esc(x.date) + '"><b>' + esc(x.artist) + '</b><span>' + esc(new Date(x.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + '</span></a>';
+    }).join('') + '</div>';
+  }
+  wrap.innerHTML = html + '</article>';
+  if(e){ const art = wrap.querySelector('.hs-page'); if(art && typeof mountComments === 'function') mountComments(art, 'history-' + HIST_FILE[currentCity()] + '-' + e.date); }
 }
 async function renderStoriesRoute(){
   linerNotesSeen();
@@ -11482,6 +11540,7 @@ $('#phoneBrowse').addEventListener('change', e => {
                 festivals:'festivalsToggle', outoftown:'outOfTownToggle' };
   if(v === 'all' || !v){ goHome(); return; }
   if(v === 'stories'){ location.hash = '#/stories'; return; }
+  if(v === 'history'){ location.hash = '#/history'; return; }
   const t = ids[v] && document.getElementById(ids[v]);
   if(t && !t.classList.contains('on')) t.click();
 });
@@ -12619,6 +12678,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 @keyframes eggGlow{0%,100%{filter:none;transform:none}25%{filter:drop-shadow(0 0 10px #ffff00) brightness(1.25);transform:scale(1.12)}55%{filter:drop-shadow(0 0 16px #ffff00) brightness(1.35);transform:scale(1.06)}}
 /* ===== Stories (Sep 23 2026) ===== */
 .sr-page{max-width:680px;margin:0 auto;padding:6px 0 40px;color:var(--cream)}
+.hs-page .hs-bill{font-size:1.05em}.hs-page .hs-src{font-size:13px;opacity:.7;line-height:1.5}.hs-more{margin-top:22px;display:flex;flex-direction:column;gap:8px}
 .sr-kicker{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 8px}
 .sr-kicker a{color:var(--cream)}
 .sr-draftflag{background:var(--rust);border-radius:999px;padding:1px 8px;letter-spacing:.06em}
@@ -15143,11 +15203,13 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   // that section (the site's own section, through its hidden toggle); Festivals leaves the deck for the
   // festival list. The app always opens on Tonight with no section (nothing here is saved between launches).
   var SECS = [['picks','Nick\u2019s Picks','Big shows worth the ticket','picksToggle'],['allAges','All Ages','Confirmed all-ages only','allAgesToggle'],
-              ['outOfTown','Further Out','An hour or more away','outOfTownToggle'],['comedy','Comedy','Stand-up, improv and sketch','comedyToggle'],['festivals','Festivals','Opens the festival list','festivalsToggle']];
+              ['outOfTown','Further Out','An hour or more away','outOfTownToggle'],['comedy','Comedy','Stand-up, improv and sketch','comedyToggle'],['festivals','Festivals','Opens the festival list','festivalsToggle'],
+              ['history','On This Day','Today in live music history','']];
   var SEC_FLAGS = ['tonight','thisWeek','picks','following','comedy','allAges','outOfTown','heating','festivals','byHood','myShows'];
   function curSec(){ return state.picks ? 'picks' : state.allAges ? 'allAges' : state.outOfTown ? 'outOfTown' : state.comedy ? 'comedy' : null; }
   function secInfo(k){ for(var i = 0; i < SECS.length; i++) if(SECS[i][0] === k) return SECS[i]; return null; }
   function secCount(k){
+    if(k === 'history') return '';
     if(k === 'festivals'){
       var t = todayISO(); return (state.festivalsMeta || []).filter(function(f){ return (f.end || f.start || '') >= t; }).length;
     }
@@ -15160,6 +15222,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   }
   function setSec(k){
     closeMenu();
+    if(k === 'history'){ hide(); location.hash = '#/history'; setTimeout(paintTabs, 60); return; }
     var info = secInfo(k), el = info && document.getElementById(info[3]); if(!el) return;
     if(k === 'festivals'){
       hide();
