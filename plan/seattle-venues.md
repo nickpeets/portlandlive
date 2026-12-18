@@ -40,7 +40,7 @@ Legend:
 | Clock-Out Lounge | Beacon Hill | 4864 Beacon Ave S | open ✔ | ? | capture | |
 | El Corazon / The Funhouse | Eastlake | 109 Eastlake Ave E | open ✔ (setlists Oct 2026; demolition planned, owner says it keeps operating) | Webflow site + Opendate ✔ | `parse_elcorazon` ✔ | built: both rooms |
 | Nectar Lounge | Fremont | 412 N 36th St | open ✔ | Tixr ✔ | `parse_nectar` ✔ (calendar JSON-LD) | built: covers Hidden Hall too |
-| High Dive | Fremont | 513 N 36th St | open | ? | capture | |
+| High Dive | Fremont | 513 N 36th St | **closed** 2025 (owners moved to Hidden Hall) | n/a | n/a | |
 | Hidden Hall | Fremont | 400 N 35th St | open ✔ | Tixr ✔ | `parse_nectar` ✔ | built |
 | Add-a-Ball | Fremont | 315 N 36th St | open | arcade bar, occasional shows | capture | likely skip |
 | Fremont Abbey | Fremont | 4272 Fremont Ave N | open | ? (arts nonprofit) | capture | |
@@ -49,7 +49,7 @@ Legend:
 | Egan's Ballard Jam House | Ballard | 1707 NW Market St | open | ? | capture | |
 | Substation | Ballard | 645 NW 45th St | open | ? | capture | |
 | The Royal Room | Columbia City | 5000 Rainier Ave S | open | ? | capture | |
-| Columbia City Theater | Columbia City | 4916 Rainier Ave S | open | ? | capture | |
+| Columbia City Theater | Columbia City | 4916 Rainier Ave S | ? (Dec 17 2026: its domain now serves a casino spam page) | n/a | n/a | find a working calendar or ask the venue |
 | Skylark Cafe | West Seattle | 3803 Delridge Way SW | open | ? | capture | |
 | Central Saloon | Pioneer Square | 207 1st Ave S | open | ? | capture | |
 | Comedy Underground | Pioneer Square | 109 S Washington St | **likely closed** (site's host account suspended, Dec 14 2026 capture; listings say permanently closed) | n/a | n/a | confirm with Nick before dropping; Emerald City Comedy Club is the new room (on TM) |
@@ -78,3 +78,9 @@ Legend:
 - `city_seattle.VENUES` names each known room.
 - An unknown Seattle room gets its neighborhood from `ZIP_HOODS` by ZIP. Each ZIP maps to the one area most of its rooms sit in, for example 98122 Capitol Hill, 98121 Belltown, 98107 Ballard, 98103 Fremont, 98105 U District, 98134 SoDo, 98118 Columbia City, 98108 Georgetown, 98104 Pioneer Square, 98101 Downtown, 98109/98119 Queen Anne, 98115 Green Lake, and 98116/98126/98136/98106 West Seattle.
 - A room outside the city is labelled with its town (Bellevue, Redmond, Woodinville, Tacoma…).
+
+## Round 3 (Dec 17 2026)
+
+Readers added: Central Saloon (JSON-LD), Substation (Astro EventFeed props), Dimitriou's Jazz Alley (runs -> one row a night, dark Mondays, 7:30 PM guess), The Triple Door (month grid), Skylark Cafe (Webflow list). Captures queued for: Royal Room (event_listing REST), Vera (My Calendar REST), Laughs (eventbrite_event REST), Tractor shows page, Clock-Out and Chop Suey events pages, Sunset on DICE, Sea Monster, Fremont Abbey, Triple Door's next month, Jazz Alley page 2, and rooms new to the list: Conor Byrne Pub (5140 Ballard Ave NW, co-op since May 2024), Blue Moon Tavern (712 NE 45th St), Darrell's Tavern (Shoreline), Tim's Tavern, Slim's Last Chance, Baba Yaga, The Chapel Lounge, Egan's schedule.
+
+Festivals: no Seattle festival had a 2027 lineup out as of Dec 17 2026 (Capitol Hill Block Party 2026 announced Feb 24, Bumbershoot 2026 Mar 31). Same rule as Portland: add each when its lineup is announced. Watch list: Bumbershoot (Labor Day, Seattle Center), Capitol Hill Block Party (Aug, 21+), Northwest Folklife (Memorial Day), Timber! (Carnation), Earshot Jazz Festival (fall), Freakout Fest (Nov), Doe Bay Fest (Orcas).

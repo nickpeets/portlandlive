@@ -2088,6 +2088,33 @@ def seattle_rooms2_check():
     print(f"  ok   seattle rooms 2               Crocodile calendar {len(cr)}, Kremwerk {len(kw)}, Little Red Hen {len(lr)} (bands, jams, showcase; no karaoke/DJ/line dance)")
 
 
+def seattle_rooms3_check():
+    """Round 3 (Dec 17 2026): Central Saloon (JSON-LD), Substation (Astro EventFeed props), Jazz Alley (a run
+    becomes one row a night, Mondays dark), The Triple Door (month grid), Skylark (Webflow list, dawn times fixed)."""
+    import datetime as _dt
+    sys.path.insert(0, HERE)
+    import city_seattle as cs
+    T = _dt.date(2026, 12, 17)
+    rd = lambda n: open(os.path.join(FIX, "seattle-" + n + ".html")).read()
+    cs_ = cs.parse_centralsaloon(rd("centralsaloon"), T)
+    sb = cs.parse_substation(rd("substation"), T)
+    ja = cs.parse_jazzalley(rd("jazzalley"), T)
+    td = cs.parse_tripledoor(rd("tripledoor-cal"), T)
+    sk = cs.parse_skylark(rd("skylark-cal"), T)
+    kg = [r for r in ja if r["title"] == "Kenny G"]
+    col = [r for r in cs_ if r["date"] == "2026-12-18"]
+    ok = (len(cs_) >= 8 and col and col[0]["time"] == "8:00 PM" and col[0].get("age") == "21+"
+          and len(sb) >= 40 and sb[1]["title"] == "Project Pat" and sb[1]["time"] == "8:00 PM"
+          and kg and kg[0]["date"] == "2026-12-26" and not any(_dt.date.fromisoformat(r["date"]).weekday() == 0 for r in kg)
+          and len(td) >= 15 and all(r["venue"] == "The Triple Door" and r["time"] for r in td)
+          and len(sk) >= 5 and not any(r["time"].endswith("AM") for r in sk))
+    if not ok:
+        print(f"  FAIL seattle rooms 3               central {len(cs_)} substation {len(sb)} jazz alley {len(ja)} kenny g {kg[:1]} triple door {len(td)} skylark {[r['time'] for r in sk]}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   seattle rooms 3               Central Saloon {len(cs_)}, Substation {len(sb)}, Jazz Alley {len(ja)} nights, Triple Door {len(td)}, Skylark {len(sk)}")
+
+
 def _re_any(t, pat):
     return re.search(pat, t) is not None
 
@@ -2212,4 +2239,5 @@ if __name__ == "__main__":
     seattle_townhall_check()
     seattle_rooms_check()
     seattle_rooms2_check()
+    seattle_rooms3_check()
     show_kinds_check()

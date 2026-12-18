@@ -438,6 +438,193 @@ def parse_crocodile(text, today):
     return out
 
 
+
+# ---- Round 3 readers (Dec 17 2026, Nick: "getting more granular on seattle venues"), written against the
+# runner's captures in seattle/captures/.
+
+# Central Saloon (Pioneer Square): the home page carries each upcoming night as a JSON-LD Event (date only);
+# the description gives "6:30pm Doors 7:30pm Show", "$7 Adv", "21+". The Seahawks / X-mas parties fall to the
+# shared not-a-show gate downstream.
+def parse_centralsaloon(text, today):
+    import json as _json, html as _h, datetime as _dt
+    out, seen = [], set()
+    horizon = today + _dt.timedelta(days=_sv().HORIZON_DAYS)
+    for blk in _re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', text or "", _re.S):
+        try:
+            e = _json.loads(blk)
+        except Exception:
+            continue
+        if not isinstance(e, dict) or e.get("@type") != "Event":
+            continue
+        try:
+            d = _dt.date.fromisoformat((e.get("startDate") or "")[:10])
+        except Exception:
+            continue
+        title = _re.sub(r"\s+", " ", _h.unescape(_h.unescape(e.get("name") or ""))).strip()
+        if not title or not (today <= d <= horizon) or (d, title.lower()) in seen:
+            continue
+        seen.add((d, title.lower()))
+        desc = _h.unescape(e.get("description") or "")
+        m = _re.search(r"(?i)(\d{1,2}(?::\d{2})?\s*[ap]\.?m)\.?\s*show", desc)
+        tm = _clock(m.group(1)) if m else ""
+        pm = _re.search(r"\$\s?(\d+)", desc)
+        price = ("$" + pm.group(1)) if pm else ""
+        url = ((e.get("offers") or {}).get("url")) or "https://www.centralsaloon.com/"
+        out.append(_row("Central Saloon", d.isoformat(), tm, title, url, e.get("image") or "",
+                        _sv()._norm_age(desc[-400:]), price))
+    return out
+
+
+# Substation (Ballard): an Astro page whose EventFeed island carries every event (Eventbrite ids, local
+# startsAt, ticket link, poster, genre) in its props attribute.
+def parse_substation(text, today):
+    import json as _json, html as _h, datetime as _dt
+    out = []
+    horizon = today + _dt.timedelta(days=_sv().HORIZON_DAYS)
+    m = _re.search(r'component-url="[^"]*EventFeed[^"]*"[^>]*props="([^"]*)"', text or "")
+    if not m:
+        return out
+    def un(v):  # Astro's serialised props: [0, value] / [1, [items]]
+        if isinstance(v, list) and len(v) == 2 and v[0] in (0, 1):
+            return un(v[1])
+        if isinstance(v, list):
+            return [un(x) for x in v]
+        if isinstance(v, dict):
+            return {k: un(x) for k, x in v.items()}
+        return v
+    try:
+        evs = un(_json.loads(_h.unescape(m.group(1)))).get("events") or []
+    except Exception:
+        return out
+    for e in evs:
+        try:
+            dt = _dt.datetime.fromisoformat(e.get("startsAt"))
+        except Exception:
+            continue
+        title = (e.get("title") or "").strip()
+        if not title or not (today <= dt.date() <= horizon):
+            continue
+        out.append(_row("Substation", dt.date().isoformat(), dt.strftime("%-I:%M %p"), title,
+                        e.get("ticketUrl") or "https://www.substationseattle.com/", e.get("imageUrl") or "",
+                        tix=e.get("ticketUrl") or ""))
+    return out
+
+
+# Dimitriou's Jazz Alley (Belltown): calendar.jsp lists each engagement as a run ("Tue, Jan 12 - Wed, Jan 13,
+# 2027"). One row per night of the run. Jazz Alley is dark on Mondays and its first set is 7:30 PM -- an
+# educated guess (Oct 21 2026 rule); the artist page has the exact sets.
+_JA_MON = {m: i for i, m in enumerate(["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"], 1)}
+def parse_jazzalley(text, today):
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out = []
+    horizon = today + _dt.timedelta(days=_sv().HORIZON_DAYS)
+    soup = BeautifulSoup(text or "", "html.parser")
+    for box in soup.select(".news-box"):
+        h = box.select_one("h2"); em = box.select_one("em.date")
+        if not h or not em:
+            continue
+        title = h.get_text(" ", strip=True)
+        ds = _re.findall(r"([A-Z][a-z]{2})[a-z]*\.? (\d{1,2})(?:, (\d{4}))?", em.get_text(" ", strip=True))
+        if not ds:
+            continue
+        yr_end = int(next((y for _, _, y in reversed(ds) if y), today.year))
+        def mk(mon, day, yr):
+            return _dt.date(yr, _JA_MON[mon.lower()], int(day))
+        try:
+            end = mk(ds[-1][0], ds[-1][1], yr_end)
+            start = mk(ds[0][0], ds[0][1], int(ds[0][2]) if ds[0][2] else yr_end)
+            if start > end:
+                start = start.replace(year=start.year - 1)
+        except Exception:
+            continue
+        a = box.select_one("a[href*='shownum']"); img = box.select_one("img")
+        url = "https://www.jazzalley.com" + a["href"] if a else "https://www.jazzalley.com/www-home/calendar.jsp"
+        src = ("https://www.jazzalley.com" + img["src"]) if img and img.get("src", "").startswith("/") else ""
+        d = start
+        while d <= end and (d - start).days < 14:
+            if today <= d <= horizon and (d.weekday() != 0 or start == end):
+                out.append(_row("Dimitriou's Jazz Alley", d.isoformat(), "7:30 PM", title, url, src))
+            d += _dt.timedelta(days=1)
+    return out
+
+
+# The Triple Door (Downtown): /mainstage-calendar is a month grid (BandzoogleR); each day cell lists its shows
+# with the event name, the room ("Mainstage Theatre") and the time.
+def parse_tripledoor(text, today):
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out, seen = [], set()
+    horizon = today + _dt.timedelta(days=_sv().HORIZON_DAYS)
+    mm = _re.search(r"\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b", text or "")
+    if not mm:
+        return out
+    base = _dt.datetime.strptime(mm.group(1) + " " + mm.group(2), "%B %Y").date()
+    soup = BeautifulSoup(text or "", "html.parser")
+    started = False
+    for td in soup.select("td"):
+        dn = td.select_one(".day")
+        if not dn or not dn.get_text(strip=True).isdigit():
+            continue
+        n = int(dn.get_text(strip=True))
+        if n == 1:
+            started = True
+        if not started:
+            continue   # trailing days of the previous month
+        try:
+            d = base.replace(day=n)
+        except ValueError:
+            continue
+        for tip in td.select(".tooltip"):
+            a = tip.select_one("h2 a"); t = tip.select_one(".time")
+            if not a:
+                continue
+            title = a.get_text(" ", strip=True)
+            if _re.match(r"(?i)closed\b", title):
+                continue
+            tm = _clock(t.get_text(" ", strip=True) if t else "")
+            if not (today <= d <= horizon) or (d, tm, title.lower()) in seen:
+                continue
+            seen.add((d, tm, title.lower()))
+            img = tip.select_one("img")
+            src = ("https:" + img["src"]) if img and img.get("src", "").startswith("//") else (img["src"] if img else "")
+            out.append(_row("The Triple Door", d.isoformat(), tm, title, "https://thetripledoor.net" + a["href"].split("?")[0], src))
+        if n >= 28 and started and td.find_next("td") is None:
+            break
+    return out
+
+
+# Skylark Cafe (West Seattle): /calendar is a Webflow list -- title, "December 18, 2026 7:00 PM", poster.
+def parse_skylark(text, today):
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out, seen = [], set()
+    horizon = today + _dt.timedelta(days=_sv().HORIZON_DAYS)
+    soup = BeautifulSoup(text or "", "html.parser")
+    for it in soup.select(".event-cal"):
+        t = it.select_one(".sig-header .text-block-12"); dd = it.select_one(".sig-header .date")
+        if not t or not dd:
+            continue
+        try:
+            dt = _dt.datetime.strptime(dd.get_text(" ", strip=True), "%B %d, %Y %I:%M %p")
+        except Exception:
+            continue
+        title = t.get_text(" ", strip=True)
+        if not (today <= dt.date() <= horizon) or (dt.date(), title.lower()) in seen:
+            continue
+        seen.add((dt.date(), title.lower()))
+        im = it.select_one(".artist-image")
+        src = ""
+        if im and "url(" in (im.get("style") or ""):
+            src = _re.search(r'url\(["\']?([^"\')]+)', im["style"]).group(1).replace("&quot;", "")
+        a = it.find_parent("a") or it.select_one("a[href]")
+        if dt.hour < 11:   # the list shows "7:00 AM" for evening sets: a dawn time is a typo (educated-guess rule)
+            dt = dt.replace(hour=dt.hour + 12)
+        out.append(_row("Skylark Cafe", dt.date().isoformat(), dt.strftime("%-I:%M %p"), title,
+                        "https://www.skylarkcafe.com" + a["href"] if a and a.get("href", "").startswith("/") else "https://www.skylarkcafe.com/calendar",
+                        src))
+    return out
+
 SOURCES = [
     {"name": "The Crocodile (calendar)", "parser": parse_crocodile, "urls": ["https://calendar.thecrocodile.com/"]},
     {"name": "Kremwerk (Squarespace events)", "parser": lambda t, d: _sv()._sqs_json_rows(t, d, "Kremwerk", "https://www.kremwerk.com"),
@@ -452,6 +639,12 @@ SOURCES = [
      "urls": ["https://www.elcorazonseattle.com/calendar"]},
     {"name": "Neumos (events)", "parser": parse_neumos,
      "urls": ["https://www.neumos.com/events"]},
+    # Round 3 (Dec 17 2026)
+    {"name": "Central Saloon (JSON-LD)", "parser": parse_centralsaloon, "urls": ["https://www.centralsaloon.com/"]},
+    {"name": "Substation (event feed)", "parser": parse_substation, "urls": ["https://www.substationseattle.com/"]},
+    {"name": "Dimitriou's Jazz Alley (calendar)", "parser": parse_jazzalley, "urls": ["https://www.jazzalley.com/www-home/calendar.jsp"]},
+    {"name": "The Triple Door (mainstage calendar)", "parser": parse_tripledoor, "urls": ["https://thetripledoor.net/mainstage-calendar"]},
+    {"name": "Skylark Cafe (calendar)", "parser": parse_skylark, "urls": ["https://www.skylarkcafe.com/calendar"]},
 ]
 
 # Pages the Actions runner saves to seattle/captures/ (the sandbox can't reach
@@ -528,4 +721,29 @@ CAPTURE = [
     ("littleredhen-2", "http://www.littleredhen.com/"),
     ("comedyunderground-2", "http://www.comedyunderground.com/"),
     ("washingtonhall-2", "https://washingtonhall.org/"),
+    # Round 3 (Dec 17 2026): the remaining open rooms' structured feeds, plus rooms new to the list.
+    ("royalroom-events", "https://theroyalroomseattle.com/wp-json/wp/v2/event_listing?per_page=100"),
+    ("royalroom-cal", "https://theroyalroomseattle.com/calendar/"),
+    ("vera-mc", "https://theveraproject.org/wp-json/my-calendar/v1/events"),
+    ("laughs-eb", "https://www.laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100"),
+    ("tractor-shows", "https://www.tractortavern.com/shows/"),
+    ("tractor-od", "https://app.opendate.io/v/tractor-tavern-1213"),
+    ("clockout-events", "https://clockoutlounge.com/events/"),
+    ("chopsuey-events", "https://chopsuey.com/events/"),
+    ("sunset-dice", "https://dice.fm/venue/sunset-tavern-ooko"),
+    ("seamonster-events", "https://www.seamonsterlounge.com/events"),
+    ("seamonster-cal", "https://www.seamonsterlounge.com/calendar"),
+    ("fremontabbey-events", "https://fremontabbey.org/events/?format=json"),
+    ("tripledoor-next", "https://thetripledoor.net/mainstage-calendar?month=1&year=2027"),
+    ("conorbyrne", "https://www.conorbyrnepub.com/"),
+    ("conorbyrne-cal", "https://www.conorbyrnepub.com/calendar?format=json"),
+    ("conorbyrne-events", "https://www.conorbyrnepub.com/events?format=json"),
+    ("bluemoon", "https://www.thebluemoonseattle.com/"),
+    ("darrells", "https://www.darrellstavern.com/"),
+    ("timstavern", "https://www.timslivemusic.com/"),
+    ("slims", "https://www.slimslastchance.com/"),
+    ("babayaga", "https://www.babayagaseattle.com/"),
+    ("chapel", "https://www.thechapellounge.com/"),
+    ("eganscal", "https://www.ballardjamhouse.com/schedule.html"),
+    ("jazzalley-2", "https://www.jazzalley.com/www-home/calendar.jsp?page=2"),
 ]
