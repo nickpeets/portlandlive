@@ -3,31 +3,44 @@ Seattle: build for 2026-12-17
   Kremwerk (Squarespace events): 19 shows
   Little Red Hen (calendar): 10 shows
   Town Hall Seattle (Tribe REST): 12 shows
-  Nectar Lounge + Hidden Hall (calendar JSON-LD): 107 shows
+  Nectar Lounge + Hidden Hall (calendar JSON-LD): 108 shows
   El Corazon + The Funhouse (calendar): 70 shows
   Neumos (events): 12 shows
   Central Saloon (JSON-LD): 12 shows
   The Royal Room (calendar): 47 shows
   Substation (event feed): 53 shows
-  WARN: Dimitriou's Jazz Alley (calendar): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')) (https://www.jazzalley.com/www-home/calendar.jsp)
-  Dimitriou's Jazz Alley (calendar): 0 shows
+  Dimitriou's Jazz Alley (calendar): 85 shows
   The Triple Door (mainstage calendar): 18 shows
   Skylark Cafe (calendar): 7 shows
-  Ticketmaster: 0 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
-  Ticketmaster: 566 events -> 68 matched to venue rows, 467 added
+  note: Ticketmaster says 2026-12-26 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2026-12-27 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2026-12-28 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2026-12-28 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2026-12-29 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2026-12-30 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  Ticketmaster: 7 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
+  Ticketmaster: 566 events -> 74 matched to venue rows, 460 added
   Not shows: 4 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
       - Central Saloon: SEAHAWKS vs RAMS X-Mas PARTY!
       - The Royal Room: The Bushwick Book Club Seattle: Homer’s The Odyssey
   Show kinds: {'comedy': 9, 'other': 38}
-  Ticketmaster: 75 resale-only links replaced with the venue's own page
+  Ticketmaster: 68 resale-only links replaced with the venue's own page
   Multi-show nights: 8 row(s) carry more than one show time (early + late)
   Left out: 35 show(s) at excluded rooms
-Wrote 872 Seattle shows across 53 venues ({'venue feed': 440, 'ticketmaster': 432}); 66 rooms in venues.json
+  Vivid: 243 resale links
+  band edits: 5
+  Act keys: 856 rows with acts, 80 first seen today (80 upcoming)
+  Picks: 5 candidates, 3 with a Deezer match; top buzz: TRUE LOVES with guests mega  (1,805); Insomniac Presents SLANDER S (1,369); BACK TO THE 80s NEW YEAR'S E (1); HIDDEN HONKY TONK: A Local C (0); STUDIO ONE SINGERS SHOWCASE  (0)
+  SEO page skipped (name too long): show/2026-12-18-el-corazon-rain-city-doom-fest-2026-w-yob-king-woman-earthless-c...
+  Pages: 951 show pages, 66 venue pages; hubs tonight 13, week 88, weekend 58 (/seattle)
+Wrote 951 Seattle shows across 53 venues ({'venue feed': 526, 'ticketmaster': 425}); 66 rooms in venues.json
+      85  Dimitriou's Jazz Alley
       85  The Neptune Theatre
       63  The Crocodile
-      56  Hidden Hall
+      57  Hidden Hall
       54  Substation
       52  Chop Suey
       51  Nectar Lounge
@@ -52,7 +65,6 @@ Wrote 872 Seattle shows across 53 venues ({'venue feed': 440, 'ticketmaster': 43
       11  Central Saloon
       10  Little Red Hen
        7  Skylark Cafe
-       7  Dimitriou's Jazz Alley
        7  Pantages Theater
        7  Benaroya Hall
        6  Admiral Theatre

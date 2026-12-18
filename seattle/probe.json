@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T00:44:51+00:00",
+  "at": "2026-12-18T01:38:36+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -199,7 +199,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 81168,
+      "bytes": 81375,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -355,7 +355,7 @@
     },
     "substation": {
       "url": "https://www.substationseattle.com/",
-      "bytes": 157824,
+      "bytes": 157825,
       "via": "plain",
       "hints": [
         "eventbrite.com"
@@ -448,7 +448,7 @@
     },
     "townhall": {
       "url": "https://townhallseattle.org/events/",
-      "bytes": 206723,
+      "bytes": 206574,
       "via": "plain",
       "hints": [
         "tribe-events",
@@ -458,7 +458,7 @@
     },
     "stg": {
       "url": "https://www.stgpresents.org/events",
-      "bytes": 456662,
+      "bytes": 456311,
       "via": "tls",
       "hints": [
         "ticketmaster.com"
@@ -544,7 +544,7 @@
     },
     "nectar-cal": {
       "url": "https://www.nectarlounge.com/events/calendar/",
-      "bytes": 638707,
+      "bytes": 643280,
       "via": "plain",
       "hints": [
         "tixr.com"
@@ -670,7 +670,7 @@
     },
     "kremwerk-upcoming-html": {
       "url": "https://www.kremwerk.com/upcoming",
-      "bytes": 909452,
+      "bytes": 897620,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -755,7 +755,7 @@
     },
     "clockout-events": {
       "url": "https://clockoutlounge.com/events/",
-      "error": "Timeout: Failed to perform, curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
+      "error": "TLSHTTPError: HTTP 404 from https://clockoutlounge.com/events/"
     },
     "chopsuey-events": {
       "url": "https://chopsuey.com/events/",
@@ -847,7 +847,7 @@
     },
     "slims": {
       "url": "https://www.slimslastchance.com/",
-      "bytes": 668160,
+      "bytes": 668242,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -875,7 +875,7 @@
     "jazzalley-2": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp?page=2",
       "bytes": 38451,
-      "via": "plain",
+      "via": "tls",
       "hints": [],
       "aeg_ids": []
     },
@@ -895,7 +895,7 @@
     },
     "darrells-cal": {
       "url": "https://darrellstavern.com/live-music-calendar/",
-      "bytes": 104719,
+      "bytes": 104789,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
