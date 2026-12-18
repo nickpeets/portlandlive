@@ -4,6 +4,17 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 64bc1319 — Cities get Portland's features (pages, Picks, resale links, new-acts)
+
+**2026-12-17** (Nick, on Seattle missing Picks, band alerts and show link pages: "yes" / "same every new city"). Everything is driven by the city file. city_seattle.py now sets BASE "/seattle", REGION "WA", LISTED False and PICK_ROOMS (Climate Pledge, WaMu, Paramount, Moore, Neptune, both Showboxes, Benaroya, Crocodile, Neumos, Tractor, El Corazon, Nectar, Hidden Hall, Jazz Alley, Triple Door, Marymoor, Ste. Michelle, White River, Lumen, T-Mobile).
+
+- **Pages:** seo_pages.Pages takes base/city/region/noindex. The page text now carries city tokens and write() localizes paths, so Portland's output is byte-for-byte the same in wording. build_city.write_pages builds <base>/show/<slug>/, <base>/venue/<slug>/, the venue index and the tonight/week/weekend hubs. On today's data that's 872 show pages and 66 venue pages, all noindex while the city is unlisted, with og:url under /seattle and the app hand-off going to /seattle/.
+- **Picks:** mark_pick_candidates takes the city's rooms. The Vivid resale pass now runs in the city build, with the IMPACT_FTP_USER/PASS secrets added to seattle.yml, since a Pick needs one of our links.
+- **Band alerts (data side):** stamp_acts_first_seen takes out_path, and the city build writes <city>/new-acts.json with act-level firstSeen. The slug pass is the fallback. The Supabase side comes next.
+- **App:** the city path guard is generic (CITY_PATHS). In a city, show and venue addresses stay clean (/seattle/show/<slug>/), clicks stay on the in-app hash route, and band and giveaway links still use the hash.
+
+Tested locally: opening a Seattle show sets the address to /seattle/show/<slug>/, and a Portland page still reads Portland, OR at /show/. Suites: ALL PASS.
+
 ### ced8b526 — Ghost venues for Seattle
 
 **2026-12-17** (Nick: "also ghost rooms for seattle"). Seattle now has 11 ghost rooms (GHOSTS_SEA): OK Hotel, The Vogue (First Ave), RKCNDY, The Off Ramp (alias Graceland), Velvet Elvis, Gorilla Gardens, Re-bar, Moe's Mo'Roc'N Cafe, the original Crocodile Cafe on 2nd Ave (aliases avoid the live room's name), High Dive, and Madame Lou's & Here-After. Each fact was checked against the sources linked on its card (HistoryLink, Seattle Times, KEXP, The Stranger, Seattle Weekly, Cascade PBS, KOMO, MoPOP, KNKX, Wikipedia). Cafe Racer was left out because of the 2012 shooting. The ghost list follows the city: rainorshows.com/seattle and the app set to SEA get Seattle's, everything else keeps Portland's 14. Keeper of the Flame now means finding every ghost in your city. Tested: "ok hotel" shows the card on /seattle and nothing on Portland, and "satyricon" still works on Portland.
