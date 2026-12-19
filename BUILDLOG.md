@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### d8c60a8f — Swipe menu reskin (app)
+
+**2026-12-19** (Nick: the dropdown's context text was hard to read; approved mock v3, "better"). `.sw-menu` items: names in Alfa Slab One 17px, context in Bitter 500 14px #3d2b20, counts as Oswald tags, the picked row as dark text on a light tint with an orange outline and a check (Nick didn't want white text on orange). Menu min-width 260px, clamped on screen, max-height above the tab bar with its own scroll. Checked with ?app=1 at 390x844, 360x740 and 820x1180.
+
 ### 20f80b26 — Hand-added acts from a poster (Alder Street, Moon Balloon)
 
 **2026-12-19** (Nick: "yes" to adding the poster's special guests). Grass with Class at Polaris Hall tonight: the poster bills Band of Comerados with Alder Street & Moon Balloon; Etix names only the headliner. `ACT_ADDS` in build_shows.py, keyed (venue, source title, date), writes `actsAdd` on the row; `showActs()` in index.html and sampler/app-classify.js add those names to the bill (not marked verified, unlike Ticketmaster's `actsV`). The title and /show/ link don't change, so shared links keep working. Tonight's row patched in shows.json directly. Band alerts (`ak`) still come from the title only.
