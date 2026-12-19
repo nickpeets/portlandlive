@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### notes — Daily auto-repair: Talent Club page blank, held by the net
+
+**2026-12-19** (daily auto-repair, Saturday). Health: Talent Club zero (scraped 0 since Dec 18, 8 rows held by the safety net to Dec 26). Not a parser break: the og/health capture of talentclublive.com/live-music/ is a 669-byte page with only the head and an empty <body>, and the web reader got the same blank page today; the homepage still answers (Instagram-fed calendar: Boot Juice Dec 18-19, Bansheetree January, Garcia Project March, all already in the held rows). Looks site-side (WordPress/Elementor page rendering empty), so no code change; if it is still blank in a few days, try a WP REST or homepage fallback before Dec 26 (the sandbox and web reader could not reach /wp-json/ to check the event post type). Left alone: Norse Hall dark 14 days (may_be_empty; same as Dec 13-18); The Goodfoot on its Dec 18 snapshot (1 day old). Not Monday: no spot audit (next: venues 11-15 after Aurora Vineyards).
+
 ### 6f92e2bd — Facebook show links landed on the home feed
 
 **2026-12-19** (Nick: "my link that i just shared on FB doesn't take me to the show page"). Reproduced in Chrome with ?fbclid on the link: the show page opened, then ~100 ms later render() pushed "/" — called from loadBandEdits() once band edits arrived, and render() routes any show page home. The show route now redraws through router() instead. Same race could hit any show link when edits load slowly; Facebook's query string just made it reliable.
