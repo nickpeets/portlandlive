@@ -1,17 +1,19 @@
-Seattle: build for 2026-12-18
-  The Crocodile (calendar): 83 shows
-  Kremwerk (Squarespace events): 20 shows
-  Little Red Hen (calendar): 9 shows
+Seattle: build for 2026-12-19
+  The Crocodile (calendar): 82 shows
+  Kremwerk (Squarespace events): 16 shows
+  Little Red Hen (calendar): 8 shows
   Town Hall Seattle (Tribe REST): 12 shows
-  Nectar Lounge + Hidden Hall (calendar JSON-LD): 106 shows
-  El Corazon + The Funhouse (calendar): 69 shows
+  Nectar Lounge + Hidden Hall (calendar JSON-LD): 104 shows
+  El Corazon + The Funhouse (calendar): 70 shows
   Neumos (events): 12 shows
-  Central Saloon (JSON-LD): 12 shows
-  The Royal Room (calendar): 47 shows
+  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://www.centralsaloon.com/ (https://www.centralsaloon.com/)
+  Central Saloon (JSON-LD): 0 shows
+  WARN: The Royal Room (calendar): ConnectTimeout: HTTPSConnectionPool(host='theroyalroomseattle.com', port=443): Max retries exceeded with url: /calendar/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='t (https://theroyalroomseattle.com/calendar/)
+  The Royal Room (calendar): 0 shows
   Substation (event feed): 52 shows
-  Dimitriou's Jazz Alley (calendar): 84 shows
-  The Triple Door (mainstage calendar): 17 shows
-  Skylark Cafe (calendar): 7 shows
+  Dimitriou's Jazz Alley (calendar): 83 shows
+  The Triple Door (mainstage calendar): 15 shows
+  Skylark Cafe (calendar): 6 shows
   note: Ticketmaster says 2026-12-26 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2026-12-27 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2026-12-28 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
@@ -19,55 +21,50 @@ Seattle: build for 2026-12-18
   note: Ticketmaster says 2026-12-29 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2026-12-30 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
-  Ticketmaster: 7 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
-  Ticketmaster: 564 events -> 72 matched to venue rows, 460 added
-  Not shows: 4 row(s) dropped
+  note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
+  Ticketmaster: 8 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
+  Ticketmaster: 571 events -> 73 matched to venue rows, 465 added
+  Not shows: 2 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
-      - Central Saloon: SEAHAWKS vs RAMS X-Mas PARTY!
-      - The Royal Room: The Bushwick Book Club Seattle: Homer’s The Odyssey
-  Show kinds: {'other': 38, 'comedy': 7}
-  Ticketmaster: 68 resale-only links replaced with the venue's own page
-  Multi-show nights: 8 row(s) carry more than one show time (early + late)
-  Left out: 35 show(s) at excluded rooms
-  Vivid: 1025 catalog nights at our rooms -> 436 resale links
-  Vivid venues we don't carry (top): ACT Theatre 79; Cheney Stadium 75; Everett Memorial Stadium 66; Tacoma Comedy Club - 6th and Proctor 46; Tacoma Comedy Club - Downtown 39; ShoWare Center 32; Angel of the Winds Arena 26; Edmonds Center for the Arts 22; Q Nightclub - Seattle 21; Alaska Airlines Arena 21; Tacoma Dome 20; Mount Baker Theatre 18; Woodland Park Zoo 18; Seattle University Redhawk Center 17; Muckleshoot Events Center 10; Baba Yaga 10; Nate Jacksons Super Funny Comedy Club 9; McMenamins Elks Temple 8; Airport Tavern 7; Emerald Queen Casino 6; Bainbridge Performing Arts 6; Seattle Center 6; APEX Art and Culture Center 4; Arctic Club Hotel 4; National Nordic Museum 4; Benaroya Hall - Nordstrom Recital Hall 4; Wild Buffalo 3; Lincoln Theatre - Mt Vernon 3; Seattle Convention Center 3; The Crocodile - Bottlerocket Social Hall Seattle 2
+  Show kinds: {'other': 34, 'comedy': 7}
+  Ticketmaster: 69 resale-only links replaced with the venue's own page
+  Multi-show nights: 6 row(s) carry more than one show time (early + late)
+  Left out: 34 show(s) at excluded rooms
+  WARN: Vivid: FTP fetch failed: TimeoutError: timed out
   band edits: 5
-  Act keys: 849 rows with acts, 81 first seen today (81 upcoming)
-  Picks: 9 candidates, 7 with a Deezer match; top buzz: High On Fire (18,601); TRUE LOVES with guests mega  (1,808); Insomniac Presents SLANDER S (1,370); Insomniac Presents: Fisher ( (1,370); Junhee (936)
-  SEO page skipped (name too long): show/2026-12-18-el-corazon-rain-city-doom-fest-2026-w-yob-king-woman-earthless-c...
-  Pages: 943 show pages, 66 venue pages; hubs tonight 21, week 78, weekend 58 (/seattle)
-Wrote 943 Seattle shows across 53 venues ({'venue feed': 518, 'ticketmaster': 425}); 66 rooms in venues.json
-      85  The Neptune Theatre
-      84  Dimitriou's Jazz Alley
-      62  The Crocodile
-      56  Hidden Hall
-      54  Chop Suey
+  Act keys: 798 rows with acts, 13 first seen today (13 upcoming)
+  Picks: 2 candidates, 2 with a Deezer match; top buzz: Insomniac Presents SLANDER S (1,371); Insomniac Presents: Fisher ( (1,371)
+  Pages: 883 show pages, 66 venue pages; hubs tonight 22, week 48, weekend 32 (/seattle)
+Wrote 883 Seattle shows across 50 venues ({'ticketmaster': 431, 'venue feed': 452}); 66 rooms in venues.json
+      86  The Neptune Theatre
+      83  Dimitriou's Jazz Alley
+      61  The Crocodile
+      56  Chop Suey
+      55  Hidden Hall
       53  Substation
-      50  Nectar Lounge
-      45  The Royal Room
+      49  Nectar Lounge
       44  Paramount Theatre
       42  El Corazon
-      26  The Moore Theatre
-      26  The Showbox
-      26  The Funhouse
-      25  Showbox SoDo
-      23  Taper Auditorium
+      27  The Funhouse
+      26  Showbox SoDo
+      25  The Moore Theatre
+      25  The Showbox
+      25  Taper Auditorium
       21  Climate Pledge Arena
-      20  Kremwerk
-      18  Neumos
+      19  Neumos
+      18  Bottlerocket Social Hall
       17  Tractor Tavern
-      17  Bottlerocket Social Hall
+      16  Kremwerk
       16  WaMu Theater
+      13  The 5th Avenue Theatre
       12  Town Hall Seattle
       12  Clock-Out Lounge
-      12  The 5th Avenue Theatre
-      11  Central Saloon
-      10  The Triple Door
-       9  Little Red Hen
-       7  Skylark Cafe
+       9  The Triple Door
+       8  Little Red Hen
        7  Pantages Theater
        7  Benaroya Hall
+       6  Skylark Cafe
        6  Admiral Theatre
        4  Union Arts Center
        4  Emerald City Comedy Club
@@ -78,3 +75,5 @@ Wrote 943 Seattle shows across 53 venues ({'venue feed': 518, 'ticketmaster': 42
        2  The Shop
        2  Vashon Center for the Arts
        2  Lumen Field
+       2  Chateau Ste. Michelle
+       1  Belltown Yacht Club
