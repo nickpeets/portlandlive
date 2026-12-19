@@ -11949,6 +11949,9 @@ function rosShowUrl(show){
   var sl = show._slug || show.slug || (typeof makeSlug === 'function' ? makeSlug(show) : '');
   return 'https://rainorshows.com/show/' + sl + '/';
 }
+// Link only (Dec 19 2026, Nick: "share from the app different from website"):
+// with text too, the app sent a second bubble repeating the title under the
+// preview card. The card already shows the poster, show, venue and date.
 function rosShareShow(show){
   if(!show) return;
   var url = rosShowUrl(show);
@@ -11969,12 +11972,12 @@ function rosShareShow(show){
   }
   var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
   if(P && typeof P.share === 'function'){
-    P.share({ title: show.title || 'Rain Or Shows', text: text, url: url, dialogTitle: 'Share this show' })
+    P.share({ title: show.title || 'Rain Or Shows', url: url, dialogTitle: 'Share this show' })
       .catch(function(err){ if(!/cancel/i.test(String(err && (err.message || err)))) copy(); });
     return;
   }
   if(navigator.share){
-    navigator.share({ title: show.title || 'Rain Or Shows', text: text, url: url })
+    navigator.share({ title: show.title || 'Rain Or Shows', url: url })
       .catch(function(err){ if(!(err && err.name === 'AbortError')) copy(); });
     return;
   }
