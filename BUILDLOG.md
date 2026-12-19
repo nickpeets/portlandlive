@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 6f92e2bd — Facebook show links landed on the home feed
+
+**2026-12-19** (Nick: "my link that i just shared on FB doesn't take me to the show page"). Reproduced in Chrome with ?fbclid on the link: the show page opened, then ~100 ms later render() pushed "/" — called from loadBandEdits() once band edits arrived, and render() routes any show page home. The show route now redraws through router() instead. Same race could hit any show link when edits load slowly; Facebook's query string just made it reliable.
+
 ### 7121bedd — No band "Grass": Grass with Class is the night's name
 
 **2026-12-19** (Nick: "there's no band Grass"). The resolver split "Grass with Class featuring Band of Comerados" (Polaris Hall, Dec 19) into "Grass" + "Band of Comerados". A one-word-with-one-word head before "featuring" is now the night's name, so the only act is Band of Comerados. Regression check: 8,383 Portland/Seattle/archive titles, only this show changes; "NACHO PICASSO with TELEVANGEL featuring ..." still keeps all four acts (both are now bill cases). index.html loads artist-resolver.js?v=20261219a.
