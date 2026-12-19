@@ -56,6 +56,10 @@ process.stdin.on('end', () => {
       const have = new Set(a.map(n => R.actKey(n)));
       s.actsV.forEach(x => { const k = R.actKey(x.n); if (x.n && !have.has(k)) { a.push(x.n); have.add(k); } });
     }
+    if (Array.isArray(s.actsAdd) && s.actsAdd.length) {
+      const have2 = new Set(a.map(n => R.actKey(n)));
+      s.actsAdd.forEach(n => { const k = R.actKey(n); if (n && !have2.has(k)) { a.push(n); have2.add(k); } });
+    }
     return {kind: kind, acts: a};
   });
   process.stdout.write(JSON.stringify(out));

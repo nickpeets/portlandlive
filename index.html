@@ -3773,6 +3773,11 @@ function showActs(s){
       if(v.n && !have.has(k)){ a.push(v.n); have.add(k); }
     });
   }
+  // Acts added by hand from a poster (Dec 19 2026, build_shows.py ACT_ADDS).
+  if(Array.isArray(s.actsAdd) && s.actsAdd.length){
+    const have2 = new Set(a.map(function(n){ try{ return ArtistResolver.actKey(n); }catch(_){ return n; } }));
+    s.actsAdd.forEach(function(n){ let k = n; try{ k = ArtistResolver.actKey(n); }catch(_){} if(n && !have2.has(k)){ a.push(n); have2.add(k); } });
+  }
   // Moderator band edits (Dec 11 2026): renames, merges, "not a band".
   try{ if(ArtistResolver.applyEdits) a = ArtistResolver.applyEdits(a); }catch(_){}
   s._acts = a; s._actsT = s.title; s._actsE = BAND_EDITS_V;
@@ -4064,6 +4069,7 @@ async function bandAdminPanel(wrap, slug, name, all){
     let a = [];
     try{ const keep = ArtistResolver.getEdits(); ArtistResolver.setEdits({}); a = ArtistResolver.billActs(s.title || '', s.venue || ''); ArtistResolver.setEdits(keep); }catch(_){}
     (s.actsV || []).forEach(function(v){ if(v.n) a.push(v.n); });
+    (s.actsAdd || []).forEach(function(n){ if(n) a.push(n); });
     a.forEach(function(n){ const k = ArtistResolver.actKey(n); if(ArtistResolver.applyEdits([n]).some(function(m){ return bandSlug(m) === slug; })) raw[k] = raw[k] || n; });
   });
   const mine = Object.keys(edits).filter(function(k){ return (edits[k].name || edits[k].hidden) && (k === key || raw[k] || (edits[k].name && bandSlug(edits[k].name) === slug)); });

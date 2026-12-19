@@ -887,6 +887,31 @@ TITLE_RENAMES = {
 }
 
 
+# Acts a poster bills that the venue's listing leaves out (Dec 19 2026,
+# Nick). Keyed (venue, title as the source writes it, date). The title --
+# and so the show's link -- stays as is; the names go in the row's
+# "actsAdd" and the site adds them to the bill.
+ACT_ADDS = {
+    # Polaris Hall's poster: "Band of Comerados with special guests Alder
+    # Street & Moon Balloon"; Etix lists only the headliner.
+    ("Polaris Hall", "Grass with Class featuring Band of Comerados", "2026-12-19"):
+        ["Alder Street", "Moon Balloon"],
+}
+
+
+def apply_act_adds(shows):
+    want = {(_venue_key(k[0]), _norm_key(k[1]), k[2]): v for k, v in ACT_ADDS.items()}
+    n = 0
+    for r in shows:
+        adds = want.get((_venue_key(r.get("venue")), _norm_key(r.get("title")), r.get("date")))
+        if adds:
+            r["actsAdd"] = list(adds)
+            n += 1
+    if n:
+        print(f"  Act adds: {n} row(s) from ACT_ADDS")
+    return n
+
+
 def apply_title_renames(shows):
     """Rename rows listed in TITLE_RENAMES. Returns how many changed."""
     # A key is (venue, title) for a recurring name, or (venue, title, date)
@@ -3076,6 +3101,7 @@ def main():
             s["age"] = VENUE_AGE_DEFAULT.get(s.get("venue", ""), "")
 
     apply_title_renames(shows)
+    apply_act_adds(shows)
     shows = prefer_venue_feed(shows)
     deduped, time_collisions = dedupe_shows(shows)
     _n_am = fix_dawn_times(deduped)
