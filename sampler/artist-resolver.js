@@ -353,6 +353,12 @@ function billActs(rawTitle, venue){
   // "Tractor Square Dance! Gabe Morehouse and Friends": the night, then the band.
   var bang = /^([^!:]{3,50})!\s+(?![wW]\/|with\b)(.+)$/.exec(work);
   if (bang && (NOT_BAND.test(bang[1]) || EVENT_HEAD.test(bang[1]))) work = cleanup(bang[2]);
+  // "Grass with Class featuring Band of Comerados": a one-word-with-one-word
+  // head before "featuring" is the night's name, not a band (Nick, Dec 19
+  // 2026: "there's no band Grass"). "NACHO PICASSO with TELEVANGEL featuring
+  // ..." keeps every act -- its head has two words before "with".
+  var nightFeat = /^([A-Za-z]+\s+with\s+[A-Za-z]+)\s+(?:featuring|feat\.?)\s+(.+)$/i.exec(work);
+  if (nightFeat) work = cleanup(nightFeat[2]);
   var m = SERIES_SPLIT.exec(work);
   if (m) {
     var left = cleanup(work.slice(0, m.index)), right = cleanup(work.slice(m.index + m[0].length));
