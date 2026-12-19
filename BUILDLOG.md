@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 20f80b26 — Hand-added acts from a poster (Alder Street, Moon Balloon)
+
+**2026-12-19** (Nick: "yes" to adding the poster's special guests). Grass with Class at Polaris Hall tonight: the poster bills Band of Comerados with Alder Street & Moon Balloon; Etix names only the headliner. `ACT_ADDS` in build_shows.py, keyed (venue, source title, date), writes `actsAdd` on the row; `showActs()` in index.html and sampler/app-classify.js add those names to the bill (not marked verified, unlike Ticketmaster's `actsV`). The title and /show/ link don't change, so shared links keep working. Tonight's row patched in shows.json directly. Band alerts (`ak`) still come from the title only.
+
 ### f3e80839 — Share a show sends just the link
 
 **2026-12-19** (Nick: "share from the app different from website", with an iMessage screenshot: the preview card plus a second bubble repeating the title, venue and date). rosShareShow() no longer passes `text`; the app's Share plugin and the browser share sheet both send the show's /show/<slug>/ link alone, and the preview card shows the rest.
