@@ -3742,7 +3742,11 @@ function loadBandEdits(tries){
     try{ ArtistResolver.setEdits(map); }catch(_){}
     BAND_EDITS_V++; BAND_EDITS_LOADED = true;
     const t = parseRoute().type;
-    if(Object.keys(map).length && (t === 'band' || t === 'show' || isFeedRoute(t))) render();
+    // A show page redraws itself; render() would route a show page back to the
+    // feed (Dec 19 2026, Nick: a show link shared on Facebook landed on the home
+    // feed whenever band edits arrived after the show page had opened).
+    if(Object.keys(map).length && t === 'show') router();
+    else if(Object.keys(map).length && (t === 'band' || isFeedRoute(t))) render();
   }).catch(function(){ BAND_EDITS_LOADED = true; });
 }
 function showActs(s){
