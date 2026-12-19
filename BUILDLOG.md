@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### f3e80839 — Share a show sends just the link
+
+**2026-12-19** (Nick: "share from the app different from website", with an iMessage screenshot: the preview card plus a second bubble repeating the title, venue and date). rosShareShow() no longer passes `text`; the app's Share plugin and the browser share sheet both send the show's /show/<slug>/ link alone, and the preview card shows the rest.
+
 ### notes — Daily auto-repair: Talent Club page blank, held by the net
 
 **2026-12-19** (daily auto-repair, Saturday). Health: Talent Club zero (scraped 0 since Dec 18, 8 rows held by the safety net to Dec 26). Not a parser break: the og/health capture of talentclublive.com/live-music/ is a 669-byte page with only the head and an empty <body>, and the web reader got the same blank page today; the homepage still answers (Instagram-fed calendar: Boot Juice Dec 18-19, Bansheetree January, Garcia Project March, all already in the held rows). Looks site-side (WordPress/Elementor page rendering empty), so no code change; if it is still blank in a few days, try a WP REST or homepage fallback before Dec 26 (the sandbox and web reader could not reach /wp-json/ to check the event post type). Left alone: Norse Hall dark 14 days (may_be_empty; same as Dec 13-18); The Goodfoot on its Dec 18 snapshot (1 day old). Not Monday: no spot audit (next: venues 11-15 after Aurora Vineyards).
