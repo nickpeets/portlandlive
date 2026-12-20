@@ -907,6 +907,27 @@ def safety_net_check():
         print("GATE FAILURE")
         sys.exit(1)
     print("  ok   tls http status               4xx/5xx named in the health note; served page kept for og/health/")
+    # Dec 20 2026 (Spare Room moved to the TLS tier): next month's page is
+    # expected to 404, so the tier hands that 404 back to the caller (quiet
+    # "not posted yet" note) instead of trying the browser and a retry round.
+    _hl_calls = []
+    sv.fetch_tls, _fh.fetch_headless = _tls404, lambda url, headed=False: _hl_calls.append(url) or ""
+    _pause, sv.TLS_RETRY_PAUSE_S = sv.TLS_RETRY_PAUSE_S, 0
+    _opt = "https://x.example/jan2027.htm"
+    try:
+        try:
+            sv.tls_rows({"name": "Opt (test)", "parser": lambda t, d: [], "optional_urls": (_opt,)}, _opt, datetime.date(2026, 12, 20))
+            raised = ""
+        except sv.TLSHTTPError as e:
+            raised = str(e)
+    finally:
+        sv.fetch_tls, _fh.fetch_headless, sv.TLS_RETRY_PAUSE_S = _real_tls, _real_hl, _pause
+    sr = [x for x in sv.SOURCES if x["name"].startswith("Spare Room")]
+    if "404" not in raised or _hl_calls or not (sr and sr[0].get("tls")):
+        print(f"  FAIL tls optional 404             raised {raised!r} browser {_hl_calls} spare-room tls {sr and sr[0].get('tls')}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   tls optional 404              expected month-page 404 passed back as a 404 (no browser, no retry); Spare Room on the TLS tier")
     # Sold out (Sep 25 2026): only the venue's own structured signals count.
     _d = datetime.date(2026, 9, 14)
     _fx = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")

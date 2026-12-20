@@ -2023,7 +2023,13 @@ def parse_spareroom(html, today):
         rows = []
         for url in _spare_room_linked_months(html, today):
             try:
-                rows.extend(parse_spareroom(fetch(url), today))
+                try:
+                    page = fetch(url)
+                except ChallengeError:
+                    # Dec 20 2026: SiteGround's "One moment" check (see the
+                    # source's tls note) -- try Chrome's handshake.
+                    page = fetch_tls(url)
+                rows.extend(parse_spareroom(page, today))
             except Exception as e:
                 print(f"  note: Spare Room linked page failed: {type(e).__name__}: {str(e)[:80]} ({url})")
         return rows
@@ -5030,6 +5036,12 @@ def tls_rows(src, url, today):
                     return rows
                 why = "0 events"
             except Exception as e:
+                # Dec 20 2026: a month page the source expects to 404 (Spare
+                # Room's next month) goes back to the caller as an ordinary
+                # 404 so it is noted quietly, not walked through the browser
+                # tier and a 30-second retry round.
+                if isinstance(e, TLSHTTPError) and e.status == 404 and url in src.get("optional_urls", ()):
+                    raise
                 why = _tls_why(e)
                 if getattr(e, "body", ""):
                     # The page the runner was served, for og/health/.
@@ -8583,7 +8595,10 @@ SOURCES = [
     # capture links /events/. parse_albertaabbey still reads the old JSON.
     {"name": "Alberta Abbey (albertaabbey.org)", "parser": parse_albertaabbey,
      "urls": ["https://albertaabbey.org/events/"]},
-    {"name": "The Scout Wine Bar (thescoutwinebar.com)", "parser": parse_scout,
+    # Dec 20 2026 (auto-repair): its own calendar's last live-music night is
+    # Dec 19 (Mark MacMinn); only the weekly tastings run past it. A wine bar
+    # that posts a few weeks at a time -- quiet until it posts January.
+    {"name": "The Scout Wine Bar (thescoutwinebar.com)", "parser": parse_scout, "may_be_empty": True,
      "urls": ["https://www.thescoutwinebar.com/events?format=json"]},
     {"name": "Ridgefield Craft Brewing (ridgefieldcraftbrewing.com)", "parser": parse_ridgefieldcraft,
      "urls": ["https://www.ridgefieldcraftbrewing.com/events?format=json"]},
@@ -8687,7 +8702,10 @@ SOURCES = [
     # posted October/November yet. Quiet until it does.
     {"name": "Montavilla Station (homepage lineup)", "parser": parse_montavilla, "may_be_empty": True,
      "urls": ["https://montavillastation.com/"]},
-    {"name": "Winona Grange (events.ics)", "parser": parse_winona,
+    # Dec 20 2026 (auto-repair): the runner's events.ics (og/health capture)
+    # holds only Grange meetings and a networking mingle through Dec 2027 --
+    # no dance or concert night booked. Quiet until one is.
+    {"name": "Winona Grange (events.ics)", "parser": parse_winona, "may_be_empty": True,
      "urls": ["https://winonagrange271.org/events.ics"]},
     {"name": "McDonald Theatre (cascadetickets.com)", "parser": parse_mcdonald,
      "urls": ["https://cascadetickets.com/mcdonald-theatre/"]},
@@ -8791,7 +8809,11 @@ SOURCES = [
      "urls": ["https://hawthornetheatre.com/events/"]},
     {"name": "Kenton Club (kentonclub.com)", "parser": parse_kentonclub,
      "urls": ["https://www.kentonclub.com/"]},
-    {"name": "Spare Room (spareroomrestaurantandlounge.com)", "parser": parse_spareroom,
+    # Dec 20 2026 (auto-repair): SiteGround's "One moment" bot check met the
+    # runner's plain fetch on all three pages (dec2026/jan2027/events.htm, held
+    # 4 rows) while a normal reader got the real calendar -- same wall as the
+    # Elks, so TLS tier (handshakes, then the windowed browser that clears it).
+    {"name": "Spare Room (spareroomrestaurantandlounge.com)", "parser": parse_spareroom, "tls": True,
      # events.htm last: its month links catch a renamed month page, and it is
      # the page saved to og/health/ when the source comes back empty.
      "urls": _spare_room_urls() + [_SR_EVENTS],
