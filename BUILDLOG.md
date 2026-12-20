@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### d4bfb833 — Daily auto-repair: Spare Room behind SiteGround, Scout/Winona quiet
+
+**2026-12-20** (daily auto-repair, Sunday). Health: six zeros on today's build, all day 1 (held by the safety net to Dec 27). Spare Room: SiteGround's "One moment" check met the plain fetch on dec2026/jan2027/events.htm while the web reader got the real calendar (Karaoke From Hell Thursdays) -- moved to the TLS tier (same wall the windowed browser clears for the Elks); tls_rows now passes an expected optional-URL 404 straight back, and linked month pages retry with Chrome's handshake on a challenge; test tls optional 404. The Scout Wine Bar's own calendar ends at Mark MacMinn Dec 19 (only weekly tastings after) and Winona Grange's events.ics holds only meetings through Dec 2027: both may_be_empty. Left alone: Arbor Beer Lodge and Laurelthirst (ConnectTimeout, one-off), The Blue Diamond (every tier timed out -- server unresponsive, first time since it came back), Realm (SiteGround 202, known flapper), Britt Pavilion (off-season, seasonal, challenge on both handshakes), Norse Hall dark 15 days (may_be_empty), Lyons Den quiet. Not Monday: no spot audit (next: venues 11-15 after Aurora Vineyards).
+
 ### d8c60a8f — Swipe menu reskin (app)
 
 **2026-12-19** (Nick: the dropdown's context text was hard to read; approved mock v3, "better"). `.sw-menu` items: names in Alfa Slab One 17px, context in Bitter 500 14px #3d2b20, counts as Oswald tags, the picked row as dark text on a light tint with an orange outline and a check (Nick didn't want white text on orange). Menu min-width 260px, clamped on screen, max-height above the tab bar with its own scroll. Checked with ?app=1 at 390x844, 360x740 and 820x1180.
