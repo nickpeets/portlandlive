@@ -1,15 +1,44 @@
 {
- "captured": "2026-12-19T14:15Z",
+ "captured": "2026-12-20T14:28Z",
  "sources": [
   {
+   "source": "Realm (realmpdx.com)",
+   "note": "chrome: ChallengeError 202 \u00b7 safari: ChallengeError 202 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 202 \u00b7 safari retry: ChallengeError 202",
+   "file": "realm-realmpdx-com.html",
+   "bytes": 175
+  },
+  {
    "source": "Alberta Abbey (page 2)",
-   "note": "13 card(s), 11 in window, 0 new",
+   "note": "11 card(s), 10 in window, 0 new",
    "file": "alberta-abbey-page-2.html",
-   "bytes": 218911
+   "bytes": 206926
+  },
+  {
+   "source": "The Scout Wine Bar (thescoutwinebar.com)",
+   "note": "",
+   "file": "the-scout-wine-bar-thescoutwinebar-com.html",
+   "bytes": 162318
+  },
+  {
+   "source": "The Blue Diamond (bluediamondpdx.net)",
+   "note": "chrome: Timeout \u00b7 safari: Timeout \u00b7 browser: TimeoutError \u00b7 chrome retry: Timeout \u00b7 safari retry: Timeout",
+   "file": ""
+  },
+  {
+   "source": "The Lyons Den (lyonsdenevents.com)",
+   "note": "",
+   "file": "the-lyons-den-lyonsdenevents-com.html",
+   "bytes": 399934
+  },
+  {
+   "source": "Winona Grange (events.ics)",
+   "note": "",
+   "file": "winona-grange-events-ics.html",
+   "bytes": 10585
   },
   {
    "source": "The Reser (event page)",
-   "note": "65 event links, 31 dated in window; an undated one",
+   "note": "65 event links, 30 dated in window; an undated one",
    "file": "the-reser-event-page.html",
    "bytes": 82695
   },
@@ -17,25 +46,29 @@
    "source": "The Reser (tickets page)",
    "note": "secure.thereser.org page of an undated event, also undated",
    "file": "the-reser-tickets-page.html",
-   "bytes": 99366
+   "bytes": 99365
   },
   {
    "source": "Tomorrow's Verse schedule",
-   "note": "side page while the Wix reader has 18 rows",
+   "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1295833
+   "bytes": 1299766
   },
   {
    "source": "Tomorrow's Verse live-music",
-   "note": "side page while the Wix reader has 18 rows",
+   "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-live-music.html",
-   "bytes": 1183854
+   "bytes": 1187678
   },
   {
-   "source": "Talent Club (talentclublive.com)",
-   "note": "chrome: 0 events \u00b7 safari: 0 events \u00b7 browser: 0 rows \u00b7 chrome retry: 0 events \u00b7 safari retry: 0 events",
-   "file": "talent-club-talentclublive-com.html",
-   "bytes": 669
+   "source": "Laurelthirst (laurelthirst.com)",
+   "note": "ConnectTimeout: HTTPSConnectionPool(host='laurelthirst.com', port=443): Max retries exceeded with url: /music-calendar/ (Caused by Conne",
+   "file": ""
+  },
+  {
+   "source": "Spare Room (spareroomrestaurantandlounge.com)",
+   "note": "ChallengeError: challenge signature 'One moment' from https://www.spareroomrestaurantandlounge.com/dec2026.htm",
+   "file": ""
   }
  ]
 }
