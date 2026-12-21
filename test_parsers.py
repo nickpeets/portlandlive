@@ -2223,6 +2223,36 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def dec21_audit_check():
+    # Dec 21 2026 Monday audit, from the runner's own pages: Beach Hut's NYE
+    # band missed and "No Music" days kept; Birch Street's undated NYE line
+    # run into Dec 26; Goodfoot's upstairs NYE DJs hidden with the trivia.
+    import datetime as _dt, build_shows as bld
+    today, d = _dt.date(2026, 12, 21), os.path.join(HERE, "fixtures")
+    bh = sv.parse_beachhut(open(os.path.join(d, "beachhut-dec2026.html"), encoding="utf-8").read(), today)
+    bs_ = sv.parse_birchstreet(open(os.path.join(d, "birchstreet-dec2026.html"), encoding="utf-8").read(), today)
+    ev = lambda t: {"title": t, "start_date": "2026-12-31 21:00:00", "url": "https://thegoodfoot.com/events/x/"}
+    gf = [r["title"] for r in sv.goodfoot_rows([
+        ev("NEW YEAR'S EVE with THE SOUL STEW DJ'S & THE SOUL MECHANIC (Upstairs Pub; 9pm Doors)"),
+        ev("NO SHOW DOWNSTAIRS; UPSTAIRS PUB OPEN @ 5pm"), ev("DYKE POOL (6-9pm; Upstairs Pub)"),
+        ev("SHANROCK'S TRIVIOLOGY (5pm Doors, 6PM Start; Upstairs Pub)")], today)]
+    b = {r["date"]: (r["title"], r["time"]) for r in bs_}
+    ok = ([(r["date"], r["time"]) for r in bh] == [("2026-12-26", "7:00 PM"), ("2026-12-31", "7:30 PM")]
+          and "Bootleg Ridge" in bh[1]["title"]
+          and bh[1].get("ticketUrl") == "https://www.tickettomato.com/event/10411"
+          and len(bs_) == 11 and b["2026-12-26"] == ("Mia Nicholson", "8:00 PM")
+          and b["2026-12-31"] == ("Robby Mayer", "9:00 PM") and "2026-12-25" not in b
+          and len(gf) == 1 and "SOUL STEW" in gf[0]
+          and len(bld.dedupe_shows([{"title": t, "venue": "The Goodfoot", "date": "2026-12-31", "time": "9:00 PM"}
+                                    for t in ("NEW YEAR\u2019S EVE with YAK ATTACK (Downstairs Lounge; 9pm Doors)", gf[0])])[0]) == 2
+          and "[key]" == sv._CAP_KEYS.sub("[key]", "AIza" + "a" * 35))
+    if not ok:
+        print(f"  FAIL dec21 audit                  {bh} {bs_} {gf}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   dec21 audit                   Beach Hut NYE band in, no-music days out; Birch NYE split; Goodfoot upstairs DJs kept")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -2259,6 +2289,7 @@ if __name__ == "__main__":
     tribe_pages_check()
     mm_retry_check()
     wonder_rhp_check()
+    dec21_audit_check()
     seattle_city_check()
     seattle_townhall_check()
     seattle_rooms_check()

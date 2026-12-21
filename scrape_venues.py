@@ -4179,7 +4179,11 @@ def goodfoot_rows(events, today):
         start = ev.get("start_date") or ""          # "2026-09-05 21:00:00"
         if not title or len(start) < 10:
             continue
-        if _GOODFOOT_NONMUSIC.search(title):
+        # Dec 21 2026: "upstairs pub" skips trivia and pool nights, but it also
+        # hid New Year's Eve with the Soul Stew DJs. A DJ or band up there is
+        # a show.
+        probe = re.sub(r"(?i)upstairs\s*pub", " ", title) if re.search(r"(?i)\b(?:djs?|dj'?s|dj\u2019s|live|band)\b", title) else title
+        if _GOODFOOT_NONMUSIC.search(probe):
             continue
         date = start[:10]
         tm = ""
@@ -5740,6 +5744,22 @@ def parse_headliners(html, today):
     return out
 
 
+def _barrel_series_capture(events):
+    """Dec 21 2026 (Monday audit): the organizer page gives a repeating event
+    only its NEXT date ("Dueling Pianos, Saturday 6:00 PM and 9+ more";
+    additionalSessionsCount). Save what the runner sees for the other dates
+    so a reader can be written from it."""
+    for e in events:
+        if not (isinstance(e, dict) and e.get("additionalSessionsCount") and e.get("url")
+                and not _BARREL_SKIP.search(e.get("name") or "")):
+            continue
+        try:
+            _save_capture("Barrel Room series " + (e.get("name") or "")[:30], fetch(e["url"]),
+                          f"{e.get('additionalSessionsCount')} more date(s) than the organizer page lists")
+        except Exception as ex:
+            print(f"  note: Barrel Room series page for {e.get('name')}: {type(ex).__name__}")
+
+
 def parse_barrelroom(html, today):
     """Barrel Room (120 NW Couch) -- their own site went away; the live
     calendar is their Eventbrite organizer page, which embeds the listing
@@ -5772,6 +5792,7 @@ def parse_barrelroom(html, today):
         except Exception as e:
             print(f"  WARN: Barrel Room: upcomingEvents unparsable: {type(e).__name__}")
             return out
+    _barrel_series_capture(events)
     for e in events:
         if not isinstance(e, dict) or e.get("is_cancelled"):
             continue
@@ -8058,14 +8079,31 @@ def parse_threshold(html, today):
 
 # Beach Hut Deli, Tigard store: "Sep / 26 / Madson Madness / Music starts
 # Saturday at 7 PM ..." -- a month, a day, the act, then a line with the time.
-_BH_TIME = re.compile(r"(\d{1,2})(?::(\d{2}))?\s*(?:-\s*\d{1,2}(?::\d{2})?\s*)?([ap])m", re.I)
-_BH_SKIP = re.compile(r"(?i)poker|trivia|bingo|karaoke")
+_BH_TIME = re.compile(r"(\d{1,2})(?::(\d{2}))?\s*(?:[-\u2013]\s*\d{1,2}(?::\d{2})?\s*)?([ap])m", re.I)
+_BH_SKIP = re.compile(r"(?i)poker|trivia|bingo|karaoke|\bno music\b|\bclosed\b")
 
 
 def parse_beachhut(html, today):
-    lines = [l.strip() for l in BeautifulSoup(html, "html.parser").get_text("\n").split("\n") if l.strip()]
+    soup = BeautifulSoup(html, "html.parser")
+    lines = [l.strip() for l in soup.get_text("\n").split("\n") if l.strip()]
     out, seen, past = [], set(), []
     horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    # Dec 21 2026 (Monday audit): New Year's Eve with Bootleg Ridge was missed
+    # -- its first line is only "7:30-8:30 PM | MEET & MINGLE"; the band is
+    # named further down -- while "Xmas Eve No Music" got in. The whole blurb,
+    # up to the next date, now decides; a ticket link in it is kept.
+    heads = [i for i in range(len(lines) - 1) if re.fullmatch(r"[A-Za-z]{3}", lines[i])
+             and _b4_month(lines[i]) and re.fullmatch(r"\d{1,2}", lines[i + 1])]
+    tickets = {}
+    for a in soup.select('a[href*="tickettomato.com/event/"]'):
+        h = a.find_previous("h3")
+        if h:
+            tickets.setdefault(h.get_text(" ", strip=True).lower(), a["href"].split("?")[0])
+    photos = {}
+    for ph in soup.select(".eventPhoto"):
+        u, h = re.search(r"url\(['\"]?(https?://[^)'\"]+)", ph.get("style") or ""), ph.find_next("h3")
+        if u and h:
+            photos.setdefault(h.get_text(" ", strip=True).lower(), u.group(1))
     for i in range(len(lines) - 3):
         mon = _b4_month(lines[i]) if re.fullmatch(r"[A-Za-z]{3}", lines[i]) else 0
         if not mon or not re.fullmatch(r"\d{1,2}", lines[i + 1]):
@@ -8080,13 +8118,18 @@ def parse_beachhut(html, today):
             continue
         tm = _BH_TIME.search(desc)
         t = f"{int(tm.group(1))}:{tm.group(2) or '00'} {tm.group(3).upper()}M" if tm else ""
-        if not re.search(r"(?i)music|jam|band|live", title + " " + desc):
+        end = min([h for h in heads if h > i] + [i + 15])
+        if not re.search(r"(?i)music|jam|band|live", " ".join(lines[i + 2:end])):
             continue
         key = (d, title.lower())
         if key in seen or d > horizon:
             continue
         seen.add(key)
         row = _b4_row("Beach Hut Deli Tigard", title, d.isoformat(), t, "https://beachhutdeli.com/store/tigard/")
+        if photos.get(title.lower()):
+            row["imageUrl"] = photos[title.lower()]
+        if tickets.get(title.lower()):
+            row["ticketUrl"] = tickets[title.lower()]
         (out if d >= today else past).append(row)
     # Nothing upcoming (the page still shows last month): return the past
     # rows so the scrape loop reports "nothing upcoming posted yet" (quiet)
@@ -8290,11 +8333,16 @@ def parse_britt(html, today):
 # ---- Birch Street Uptown Lounge (Camas): a hand-typed lineup page,
 # "Friday, September 25th: Bass & Face" per line; music Fri/Sat 8-11 PM.
 _BIRCH_LINE = re.compile(r"(?i)\b(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*[:\-\u2013\u2014]\s*(.+?)(?=\s+(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+[a-z]+\s+\d{1,2}|$)")
+# Dec 21 2026 (Monday audit): "New Year's Eve: Robby Mayer 9-Midnight" has no
+# weekday or date, so it ran on into Dec 26's title and Dec 31 was missing.
+_BIRCH_NYE = re.compile(r"(?i)\bnew year[\u2019']?s eve\s*[:\-\u2013\u2014]")
+_BIRCH_SET = re.compile(r"(?i)\s+(\d{1,2})(?::(\d\d))?\s*(?:pm)?\s*(?:-|\u2013|to)\s*(?:midnight|\d{1,2}(?::\d\d)?\s*(?:[ap]\.?m\.?)?)\s*$")
 
 
 def parse_birchstreet(html, today):
     from bs4 import BeautifulSoup
     text = re.sub(r"[\u200b\u00a0\s]+", " ", BeautifulSoup(html or "", "html.parser").get_text(" "))
+    text = _BIRCH_NYE.sub(lambda m: "Thursday, December 31st:", text)
     horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     out = []
     for m in _BIRCH_LINE.finditer(text):
@@ -8305,7 +8353,13 @@ def parse_birchstreet(html, today):
         title = re.split(r"(?i)\s+bottom of page|\s+top of page|(?:\s+[A-Z]{1,2}\b){2,}", m.group(3))[0].strip(" .\u200b")
         if not d or not title or len(title) > 90 or not (today <= d <= horizon):
             continue
-        out.append(_batch_row("Birch Street Uptown Lounge", d.isoformat(), "8:00 PM", title,
+        if re.match(r"(?i)closed\b", title):
+            continue
+        tm = "8:00 PM"
+        st = _BIRCH_SET.search(title)
+        if st and 1 <= int(st.group(1)) <= 11:
+            tm, title = f"{int(st.group(1))}:{st.group(2) or '00'} PM", title[:st.start()].strip()
+        out.append(_batch_row("Birch Street Uptown Lounge", d.isoformat(), tm, title,
                               "https://www.birchstreetuptownlounge.com/music-at-birch-street", "", ""))
     return out
 
@@ -8771,8 +8825,12 @@ SOURCES = [
     # room is quiet for the winter, not broken.
     {"name": "Ashland Armory (liveatthearmory.com)", "parser": parse_armory, "may_be_empty": True, "urls": [_ARMORY_BASE + "?format=json"]},
     {"name": "Talent Club (talentclublive.com)", "parser": parse_talentclub, "tls": True, "urls": [_TALENT_PAGE]},
-    # Open-air, June to September: empty the rest of the year is normal.
-    {"name": "Britt Pavilion (britt.org)", "parser": parse_britt, "may_be_empty": True, "tls": True, "urls": [_BRITT_PAGE]},
+    # Open-air, June to September. Dec 21 2026: no longer may_be_empty -- the
+    # 2027 season is on sale (11 Pavilion nights on britt.org/events/ through
+    # the web reader), and that flag made tls_rows stop after the handshakes,
+    # both of which the "One moment" check refused; the windowed browser that
+    # clears it was never tried. SEASONAL_VENUES still covers the off-season.
+    {"name": "Britt Pavilion (britt.org)", "parser": parse_britt, "tls": True, "urls": [_BRITT_PAGE]},
     {"name": "Laurelthirst (laurelthirst.com)", "parser": parse_laurelthirst, "urls": ["https://laurelthirst.com/music-calendar/"]},
     {"name": "Showdown Saloon", "parser": parse_showdown, "urls": ["https://showdownpdx.com/"]},
     {"name": "The Get Down", "parser": parse_getdown, "urls": ["https://thegetdownpdx.com/"]},
@@ -8975,6 +9033,13 @@ def _reset_captures():
         pass
 
 
+# Key-shaped strings are blanked before a page is saved: GitHub's push
+# protection refuses the whole nightly commit otherwise (it did for Seattle,
+# Dec 17 2026; same pattern as build_city.py).
+_CAP_KEYS = re.compile(r"\b(?:[sp]k\.eyJ[A-Za-z0-9_\-]{20,}\.[A-Za-z0-9_\-]{10,}|AIza[0-9A-Za-z_\-]{35}|sk_live_[0-9A-Za-z]{16,}|"
+                       r"xox[abpr]-[0-9A-Za-z\-]{10,}|gh[pousr]_[0-9A-Za-z]{30,}|AKIA[0-9A-Z]{16})")
+
+
 def _save_capture(name, page, note=""):
     try:
         os.makedirs(CAPTURE_DIR, exist_ok=True)
@@ -8983,6 +9048,7 @@ def _save_capture(name, page, note=""):
             fn = _cap_slug(name) + ".html"
             # Dec 1 2026: Wix pages run ~1.4 MB and the events blob sits at
             # the END; a head-only cut hid it. Keep head and tail.
+            page = _CAP_KEYS.sub("[key]", page)
             body = page if len(page) <= 800000 else (
                 page[:400000] + "\n<!-- og/health: middle cut -->\n" + page[-400000:])
             with open(os.path.join(CAPTURE_DIR, fn), "w", encoding="utf-8") as fh:

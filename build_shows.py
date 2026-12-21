@@ -1072,11 +1072,17 @@ def _tm_words(title):
     return set(re.findall(r"[a-z0-9]+", (title or "").lower())) - _TM_STOP
 
 
+_NYE_LEAD = re.compile(r"(?i)^\W*(?:new\s+year['\u2019]?s['\u2019]?\s+eve|nye)(?:\s+20\d\d)?(?:\s+party)?\s*(?::|\bw/|\bwith\b|\bfeaturing\b|\bfeat\.?|\s[-\u2013\u2014]\s)\s*")
+
+
 def _tm_headliner(title):
     """The act, as a word set: the title up to the first support/suffix
     marker (":" / "w/" / "with" / "(" / " - " / " – " / " — "). "Beck: Ride Lonesome Tour"
     and "Beck" agree; "Oregon Symphony presents Holst" and "Gregory Alan
     Isakov with the Oregon Symphony" do not."""
+    # Dec 21 2026: "New Year's Eve with Yak Attack" and "New Year's Eve with the
+    # Soul Stew DJ's" are two bills, not one act called New Year's Eve.
+    title = _NYE_LEAD.sub("", title or "") or title
     head = re.split(r"\s*[:(]|\s+(?:w/|with|feat\.?|featuring)\s+|\s+[-\u2013\u2014]\s+", title or "", maxsplit=1)[0]
     return frozenset(_tm_words(head))
 
