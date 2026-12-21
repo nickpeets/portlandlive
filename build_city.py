@@ -144,6 +144,28 @@ def run_sources(city, today):
     return rows
 
 
+def hold_missing(rows, today, state):
+    """Portland's safety net (scrape_venues.safety_net) for a city: a room whose site blocks or times out
+    keeps its last good nights for RETAIN_DAYS. Works on the readers' own rows, before Ticketmaster is
+    merged, so TM still fills blanks and dedupes. Returns (rows, new state for <city>/last_good.json)."""
+    from collections import Counter
+    sv = bs._sv()
+    hist = state.get("hist") or {}
+    keep, last_good, net = sv.safety_net(rows, state.get("rows") or [], state.get("last_good") or {}, hist, today)
+    for v, (n, age) in sorted(net["zero"].items()):
+        print(f"  KEPT: {v} -- scraped 0 today; showing {n} from the last good scrape ({age} day(s) ago)")
+    for v, (now, avg, extra, age) in sorted(net["partial"].items()):
+        print(f"  KEPT: {v} -- scraped {now} (usually ~{avg}); added back {extra} ({age} day(s) ago)")
+    for v, age in sorted(net["expired"].items()):
+        print(f"  EXPIRED: {v} -- no good scrape in {age} days, its shows dropped; fix the reader")
+    hist = {v: list(x) for v, x in hist.items()}
+    for v, n in Counter(r.get("venue") or "" for r in rows).items():
+        if v and v not in net["partial"]:   # a held night is not learned as normal
+            hist[v] = (hist.get(v, []) + [n])[-10:]
+    out = [dict(r) for r in rows] + [dict(r) for r in keep]
+    return out, {"last_good": last_good, "hist": hist, "rows": [dict(r) for r in out]}
+
+
 def first_seen(shows, prev_path, today):
     """firstSeen by slug from the last good feed; new slugs get today."""
     prev = {}
@@ -244,7 +266,12 @@ def build(key):
     os.makedirs(out_dir, exist_ok=True)
     today = _today()
     print(f"{city.LABEL}: build for {today}")
-    rows = run_sources(city, today)
+    state_path = os.path.join(out_dir, "last_good.json")
+    try:
+        state = json.load(open(state_path))
+    except Exception:
+        state = {}
+    rows, state = hold_missing(run_sources(city, today), today, state)
     pulls = [(f"{city.KEY}|music", {"latlong": city.CENTER, "radius": city.RADIUS}),
              (f"{city.KEY}|comedy", {"classification": "comedy", "latlong": city.CENTER, "radius": city.RADIUS})]
     events = bs.tm_fetch_guarded(today, pulls, os.path.join(out_dir, "tm_cache.json"), slim=_slim)
@@ -317,6 +344,8 @@ def build(key):
     with open(path, "w") as f:
         json.dump({"generated": gen, "city": city.LABEL, "source": "Ticketmaster + venue feeds",
                    "counts": dict(by_src), "shows": pub}, f, indent=2, ensure_ascii=False)
+    with open(state_path, "w") as f:
+        json.dump(state, f, indent=1, ensure_ascii=False, default=str)
     with open(os.path.join(out_dir, "venues.json"), "w") as f:
         json.dump({"generated": gen, "city": city.LABEL, "venues": venues}, f, indent=2, ensure_ascii=False)
     try:

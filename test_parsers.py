@@ -2051,6 +2051,28 @@ def seattle_city_check():
     print(f"  ok   seattle city                  TM sample -> {len(shows)} rows (parking + past out, comedy tagged, Z -> venue site); AEG split {len(aeg)} rows")
 
 
+def seattle_safety_net_check():
+    """Dec 21 2026: Central Saloon's site challenged the runner on Dec 19 and 21 and all its nights left
+    the Seattle feed. A city room that scrapes 0 keeps its last good nights for 7 days, then drops."""
+    import datetime as _dt
+    import build_city as bc
+    D = _dt.date
+    r = lambda v, d, t: {"venue": v, "date": d, "title": t}
+    good = [r("Central Saloon", "2026-12-22", "A"), r("Central Saloon", "2027-01-09", "B"), r("Neumos", "2026-12-30", "C")]
+    neu = [good[2]]
+    n1, st = bc.hold_missing(good, D(2026, 12, 20), {})
+    n2, st = bc.hold_missing(neu, D(2026, 12, 21), st)
+    n3, st3 = bc.hold_missing(neu, D(2026, 12, 25), st)
+    n4, _ = bc.hold_missing(neu, D(2026, 12, 28), st3)
+    n5, st5 = bc.hold_missing(good, D(2026, 12, 25), st3)
+    got = [len(n1), len(n2), len(n3), len(n4), len(n5)]
+    if got != [3, 3, 2, 1, 3] or st5["last_good"]["Central Saloon"] != "2026-12-25" or st3["hist"]["Central Saloon"] != [2]:
+        print(f"  FAIL seattle safety net            {got} {st5['last_good']} {st3['hist']}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   seattle safety net            blocked room held 7 days, past nights drop, then expires; recovers clean")
+
+
 def seattle_townhall_check():
     """Town Hall Seattle (Dec 14 2026 capture): the Tribe feed is 49 events, mostly talks; the reader keeps
     the concerts (music words in the title or description, never Civics / Science)."""
@@ -2332,6 +2354,7 @@ if __name__ == "__main__":
     dec21_audit_check()
     eventbrite_series_check()
     seattle_city_check()
+    seattle_safety_net_check()
     seattle_townhall_check()
     seattle_rooms_check()
     seattle_rooms2_check()
