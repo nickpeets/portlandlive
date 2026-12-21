@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 1914d0b4 — Seattle gets the 7-day safety net
+
+**2026-12-21** (Nick: "yes"). He asked about the Dec 17 "Run failed" email (1d5f497: GitHub blocked a Mapbox key in a captured page; fixed that day, key redaction). The nightly runs since are fine, but Central Saloon was missing on Dec 19 and 21: its site answered the runner with a challenge (status 202) and a city build had no safety net. `hold_missing()` in build_city.py runs Portland's `safety_net()` on the readers' rows before Ticketmaster merges; state (rows, last good day, counts) is `<city>/last_good.json`; build-log lines KEPT / EXPIRED. Seeded with Central Saloon's nights from the Dec 20 feed. Any future city gets it too. Test seattle_safety_net.
+
 ### audit — Dec 21 audit result: Barrel Room only half fixed
 
 **2026-12-21** (daily auto-repair). Verify build of d309d5df (799970bd): Barrel Room 5 -> 9, furthest May 16 (Open Mic Night's 3rd Sundays spelled out). NOT fixed: Dueling Pianos (only Dec 26 of "9+ more", Fri/Sat Jan 8 - Apr 30) and Open Jam and Games (only Dec 22 of 2 more, ends Dec 30). The browser got 16 responses per series page (og/health/barrel-room-series-*.html) and none carries session dates: only ticket-information (prices, end of sales), organizer and tracking calls; pressing the page's ticket button loaded no date list. Next lead: travelportland.com/event/6839afcc6db9061d7eb9cbb4 lists the Dueling Piano dates one by one (Dec 26; Jan 8/9, 15/16, 22/23, 29/30; Feb 5/6, 12/13, 19/20; more to Apr 30, no times) and skips Jan 1-2, so read dates there; or find which control opens Eventbrite's date picker. Transient zeros on the two verify builds, all day 0 and held to Dec 28: Helium (read timeout twice), Realm (SiteGround 202, known flapper), The Blue Diamond (timeouts; read fine one build earlier). Next Monday: venues 16-20.
