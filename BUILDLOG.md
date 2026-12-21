@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Seattle safety net: Jazz Alley and Neumos seeded
+
+**2026-12-21**. The first build on 1914d0b4 got Central Saloon live again (12), but Jazz Alley (connection reset) and Neumos (406) failed that run with no saved rows yet, so the feed went 956 -> 888. Their nights from the 14:43 UTC feed (646f5f54) are now in seattle/last_good.json; rebuilt by hand.
+
 ### 1914d0b4 — Seattle gets the 7-day safety net
 
 **2026-12-21** (Nick: "yes"). He asked about the Dec 17 "Run failed" email (1d5f497: GitHub blocked a Mapbox key in a captured page; fixed that day, key redaction). The nightly runs since are fine, but Central Saloon was missing on Dec 19 and 21: its site answered the runner with a challenge (status 202) and a city build had no safety net. `hold_missing()` in build_city.py runs Portland's `safety_net()` on the readers' rows before Ticketmaster merges; state (rows, last good day, counts) is `<city>/last_good.json`; build-log lines KEPT / EXPIRED. Seeded with Central Saloon's nights from the Dec 20 feed. Any future city gets it too. Test seattle_safety_net.
