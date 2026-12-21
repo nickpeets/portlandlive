@@ -292,12 +292,14 @@ def _json_from_page(page, resp=None):
     raise err or json.JSONDecodeError("no JSON on page", "", 0)
 
 
-def fetch_headless_capture(url, match, wait_s=25, settle_s=6, max_bodies=20):
+def fetch_headless_capture(url, match, wait_s=25, settle_s=6, max_bodies=20, click=None):
     """Render `url` and return the bodies of every response whose URL contains
     `match` (a substring or a tuple of substrings), across all frames -- the
     way to read an embedded app (Wix Events, Sep 21 2026) that fetches its
     data from its own API after the page loads. Returns a list of
-    (response_url, status, body_text)."""
+    (response_url, status, body_text). click: a selector to press once after
+    the page settles (a date picker that only loads when opened); a missing or
+    stubborn button is ignored."""
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as e:
@@ -329,6 +331,12 @@ def fetch_headless_capture(url, match, wait_s=25, settle_s=6, max_bodies=20):
             except Exception:
                 pass
             time.sleep(settle_s)
+            if click:
+                try:
+                    page.click(click, timeout=8_000)
+                    time.sleep(settle_s)
+                except Exception as e:
+                    print(f"  note: headless click on {click}: {type(e).__name__}")
             return got
         finally:
             browser.close()

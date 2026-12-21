@@ -50,6 +50,8 @@ def _no_network(url, *a, **k):
 
 sv.fetch = _no_network
 sv.SD_RETRY_PAUSE_S = 0
+import fetch_headless as _fh0
+_fh0.fetch_headless_capture = _no_network   # Barrel Room's series pages (Dec 21 2026)
 
 
 class _NoNetSession:
@@ -2223,6 +2225,44 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def eventbrite_series_check():
+    # Dec 21 2026: a repeating Eventbrite event shows only its next date on
+    # the organizer page. Occurrences come from the series' own JSON.
+    import datetime as _dt, json as _j, fetch_headless as fh
+    S = "1979378673897"
+    api = _j.dumps({"events": [
+        {"id": S, "is_series_parent": True, "start": {"local": "2026-01-03T17:00:00"}},
+        {"id": "1", "series_id": S, "start": {"local": "2026-12-26T18:00:00", "utc": "2026-12-27T02:00:00Z"}},
+        {"id": "2", "series_id": S, "start": {"local": "2027-01-08T19:00:00"}},
+        {"id": "3", "series_id": S, "start": {"local": "2027-01-09T18:00:00"}, "status": "canceled"},
+        {"id": "4", "series_id": "999", "start": {"local": "2027-01-10T18:00:00"}},
+        {"id": "5", "start": {"local": "2027-01-11T18:00:00"}}]})
+    other = _j.dumps({"events": [{"id": "7", "start_date": "2027-01-12", "start_time": "18:00:00"}]})
+    bodies = [(f"https://www.eventbrite.com/api/v3/series/{S}/events/", 200, api),
+              ("https://www.eventbrite.com/api/v3/destination/related/", 200, other), ("x/api/", 500, api), ("y/api/", 200, "<html>")]
+    got = sv.eb_series_dates(bodies, S)
+    loose = sv.eb_series_dates([("https://www.eventbrite.com/api/v3/other/", 200, api)], S)
+    nth = sv.eb_nth_weekday_dates("Open Mic for musicians every 3rd Sunday of the month!", _dt.date(2027, 1, 17), _dt.date(2027, 5, 16), 4)
+    nth_bad = sv.eb_nth_weekday_dates("every 3rd Sunday of the month", _dt.date(2027, 1, 17), _dt.date(2027, 5, 16), 3)
+    old = fh.fetch_headless_capture
+    fh.fetch_headless_capture = lambda *a, **k: bodies
+    try:
+        page = '"upcomingEvents":' + _j.dumps([{"id": S, "name": "Dueling Pianos", "url": f"https://www.eventbrite.com/e/dueling-pianos-tickets-{S}",
+                "start_date": "2026-12-26", "start_time": "18:00:00", "additionalSessionsCount": "9+"}])
+        rows = [(r["date"], r["time"]) for r in sv.parse_barrelroom(page, _dt.date(2026, 12, 21))]
+    finally:
+        fh.fetch_headless_capture = old
+    ok = (("2027-01-08", "19:00") in got and "2027-01-10" not in dict(got) and "2027-01-09" not in dict(got)
+          and loose == [("2026-12-26", "18:00"), ("2027-01-08", "19:00")]
+          and [d.isoformat() for d in nth] == ["2027-02-21", "2027-03-21", "2027-04-18", "2027-05-16"] and nth_bad == []
+          and rows[0] == ("2026-12-26", "6:00 PM") and ("2027-01-08", "7:00 PM") in rows)
+    if not ok:
+        print(f"  FAIL eventbrite series            {got} {loose} {nth} {nth_bad} {rows}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   eventbrite series             later dates from the series' JSON; other events and canceled nights ignored")
+
+
 def dec21_audit_check():
     # Dec 21 2026 Monday audit, from the runner's own pages: Beach Hut's NYE
     # band missed and "No Music" days kept; Birch Street's undated NYE line
@@ -2290,6 +2330,7 @@ if __name__ == "__main__":
     mm_retry_check()
     wonder_rhp_check()
     dec21_audit_check()
+    eventbrite_series_check()
     seattle_city_check()
     seattle_townhall_check()
     seattle_rooms_check()

@@ -5744,20 +5744,107 @@ def parse_headliners(html, today):
     return out
 
 
-def _barrel_series_capture(events):
-    """Dec 21 2026 (Monday audit): the organizer page gives a repeating event
-    only its NEXT date ("Dueling Pianos, Saturday 6:00 PM and 9+ more";
-    additionalSessionsCount). Save what the runner sees for the other dates
-    so a reader can be written from it."""
-    for e in events:
-        if not (isinstance(e, dict) and e.get("additionalSessionsCount") and e.get("url")
-                and not _BARREL_SKIP.search(e.get("name") or "")):
+_EB_ORD = {"1st": 1, "first": 1, "2nd": 2, "second": 2, "3rd": 3, "third": 3, "4th": 4, "fourth": 4}
+_EB_NTH = re.compile(r"(?i)\bevery\s+(1st|first|2nd|second|3rd|third|4th|fourth)\s+(mon|tues|wednes|thurs|fri|satur|sun)day\s+of\s+(?:the|each|every)\s+month")
+
+
+def eb_series_dates(bodies, series_id):
+    """Pure: (date, "HH:MM") for every occurrence of one Eventbrite series in
+    the JSON its page loaded. bodies = [(url, status, text)]. An object counts
+    only if it is tied to the series -- its own series id, or the response's
+    address names the series -- and has a full local start with a time."""
+    found = set()
+
+    def start_of(o):
+        st = o.get("start") or o.get("startDate")
+        if isinstance(st, dict):
+            st = st.get("local")
+        if isinstance(st, str) and re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", st) and not st.endswith("Z"):
+            return st[:10], st[11:16]
+        d, t = o.get("start_date"), o.get("start_time")
+        if isinstance(d, str) and isinstance(t, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", d) and re.match(r"\d\d:\d\d", t):
+            return d, t[:5]
+        return None
+
+    def walk(o, tied):
+        if isinstance(o, list):
+            for v in o:
+                walk(v, tied)
+        elif isinstance(o, dict):
+            sid = o.get("series_id") or o.get("seriesId")
+            mine = str(sid) == series_id if sid else tied
+            whole = (o.get("is_series_parent") or o.get("isSeriesParent") or o.get("isSeries")
+                     or str(o.get("id") or "") == series_id)
+            off = o.get("is_cancelled") or o.get("isCancelled") or str(o.get("status") or "").lower() in ("canceled", "cancelled", "draft")
+            if mine and not whole and not off and start_of(o):
+                found.add(start_of(o))
+            for v in o.values():
+                if isinstance(v, (dict, list)):
+                    walk(v, mine)
+
+    for u, status, text in bodies:
+        if status != 200:
             continue
         try:
-            _save_capture("Barrel Room series " + (e.get("name") or "")[:30], fetch(e["url"]),
-                          f"{e.get('additionalSessionsCount')} more date(s) than the organizer page lists")
+            walk(json.loads(text), series_id in u and "/series" in u)
+        except Exception:
+            continue
+    return sorted(found)
+
+
+def eb_nth_weekday_dates(summary, first, end, more):
+    """Pure: "every 3rd Sunday of the month" spelled out from the next date to
+    the series' end -- only when it gives exactly the number of further dates
+    Eventbrite counts, else []."""
+    m = _EB_NTH.search(summary or "")
+    if not m or not isinstance(more, int):
+        return []
+    n = _EB_ORD[m.group(1).lower()]
+    wd = ["mon", "tues", "wednes", "thurs", "fri", "satur", "sun"].index(m.group(2).lower())
+    out, y, mo = [], first.year, first.month
+    while (y, mo) <= (end.year, end.month):
+        d1 = datetime.date(y, mo, 1)
+        d = d1 + datetime.timedelta(days=(wd - d1.weekday()) % 7 + 7 * (n - 1))
+        if first <= d <= end:
+            out.append(d)
+        y, mo = (y + 1, 1) if mo == 12 else (y, mo + 1)
+    return out[1:] if out and out[0] == first and len(out) == more + 1 else []
+
+
+def _barrel_series_rows(e):
+    """Dec 21 2026 (Monday audit): the organizer page gives a repeating event
+    only its NEXT date ("Dueling Pianos, Saturday 6:00 PM and 9+ more";
+    additionalSessionsCount). Its event page loads the others itself, so a
+    browser opens it and the dates are read from that JSON. Returns copies of
+    `e` on the later dates; what the page loaded is saved to og/health/ when
+    nothing could be read."""
+    more, sid, name = e.get("additionalSessionsCount"), str(e.get("id") or ""), e.get("name") or ""
+    if not (more and sid and e.get("url")):
+        return []
+    first, dates, note = e.get("start_date") or "", [], ""
+    try:
+        from fetch_headless import fetch_headless_capture
+        bodies = fetch_headless_capture(e["url"], ("/api/", "/series", "/checkout"), max_bodies=60,
+                                        click="#conversion-bar-checkout-button")
+        dates = [x for x in eb_series_dates(bodies, sid) if x[0] > first]
+        note = f"{len(bodies)} response(s)"
+        if not dates:
+            _save_capture("Barrel Room series " + name[:30],
+                          "\n".join(f"<!-- {u} {st} -->\n{t[:60000]}" for u, st, t in bodies),
+                          f"{more} more date(s) than the organizer page lists; none read from {note}")
+    except Exception as ex:
+        note = type(ex).__name__
+    if not dates:
+        try:
+            m = re.search(r'__NEXT_DATA__" type="application/json">(.*?)</script>', fetch(e["url"]), re.S)
+            bi = json.loads(m.group(1))["props"]["pageProps"]["context"]["basicInfo"]
+            dates = [(d.isoformat(), (e.get("start_time") or "")[:5]) for d in eb_nth_weekday_dates(
+                bi.get("summary"), datetime.date.fromisoformat(first),
+                datetime.date.fromisoformat(bi["endDate"]["local"][:10]), more)]
         except Exception as ex:
-            print(f"  note: Barrel Room series page for {e.get('name')}: {type(ex).__name__}")
+            note += f", page {type(ex).__name__}"
+    print(f"  note: Barrel Room '{name}': {len(dates)} later date(s) read ({more} listed; {note})")
+    return [dict(e, start_date=d, start_time=t) for d, t in dates]
 
 
 def parse_barrelroom(html, today):
@@ -5792,7 +5879,9 @@ def parse_barrelroom(html, today):
         except Exception as e:
             print(f"  WARN: Barrel Room: upcomingEvents unparsable: {type(e).__name__}")
             return out
-    _barrel_series_capture(events)
+    for e in list(events):
+        if isinstance(e, dict) and not e.get("is_cancelled") and not _BARREL_SKIP.search(e.get("name") or ""):
+            events.extend(_barrel_series_rows(e))
     for e in events:
         if not isinstance(e, dict) or e.get("is_cancelled"):
             continue
