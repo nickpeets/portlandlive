@@ -1,16 +1,16 @@
 {
- "captured": "2026-12-20T17:52Z",
+ "captured": "2026-12-21T14:25Z",
  "sources": [
   {
-   "source": "Realm (realmpdx.com)",
-   "note": "chrome: Timeout \u00b7 safari: Timeout \u00b7 browser: Error \u00b7 chrome retry: Timeout \u00b7 safari retry: Timeout",
+   "source": "Wilfs (wilfsrestaurant.com)",
+   "note": "ChallengeError: challenge status 429 from https://wilfsrestaurant.com/wp-json/tribe/events/v1/events?per_page=50",
    "file": ""
   },
   {
    "source": "Alberta Abbey (page 2)",
-   "note": "11 card(s), 10 in window, 0 new",
+   "note": "9 card(s), 9 in window, 0 new",
    "file": "alberta-abbey-page-2.html",
-   "bytes": 206926
+   "bytes": 195013
   },
   {
    "source": "The Blue Diamond (bluediamondpdx.net)",
@@ -18,10 +18,16 @@
    "file": ""
   },
   {
-   "source": "The Lyons Den (lyonsdenevents.com)",
-   "note": "",
-   "file": "the-lyons-den-lyonsdenevents-com.html",
-   "bytes": 399934
+   "source": "Beach Hut Deli Tigard (coverage)",
+   "note": "coverage: audit -- 3 rows, furthest 2026-12-26; source Beach Hut Deli Tigard (beachhutdeli.com)",
+   "file": "beach-hut-deli-tigard-coverage.html",
+   "bytes": 84285
+  },
+  {
+   "source": "Birch Street Uptown Lounge (coverage)",
+   "note": "coverage: audit -- 12 rows, furthest 2027-01-30; source Birch Street Uptown Lounge (lineup page)",
+   "file": "birch-street-uptown-lounge-coverage.html",
+   "bytes": 393869
   },
   {
    "source": "The Reser (event page)",
@@ -33,30 +39,37 @@
    "source": "The Reser (tickets page)",
    "note": "secure.thereser.org page of an undated event, also undated",
    "file": "the-reser-tickets-page.html",
-   "bytes": 99365
+   "bytes": 99366
+  },
+  {
+   "source": "Barrel Room (coverage)",
+   "note": "coverage: audit -- 5 rows, furthest 2027-01-17; source Barrel Room (Eventbrite)",
+   "file": "barrel-room-coverage.html",
+   "bytes": 242303
   },
   {
    "source": "Tomorrow's Verse schedule",
    "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1295833
+   "bytes": 1298949
   },
   {
    "source": "Tomorrow's Verse live-music",
    "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-live-music.html",
-   "bytes": 1184654
+   "bytes": 1187465
   },
   {
-   "source": "Laurelthirst (laurelthirst.com)",
-   "note": "ConnectTimeout: HTTPSConnectionPool(host='laurelthirst.com', port=443): Max retries exceeded with url: /music-calendar/ (Caused by Conne",
-   "file": ""
+   "source": "Brunish Theatre (coverage)",
+   "note": "coverage: audit -- 1 rows, furthest 2027-04-11; source Portland5 (Keller/Schnitzer/Newmark/etc)",
+   "file": "brunish-theatre-coverage.html",
+   "bytes": 140810
   },
   {
    "source": "Spare Room (spareroomrestaurantandlounge.com)",
    "note": "chrome: ChallengeError 200 \u00b7 safari: ChallengeError 200 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 200 \u00b7 safari retry: ChallengeError 200",
    "file": "spare-room-spareroomrestaurantandlounge-com.html",
-   "bytes": 12116
+   "bytes": 12034
   }
  ]
 }
