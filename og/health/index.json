@@ -1,15 +1,26 @@
 {
- "captured": "2026-12-21T17:49Z",
+ "captured": "2026-12-21T18:09Z",
  "sources": [
+  {
+   "source": "Realm (realmpdx.com)",
+   "note": "chrome: ChallengeError 202 \u00b7 safari: ChallengeError 202 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 202 \u00b7 safari retry: ChallengeError 202",
+   "file": "realm-realmpdx-com.html",
+   "bytes": 175
+  },
   {
    "source": "Alberta Abbey (page 2)",
    "note": "9 card(s), 9 in window, 0 new",
    "file": "alberta-abbey-page-2.html",
-   "bytes": 195653
+   "bytes": 195865
   },
   {
    "source": "Helium Comedy Club (portland.heliumcomedy.com)",
    "note": "ReadTimeout: HTTPSConnectionPool(host='portland.heliumcomedy.com', port=443): Read timed out. (read timeout=30)",
+   "file": ""
+  },
+  {
+   "source": "The Blue Diamond (bluediamondpdx.net)",
+   "note": "chrome: Timeout \u00b7 safari: Timeout \u00b7 browser: TimeoutError \u00b7 chrome retry: Timeout \u00b7 safari retry: Timeout",
    "file": ""
   },
   {
@@ -38,27 +49,27 @@
   },
   {
    "source": "Barrel Room series Open Jam and Games",
-   "note": "2 more date(s) than the organizer page lists",
+   "note": "2 more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-open-jam-and-games.html",
-   "bytes": 257694
+   "bytes": 3566
   },
   {
    "source": "Barrel Room series Dueling Pianos",
-   "note": "9+ more date(s) than the organizer page lists",
+   "note": "9+ more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-dueling-pianos.html",
-   "bytes": 245618
+   "bytes": 3956
   },
   {
    "source": "Barrel Room series Open Mic Night",
-   "note": "4 more date(s) than the organizer page lists",
+   "note": "4 more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-open-mic-night.html",
-   "bytes": 222638
+   "bytes": 3566
   },
   {
    "source": "Barrel Room (coverage)",
-   "note": "coverage: audit -- 5 rows, furthest 2027-01-17; source Barrel Room (Eventbrite)",
+   "note": "coverage: audit -- 9 rows, furthest 2027-05-16; source Barrel Room (Eventbrite)",
    "file": "barrel-room-coverage.html",
-   "bytes": 242867
+   "bytes": 242387
   },
   {
    "source": "Tomorrow's Verse schedule",
