@@ -1,33 +1,28 @@
 {
- "captured": "2026-12-21T14:25Z",
+ "captured": "2026-12-21T17:49Z",
  "sources": [
-  {
-   "source": "Wilfs (wilfsrestaurant.com)",
-   "note": "ChallengeError: challenge status 429 from https://wilfsrestaurant.com/wp-json/tribe/events/v1/events?per_page=50",
-   "file": ""
-  },
   {
    "source": "Alberta Abbey (page 2)",
    "note": "9 card(s), 9 in window, 0 new",
    "file": "alberta-abbey-page-2.html",
-   "bytes": 195013
+   "bytes": 195653
   },
   {
-   "source": "The Blue Diamond (bluediamondpdx.net)",
-   "note": "chrome: Timeout \u00b7 safari: Timeout \u00b7 browser: TimeoutError \u00b7 chrome retry: Timeout \u00b7 safari retry: Timeout",
+   "source": "Helium Comedy Club (portland.heliumcomedy.com)",
+   "note": "ReadTimeout: HTTPSConnectionPool(host='portland.heliumcomedy.com', port=443): Read timed out. (read timeout=30)",
    "file": ""
   },
   {
    "source": "Beach Hut Deli Tigard (coverage)",
-   "note": "coverage: audit -- 3 rows, furthest 2026-12-26; source Beach Hut Deli Tigard (beachhutdeli.com)",
+   "note": "coverage: audit -- 2 rows, furthest 2026-12-31; source Beach Hut Deli Tigard (beachhutdeli.com)",
    "file": "beach-hut-deli-tigard-coverage.html",
    "bytes": 84285
   },
   {
    "source": "Birch Street Uptown Lounge (coverage)",
-   "note": "coverage: audit -- 12 rows, furthest 2027-01-30; source Birch Street Uptown Lounge (lineup page)",
+   "note": "coverage: audit -- 11 rows, furthest 2027-01-30; source Birch Street Uptown Lounge (lineup page)",
    "file": "birch-street-uptown-lounge-coverage.html",
-   "bytes": 393869
+   "bytes": 393820
   },
   {
    "source": "The Reser (event page)",
@@ -42,34 +37,46 @@
    "bytes": 99366
   },
   {
+   "source": "Barrel Room series Open Jam and Games",
+   "note": "2 more date(s) than the organizer page lists",
+   "file": "barrel-room-series-open-jam-and-games.html",
+   "bytes": 257694
+  },
+  {
+   "source": "Barrel Room series Dueling Pianos",
+   "note": "9+ more date(s) than the organizer page lists",
+   "file": "barrel-room-series-dueling-pianos.html",
+   "bytes": 245618
+  },
+  {
+   "source": "Barrel Room series Open Mic Night",
+   "note": "4 more date(s) than the organizer page lists",
+   "file": "barrel-room-series-open-mic-night.html",
+   "bytes": 222638
+  },
+  {
    "source": "Barrel Room (coverage)",
    "note": "coverage: audit -- 5 rows, furthest 2027-01-17; source Barrel Room (Eventbrite)",
    "file": "barrel-room-coverage.html",
-   "bytes": 242303
+   "bytes": 242867
   },
   {
    "source": "Tomorrow's Verse schedule",
    "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1298949
+   "bytes": 1299766
   },
   {
    "source": "Tomorrow's Verse live-music",
    "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-live-music.html",
-   "bytes": 1187465
+   "bytes": 1187462
   },
   {
    "source": "Brunish Theatre (coverage)",
    "note": "coverage: audit -- 1 rows, furthest 2027-04-11; source Portland5 (Keller/Schnitzer/Newmark/etc)",
    "file": "brunish-theatre-coverage.html",
    "bytes": 140810
-  },
-  {
-   "source": "Spare Room (spareroomrestaurantandlounge.com)",
-   "note": "chrome: ChallengeError 200 \u00b7 safari: ChallengeError 200 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 200 \u00b7 safari retry: ChallengeError 200",
-   "file": "spare-room-spareroomrestaurantandlounge-com.html",
-   "bytes": 12034
   }
  ]
 }
