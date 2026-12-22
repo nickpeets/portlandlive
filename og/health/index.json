@@ -1,22 +1,17 @@
 {
- "captured": "2026-12-21T18:09Z",
+ "captured": "2026-12-22T14:29Z",
  "sources": [
   {
    "source": "Realm (realmpdx.com)",
    "note": "chrome: ChallengeError 202 \u00b7 safari: ChallengeError 202 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 202 \u00b7 safari retry: ChallengeError 202",
    "file": "realm-realmpdx-com.html",
-   "bytes": 175
+   "bytes": 176
   },
   {
    "source": "Alberta Abbey (page 2)",
    "note": "9 card(s), 9 in window, 0 new",
    "file": "alberta-abbey-page-2.html",
-   "bytes": 195865
-  },
-  {
-   "source": "Helium Comedy Club (portland.heliumcomedy.com)",
-   "note": "ReadTimeout: HTTPSConnectionPool(host='portland.heliumcomedy.com', port=443): Read timed out. (read timeout=30)",
-   "file": ""
+   "bytes": 202007
   },
   {
    "source": "The Blue Diamond (bluediamondpdx.net)",
@@ -24,16 +19,9 @@
    "file": ""
   },
   {
-   "source": "Beach Hut Deli Tigard (coverage)",
-   "note": "coverage: audit -- 2 rows, furthest 2026-12-31; source Beach Hut Deli Tigard (beachhutdeli.com)",
-   "file": "beach-hut-deli-tigard-coverage.html",
-   "bytes": 84285
-  },
-  {
-   "source": "Birch Street Uptown Lounge (coverage)",
-   "note": "coverage: audit -- 11 rows, furthest 2027-01-30; source Birch Street Uptown Lounge (lineup page)",
-   "file": "birch-street-uptown-lounge-coverage.html",
-   "bytes": 393820
+   "source": "WOW Hall (wowhall.org)",
+   "note": "ConnectTimeout: HTTPSConnectionPool(host='wowhall.org', port=443): Max retries exceeded with url: /wp-json/tribe/events/v1/events?per_pa",
+   "file": ""
   },
   {
    "source": "The Reser (event page)",
@@ -51,43 +39,36 @@
    "source": "Barrel Room series Open Jam and Games",
    "note": "2 more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-open-jam-and-games.html",
-   "bytes": 3566
+   "bytes": 3565
   },
   {
    "source": "Barrel Room series Dueling Pianos",
-   "note": "9+ more date(s) than the organizer page lists; none read from 16 response(s)",
+   "note": "9+ more date(s) than the organizer page lists; none read from 17 response(s)",
    "file": "barrel-room-series-dueling-pianos.html",
-   "bytes": 3956
+   "bytes": 4086
   },
   {
    "source": "Barrel Room series Open Mic Night",
    "note": "4 more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-open-mic-night.html",
-   "bytes": 3566
-  },
-  {
-   "source": "Barrel Room (coverage)",
-   "note": "coverage: audit -- 9 rows, furthest 2027-05-16; source Barrel Room (Eventbrite)",
-   "file": "barrel-room-coverage.html",
-   "bytes": 242387
+   "bytes": 3565
   },
   {
    "source": "Tomorrow's Verse schedule",
    "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1299766
+   "bytes": 1298949
   },
   {
    "source": "Tomorrow's Verse live-music",
    "note": "side page while the Wix reader has 17 rows",
    "file": "tomorrow-s-verse-live-music.html",
-   "bytes": 1187462
+   "bytes": 1187465
   },
   {
-   "source": "Brunish Theatre (coverage)",
-   "note": "coverage: audit -- 1 rows, furthest 2027-04-11; source Portland5 (Keller/Schnitzer/Newmark/etc)",
-   "file": "brunish-theatre-coverage.html",
-   "bytes": 140810
+   "source": "Laurelthirst (laurelthirst.com)",
+   "note": "ConnectTimeout: HTTPSConnectionPool(host='laurelthirst.com', port=443): Max retries exceeded with url: /music-calendar/ (Caused by Conne",
+   "file": ""
   }
  ]
 }
