@@ -1,4 +1,4 @@
-Seattle: build for 2026-12-21
+Seattle: build for 2026-12-22
   The Crocodile (calendar): 84 shows
   Kremwerk (Squarespace events): 12 shows
   Little Red Hen (calendar): 5 shows
@@ -7,13 +7,17 @@ Seattle: build for 2026-12-21
   El Corazon + The Funhouse (calendar): 71 shows
   WARN: Neumos (events): HTTPError: 406 Client Error: Not Acceptable for url: https://www.neumos.com/events (https://www.neumos.com/events)
   Neumos (events): 0 shows
-  Central Saloon (JSON-LD): 12 shows
-  The Royal Room (calendar): 46 shows
+  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://www.centralsaloon.com/ (https://www.centralsaloon.com/)
+  Central Saloon (JSON-LD): 0 shows
+  WARN: The Royal Room (calendar): ConnectTimeout: HTTPSConnectionPool(host='theroyalroomseattle.com', port=443): Max retries exceeded with url: /calendar/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='t (https://theroyalroomseattle.com/calendar/)
+  The Royal Room (calendar): 0 shows
   Substation (event feed): 50 shows
   Dimitriou's Jazz Alley (calendar): 85 shows
   The Triple Door (mainstage calendar): 11 shows
   Skylark Cafe (calendar): 6 shows
-  KEPT: Neumos -- scraped 0 today; showing 12 from the last good scrape (0 day(s) ago)
+  KEPT: Central Saloon -- scraped 0 today; showing 11 from the last good scrape (1 day(s) ago)
+  KEPT: Neumos -- scraped 0 today; showing 12 from the last good scrape (1 day(s) ago)
+  KEPT: The Royal Room -- scraped 0 today; showing 44 from the last good scrape (1 day(s) ago)
   note: Ticketmaster says 2026-12-26 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2026-12-27 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2026-12-28 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
@@ -22,50 +26,49 @@ Seattle: build for 2026-12-21
   note: Ticketmaster says 2026-12-30 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
-  Ticketmaster: 8 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
-  Ticketmaster: 614 events -> 71 matched to venue rows, 512 added
+  Ticketmaster: 8 skipped as rescheduled (venue date kept), 5 skipped as cancelled/offsale
+  Ticketmaster: 613 events -> 71 matched to venue rows, 510 added
   Not shows: 4 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
-      - Central Saloon: SEAHAWKS vs RAMS X-Mas PARTY!
       - The Royal Room: The Bushwick Book Club Seattle: Homer’s The Odyssey
-  Show kinds: {'other': 27, 'comedy': 7}
+      - Central Saloon: SEAHAWKS vs RAMS X-Mas PARTY!
+  Show kinds: {'other': 28, 'comedy': 7}
   Ticketmaster: 67 resale-only links replaced with the venue's own page
   Same-act twins: 1 row(s) merged into the listing already there (one act, one room, one night)
-  Multi-show nights: 5 row(s) carry more than one show time (early + late)
+  Multi-show nights: 4 row(s) carry more than one show time (early + late)
   Left out: 33 show(s) at excluded rooms
-  Vivid: 1004 catalog nights at our rooms -> 435 resale links
-  Vivid venues we don't carry (top): Cheney Stadium 75; ACT Theatre 73; Everett Memorial Stadium 66; Tacoma Comedy Club - 6th and Proctor 44; Tacoma Comedy Club - Downtown 34; ShoWare Center 31; Angel of the Winds Arena 25; Q Nightclub - Seattle 21; Tacoma Dome 20; Alaska Airlines Arena 19; Mount Baker Theatre 18; Edmonds Center for the Arts 17; Seattle University Redhawk Center 16; Woodland Park Zoo 15; Baba Yaga 11; Muckleshoot Events Center 9; Nate Jacksons Super Funny Comedy Club 9; McMenamins Elks Temple 8; Arctic Club Hotel 7; Emerald Queen Casino 6; Bainbridge Performing Arts 6; Bagley Wright Theatre 6; APEX Art and Culture Center 4; National Nordic Museum 4; Airport Tavern 4; Benaroya Hall - Nordstrom Recital Hall 4; Seattle Center 4; Wild Buffalo 3; Lincoln Theatre - Mt Vernon 3; Seattle Convention Center 2
+  WARN: Vivid: FTP fetch failed: TimeoutError: timed out
   band edits: 5
-  Act keys: 893 rows with acts, 86 first seen today (86 upcoming)
-  Picks: 7 candidates, 4 with a Deezer match; top buzz: High On Fire (18,613); TRUE LOVES with guests mega  (1,817); Insomniac Presents SLANDER S (1,373); Insomniac Presents: Fisher ( (1,373); HIDDEN HONKY TONK: A Local C (0)
-  Pages: 977 show pages, 66 venue pages; hubs tonight 6, week 44, weekend 23 (/seattle)
-Wrote 977 Seattle shows across 52 venues ({'venue feed': 498, 'ticketmaster': 479}); 66 rooms in venues.json
-     106  Chop Suey
-      86  The Neptune Theatre
+  Act keys: 891 rows with acts, 4 first seen today (4 upcoming)
+  Picks: 3 candidates, 3 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,832); Insomniac Presents SLANDER S (1,374); Insomniac Presents: Fisher ( (1,374)
+  Pages: 973 show pages, 66 venue pages; hubs tonight 6, week 41, weekend 23 (/seattle)
+Wrote 973 Seattle shows across 52 venues ({'venue feed': 496, 'ticketmaster': 477}); 66 rooms in venues.json
+     107  Chop Suey
+      85  The Neptune Theatre
       84  Dimitriou's Jazz Alley
       59  The Crocodile
-      54  Hidden Hall
+      55  Hidden Hall
       51  Substation
-      49  Nectar Lounge
-      44  The Royal Room
+      48  Nectar Lounge
       44  Paramount Theatre
+      43  The Royal Room
       42  El Corazon
       28  The Funhouse
-      25  Taper Auditorium
       25  Showbox SoDo
       24  The Showbox
+      24  Taper Auditorium
       24  The Moore Theatre
       22  Climate Pledge Arena
       22  Bottlerocket Social Hall
       19  Neumos
-      17  Tractor Tavern
+      16  Tractor Tavern
       16  WaMu Theater
       13  Clock-Out Lounge
       13  The 5th Avenue Theatre
       12  Kremwerk
-      11  Central Saloon
       11  Town Hall Seattle
+      10  Central Saloon
        7  The Triple Door
        7  Pantages Theater
        7  Benaroya Hall
