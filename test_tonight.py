@@ -45,6 +45,13 @@ out, _ = run([show("2026-12-14", "Crystal Ballroom", "Angine de Poitrine"),
              {"angine de poitrine": "a", "other band": "o"},
              history={"2026-12-13": {"fb": "angine de poitrine", "ig": None}})
 assert out[0]["act"] == "Other Band", out[0]; ok += 1
+# slow night (Dec 22 2026): nothing else qualifies -> Instagram uses Facebook's show
+out, _ = run([show("2026-12-14", "Laurelthirst Public House", "Jackstraw")], {})
+assert out[0]["act"] == "Jackstraw" and out[0]["ig_act"] == "Jackstraw" and out[0]["ig_image"], out[0]; ok += 1
+# normal night: the two platforms still get different shows
+out, _ = run([show("2026-12-14", "Crystal Ballroom", "Band One"),
+              show("2026-12-14", "Aladdin Theater", "Band Two")], {"band one": "a", "band two": "b"})
+assert out[0]["ig_act"] and out[0]["ig_act"] != out[0]["act"], out[0]; ok += 1
 # with the flag off, posts.json never carries a null message (old noon job)
 t.SKIPS_IN_POSTS = False
 d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "og", "tonight"))

@@ -480,6 +480,11 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
         # 2026): the next-biggest show that night with a poster.
         g = (pick(shows, day, recent_ig[-14:] + recent[-14:], need_image=True, genres=genres)
              or pick(shows, day, recent_ig[-14:] + recent[-14:], genres=genres))
+        # Dec 22 2026 (Nick: "go"): slow weeks left Instagram with no second
+        # show worth posting, so it silently skipped Dec 21-24. Never miss a
+        # day: with nothing else, Instagram posts Facebook's show.
+        if not g and s and s.get("imageUrl"):
+            g = s
         # Each platform gets its OWN picture (Nov 30 2026 -- the Facebook post
         # went out with the Instagram show's card: Pink Martini caption, Kilans
         # picture). "image" is always the Facebook show's card; "ig_image" is
