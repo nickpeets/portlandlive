@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 8f383983 — Instagram TONIGHT never misses a slow night
+
+**2026-12-22** (Nick: "go"). Instagram features a different show than Facebook and only a known act or listed room, so Christmas week found nothing and Dec 21-24 were skipped with no alert (Facebook got its fallback Dec 16; Instagram didn't). pick() is unchanged; build() now hands Instagram the Facebook show when nothing else qualifies and that show has a picture. Two new cases in test_tonight.py.
+
 ### Seattle safety net: Jazz Alley and Neumos seeded
 
 **2026-12-21**. The first build on 1914d0b4 got Central Saloon live again (12), but Jazz Alley (connection reset) and Neumos (406) failed that run with no saved rows yet, so the feed went 956 -> 888. Their nights from the 14:43 UTC feed (646f5f54) are now in seattle/last_good.json; rebuilt by hand.
