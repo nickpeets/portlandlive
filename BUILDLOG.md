@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### af3e219d — Not-a-show gate: a team word alone is a band name
+
+**2026-12-22** (daily auto-repair, Tuesday). Health on the 14:37 UTC build: five zeros, all day 1 and held to Dec 29 -- Arbor Beer Lodge, Laurelthirst, WOW Hall (ConnectTimeout), The Blue Diamond (every tier timed out), Realm (SiteGround 202, known flapper). All five read live again on the 17:31 build (da1a6f9b): Arbor 3 to Jan 1, Laurelthirst 94 to Mar 31, Realm 27 to Jun 11, Blue Diamond 256, WOW Hall 27 to May 29 -- a runner network blip, no code change. Found in the build log instead: "Supernatural Beavers" (Laurelthirst, Jan 21 2027, a band) was dropped as a sports listing because "beavers" is a team word. A team word now drops a row only with game context (vs/@, game/football/..., or its home: "New England Patriots", "Oregon State Beavers"); "Ducks vs Cougars" at Dublin Pub still goes. Gate test gains six cases. Left alone: Norse Hall dark 17 days (may_be_empty); The Goodfoot on its Dec 21 snapshot (1 day old). Not Monday: no spot audit (next: venues 16-20, after Brunish Theatre).
+
 ### 8f383983 — Instagram TONIGHT never misses a slow night
 
 **2026-12-22** (Nick: "go"). Instagram features a different show than Facebook and only a known act or listed room, so Christmas week found nothing and Dec 21-24 were skipped with no alert (Facebook got its fallback Dec 16; Instagram didn't). pick() is unchanged; build() now hands Instagram the Facebook show when nothing else qualifies and that show has a picture. Two new cases in test_tonight.py.
