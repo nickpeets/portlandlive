@@ -1237,11 +1237,24 @@ _BEER_FEST = re.compile(r"(?i)\b(?:ok|oc)toberfest|\bbrewfest|\bbeer\s*fest|\bci
 _NAMED_ACT = re.compile(r"(?i)(?:\bw/\s*|\bwith\s+|\bfeat\.?\s+|\bfeaturing\s+|\bft\.?\s+|\bmusic\s+(?:by|from)\s+|\bperformances?\s+by\s+|:\s+)(?!(?:food|beer|games|friends|family|kids)\b)[A-Z0-9\"'\u201c]")
 
 
+# Team names (Dec 22 2026): a band can be called Supernatural Beavers or
+# Ducks Ltd. A team word alone drops a row only with game context -- vs/@,
+# a sports word, or the team's home ("New England Patriots", "Oregon State
+# Beavers") -- otherwise it is a band name and the row stays.
+_TEAM = re.compile(r"(?i)\b(patriots|seahawks|blazers|timbers|thorns|ducks|beavers|49ers)\b")
+_SPORTS_CTX = re.compile(r"""(?ix)
+    \b(vs\.?|v\.|versus|game|match|kick-?off|tip-?off|football|basketball|soccer|hockey|playoffs?|bowl|nfl|nba|mlb|nhl|ufc)\b|\s@\s
+  | \b(new\s+england|seattle|portland|trail|oregon(?:\s+state)?|osu|uo|san\s+francisco|sf)\s+(patriots|seahawks|blazers|timbers|thorns|ducks|beavers|49ers)\b
+""")
+
+
 def is_not_a_show(title):
     t = (title or "").strip()
     if t and _BEER_FEST.search(t):
         return not _NAMED_ACT.search(t)
     if not t or not _NOT_A_SHOW.search(t):
+        return False
+    if _TEAM.search(t) and not _NOT_A_SHOW.search(_TEAM.sub(" ", t)) and not _SPORTS_CTX.search(t):
         return False
     # "tour" is a music word (a band on tour) unless the hit WAS a tour of a
     # building; then the word cannot rescue it.

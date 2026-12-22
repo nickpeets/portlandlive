@@ -631,7 +631,10 @@ def main():
             # Nov 24 2026: closure notices and bare holiday names on venue calendars
             ("Closed for Thanksgiving", True), ("Thanksgiving Restaurant Specials To Go", True), ("Christmas Eve Early Closing\U0001F332", True),
             ("Thanksgiving Day", True), ("Christmas Eve", True), ("New Year's Eve", True), ("New Years Day", True),
-            ("New Year's Eve w/ Bottleneck Blues Band", False), ("Christmas Double Feature", False), ("Closed Casket Funeral", False), ("CLOSED", True)]
+            ("New Year's Eve w/ Bottleneck Blues Band", False), ("Christmas Double Feature", False), ("Closed Casket Funeral", False), ("CLOSED", True),
+            # Dec 22 2026: a team word alone is a band name, with game context it is sports
+            ("Supernatural Beavers", False), ("Ducks Ltd.", False), ("Ducks vs Cougars", True), ("Oregon State Beavers", True),
+            ("Blazers @ Lakers", True), ("Seahawks Game Day", True)]
     _bad = [f"{ti!r} -> {bs.is_not_a_show(ti)}" for ti, want in _nas if bs.is_not_a_show(ti) != want]
     if _bad:
         fails += 1
