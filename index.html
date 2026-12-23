@@ -12453,6 +12453,8 @@ function ghostPopup(g){
     + '<div class="ghost-foot"><span class="ghost-count">' + (function(){ const n = ghostFoundCount(), r = ghostRank(n); return ghostSvg(n, 26) + '<span>' + (r ? esc(r[1]) + ' \u00b7 ' : '') + n + ' of ' + GHOSTS.length + ' found</span>'; })() + '</span>'
     + '<a class="ghost-go" href="#/ghost/' + esc(g.slug) + '">Pay tribute \u2192</a></div>'
     + '</div>';
+  // In the app the phone's keyboard is still up from the search and would cover the card: put it away.
+  if(document.documentElement.classList.contains('ros-app')){ try{ document.activeElement.blur(); }catch(_){} }
   document.body.appendChild(pop);
   const close = function(){ pop.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = function(e){ if(e.key === 'Escape') close(); };
@@ -14719,6 +14721,72 @@ html.ros-app .static-body .sub-lead{color:#5a4636}
 .ap-legal{margin:14px 0 4px;font-size:15px;color:#5a4636;text-align:center}
 .ap-legal a{color:#2f4a3e}
 .ap-legal button{border:0;background:none;padding:6px 2px;font:inherit;color:#a8321c;text-decoration:underline;cursor:pointer}
+/* Ghost venue pages in the app (Dec 23 2026, Nick): they were drawn cream-on-green for the site, so on the
+   app's cream page the name, story and facts were invisible. Ink here, dressed like the show page. */
+html.ros-app .ghost-page .ghost-kicker{color:#8f3f1f;font-size:14px}
+html.ros-app .ghost-page .ghost-h{color:#3a2a1e;font-size:32px;margin:6px 0 4px}
+html.ros-app .ghost-page .ghost-where{color:#2f4a3e;font-size:15px;opacity:1}
+html.ros-app .ghost-page .ghost-line{color:#3a2a1e;font-size:18px}
+html.ros-app .ghost-page .ghost-facts{color:#3a2a1e;font-size:16px}
+html.ros-app .ghost-page .ghost-facts li{margin-bottom:8px}
+html.ros-app .ghost-page .ghost-src{color:#5a4636;font-size:14px;opacity:1}
+html.ros-app .ghost-page .ghost-there{background:#fffaf0;border:1px solid #e4d8bd;border-radius:14px;color:#3a2a1e}
+html.ros-app .ghost-page .ghost-there-head h3{color:#3a2a1e}
+html.ros-app .ghost-page .tx-count{color:#2f4a3e;font-size:14px}
+html.ros-app .ghost-page .ghost-there-btn{min-height:44px;padding:9px 20px;border-color:#b5562b;color:#8f3f1f;font-size:16px}
+html.ros-app .ghost-page .ghost-there-btn.on{background:#b5562b;color:#fff}
+html.ros-app .ghost-page .ghost-person{color:#3a2a1e;font-size:16px}
+html.ros-app .ghost-page .ghost-others{color:#5a4636;font-size:15px;opacity:1}
+html.ros-app :is(.ghost-page,.sr-page) .ph-head,html.ros-app :is(.ghost-page,.sr-page) .cmts-head h3{color:#3a2a1e}
+html.ros-app :is(.ghost-page,.sr-page) .ph-note,html.ros-app :is(.ghost-page,.sr-page) .ph-state,html.ros-app :is(.ghost-page,.sr-page) .cmts-state,html.ros-app :is(.ghost-page,.sr-page) .cmts-count,html.ros-app :is(.ghost-page,.sr-page) .cmt-signin p{color:#5a4636;font-size:15px;opacity:1}
+html.ros-app :is(.ghost-page,.sr-page) .cmt{background:#fffaf0;border:1px solid #e4d8bd;border-radius:14px;box-shadow:none}
+html.ros-app :is(.ghost-page,.sr-page) .cmt-name,html.ros-app :is(.ghost-page,.sr-page) .cmt-name a{color:#2f4a3e}
+html.ros-app :is(.ghost-page,.sr-page) .cmt-body{color:#3a2a1e;font-size:16px}
+html.ros-app :is(.ghost-page,.sr-page) .cmt-when{color:#6b5444}
+html.ros-app .ghost-go{white-space:nowrap;flex:0 0 auto}
+html.ros-app .egg-toast{bottom:calc(var(--tabbar) + 16px)}
+/* The rest of the pages still drawn cream-on-green for the site (audit, Dec 23 2026): Venues header, Send us a
+   show, Giveaway, On This Day, Liner Notes and its editor, profile badges. Same ink as the pages above. */
+html.ros-app .sub-lead{color:#3a2a1e;opacity:1}
+html.ros-app .sub-lead a{color:#a14a23}
+html.ros-app .venue-header .venue-name{color:#3a2a1e}
+html.ros-app .venue-header .venue-info{color:#5a4636;font-size:15px;opacity:1}
+html.ros-app .vc-count.vc-quiet{color:#6b5444;opacity:1}
+html.ros-app .sub-note{background:#fffaf0;border:1px solid #e4d8bd;border-left:4px solid #b5562b;color:#3a2a1e;font-size:15px}
+html.ros-app .gw-kicker{color:#8f3f1f;opacity:1}
+html.ros-app .gw-h,html.ros-app .gw-steps{color:#3a2a1e}
+html.ros-app .gw-steps{font-size:16px}
+html.ros-app .gw-tally{background:#fffaf0;border:1px solid #e4d8bd;color:#3a2a1e}
+html.ros-app .gw-tally-num{color:#8f3f1f}
+html.ros-app .gw-rules{color:#5a4636;font-size:14px}
+html.ros-app .gw-rules a{color:#a14a23}
+html.ros-app .sub-page .gw-showlink{background:#b5562b;color:#fff}
+html.ros-app .sr-page{color:#3a2a1e}
+html.ros-app .sr-kicker,html.ros-app .sr-kicker a{color:#8f3f1f;opacity:1}
+html.ros-app .sr-draftflag{color:#fff}
+html.ros-app .sr-title{color:#3a2a1e}
+html.ros-app .sr-by{color:#5a4636}
+html.ros-app .sr-by a{color:#a14a23}
+html.ros-app .sr-paper{background:#fffaf0;border:1px solid #e4d8bd}
+html.ros-app .hs-page .hs-src{color:#5a4636;opacity:1}
+html.ros-app .sr-card{background:#fffaf0;border:1px solid #e4d8bd}
+html.ros-app .sr-drafts{background:#fffaf0;border:1px solid #e4d8bd}
+html.ros-app .sr-draft{color:#3a2a1e;border-top-color:#e4d8bd;padding:11px 4px}
+html.ros-app .sr-draft span,html.ros-app .sr-desk-note{color:#5a4636;opacity:1}
+html.ros-app .sr-new{background:#b5562b;color:#fff}
+html.ros-app .se-when input{color:#3a2a1e;border-color:#b9a77f;background:#fff;color-scheme:light}
+html.ros-app .se-add button,html.ros-app .se-page > .se-upload,html.ros-app .se-bar button,html.ros-app .se-bar .se-btn,html.ros-app .se-cover button,html.ros-app .se-cover .se-upload{border-color:#b5562b;color:#8f3f1f}
+html.ros-app .se-bar .se-pub{background:#b5562b;color:#fff}
+html.ros-app .se-bar{border-top-color:#e4d8bd}
+html.ros-app .pf-page:not(.x) .pf-section-head .pf-count{color:#5a4636;font-size:14px;opacity:1}
+html.ros-app .bdg-lock{opacity:1}
+html.ros-app .bdg-lock .bdg-pin{opacity:.6}
+html.ros-app .bdg-s{color:#8f3f1f}
+html.ros-app .fest-card.past{opacity:1}
+html.ros-app .fest-card.past .fest-media{opacity:.7}
+html.ros-app .fest-when{color:#8f3f1f}
+html.ros-app .fest-where,html.ros-app .fest-ed{color:#5a4636;opacity:1}
+html.ros-app .empty a{color:#8f3f1f}
 /* Feed bits that show in the app (search results day headers) */
 html.ros-app .dayhead{font-size:19px}
 html.ros-app .dayhead .count{font-size:14px}
