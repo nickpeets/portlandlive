@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### efb93d70b — Goodfoot snapshot refreshed Dec 23; Stoller Newberg stale-OK
+
+**2026-12-23** (daily auto-repair, Wednesday). Health on the 862eca94 build: three items. Stoller Wine Bar Newberg stale (no new show since Dec 2, 16 upcoming to Jan 30): its own Tock "Live Music" listing runs Dec 23 - Jan 30 2027 (Thu-Sat 7-9 pm), the same span we hold -- February not posted yet, added to STALE_OK. The Goodfoot on its Dec 21 snapshot (2 days old, stale after 3): re-read the site's live-music list (pages 1-2) with the web reader; every row matches the snapshot through Feb 4, plus new Patterns Fly with Mae.Sun (Feb 6, 9 PM, $15, poster) and the Jan 31 trivia; re-stamped Dec 23 (29 rows to Feb 4 before). Left alone: Norse Hall dark 18 days (may_be_empty). Not Monday: no spot audit (next: venues 16-20, after Brunish Theatre).
+
 ### af3e219d — Not-a-show gate: a team word alone is a band name
 
 **2026-12-22** (daily auto-repair, Tuesday). Health on the 14:37 UTC build: five zeros, all day 1 and held to Dec 29 -- Arbor Beer Lodge, Laurelthirst, WOW Hall (ConnectTimeout), The Blue Diamond (every tier timed out), Realm (SiteGround 202, known flapper). All five read live again on the 17:31 build (da1a6f9b): Arbor 3 to Jan 1, Laurelthirst 94 to Mar 31, Realm 27 to Jun 11, Blue Diamond 256, WOW Hall 27 to May 29 -- a runner network blip, no code change. Found in the build log instead: "Supernatural Beavers" (Laurelthirst, Jan 21 2027, a band) was dropped as a sports listing because "beavers" is a team word. A team word now drops a row only with game context (vs/@, game/football/..., or its home: "New England Patriots", "Oregon State Beavers"); "Ducks vs Cougars" at Dublin Pub still goes. Gate test gains six cases. Left alone: Norse Hall dark 17 days (may_be_empty); The Goodfoot on its Dec 21 snapshot (1 day old). Not Monday: no spot audit (next: venues 16-20, after Brunish Theatre).
