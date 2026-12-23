@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 54bdc1ea3 — WOW Hall and Wilfs move to the TLS tier
+
+**2026-12-23** (daily auto-repair, second pass). The verify build 094a2b41 cleared Stoller (off health) and read the new Goodfoot snapshot (30 rows to Feb 6, was 29 to Feb 4), but three new day-0 zeros held to Dec 31: WOW Hall (Tribe API 403 on both UAs -- a challenge, not a timeout), Wilfs (429, also Dec 21), The Blue Diamond (every tier timed out, already TLS -- server, left alone). WOW Hall and Wilfs now use the TLS tier, as Kelly's does for the same API.
+
 ### efb93d70b — Goodfoot snapshot refreshed Dec 23; Stoller Newberg stale-OK
 
 **2026-12-23** (daily auto-repair, Wednesday). Health on the 862eca94 build: three items. Stoller Wine Bar Newberg stale (no new show since Dec 2, 16 upcoming to Jan 30): its own Tock "Live Music" listing runs Dec 23 - Jan 30 2027 (Thu-Sat 7-9 pm), the same span we hold -- February not posted yet, added to STALE_OK. The Goodfoot on its Dec 21 snapshot (2 days old, stale after 3): re-read the site's live-music list (pages 1-2) with the web reader; every row matches the snapshot through Feb 4, plus new Patterns Fly with Mae.Sun (Feb 6, 9 PM, $15, poster) and the Jan 31 trivia; re-stamped Dec 23 (29 rows to Feb 4 before). Left alone: Norse Hall dark 18 days (may_be_empty). Not Monday: no spot audit (next: venues 16-20, after Brunish Theatre).
