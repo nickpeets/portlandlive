@@ -8729,7 +8729,9 @@ SOURCES = [
      # (windowed browser included) since Dec 10; web-reader snapshot as stopgap.
      "snapshot": "snapshots/strum-pdx.html"},
     # Sep 17 2026 batch (browser agent's sweep; structured feeds only).
-    {"name": "Wilfs (wilfsrestaurant.com)", "parser": parse_wilfs,
+    # Dec 23 2026: 429 on the plain fetch for the second time (Dec 21, Dec 23);
+    # the TLS tier adds the browser handshake and one retry after a pause.
+    {"name": "Wilfs (wilfsrestaurant.com)", "parser": parse_wilfs, "tls": True,
      "urls": ["https://wilfsrestaurant.com/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Stoller Wine Bar Newberg (stollerwinebar.com)", "parser": parse_stoller_newberg,
      "urls": ["https://www.stollerwinebar.com/wp-json/tribe/events/v1/events?per_page=100&categories=newberg"]},
@@ -8863,7 +8865,9 @@ SOURCES = [
     # Events view; empty later pages are normal.
     {"name": "PRAx (prax.oregonstate.edu)", "parser": parse_prax,
      "urls": ["https://prax.oregonstate.edu/upcoming-events?field_event_category_target_id=171&page=%d" % i for i in range(6)]},
-    {"name": "WOW Hall (wowhall.org)", "parser": parse_wowhall,
+    # Dec 23 2026: the runner's plain fetch got 403 on both UAs (ChallengeError,
+    # midday build; the morning build read it fine) -- TLS tier like Kelly's.
+    {"name": "WOW Hall (wowhall.org)", "parser": parse_wowhall, "tls": True,
      "urls": ["https://wowhall.org/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Haymaker (haymakerportland.com)", "parser": parse_haymaker,
      "urls": ["https://www.haymakerportland.com/events"]},
