@@ -9657,6 +9657,7 @@ STALE_OK = {            # venue -> dated reason it's fine
     "Wilfs": "2026-11-30: own Tribe API total 8 upcoming through Jan 1 (incl. closed days), all read",
     "Tigardville Station": "2026-11-30: own SpotHopper API, all pages read (3ee386fa), still only the Oct-booked Dec 4-26 bands plus holidays and Feb 22 Margarita Day",
     "Winona Grange": "2026-12-03: own events.ics (runner coverage capture): after Dec 19's square dance only K9 classes, quilting and monthly Grange meetings -- no music posted yet",
+    "Stoller Wine Bar Newberg": "2026-12-23: own Tock 'Live Music' listing runs Dec 23 - Jan 30 2027 (Thu-Sat 7-9 pm); Tribe API's 16 upcoming end Jan 30 too, all in the feed -- February not posted yet",
     "CORNER14": "2026-12-02: own Wix Events API read in full (614c8192): 83 scheduled = 78 Trivia Tuesdays + 5 Music Mondays (Dec 7-Jan 18), all in the feed; Sounds of Saturday nights are CANCELED there",
 }
 # Last day each venue gained a never-seen show, worked out from the git history
