@@ -543,6 +543,64 @@ button.tix{border:0;cursor:pointer}
 .s-age.s-sold{background:var(--rust);color:#fff;letter-spacing:.06em;text-transform:uppercase}
 .s-sold-lg{font-size:.45em;vertical-align:middle;padding:4px 10px;border-radius:999px;font-family:'Oswald',sans-serif}
 /* Ghost venues + easter eggs (Sep 25 2026) */
+body:has(.gv-card) .egg-toast,html.ros-app body:has(.gv-card) .egg-toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 12px)}
+/* Ghost venue scenes (Dec 24 2026). Own colours on their own ground, so they read the same on the site and in the app. */
+.gv-scene{container-type:inline-size;position:relative;height:330px;overflow:hidden;background:#1d3340}
+.gv-art{position:absolute;left:50%;top:0;width:390px;height:330px;margin-left:-195px;overflow:visible}
+.gv-roof{filter:drop-shadow(0 0 5px var(--neon))}
+.gv-sign{position:absolute;left:50%;top:112px;width:366px;max-width:calc(100% - 14px);transform:translateX(-50%);border-radius:6px;background:#14110f;box-shadow:0 0 0 3px #c08a3e,0 0 26px -4px var(--neon),0 8px 14px rgba(0,0,0,.45)}
+.gv-name{margin:0;min-height:66px;box-sizing:border-box;padding:12px 6px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Alfa Slab One',serif;font-weight:400;line-height:1.06;text-transform:uppercase;text-align:center;color:#fffaf0;text-shadow:0 0 3px var(--neon),0 0 10px var(--neon),0 0 24px var(--neon)}
+.gv-ln{display:block;white-space:nowrap}.gv-w{white-space:nowrap}
+.gv-name i{font-style:normal}.gv-name i.off{color:#7d746a;text-shadow:none}
+.gv-name i.fl{animation:gvFlick 5.500s infinite}
+@keyframes gvFlick{0%,62%,66%,71%,100%{opacity:1}64%,69%{opacity:.35}}
+.gv-board{display:flex;justify-content:center;gap:6px 18px;flex-wrap:wrap;padding:5px 10px 6px;border-radius:0 0 5px 5px;background:#f6eedb;color:#231b14;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase}
+.gv-ghost{animation:gvFloat 4.500s ease-in-out infinite}
+@keyframes gvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.gv-line{margin:0;font-family:'Bitter',Georgia,serif;font-weight:500;font-size:19px;line-height:1.42;color:#3a2a1e}
+.ghost-card.gv-card{padding:0;overflow:hidden auto;max-height:calc(100dvh - 40px);max-width:400px;border:0;background:#f3ead7;color:#3a2a1e}
+.gv-card .ghost-x{z-index:2;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:rgba(14,22,20,.78);color:#f3ead7;opacity:1;line-height:1}
+.gv-body{padding:18px 18px 18px}
+.gv-foot{display:flex;align-items:center;gap:10px;margin-top:16px}
+.gv-foot .ghost-num{flex:0 0 auto}
+.gv-foot span{font-family:'Oswald',sans-serif;font-size:14px;line-height:1.35;color:#5a4636}.gv-foot span b{display:block;font-size:16px;color:#3a2a1e}
+.gv-foot .ghost-go,html.ros-app .gv-foot .ghost-go{margin-left:auto;min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 20px;background:#b5562b;color:#fff;font-weight:600;font-size:16px}
+.ghost-page.sub-page{padding:0;overflow:hidden;border-radius:16px;margin-bottom:22px}
+.ghost-page>.ph-section,.ghost-page>:not(.gv-scene):not(.gv-sheet){margin-left:0}
+.gv-sheet{position:relative;margin-top:-18px;padding:24px 18px 22px;border-radius:20px;background:#f3ead7;color:#3a2a1e;display:flex;flex-direction:column;gap:20px}
+.gv-spot{display:flex;align-items:center;gap:12px;padding:11px 12px 11px 16px;border-radius:14px;background:#3d574a;color:#f3ead7}
+.gv-spot span{flex:1;min-width:0;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.03em}.gv-spot b{display:block;font-family:'Bitter',Georgia,serif;font-weight:500;font-size:16px;letter-spacing:0}
+.gv-spot a,html.ros-app .ghost-page .gv-spot a{color:#fff}
+.gv-spot a{flex:0 0 auto;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;background:#b5562b;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.gv-set{position:relative;margin:8px 4px 0;padding:26px 18px 16px;background:#fffdf6;box-shadow:0 2px 8px rgba(74,53,38,.22);transform:rotate(-.7deg)}
+.gv-set::before{content:'';position:absolute;left:50%;top:-12px;width:96px;height:25px;margin-left:-48px;background:rgba(227,178,60,.62);transform:rotate(1.500deg)}
+.gv-set h2{margin:0 0 10px;font-family:'Alfa Slab One',serif;font-weight:400;font-size:22px;color:#231b14}
+.gv-set ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.gv-set li{counter-increment:s;display:flex;gap:12px;padding:10px 0;border-top:1px solid #e6dcc4;font-family:'Bitter',Georgia,serif;font-size:16.5px;line-height:1.45;color:#3a2a1e}
+.gv-set li::before{content:counter(s);flex:0 0 20px;font-family:'Alfa Slab One',serif;font-size:20px;line-height:1.2;color:#b5562b}
+.gv-src{padding-top:10px;border-top:1px solid #e6dcc4;font-size:14px;color:#5a4636}.gv-src a{color:#8f3f1f}
+.ghost-page .ghost-there.gv-stub,html.ros-app .ghost-page .ghost-there.gv-stub{position:relative;margin:0;padding:16px 16px 16px 58px;border:0;border-radius:8px;background:#e2c46b;color:#3a2a10;-webkit-mask:radial-gradient(circle 9px at 42px 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 42px 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 42px 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 42px 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.gv-stub::before{content:'';position:absolute;left:41px;top:14px;bottom:14px;border-left:2px dashed rgba(58,42,16,.45)}
+.gv-admit{position:absolute;left:0;top:0;bottom:0;width:41px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Alfa Slab One',serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.gv-stamp{position:absolute;right:12px;bottom:14px;padding:3px 9px;border:3px solid #8a2413;border-radius:5px;color:#8a2413;font-family:'Alfa Slab One',serif;font-size:15px;text-transform:uppercase;transform:rotate(-9deg);opacity:.85;pointer-events:none}
+.ghost-page .gv-stub .ghost-there-head h3,html.ros-app .ghost-page .gv-stub .ghost-there-head h3{font-size:20px;color:#3a2a10}
+.ghost-page .gv-stub .tx-count,html.ros-app .ghost-page .gv-stub .tx-count{color:#3a2a10;opacity:1}
+.ghost-page .gv-stub .ghost-there-btn,html.ros-app .ghost-page .gv-stub .ghost-there-btn{min-height:46px;padding:0 22px;border:0;background:#8f3f1f;color:#fff;font-weight:600;font-size:16px}
+.ghost-page .gv-stub .ghost-there-btn.on,html.ros-app .ghost-page .gv-stub .ghost-there-btn.on{background:transparent;color:#3a2a10;box-shadow:inset 0 0 0 2px #3a2a10}
+.ghost-page .gv-stub .ghost-person,.ghost-page .gv-stub .ghost-others,html.ros-app .ghost-page .gv-stub .ghost-person,html.ros-app .ghost-page .gv-stub .ghost-others{color:#3a2a10;opacity:1;font-size:16px}
+.gv-stub:has(.gv-stamp){padding-bottom:52px!important}
+.gv-shelf{padding:15px 16px 14px;border-radius:14px;background:#1d3340;color:#f3ead7}
+.gv-k{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:'Oswald',sans-serif;font-size:15px}.gv-k b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:18px}.gv-k span{color:#ffd166}
+.gv-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:10px -4px 6px}
+.gv-row a,.gv-row i{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px}
+.gv-row path{fill:none;stroke:#7f97a0;stroke-width:1.500;stroke-dasharray:2.500 2.500}
+.gv-row a path{fill:#fbf4e2;stroke:none}.gv-row a circle{fill:#1f2a26}.gv-row a.cur{background:rgba(255,209,102,.22)}
+.gv-shelf p{margin:4px 0 0;font-family:'Bitter',Georgia,serif;font-size:15px;line-height:1.4}
+html.ros-app .ghost-page.sub-page{margin:0 -16px;padding:0 0 16px;border-radius:0;overflow:visible}
+html.ros-app .ghost-page>:not(.gv-scene):not(.gv-sheet){margin-left:16px;margin-right:16px}
+html.ros-app .gv-sheet{padding:24px 16px 6px}
+@media (min-width:760px){html.ros-app .ghost-page.sub-page{margin:0 auto}}
+@media (prefers-reduced-motion: reduce){.gv-ghost,.gv-name i.fl{animation:none}}
 .ghost-pop{position:fixed;inset:0;z-index:4000;background:rgba(10,20,16,.6);display:flex;align-items:center;justify-content:center;padding:20px;animation:ghostIn .35s ease-out}
 @keyframes ghostIn{from{opacity:0}to{opacity:1}}
 .ghost-card{position:relative;width:100%;max-width:440px;border-radius:14px;background:#1f2a26;border:1px solid rgba(240,179,94,.45);color:var(--cream);padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:ghostFloat .5s ease-out}
@@ -598,11 +656,11 @@ button.tix{border:0;cursor:pointer}
 .egg-tile .ghost-num{filter:none}
 .egg-tile .ghost-num path{stroke:rgba(31,42,38,.45)}
 .egg-sub{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6b5a3e;margin:4px 0 8px}
-.ghost-found{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.ghost-found a{display:flex;flex-direction:column;text-decoration:none;background:#1f2a26;color:#f3e9d6;border-radius:10px;padding:7px 12px}
-.ghost-found a b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:14.5px}
-.ghost-found a span{font-size:11.5px;opacity:.75}
-.ghost-found a:hover{background:#2f4a40}
+.ghost-found{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin:0 0 16px}
+.ghost-found a,html.ros-app .ghost-found a{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;text-align:center;background:#14110f;border:2px solid #c08a3e;border-radius:6px;padding:0}
+.ghost-found a b,html.ros-app .ghost-found a b{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 6px 9px;font-family:'Alfa Slab One',serif;font-weight:400;font-size:16px;line-height:1.15;text-transform:uppercase;color:#fffaf0;text-shadow:0 0 2px var(--neon),0 0 8px var(--neon),0 0 16px var(--neon)}
+.ghost-found a span,html.ros-app .ghost-found a span{padding:4px 5px;background:#f6eedb;color:#231b14;font-family:'Oswald',sans-serif;font-weight:500;font-size:13px;opacity:1}
+.ghost-found a:hover{border-color:#ffd166}
 .egg-none{margin:0;font-size:14px;color:#5f5e5a}
 .gs-head{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--cream);margin:6px 0 8px;opacity:.85}
 .ghost-stubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
@@ -12420,6 +12478,65 @@ function flyerMode(){
   }, { passive: true });
 })();
 
+
+// ===== Ghost venue scenes (Dec 24 2026, Nick: "ghost venues need a skin lift") =====
+// Every room gets its storefront at night: its name in neon with a tube out, the years on the marquee, something of
+// its own up on the roof and a ghost in the doorway. Drawn from the room's own entry, so a new ghost needs no art.
+const GV_NEON = { red:'#ff8d66', gold:'#ffd166', teal:'#86e6cf', pink:'#ff9cc0', blue:'#9accff', green:'#bfec8d' };
+const GV_LOOK = { 'satyricon':['red','bolt'], 'la-luna':['gold','moon'], 'x-ray-cafe':['teal','bolt'], 'berbatis-pan':['gold','note'], 'meow-meow':['pink','cat'],
+  'backspace':['blue','star'], 'slabtown':['green','star'], 'ash-street-saloon':['red','bolt'], 'jimmy-maks':['gold','note'], 'blue-monk':['blue','note'], 'tonic-lounge':['teal','star'],
+  'biddy-mcgraws':['green','clover'], 'mt-tabor-theater':['gold','reel'], 'green-room':['green','clover'],
+  'sea-ok-hotel':['red','star'], 'sea-the-vogue':['pink','star'], 'sea-off-ramp':['blue','bolt'], 'sea-velvet-elvis':['pink','note'], 'sea-gorilla-gardens':['green','bolt'],
+  'sea-re-bar':['teal','note'], 'sea-moes':['gold','bolt'], 'sea-crocodile-cafe':['green','star'], 'sea-high-dive':['blue','star'], 'sea-madame-lous':['red','note'] };
+const GV_ROOF = {
+  bolt:'<path d="M6-19-9 3H0L-6 19 10-4H1Z"/>', moon:'<path d="M7-17A17 17 0 1 0 17 8 14 14 0 0 1 7-17Z"/>', note:'<path d="M-6 12V-14L12-18V8"/><ellipse cx="-11" cy="12" rx="6" ry="4.500"/><ellipse cx="7" cy="8" rx="6" ry="4.500"/>',
+  cat:'<path d="M-12 16V-4L-14-17-5-10H5L14-17 12-4V16Z"/><path d="M-5 0v.1M5 0v.1M-3 7Q0 9 3 7"/>', star:'<path d="M0-18 5-6 18-5 8 4 11 17 0 10-11 17-8 4-18-5-5-6Z"/>',
+  clover:'<circle cx="0" cy="-9" r="7"/><circle cx="-9" cy="2" r="7"/><circle cx="9" cy="2" r="7"/><path d="M0 2Q1 12 6 18"/>', reel:'<circle r="17"/><circle cx="0" cy="-8" r="3.500"/><circle cx="8" cy="3" r="3.500"/><circle cx="-8" cy="3" r="3.500"/>' };
+function gvHash(s){ let n = 7; for(let i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) >>> 0; return n; }
+function gvLines(name){
+  if(name.length <= 11 || name.indexOf(' ') < 0) return [name];
+  const w = name.split(' '); let best = null;
+  for(let i = 1; i < w.length; i++){ const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(a.length, b.length); if(!best || m < best[0]) best = [m, a, b]; }
+  return [best[1], best[2]];
+}
+function ghostScene(g, tag){
+  const k = gvHash(g.slug), look = GV_LOOK[g.slug] || [Object.keys(GV_NEON)[k % 6], 'star'], neon = GV_NEON[look[0]];
+  const lines = gvLines(g.name), longest = Math.max.apply(null, lines.map(function(l){ return l.length; }));
+  const fs = Math.min(lines.length > 1 ? 38 : 50, Math.floor(372 / longest));
+  const letters = g.name.replace(/[^A-Za-z]/g, '').length, dead = letters > 5 ? 1 + k % (letters - 2) : -1, flick = letters > 3 ? (dead + 2 + k % 3) % letters : 0;
+  let at = -1;
+  const sign = lines.map(function(l){ return '<span class="gv-ln">' + l.split(' ').map(function(w){ return '<span class="gv-w">' + w.split('').map(function(c){
+    if(/[A-Za-z]/.test(c)) at++; else return esc(c);
+    return at === dead ? '<i class="off">' + esc(c) + '</i>' : at === flick ? '<i class="fl">' + esc(c) + '</i>' : esc(c); }).join('') + '</span>'; }).join(' ') + '</span>'; }).join('');
+  const hood = (g.where.split('\u00b7')[1] || '').trim(), roof = [96, 200, 296][k % 3], sill = 70 + k % 12;
+  let rain = '', win = '';
+  for(let i = 0; i < 26; i++){ const x = (i * 61 + k) % 400, y = (i * 97 + k) % 320; rain += 'M' + x + ' ' + y + 'l-4 13'; }
+  for(let i = 0; i < 7; i++) win += '<rect x="' + (44 + i * 46) + '" y="' + sill + '" width="26" height="30" rx="1" fill="' + ((k >> i) % 5 === 0 ? '#e9b765' : '#101a17') + '"/>';
+  return '<div class="gv-scene" style="--neon:' + neon + '">'
+    + '<svg class="gv-art" viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+    +   '<rect x="-400" width="1190" height="330" fill="#17283a"/><rect x="-400" y="120" width="1190" height="210" fill="#1d3340"/>'
+    +   '<circle cx="' + (roof > 200 ? 74 : 322) + '" cy="44" r="24" fill="#e9dfc4"/><circle cx="' + (roof > 200 ? 66 : 314) + '" cy="39" r="4" fill="#d3c7a6"/><circle cx="' + (roof > 200 ? 81 : 329) + '" cy="52" r="6" fill="#d3c7a6"/>'
+    +   '<path d="M-400 330V150h330v-26h44v40h42V96h46v234ZM358 330V110h34v30h60v-34h70v44h330v180Z" fill="#12212b"/>'
+    +   '<rect x="26" y="52" width="338" height="278" fill="#5b2f25"/><rect x="18" y="44" width="354" height="12" fill="#7a4433"/>'
+    +   '<path d="M26 118H364M26 134H364M26 236H364M26 252H364M26 268H364M26 284H364M26 300H364" stroke="#4c261e" stroke-width="2"/>' + win
+    +   '<path d="M' + roof + ' 44V30" stroke="#0e1916" stroke-width="4"/><g class="gv-roof" transform="translate(' + roof + ' 20)" fill="none" stroke="' + neon + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' + GV_ROOF[look[1]] + '</g>'
+    +   '<rect x="146" y="228" width="98" height="102" fill="#0e1614"/><path d="M151 234h88v96h-88Z" fill="#e9b765"/><path d="M151 234h88v96h-88Z" fill="' + neon + '" opacity=".28"/>'
+    +   '<path d="M46 242h78v58H46ZM266 242h78v58h-78Z" fill="#2c211b"/><path d="M44 254l82 8M44 284l82-10M264 262l82-9M264 276l82 9" stroke="#a47d52" stroke-width="9"/>'
+    +   '<g class="gv-ghost"><path d="M195 240c-17 0-25 12-25 28v52l7-6 6 6 6-6 6 6 6-6 6 6 6-6 7 6v-52c0-16-8-28-25-28Z" fill="#fbf4e2"/><circle cx="187" cy="264" r="3.500" fill="#1f2a26"/><circle cx="203" cy="264" r="3.500" fill="#1f2a26"/><ellipse cx="195" cy="274" rx="3" ry="4" fill="#1f2a26"/></g>'
+    +   '<path d="M-400 322H790V330H-400Z" fill="#0d1714"/><path d="M150 330l-26 0 22-8h98l22 8Z" fill="#e9b765" opacity=".35"/>'
+    +   '<path class="gv-rain" d="' + rain + '" stroke="#bcd3dc" stroke-width="1.200" opacity=".34"/>'
+    + '</svg>'
+    + '<div class="gv-sign"><' + tag + ' class="gv-name" style="font-size:min(' + fs + 'px,' + (fs / 3.75).toFixed(2) + 'cqw)" aria-label="' + esc(g.name) + '">' + sign + '</' + tag + '>'
+    + '<div class="gv-board"><span>' + esc(g.years) + '</span>' + (hood ? '<span>' + esc(hood) + '</span>' : '') + '</div></div></div>';
+}
+// Every ghost in the city in a row: the ones you've found are lit and tappable, the rest are outlines with no names.
+function ghostShelf(cur){
+  const eggs = eggLocal(), n = ghostFoundCount(), r = ghostRank(n), shape = 'M12 2C6.800 2 4 6 4 11v11l2.700-2.200L9.300 22 12 19.800 14.700 22l2.600-2.200L20 22V11c0-5-2.800-9-8-9Z';
+  return '<div class="gv-shelf"><div class="gv-k"><b>' + n + ' of ' + GHOSTS.length + ' found</b>' + (r ? '<span>' + esc(r[1]) + '</span>' : '') + '</div><div class="gv-row">'
+    + GHOSTS.map(function(x){ const f = eggs.indexOf('ghost:' + x.slug) !== -1, sv = '<svg width="22" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="' + shape + '"/>' + (f ? '<circle cx="9" cy="10" r="1.500"/><circle cx="15" cy="10" r="1.500"/>' : '') + '</svg>';
+      return f ? '<a href="#/ghost/' + esc(x.slug) + '" class="on' + (cur === x.slug ? ' cur' : '') + '" aria-label="' + esc(x.name) + '">' + sv + '</a>' : '<i>' + sv + '</i>'; }).join('')
+    + '</div>' + (n < GHOSTS.length ? '<p>Search the name of another closed ' + (GHOSTS === GHOSTS_SEA ? 'Seattle' : 'Portland') + ' room to find the next one.</p>' : '<p>You found every one. The flame stays lit.</p>') + '</div>';
+}
 // ---- The ghost card that floats up from a search ---------------------------
 let _ghostShown = '';
 // Ghost ranks (Sep 25 2026, Nick picked ranks + ghost stubs over one counter).
@@ -12443,16 +12560,10 @@ function ghostPopup(g){
   if(firstGhost) eggNoteFound('ghost', 'A ghost');
   const pop = document.createElement('div');
   pop.className = 'ghost-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', g.name + ', a ghost venue');
-  pop.innerHTML = '<div class="ghost-card">'
-    + '<button type="button" class="ghost-x" aria-label="Close">&times;</button>'
-    + '<div class="ghost-kicker">\ud83d\udc7b Ghost venue</div>'
-    + '<div class="ghost-name">' + esc(g.name) + '</div>'
-    + '<div class="ghost-where">' + esc(g.where) + ' \u00b7 ' + esc(g.years) + '</div>'
-    + '<p class="ghost-line">' + esc(g.line) + '</p>'
-    + '<ul class="ghost-facts">' + g.facts.slice(0, 3).map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>'
-    + '<div class="ghost-foot"><span class="ghost-count">' + (function(){ const n = ghostFoundCount(), r = ghostRank(n); return ghostSvg(n, 26) + '<span>' + (r ? esc(r[1]) + ' \u00b7 ' : '') + n + ' of ' + GHOSTS.length + ' found</span>'; })() + '</span>'
-    + '<a class="ghost-go" href="#/ghost/' + esc(g.slug) + '">Pay tribute \u2192</a></div>'
-    + '</div>';
+  pop.innerHTML = '<div class="ghost-card gv-card"><button type="button" class="ghost-x" aria-label="Close">&times;</button>' + ghostScene(g, 'div')
+    + '<div class="gv-body"><p class="gv-line">' + esc(g.line) + '</p>'
+    + '<div class="gv-foot">' + (function(){ const n = ghostFoundCount(), r = ghostRank(n); return ghostSvg(n, 34) + '<span><b>' + (r ? esc(r[1]) : 'Ghost hunter') + '</b>' + n + ' of ' + GHOSTS.length + ' found</span>'; })()
+    + '<a class="ghost-go" href="#/ghost/' + esc(g.slug) + '">Step inside</a></div></div></div>';
   // In the app the phone's keyboard is still up from the search and would cover the card: put it away.
   if(document.documentElement.classList.contains('ros-app')){ try{ document.activeElement.blur(); }catch(_){} }
   document.body.appendChild(pop);
@@ -12473,13 +12584,14 @@ async function renderGhostRoute(slug){
   eggFound('ghost:' + g.slug);
   try{ document.title = g.name + ' (gone, not forgotten) \u2014 Rain Or Shows'; }catch(_){}
   const page = document.createElement('div'); page.className = 'sub-page gw-page ghost-page';
-  page.innerHTML = '<div class="ghost-kicker">\ud83d\udc7b Ghost venue \u00b7 gone, not forgotten</div>'
-    + '<h1 class="ghost-h">' + esc(g.name) + '</h1>'
-    + '<div class="ghost-where">' + esc(g.where) + ' \u00b7 ' + esc(g.years) + '</div>'
-    + '<p class="ghost-line">' + esc(g.line) + '</p>'
-    + '<ul class="ghost-facts">' + g.facts.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>'
-    + '<div class="ghost-src">Sources: ' + g.src.map(function(s){ return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' \u00b7 ') + '</div>'
-    + '<section class="ghost-there"><div class="ghost-there-state">Loading\u2026</div></section>';
+  const spot = (g.where.split('\u00b7')[0] || '').trim(), real = /^\d+ [^,]+$/.test(spot);
+  page.innerHTML = ghostScene(g, 'h1')
+    + '<div class="gv-sheet"><p class="gv-line">' + esc(g.line) + '</p>'
+    + '<div class="gv-spot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500C8 16 5 13.200 5 9.500a7 7 0 0 1 14 0c0 3.700-3 6.500-7 12Z"/><circle cx="12" cy="9.500" r="2.400"/></svg><span>Where it stood<b>' + esc(spot) + '</b></span>'
+    +   (real ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(spot + (g.slug.indexOf('sea-') === 0 ? ', Seattle, WA' : ', Portland, OR')) + '" target="_blank" rel="noopener">See the spot</a>' : '') + '</div>'
+    + '<section class="gv-set"><h2>The story</h2><ol>' + g.facts.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ol>'
+    +   '<div class="gv-src">From ' + g.src.map(function(s){ return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(', ') + '</div></section>'
+    + '<section class="ghost-there gv-stub"><div class="ghost-there-state">Loading\u2026</div></section>' + ghostShelf(g.slug) + '</div>';
   wrap.appendChild(page);
   const sb = window.__plAuth;
   const thereHost = page.querySelector('.ghost-there');
@@ -12490,7 +12602,7 @@ async function renderGhostRoute(slug){
     const rows = (r && !r.error && r.data) || [];
     mine = rows.some(function(x){ return x.mine; });
     const named = rows.filter(function(x){ return x.user_id; }), others = rows.length - named.length;
-    thereHost.innerHTML = '<div class="ghost-there-head"><h3>Who was there</h3><span class="tx-count">' + rows.length + (rows.length === 1 ? ' person' : ' people') + '</span></div>'
+    thereHost.innerHTML = '<div class="gv-admit" aria-hidden="true">Admit one</div>' + (mine ? '<div class="gv-stamp" aria-hidden="true">I was there</div>' : '') + '<div class="ghost-there-head"><h3>Who was there</h3><span class="tx-count">' + rows.length + (rows.length === 1 ? ' person' : ' people') + '</span></div>'
       + '<button type="button" class="ghost-there-btn' + (mine ? ' on' : '') + '" data-ghost-there>' + (mine ? '\u2713 You were there' : 'I was there') + '</button>'
       + (named.length ? '<div class="ghost-people">' + named.map(function(x){
           return '<a class="ghost-person" href="' + (x.handle ? '#/u/' + esc(x.handle) : '#') + '">' + avImg(x.user_id, x.display_name, 'av-xs') + '<span>' + esc(x.display_name || 'Someone') + '</span></a>';
@@ -12573,7 +12685,7 @@ async function eggProfileSection(page, p, isMe, withheld){
     + (found.length
       ? '<div class="egg-sub">' + (isMe ? 'Your ghost venues' : 'Ghost venues found') + '</div><div class="ghost-found">' + found.map(function(g){
           const was = visits.indexOf(g.slug) !== -1;
-          return '<a href="#/ghost/' + esc(g.slug) + '"><b>' + esc(g.name) + '</b><span>' + esc(g.years) + (was ? ' \u00b7 ' + (isMe ? 'you were' : 'was') + ' there' : '') + '</span></a>';
+          return '<a href="#/ghost/' + esc(g.slug) + '" style="--neon:' + GV_NEON[(GV_LOOK[g.slug] || ['gold'])[0]] + '"><b>' + esc(g.name) + '</b><span>' + esc(g.years) + (was ? ' \u00b7 ' + (isMe ? 'you were' : 'was') + ' there' : '') + '</span></a>';
         }).join('') + '</div>'
         + (been.length ? '<div class="egg-sub">Ghost stubs \u2014 rooms ' + (isMe ? 'you were' : who + ' was') + ' at</div><div class="ghost-stubs">' + been.map(gstub).join('') + '</div>' : '')
       : '<p class="egg-none">' + (isMe ? 'None found yet. Try searching for an old room you miss.' : 'None found yet.') + '</p>')
@@ -13535,10 +13647,10 @@ window.myPastGoing = myPastGoing;
 .del-row{display:flex;gap:10px;margin-top:16px}
 .del-row button{flex:1 1 0;height:48px;border-radius:24px;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
 .del-cancel{border:1.5px solid #3f6555;background:transparent;color:#2f4a3e}
-.del-go{border:0;background:#a8321c;color:#fff}
+.del-go{border:0;background:#8a2413;color:#fff}
 .del-go:disabled{opacity:.45;cursor:default}
-.del-msg{font-size:15px;color:#a8321c;margin-top:10px;min-height:1em}
-.quick-menu-list .acct-del-btn{color:#a8321c}
+.del-msg{font-size:15px;color:#8a2413;margin-top:10px;min-height:1em}
+.quick-menu-list .acct-del-btn{color:#8a2413}
 </style>
 <script>
 function ugcErrText(err){
@@ -13690,7 +13802,7 @@ function ugcErrText(err){
 .bd-foot .bd-more{margin-left:auto;font-size:20px;letter-spacing:0;padding:0 6px}
 .bd-menu{position:absolute;right:10px;bottom:auto;top:56px;z-index:5;background:#fffaf0;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px;min-width:210px}
 .bd-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;font-family:'Bitter',Georgia,serif;font-size:16px;color:#3a2a1e;border-radius:10px;cursor:pointer}
-.bd-menu button.red{color:#a8321c}
+.bd-menu button.red{color:#8a2413}
 .bd-empty{text-align:center;padding:34px 12px 30px;color:#5a4636;font-size:16px;line-height:1.5}
 .bd-empty b{display:block;font-family:'Alfa Slab One',serif;font-weight:400;font-size:21px;color:#3a2a1e;margin-bottom:6px}
 .bd-older{display:block;margin:4px auto 12px;height:40px;padding:0 18px;border-radius:20px;border:1.5px solid #3f6555;background:transparent;color:#2f4a3e;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
@@ -13712,7 +13824,7 @@ function ugcErrText(err){
 .bd-compose textarea{flex:1;min-height:44px;max-height:140px;border-radius:22px;border:1.5px solid #c9b994;background:#fff;padding:11px 16px;font-family:'Bitter',Georgia,serif;font-size:16px;color:#3a2a1e;resize:none;box-sizing:border-box}
 .bd-compose > button{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;background:var(--rust);color:#fff;font-size:20px;cursor:pointer}
 .bd-compose > button:disabled{opacity:.5}
-.bd-msg{font-size:14.5px;color:#a8321c;min-height:0}
+.bd-msg{font-size:14.5px;color:#8a2413;min-height:0}
 .bd-text a.mention,.bd-reply .bub a.mention{color:#a14a23;font-weight:600;text-decoration:none}
 .bd-compose{position:relative}
 .bd-compose .mac-list{left:0;right:56px;top:auto;bottom:100%;margin:0 0 6px}
@@ -14802,7 +14914,7 @@ html.ros-app .static-body .sub-lead{color:#5a4636}
 .ap-guest .ap-btn{min-width:150px}
 .ap-legal{margin:14px 0 4px;font-size:15px;color:#5a4636;text-align:center}
 .ap-legal a{color:#2f4a3e}
-.ap-legal button{border:0;background:none;padding:6px 2px;font:inherit;color:#a8321c;text-decoration:underline;cursor:pointer}
+.ap-legal button{border:0;background:none;padding:6px 2px;font:inherit;color:#8a2413;text-decoration:underline;cursor:pointer}
 /* Ghost venue pages in the app (Dec 23 2026, Nick): they were drawn cream-on-green for the site, so on the
    app's cream page the name, story and facts were invisible. Ink here, dressed like the show page. */
 html.ros-app .ghost-page .ghost-kicker{color:#8f3f1f;font-size:14px}
