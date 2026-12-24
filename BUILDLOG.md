@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### be19a26e — Signed-in readability audit of the app
+
+**2026-12-24.** Nick's screenshot: "@anita" in the app's search showed a face and no name (cream on cream). The Dec 23 audit had covered signed-out pages only. This one ran 31 app screens signed in (test account and data, no real database) and signed out, plus a tap on each distinct button (145), measuring text contrast. Fixed, app only: people search names, handles and initials; "Photos & clips" heading, count and note on past shows; the big title on show pages with no poster or a failed one (now the deck's ink for that colour); notification times and headings, message handles and times, Listen window x, account settings notes, form labels, festival and venue-chip labels. Site and app: people search results no longer carry stray Unfollow / Remove follower buttons; "1 shows" is "1 show". Audits of the app must include signed-in screens.
+
 ### ea45b4b8 — Map view in the app
 
 **2026-12-24.** Nick: "build it." A pin button beside search flips the Swipe tab between the cards and a map of the same list (day, section and search all apply; SW.idx is shared, so the show stays the same both ways). Pins by venue, crowded pins merge, pinch / + / − / "every show" zoom, show card with heart, Show page and arrows (no ticket link, per the Dec 15 rule). MapLibre 5.24.2 self-hosted in assets/maplibre (loads only when the map opens); tiles from OpenFreeMap (OSM data, no key). Spots: assets/venue_geo.json, 137 of 145 venues, US Census geocoder. **A new venue needs a line there or it gets no pin** (the count then reads "N on map"). No spot: Bernese Mountain Series, Britt Pavilion, Doug Fir Lounge, Main Street, Midtown Beer Garden, Paramount Theatre, The Cazadero, The Haven. Seattle: button hidden until its venues have spots.
