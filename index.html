@@ -3647,7 +3647,7 @@ function render(){
       ? `<button type="button" class="heat-btn" data-heat-on title="The next 2 weeks' shows people are hearting and going to"><span class="heat-w">Heating Up </span><span class="heat-n">\ud83d\udd25${HEAT_SET.size}</span></button>` : '';
     drawDaysInPieces(wrap, days, function(date, shows){
       const g = document.createElement('div'); g.className='daygroup';
-      g.innerHTML = `<div class="dayhead">${_heatBtn}${ordinalDate(date)}<span class="count">${shows.length} shows</span></div>`;
+      g.innerHTML = `<div class="dayhead">${_heatBtn}${ordinalDate(date)}<span class="count">${shows.length} ${shows.length === 1 ? 'show' : 'shows'}</span></div>`;
       _heatBtn = '';
       g.appendChild(listOf(shows));
       // Pin buttons for moderators land once the piece is in the page.
@@ -5361,7 +5361,7 @@ function renderPeopleSearch(q){
     const rows = ((r && r.data) || []).filter(function(u){ return !isHiddenHandle(u.handle); });
     rows.forEach(function(u){ AV_CACHE[u.id] = { id: u.id, display_name: u.display_name, avatar_url: u.avatar_url }; });
     $('#resultCount').textContent = rows.length ? (rows.length + (rows.length === 1 ? ' person' : ' people')) : 'People';
-    wrap.innerHTML = rows.length ? '<div class="people-list">' + rows.map(peopleRow).join('') + '</div>'
+    wrap.innerHTML = rows.length ? '<div class="people-list">' + rows.map(function(u){ return peopleRow(u); }).join('') + '</div>'
                                  : '<div class="empty">No one matching \u201c@' + esc(term) + '\u201d yet.</div>';
   }, 220);
 }
@@ -14738,6 +14738,43 @@ html.ros-app .pf-page.ap-you .pf-empty{font-size:16px;color:#5a4636}
 html.ros-app .pf-page.ap-you .pf-prize,html.ros-app .pf-page.ap-you .pf-stub-how{font-size:15px;color:#5a4636;line-height:1.45}
 html.ros-app .pf-page .pf-people,html.ros-app .pf-page .people-name{font-size:16px;color:#3a2a1e}
 html.ros-app .pf-page .people-handle{font-size:14px;color:#5a4636}
+/* Dec 24 2026 (Nick's screenshot): people found by @ search were cream on cream */
+html.ros-app #results .people-list{gap:0}
+html.ros-app #results .people-row{min-height:60px;box-sizing:border-box;gap:12px;color:#3a2a1e;border-bottom:1px solid #d9cdb4;border-radius:0}
+html.ros-app #results .people-row .av-sm{width:44px;height:44px;flex-basis:44px}
+html.ros-app #results .people-name{font-size:17px;color:#3a2a1e;min-width:0;overflow-wrap:anywhere}
+html.ros-app #results .people-handle{font-size:14px;color:#5a4636;opacity:1}
+html.ros-app #results .people-row .av-sm{color:#f3ead7;font-size:17px}
+/* Dec 24 2026, signed-in audit: everything else that was invisible or too faint in the app */
+.ad-hero:not(.has-img) .txt .k,.ad-hero:not(.has-img) .txt .b{color:var(--hink,#f3ead7)}
+html.ros-app #results .ph-head,html.ros-app #results .ph-head .pf-count{color:#3a2a1e;opacity:1}
+html.ros-app #results .ph-note,html.ros-app #results .ph-state{color:#5a4636;font-size:15px;opacity:1}
+html.ros-app #results .ph-note.ph-warn{color:#8f3f1f}
+html.ros-app .ph-del{opacity:.85}
+html.ros-app .fest-past{opacity:.85}
+html.ros-app .fest-venue{opacity:.9}
+html.ros-app #results .venue-dir{color:#8f3f1f}
+html.ros-app .ib-when{color:#5a4636;font-size:12px}
+html.ros-app .inbox-sec,html.ros-app .inbox-thread-about{color:#5a4636;font-size:12px}
+html.ros-app .inbox-more{color:#8f3f1f;font-size:13px}
+html.ros-app #smmodal .sm-x{color:#4a3526;min-width:44px;min-height:44px;top:0;right:0}
+html.ros-app #smmodal .modal .sub,html.ros-app .modal .sub{color:#5a4636}
+html.ros-app .quick-menu-account{color:#5a4636;font-size:13px}
+html.ros-app .quick-menu-handle a{color:#8f3f1f}
+html.ros-app .ticker-caret{opacity:1}
+html.ros-app .av-edit-note,html.ros-app .handle-edit-msg:not(.is-error){color:#5a4636;font-size:13px}
+html.ros-app .dm-handle{opacity:1;color:#5a4636}
+html.ros-app .dm-head .dm-handle,html.ros-app .dm-head-name .dm-handle{opacity:1;color:#e6efe9}
+html.ros-app .dm-back{opacity:1}
+html.ros-app .dm-time{opacity:.85}
+html.ros-app .venue-chip .vc-count{color:#8f3f1f}
+html.ros-app .venue-chip .vc-hood{opacity:.9}
+html.ros-app .sub-form label{color:#5a4636;font-size:13px}
+html.ros-app .cmt-counter:not(.over){color:#5a4636}
+html.ros-app .bd-rheart:not(.on){color:#5a4636}
+html.ros-app .bdg-s,html.ros-app .se-bh{color:#8f3f1f}
+html.ros-app .dm-compose textarea::placeholder{color:#6b5e4b;-webkit-text-fill-color:#6b5e4b}
+html.ros-app #searchInput::placeholder{color:#6b5e4b;opacity:1}
 /* Stub wall: a sideways strip of full-size stubs, so the printing on them stays readable. */
 html.ros-app .pf-page .pf-stubs{display:grid;grid-auto-flow:column;grid-auto-columns:88%;grid-template-columns:none;overflow-x:auto;gap:12px;padding:4px 2px 10px;scroll-snap-type:x mandatory}
 html.ros-app .pf-page .pf-stubs > *{scroll-snap-align:start}
@@ -16049,7 +16086,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
         + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" onerror="this.parentNode.classList.remove(\'has-img\');this.nextSibling.remove();this.remove()"><div class="shade"></div>' : '')
         + '<button type="button" class="ad-back" aria-label="Back">' + ICON.down + '</button>'
         + '<button type="button" class="ad-share" aria-label="Share this show"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>'
-        + '<div class="txt"><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div></div>'
+        + '<div class="txt"' + ' style="--hink:' + p[1] + '"' + '><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div></div>'
       + '<div class="ad-sheet"><div class="ad-grab"></div>'
         + '<div class="ad-top"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
           + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'
