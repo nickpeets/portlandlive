@@ -46,7 +46,7 @@
 var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
 </script>
 
-<title>3rd Annual Mākeke Kalikimaka | The Reser</title><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&#038;ver=7.2&#038;display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&#038;ver=7.2&#038;display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&#038;ver=7.2&#038;display=swap" /></noscript>
+<title>3rd Annual Mākeke Kalikimaka | The Reser</title>
 <link rel="pingback" href="https://thereser.org/xmlrpc.php" />
 <link rel="apple-touch-icon" sizes="57x57" href="https://thereser.org/apple-icon-57x57.png">
 <link rel="apple-touch-icon" sizes="60x60" href="https://thereser.org/apple-icon-60x60.png">
@@ -66,7 +66,7 @@ var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function
 <meta name="msapplication-TileImage" content="https://thereser.org/ms-icon-144x144.png">
 <meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link data-minify="1" rel="stylesheet" href="https://thereser.org/wp-content/cache/min/1/ui/1.11.4/themes/smoothness/jquery-ui.css?ver=1796146471" type="text/css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css" type="text/css">
 <!-- Facebook Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -372,28 +372,28 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 <link rel='stylesheet' id='wpml-legacy-horizontal-list-0-css' href='https://thereser.org/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/legacy-list-horizontal/style.min.css?ver=510000' media='all' />
 <link rel='stylesheet' id='search-filter-plugin-styles-css' href='https://thereser.org/wp-content/plugins/search-filter-pro/public/assets/css/search-filter.min.css?ver=2.5.11' media='all' />
-<link data-minify="1" rel='stylesheet' id='web-fonts-css' href='https://thereser.org/wp-content/cache/min/1/7165652/6036832/css/fonts.css?ver=1796146471' media='all' />
-
-<link data-minify="1" rel='stylesheet' id='style-css' href='https://thereser.org/wp-content/cache/min/1/wp-content/themes/thereser/style.css?ver=1796146471' media='all' />
-<link data-minify="1" rel='stylesheet' id='flexslider-style-css' href='https://thereser.org/wp-content/cache/min/1/wp-content/themes/thereser/css/flex.css?ver=1796146471' media='screen' />
-<link data-minify="1" rel='stylesheet' id='mobile-css' href='https://thereser.org/wp-content/cache/min/1/wp-content/themes/thereser/css/mobile.css?ver=1796146471' media='screen' />
-<link data-minify="1" rel='stylesheet' id='normalize-css' href='https://thereser.org/wp-content/cache/min/1/ajax/libs/normalize/3.0.2/normalize.css?ver=1796146472' media='all' />
+<link rel='stylesheet' id='web-fonts-css' href='https://cloud.typography.com/7165652/6036832/css/fonts.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='google-font-css' href='https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&#038;display=swap&#038;ver=7.2' media='all' />
+<link rel='stylesheet' id='style-css' href='https://thereser.org/wp-content/themes/thereser/style.css' media='all' />
+<link rel='stylesheet' id='flexslider-style-css' href='https://thereser.org/wp-content/themes/thereser/css/flex.css?ver=1.0' media='screen' />
+<link rel='stylesheet' id='mobile-css' href='https://thereser.org/wp-content/themes/thereser/css/mobile.css?ver=1.0' media='screen' />
+<link rel='stylesheet' id='normalize-css' href='https://cdnjs.cloudflare.com/ajax/libs/normalize/3.0.2/normalize.css?ver=3.0.2' media='all' />
 <script id="wpml-cookie-js-extra">
-var wpml_cookies = {"wp-wpml_current_language":{"value":"en","expires":"Thu, 24 Dec 2026 17:47:59 GMT","path":"/"}};
+var wpml_cookies = {"wp-wpml_current_language":{"value":"en","expires":"Fri, 25 Dec 2026 13:48:41 GMT","path":"/"}};
 //# sourceURL=wpml-cookie-js-extra
 </script>
-<script data-minify="1" data-wp-strategy="defer" defer id="wpml-cookie-js" src="https://thereser.org/wp-content/cache/min/1/wp-content/plugins/sitepress-multilingual-cms/res/js/cookies/language-cookie.js?ver=1796146472"></script>
+<script data-wp-strategy="defer" defer id="wpml-cookie-js" src="https://thereser.org/wp-content/plugins/sitepress-multilingual-cms/res/js/cookies/language-cookie.js?ver=510000"></script>
 <script async data-wp-strategy="async" id="monsterinsights-frontend-script-js" src="https://thereser.org/wp-content/plugins/google-analytics-premium/assets/js/frontend-gtag.min.js?ver=11.1.3"></script>
 <script data-cfasync="false" data-wpfc-render="false" type="text/javascript" id='monsterinsights-frontend-script-js-extra'>/* <![CDATA[ */
 var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions":"doc,pdf,ppt,zip,xls,docx,pptx,xlsx","inbound_paths":"[{\"path\":\"\\\/go\\\/\",\"label\":\"affiliate\"},{\"path\":\"\\\/recommend\\\/\",\"label\":\"affiliate\"}]","home_url":"https:\/\/thereser.org","hash_tracking":"false","v4_id":"G-JBHF6XWE5D"};/* ]]> */
 </script>
-<script data-minify="1" id="jquery-js" src="https://thereser.org/wp-content/cache/min/1/ajax/libs/jquery/2.2.3/jquery.min.js?ver=1796146472"></script>
+<script id="jquery-js" src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.3/jquery.min.js"></script>
 <script id="search-filter-plugin-build-js-extra">
 var SF_LDATA = {"ajax_url":"https://thereser.org/wp-admin/admin-ajax.php","home_url":"https://thereser.org/","extensions":[]};
 //# sourceURL=search-filter-plugin-build-js-extra
 </script>
-<script id="search-filter-plugin-build-js" src="https://thereser.org/wp-content/plugins/search-filter-pro/public/assets/js/search-filter-build.min.js?ver=2.5.11" defer></script>
-<script id="search-filter-plugin-chosen-js" src="https://thereser.org/wp-content/plugins/search-filter-pro/public/assets/js/chosen.jquery.min.js?ver=2.5.11" defer></script>
+<script id="search-filter-plugin-build-js" src="https://thereser.org/wp-content/plugins/search-filter-pro/public/assets/js/search-filter-build.min.js?ver=2.5.11"></script>
+<script id="search-filter-plugin-chosen-js" src="https://thereser.org/wp-content/plugins/search-filter-pro/public/assets/js/chosen.jquery.min.js?ver=2.5.11"></script>
 <link rel="https://api.w.org/" href="https://thereser.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://thereser.org/xmlrpc.php?rsd" />
 <meta name="generator" content="WordPress 7.2" />
 <link rel='shortlink' href='https://thereser.org/?p=24597' />
@@ -412,7 +412,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {"@context":"https:\/\/schema.org\/","@type":"Organization","@id":"https:\/\/thereser.org#Organization","name":"The Reser","url":"https:\/\/thereser.org","sameAs":[],"logo":{"@type":"ImageObject","url":"https:\/\/thereser.org\/wp-content\/uploads\/2025\/08\/images-5.png","width":"225","height":"225"},"image":[{"@type":"ImageObject","@id":"https:\/\/thereser.org\/events\/3rd-annual-makeke-kalikimaka\/#primaryimage","url":"https:\/\/thereser.org\/wp-content\/uploads\/2026\/11\/kalohcc_hero-2.jpg","width":"2280","height":"1536"},{"@type":"ImageObject","url":"https:\/\/thereser.org\/wp-content\/uploads\/2026\/11\/kalohcc_hero-2-1200x900.jpg","width":"1200","height":"900"},{"@type":"ImageObject","url":"https:\/\/thereser.org\/wp-content\/uploads\/2026\/11\/kalohcc_hero-2-1200x675.jpg","width":"1200","height":"675"},{"@type":"ImageObject","url":"https:\/\/thereser.org\/wp-content\/uploads\/2026\/11\/kalohcc_hero-2-1536x1536.jpg","width":"1536","height":"1536"}]}]}
 </script>
 
-<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript></head>
+</head>
 <body class="wp-singular reser_events-template-default single single-reser_events postid-24597 wp-theme-thereser">
 
 	
@@ -436,7 +436,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 						
 			<li>
 
-				<img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="https://thereser.org/wp-content/themes/thereser/imgs/blank.jpg" /><noscript><img src="https://thereser.org/wp-content/themes/thereser/imgs/blank.jpg" /></noscript>
+				<img src="https://thereser.org/wp-content/themes/thereser/imgs/blank.jpg" />
 
 			</li>
 																									
@@ -460,7 +460,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 		<div class="font-18-24">
 
 			<!--
-                <div class='gf_browser_unknown gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_1' ><form method='post' enctype='multipart/form-data'  id='gform_1'  action='/events/3rd-annual-makeke-kalikimaka/' data-formid='1' novalidate>
+                <div class='gf_browser_safari gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_1' ><form method='post' enctype='multipart/form-data'  id='gform_1'  action='/events/3rd-annual-makeke-kalikimaka/' data-formid='1' novalidate>
                         <div class='gform-body gform_body'><ul id='gform_fields_1' class='gform_fields top_label form_sublabel_below description_below validation_below' data-column-layout='fill'><li id="field_1_4" class="gfield gfield--type-html gfield_html gfield_html_formatted gfield_no_follows_desc field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible">Sign up for our newsletter! Be the first in line to buy tickets, hear about upcoming events, and receive special discounts.</li><li id="field_1_1" class="gfield gfield--type-text field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_1_1' class='gfield_label gform-field-label' for='input_1_1'><span class='gform-field-label__text'>First Name</span></label><div class='ginput_container ginput_container_text'><input name='input_1' id='input_1_1' type='text' value='' class='medium'    placeholder='First Name'  aria-invalid="false"   /></div></li><li id="field_1_3" class="gfield gfield--type-text field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_1_3' class='gfield_label gform-field-label' for='input_1_3'><span class='gform-field-label__text'>Last Name</span></label><div class='ginput_container ginput_container_text'><input name='input_3' id='input_1_3' type='text' value='' class='medium'    placeholder='Last Name'  aria-invalid="false"   /></div></li><li id="field_1_2" class="gfield gfield--type-email field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_1_2' class='gfield_label gform-field-label' for='input_1_2'><span class='gform-field-label__text'>Email</span></label><div class='ginput_container ginput_container_email'>
                             <input name='input_2' id='input_1_2' type='email' value='' class='medium'   placeholder='Email'  aria-invalid="false"  />
                         </div></li></ul></div>
@@ -471,9 +471,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <input type='hidden' class='gform_hidden' name='is_submit_1' value='1' />
             <input type='hidden' class='gform_hidden' name='gform_submit' value='1' />
             
-            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='RZ5H6E2Pa+TCGBBECLZCAFwYsVpjXdTiyGoEXiaDAl7P0CF14ch58n7aopZbWtIV3lmDz6Tzu6JoEsz9ET1g9AqvvHG6rGG2STsMv6KC75qzsF8=' />
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='P04rPyLv2rmGNCmvpFOEuIM9egq9bPU9o7DP15KDn9S4Fj7bmuoYQZle4QKtk4CHaN50dgCPHMT/ozUUbHY5kS7LteHJQCHooRJcW8DPAH9vuDA=' />
             <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
-            <input type='hidden' class='gform_hidden' name='state_1' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjFmYjBkOTBjNGYwZDc2ZmM1NjFmMDZjNWE5MTZlMDBhXCIsXCIzOGU3MDdmZjM1NWE0ZTg1NmJiZmMzNGI3OWYyMTQxN1wiXSxcImdmb3JtX3RoZW1lXCI6XCJkMzQwYmM2MGJmOTIxYjEzNjM1MThkMTNmMTJhNWU0OFwiLFwiZ2Zvcm1fc3R5bGVfc2V0dGluZ3NcIjpcIjQzZTQzOTg5YjQ1Yjc2ZDU5MTI0Y2Y5OTUzNWU2ZDlmXCIsXCJmb3JtX2lkXCI6XCJlODY5ZTM3NDIzNjMyZGMzZmM2ZDEwNTI4YTliOTRmY1wiLFwidXJsXCI6XCI0ZWRhYmRkM2YxYjFiMzA3NGNmOWEwNjQzNzQ3YjU3ZlwiLFwic3RhdGVfdGltZXN0YW1wXCI6XCJmZmYwNDdjNTcxOGY1NDM3NmZiMTBmYWQ0OGFhYjdiNlwifSIsImVjNDg0NWE3ZmExZDk2NjE0Yzk2MWM3ZjY0NjJhZTczIiwxNzk4MDQ4MDc5XQ==' />
+            <input type='hidden' class='gform_hidden' name='state_1' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjFmYjBkOTBjNGYwZDc2ZmM1NjFmMDZjNWE5MTZlMDBhXCIsXCIzOGU3MDdmZjM1NWE0ZTg1NmJiZmMzNGI3OWYyMTQxN1wiXSxcImdmb3JtX3RoZW1lXCI6XCJkMzQwYmM2MGJmOTIxYjEzNjM1MThkMTNmMTJhNWU0OFwiLFwiZ2Zvcm1fc3R5bGVfc2V0dGluZ3NcIjpcIjQzZTQzOTg5YjQ1Yjc2ZDU5MTI0Y2Y5OTUzNWU2ZDlmXCIsXCJmb3JtX2lkXCI6XCJlODY5ZTM3NDIzNjMyZGMzZmM2ZDEwNTI4YTliOTRmY1wiLFwidXJsXCI6XCI0ZWRhYmRkM2YxYjFiMzA3NGNmOWEwNjQzNzQ3YjU3ZlwiLFwic3RhdGVfdGltZXN0YW1wXCI6XCI2OGVjMWQwOTM4OGFiNTEyMDY3YTEwM2NkYzM5Y2I5NVwifSIsImJiOTU4ZTIyOTVmNTkyNjExMDlmMTI2MzUzNTE5ZGQ2IiwxNzk4MTIwMTIxXQ==' />
             <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_1' id='gform_target_page_number_1' value='0' />
             <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_1' id='gform_source_page_number_1' value='1' />
             <input type='hidden' name='gform_field_values' value='' />
@@ -523,7 +523,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </ul></div>
 			<ul class="language-search">
 				<li class="language-trigger" id="language-trigger-container">
-					<button id="language-trigger"><img width="24" height="24" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3C/svg%3E" data-lazy-src="https://thereser.org/wp-content/themes/thereser/imgs/language-icon.png" /><noscript><img width="24" height="24" src='https://thereser.org/wp-content/themes/thereser/imgs/language-icon.png' /></noscript></button>
+					<button id="language-trigger"><img width="24" height="24" src='https://thereser.org/wp-content/themes/thereser/imgs/language-icon.png' /></button>
 					
 <div role="navigation" aria-label="Language Switcher" class="wpml-ls-statics-shortcode_actions wpml-ls wpml-ls-legacy-list-horizontal">
 	<ul><li class="wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-en wpml-ls-current-language wpml-ls-first-item wpml-ls-item-legacy-list-horizontal">
@@ -536,7 +536,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 				</li>
 				<li class="search-trigger" id="search-trigger">
-					<a href="/search"><img width="24" height="24" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3C/svg%3E" data-lazy-src="https://thereser.org/wp-content/themes/thereser/imgs/search-icon.png" /><noscript><img width="24" height="24" src='https://thereser.org/wp-content/themes/thereser/imgs/search-icon.png' /></noscript></a>
+					<a href="/search"><img width="24" height="24" src='https://thereser.org/wp-content/themes/thereser/imgs/search-icon.png' /></a>
 				</li>
 			</ul>
 
@@ -624,7 +624,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 				<div class="hero-overlay empty"></div>
 
-				<img width="2280" height="1536" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%202280%201536'%3E%3C/svg%3E" class="attachment-full size-full wp-post-image" alt="" decoding="async" fetchpriority="high" data-lazy-srcset="https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2.jpg 2280w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-300x202.jpg 300w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-1024x690.jpg 1024w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-768x517.jpg 768w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-1536x1035.jpg 1536w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-2048x1380.jpg 2048w" data-lazy-sizes="(max-width: 2280px) 100vw, 2280px" data-lazy-src="https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2.jpg" /><noscript><img width="2280" height="1536" src="https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2.jpg" class="attachment-full size-full wp-post-image" alt="" decoding="async" fetchpriority="high" srcset="https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2.jpg 2280w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-300x202.jpg 300w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-1024x690.jpg 1024w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-768x517.jpg 768w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-1536x1035.jpg 1536w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-2048x1380.jpg 2048w" sizes="(max-width: 2280px) 100vw, 2280px" /></noscript>
+				<img width="2280" height="1536" src="https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2.jpg" class="attachment-full size-full wp-post-image" alt="" decoding="async" fetchpriority="high" srcset="https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2.jpg 2280w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-300x202.jpg 300w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-1024x690.jpg 1024w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-768x517.jpg 768w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-1536x1035.jpg 1536w, https://thereser.org/wp-content/uploads/2026/11/kalohcc_hero-2-2048x1380.jpg 2048w" sizes="(max-width: 2280px) 100vw, 2280px" />
 			</div>
 
 		</div>
@@ -717,13 +717,13 @@ Beaverton, OR 97005
 			
 			<div class="footer-two-columns">
 
-				<a href="https://www.facebook.com/ReserArtsCenter" target="new"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="https://thereser.org/wp-content/themes/thereser/imgs/facebook.png" /><noscript><img src="https://thereser.org/wp-content/themes/thereser/imgs/facebook.png" /></noscript></a>
+				<a href="https://www.facebook.com/ReserArtsCenter" target="new"><img src="https://thereser.org/wp-content/themes/thereser/imgs/facebook.png" /></a>
 
-				<a href="https://www.instagram.com/reserartscenter/" target="new"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="https://thereser.org/wp-content/themes/thereser/imgs/instagram.png" /><noscript><img src="https://thereser.org/wp-content/themes/thereser/imgs/instagram.png" /></noscript></a>
+				<a href="https://www.instagram.com/reserartscenter/" target="new"><img src="https://thereser.org/wp-content/themes/thereser/imgs/instagram.png" /></a>
 
-				<a href="" target="new"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="https://thereser.org/wp-content/themes/thereser/imgs/twitter.png" /><noscript><img src="https://thereser.org/wp-content/themes/thereser/imgs/twitter.png" /></noscript></a>
+				<a href="" target="new"><img src="https://thereser.org/wp-content/themes/thereser/imgs/twitter.png" /></a>
 
-				<a href="https://www.tiktok.com/@reserartscenter" target="new"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="https://thereser.org/wp-content/themes/thereser/imgs/tiktok.png" /><noscript><img src="https://thereser.org/wp-content/themes/thereser/imgs/tiktok.png" /></noscript></a>
+				<a href="https://www.tiktok.com/@reserartscenter" target="new"><img src="https://thereser.org/wp-content/themes/thereser/imgs/tiktok.png" /></a>
 
 			</div>
 			
@@ -980,28 +980,28 @@ Beaverton, OR 97005
 jQuery.uiBackCompat = true;
 //# sourceURL=jquery-ui-core-js-before
 </script>
-<script id="jquery-ui-core-js" src="https://thereser.org/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2" defer></script>
-<script id="jquery-ui-datepicker-js" src="https://thereser.org/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.14.2" defer></script>
+<script id="jquery-ui-core-js" src="https://thereser.org/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-datepicker-js" src="https://thereser.org/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.14.2"></script>
 <script id="jquery-ui-datepicker-js-after">
 jQuery(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"Close","currentText":"Today","monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Previous","dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"dateFormat":"MM d, yy","firstDay":0,"isRTL":false});});
 //# sourceURL=jquery-ui-datepicker-js-after
 </script>
-<script data-minify="1" id="jquery-ui-js" src="https://thereser.org/wp-content/cache/min/1/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js?ver=1796146472" defer></script>
-<script data-minify="1" id="flexslider-script-js" src="https://thereser.org/wp-content/cache/min/1/wp-content/themes/thereser/js/jquery.flexslider.js?ver=1796146472" defer></script>
-<script data-minify="1" id="main-script-js" src="https://thereser.org/wp-content/cache/min/1/wp-content/themes/thereser/js/main.js?ver=1796146472" defer></script>
+<script id="jquery-ui-js" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+<script id="flexslider-script-js" src="https://thereser.org/wp-content/themes/thereser/js/jquery.flexslider.js"></script>
+<script id="main-script-js" src="https://thereser.org/wp-content/themes/thereser/js/main.js"></script>
 <script id="reser-ajax-search-js-extra">
 var search_args = {"ajaxurl":"https://thereser.org/wp-admin/admin-ajax.php?action=ajaxfilter"};
 //# sourceURL=reser-ajax-search-js-extra
 </script>
-<script data-minify="1" id="reser-ajax-search-js" src="https://thereser.org/wp-content/cache/min/1/wp-content/themes/thereser/js/search.js?ver=1796146472" defer></script>
-<script id="wp-dom-ready-js" src="https://thereser.org/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23" defer></script>
+<script id="reser-ajax-search-js" src="https://thereser.org/wp-content/themes/thereser/js/search.js"></script>
+<script id="wp-dom-ready-js" src="https://thereser.org/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
 <script id="wp-hooks-js" src="https://thereser.org/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
 <script id="wp-i18n-js" src="https://thereser.org/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
 <script id="wp-i18n-js-after">
 wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
 //# sourceURL=wp-i18n-js-after
 </script>
-<script id="wp-a11y-js" src="https://thereser.org/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d" defer></script>
+<script id="wp-a11y-js" src="https://thereser.org/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d"></script>
 <script id="gform_json-js" defer='defer' src="https://thereser.org/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=3.2.0"></script>
 <script id="gform_gravityforms-js-extra">
 var gform_i18n = {"datepicker":{"wdOffset":0,"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"Disabled","markedTxt":"Selected","prevTxt":"Previous","nextTxt":"Next","monthTxt":"Month","yearTxt":"Year","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":[{"s":"S","l":"Sunday"},{"s":"M","l":"Monday"},{"s":"T","l":"Tuesday"},{"s":"W","l":"Wednesday"},{"s":"T","l":"Thursday"},{"s":"F","l":"Friday"},{"s":"S","l":"Saturday"}]}};
@@ -1015,7 +1015,7 @@ var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","s
 <script id="gform_gravityforms_utils-js" defer='defer' src="https://thereser.org/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=d7e103405223e60d2719f4c330fd11cf"></script>
 <script id="gform_gravityforms_theme_vendors-js" defer='defer' src="https://thereser.org/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=ddae8d403393f0e5eaeedeb511ce46e0"></script>
 <script id="gform_gravityforms_theme-js-extra">
-var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"2089f252db64a013a1db505921d9821b"},"ajax":{"ajaxurl":"https://thereser.org/wp-admin/admin-ajax.php","ajax_submission_nonce":"4dc52510e5","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"fields":{"repeater":{"strings":{"item_added":"added.","item_removed":"removed.","renumbered":"and above renumbered.","max_items":"You have reached the maximum number of repeated items.","confirm_delete":"Are you sure you want to remove {label} {number}?"}}},"hmr_dev":"","public_path":"https://thereser.org/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"5394510c4f"};
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"2089f252db64a013a1db505921d9821b"},"ajax":{"ajaxurl":"https://thereser.org/wp-admin/admin-ajax.php","ajax_submission_nonce":"9a22154814","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"fields":{"repeater":{"strings":{"item_added":"added.","item_removed":"removed.","renumbered":"and above renumbered.","max_items":"You have reached the maximum number of repeated items.","confirm_delete":"Are you sure you want to remove {label} {number}?"}}},"hmr_dev":"","public_path":"https://thereser.org/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"581bd4d9c4"};
 //# sourceURL=gform_gravityforms_theme-js-extra
 </script>
 <script id="gform_gravityforms_theme-js" defer='defer' src="https://thereser.org/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=97219a00e44efe96fe680a9fde3911cf"></script>
@@ -1027,10 +1027,6 @@ gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', 
 <script>
 gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "1", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_1" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_1";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_1" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 1, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
 </script>
-<script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
-if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
-images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
-if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://thereser.org/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script>
+
 </body>
 </html>
-<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me -->
