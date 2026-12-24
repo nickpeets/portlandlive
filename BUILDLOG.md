@@ -4,6 +4,8 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+- **2026-12-24 — Ghost venues skin lift** (`34e27fcd`): each ghost room now has a drawn storefront at night (name in neon with a tube out, years on the marquee, ghost in the doorway), built by `ghostScene()` from the room's own GHOSTS entry; colour and roof sign per room in `GV_LOOK`, with a default for new rooms. New search popup, tribute page (map link, story card, ticket-stub "Who was there", shelf of found ghosts) and neon chips on the profile. Same facts and sources. Egg notice moves to the top while a ghost card is open. Checked signs for all 25 rooms at 280-1280 px, app phone/iPad, site phone/desktop.
+
 ### be19a26e — Signed-in readability audit of the app
 
 **2026-12-24.** Nick's screenshot: "@anita" in the app's search showed a face and no name (cream on cream). The Dec 23 audit had covered signed-out pages only. This one ran 31 app screens signed in (test account and data, no real database) and signed out, plus a tap on each distinct button (145), measuring text contrast. Fixed, app only: people search names, handles and initials; "Photos & clips" heading, count and note on past shows; the big title on show pages with no poster or a failed one (now the deck's ink for that colour); notification times and headings, message handles and times, Listen window x, account settings notes, form labels, festival and venue-chip labels. Site and app: people search results no longer carry stray Unfollow / Remove follower buttons; "1 shows" is "1 show". Audits of the app must include signed-in screens.
