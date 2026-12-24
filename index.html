@@ -14247,6 +14247,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 .sw-map[hidden]{display:none}
 .sw-map-box{position:absolute;inset:0}
 .sw-map-box .maplibregl-canvas:focus{outline:none}
+.sw-map-box .maplibregl-ctrl-attrib{max-width:calc(100vw - 100px);box-sizing:border-box}
 .sw-pin{height:44px;min-width:44px;padding:0 0 9px;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sw-pin span{position:relative;display:block;box-sizing:border-box;height:30px;padding:0 9px;border-radius:15px;border:2px solid #fbf6ea;background:#3f6555;color:#fff;font:600 14px/26px 'Oswald',sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(74,53,38,.4)}
 .sw-pin span::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top:8px solid #3f6555;border-bottom:0}
@@ -15628,6 +15629,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       MAP.map = new ml.Map({ container: mapBox, style: mapStyle(), center: [-122.66, 45.525], zoom: 11, minZoom: 5, maxZoom: 18, attributionControl: false, dragRotate: false, pitchWithRotate: false });
       MAP.map.touchZoomRotate.disableRotation();
       MAP.map.addControl(new ml.AttributionControl({ compact: true }), 'top-left');
+      MAP.map.once('idle', function(){ setTimeout(function(){ var a = mapBox.querySelector('.maplibregl-ctrl-attrib'); if(a){ a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }, 4000); });   // the credit folds into its (i)
       MAP.map.on('moveend', function(){ if(MAP.on) mapPins(); });
       MAP.map.on('click', closeMenu);
       mapSync();
@@ -15653,7 +15655,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     show = function(){ var r = _show.apply(this, arguments); if(MAP.on && MAP.map) setTimeout(function(){ MAP.map.resize(); }, 0); return r; };
   })();
   // Portland only for now: Seattle's venues have no spots on file yet.
-  mapBtn.hidden = (typeof currentCity === 'function' && currentCity() !== 'pdx') || !/[?&]map=1(&|$)/.test(location.search);   // held behind ?map=1 until checked live
+  mapBtn.hidden = (typeof currentCity === 'function' && currentCity() !== 'pdx');
 
   // The TONIGHT pill: Tonight / Tomorrow / This weekend / Everything, each with its count.
   function menuOpen(){ return menu.classList.contains('on'); }
