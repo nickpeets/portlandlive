@@ -15653,7 +15653,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     show = function(){ var r = _show.apply(this, arguments); if(MAP.on && MAP.map) setTimeout(function(){ MAP.map.resize(); }, 0); return r; };
   })();
   // Portland only for now: Seattle's venues have no spots on file yet.
-  mapBtn.hidden = typeof currentCity === 'function' && currentCity() !== 'pdx';
+  mapBtn.hidden = (typeof currentCity === 'function' && currentCity() !== 'pdx') || !/[?&]map=1(&|$)/.test(location.search);   // held behind ?map=1 until checked live
 
   // The TONIGHT pill: Tonight / Tomorrow / This weekend / Everything, each with its count.
   function menuOpen(){ return menu.classList.contains('on'); }
