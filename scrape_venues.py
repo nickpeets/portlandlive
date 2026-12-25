@@ -179,7 +179,7 @@ VENUE_INFO = {
     "Polaris Hall": ("Overlook/N Portland", "635 N Killingsworth Ct"),
     "Mississippi Studios": ("Boise/Mississippi", "3939 N Mississippi Ave"),
     "Havalina": ("St. Johns", "8927 N Lombard St, Portland, OR 97203"),
-    "Starday Tavern": ("Brentwood-Darlington", "6517 SE Foster Rd, Portland, OR 97206"),
+    "Starday Tavern": ("Foster-Powell", "6517 SE Foster Rd, Portland, OR 97206"),
     "Holocene": ("Central Eastside", "1001 SE Morrison St"),
     "Dante's": ("Old Town/Chinatown", "350 W Burnside St"),
     "Star Theater": ("Old Town/Chinatown", "13 NW 6th Ave"),
@@ -4742,7 +4742,7 @@ def parse_havalina(html, today):
     out.sort(key=lambda s: (s["date"], s["time"], s["title"]))
     return out
 def parse_starday(ics, today):
-    # Starday Tavern (stardaytavern.com), Brentwood-Darlington / aka Genghis
+    # Starday Tavern (stardaytavern.com), Foster-Powell / aka Genghis
     # Records. The WordPress homepage embeds a public Google Calendar iframe;
     # the events live in that calendar public .ics feed (basic.ics), which we
     # fetch directly. DTSTART is UTC (Z), TZID=, or VALUE=DATE (all-day).
@@ -4753,7 +4753,7 @@ def parse_starday(ics, today):
     out, seen = [], {}
     horizon = today + datetime.timedelta(days=HORIZON_DAYS)
     lower = today
-    nb, addr = VENUE_INFO.get("Starday Tavern", ("Brentwood-Darlington", ""))
+    nb, addr = VENUE_INFO.get("Starday Tavern", ("Foster-Powell", ""))
     # unfold RFC5545 line folding (continuation lines begin with a space/tab)
     text = (ics or "").replace("\r\n", "\n").replace("\n ", "").replace("\n\t", "")
 
