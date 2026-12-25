@@ -8149,10 +8149,29 @@ def _hopworks_eventbrite(html, today):
     return _keep_held_titles(out, _held_rows("Hopworks Brewery"))
 
 
+def _hopworks_add_eventbrite(rows, today):
+    """Dec 25 2026 (second pass): the Popmenu page held 7 nights to Jan 17
+    while Hopworks' own Eventbrite listed 10 to Jan 23 (Josh Cole Jan 10,
+    Western Supply Co. Jan 21, Heather & The Starlettes Jan 23 missing).
+    Add Eventbrite nights on dates the Popmenu page has nothing for; a date
+    it already has stays as Popmenu wrote it (no doubles, no renames)."""
+    try:
+        eb = _hopworks_eventbrite(fetch(_HW_EB), today)
+    except Exception as e:
+        print(f"  note: Hopworks Brewery: Eventbrite not read ({type(e).__name__}); Popmenu nights only")
+        return rows
+    have = {r["date"] for r in rows}
+    extra = [r for r in eb if r["date"] not in have]
+    if extra:
+        print(f"  note: Hopworks Brewery: {len(extra)} night(s) from Eventbrite not on the Popmenu page")
+    return rows + extra
+
+
 def parse_hopworks(html, today):
     if '"upcomingEvents"' in (html or ""):
         return _hopworks_eventbrite(html, today)
-    return _parse_hopworks_popmenu(html, today)
+    rows = _parse_hopworks_popmenu(html, today)
+    return _hopworks_add_eventbrite(rows, today) if rows else rows
 
 
 def _parse_hopworks_popmenu(html, today):
@@ -8402,6 +8421,15 @@ def parse_armory(text, today):
     try:
         _d = json.loads(text)
     except Exception:
+        # Dec 25 2026 (second pass): the runner got a 60 KB HTML page titled
+        # "Live music in Ashland, Oregon | Live at the Armory" -- ?format=json
+        # no longer answers JSON. Read it as a Squarespace event list; if
+        # that finds nothing, keep the page for og/health/ and say so.
+        rows = _squarespace_events(text or "", today, "Ashland Armory", "http://www.liveatthearmory.com")
+        if rows:
+            print(f"  note: Ashland Armory: ?format=json served HTML; read {len(rows)} from its event list")
+            return rows
+        EARLY_STOP_PAGES["Ashland Armory (liveatthearmory.com)"] = text or ""
         t = re.search(r"(?is)<title[^>]*>(.*?)</title>", text or "")
         raise ValueError(f"not JSON ({len(text or '')} bytes, title {clean(t.group(1))[:60]!r})" if t
                          else f"not JSON ({len(text or '')} bytes: {clean((text or '')[:80])!r})")

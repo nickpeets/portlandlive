@@ -216,6 +216,33 @@ def dec25_repair_check():
             or sum(1 for r in c if r["imageUrl"]) < 5 or not all(r["time"].endswith("PM") for r in c) \
             or "walled; 11 rows from eventbrite.com" not in note_c:
         bad.append(f"hopworks alt: {len(c)} rows {titles} note {note_c!r}")
+    # Second pass: Popmenu nights + Eventbrite nights on dates Popmenu lacks.
+    pm = "".join(f"<section><h2>{d} - {n}</h2><p>{t}</p></section>" for d, n, t in [
+        ("dec 27", "front porch swingers", "4-6PM"), ("jan 7", "the illa", "7-9PM"), ("jan 8", "mark macminn", "8-10PM"),
+        ("jan 9", "cody weathers & the men your mama warned you about", "8-10PM"), ("jan 15", "moon music", "8-10PM"),
+        ("jan 16", "max putnam, dalton huxley", "7-9PM"), ("jan 17", "gabe hess", "4-6PM")])
+    _rf2 = sv.fetch
+    _real_held = sv._held_rows
+    sv._held_rows = lambda v: []
+    sv.fetch = lambda url, *a, **k: load("hopworks-eventbrite-dec2026.html") if "eventbrite" in url else _no_network(url)
+    try:
+        sup = sv.parse_hopworks("<html><body>" + pm + "</body></html>", today)
+    finally:
+        sv.fetch, sv._held_rows = _rf2, _real_held
+    plain = sv.parse_hopworks("<html><body>" + pm + "</body></html>", today)
+    sd = sorted(r["date"] for r in sup)
+    if len(plain) != 7 or len(sup) != 11 or len(set(sd)) != 11 or not {"2027-01-10", "2027-01-21", "2027-01-23"} <= set(sd) \
+            or [r["title"] for r in sup if r["date"] == "2027-01-16"] != ["Max Putnam, Dalton Huxley"]:
+        bad.append(f"hopworks supplement: plain {len(plain)} sup {len(sup)} {sd}")
+    arm_html = ('<html><head><title>Live music in Ashland, Oregon | Live at the Armory</title></head><body>'
+                '<article class="eventlist-event"><h1 class="eventlist-title"><a href="/calendar-of-events/whitey">Whitey Morgan and The 78\'s</a></h1>'
+                '<time class="event-date" datetime="2027-02-25">Thursday, February 25, 2027</time>'
+                '<time class="event-time-localized-start">8:00 PM</time><img data-src="https://images.squarespace-cdn.com/w.jpg"/>'
+                '<div class="eventlist-excerpt">All Ages</div></article></body></html>')
+    ar = sv.parse_armory(arm_html, today)
+    if len(ar) != 1 or ar[0]["date"] != "2027-02-25" or ar[0]["time"] != "8:00 PM" or not ar[0]["imageUrl"] \
+            or ar[0]["venue"] != "Ashland Armory" or "liveatthearmory.com/calendar-of-events/whitey" not in ar[0]["venueUrl"]:
+        bad.append(f"armory html: {ar}")
     try:
         sv.parse_armory("<html><head><title>Website Expired</title></head></html>", today)
         bad.append("armory: no raise on HTML")
@@ -226,7 +253,7 @@ def dec25_repair_check():
         print("  FAIL dec25 repair                 " + " | ".join(bad))
         print("GATE FAILURE")
         sys.exit(1)
-    print("  ok   dec25 repair                  Elks lodge feed quiet (read -> stop; walled -> browser -> stop); Hopworks walled -> Eventbrite 11 nights, trivia out, held title kept; Armory names a non-JSON page")
+    print("  ok   dec25 repair                  Elks lodge feed quiet (read -> stop; walled -> browser -> stop); Hopworks walled -> Eventbrite 11 nights, trivia out, held title kept; Popmenu + 4 Eventbrite-only nights; Armory reads its HTML event list, else names the page")
 
 
 def tribe_pages_check():
