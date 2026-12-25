@@ -164,6 +164,71 @@ NEGATIVE = [
 
 
 
+def dec25_repair_check():
+    """Dec 25 2026 auto-repair: (1) a may_be_empty TLS source stops after a
+    handshake that READ an empty page, but a walled one still gets the
+    browser, and a browser page that reads empty ends it quietly (no retry
+    round) -- the Elks' lodge feed, captured on the runner; (2) a walled
+    source with walled_alt reads its second door (Hopworks -> Eventbrite),
+    trivia skipped, held titles kept; (3) the Armory names a non-JSON page."""
+    import fetch_headless as _fh
+    today = datetime.date(2026, 12, 25)
+    elks = [x for x in sv.SOURCES if x["name"].startswith("Vancouver Elks")][0]
+    cap = load("elks-tribe-dec2026.html")
+    body = cap[cap.index("{"):]
+    calls = []
+    _rt, _rhj, _rf = sv.fetch_tls, _fh.fetch_headless_json, sv.fetch
+    _pause, sv.TLS_RETRY_PAUSE_S = sv.TLS_RETRY_PAUSE_S, 0
+    try:
+        def _ok(url, timeout=30, impersonate="chrome"):
+            calls.append(impersonate); return body
+        sv.fetch_tls = _ok
+        _fh.fetch_headless_json = lambda h, u, headed=False: calls.append("browser") or json.loads(body)
+        a = sv.tls_rows(elks, elks["urls"][0], today)
+        calls_a = list(calls); calls.clear()
+        def _wall(url, timeout=30, impersonate="chrome"):
+            calls.append(impersonate); raise sv.ChallengeError("One moment, please")
+        sv.fetch_tls = _wall
+        b = sv.tls_rows(elks, elks["urls"][0], today)
+        calls_b = list(calls); calls.clear()
+        hw = [x for x in sv.SOURCES if x["name"].startswith("Hopworks")][0]
+        _real_held = sv._held_rows
+        sv._held_rows = lambda v: [{"venue": "Hopworks Brewery", "date": "2027-01-16", "title": "Max Putnam, Dalton Huxley",
+                                    "imageUrl": "https://popmenucloud.example/p.jpg"}]
+        _fh_hl = _fh.fetch_headless
+        _fh.fetch_headless = lambda url, headed=False: calls.append("browser") or "<title>Just a moment...</title>"
+        sv.fetch = lambda url, *a, **k: load("hopworks-eventbrite-dec2026.html") if "eventbrite" in url else _no_network(url)
+        sv.FETCH_NOTES.pop(hw["name"], None)
+        c = sv.tls_rows(hw, hw["urls"][0], today)
+        note_c = sv.FETCH_NOTES.get(hw["name"], "")
+        sv._held_rows = _real_held
+        _fh.fetch_headless = _fh_hl
+    finally:
+        sv.fetch_tls, _fh.fetch_headless_json, sv.fetch, sv.TLS_RETRY_PAUSE_S = _rt, _rhj, _rf, _pause
+    titles = {r["date"]: r["title"] for r in c}
+    bad = []
+    if a != [] or calls_a != ["chrome", "safari"]:
+        bad.append(f"elks read: {a} calls {calls_a}")
+    if b != [] or calls_b != ["chrome", "safari", "browser"]:
+        bad.append(f"elks walled: {b} calls {calls_b}")
+    if len(c) != 11 or "2026-12-31" in titles or titles.get("2027-01-16") != "Max Putnam, Dalton Huxley" \
+            or titles.get("2027-01-10") != "Josh Cole" or any(r["venue"] != "Hopworks Brewery" or r["age"] for r in c) \
+            or sum(1 for r in c if r["imageUrl"]) < 5 or not all(r["time"].endswith("PM") for r in c) \
+            or "walled; 11 rows from eventbrite.com" not in note_c:
+        bad.append(f"hopworks alt: {len(c)} rows {titles} note {note_c!r}")
+    try:
+        sv.parse_armory("<html><head><title>Website Expired</title></head></html>", today)
+        bad.append("armory: no raise on HTML")
+    except ValueError as e:
+        if "Website Expired" not in str(e):
+            bad.append(f"armory: {e}")
+    if bad:
+        print("  FAIL dec25 repair                 " + " | ".join(bad))
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   dec25 repair                  Elks lodge feed quiet (read -> stop; walled -> browser -> stop); Hopworks walled -> Eventbrite 11 nights, trivia out, held title kept; Armory names a non-JSON page")
+
+
 def tribe_pages_check():
     # Dec 14 2026 Monday spot audit: Aurora Vineyards' Tribe API caps
     # per_page at 50 and said total 167 / 4 pages, but _tribe_rows read
@@ -888,11 +953,13 @@ def safety_net_check():
         sv.fetch_tls, _fh.fetch_headless_json = _real_tls, _real_hj
     h2 = sv.net_health({"zero": {"Realm": (28, 1)}}, {"Realm": "2026-09-24"}, [], datetime.date(2026, 9, 25),
                        [("Realm (realmpdx.com)", "fetched OK but the parser found no events")])
-    if got != [1, 2] or quiet != [] or calls != ["chrome", "safari", "chrome", "safari"] or len(h2["items"]) != 1:
+    # Dec 25 2026: a may_be_empty source whose handshakes were both WALLED
+    # now gets the browser too (it stops early only after a real "0 events").
+    if got != [1, 2] or quiet != [1, 2] or calls != ["chrome", "safari", "chrome", "safari"] or len(h2["items"]) != 1:
         print(f"  FAIL tls fallback                 got {got} quiet {quiet} calls {calls} health {h2}")
         print("GATE FAILURE")
         sys.exit(1)
-    print("  ok   tls fallback                  challenged chrome -> safari -> browser; quiet source stops at the handshakes; one health line per venue")
+    print("  ok   tls fallback                  challenged chrome -> safari -> browser (quiet sources too); one health line per venue")
     # Nov 26 2026 (Talent Club, every tier "HTTPError"): the note names the
     # status and the served page is kept for og/health/.
     def _tls404(url, timeout=30, impersonate="chrome"):
@@ -1589,7 +1656,9 @@ def siteground_wait_check():
         def __init__(self, title, body): self.t, self.b = title, body
         def title(self): return self.t
         def inner_text(self, sel): return self.b
-    elks = open("og/health/vancouver-elks-lodge-elks823-org.html").read() if os.path.exists("og/health/vancouver-elks-lodge-elks823-org.html") else ""
+    # Dec 25 2026: read a pinned copy -- og/health/ is rewritten every build
+    # (today's Elks capture is the real feed, not the check page).
+    elks = load("elks-siteground-one-moment.html")
     cases = [
         (P("One moment, please...", "Please wait while your request is being verified..."), True),
         (P("", "Please wait while your request is being verified..."), True),
@@ -2363,3 +2432,4 @@ if __name__ == "__main__":
     seattle_rooms2_check()
     seattle_rooms3_check()
     show_kinds_check()
+    dec25_repair_check()

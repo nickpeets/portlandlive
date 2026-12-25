@@ -5026,7 +5026,12 @@ def tls_rows(src, url, today):
     Sep 29 2026: the runner's challenge flaps within hours, so if all fail the
     handshakes get one more round after a pause; the browser tier is windowed
     for plain pages too (Realm's ran headless) and names its exception.
-    Sources marked may_be_empty stop after the handshakes."""
+    Sources marked may_be_empty stop after the handshakes -- Dec 25 2026:
+    only when a handshake read a real page that held nothing ("0 events").
+    When both handshakes were walled, the browser still gets its turn, and
+    a may_be_empty source whose browser page reads empty stops there (the
+    Elks' "One moment" check is cleared only by the windowed browser, and
+    its lodge calendar often has no band night on it)."""
     tried = []
 
     def handshakes(tag=""):
@@ -5058,7 +5063,7 @@ def tls_rows(src, url, today):
     if rows:
         EARLY_STOP_PAGES.pop(src["name"], None)
         return rows
-    if src.get("may_be_empty"):
+    if src.get("may_be_empty") and any(t.endswith(": 0 events") for t in tried):
         FETCH_NOTES[src["name"]] = " \u00b7 ".join(tried)
         EARLY_STOP_PAGES.pop(src["name"], None)
         return []
@@ -5089,8 +5094,29 @@ def tls_rows(src, url, today):
         FETCH_NOTES[src["name"]] = " \u00b7 ".join(tried)
         EARLY_STOP_PAGES.pop(src["name"], None)
         return rows
+    if src.get("may_be_empty") and tried and tried[-1].startswith("browser: 0 rows"):
+        # The browser got past the wall and the page holds nothing: quiet.
+        FETCH_NOTES[src["name"]] = " \u00b7 ".join(tried)
+        EARLY_STOP_PAGES.pop(src["name"], None)
+        return []
     time.sleep(TLS_RETRY_PAUSE_S)
     rows = handshakes(" retry")
+    if not rows and src.get("walled_alt"):
+        # Dec 25 2026: a second door for a page the runner is walled from
+        # (Hopworks' Popmenu page went behind Cloudflare; its Eventbrite
+        # organizer page lists the same nights). Read only after every
+        # tier above failed, through the source's own parser.
+        for alt in src["walled_alt"]:
+            try:
+                rows = src["parser"](fetch(alt), today) or []
+                why = f"{len(rows)} rows"
+            except Exception as e:
+                rows, why = [], type(e).__name__
+            host = re.sub(r"^https?://(www\.)?", "", alt).split("/")[0]
+            tried.append(f"walled; {why} from {host}")
+            print(f"  note: {src['name']}: walled; second door {alt} gave {why}")
+            if rows:
+                break
     snap_used = False
     if not rows and src.get("snapshot"):
         rows, fetched = web_snapshot_rows(src, today)
@@ -5103,7 +5129,7 @@ def tls_rows(src, url, today):
                 f"Cloudflare walls the runner; listings come from the web-reader snapshot "
                 f"({src['snapshot']}, fetched {fetched}, {age} day(s) old, goes stale after "
                 f"{SNAPSHOT_MAX_AGE_DAYS}).")
-    if not rows or snap_used:
+    if not rows or snap_used or (rows and tried and tried[-1].startswith("walled; ")):
         FETCH_NOTES[src["name"]] = " \u00b7 ".join(tried)
     if rows:
         EARLY_STOP_PAGES.pop(src["name"], None)
@@ -8077,7 +8103,59 @@ _HW_LINE = re.compile(r"^([A-Za-z]{3,9})\.?\s+(\d{1,2})\s*-\s*(.+)$")
 _HW_TIME = re.compile(r"^(\d{1,2})(?::(\d{2}))?\s*(?:-\s*\d{1,2}(?::\d{2})?)?\s*([AP])M$", re.I)
 
 
+_HW_EB = "https://www.eventbrite.com/o/113763965071"
+_HW_EB_SKIP = re.compile(r"(?i)trivia|geeks who drink|bingo|quiz")
+
+
+def _held_rows(venue):
+    """The venue's rows in the last manual_shows.json (the safety net's copy)."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "manual_shows.json")) as fh:
+            return [r for r in (json.load(fh).get("shows") or []) if r.get("venue") == venue]
+    except Exception:
+        return []
+
+
+def _keep_held_titles(rows, held):
+    """A second door words a night differently ("Matt Putnam" vs "Max
+    Putnam", case). Slugs come from titles, so a night we already hold on
+    the same date with a shared word keeps the title it has (and its poster
+    if the new row has none)."""
+    words = lambda t: set(re.findall(r"[a-z0-9]{3,}", (t or "").lower()))
+    by_date = {}
+    for h in held:
+        by_date.setdefault(h.get("date"), []).append(h)
+    for r in rows:
+        for h in by_date.get(r["date"], []):
+            if words(h.get("title")) & words(r["title"]):
+                r["title"] = h["title"]
+                r["imageUrl"] = r.get("imageUrl") or h.get("imageUrl") or ""
+                break
+    return rows
+
+
+def _hopworks_eventbrite(html, today):
+    """Hopworks' Eventbrite organizer page (Dec 25 2026: second door while
+    Cloudflare walls the Popmenu page on the runner). Trivia nights skipped."""
+    out = []
+    nb, addr = VENUE_INFO.get("Hopworks Brewery", ("", ""))
+    for r in parse_barrelroom(html, today):
+        if _HW_EB_SKIP.search(r["title"]):
+            continue
+        r.update({"venue": "Hopworks Brewery", "neighborhood": nb, "address": addr, "age": ""})
+        if "barrel-room" in (r.get("venueUrl") or ""):
+            r["venueUrl"] = _HW_EB
+        out.append(r)
+    return _keep_held_titles(out, _held_rows("Hopworks Brewery"))
+
+
 def parse_hopworks(html, today):
+    if '"upcomingEvents"' in (html or ""):
+        return _hopworks_eventbrite(html, today)
+    return _parse_hopworks_popmenu(html, today)
+
+
+def _parse_hopworks_popmenu(html, today):
     """Each show is a Popmenu column: an <h2> "sept 24 - front porch swingers",
     a <p> "7-9PM", and the show's poster as the column's <img> (Sep 23 2026,
     Nick: "fix hopworks posters"). Falls back to the page text if the markup
@@ -8318,6 +8396,17 @@ _ARMORY_BASE = "http://www.liveatthearmory.com/calendar-of-events"
 
 
 def parse_armory(text, today):
+    # Dec 25 2026 (auto-repair): 0 rows two nights running with no WARN and,
+    # being may_be_empty, no capture -- a non-JSON answer read as an empty
+    # calendar. Say what the runner was served so the health line shows it.
+    try:
+        _d = json.loads(text)
+    except Exception:
+        t = re.search(r"(?is)<title[^>]*>(.*?)</title>", text or "")
+        raise ValueError(f"not JSON ({len(text or '')} bytes, title {clean(t.group(1))[:60]!r})" if t
+                         else f"not JSON ({len(text or '')} bytes: {clean((text or '')[:80])!r})")
+    if isinstance(_d, dict) and not (_d.get("upcoming") or []) and not (_d.get("past") or []):
+        print(f"  note: Ashland Armory: JSON holds no upcoming or past items (keys {sorted(_d)[:8]})")
     rows = _sqs_json_rows(text, today, "Ashland Armory", "http://www.liveatthearmory.com")
     try:
         bodies = {(e.get("fullUrl") or ""): _unhtml(e.get("body")) for e in (json.loads(text).get("upcoming") or [])}
@@ -8823,7 +8912,11 @@ SOURCES = [
     {"name": "The Firkin Tavern (firkintavern.com)", "parser": parse_firkin, "may_be_empty": True,
      "urls": ["https://firkintavern.com/wp-json/tribe/events/v1/events?per_page=50"]},
     # Batch four (Sep 23 2026)
-    {"name": "Vancouver Elks Lodge (elks823.org)", "parser": parse_elks823, "tls": True,
+    # may_be_empty (Dec 25 2026, auto-repair): the browser tier read the
+    # lodge's Tribe feed fine (8 events: lodge closed, Seahawks club, taco
+    # night, bingo, NYE setup, a sold-out NYE party) -- no band night posted,
+    # not a shape change. Eventbrite lists only the NYE gala, sold out.
+    {"name": "Vancouver Elks Lodge (elks823.org)", "parser": parse_elks823, "tls": True, "may_be_empty": True,
      "urls": ["https://elks823.org/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Hoku Events (hoku-events.com)", "parser": parse_hoku,
      "urls": ["https://www.hoku-events.com/upcoming-events?format=json"]},
@@ -8831,8 +8924,10 @@ SOURCES = [
      "urls": ["https://www.thecazadero.com/events"]},
     # Oct 28 2026: plain fetches from the runner get a 403 challenge (a real
     # browser loads it fine) -- TLS tier: Chrome/Safari handshake, then window.
+    # Dec 25 2026 (auto-repair): Cloudflare "Just a moment" on every tier
+    # since Dec 24; the Eventbrite organizer page lists the same nights.
     {"name": "Hopworks Brewery (hopworksbeer.com)", "parser": parse_hopworks, "tls": True,
-     "urls": ["https://www.hopworksbeer.com/live-music"]},
+     "urls": ["https://www.hopworksbeer.com/live-music"], "walled_alt": [_HW_EB]},
     {"name": "Threshold Brewing (threshold.beer)", "parser": parse_threshold,
      "urls": ["https://docs.google.com/document/d/e/2PACX-1vQTocN7yUyIeRnduOEGyrgh-06fyF6yzDQkPn_D15im6Eee5fHq8Wht24MBHBiOvUEYdS9rVV67ehf6/pub"]},
     {"name": "Beach Hut Deli Tigard (beachhutdeli.com)", "parser": parse_beachhut,
@@ -9654,6 +9749,7 @@ SHORT_HORIZON_OK = {    # venue -> dated reason it's fine (verified on the venue
     "Process": "2026-12-09: own Webflow homepage (runner coverage capture) has 11 cards Dec 10-Jan 1 (NYE/New Year's Day last), all read; no pager or other list; RA/Discotech list even less (to Dec 26)",
 }
 STALE_OK = {            # venue -> dated reason it's fine
+    "Moda Center": "2026-12-25: own rosequarter.com calendar (runner coverage capture, site published Dec 19) lists 17 Rose Quarter shows Jan 31 - Sep 14 2027, every one in the feed; Ticketmaster adds the rest -- nothing new announced since Dec 3",
     "Strum PDX": "2026-11-30: own shows table lists Dec 4, 6, 11, 12 and Apr 10 (beyond the 90-day window) -- nothing missed",
     "The Cazadero": "2026-11-30: own lineup page's 2026 list ends Dec 31 (NYE, Rewound Sound); no 2027 lineup posted yet",
     "The Scout Wine Bar": "2026-11-30: own Squarespace feed has 3 upcoming music nights (Dec 12, 19, 20), all in the feed",
