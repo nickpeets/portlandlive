@@ -15729,6 +15729,18 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     SW.idx = inIt ? idx[(idx.indexOf(SW.idx) + 1) % idx.length] : idx[0];   // tap again for the venue's next show
     draw();
   }
+  // Dec 24 2026 (Nick: "locations are off"): after a pinch or drag, the card must be a show you can see on
+  // the map. If the picked show's pin has left the screen, pick the venue nearest the middle of the view.
+  function mapFollow(){
+    var c = cur(); if(!c || !MAP.map) return false;
+    var w = mapBox.clientWidth, h = mapBox.clientHeight, pad = mapPads(), mid = { x: w / 2, y: (h - pad.bottom) / 2 };
+    var vis = function(v){ var q = MAP.map.project(llOf(v)); return q.x >= 0 && q.x <= w && q.y >= 20 && q.y <= h - pad.bottom + 20 ? q : null; };
+    if(MAP.by[c.venue] && vis(c.venue)) return false;
+    var best = null, bd = 1e9;
+    Object.keys(MAP.by).forEach(function(v){ var q = vis(v); if(!q) return; var d = Math.hypot(q.x - mid.x, q.y - mid.y); if(d < bd){ bd = d; best = v; } });
+    if(!best) return false;
+    SW.idx = MAP.by[best][0]; draw(); return true;
+  }
   function mapStep(d){
     var on = []; SW.list.forEach(function(s, i){ if(MAP.by[s.venue]) on.push(i); }); if(!on.length) return;
     var at = on.indexOf(SW.idx); SW.idx = at < 0 ? on[0] : on[(at + d + on.length) % on.length]; draw();
@@ -15779,7 +15791,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       MAP.map.touchZoomRotate.disableRotation();
       MAP.map.addControl(new ml.AttributionControl({ compact: true }), 'top-left');
       MAP.map.once('idle', function(){ setTimeout(function(){ var a = mapBox.querySelector('.maplibregl-ctrl-attrib'); if(a){ a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }, 4000); });   // the credit folds into its (i)
-      MAP.map.on('moveend', function(){ if(MAP.on) mapPins(); });
+      MAP.map.on('moveend', function(ev){ if(!MAP.on) return; if(ev && ev.originalEvent && mapFollow()) return; mapPins(); });
       MAP.map.on('click', closeMenu);
       mapSync();
     }).catch(function(){ if(MAP.on) mapSay('The map didn\u2019t load. <button type="button" data-m="retry">Try again</button>'); });
