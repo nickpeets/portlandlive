@@ -243,6 +243,15 @@ def dec25_repair_check():
     if len(ar) != 1 or ar[0]["date"] != "2027-02-25" or ar[0]["time"] != "8:00 PM" or not ar[0]["imageUrl"] \
             or ar[0]["venue"] != "Ashland Armory" or "liveatthearmory.com/calendar-of-events/whitey" not in ar[0]["venueUrl"]:
         bad.append(f"armory html: {ar}")
+    if any("@" in r["title"] for r in sup + c):
+        bad.append("hopworks: '@ Hopworks Brewery' suffix kept")
+    # The rebuilt (Astro) Armory site, as the runner captured it Dec 25.
+    ast = sv.parse_armory(load("armory-astro-dec2026.html"), today)
+    want = [("2026-12-31", "NYE 2027 at the Armory!", "8:00 PM"), ("2027-02-25", "Whitey Morgan and The 78's", "8:00 PM"),
+            ("2027-02-26", "High Step Society & MarchFourth", "8:00 PM"), ("2027-03-03", "Dirtwire: Zodiac Tour", "8:00 PM")]
+    if [(r["date"], r["title"], r["time"]) for r in ast] != want or not all(r["imageUrl"].startswith("https://www.liveatthearmory.com/images/") for r in ast) \
+            or not all(r["age"] == "all-ages" and r.get("ticketUrl") and r.get("price") for r in ast) or ast[2]["price"] != "$35 adv / $40 door":
+        bad.append(f"armory astro: {[(r['date'], r['title'], r['time'], r.get('price')) for r in ast]}")
     try:
         sv.parse_armory("<html><head><title>Website Expired</title></head></html>", today)
         bad.append("armory: no raise on HTML")
@@ -253,7 +262,7 @@ def dec25_repair_check():
         print("  FAIL dec25 repair                 " + " | ".join(bad))
         print("GATE FAILURE")
         sys.exit(1)
-    print("  ok   dec25 repair                  Elks lodge feed quiet (read -> stop; walled -> browser -> stop); Hopworks walled -> Eventbrite 11 nights, trivia out, held title kept; Popmenu + 4 Eventbrite-only nights; Armory reads its HTML event list, else names the page")
+    print("  ok   dec25 repair                  Elks lodge feed quiet (read -> stop; walled -> browser -> stop); Hopworks walled -> Eventbrite 11 nights, trivia out, held title kept; Popmenu + 4 Eventbrite-only nights; Armory's rebuilt site 4 nights (posters, times, age, price, tickets), else names the page")
 
 
 def tribe_pages_check():

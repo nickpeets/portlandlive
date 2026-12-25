@@ -8143,6 +8143,8 @@ def _hopworks_eventbrite(html, today):
         if _HW_EB_SKIP.search(r["title"]):
             continue
         r.update({"venue": "Hopworks Brewery", "neighborhood": nb, "address": addr, "age": ""})
+        # Eventbrite names read "Josh Cole @ Hopworks Brewery".
+        r["title"] = re.sub(r"(?i)\s*(?:@|at)\s+hopworks(?:\s+brewery)?(?:\s*-\s*powell)?\s*$", "", r["title"]).strip() or r["title"]
         if "barrel-room" in (r.get("venueUrl") or ""):
             r["venueUrl"] = _HW_EB
         out.append(r)
@@ -8414,6 +8416,50 @@ def parse_lyonsden(text, today):
 _ARMORY_BASE = "http://www.liveatthearmory.com/calendar-of-events"
 
 
+def _armory_listings(html, today):
+    """Dec 25 2026: the Armory's site was rebuilt (Astro, off Squarespace);
+    the old ?format=json URL now lands on the homepage, whose "Upcoming
+    shows" list is one <article class="listing"> per night: time.day
+    datetime, h3 link, img.artist, "Great Hall · All Ages", "Doors 7:00 PM"
+    / "Show 8:00 PM", price, ticket link."""
+    import html as _h
+    out, seen = [], set()
+    soup = BeautifulSoup(html, "html.parser")
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    origin = "https://www.liveatthearmory.com"
+    for a in soup.select("article.listing"):
+        tm_el, h = a.select_one("time[datetime]"), a.select_one("h3")
+        date = (tm_el.get("datetime") or "")[:10] if tm_el else ""
+        title = clean(_h.unescape(h.get_text(" "))) if h else ""
+        if not title or not re.match(r"^\d{4}-\d{2}-\d{2}$", date):
+            continue
+        if not (today <= datetime.date.fromisoformat(date) <= horizon) or (date, title.lower()) in seen:
+            continue
+        seen.add((date, title.lower()))
+        link = h.find("a")
+        href = (link.get("href") or "") if link else ""
+        url = origin + href if href.startswith("/") else (href or origin + "/")
+        timing = clean(a.select_one(".timing").get_text(" ")) if a.select_one(".timing") else ""
+        m = re.search(r"(?i)show\s+(\d{1,2}:\d{2}\s*[AP]M)", timing) or re.search(r"(?i)doors\s+(\d{1,2}:\d{2}\s*[AP]M)", timing)
+        tm = to_time(m.group(1)) if m else ""
+        im = a.select_one("img.artist") or a.select_one("img")
+        src = (im.get("src") or "") if im else ""
+        img = origin + src if src.startswith("/") else src
+        billing = clean(a.select_one(".billing").get_text(" ")) if a.select_one(".billing") else ""
+        age = _age_in_text(billing) or ("all-ages" if re.search(r"(?i)all\s*ages", billing) else "")
+        pr = a.select_one(".price")
+        row = _batch_row("Ashland Armory", date, tm, title, url, img, age,
+                         price=re.sub(r"(?i)\s+adv\s+\$", " adv / $", clean(pr.get_text(" "))) if pr else "")
+        tk = a.select_one("a.ticket")
+        if tk and (tk.get("href") or "").startswith("http"):
+            row["ticketUrl"] = tk["href"]
+        lu = a.select_one(".lineup")
+        if lu:
+            row["about"] = about_cut(clean(lu.get_text(" ")))
+        out.append(row)
+    return out
+
+
 def parse_armory(text, today):
     # Dec 25 2026 (auto-repair): 0 rows two nights running with no WARN and,
     # being may_be_empty, no capture -- a non-JSON answer read as an empty
@@ -8425,7 +8471,8 @@ def parse_armory(text, today):
         # "Live music in Ashland, Oregon | Live at the Armory" -- ?format=json
         # no longer answers JSON. Read it as a Squarespace event list; if
         # that finds nothing, keep the page for og/health/ and say so.
-        rows = _squarespace_events(text or "", today, "Ashland Armory", "http://www.liveatthearmory.com")
+        rows = _armory_listings(text or "", today) or \
+            _squarespace_events(text or "", today, "Ashland Armory", "http://www.liveatthearmory.com")
         if rows:
             print(f"  note: Ashland Armory: ?format=json served HTML; read {len(rows)} from its event list")
             return rows
@@ -9769,6 +9816,7 @@ STALE_DAYS = 21
 # Verified Nov 30 2026 from the runner's own fetch of each venue's calendar
 # (og/health coverage captures) -- the venue's page, not our parse of it.
 SHORT_HORIZON_OK = {    # venue -> dated reason it's fine (verified on the venue's site)
+    "Hopworks Brewery": "2026-12-25: own Popmenu page and Eventbrite organizer page (o/113763965071, web reader) both end Jan 23 -- books about four weeks out; all 10 music nights now in the feed",
     "WonderLove": "2026-12-02: own /event-venue/ page is hand-typed a month at a time; the runner's copy holds December only (25 cards, Dec 2-31), no later month or pager",
     "Havalina": "2026-11-30: own Squarespace feed lists 38 upcoming, last Dec 30; posts a month at a time (Nov 17 -> Dec 4 -> Dec 29 in our history); nextPage is the past list",
     "Wilfs": "2026-12-03: own Tribe API (runner coverage capture) total 14, all on one page, last show Dec 31 (Tony Pacini Trio); closed Jan 1-7, nothing posted after",
