@@ -1,40 +1,34 @@
 {
- "captured": "2026-12-24T14:22Z",
+ "captured": "2026-12-25T00:51Z",
  "sources": [
-  {
-   "source": "Realm (realmpdx.com)",
-   "note": "chrome: ChallengeError 202 \u00b7 safari: ChallengeError 202 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 202 \u00b7 safari retry: ChallengeError 202",
-   "file": "realm-realmpdx-com.html",
-   "bytes": 176
-  },
   {
    "source": "Alberta Abbey (page 2)",
    "note": "23 card(s), 17 in window, 0 new",
    "file": "alberta-abbey-page-2.html",
-   "bytes": 302969
+   "bytes": 309607
   },
   {
-   "source": "The Blue Diamond (bluediamondpdx.net)",
-   "note": "chrome: Timeout \u00b7 safari: Timeout \u00b7 browser: TimeoutError \u00b7 chrome retry: Timeout \u00b7 safari retry: Timeout",
+   "source": "Walters Cultural Arts Center (City of Hillsboro)",
+   "note": "chrome: ChallengeError 403 \u00b7 safari: ChallengeError 403 \u00b7 browser: HeadlessChallengeError \u00b7 chrome retry: ChallengeError 403 \u00b7 safari retry: ChallengeError 403",
+   "file": "walters-cultural-arts-center-city-of-hillsboro.html",
+   "bytes": 543
+  },
+  {
+   "source": "Singacoustic (singacoustic.com)",
+   "note": "HTTPError: 500 Server Error: Internal Server Error for url: https://singacoustic.com/wp-json/eventprime/v1/events",
    "file": ""
   },
   {
    "source": "Vancouver Elks Lodge (elks823.org)",
-   "note": "chrome: ChallengeError 200 \u00b7 safari: ChallengeError 200 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 200 \u00b7 safari retry: ChallengeError 200",
+   "note": "chrome: 0 events \u00b7 safari: 0 events \u00b7 browser: 0 rows \u00b7 chrome retry: 0 events \u00b7 safari retry: 0 events",
    "file": "vancouver-elks-lodge-elks823-org.html",
-   "bytes": 7636
-  },
-  {
-   "source": "WOW Hall (wowhall.org)",
-   "note": "chrome: ChallengeError 403 \u00b7 safari: ChallengeError 403 \u00b7 browser: TimeoutError \u00b7 chrome retry: ChallengeError 403 \u00b7 safari retry: ChallengeError 403",
-   "file": "wow-hall-wowhall-org.html",
-   "bytes": 41661
+   "bytes": 43765
   },
   {
    "source": "The Reser (event page)",
    "note": "65 event links, 31 dated in window; an undated one",
    "file": "the-reser-event-page.html",
-   "bytes": 77101
+   "bytes": 82695
   },
   {
    "source": "The Reser (tickets page)",
@@ -46,31 +40,37 @@
    "source": "Barrel Room series Dueling Pianos",
    "note": "9+ more date(s) than the organizer page lists; none read from 17 response(s)",
    "file": "barrel-room-series-dueling-pianos.html",
-   "bytes": 4087
+   "bytes": 4086
   },
   {
    "source": "Barrel Room series Open Jam and Games",
    "note": "1 more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-open-jam-and-games.html",
-   "bytes": 3566
+   "bytes": 3579
   },
   {
    "source": "Barrel Room series Open Mic Night",
    "note": "4 more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-open-mic-night.html",
-   "bytes": 3566
+   "bytes": 3565
   },
   {
    "source": "Tomorrow's Verse schedule",
    "note": "side page while the Wix reader has 22 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1300729
+   "bytes": 1300884
   },
   {
    "source": "Tomorrow's Verse live-music",
    "note": "side page while the Wix reader has 22 rows",
    "file": "tomorrow-s-verse-live-music.html",
-   "bytes": 1196558
+   "bytes": 1196452
+  },
+  {
+   "source": "Moda Center (coverage)",
+   "note": "coverage: stale -- 12 rows, furthest 2027-05-22; source Rose Quarter (Moda/Coliseum/TOTC)",
+   "file": "moda-center-coverage.html",
+   "bytes": 498045
   }
  ]
 }
