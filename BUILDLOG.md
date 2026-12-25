@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### ec5359ea — Armory reads its rebuilt site; Hopworks drops "@ Hopworks" suffix
+
+**2026-12-25** (daily auto-repair, after the second verify build f67d97c5). Hopworks went 7 to Jan 17 -> 11 to Jan 23 (walled again; the Eventbrite second door served, held titles kept), but three Eventbrite names carried "@ Hopworks Brewery" -- stripped; Hopworks added to SHORT_HORIZON_OK (both its pages end Jan 23). Ashland Armory's capture showed the site rebuilt in Astro, off Squarespace: the old ?format=json URL lands on the homepage's "Upcoming shows" list (article.listing). _armory_listings reads the 4 nights with the same titles we hold, show times, posters, All Ages, price and ticket links; fixture armory-astro-dec2026.html. Not build-verified: the repair run's two builds are spent, so this ships with tonight's nightly build. Armory is held to Dec 31 meanwhile.
+
 ### 59e7a7b3 — Hopworks adds Eventbrite-only nights; Armory reads its HTML list
 
 **2026-12-25** (daily auto-repair, second pass). The verify build 6971eddc cleared Moda Center (stale-OK) and Vancouver Elks (quiet) off health. Hopworks read live through the windowed browser (7 to Jan 17), but its Eventbrite listed 10 to Jan 23 -- Josh Cole Jan 10, Western Supply Co. Jan 21, Heather & The Starlettes Jan 23 were never on the Popmenu page. parse_hopworks now adds Eventbrite nights on dates Popmenu has nothing for. Ashland Armory's new health line said what the runner got: a 60 KB HTML page ("Live music in Ashland, Oregon | Live at the Armory") where ?format=json used to be; parse_armory reads it as a Squarespace event list, else saves the page to og/health/ and names it. New: The Siren Theater zero day 0 (429 rate limit, held to Jan 2) -- left to self-heal.
