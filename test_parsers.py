@@ -559,6 +559,28 @@ def main():
     else:
         fails += 1
         print(f"  FAIL singacoustic-events.html     rows {len(rows)} (want 12), wrong {bad}, time {n('time')}, imageUrl {n('imageUrl')}, price {n('price')}, ticketUrl {n('ticketUrl')}, ages {ages}, alone {len(alone)}, Nathan without Eventbrite {blank}")
+    # Dec 26 2026: the REST list 500s -> the fallback url hands the parser
+    # Eventbrite's organizer page; rows come from it alone, held titles kept.
+    # A plain-fetch "listing failed" page falls back to the Chrome handshake.
+    _eb = load("singacoustic-eventbrite.html")
+    _held = sv._held_rows
+    sv._held_rows = lambda v: [{"venue": "Singacoustic", "date": "2026-10-13", "title": "Singacoustic Open Mic (Tuesdays)"}]
+    sv._singacoustic_eventbrite = lambda: _eb
+    door = sv.parse_singacoustic(_eb, datetime.date(2026, 10, 11))
+    door2 = sv.parse_singacoustic("<html><body>listing failed</body></html>", datetime.date(2026, 10, 11))
+    sv._singacoustic_eventbrite = lambda: ""
+    door3 = sv.parse_singacoustic("<html><body>listing failed</body></html>", datetime.date(2026, 10, 11))
+    junk = sv.parse_singacoustic("Internal Server Error", datetime.date(2026, 10, 11))
+    sv._held_rows = _held
+    ok_door = (door and len(door) == len(door2) and door3 == [] and junk == []
+               and all(r["venue"] == "Singacoustic" and r["date"] and r["title"] for r in door)
+               and any(r["title"] == "Singacoustic Open Mic (Tuesdays)" for r in door)
+               and sum(1 for r in door if r.get("time")) == len(door))
+    if ok_door:
+        print(f"  ok   singacoustic-eventbrite door {len(door):3d} rows  -- REST down: Eventbrite organizer page alone, held title kept, handshake retry on a failed page")
+    else:
+        fails += 1
+        print(f"  FAIL singacoustic-eventbrite door rows {len(door)}/{len(door2)}/{len(door3)} junk {len(junk)} titles {[r['title'] for r in door][:5]}")
     print()
     # McMenamins: the parser drives its own session (postback per venue, then
     # the getScrollEvents.aspx fragment for the full list). Stub those three

@@ -7679,15 +7679,10 @@ def _hhmm(hh, mm):
     return "" if (hh, mm) == (0, 0) else "%d:%02d %s" % (hh % 12 or 12, mm, "AM" if hh < 12 else "PM")
 
 
-def parse_singacoustic(text, today):
+def _singacoustic_eb_list(html):
     import html as _html
-    try:
-        listing = [e for e in json.loads(text) if isinstance(e, dict) and e.get("value")]
-    except Exception:
-        return []
-    words = lambda s: set(re.findall(r"[a-z0-9]+", (s or "").lower()))
-    eb, used = [], set()
-    for e in _eventbrite_upcoming(_singacoustic_eventbrite()):
+    eb = []
+    for e in _eventbrite_upcoming(html):
         d = (e.get("start_date") or "")[:10]
         st = (e.get("start_time") or "")[:5]
         name = clean(_html.unescape(e.get("name") or ""))
@@ -7697,6 +7692,46 @@ def parse_singacoustic(text, today):
                    "time": _hhmm(int(st[:2]), int(st[3:])) if re.match(r"^\d{2}:\d{2}$", st) else "",
                    "img": ((e.get("image") or {}).get("url") or "").strip(), "price": _eventbrite_price(e),
                    "sold": bool((e.get("ticket_availability") or {}).get("is_sold_out"))})
+    return eb
+
+
+def _singacoustic_eb_rows(eb, used=(), seen=None):
+    """Rows for the Eventbrite listings the venue's own pages didn't give."""
+    seen = set() if seen is None else seen
+    out = []
+    for e in eb:
+        if e["id"] in used or (e["date"], e["name"].lower()) in seen:
+            continue
+        if _BARREL_SKIP.search(e["name"]) or _SING_SKIP.search(e["name"]):
+            continue
+        seen.add((e["date"], e["name"].lower()))
+        row = _batch_row("Singacoustic", e["date"], e["time"], e["name"], e["url"] or _SING_EB, e["img"], price=e["price"])
+        if e["sold"]:
+            row["soldOut"] = True
+        out.append(row)
+    return out
+
+
+def parse_singacoustic(text, today):
+    try:
+        listing = [e for e in json.loads(text) if isinstance(e, dict) and e.get("value")]
+    except Exception:
+        listing = None
+    if listing is None:
+        # Second door (Dec 26 2026: the EventPrime REST list answered 500 on
+        # Dec 24-26 while Eventbrite kept selling the same nights). The
+        # source's fallback url is the Eventbrite organizer page; a plain
+        # fetch gets Eventbrite's "listing failed" page, so without the
+        # embedded list the Chrome handshake is tried. Nights we already
+        # hold keep their titles (slugs); nights Eventbrite doesn't carry
+        # (the comedy open mic) are the safety net's to keep.
+        if not str(text or "").lstrip().startswith("<"):
+            return []
+        eb = _singacoustic_eb_list(text) or _singacoustic_eb_list(_singacoustic_eventbrite())
+        print(f"  note: Singacoustic: venue's REST list not read; {len(eb)} Eventbrite listing(s) instead")
+        return _keep_held_titles(_singacoustic_eb_rows(eb), _held_rows("Singacoustic"))
+    words = lambda s: set(re.findall(r"[a-z0-9]+", (s or "").lower()))
+    eb, used = _singacoustic_eb_list(_singacoustic_eventbrite()), set()
     if len(listing) > 60:
         print(f"  note: Singacoustic: {len(listing)} events listed; reading the first 60")
     out, seen = [], set()
@@ -7756,16 +7791,7 @@ def parse_singacoustic(text, today):
             row["soldOut"] = True
         out.append(row)
         time.sleep(_SING_PAUSE_S)
-    for e in eb:                    # on Eventbrite only: the open mic
-        if e["id"] in used or (e["date"], e["name"].lower()) in seen:
-            continue
-        if _BARREL_SKIP.search(e["name"]) or _SING_SKIP.search(e["name"]):
-            continue
-        seen.add((e["date"], e["name"].lower()))
-        row = _batch_row("Singacoustic", e["date"], e["time"], e["name"], e["url"] or _SING_EB, e["img"], price=e["price"])
-        if e["sold"]:
-            row["soldOut"] = True
-        out.append(row)
+    out.extend(_singacoustic_eb_rows(eb, used, seen))   # on Eventbrite only: the open mic
     return out
 
 
@@ -8957,7 +8983,8 @@ SOURCES = [
     {"name": "Wolves & People Bar (Eventbrite)", "parser": parse_wolves, "tls": True,   # plain fetches get Eventbrite's "listing failed" page (Sep 21 2026)
      "urls": ["https://www.eventbrite.com/o/wolves-people-bar-and-music-hall-121529882609"]},
     {"name": "Singacoustic (singacoustic.com)", "parser": parse_singacoustic,
-     "urls": ["https://singacoustic.com/wp-json/eventprime/v1/events"]},
+     "urls": ["https://singacoustic.com/wp-json/eventprime/v1/events"],
+     "fallback_urls": [_SING_EB]},   # Dec 26 2026: REST 500 three days running; Eventbrite is the second door
     {"name": "HiFi Wine Bar (hifiwinebar.com)", "parser": parse_hifi, "may_be_empty": True,
      "urls": ["https://www.hifiwinebar.com/upcoming-events?format=json"]},
     {"name": "Swan Dive (swandivepdx.com)", "parser": parse_swandive,
