@@ -1276,6 +1276,28 @@ def all_past_quiet_check():
     print("  ok   all-past quiet                Lyons Den, Arbor, Beach Hut: nothing upcoming reads as quiet, not a shape change")
 
 
+def lyonsden_stale_upcoming_check():
+    """Dec 27 2026 auto-repair: the runner's Lyons Den capture had one
+    "upcoming" show dated the night before (CloudShine, Dec 26) and 30 past.
+    Nothing in date, so health said "empty -- page shape changed". An upcoming
+    list with nothing today or later must read all-past (quiet); a real
+    upcoming show still reads as upcoming."""
+    import datetime as _dt
+    txt = open(os.path.join(HERE, "fixtures", "lyonsden-stale-upcoming.json"), encoding="utf-8").read()
+    r = sv.parse_lyonsden(txt, _dt.date(2026, 12, 27))
+    r2 = sv.parse_lyonsden(txt, _dt.date(2026, 12, 26))
+    bad = []
+    if not r or any(x["date"] >= "2026-12-27" for x in r) or max(x["date"] for x in r) != "2026-12-26":
+        bad.append(f"stale upcoming: {[(x['date'], x['title'][:20]) for x in r]}")
+    if [x["date"] for x in r2] != ["2026-12-26"] or not r2[0].get("imageUrl") or r2[0].get("time") != "6:00 PM":
+        bad.append(f"day-of: {[(x['date'], x['title'][:20]) for x in r2]}")
+    if bad:
+        print("  FAIL lyons den stale upcoming     " + "; ".join(bad))
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   lyons den stale upcoming     a leftover yesterday-show in 'upcoming' reads as all-past (quiet); same show on its day reads upcoming with poster")
+
+
 def spare_room_links_check():
     """Nov 2 2026 auto-repair: nov2026.htm 404ed two days into November and
     Spare Room went to 0. events.htm (synthetic page here; the real one is
@@ -2491,3 +2513,4 @@ if __name__ == "__main__":
     seattle_rooms3_check()
     show_kinds_check()
     dec25_repair_check()
+    lyonsden_stale_upcoming_check()

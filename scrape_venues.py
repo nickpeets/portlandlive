@@ -6321,8 +6321,18 @@ def _sqs_json_rows(text, today, venue, base, keep=None, skip=None, strip=None,
     # reports "nothing upcoming posted yet" (quiet) instead of "empty".
     upcoming = [e for e in (data.get("upcoming") or []) if isinstance(e, dict)]
     items, past_mode = upcoming, False
-    if not any(e.get("startDate") for e in upcoming):
-        items, past_mode = [e for e in (data.get("past") or []) if isinstance(e, dict)], True
+
+    def _pt_day(e):
+        try:
+            return datetime.datetime.fromtimestamp(e["startDate"] / 1000, tz=datetime.timezone.utc).astimezone(_ASP_PDT).date()
+        except Exception:
+            return None
+    # Dec 27 2026 (auto-repair): Lyons Den's "upcoming" list still held one
+    # show from the night before (Squarespace hadn't rolled it into "past"
+    # yet), so nothing was in date and health called it "empty". An
+    # upcoming list with nothing dated today or later is all-past too.
+    if not any(e.get("startDate") and (_pt_day(e) or today) >= today for e in upcoming):
+        items, past_mode = upcoming + [e for e in (data.get("past") or []) if isinstance(e, dict)], True
     for e in items:
         if not isinstance(e, dict) or not e.get("startDate"):
             continue
