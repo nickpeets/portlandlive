@@ -1,22 +1,19 @@
-Seattle: build for 2026-12-26
+Seattle: build for 2026-12-27
   The Crocodile (calendar): 85 shows
-  Kremwerk (Squarespace events): 20 shows
-  Little Red Hen (calendar): 5 shows
+  Kremwerk (Squarespace events): 16 shows
+  Little Red Hen (calendar): 4 shows
   Town Hall Seattle (Tribe REST): 11 shows
-  Nectar Lounge + Hidden Hall (calendar JSON-LD): 102 shows
+  Nectar Lounge + Hidden Hall (calendar JSON-LD): 100 shows
   El Corazon + The Funhouse (calendar): 71 shows
   WARN: Neumos (events): HTTPError: 406 Client Error: Not Acceptable for url: https://www.neumos.com/events (https://www.neumos.com/events)
   Neumos (events): 0 shows
-  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://www.centralsaloon.com/ (https://www.centralsaloon.com/)
-  Central Saloon (JSON-LD): 0 shows
-  The Royal Room (calendar): 46 shows
+  Central Saloon (JSON-LD): 12 shows
+  The Royal Room (calendar): 45 shows
   Substation (event feed): 51 shows
-  Dimitriou's Jazz Alley (calendar): 84 shows
-  The Triple Door (mainstage calendar): 7 shows
+  Dimitriou's Jazz Alley (calendar): 83 shows
+  The Triple Door (mainstage calendar): 5 shows
   Skylark Cafe (calendar): 6 shows
-  KEPT: Central Saloon -- scraped 0 today; showing 10 from the last good scrape (1 day(s) ago)
-  KEPT: Neumos -- scraped 0 today; showing 12 from the last good scrape (3 day(s) ago)
-  note: Ticketmaster says 2026-12-26 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  KEPT: Neumos -- scraped 0 today; showing 12 from the last good scrape (4 day(s) ago)
   note: Ticketmaster says 2026-12-27 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2026-12-28 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2026-12-28 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
@@ -24,30 +21,31 @@ Seattle: build for 2026-12-26
   note: Ticketmaster says 2026-12-30 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
-  Ticketmaster: 8 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
-  Ticketmaster: 612 events -> 71 matched to venue rows, 510 added
+  Ticketmaster: 7 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
+  Ticketmaster: 604 events -> 69 matched to venue rows, 506 added
   Not shows: 2 row(s) dropped
       - The Funhouse: KARAOKE
       - The Royal Room: The Bushwick Book Club Seattle: Homer’s The Odyssey
-  Show kinds: {'other': 35, 'comedy': 7}
+  Show kinds: {'other': 33, 'comedy': 7}
   Ticketmaster: 67 resale-only links replaced with the venue's own page
   Same-act twins: 1 row(s) merged into the listing already there (one act, one room, one night)
-  Multi-show nights: 3 row(s) carry more than one show time (early + late)
-  Left out: 33 show(s) at excluded rooms
-  WARN: Vivid: FTP fetch failed: TimeoutError: timed out
+  Multi-show nights: 2 row(s) carry more than one show time (early + late)
+  Left out: 32 show(s) at excluded rooms
+  Vivid: 992 catalog nights at our rooms -> 442 resale links
+  Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 92; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 49; ShoWare Center 29; Q Nightclub - Seattle 26; Angel of the Winds Arena 25; Bagley Wright Theatre 22; Tacoma Little Theatre 20; Tacoma Dome 19; Mount Baker Theatre 19; Alaska Airlines Arena 18; Edmonds Center for the Arts 17; Seattle University Redhawk Center 15; Woodland Park Zoo 11; Baba Yaga 10; Muckleshoot Events Center 9; Nate Jacksons Super Funny Comedy Club 8; Airport Tavern 8; McMenamins Elks Temple 7; Arctic Club Hotel 6; Emerald Queen Casino 6; Bainbridge Performing Arts 6; APEX Art and Culture Center 4; National Nordic Museum 4; Benaroya Hall - Nordstrom Recital Hall 4; Wild Buffalo 3; Historic Everett Theatre 3; The Vera Project 2
   band edits: 5
-  Act keys: 903 rows with acts, 2 first seen today (2 upcoming)
-  Picks: 9 candidates, 6 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,881); Brandi Carlile: Burn The Set (52,881); Brandi Carlile: Burn The Set (52,881); Insomniac Presents SLANDER S (1,376); Insomniac Presents: Fisher ( (1,376)
-  Pages: 981 show pages, 66 venue pages; hubs tonight 14, week 65, weekend 25 (/seattle)
-Wrote 981 Seattle shows across 52 venues ({'ticketmaster': 477, 'venue feed': 504}); 66 rooms in venues.json
-     109  Chop Suey
-      83  Dimitriou's Jazz Alley
-      83  The Neptune Theatre
+  Act keys: 896 rows with acts, 2 first seen today (2 upcoming)
+  Picks: 22 candidates, 14 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,895); Brandi Carlile: Burn The Set (52,895); Brandi Carlile: Burn The Set (52,895); Brandi Carlile: Burn The Set (52,895); High On Fire (18,624)
+  Pages: 970 show pages, 66 venue pages; hubs tonight 11, week 62, weekend 11 (/seattle)
+Wrote 970 Seattle shows across 52 venues ({'venue feed': 496, 'ticketmaster': 474}); 66 rooms in venues.json
+     108  Chop Suey
+      82  Dimitriou's Jazz Alley
+      82  The Neptune Theatre
       60  The Crocodile
-      54  Hidden Hall
+      53  Hidden Hall
       52  Substation
-      48  Nectar Lounge
-      45  The Royal Room
+      47  Nectar Lounge
+      44  The Royal Room
       44  Paramount Theatre
       42  El Corazon
       29  The Funhouse
@@ -57,22 +55,22 @@ Wrote 981 Seattle shows across 52 venues ({'ticketmaster': 477, 'venue feed': 50
       24  The Moore Theatre
       22  Climate Pledge Arena
       22  Bottlerocket Social Hall
-      20  Kremwerk
       19  Neumos
       16  Tractor Tavern
+      16  Kremwerk
       16  WaMu Theater
-      15  Clock-Out Lounge
+      14  Clock-Out Lounge
       13  The 5th Avenue Theatre
+      12  Central Saloon
       11  Town Hall Seattle
-      10  Central Saloon
        7  Pantages Theater
        7  Benaroya Hall
        6  Skylark Cafe
        6  Admiral Theatre
-       5  Little Red Hen
-       4  The Triple Door
+       4  Little Red Hen
        4  Emerald City Comedy Club
        4  Remlinger Farms
+       3  The Triple Door
        3  Rialto Theater
        3  T-Mobile Park
        2  Barboza
