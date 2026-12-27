@@ -1,15 +1,26 @@
 {
- "captured": "2026-12-27T14:15Z",
+ "captured": "2026-12-27T17:43Z",
  "sources": [
+  {
+   "source": "Realm (realmpdx.com)",
+   "note": "chrome: ChallengeError 202 \u00b7 safari: ChallengeError 202 \u00b7 browser: 0 rows \u00b7 chrome retry: ChallengeError 202 \u00b7 safari retry: ChallengeError 202",
+   "file": "realm-realmpdx-com.html",
+   "bytes": 176
+  },
   {
    "source": "Alberta Abbey (page 2)",
    "note": "23 card(s), 17 in window, 0 new",
    "file": "alberta-abbey-page-2.html",
-   "bytes": 310235
+   "bytes": 310076
   },
   {
    "source": "Helium Comedy Club (portland.heliumcomedy.com)",
    "note": "HTTPError: 500 Server Error: Internal Server Error for url: https://portland.heliumcomedy.com/",
+   "file": ""
+  },
+  {
+   "source": "The Blue Diamond (bluediamondpdx.net)",
+   "note": "chrome: Timeout \u00b7 safari: Timeout \u00b7 browser: TimeoutError \u00b7 chrome retry: Timeout \u00b7 safari retry: Timeout",
    "file": ""
   },
   {
@@ -22,13 +33,13 @@
    "source": "Barrel Room series Pub Trivia with Geeks Who Drin",
    "note": "4 more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-pub-trivia-with-geeks-who-drin.html",
-   "bytes": 3586
+   "bytes": 3566
   },
   {
    "source": "The Lyons Den (lyonsdenevents.com)",
    "note": "",
    "file": "the-lyons-den-lyonsdenevents-com.html",
-   "bytes": 410347
+   "bytes": 397871
   },
   {
    "source": "The Reser (event page)",
@@ -46,37 +57,36 @@
    "source": "Barrel Room series Open Jam and Games",
    "note": "1 more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-open-jam-and-games.html",
-   "bytes": 3600
+   "bytes": 3580
   },
   {
    "source": "Barrel Room series Dueling Pianos",
-   "note": "9+ more date(s) than the organizer page lists; none read from 17 response(s)",
+   "note": "9+ more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-dueling-pianos.html",
-   "bytes": 4107
+   "bytes": 3956
   },
   {
    "source": "Barrel Room series Open Mic Night",
-   "note": "4 more date(s) than the organizer page lists; none read from 15 response(s)",
+   "note": "4 more date(s) than the organizer page lists; none read from 16 response(s)",
    "file": "barrel-room-series-open-mic-night.html",
-   "bytes": 3245
-  },
-  {
-   "source": "Mission Theater (coverage)",
-   "note": "coverage: partial -- 1 rows, furthest 2027-03-30; source Monqui (Crystal/McMenamins)",
-   "file": "mission-theater-coverage.html",
-   "bytes": 1468844
+   "bytes": 3566
   },
   {
    "source": "Tomorrow's Verse schedule",
    "note": "side page while the Wix reader has 21 rows",
    "file": "tomorrow-s-verse-schedule.html",
-   "bytes": 1300884
+   "bytes": 1300729
   },
   {
    "source": "Tomorrow's Verse live-music",
    "note": "side page while the Wix reader has 21 rows",
    "file": "tomorrow-s-verse-live-music.html",
-   "bytes": 1199155
+   "bytes": 1195614
+  },
+  {
+   "source": "Laurelthirst (laurelthirst.com)",
+   "note": "ConnectTimeout: HTTPSConnectionPool(host='laurelthirst.com', port=443): Max retries exceeded with url: /music-calendar/ (Caused by Conne",
+   "file": ""
   }
  ]
 }
