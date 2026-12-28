@@ -7641,7 +7641,24 @@ def _eb_norm(e):
             "cancelled": bool(e.get("is_cancelled") or e.get("status") in ("canceled", "cancelled"))}
 
 
-def _eb_more_events(html, fetcher=None, label="Eventbrite", max_pages=6):
+def _eb_event_dicts(obj, depth=0):
+    """Every dict inside a JSON reply that reads as an Eventbrite event."""
+    out = []
+    if depth > 8:
+        return out
+    if isinstance(obj, dict):
+        if obj.get("id") and _eb_norm(obj):
+            out.append(obj)
+        else:
+            for v in obj.values():
+                out.extend(_eb_event_dicts(v, depth + 1))
+    elif isinstance(obj, list):
+        for v in obj:
+            out.extend(_eb_event_dicts(v, depth + 1))
+    return out
+
+
+def _eb_more_events(html, fetcher=None, label="Eventbrite", max_pages=6, org_url=""):
     """The events an organizer page held back (hasMoreUpcoming), from its
     show-more list. [] when the page says there are none, or nothing read."""
     if not re.search(r'"hasMoreUpcoming":\s*true', html or ""):
@@ -7670,6 +7687,31 @@ def _eb_more_events(html, fetcher=None, label="Eventbrite", max_pages=6):
         out.extend(evs)
         if not data.get("has_next_page"):
             break
+    if not out and org_url:
+        # Dec 28 2026 verify build: the show-more URL answers the runner with
+        # a 403 challenge. Second door: a browser opens the organizer page and
+        # presses its "Show more" button; the event lists the page loads for
+        # itself are read from the responses.
+        try:
+            from fetch_headless import fetch_headless_capture
+            got = fetch_headless_capture(org_url, ("/api/", "showmore", "/organizers/"), max_bodies=60,
+                                         click='button:has-text("Show more"), a:has-text("Show more")',
+                                         click_times=max_pages)
+            bodies.append(f"<!-- browser: {len(got)} response(s) -->")
+            for u, st, t in got:
+                bodies.append(f"<!-- {u} {st} -->\n{(t or '')[:60000]}")
+                try:
+                    found = _eb_event_dicts(json.loads(t))
+                except Exception:
+                    continue
+                for e in found:   # never another organizer's "you may also like"
+                    org = e.get("organizer")
+                    oid = str(e.get("primary_organizer_id") or e.get("organizer_id")
+                              or (org.get("id") if isinstance(org, dict) else "") or "")
+                    if oid == m.group(1) or (not oid and ("/organizers/" in u or "showmore" in u)):
+                        out.append(e)
+        except Exception as ex:
+            bodies.append(f"<!-- browser: {type(ex).__name__}: {ex} -->")
     if not out:
         tot = re.search(r'"upcomingEventsTotal":\s*(\d+)', html)
         _save_capture(label + " (show more)", "\n".join(bodies),
@@ -7680,7 +7722,8 @@ def _eb_more_events(html, fetcher=None, label="Eventbrite", max_pages=6):
 def parse_ponderosa(html, today, fetcher=None):
     VENUE_PAGES["Ponderosa Lounge & Grill"] = html
     horizon = today + datetime.timedelta(days=HORIZON_DAYS)
-    evs = list(_eventbrite_upcoming(html)) + _eb_more_events(html, fetcher, "Ponderosa Lounge & Grill")
+    evs = list(_eventbrite_upcoming(html)) + _eb_more_events(html, fetcher, "Ponderosa Lounge & Grill",
+                                                             org_url="" if fetcher else _POND_EB)
     out, seen = [], set()
     for raw in evs:
         e = _eb_norm(raw)

@@ -25,6 +25,7 @@ drop past dates, depend on it. Every fixture below was captured on
 import datetime, json
 import importlib.util
 import re
+import json
 import os
 import sys
 
@@ -1340,6 +1341,25 @@ def dec28_repair_check():
         bad.append(f"capture {saved}")
     if len(r2) != 10:
         bad.append(f"unreadable show-more: {len(r2)} rows")
+    # Browser door (the show-more URL 403s the runner): the organizer page's
+    # own API replies are read; another organizer's events are not.
+    import fetch_headless as _fh
+    keep_cap, keep_tls = _fh.fetch_headless_capture, sv.fetch_tls
+    def _tls(u):
+        raise sv.ChallengeError("challenge status 403 from " + u)
+    mine = {"events": [{"id": "21", "name": {"text": "Greylan James"}, "start": {"local": "2027-02-12T21:00:00"},
+                        "primary_organizer_id": "18494218613", "url": "https://www.eventbrite.com/e/21"},
+                       {"id": "22", "name": {"text": "Someone Else's Gig"}, "start": {"local": "2027-02-13T21:00:00"},
+                        "primary_organizer_id": "999", "url": "https://www.eventbrite.com/e/22"}]}
+    _fh.fetch_headless_capture = lambda *a, **k: [("https://www.eventbrite.com/api/v3/destination/organizers/18494218613/events/", 200, json.dumps(mine))]
+    sv.fetch_tls = _tls
+    try:
+        r3 = sv.parse_ponderosa(html, t)
+    finally:
+        _fh.fetch_headless_capture, sv.fetch_tls = keep_cap, keep_tls
+    t3 = [x["title"] for x in r3]
+    if len(r3) != 11 or "Greylan James" not in t3 or "Someone Else's Gig" in t3:
+        bad.append(f"browser door {t3}")
     if "Ponderosa Lounge & Grill" in sv._CS_VENUES:
         bad.append("still on CitySpark")
     c = sv.parse_cascades(load("cascades-dec2026.html"), t)

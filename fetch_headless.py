@@ -292,7 +292,7 @@ def _json_from_page(page, resp=None):
     raise err or json.JSONDecodeError("no JSON on page", "", 0)
 
 
-def fetch_headless_capture(url, match, wait_s=25, settle_s=6, max_bodies=20, click=None):
+def fetch_headless_capture(url, match, wait_s=25, settle_s=6, max_bodies=20, click=None, click_times=1):
     """Render `url` and return the bodies of every response whose URL contains
     `match` (a substring or a tuple of substrings), across all frames -- the
     way to read an embedded app (Wix Events, Sep 21 2026) that fetches its
@@ -331,12 +331,16 @@ def fetch_headless_capture(url, match, wait_s=25, settle_s=6, max_bodies=20, cli
             except Exception:
                 pass
             time.sleep(settle_s)
-            if click:
+            # click_times (Dec 28 2026): a "Show more" list that grows a page
+            # per press (Eventbrite organizer pages) is pressed until it stops.
+            for _n in range(max(1, int(click_times)) if click else 0):
                 try:
                     page.click(click, timeout=8_000)
                     time.sleep(settle_s)
                 except Exception as e:
-                    print(f"  note: headless click on {click}: {type(e).__name__}")
+                    if _n == 0:
+                        print(f"  note: headless click on {click}: {type(e).__name__}")
+                    break
             return got
         finally:
             browser.close()
