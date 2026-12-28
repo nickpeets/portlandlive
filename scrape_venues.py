@@ -8419,41 +8419,67 @@ def _parse_hopworks_popmenu(html, today):
 # Threshold Brewing (SE 79th): a published Google Doc -- "Saturday October
 # 3rd" then one or more "Act 6:30 - 8:30" lines (the time sometimes on its
 # own line). Lines with no time are the booking roster at the bottom.
-_TH_DATE = re.compile(r"^(?:[A-Za-z]+day\s+)?([A-Za-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?$")
-_TH_TIME = re.compile(r"-?\s*(\d{1,2}):(\d{2})\s*-\s*\d{1,2}:\d{2}\s*$")
+# Dec 28 2026 auto-repair (stale 21 days; the doc had all of February): the
+# February block writes the weekday AFTER the date ("February 6th Saturday",
+# "February 14th - Sunday") and some times "6:30 to 8:30" -- every February
+# act landed on Jan 31. An act line with no time (two bands, one slot) is a
+# show when the next line is a date or a timed act; "*R" lines are skipped.
+_TH_DATE = re.compile(r"^(?:[A-Za-z]+day,?\s+)?([A-Za-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?(?:\s*[-\u2013,]?\s*[A-Za-z]+day)?$")
+_TH_TIME = re.compile(r"-?\s*(\d{1,2}):(\d{2})\s*(?:[-\u2013]|to)\s*\d{1,2}:\d{2}\s*$")
+_TH_JUNK = re.compile(r"^\*?\s*R\s*\*?$|^\d{4}\b|^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+\d{4})?$", re.I)
 
 
 def parse_threshold(html, today):
-    lines = [l.strip() for l in BeautifulSoup(html, "html.parser").get_text("\n").split("\n") if l.strip()]
+    lines = [clean(l) for l in BeautifulSoup(html, "html.parser").get_text("\n").split("\n") if l.strip()]
     out, seen, cur = [], set(), None
     horizon = today + datetime.timedelta(days=HORIZON_DAYS)
-    pending = ""
+    acts, join = [], False     # act lines since the last date/time; "and"/"with" glue
+
+    def add(title, t):
+        title = title.strip(" -*")
+        key = (cur, title.lower())
+        if title and len(title) <= 80 and cur and today <= cur <= horizon and key not in seen:
+            seen.add(key)
+            out.append(_b4_row("Threshold Brewing", title, cur.isoformat(), t, "https://www.threshold.beer"))
+
     for l in lines:
         dm = _TH_DATE.match(l)
         if dm and _b4_month(dm.group(1)):
+            for a_ in acts:          # acts with no time, still inside the schedule
+                add(a_, "")
+            acts, join = [], False
             mon = _b4_month(dm.group(1))
             try:
                 cur = datetime.date(infer_year(mon, today), mon, int(dm.group(2)))
             except ValueError:
                 cur = None
-            pending = ""
             continue
-        if cur is None:
+        if cur is None or _TH_JUNK.match(l):
+            continue
+        if l.lower() in ("and", "with", "&", "w/", "+"):
+            if acts:
+                acts[-1] += " " + l
+                join = True
             continue
         tm = _TH_TIME.search(l)
         if tm:
-            title = l[:tm.start()].strip(" -*") or pending.strip(" -*")
-            pending = ""
-            if not title or not (today <= cur <= horizon):
-                continue
-            t = _b4_pm(tm.group(1), tm.group(2))
-            key = (cur, title.lower())
-            if key not in seen:
-                seen.add(key)
-                out.append(_b4_row("Threshold Brewing", title, cur.isoformat(), t, "https://www.threshold.beer"))
+            title = l[:tm.start()].strip(" -*")
+            if title and join and acts:
+                acts[-1] += " " + title
+                title = ""
+            if not title and acts:
+                title = acts.pop()
+            for a_ in acts:
+                add(a_, "")
+            add(title, _b4_pm(tm.group(1), tm.group(2)))
+            acts, join = [], False
+            continue
+        if join and acts:
+            acts[-1] += " " + l
+            join = False
         else:
-            pending = l
-    return out
+            acts.append(l)
+    return out          # acts left after the last date are the booking roster
 
 
 # Beach Hut Deli, Tigard store: "Sep / 26 / Madson Madness / Music starts

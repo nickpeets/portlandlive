@@ -1362,6 +1362,19 @@ def dec28_repair_check():
         bad.append(f"browser door {t3}")
     if "Ponderosa Lounge & Grill" in sv._CS_VENUES:
         bad.append("still on CitySpark")
+    th = sv.parse_threshold(load("threshold-dec2026.html"), t)
+    thk = {(x["date"], x["title"], x["time"]) for x in th}
+    for want in [("2027-02-06", "Dander and Double Wide", "6:00 PM"), ("2027-02-20", "CoWorkers", "6:30 PM"),
+                 ("2027-01-23", "The Portland Mountain Boys", "6:30 PM"), ("2027-01-17", "Brightwood and Dogwood June", "4:30 PM"),
+                 ("2027-01-10", "Tall Pines Bluegrass Band", ""), ("2027-02-28", "Sunny South", "4:30 PM")]:
+        if want not in thk:
+            bad.append(f"threshold missing {want}")
+    if len(th) != 19 or any(x["date"] == "2027-01-31" and x["title"] != "Sunny South" for x in th) \
+            or any(x["title"] in ("R*", "*R", "2027 !") for x in th):
+        bad.append(f"threshold rows {len(th)}")
+    old_doc = sv.parse_threshold(open(os.path.join(HERE, "fixtures", "intake", "threshold-doc.html"), encoding="utf-8").read(), _dt.date(2026, 9, 23))
+    if any(x["title"] in ("October", "November", "December") for x in old_doc):
+        bad.append("threshold: month header read as an act")
     c = sv.parse_cascades(load("cascades-dec2026.html"), t)
     ct = [x["title"] for x in c]
     if len(c) != 5 or any("premium" in x.lower() or "lawn pass" in x.lower() for x in ct):
@@ -1370,7 +1383,7 @@ def dec28_repair_check():
         print("  FAIL dec28 repair                 " + "; ".join(bad))
         print("GATE FAILURE")
         sys.exit(1)
-    print("  ok   dec28 repair                 Ponderosa: Eventbrite 12 + show-more list, karaoke/line-dance/wrestling skipped; Cascades: premium-seating/lawn-pass upsells dropped")
+    print("  ok   dec28 repair                 Ponderosa: Eventbrite 12 + show-more list, karaoke/line-dance/wrestling skipped; Cascades: premium-seating/lawn-pass upsells dropped; Threshold: February's '6th Saturday' dates, 'to' times, two-act slots")
 
 
 def spare_room_links_check():
