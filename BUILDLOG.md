@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### c404b975 — Threshold reads February's dates and two-act slots
+
+**2026-12-28** (daily auto-repair, third pass). The second verify build 40414466 read Ponderosa 11 -> 33 shows to Apr 3 (posters and times on all 33) through the browser's "Show more" door; the venue's calendar runs to May 14 (Kenny Feidler Apr 15, Moonshine Bandits Apr 16-17, Adam Doleac May 6, Trey Lewis May 14 still missing -- likely one press short; no third attempt today). Threshold Brewing's coverage capture (saved by that build) showed the Google Doc already held all of February: "February 6th Saturday" / "February 14th - Sunday" dates and "6:30 to 8:30" times weren't read, so Dander and Double Wide and CoWorkers sat on Jan 31. parse_threshold rewritten on the same lines: those dates and times read, timeless acts kept while the schedule continues, "Brightwood / and / Dogwood June" joined, "*R" and month headers skipped. Capture: 14 -> 19 rows to Feb 28. Fixture threshold-dec2026.html; the Sep intake doc reads the same 22 rows.
+
 ### efbbaecb — Ponderosa: a browser presses "Show more" when the show-more URL is walled
 
 **2026-12-28** (daily auto-repair, second pass). The verify build 040567eb read Ponderosa 1 -> 11 shows to Jan 24 (posters and times on all 11; Koe Wetzel now on the venue's Jan 9) and Cascades 12 -> 5 real shows to Sep 25 (upsells gone). But the organizer page says 41 upcoming and the show-more URL gave the runner a 403 challenge (og/health capture). Second door: fetch_headless_capture (new click_times) opens the organizer page, presses "Show more" until it stops, and parse_ponderosa reads the event lists the page loads for itself -- only this organizer's events; if nothing reads, the replies are saved to og/health/ and the 12 stand. Test extended (stubbed browser reply, another organizer's event refused). Threshold's coverage capture is now on og/health/ for tomorrow's run.
