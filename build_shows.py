@@ -1064,7 +1064,10 @@ TM_VENUE_MAP = {
 }
 # Names that are add-ons to a show, not shows: never added as rows, and not
 # used to enrich (their pleaseNote is about the package, not the gig).
-_TM_ADDON = re.compile(r"\b(VIP|Platinum|Package|Parking|Meet\s*&\s*Greet|Upgrade|Pre-?Show|Soundcheck)\b", re.I)
+# Dec 28 2026 audit: Cascades' "2027 PREMIUM SEASON TICKETS WAITLIST" came in
+# as a show -- premium seating, season tickets, lawn passes, waitlists too.
+_TM_ADDON = re.compile(r"\b(VIP|Platinum|Package|Parking|Meet\s*&\s*Greet|Upgrade|Pre-?Show|Soundcheck|"
+                       r"Premium\s+Seat\w*|Season\s+Tickets?|Lawn\s+Pass\w*|Wait\s?list)\b", re.I)
 _TM_STOP = {"the", "and", "w", "with", "tour", "live", "of", "a", "at", "in", "presents", "an", "evening", "night"}
 
 

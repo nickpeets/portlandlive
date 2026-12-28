@@ -4056,7 +4056,11 @@ def parse_cascades(html, today):
         low = name.lower()
         # Non-concert / upsell entries: parking, VIP packages, season tickets.
         if ("season ticket" in low or "season pass" in low or "parking" in low
-                or "premium season" in low or "not a concert" in low):
+                or "premium season" in low or "not a concert" in low
+                # Dec 28 2026 audit: "Premium Seating: Megadeth" (one per show)
+                # and "2027 Live Nation Lawn Pass" were filed as shows.
+                or low.startswith("premium seating") or "lawn pass" in low
+                or "waitlist" in low):
             continue
         if date < today.isoformat():
             continue
@@ -6111,7 +6115,11 @@ def parse_artichoke(html_text, today):
 _CS_URL = "https://portal.cityspark.com/api/events/GetEventsByDay/WillametteWeek"
 _CS_BODY = {"ppid": 9934, "lat": 45.5115232, "lng": -122.6783853,
             "distance": 60, "page": 0}
-_CS_VENUES = {"Ponderosa Lounge & Grill", "The Old Church"}
+# Dec 28 2026 auto-repair: Ponderosa left this set. CitySpark carried 1 of its
+# ~40 announced nights (and that one a day late: Koe Wetzel Jan 10 vs the
+# venue's Jan 9); its own calendar is its Eventbrite organizer page, now
+# read by parse_ponderosa.
+_CS_VENUES = {"The Old Church"}
 
 def _cs_pacific_dt(start_utc):
     """Parse a CitySpark StartUTC ('2026-08-08T04:00:00Z') into an aware UTC
@@ -7588,6 +7596,110 @@ def parse_wolves(html, today):
     return out
 
 
+# ---- Ponderosa Lounge & Grill (Jubitz, 10350 N Vancouver Way): Portland's
+# big country room. Dec 28 2026 auto-repair: the feed had 1 Ponderosa show
+# (via CitySpark) while jubitz.com's event calendar listed ~40 through May 2027
+# -- Hot Country Nights (Koe Wetzel, Chris Young, Joe Nichols, Carly Pearce,
+# Parmalee), Friday/Saturday bands, Sunday "Country Classics". Every one sells
+# through the venue's Eventbrite organizer page, which is read here like the
+# other Eventbrite rooms. That page embeds only the first 12 upcoming events
+# ("hasMoreUpcoming": true, "upcomingEventsTotal": N), so the rest are asked
+# for from the page's own show-more list (/org/<id>/showmore/); if that
+# answers nothing readable it's saved to og/health/ and the 12 stand.
+# Karaoke, line-dance lessons and wrestling nights are skipped; age is left
+# unknown unless the listing says all ages.
+_POND_EB = "https://www.eventbrite.com/o/ponderosa-lounge-and-grill-18494218613"
+_POND_MORE = "https://www.eventbrite.com/org/%s/showmore/?page_size=50&type=future&page=%d"
+_POND_SKIP = re.compile(r"\b(karaoke|line[\s-]?danc\w*|dance lessons?|wrestling|bingo|trivia)\b", re.I)
+
+
+def _eb_norm(e):
+    """One Eventbrite event (organizer-page shape or show-more shape) as
+    {id, name, date, time, url, img, price, sold, cancelled}, or None."""
+    import html as _html
+    if not isinstance(e, dict):
+        return None
+    name = e.get("name")
+    if isinstance(name, dict):
+        name = name.get("text") or name.get("html") or ""
+    name = clean(_html.unescape(str(name or "")))
+    d, st = (e.get("start_date") or "")[:10], (e.get("start_time") or "")[:5]
+    start = e.get("start")
+    if (not d) and isinstance(start, dict):
+        loc = str(start.get("local") or "")
+        d, st = loc[:10], loc[11:16]
+    if not name or not re.match(r"^\d{4}-\d{2}-\d{2}$", d):
+        return None
+    img = e.get("image") or e.get("logo") or {}
+    img = (img.get("url") or "").strip() if isinstance(img, dict) else ""
+    ta = e.get("ticket_availability") or {}
+    return {"id": str(e.get("id") or ""), "name": name, "date": d,
+            "time": _hhmm(int(st[:2]), int(st[3:])) if re.match(r"^\d{2}:\d{2}$", st) else "",
+            "url": (e.get("url") or "").split("?")[0], "img": img,
+            "price": _eventbrite_price(e) if ta else ("Free" if e.get("is_free") else ""),
+            "sold": bool(ta.get("is_sold_out")),
+            "cancelled": bool(e.get("is_cancelled") or e.get("status") in ("canceled", "cancelled"))}
+
+
+def _eb_more_events(html, fetcher=None, label="Eventbrite", max_pages=6):
+    """The events an organizer page held back (hasMoreUpcoming), from its
+    show-more list. [] when the page says there are none, or nothing read."""
+    if not re.search(r'"hasMoreUpcoming":\s*true', html or ""):
+        return []
+    m = re.search(r'"primary_organizer_id":\s*"(\d+)"', html) or re.search(r'"organizer":\s*\{"id":\s*"(\d+)"', html)
+    if not m:
+        return []
+    fetcher = fetcher or fetch_tls
+    out, bodies = [], []
+    for page in range(1, max_pages + 1):
+        url = _POND_MORE % (m.group(1), page)
+        try:
+            body = fetcher(url)
+        except Exception as ex:
+            bodies.append(f"<!-- {url} {type(ex).__name__}: {ex} -->")
+            break
+        bodies.append(f"<!-- {url} -->\n{(body or '')[:200000]}")
+        try:
+            data = json.loads(body)
+        except Exception:
+            break
+        data = data.get("data", data) if isinstance(data, dict) else {}
+        evs = data.get("events") if isinstance(data, dict) else None
+        if not isinstance(evs, list) or not evs:
+            break
+        out.extend(evs)
+        if not data.get("has_next_page"):
+            break
+    if not out:
+        tot = re.search(r'"upcomingEventsTotal":\s*(\d+)', html)
+        _save_capture(label + " (show more)", "\n".join(bodies),
+                      f"organizer page lists {tot.group(1) if tot else '?'} upcoming, embeds 12; show-more list gave none")
+    return out
+
+
+def parse_ponderosa(html, today, fetcher=None):
+    VENUE_PAGES["Ponderosa Lounge & Grill"] = html
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    evs = list(_eventbrite_upcoming(html)) + _eb_more_events(html, fetcher, "Ponderosa Lounge & Grill")
+    out, seen = [], set()
+    for raw in evs:
+        e = _eb_norm(raw)
+        if not e or e["cancelled"] or _BARREL_SKIP.search(e["name"]) or _POND_SKIP.search(e["name"]):
+            continue
+        d = datetime.date.fromisoformat(e["date"])
+        key = (e["date"], e["name"].lower())
+        if not (today <= d <= horizon) or key in seen:
+            continue
+        seen.add(key)
+        age = "all-ages" if re.search(r"\ball[\s-]+ages\b", e["name"], re.I) else ""
+        row = _batch_row("Ponderosa Lounge & Grill", e["date"], e["time"], e["name"], e["url"] or _POND_EB,
+                         e["img"], age=age, price=e["price"])
+        if e["sold"]:
+            row["soldOut"] = True
+        out.append(row)
+    return out
+
+
 # ---- Singacoustic (2600 NE Sandy, Kerns): 52-seat listening room, added at
 # the owner's request (Oct 11 2026). WordPress + EventPrime. The plugin's REST
 # list (/wp-json/eventprime/v1/events) is ids and titles only, so each show's
@@ -8992,6 +9104,8 @@ SOURCES = [
      "urls": ["https://calendar.google.com/calendar/ical/1d9rstj8str8khfubp6ckohvik%40group.calendar.google.com/public/basic.ics"]},
     {"name": "Wolves & People Bar (Eventbrite)", "parser": parse_wolves, "tls": True,   # plain fetches get Eventbrite's "listing failed" page (Sep 21 2026)
      "urls": ["https://www.eventbrite.com/o/wolves-people-bar-and-music-hall-121529882609"]},
+    {"name": "Ponderosa Lounge & Grill (Eventbrite)", "parser": parse_ponderosa, "tls": True,   # Dec 28 2026: was CitySpark-only, 1 of ~40 nights
+     "urls": [_POND_EB]},
     {"name": "Singacoustic (singacoustic.com)", "parser": parse_singacoustic,
      "urls": ["https://singacoustic.com/wp-json/eventprime/v1/events"],
      "fallback_urls": [_SING_EB]},   # Dec 26 2026: REST 500 three days running; Eventbrite is the second door

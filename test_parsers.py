@@ -1298,6 +1298,61 @@ def lyonsden_stale_upcoming_check():
     print("  ok   lyons den stale upcoming     a leftover yesterday-show in 'upcoming' reads as all-past (quiet); same show on its day reads upcoming with poster")
 
 
+def dec28_repair_check():
+    """Dec 28 2026 auto-repair. (1) Ponderosa Lounge & Grill: the feed had 1
+    show (CitySpark) while the venue's calendar listed ~40; its Eventbrite
+    organizer page is now read (synthetic page in the live keys: 12 embedded,
+    hasMoreUpcoming, the rest from the show-more list). Karaoke, line-dance
+    and wrestling skipped; sold-out, price, time, poster kept; a show-more
+    answer that can't be read leaves the 12 standing. (2) Cascades: Live
+    Nation's "Premium Seating: <act>" and "Lawn Pass" upsells aren't shows
+    (runner capture Dec 28)."""
+    import datetime as _dt
+    t = _dt.date(2026, 12, 28)
+    html = load("ponderosa-eventbrite.html")
+    more = load("ponderosa-showmore.json")
+    calls = []
+    def fetcher(u):
+        calls.append(u)
+        return more
+    r = sv.parse_ponderosa(html, t, fetcher=fetcher)
+    bad = []
+    titles = [x["title"] for x in r]
+    if len(r) != 13 or any(sv._POND_SKIP.search(x) for x in titles):
+        bad.append(f"rows {len(r)} {titles}")
+    if not calls or "/org/18494218613/showmore/" not in calls[0]:
+        bad.append(f"show-more url {calls[:1]}")
+    koe = [x for x in r if x["title"].startswith("Koe Wetzel")]
+    if len(koe) != 1 or koe[0]["date"] != "2027-01-09" or koe[0]["time"] != "8:00 PM" or not koe[0].get("soldOut") \
+            or koe[0].get("price") != "$75" or not koe[0]["imageUrl"] or "?" in koe[0]["venueUrl"] or "&amp;" in koe[0]["title"]:
+        bad.append(f"koe {koe}")
+    if not any(x["title"] == "Trey Lewis" and x["date"] == "2027-05-14" and x["time"] == "9:00 PM" for x in r):
+        bad.append("show-more rows missing")
+    if any(x["venue"] != "Ponderosa Lounge & Grill" or not x["address"] for x in r):
+        bad.append("venue/address")
+    saved, keep = [], sv._save_capture
+    sv._save_capture = lambda *a, **k: saved.append(a[0])
+    try:
+        r2 = sv.parse_ponderosa(html, t, fetcher=lambda u: "<html>nope</html>")
+    finally:
+        sv._save_capture = keep
+    if saved != ["Ponderosa Lounge & Grill (show more)"]:
+        bad.append(f"capture {saved}")
+    if len(r2) != 10:
+        bad.append(f"unreadable show-more: {len(r2)} rows")
+    if "Ponderosa Lounge & Grill" in sv._CS_VENUES:
+        bad.append("still on CitySpark")
+    c = sv.parse_cascades(load("cascades-dec2026.html"), t)
+    ct = [x["title"] for x in c]
+    if len(c) != 5 or any("premium" in x.lower() or "lawn pass" in x.lower() for x in ct):
+        bad.append(f"cascades {ct}")
+    if bad:
+        print("  FAIL dec28 repair                 " + "; ".join(bad))
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   dec28 repair                 Ponderosa: Eventbrite 12 + show-more list, karaoke/line-dance/wrestling skipped; Cascades: premium-seating/lawn-pass upsells dropped")
+
+
 def spare_room_links_check():
     """Nov 2 2026 auto-repair: nov2026.htm 404ed two days into November and
     Spare Room went to 0. events.htm (synthetic page here; the real one is
@@ -2514,3 +2569,4 @@ if __name__ == "__main__":
     show_kinds_check()
     dec25_repair_check()
     lyonsden_stale_upcoming_check()
+    dec28_repair_check()
