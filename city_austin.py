@@ -51,7 +51,7 @@ VENUES = {
     "Broken Spoke": ("South Lamar", "3201 S Lamar Blvd, Austin, TX 78704", "https://www.brokenspokeaustintx.net/"),
     "Hole in the Wall": ("UT Campus", "2538 Guadalupe St, Austin, TX 78705", "https://www.holeinthewallaustin.com/"),
     "Hotel Vegas": ("East Austin", "1502 E 6th St, Austin, TX 78702", "https://www.texashotelvegas.com/"),
-    "The White Horse": ("East Austin", "", "https://www.thewhitehorseaustin.com/"),
+    "The White Horse": ("East Austin", "500 Comal St, Austin, TX 78702", "https://www.thewhitehorseaustin.com/"),
     "Scoot Inn": ("East Austin", "1308 E 4th St, Austin, TX 78702", "https://www.scootinnaustin.com/"),
     "Sahara Lounge": ("East Austin", "1413 Webberville Rd, Austin, TX 78721", "https://www.saharalounge.com/"),
     "Radio/East": ("Montopolis", "3504 Montopolis Dr, Austin, TX 78744", "https://www.radioeastaustin.com/"),
@@ -489,6 +489,41 @@ def parse_brokenspoke(text, today):
     return _rows(items, today)
 
 
+# ---- Hotel Vegas: its own site refuses the runner, so its nights come from the public page of the company that sells
+# its tickets (dice.fm). The page carries schema.org events; DICE's widget key is not used.
+def parse_hotelvegas(text, today):
+    import json as _json, datetime as _dt
+    from bs4 import BeautifulSoup
+    items = []
+    for x in BeautifulSoup(text or "", "html.parser").find_all("script", type="application/ld+json"):
+        try:
+            place = _json.loads(x.string or "")
+        except Exception:
+            continue
+        for e in (place.get("event") or [] if isinstance(place, dict) else []):
+            if ((e.get("location") or {}).get("name") or "") != "Hotel Vegas" or "Cancel" in (e.get("eventStatus") or ""):
+                continue
+            try:
+                t = _dt.datetime.fromisoformat(e.get("startDate") or "")   # already Austin's own clock, with offset
+            except ValueError:
+                continue
+            title = _re.sub(r"(?i)^matinee:\s*|\s+at hotel vegas$", "", _re.sub(r"\s+", " ", e.get("name") or "")).strip()
+            low, img, url = (e.get("offers") or {}).get("lowPrice"), (e.get("image") or [""])[0], e.get("url") or ""
+            items.append(("Hotel Vegas", t.date(), _clock(t.strftime("%I:%M %p")), title, url or VENUES["Hotel Vegas"][2],
+                          img, "", f"${float(low):.2f}" if low else "", url))
+    return _rows(items, today)
+
+
+# ---- Sagebrush (SpotHopper, like Portland's Tigardville Station).
+_SAGE_API = "https://www.spothopperapp.com/api/spots/377618/events"
+_SAGE_SKIP = _re.compile(r"(?i)\b(lessons?|class(es)?|trivia|bingo|karaoke|happy hour|specials?|market|private|closed|open mic|watch party)\b")
+
+
+def parse_sagebrush(text, today):
+    pick = lambda e: "" if _SAGE_SKIP.search(e.get("name") or "") else _re.sub(r"\s+", " ", e.get("name") or "").strip()
+    return _sv()._spothopper_rows(text, today, "Sagebrush", "https://sagebrushaustin.com/events", pick, api=_SAGE_API)
+
+
 # ---- Timely month calendars (Continental Club + its Gallery, C-Boy's), drawn by script, so read in the runner's
 # browser. Each night's aria-label is "Sunday, 9:30pm - 11:59pm, Willie Pipkin & Friends, no location, 6 December 2026".
 _TIMELY = _re.compile(r"(?s)^\w+, (?:today, )?(\d{1,2}:\d{2}[ap]m)(?: - [^,]+)?, (.+), [^,]*, (\d{1,2} \w+ \d{4})$")
@@ -536,6 +571,8 @@ def parse_cboys(text, today):
 
 
 SOURCES = [
+    {"name": "Hotel Vegas (DICE venue page)", "parser": parse_hotelvegas, "urls": ["https://dice.fm/venue/hotel-vegas-d89q"]},
+    {"name": "Sagebrush (SpotHopper)", "parser": parse_sagebrush, "urls": [_SAGE_API]},
     {"name": "Broken Spoke (typed list)", "parser": parse_brokenspoke, "urls": ["https://www.brokenspokeaustintx.net/events-calendar"]},
     {"name": "Continental Club (Timely)", "parser": parse_continental, "browser": True,
      "urls": ["https://events.timely.fun/74avt53i/?venues=678194628&nofilters=1"]},
@@ -593,9 +630,6 @@ _HOME = [
 # rooms whose first page held no calendar.
 # Every reader is written, so nothing to capture; add ("name", "url"[, "browser"]) here to look at a new site.
 CAPTURE = [
-    ("whitehorse-frames", "https://www.thewhitehorseaustin.com/calendar", "frames"),
-    ("whitehorse-events-frames", "https://www.thewhitehorseaustin.com/events", "frames"),
-    ("sagebrush-new", "https://sagebrushaustin.com/"),
-    ("sagebrush-new-browser", "https://sagebrushaustin.com/", "browser"),
-    ("hotelvegas-dice", "https://dice.fm/venue/hotel-vegas-d89q", "plain-only"),
+    ("sagebrush-api", "https://www.spothopperapp.com/api/spots/377618/events", "plain-only"),
+    ("sagebrush-events", "https://sagebrushaustin.com/events", "plain-only"),
 ]
