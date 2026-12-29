@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T21:41:28+00:00",
+  "at": "2026-12-29T21:48:09+00:00",
   "center": "30.2672,-97.7431",
   "radius": {
     "15": {
@@ -135,5 +135,48 @@
     }
   },
   "aeg_ids": [],
-  "captures": {}
+  "captures": {
+    "whitehorse-frames": {
+      "url": "https://www.thewhitehorseaustin.com/calendar",
+      "bytes": 63993,
+      "via": "frames",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "whitehorse-events-frames": {
+      "url": "https://www.thewhitehorseaustin.com/events",
+      "bytes": 64052,
+      "via": "frames",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "sagebrush-new": {
+      "url": "https://sagebrushaustin.com/",
+      "bytes": 142666,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
+    },
+    "sagebrush-new-browser": {
+      "url": "https://sagebrushaustin.com/",
+      "bytes": 154669,
+      "via": "browser",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
+    },
+    "hotelvegas-dice": {
+      "url": "https://dice.fm/venue/hotel-vegas-d89q",
+      "bytes": 353358,
+      "via": "plain-only",
+      "hints": [
+        "eventim",
+        "dice.fm"
+      ],
+      "aeg_ids": []
+    }
+  }
 }
