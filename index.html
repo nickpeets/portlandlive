@@ -5977,13 +5977,15 @@ function srNotFound(wrap){
 // cities"). history/<city>.json is written by each city's daily history task (verified pieces: the bill,
 // date, venue, a few lines of colour, setlist, lineup). The page opens on today's piece for the city
 // you're in, with the earlier days below.
-const HIST_FILE = { pdx: 'portland', sea: 'seattle' };
+// Dec 29 2026 (Nick: "only a website feature ... drive people to the website"): the app no longer shows this
+// page, it links out to it. Every city in CITIES gets its own section by itself: history/<city name>.json.
+function histFile(c){ return CITIES[c].name.toLowerCase().replace(/[^a-z]+/g, '-'); }
 let HIST_CACHE = {};
 async function histLoad(){
   const c = currentCity();
   if(HIST_CACHE[c]) return HIST_CACHE[c];
   try{
-    const r = await fetch('/history/' + HIST_FILE[c] + '.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
+    const r = await fetch('/history/' + histFile(c) + '.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
     HIST_CACHE[c] = r.ok ? await r.json() : { entries: [] };
   }catch(_){ HIST_CACHE[c] = { entries: [] }; }
   return HIST_CACHE[c];
@@ -5997,6 +5999,16 @@ function histBody(t){
   }).join('');
 }
 async function renderHistoryRoute(date){
+  if(document.documentElement.classList.contains('ros-app')){
+    // An old link or a comment alert can still land here inside the app: one card that opens the website.
+    const hw = $('#results'), hu = appWebUrl('#/history' + (date ? '/' + date : ''));
+    $('#resultCount').textContent = 'On This Day';
+    clearTogglePills();
+    hw.innerHTML = '<article class="sr-page hs-page"><h1 class="sr-title">This Day in ' + esc(CITIES[currentCity()].name) + ' Live Music History</h1>'
+      + '<p class="sub-lead">' + (hu ? 'The show, the setlist and the story, every day on our website.' : 'Not open yet for this city.') + '</p>'
+      + (hu ? '<a class="ap-web" href="' + esc(hu) + '" target="_blank" rel="noopener">Read it on rainorshows.com <span aria-hidden="true">\u2197</span></a>' : '') + '</article>';
+    return;
+  }
   const wrap = $('#results');
   const city = CITIES[currentCity()].name;
   $('#resultCount').textContent = 'On This Day';
@@ -6023,7 +6035,7 @@ async function renderHistoryRoute(date){
     }).join('') + '</div>';
   }
   wrap.innerHTML = html + '</article>';
-  if(e){ const art = wrap.querySelector('.hs-page'); if(art && typeof mountComments === 'function') mountComments(art, 'history-' + HIST_FILE[currentCity()] + '-' + e.date); }
+  if(e){ const art = wrap.querySelector('.hs-page'); if(art && typeof mountComments === 'function') mountComments(art, 'history-' + histFile(currentCity()) + '-' + e.date); }
 }
 async function renderStoriesRoute(){
   linerNotesSeen();
@@ -14915,6 +14927,8 @@ html.ros-app #appTabs button.on{color:#a14a23}
 .ap-note{font-size:16px}
 .ap-past{font-size:16px;line-height:1.7}
 .ap-claim{font-size:15px}
+html.ros-app .bp-past{display:none}
+.ap-web{display:block;margin:22px 0 4px;padding:14px 16px;border-radius:14px;background:#3d574a;color:#f3ead7;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-align:center;text-decoration:none}
 /* Detail */
 .ad-where{font-size:17px;color:#2f4a3e}
 .ad-where a{color:#2f4a3e}
@@ -15698,12 +15712,12 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   // festival list. The app always opens on Tonight with no section (nothing here is saved between launches).
   var SECS = [['picks','Nick\u2019s Picks','Big shows worth the ticket','picksToggle'],['allAges','All Ages','Confirmed all-ages only','allAgesToggle'],
               ['outOfTown','Further Out','An hour or more away','outOfTownToggle'],['comedy','Comedy','Stand-up, improv and sketch','comedyToggle'],['festivals','Festivals','Opens the festival list','festivalsToggle'],
-              ['history','On This Day','Today in live music history','']];
+              ['history','On This Day','On our website','']];
   var SEC_FLAGS = ['tonight','thisWeek','picks','following','comedy','allAges','outOfTown','heating','festivals','byHood','myShows'];
   function curSec(){ return state.picks ? 'picks' : state.allAges ? 'allAges' : state.outOfTown ? 'outOfTown' : state.comedy ? 'comedy' : null; }
   function secInfo(k){ for(var i = 0; i < SECS.length; i++) if(SECS[i][0] === k) return SECS[i]; return null; }
   function secCount(k){
-    if(k === 'history') return '';
+    if(k === 'history') return '\u2197';
     if(k === 'festivals'){
       var t = todayISO(); return (state.festivalsMeta || []).filter(function(f){ return (f.end || f.start || '') >= t; }).length;
     }
@@ -15716,7 +15730,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   }
   function setSec(k){
     closeMenu();
-    if(k === 'history'){ hide(); location.hash = '#/history'; setTimeout(paintTabs, 60); return; }
+    if(k === 'history'){   // website only: leaves the app, the deck stays where it was
+      var hl = document.createElement('a'); hl.href = appWebUrl('#/history'); hl.target = '_blank'; hl.rel = 'noopener';
+      document.body.appendChild(hl); hl.click(); hl.remove(); return;
+    }
     var info = secInfo(k), el = info && document.getElementById(info[3]); if(!el) return;
     if(k === 'festivals'){
       hide();
@@ -15963,6 +15980,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     });
     html += '<div class="sw-mh">Sections</div>';
     SECS.forEach(function(x){
+      if(x[0] === 'history' && !appWebUrl()) return;   // this city's website isn't announced yet
       var on = curSec() === x[0];
       html += '<button type="button" role="menuitemradio" aria-checked="' + on + '" data-sw-sec="' + x[0] + '"' + (on ? ' class="on"' : '') + '>'
         + '<span>' + x[1] + '<span class="sub">' + e(x[2]) + '</span></span><span class="rt"><span class="n">' + secCount(x[0]) + '</span>' + '<svg class="ck" viewBox="0 0 20 20" aria-hidden="true">' + (on ? '<path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="#b5562b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' : '') + '</svg>' + '</span></button>';
@@ -16667,7 +16685,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var up = sortShows(state.shows.filter(function(s){ return (s.date || '') >= t && hit(s); }));
     var arch = []; try{ var a = await loadArchive(); arch = (a && a.shows) || []; }catch(_){}
     if(parseRoute().type !== 'band' || parseRoute().slug !== slug) return;
-    var past = arch.filter(function(s){ return s.date && s.date < t && hit(s); }).sort(function(x, y){ return x.date < y.date ? 1 : -1; });
+    var seen = {};
+    var past = arch.filter(function(s){ if(!(s.date && s.date < t && hit(s))) return false; var k = s._slug = s._slug || makeSlug(s); if(seen[k]) return false; seen[k] = 1; return true; }).sort(function(x, y){ return x.date < y.date ? 1 : -1; });
     if(!name) return;                                   // nothing known: keep the site's own "no shows" page
     var p = PALS[hash(name) % PALS.length];
     var fk = bandFavKey(name), on = state.favorites.has(fk);
@@ -16681,7 +16700,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>'
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No Portland dates right now. Follow and we’ll tell you when they add one.</div>')
-      + (past.length ? '<div class="ap-k">Past shows</div><div class="ap-past">' + past.slice(0, 12).map(function(s){ s._slug = s._slug || makeSlug(s); return '<a href="#/show/' + encodeURIComponent(s._slug) + '">' + e(s.venue || '') + ' · ' + e(typeof bpShortDate === 'function' ? bpShortDate(s.date) : s.date) + '</a>'; }).join(' &nbsp;·&nbsp; ') + '</div>' : '')
+      // Past shows live on the website's band page (Dec 29 2026, Nick: the list "doesn't look good on the app").
+      + (past.length && appWebUrl() ? '<a class="ap-web" href="' + e(appWebUrl('#/band/' + slug)) + '" target="_blank" rel="noopener">See ' + past.length + ' past show' + (past.length === 1 ? '' : 's') + ' on rainorshows.com <span aria-hidden="true">↗</span></a>' : '')
       + (ver ? '' : appClaimLink('band', slug));
     // Keep the site's own extras (follow alerts line, moderator tools) below, hidden from view if empty.
     wrap.innerHTML = html;
