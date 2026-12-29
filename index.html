@@ -383,6 +383,7 @@ a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:do
 .bp-claim{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--forest);border-radius:999px;padding:11px 24px;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;box-shadow:0 3px 10px rgba(20,40,30,.25)}
 .bp-claim:hover{background:#fff}
 .bp-claim-sub{margin-top:10px;font-size:14px;opacity:.85}
+.bp-fix-top{margin:8px 0 26px;border-top:0;border:1px solid rgba(243,234,215,.4);border-radius:14px}
 .bp-fixline{margin-top:16px;font-size:13px;opacity:.75}.bp-fixline a{color:var(--cream);text-decoration:underline}
 .bp-admin{margin:28px 0 8px;padding:14px 16px;border:1px dashed rgba(243,234,215,.55);border-radius:10px;color:var(--cream);font-size:14px}
 .bp-admin-h{font-family:'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:12px;opacity:.8;margin-bottom:8px}
@@ -3032,6 +3033,18 @@ function currentCity(){
   }catch(_){ return 'pdx'; }
 }
 function cityBase(){ return CITIES[currentCity()].base; }
+// Links from the app out to the website (Dec 29 2026). WEB_CITIES lists the cities whose website is announced:
+// add a city's code at its launch and the app starts linking to it. Until then this returns '' (no link).
+// iPhone: a _blank link to our own address opens Safari. Android's app keeps our own address inside itself, so
+// there the link goes through the site's GitHub Pages address, which forwards to rainorshows.com in the browser.
+const WEB_CITIES = ['pdx'];
+function appWebUrl(hash){
+  const c = currentCity();
+  if(WEB_CITIES.indexOf(c) < 0) return '';
+  let android = false;
+  try{ android = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android'); }catch(_){}
+  return (android ? 'https://nickpeets.github.io/portlandlive' : 'https://rainorshows.com') + CITIES[c].base + '/?noapp=1' + (hash || '');
+}
 async function load(){
   try{
     // cache:'no-store' asks the browser not to cache, but a tab that loaded
@@ -4165,12 +4178,37 @@ async function renderBandRoute(slug){
   const mail = function(subj, body){ return 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] ' + subj + ': ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n'); };
   const fx = document.createElement('div'); fx.className = 'bp-fix';
   // Claim is the big one (Nick: "make the claim this page stand out more").
-  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : '<div class="bp-claim-q">Is this your band?</div>'
-    + '<a class="bp-claim" href="' + esc(mail('Claim band page', 'I\u2019m in this band. My name and role:\n\nBest way to confirm it\u2019s us (website, Bandcamp or Instagram that lists this email):\n')) + '">' + verDrop(16) + ' Claim this page</a>'
-    + '<div class="bp-claim-sub">Get the verified mark and help keep your shows right.</div>'
+  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : claimBoxHtml('band', name, url)
     + '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>';
-  wrap.appendChild(fx);
+  if(!ver && CLAIM_FOR === 'band:' + slug){ fx.classList.add('bp-fix-top'); wrap.prepend(fx); }
+  else wrap.appendChild(fx);
   bandAdminPanel(wrap, slug, name, all);
+}
+// Claiming a band or venue page happens on the website only (Dec 29 2026, Nick). The app shows one small link
+// here (appClaimLink) ending in ?claim=1, which puts the claim box at the top of that page instead of the bottom.
+// No sign-in: a claim is an email, and the address is written out for anyone without a mail app.
+const CLAIM_FOR = (function(){
+  try{
+    if(!/[?&]claim=1(&|$)/.test(location.hash) && !/[?&]claim=1(&|$)/.test(location.search)) return '';
+    const r = parseRoute(); return (r.type === 'band' || r.type === 'venue') ? r.type + ':' + r.slug : '';
+  }catch(_){ return ''; }
+})();
+function appClaimLink(type, slug){
+  const u = appWebUrl('#/' + type + '/' + encodeURIComponent(slug) + '?claim=1');
+  return u ? '<a class="ap-claim" href="' + esc(u) + '" target="_blank" rel="noopener">Is this ' + (type === 'venue' ? 'your venue' : 'you') + '? Claim it on our website <span aria-hidden="true">\u2197</span></a>' : '';
+}
+function claimMail(type, name, url){
+  const body = type === 'venue'
+    ? 'I work at this venue. My name and role:\n\nBest way to confirm it\u2019s us (a venue email address, or a website or Instagram that lists this one):\n'
+    : 'I\u2019m in this band. My name and role:\n\nBest way to confirm it\u2019s us (website, Bandcamp or Instagram that lists this email):\n';
+  return 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] Claim ' + type + ' page: ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n');
+}
+function claimBoxHtml(type, name, url){
+  const v = type === 'venue';
+  return '<div class="bp-claim-q">Is this your ' + type + '?</div>'
+    + '<a class="bp-claim" href="' + esc(claimMail(type, name, url)) + '">' + (v ? '' : verDrop(16) + ' ') + 'Claim this page</a>'
+    + '<div class="bp-claim-sub">' + (v ? 'Tell us who you are and help keep your calendar right.' : 'Get the verified mark and help keep your shows right.') + '</div>'
+    + '<div class="bp-claim-sub">The button opens an email to us. No mail app? Write to <b>corrections@rainorshows.com</b>.</div>';
 }
 // Save one edit (moderators only; the RPC refuses anyone else), then reload
 // the edits so every page agrees.
@@ -4411,6 +4449,14 @@ function renderVenues(){
         batch();
         if(shown < rows.length){ more.addEventListener('click', batch); past.appendChild(more); }
       }).catch(function(){ past.innerHTML += '<div class="pf-empty">Past shows unavailable right now.</div>'; });
+      // Claim this venue (Dec 29 2026): website only; the app's venue page has its own link here.
+      if(!document.documentElement.classList.contains('ros-app')){
+        const vs = venueSlug(vname), cb = document.createElement('div');
+        cb.className = 'bp-fix';
+        cb.innerHTML = claimBoxHtml('venue', vname, 'https://rainorshows.com' + cityBase() + '/venue/' + vs + '/');
+        if(CLAIM_FOR === 'venue:' + vs){ cb.classList.add('bp-fix-top'); wrap.prepend(cb); }
+        else wrap.appendChild(cb);
+      }
     }
     return;
   } else {
@@ -14669,7 +14715,7 @@ html.ros-app .sw-card{box-shadow:0 8px 24px rgba(74,53,38,.28)}
 .ap-note b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px}
 .ap-past{font-size:14px;line-height:1.6;color:#4a3526}
 .ap-past a{color:#4a3526;text-decoration:none}
-.ap-claim{display:block;margin:20px 0 4px;padding:14px;border:2px dashed #1a5fb4;border-radius:14px;text-align:center;color:#1a5fb4;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+.ap-claim{display:block;margin:22px 0 4px;padding:12px;text-align:center;color:#1a5fb4;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 
 /* ---- 3. Show details (Detail.dc.html): hero, cream sheet, green directions, rust Miracles, bottom action bar ---- */
 html.ros-app.ros-detail:not(.ros-peek) #siteHeader,html.ros-app.ros-detail:not(.ros-peek) #appTabs,html.ros-app.ros-thread #appTabs{display:none !important}
@@ -16601,7 +16647,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + '</div></div>'
       + '<div class="ap-k">Coming up · ' + up.length + (up.length === 1 ? ' show' : ' shows') + '</div>'
       + (up.length ? up.slice(0, 200).map(function(s){ return appRow(s, { noVenue: true, extra: chipsOf(s).join(' · ') }); }).join('') : '<div class="ap-empty">Nothing on the calendar right now. Know a show here we’re missing? <a href="#/submit">Send it in</a>.</div>')
-      + '<div class="ap-k">Past shows</div><div class="ap-past" data-ap-vpast>Loading…</div>';
+      + '<div class="ap-k">Past shows</div><div class="ap-past" data-ap-vpast>Loading…</div>'
+      + appClaimLink('venue', venueSlug(name));
     wrap.innerHTML = html;
     wrap.querySelector('[data-ap-vfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appVenue(); });
     // The venue page's Swipe button is gone (Nick, Dec 15 2026: "doesn't work, and we don't need it").
@@ -16635,7 +16682,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No Portland dates right now. Follow and we’ll tell you when they add one.</div>')
       + (past.length ? '<div class="ap-k">Past shows</div><div class="ap-past">' + past.slice(0, 12).map(function(s){ s._slug = s._slug || makeSlug(s); return '<a href="#/show/' + encodeURIComponent(s._slug) + '">' + e(s.venue || '') + ' · ' + e(typeof bpShortDate === 'function' ? bpShortDate(s.date) : s.date) + '</a>'; }).join(' &nbsp;·&nbsp; ') + '</div>' : '')
-      + (ver ? '' : '<a class="ap-claim" href="mailto:hello@rainorshows.com?subject=' + encodeURIComponent('Claim band page: ' + name) + '">In this band? Claim this page</a>');
+      + (ver ? '' : appClaimLink('band', slug));
     // Keep the site's own extras (follow alerts line, moderator tools) below, hidden from view if empty.
     wrap.innerHTML = html;
     wrap.querySelector('[data-ap-bfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appBand(slug); });
@@ -16649,6 +16696,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       unveil();
       return r;
     };
+    // A band page that opened the app can be drawn before this script runs, and then kept the website's
+    // layout (claim button and all). Draw it again the app's way (Dec 29 2026).
+    if(state.shows.length && parseRoute().type === 'band') renderBandRoute(parseRoute().slug);
   }
 
   // ---- 4. You (You.dc.html): your own profile gets the green head, Going / Hearted / Stubs tabs, phone alerts ----
@@ -16994,6 +17044,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     }catch(err){ console.warn('[app] page', err); }
     return r;
   };
+  // Same for a venue page drawn before this ran.
+  if(state.shows && state.shows.length && state.view === 'venues' && state.selectedVenue) render();
 })();
 </script>
 </body>
