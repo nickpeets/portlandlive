@@ -1538,3 +1538,5 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 - 2026-12-24: 396601e5e Starday Tavern neighborhood corrected to Foster-Powell (was Brentwood-Darlington).
 
 - 2026-12-29: 8ea99124 Google Play links (Nick: "Publish it"): Android has been public since Dec 24. The app popup now shows to Android visitors with "Get it on Google Play" (iPhone sees the App Store, desktop both), the Android menu entry is "Get the Android app" and replaces add-to-home-screen, and the footer links both apps.
+
+- 2026-12-29: Swipe opens the show page (Nick: "We want it to always open up the page... it's a little janky"). App only: a tap on a card always opens the show page; the poster opens from the picture there. Swiping down (or the arrow) moves the page with your finger with the deck behind it, and springs back if you let go early. Coming back keeps your day and card (it was resetting to Tonight's first show). The "Swipe down to go back" line at the bottom of the page is gone.

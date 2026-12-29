@@ -14247,7 +14247,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 </script>
 <!-- APP DESIGN (Dec 13 2026, Nick: "the new design will be the app"). Runs ONLY inside the
      iPhone app (Capacitor) or with ?app=1 for testing; rainorshows.com is unchanged. Swipe deck as home,
-     poster cards with the info over them, tap the poster for a lightbox, tab bar Swipe/Following/Messages/You.
+     poster cards with the info over them, tap a card for its show page (the poster zooms from there), tab bar Swipe/Following/Messages/You.
      Built from SWIPE MODE: Tinder-style browsing on phones. Left =
      next show, right = back (browsing, not judging). Heart / Listen / I'm going
      / Tickets sit under the card. A mode you switch into from the feed; the
@@ -14599,10 +14599,14 @@ html.ros-app .sw-card{box-shadow:0 8px 24px rgba(74,53,38,.28)}
 .ap-claim{display:block;margin:20px 0 4px;padding:14px;border:2px dashed #1a5fb4;border-radius:14px;text-align:center;color:#1a5fb4;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
 
 /* ---- 3. Show details (Detail.dc.html): hero, cream sheet, green directions, rust Miracles, bottom action bar ---- */
-html.ros-app.ros-detail #siteHeader,html.ros-app.ros-detail #appTabs,html.ros-app.ros-thread #appTabs{display:none !important}
+html.ros-app.ros-detail:not(.ros-peek) #siteHeader,html.ros-app.ros-detail:not(.ros-peek) #appTabs,html.ros-app.ros-thread #appTabs{display:none !important}
 html.ros-app.ros-detail body{padding-bottom:calc(64px + var(--tabpad))}
 html.ros-app.ros-detail .results-inner{padding:0}
 html.ros-app.ros-detail .show-grid{display:none}
+/* Swipe down to go back (Dec 29 2026): the page follows the finger with the deck showing behind it. */
+html.ros-app.ros-detail{overscroll-behavior-y:none}
+html.ros-app.ros-peek .sw-ov{display:flex;pointer-events:none}
+.ad.ad-pull{position:fixed;left:0;right:0;top:0;z-index:70;overflow:hidden;background:#f3ead7;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(20,14,10,.35);will-change:transform}
 .ad-hero{position:relative;height:calc(200px + var(--sat));overflow:hidden;background:#2f3e46}
 .ad-hero .sun{position:absolute;width:200px;height:200px;border-radius:50%;right:-40px;top:calc(40px + var(--sat))}
 .ad-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -15313,7 +15317,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     coach(top);
     if(top){
       top.addEventListener('pointerdown', dragStart);
-      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; lightbox(); });
+      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; details(); });   // Dec 29 2026 (Nick): a tap always opens the show page; the poster opens from there
       var more = top.querySelector('[data-sw-more]');
       if(more){ more.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); }); more.addEventListener('click', function(ev){ ev.stopPropagation(); details(); }); }
     }
@@ -15376,11 +15380,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     }
     setTimeout(function(){ SW.busy = false; SW.idx = (SW.idx + step + n) % n; draw(); }, c ? 240 : 0);
   }
-  var LB_FROM_PAGE = false;
-  function lightbox(s0, fromPage){
-    var s = (s0 && typeof s0 === 'object' && 'title' in s0) ? s0 : cur(); if(!s) return;
-    LB_FROM_PAGE = !!fromPage;
-    if(!s.imageUrl){ details(); return; }
+  // The poster, full screen. Opened from the show page only.
+  function lightbox(s){
+    if(!s || !s.imageUrl) return;
     var lb = document.getElementById('swLight');
     document.getElementById('swLightImg').src = s.imageUrl;
     document.getElementById('swLightImg').alt = (s.title || 'Show') + ' poster';
@@ -15389,7 +15391,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false');
     LBZ.reset(); var im = document.getElementById('swLightImg'); if(im.complete && im.naturalWidth) LBZ.fit();
   }
-  function lightboxClose(){ var lb = document.getElementById('swLight'); if(!lb.classList.contains('on')) return; lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); LBZ.reset(); }
+  function lightboxClose(){ var lb = document.getElementById('swLight'); if(!lb.classList.contains('on')) return; lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); lb.style.transition = lb.style.opacity = lb.style.pointerEvents = ''; LBZ.reset(); }
   document.getElementById('swLightX').addEventListener('click', lightboxClose);
   // ---- Zoom / pan / swipe-down for the poster (Dec 14 2026). Pointer events, one transform on the <img>:
   // two fingers pinch (1x-4x, anchored between the fingers), one finger pans when zoomed, double-tap toggles
@@ -15458,7 +15460,11 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       var k = g; g = null;
       if(k.kind === 'drag' && k.moved){
         var dt = performance.now() - k.t0, v = Y / Math.max(dt, 1);
-        if(Math.abs(Y) > 110 || Math.abs(v) > 0.6){ lightboxClose(); return; }
+        if(Math.abs(Y) > 110 || Math.abs(v) > 0.6){   // keep sliding the way it was thrown while it fades, then close
+          Y = (Y < 0 ? -1 : 1) * window.innerHeight; paint(true);
+          lb.style.transition = 'opacity .2s ease'; lb.style.opacity = '0'; lb.style.pointerEvents = 'none';
+          setTimeout(lightboxClose, 210); return;
+        }
         X = 0; Y = 0; bg(1); paint(true); return;
       }
       if(k.moved) return;
@@ -15481,10 +15487,11 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     return { reset: reset, fit: fit, state: function(){ return { S: S, X: X, Y: Y, W: W, H: H }; } };
   })();
   window.__rosLBZ = LBZ;
-  document.getElementById('swLightGo').addEventListener('click', function(){ lightboxClose(); if(!LB_FROM_PAGE) details(); });
+  document.getElementById('swLightGo').addEventListener('click', function(){ lightboxClose(); });
+  var FROM_DECK = '';   // the show page opened from the deck (the deck is what sits behind it)
   function details(){
     var s = cur(); if(!s) return;
-    SW.resume = true; hide();
+    SW.resume = true; FROM_DECK = slugOf(s); hide();
     location.hash = '#/show/' + encodeURIComponent(slugOf(s));
   }
   var SWIPE_PX = 90;   // Last Call's DECK_SWIPE_PX
@@ -15555,7 +15562,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     if(!showList()){ if(typeof flashStub === 'function') flashStub('Swipe works on show lists'); return; }
     if(!keep){ SW.mode = sectionOn() ? 'all' : 'tonight'; mirSnap(); }
     place();
-    SW.open = true; ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
+    SW.open = true; SW.resume = false; ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false'); root.classList.remove('ros-peek');
     refresh(keep);
     try{ unveil(); }catch(_){}
     loadGoing();
@@ -16200,6 +16207,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   function appDetail(wrap, show, kind){
     var grid = wrap.querySelector('.show-grid'); if(!grid) return;
     var old = wrap.querySelector('.ad'); if(old) old.remove();
+    root.classList.remove('ros-peek');
     AD.show = show; AD.kind = kind;
     var s = show, p = palOf(s), sl = slugOf(s);
     var hd = document.createElement('div'); hd.className = 'ad';
@@ -16262,24 +16270,77 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       var dg = dc.querySelector('.ad-dym-go'); if(dg) dg.addEventListener('click', function(){ iwtB.click(); });
       hd.querySelector('.ad-top').insertAdjacentElement('afterend', dc);
     }
-    var hint = document.createElement('div'); hint.className = 'ad-hint'; hint.textContent = 'Swipe down to go back'; hd.querySelector('.ad-sheet').appendChild(hint);
     // Wiring
-    hd.querySelector('.ad-back').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); back(); });
+    hd.querySelector('.ad-back').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); leave(hd, sl); });
     hd.querySelector('.ad-share').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); rosShareShow(s); });
     var hero = hd.querySelector('.ad-hero');
-    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back') || ev.target.closest('.ad-share')) return; if(s.imageUrl) lightbox(s, true); });
+    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back') || ev.target.closest('.ad-share')) return; if(s.imageUrl) lightbox(s); });
     hd.querySelector('[data-ad-listen]').addEventListener('click', function(ev){ ev.stopPropagation(); if(this.classList.contains('off')) return; if(typeof openSample === 'function') openSample(s.title, s.venue || ''); });
     hd.querySelector('[data-ad-heart]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(favKey(s)); paintBar(); paintActs(); });
     var gb = hd.querySelector('[data-ad-going]'); if(gb) gb.addEventListener('click', function(ev){ ev.stopPropagation(); toggleGoing(s, this); });
     var tx2 = hd.querySelector('.ad-sheet .tx'); if(tx2) foldMiracles(tx2, sl);
     var wg2 = hd.querySelector('.ad-sheet .wg'); if(wg2) foldGoing(wg2);
-    // Pull down from the top of the page to go back ("Swipe down to go back").
-    var y0 = null;
-    hd.addEventListener('touchstart', function(ev){ y0 = (window.scrollY <= 0 && ev.touches.length === 1) ? ev.touches[0].clientY : null; }, { passive: true });
-    hd.addEventListener('touchend', function(ev){ if(y0 == null) return; var dy = ev.changedTouches[0].clientY - y0; y0 = null; if(dy > 110 && window.scrollY <= 0) back(); }, { passive: true });
+    pullBack(hd, sl);
     window.scrollTo(0, 0);
     paintBar();
     if(SW.going === null) loadGoing().then(paintBar);
+  }
+  // Dec 29 2026 (Nick: "you can swipe down to get back, but it's a little janky"): the page used to sit still
+  // until you let go, then blink through an empty header to the deck. Now it moves with the finger, the deck
+  // is already drawn behind it, and letting go either slides it away or springs it back. The arrow does the same slide.
+  function lift(hd, sl){   // take the page out of the flow, looking the same, and put the deck behind it
+    hd.style.height = window.innerHeight + 'px'; hd.classList.add('ad-pull');
+    var prev = HIST.length > 1 ? HIST[HIST.length - 2].k : '';
+    if(FROM_DECK === sl && SW.list.length && TAB === 'swipe' && !/#\/|^\/(show|venue|band)\//.test(prev)){ root.classList.add('ros-peek'); place(); }
+  }
+  function drop(hd){ hd.classList.remove('ad-pull'); hd.style.height = hd.style.transform = hd.style.transition = ''; root.classList.remove('ros-peek'); }
+  function slide(hd, y, ms, then){
+    hd.style.transition = 'transform ' + ms + 'ms cubic-bezier(.2,.7,.3,1)'; hd.style.transform = 'translate3d(0,' + y + 'px,0)';
+    setTimeout(then, ms + 20);
+  }
+  function leave(hd, sl){
+    if(hd._leaving) return; hd._leaving = true;
+    if(!hd.classList.contains('ad-pull')){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){} lift(hd, sl); hd.getBoundingClientRect(); }
+    slide(hd, window.innerHeight + 40, 220, function(){
+      back();
+      setTimeout(function(){ if(parseRoute().type === 'show' && hd.isConnected){ hd._leaving = false; drop(hd); } else root.classList.remove('ros-peek'); }, 1200);   // never leave it half open
+    });
+  }
+  function pullBack(hd, sl){
+    var g = null;
+    hd.addEventListener('touchstart', function(ev){
+      if(g && g.on){ settle(false); return; }   // a second finger lets go of the page
+      g = null;
+      if(hd._leaving || hd.classList.contains('ad-pull') || ev.touches.length !== 1 || window.scrollY > 0) return;
+      if(ev.target.closest('input,textarea,select,video,audio,iframe')) return;
+      var f = document.activeElement; if(f && /^(input|textarea)$/i.test(f.tagName)) return;   // keyboard up
+      for(var n = ev.target; n && n !== hd; n = n.parentElement) if(n.scrollTop > 0) return;     // a list inside the page, mid-scroll
+      var t = ev.touches[0]; g = { x: t.clientX, y: t.clientY, dy: 0, v: 0, ly: t.clientY, lt: ev.timeStamp, on: false, raf: 0 };
+    }, { passive: true });
+    hd.addEventListener('touchmove', function(ev){
+      if(!g) return;
+      var t = ev.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+      if(!g.on){
+        if(!dx && !dy) return;
+        // The first move decides: mostly down from the very top is ours, anything else is the page's own scroll.
+        if(dy <= 0 || dy < Math.abs(dx) * 1.2 || window.scrollY > 0 || !ev.cancelable){ g = null; return; }
+        g.on = true; g.y = t.clientY; dy = 0; lift(hd, sl); hd.style.transition = 'none';
+      }
+      if(ev.cancelable) ev.preventDefault();
+      var now = ev.timeStamp; if(now > g.lt){ g.v = .7 * (t.clientY - g.ly) / (now - g.lt) + .3 * g.v; g.ly = t.clientY; g.lt = now; }
+      g.dy = Math.max(0, dy);
+      if(!g.raf) g.raf = requestAnimationFrame(function(){ if(g && g.on){ g.raf = 0; hd.style.transform = 'translate3d(0,' + g.dy + 'px,0)'; } });
+    }, { passive: false });
+    function settle(ok, at){
+      var k = g; g = null; if(!k || !k.on) return;
+      if(k.raf) cancelAnimationFrame(k.raf);
+      if(!hd.isConnected){ root.classList.remove('ros-peek'); return; }   // the page redrew itself mid-pull
+      var v = at - k.lt > 80 ? 0 : k.v;
+      if(ok && v > -.2 && (k.dy > 110 || (v > .5 && k.dy > 30))) leave(hd, sl);
+      else slide(hd, 0, 200, function(){ if(!hd._leaving) drop(hd); });
+    }
+    hd.addEventListener('touchend', function(ev){ settle(true, ev.timeStamp); });
+    hd.addEventListener('touchcancel', function(){ settle(false); });
   }
   // Back from a show page: the previous screen if we came from one in the app, else the deck.
   var ROUTES = 0;
@@ -16829,7 +16890,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     // A tab on its way to another screen (Following toggles 120ms after going home) gets a moment first.
     _plainT = setTimeout(function(){
       if(SW.open || !plainFeed() || !state.shows || !state.shows.length) return;
-      TAB = 'swipe'; show(false); paintTabs();
+      // Back from a show page: the same day and card as before, not Tonight's first card (a tab or logo tap still starts over).
+      var keep = SW.resume && SW.list.length > 0 && Date.now() - FORCE_TOP > 1500;
+      TAB = 'swipe'; show(keep); paintTabs();
     }, TAB === 'swipe' ? 0 : 600);
   }
   // The logo: the Swipe screen, like the Swipe tab (the site's own handler still runs; the guard turns its feed into the deck).
