@@ -447,7 +447,59 @@ def parse_creek(text, today):
     return _comedy(_rows(items, today))
 
 
+# ---- Timely month calendars (Continental Club + its Gallery, C-Boy's), drawn by script, so read in the runner's
+# browser. Each night's aria-label is "Sunday, 9:30pm - 11:59pm, Willie Pipkin & Friends, no location, 6 December 2026".
+_TIMELY = _re.compile(r"(?s)^\w+, (?:today, )?(\d{1,2}:\d{2}[ap]m)(?: - [^,]+)?, (.+), [^,]*, (\d{1,2} \w+ \d{4})$")
+_TIMELY_SKIP = _re.compile(r"(?i)\bclosed\b|private (party|event)")
+_CONTINENTAL = set()   # nights on the main room's calendar; the shared calendar minus these is the Gallery
+
+
+def _timely(text):
+    import datetime as _dt
+    from bs4 import BeautifulSoup
+    out = []
+    for e in BeautifulSoup(text or "", "html.parser").select(".timely-event[aria-label]"):
+        m = _TIMELY.match(e["aria-label"].strip())
+        if not m or _TIMELY_SKIP.search(m.group(2)):
+            continue
+        try:
+            d = _dt.datetime.strptime(m.group(3), "%d %B %Y").date()
+        except ValueError:
+            continue
+        title = _re.sub(r"\s*@\s*\d{1,2}(:\d{2})?\s*[ap]m\b", "", m.group(2), flags=_re.I)
+        title = _re.sub(r"(?i)^in the jade room:\s*", "", _re.sub(r"\s+", " ", title)).strip(" ,-")
+        out.append((d, _clock(m.group(1)), title))
+    return out
+
+
+def _timely_rows(room, nights, today):
+    return _rows([(room, d, t, title, VENUES[room][2], "", "", "", "") for d, t, title in nights], today)
+
+
+def parse_continental(text, today):
+    nights = _timely(text)
+    _CONTINENTAL.clear()
+    _CONTINENTAL.update(nights)
+    return _timely_rows("Continental Club", nights, today)
+
+
+def parse_gallery(text, today):
+    if not _CONTINENTAL:   # main room unread: can't tell the two apart, so claim nothing
+        return []
+    return _timely_rows("Continental Club Gallery", [n for n in _timely(text) if n not in _CONTINENTAL], today)
+
+
+def parse_cboys(text, today):
+    return _timely_rows("C-Boy's Heart & Soul", _timely(text), today)
+
+
 SOURCES = [
+    {"name": "Continental Club (Timely)", "parser": parse_continental, "browser": True,
+     "urls": ["https://events.timely.fun/74avt53i/?venues=678194628&nofilters=1"]},
+    {"name": "Continental Club Gallery (Timely)", "parser": parse_gallery, "browser": True,
+     "urls": ["https://events.timely.fun/74avt53i/?nofilters=1"]},
+    {"name": "C-Boy's Heart & Soul (Timely)", "parser": parse_cboys, "browser": True,
+     "urls": ["https://events.timely.fun/r5bk3h1a/"]},
     {"name": "Radio Coffee / Radio/East / Rosewood (Prekindle)", "parser": parse_radio,
      "urls": ["https://www.prekindle.com/api/events/organizer/-2852852648538121270"]},
     {"name": "Sahara Lounge (month grid)", "parser": parse_sahara, "tls": True,
@@ -496,9 +548,5 @@ _HOME = [
 ]
 # Round 1 (_HOME, Dec 29 2026) is done: its copies are what the readers above were written on. Round 2 is the
 # rooms whose first page held no calendar.
-# Round 4: Continental / C-Boy's (Timely), rendered: the list is drawn by the page's own script.
-CAPTURE = [
-    ("continental-timely", "https://events.timely.fun/74avt53i/?venues=678194628&nofilters=1", "browser"),
-    ("gallery-timely", "https://events.timely.fun/74avt53i/?nofilters=1", "browser"),
-    ("cboys-timely", "https://events.timely.fun/r5bk3h1a/", "browser"),
-]
+# Every reader is written, so nothing to capture; add ("name", "url"[, "browser"]) here to look at a new site.
+CAPTURE = []

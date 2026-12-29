@@ -60,7 +60,7 @@ def set_clock(city):
 def _rendered(url):
     """A page whose calendar is drawn by its own script (Timely): read it in the runner's browser."""
     import fetch_headless
-    return fetch_headless.fetch_headless(url, settle_s=10)
+    return fetch_headless.fetch_headless(url, settle_s=8, click_next="#timely-next-month-arrow", times=2)
 
 
 def _today():
