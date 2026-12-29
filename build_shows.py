@@ -2451,6 +2451,16 @@ def load_festivals():
         return []
 
 
+def load_festival_past():
+    """Past lineups by series (festival_past.json); {} when it can't be read."""
+    try:
+        with open(os.path.join(HERE, "festival_past.json"), encoding="utf-8") as f:
+            return json.load(f).get("series") or {}
+    except Exception as e:
+        print(f"  WARN: festival_past.json unreadable: {e}")
+        return {}
+
+
 def festival_rows():
     """Every lineup set as a fresh feed row (no matching against the feed).
     Used by the suite; the build uses festival_apply, which matches first."""
@@ -2542,7 +2552,7 @@ def festival_summaries(shows):
     for f in load_festivals():
         lineup = f.get("lineup") or []
         out.append({k: f.get(k, "") for k in ("slug", "name", "edition", "start", "end", "neighborhood", "url", "imageUrl", "blurb", "free")}
-                   | {"sets": len(lineup), "venues": len({l.get("venue") for l in lineup if l.get("venue")}),
+                   | {"sets": len(lineup) or len(f.get("schedule") or []), "venues": len({l.get("venue") for l in lineup if l.get("venue")}),
                       "upcoming": sum(1 for r in shows if r.get("festival") == f["slug"]),
                       "acts": len(f.get("bill") or [])})
     return out
@@ -3773,18 +3783,10 @@ def write_clean_urls(shows, venues):
     n_fest = 0
     fest_dir = os.path.join(HERE, "festival")
     shutil.rmtree(fest_dir, ignore_errors=True)
+    fest_past = load_festival_past()
     for f in load_festivals():
-        slug = f["slug"]
-        os.makedirs(os.path.join(fest_dir, slug), exist_ok=True)
-        lineup = f.get("lineup") or []
-        desc = f"{f.get('start','')} to {f.get('end','')}"
-        if f.get("neighborhood"):
-            desc += f" \u00b7 {f['neighborhood']}"
-        desc += f" \u00b7 {len(lineup)} sets"
         img = (f.get("imageUrl") or "").strip()
-        with open(os.path.join(fest_dir, slug, "index.html"), "w", encoding="utf-8") as fh:
-            fh.write(_shell(f"{f['name']} \u2014 Rain Or Shows", desc, img if img.startswith("http") else DEFAULT_OG_IMAGE,
-                            f"{SITE}/festival/{slug}/", f"#/festival/{slug}"))
+        pages.festival_page(f, fest_past.get(f.get("series") or ""), img if img.startswith("http") else DEFAULT_OG_IMAGE)
         n_fest += 1
     print(f"Wrote {n_show} show pages, {n_venue} venue pages and {n_fest} festival pages (clean URLs)")
     # sitemap.xml: every page that exists, so search engines index the show

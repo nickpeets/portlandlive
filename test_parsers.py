@@ -701,6 +701,30 @@ def main():
     else:
         fails += 1
         print(f"  FAIL festivals.json               {len(frows)} rows, {len(bad)} malformed, summaries {fsum}")
+    # Timetables and past lineups (Dec 29 2026): a festival's own stages stay on its page and never
+    # become feed rows; every past edition names the page it was read from.
+    _fests, _past = bs.load_festivals(), bs.load_festival_past()
+    _fp = [f"{f['slug']}: {l}" for f in _fests for l in f.get("schedule") or []
+           if not (l.get("date") and l.get("time") and l.get("end") and l.get("stage") and l.get("artist"))
+           or not f["start"] <= l["date"] <= f["end"]]
+    for f in _fests:
+        _sp = [(l["date"], l["stage"], l["time"]) for l in f.get("schedule") or []]
+        if len(_sp) != len(set(_sp)):
+            _fp.append(f"{f['slug']}: two sets on one stage at the same time")
+        if f.get("series") and f["series"] not in _past:
+            _fp.append(f"{f['slug']}: no past lineups for series {f['series']}")
+    for k, v in _past.items():
+        _y = [e["year"] for e in v["editions"]]
+        if _y != sorted(set(_y), reverse=True):
+            _fp.append(f"{k}: years out of order or repeated")
+        _fp += [f"{k} {e['year']}: no source or no acts" for e in v["editions"] if not str(e.get("source", "")).startswith("https://") or not e.get("acts")]
+    if any(r["venue"] in ("Grand", "Evergreen", "Regency", "Auditorium") for r in frows):
+        _fp.append("a festival stage leaked into the feed")
+    if _fp:
+        fails += 1
+        print("  FAIL festival_past.json           " + "; ".join(_fp[:5]))
+    else:
+        print(f"  ok   festival_past.json           {sum(len(v['editions']) for v in _past.values()):3d} past lineups, each with its source; timetables stay off the feed")
     # Fold: Crystal lists the Friday as "Portland's Folk Festival"; the feed
     # must carry ONE row that night -- the set -- with Crystal's ticket link.
     _pf = [r for r in frows if r.get("festival") == "portlands-folk-festival-2027" and r["date"] == "2027-01-29"]

@@ -3861,6 +3861,92 @@ async function loadFestivalsFull(){
   _festivalsFull = Array.isArray(d.festivals) ? d.festivals : [];
   return _festivalsFull;
 }
+// Past lineups (Dec 29 2026, Nick: "maybe we'll want to have past lineups"): festival_past.json, one series per
+// festival, every year with the page it was read from. Loaded when a festival or band page opens.
+let _festPast = null;
+async function loadFestPast(){
+  if(_festPast) return _festPast;
+  try{ const r = await fetch(`/festival_past.json?v=${Math.floor(Date.now()/600000)}`); const d = await r.json(); _festPast = d.series || {}; }
+  catch(_){ return {}; }
+  return _festPast;
+}
+// Every act on a festival bill opens a band page (Dec 29 2026, Nick: "those artists ... aren't clickable").
+// An act with no Portland show has nothing in the feed or the archive, so the band page also reads the bills:
+// festIndex() is bandSlug -> every festival spot we know for that act.
+function festActTarget(n){
+  try{ const e = ArtistResolver.applyEdits([n]); if(e.length) return e[0]; }catch(_){}
+  return n;
+}
+// actKey drops a backing band's name, which is right for "Phil Lesh & The Terrapin Family Band" but turns "Mike and the
+// Moonpies" into "Mike", another act entirely. When only one word would be left, a festival act keeps its whole name.
+function festKey(n){
+  const k = bandSlug(n);
+  if(k.indexOf('-') >= 0) return k;
+  return String(n).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/&/g, ' and ').replace(/^the\s+/, '').replace(/[^0-9a-z]+/g, ' ').trim().replace(/ /g, '-') || k;
+}
+function festActParts(text, venue){
+  let a = []; try{ a = ArtistResolver.billActs(text, venue || ''); }catch(_){}
+  // Only names that are really in the text, so each one can be linked where it stands.
+  return a.filter(n => text.indexOf(n) >= 0);
+}
+const FEST_NOT_ACT = /contest winners/i;
+function festActLink(n, cls, text){
+  return `<a class="${cls}" href="#/band/${encodeURIComponent(festKey(festActTarget(n)))}">${esc(text || n)}</a>`;
+}
+// A lineup row can name more than one act ("Bobby Rush w/ Norman Sylvester"): link each.
+function festRowActs(text, venue){
+  const parts = festActParts(text, venue);
+  if(!parts.length) return `<span class="fest-artist">${esc(text)}</span>`;
+  let out = '', at = 0;
+  parts.forEach(n => {
+    const i = text.indexOf(n, at); if(i < 0) return;
+    out += esc(text.slice(at, i)) + festActLink(n, 'fest-artist'); at = i + n.length;
+  });
+  return `<span class="fest-artist">${out + esc(text.slice(at))}</span>`;
+}
+let _festIndex = null;
+async function festIndex(){
+  if(_festIndex) return _festIndex;
+  const ix = {}, today = pacificTodayISO();
+  const add = (n, o) => { const k = festKey(festActTarget(n)); if(k) (ix[k] = ix[k] || []).push(Object.assign({act: n}, o)); };
+  const [full, past] = await Promise.all([loadFestivalsFull().catch(() => []), loadFestPast()]);
+  full.forEach(f => {
+    const o = {slug: f.slug, name: f.name, year: +(f.start || '').slice(0, 4), start: f.start, dates: festDates(f), up: (f.end || f.start || '') >= today};
+    const done = new Set();
+    (f.schedule || []).forEach(l => { if(!l.event){ done.add(bandSlug(l.artist)); add(l.artist, Object.assign({date: l.date, time: l.time, stage: l.stage}, o)); } });
+    (f.bill || []).forEach(n => { if(!done.has(bandSlug(n)) && !FEST_NOT_ACT.test(n)) add(n, o); });
+    // Sets in the lineup are ordinary rows in the feed and the archive already; kept as a fallback only.
+    (f.lineup || []).forEach(l => festActParts(l.artist || '', l.venue).forEach(n => add(n, Object.assign({date: l.date, time: l.time, stage: l.venue, row: true}, o))));
+  });
+  Object.keys(past).forEach(k => {
+    const cur = full.filter(f => f.series === k).sort((a, b) => (b.start || '').localeCompare(a.start || ''))[0];
+    (past[k].editions || []).forEach(e => (e.acts || []).forEach(n => add(n, {slug: cur ? cur.slug : '', name: past[k].name, year: e.year, up: false, past: true})));
+  });
+  if(full.length && Object.keys(past).length) _festIndex = ix;
+  return ix;
+}
+// The band page's festival lines: coming up first (with day, time and stage once the festival posts them), then the years played.
+function festBandHtml(spots, name){
+  if(!spots.length) return '';
+  const up = {}, yrs = {}, yearList = y => [...y].sort((a, b) => b - a).join(', ');
+  spots.forEach(x => {
+    if(x.up) (up[x.slug] = up[x.slug] || []).push(x);
+    else { const y = yrs[x.name] = yrs[x.name] || {slug: x.slug, years: new Set()}; y.years.add(x.year); }
+  });
+  let h = '<h3 class="bp-sec">Festivals</h3><div class="bp-fests">';
+  Object.values(up).sort((a, b) => (a[0].start || '').localeCompare(b[0].start || '')).forEach(l => {
+    const f = l[0], sets = l.filter(x => x.date).sort((a, b) => (a.date + timeKey(a.time)).localeCompare(b.date + timeKey(b.time)));
+    const y = yrs[f.name]; delete yrs[f.name];   // one card per festival: the next one, then the years before
+    h += `<a class="bp-fest" href="#/festival/${encodeURIComponent(f.slug)}"><b>${esc(f.name)}</b><span>${esc(f.dates)}, ${f.year}</span>`
+      + sets.map(x => `<span>${esc(fmtShort(x.date))}, ${esc(x.time || '')}${x.stage ? ' \u00b7 ' + esc(x.stage) : ''}</span>`).join('')
+      + (y ? `<span>Also on the bill in ${esc(yearList(y.years))}</span>` : '') + '</a>';
+  });
+  Object.keys(yrs).forEach(n => {
+    const t = `<b>${esc(n)}</b><span>On the bill in ${esc(yearList(yrs[n].years))}</span>`;
+    h += yrs[n].slug ? `<a class="bp-fest" href="#/festival/${encodeURIComponent(yrs[n].slug)}">${t}</a>` : `<div class="bp-fest">${t}</div>`;
+  });
+  return h + '</div>';
+}
 // ===== BAND PAGES (Dec 11 2026, Nick: "make them interesting pages" / "YES build it") =====
 // A page for every act in the feed and the archive, built from the site's own
 // show history: no table, nothing to fill in. Acts come from the bill
@@ -4014,19 +4100,23 @@ async function renderBandRoute(slug){
   $('#resultCount').textContent = '';
   try{ clearTogglePills(); }catch(_){}
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  let arch = [];
-  try{ const a = await loadArchive(); arch = (a && a.shows) || []; }catch(_){}
+  let arch = [], fests = [], spots = {};
+  try{ const l = await Promise.all([loadArchive(), festIndex().catch(() => ({}))]); arch = (l[0] && l[0].shows) || []; spots = l[1]; }catch(_){}
   const r = parseRoute();
   if(r.type !== 'band' || r.slug !== slug) return;          // navigated away meanwhile
-  const hit = s => showActs(s).some(n => bandSlug(n) === slug);
+  const same = n => bandSlug(n) === slug || festKey(n) === slug;   // festKey: the longer address a festival bill links to
+  const hit = s => showActs(s).some(same);
   const up = sortShows(state.shows.filter(s => (s.date || '') >= today && hit(s)));
   const seen = new Set(up.map(s => s._slug || (s._slug = makeSlug(s))));
   const past = arch.filter(s => s.date && s.date < today && hit(s))
     .filter(s => { const k = s._slug = s._slug || makeSlug(s); if(seen.has(k)) return false; seen.add(k); return true; })
     .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
   const all = up.concat(past);
+  { const ks = new Set([slug]); all.forEach(s => showActs(s).forEach(n => { if(same(n)) ks.add(festKey(n)); })); ks.forEach(k => { fests = fests.concat(spots[k] || []); }); }
+  if(all.length) fests = fests.filter(x => !x.row);   // those sets are already listed as shows
+  try{ const he = ArtistResolver.getEdits()[slug.replace(/-/g, ' ')]; if(he && he.hidden) fests = []; }catch(_){}
   wrap.innerHTML = '';
-  if(!all.length){
+  if(!all.length && !fests.length){
     // An old address: the act was renamed or merged by a moderator, or the
     // resolver now reads its name differently ("Nick Peets opening").
     const key = slug.replace(/-/g, ' ');
@@ -4048,15 +4138,15 @@ async function renderBandRoute(slug){
   }
   // The name as the calendars write it most often (ties: the fuller form).
   const names = {};
-  all.forEach(s => showActs(s).forEach(n => { if(bandSlug(n) === slug) names[n] = (names[n] || 0) + 1; }));
+  all.forEach(s => showActs(s).forEach(n => { if(same(n)) names[n] = (names[n] || 0) + 1; }));
   // Verified (Dec 11 2026): Ticketmaster's record for this act, if any show
   // carries one. Its name, press photo, genre and website win.
   let ver = null;
   all.forEach(s => (s.actsV || []).forEach(v => {
-    if(bandSlug(v.n) !== slug) return;
+    if(!same(v.n)) return;
     if(!ver || (!ver.img && v.img) || (!ver.web && v.web) || (!ver.g && v.g)) ver = Object.assign({}, ver || {}, v, {img: (ver && ver.img) || v.img, web: (ver && ver.web) || v.web, g: (ver && ver.g) || v.g});
   }));
-  const name = ver ? ver.n : Object.keys(names).sort((a, b) => names[b] - names[a] || b.length - a.length)[0];
+  const name = ver ? ver.n : (Object.keys(names).sort((a, b) => names[b] - names[a] || b.length - a.length)[0] || festActTarget(fests[0].act));
   let handVer = false;
   try{ const ed = ArtistResolver.getEdits()[ArtistResolver.actKey(name)]; handVer = !!(ed && ed.verified); }catch(_){}
   if(!ver && handVer) ver = {n: name};
@@ -4067,7 +4157,7 @@ async function renderBandRoute(slug){
   // where they headline.
   const pick = up.concat(past);
   const solo = pick.find(s => s.imageUrl && showActs(s).length === 1)
-            || pick.find(s => s.imageUrl && bandSlug(showActs(s)[0] || '') === slug);
+            || pick.find(s => s.imageUrl && same(showActs(s)[0] || ''));
   const img = (ver && ver.img) || (solo ? solo.imageUrl : '');
 
   // Rooms, bills, first seen.
@@ -4076,7 +4166,7 @@ async function renderBandRoute(slug){
   const roomList = Object.keys(rooms).sort((a, b) => rooms[b] - rooms[a] || a.localeCompare(b));
   const co = {}, coName = {};
   all.forEach(s => showActs(s).forEach(n => {
-    const k = bandSlug(n); if(!k || k === slug) return;
+    const k = bandSlug(n); if(!k || same(n)) return;
     co[k] = (co[k] || 0) + 1; if(!coName[k] || n.length > coName[k].length) coName[k] = n;
   }));
   const coList = Object.keys(co).sort((a, b) => co[b] - co[a] || coName[a].localeCompare(coName[b])).slice(0, 14);
@@ -4088,7 +4178,7 @@ async function renderBandRoute(slug){
   head.className = 'bp';
   let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '><div class="bp-in">'
     + '<div class="bp-kick">' + (ver ? '<span class="bp-ver">Verified band</span> \u00b7 ' : '')
-      + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + 'On Rain Or Shows since ' + esc(bpMonthYear(first)) + '</div>'
+      + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + (first ? 'On Rain Or Shows since ' + esc(bpMonthYear(first)) : 'Festival act') + '</div>'
     + '<h2 class="bp-name">' + esc(name) + (ver ? ' ' + verDrop(30) : '') + '</h2>'
     + '<div class="bp-btns"><button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>'
     + '<button type="button" class="bp-b bp-fol' + (followed() ? ' on' : '') + '" data-bpfollow>' + (followed() ? 'Following' : 'Follow') + '</button>'
@@ -4104,7 +4194,10 @@ async function renderBandRoute(slug){
       + '<div class="bp-ns">' + [n.neighborhood, n.age === 'all-ages' ? 'All Ages' : n.age, n.price].filter(Boolean).map(esc).join(' · ') + '</div></div>'
       + '<span class="bp-go">Details →</span></a>';
   }
-  h += '<div class="bp-stats">'
+  const festHtml = festBandHtml(fests, name);
+  if(!up.length) h += festHtml;
+  if(!all.length) h += '<p class="bp-none">No ' + esc(CITIES[currentCity()].name) + ' dates right now. Follow them and we\u2019ll tell you when they add one.</p>';
+  else h += '<div class="bp-stats">'
     + '<div class="bp-stat"><b>' + all.length + '</b><span>show' + (all.length === 1 ? '' : 's') + ' on the site</span></div>'
     + '<div class="bp-stat"><b>' + up.length + '</b><span>coming up</span></div>'
     + '<div class="bp-stat"><b>' + roomList.length + '</b><span>room' + (roomList.length === 1 ? '' : 's') + ' played</span></div>'
@@ -4122,6 +4215,7 @@ async function renderBandRoute(slug){
       + coList.map(k => '<a class="bp-chip" href="#/band/' + encodeURIComponent(k) + '">' + esc(coName[k]) + '</a>').join('')
       + '</div>';
   }
+  if(up.length) h += festHtml;
   head.innerHTML = h;
   wrap.appendChild(head);
   head.addEventListener('click', function(e){
@@ -4292,48 +4386,139 @@ async function renderFestivalRoute(slug){
     wrap.appendChild(em); return;
   }
   $('#resultCount').textContent = f.name;
-  const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  try{ document.title = f.name + ' ' + (f.start || '').slice(0, 4) + ' — Rain Or Shows'; }catch(_){}
+  const past = f.series ? (await loadFestPast())[f.series] : null;
+  { const r = parseRoute(); if(r.type !== 'festival' || r.slug !== slug) return; }
+  const today = pacificTodayISO(), over = (f.end || f.start || '') < today;
+  const inApp = document.documentElement.classList.contains('ros-app');
+  const lineup = f.lineup || [], sched = f.schedule || [], bill = f.bill || [];
+  const announced = !!(lineup.length || sched.length || bill.length);
+  const days = n => Math.round((new Date(n + 'T12:00:00') - new Date(today + 'T12:00:00')) / 864e5);
+  const left = f.start ? days(f.start) : 0;
+  const count = over ? 'This one has happened' : left > 1 ? `${left} days away` : left === 1 ? 'Starts tomorrow' : 'On now';
+  const w = f.where || {};
+  const ext = (u, t, c) => `<a class="fest-btn${c ? ' ' + c : ''}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
   const head = document.createElement('div'); head.className = 'fest-head';
-  head.innerHTML = (f.imageUrl ? `<div class="fest-hero"><img src="${esc(f.imageUrl)}" alt=""></div>`
-      : `<div class="fest-hero fest-media fest-noimg" style="aspect-ratio:16/7"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#8fb4e0"/></svg><span class="fn-name">${esc(f.name)}</span>${((f.lineup||[]).length || (f.bill||[]).length) ? '' : '<span class="fn-tba">Lineup coming soon</span>'}</div>`)
-    + `<h2 class="venue-name">${esc(f.name)}${f.edition ? ` <span class="fest-ed">${esc(f.edition)}</span>` : ''}</h2>`
-    + `<div class="venue-info">${esc(festDates(f))}${f.neighborhood ? ' \u00b7 ' + esc(f.neighborhood) : ''}${f.free ? ' <span class="chip chip-age">Free</span>' : ''}</div>`
+  head.innerHTML = (f.imageUrl ? `<div class="fest-hero"><img src="${esc(f.imageUrl)}" alt="${esc(f.name)} poster"></div>`
+      : `<div class="fest-hero fest-media fest-noimg fest-slim"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#8fb4e0"/></svg><h2 class="fn-name">${esc(f.name)}</h2>${f.edition ? `<span class="fn-tba">${esc(f.edition)}</span>` : ''}${announced ? '' : `<span class="fn-tba">${(f.start || '').slice(0, 4)} lineup coming soon</span>`}</div>`)
+    + (f.imageUrl ? `<h2 class="venue-name">${esc(f.name)}${f.edition ? ` <span class="fest-ed">${esc(f.edition)}</span>` : ''}</h2>` : '')
+    + `<div class="venue-info">${esc(festDates(f))}, ${esc((f.start || '').slice(0, 4))}${f.neighborhood ? ' \u00b7 ' + esc(f.neighborhood) : ''}${f.free ? ' <span class="chip chip-age">Free</span>' : ''} <span class="fest-count">${count}</span></div>`
     + (f.blurb ? `<p class="fest-blurb">${esc(f.blurb)}</p>` : '')
-    // The bill: every act on the poster, for a festival whose lineup is
-    // announced but not yet scheduled per act (Nick, Sep 2026).
-    + (Array.isArray(f.bill) && f.bill.length
-        ? `<div class="fest-bill"><div class="fest-bill-head">On the bill</div>`
-          + `<div class="fest-bill-acts">` + f.bill.map(a => `<span class="fest-act">${esc(a)}</span>`).join('') + `</div></div>`
-        : '')
-    + (f.url ? `<div class="venue-info"><a class="venue-dir" href="${esc(f.url)}" target="_blank" rel="noopener">Festival site</a></div>` : '');
+    + `<div class="fest-btns">${f.tickets && !over ? ext(f.tickets, 'Tickets', 'solid') : ''}${w.address ? ext(mapsHref(w.address, w.name), 'Directions') : ''}${f.url ? ext(f.url, 'Festival site') : ''}</div>`;
   wrap.appendChild(head);
-  // Lineup by day. A set still ahead links to its show page (the feed row the
-  // build made for it); every set links to its venue.
-  // A set's feed row: same festival, date and venue, artist in the title.
-  // Not rebuilt from the slug -- a row the build TAGGED (already in the
-  // feed from the venue's calendar) keeps its own, longer title.
+  const section = (title, small) => {
+    const el = document.createElement('section'); el.className = 'fest-sec';
+    el.innerHTML = `<h3 class="bp-sec">${esc(title)}${small ? ` <small>${esc(small)}</small>` : ''}</h3>`;
+    wrap.appendChild(el); return el;
+  };
+  const addHtml = (el, h) => el.insertAdjacentHTML('beforeend', h);
+
+  // Who's playing, where and when. `schedule` is the festival's own stage-by-stage timetable (it stays on this page);
+  // `lineup` is sets at real Portland rooms, which are also rows in the feed: one still ahead links to its show page.
   const festRows = state.shows.filter(s => s.festival === f.slug);
   const rowFor = l => {
     const a = _normTitle(l.artist);
     return festRows.find(s => s.date === l.date && s.venue === l.venue && _normTitle(s.title).includes(a))
         || festRows.find(s => s.date === l.date && s.venue === l.venue && _normTitle(s.title).includes(a.split(' ').slice(0,2).join(' ')));
   };
-  const lineup = (f.lineup || []).slice().sort((a,b) => (a.date+timeKey(a.time)).localeCompare(b.date+timeKey(b.time)));
-  const days = {}; lineup.forEach(l => { (days[l.date] = days[l.date] || []).push(l); });
-  Object.keys(days).sort().forEach(date => {
+  const key = l => l.date + timeKey(l.time);
+  const rowHtml = l => {
+    if(l.stage) return `<div class="fest-set"><span class="fest-time">${esc(l.time || '')}</span>${l.event ? `<span class="fest-artist">${esc(l.artist)}</span>` : festActLink(l.artist, 'fest-artist')}<span class="fest-venue">${esc(l.stage)}</span></div>`;
+    const live = l.date >= today ? rowFor(l) : null;
+    const name = live && live._slug ? `<a class="fest-artist" href="#/show/${encodeURIComponent(live._slug)}">${esc(l.artist)}</a>` : festRowActs(l.artist, l.venue);
+    return `<div class="fest-set"><span class="fest-time">${esc(l.time || '')}</span>${name}<a class="fest-venue" href="#/venue/${encodeURIComponent(venueSlug(l.venue))}">${esc(l.venue)}</a></div>`;
+  };
+  if(sched.length){
+    // One day at a time, one stage at a time if you like. Opens on today during the festival.
+    const sec = section('Who\u2019s on when', `${sched.length} sets`);
+    const dates = [...new Set(sched.map(l => l.date))].sort(), stages = [...new Set(sched.map(l => l.stage))];
+    let day = dates.includes(today) ? today : dates[0], stage = '';
+    const box = document.createElement('div'); sec.appendChild(box);
+    const tab = (k, v, on, t) => `<button type="button" class="fest-tab${on ? ' on' : ''}" aria-pressed="${on}" data-${k}="${esc(v)}">${esc(t)}</button>`;
+    const mins = t => { const [h, m] = timeKey(t).split(':').map(Number); return h * 60 + m; };
+    const draw = () => {
+      const nm = pacificNowMin();
+      const list = sched.filter(l => l.date === day && (!stage || l.stage === stage)).sort((a, b) => key(a).localeCompare(key(b)));
+      const on = l => day === today && nm >= mins(l.time) && nm < mins(l.end);
+      box.innerHTML = `<div class="fest-tabs">${dates.map(d => tab('day', d, d === day, fmtShort(d))).join('')}</div>`
+        + `<div class="fest-tabs fest-tabs-s">${tab('stage', '', !stage, 'All stages')}${stages.map(x => tab('stage', x, x === stage, x)).join('')}</div>`
+        + `<div class="fest-lineup">${list.map(l => rowHtml(l).replace('<span class="fest-venue">', on(l) ? '<span class="fest-venue"><b class="fest-now">On now</b> ' : '<span class="fest-venue">')).join('') || '<div class="fest-src">Nothing on this stage that day.</div>'}</div>`;
+    };
+    draw();
+    box.addEventListener('click', e => {
+      const b = e.target.closest('.fest-tab'); if(!b) return;
+      if(b.dataset.day) day = b.dataset.day; else stage = b.dataset.stage;
+      draw();
+    });
+    if(f.scheduleUrl) addHtml(sec, `<div class="fest-src">Times from the <a href="${esc(f.scheduleUrl)}" target="_blank" rel="noopener">festival\u2019s schedule</a>${f.checked ? `, checked ${esc(bpShortDate(f.checked))}` : ''}. They can change.</div>`);
+  }
+  const billActs = bill.length ? bill : [...new Set(sched.filter(l => !l.event).map(l => l.artist))];
+  if(billActs.length){
+    const sec = section('On the bill', `${billActs.length} acts`);
+    addHtml(sec, `<div class="fest-bill-acts">` + billActs.map(a => FEST_NOT_ACT.test(a) ? `<span class="fest-act">${esc(a)}</span>` : festActLink(a, 'fest-act')).join('') + `</div>`);
+  }
+  // Lineup by day.
+  const byDay = {}; lineup.slice().sort((a, b) => key(a).localeCompare(key(b))).forEach(l => { (byDay[l.date] = byDay[l.date] || []).push(l); });
+  Object.keys(byDay).sort().forEach(date => {
     const h = document.createElement('div'); h.className = 'dayhead';
-    h.innerHTML = `${esc(fmtDay(date))} <span class="count">${days[date].length}</span>${date < today ? ' <span class="fest-past">past</span>' : ''}`;
+    h.innerHTML = `${esc(fmtDay(date))} <span class="count">${byDay[date].length}</span>${date < today ? ' <span class="fest-past">past</span>' : ''}`;
     wrap.appendChild(h);
     const ul = document.createElement('div'); ul.className = 'fest-lineup';
-    days[date].forEach(l => {
-      const row = document.createElement('div'); row.className = 'fest-set';
-      const live = date >= today ? rowFor(l) : null;
-      const name = live && live._slug ? `<a class="fest-artist" href="#/show/${encodeURIComponent(live._slug)}">${esc(l.artist)}</a>` : `<span class="fest-artist">${esc(l.artist)}</span>`;
-      row.innerHTML = `<span class="fest-time">${esc(l.time || '')}</span>${name}<a class="fest-venue" href="#/venue/${encodeURIComponent(venueSlug(l.venue))}">${esc(l.venue)}</a>`;
-      ul.appendChild(row);
-    });
+    ul.innerHTML = byDay[date].map(rowHtml).join('');
     wrap.appendChild(ul);
   });
+
+  // What a festival's own site can't tell you: which of these acts you can see in Portland, and when.
+  const editions = (past && past.editions) || [];
+  if(!over && (billActs.length || editions.length)){
+    const fromPast = !billActs.length, want = {};
+    if(fromPast) editions.forEach(e => e.acts.forEach(n => { const k = festKey(festActTarget(n)); if(!want[k]) want[k] = e.year; }));
+    else billActs.forEach(n => { want[festKey(festActTarget(n))] = 1; });
+    const seen = new Set(), hits = [];
+    sortShows(state.shows.filter(s => (s.date || '') >= today && s.festival !== f.slug && !s.outOfTown)).forEach(s => {
+      const n = showActs(s).find(x => want[festKey(x)]); if(!n) return;
+      const k = festKey(n); if(seen.has(k)) return; seen.add(k); hits.push([s, n, want[k]]);
+    });
+    if(hits.length){
+      const sec = section(fromPast ? `${f.name} acts playing ${CITIES[currentCity()].name} soon` : `See them in ${CITIES[currentCity()].name}`, `${hits.length}`);
+      const line = ([s, n, y]) => { const sl = s._slug || (s._slug = makeSlug(s)); return `<div class="fest-set fest-set-d"><span class="fest-time">${esc(fmtShort(s.date))}</span><a class="fest-artist" href="#/show/${encodeURIComponent(sl)}">${esc(n)}${fromPast ? ` <small>on the ${y} bill</small>` : ''}</a><a class="fest-venue" href="#/venue/${encodeURIComponent(venueSlug(s.venue))}">${esc(s.venue)}</a></div>`; };
+      const first = hits.slice(0, 8), rest = hits.slice(8);
+      addHtml(sec, `<div class="fest-lineup">${first.map(line).join('')}</div>`);
+      if(rest.length){
+        const more = document.createElement('button'); more.type = 'button'; more.className = 'bp-seeall'; more.textContent = `See all ${hits.length}`;
+        more.addEventListener('click', () => { sec.querySelector('.fest-lineup').insertAdjacentHTML('beforeend', rest.map(line).join('')); more.remove(); });
+        sec.appendChild(more);
+      }
+    }
+  }
+
+  if(Array.isArray(f.facts) && f.facts.length && !over){
+    const sec = section('Good to know');
+    addHtml(sec, `<dl class="fest-facts">${w.name ? `<div><dt>Where</dt><dd>${esc(w.name)}, ${esc(w.address || '')}</dd></div>` : ''}${f.facts.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`
+      + `<div class="fest-src">From the festival\u2019s site${f.checked ? `, checked ${esc(bpShortDate(f.checked))}` : ''}.</div>`);
+  }
+
+  if(editions.length){
+    const yrs = editions.map(e => e.year);
+    // The app sends people to the website for history (Nick, Dec 29 2026).
+    const web = inApp && typeof appWebUrl === 'function' ? appWebUrl('#/festival/' + encodeURIComponent(f.slug)) : '';
+    const sec = section('Past lineups', `${Math.min(...yrs)} to ${Math.max(...yrs)}`);
+    if(web) addHtml(sec, `<a class="ap-web" href="${esc(web)}" target="_blank" rel="noopener">See ${editions.length} past lineups on rainorshows.com <span aria-hidden="true">\u2197</span></a>`);
+    else {
+      let yr = yrs[0];
+      const box = document.createElement('div'); sec.appendChild(box);
+      const draw = () => {
+        const e = editions.find(x => x.year === yr);
+        box.innerHTML = `<div class="fest-tabs">${editions.map(x => `<button type="button" class="fest-tab${x.year === yr ? ' on' : ''}" aria-pressed="${x.year === yr}" data-year="${x.year}">${x.year}</button>`).join('')}</div>`
+          + `<div class="fest-bill-head">${e.dates ? esc(e.dates) + ' \u00b7 ' : ''}${e.acts.length} acts</div>`
+          + `<div class="fest-bill-acts">${e.acts.map(a => festActLink(a, 'fest-act')).join('')}</div>`
+          + `<div class="fest-src">As announced, from <a href="${esc(e.source)}" target="_blank" rel="noopener">${esc(past.source)}</a>.${past.more ? ` <a href="${esc(past.more.url)}" target="_blank" rel="noopener">${esc(past.more.label)}</a>.` : ''}</div>`;
+      };
+      draw();
+      box.addEventListener('click', ev => { const b = ev.target.closest('[data-year]'); if(!b) return; const x = b.parentNode.scrollLeft; yr = +b.dataset.year; draw(); box.querySelector('.fest-tabs').scrollLeft = x; });
+    }
+  }
+  if(!over) addHtml(wrap, `<div class="fest-src fest-tip">Going, or know something we\u2019re missing? <a href="mailto:corrections@rainorshows.com?subject=${encodeURIComponent('[ROS] Festival: ' + f.name)}">Tell us</a>.</div>`);
 }
 function timeKey(t){
   const m = /^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i.exec((t||'').trim());
@@ -13416,7 +13601,38 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .fest-bill{margin:14px 0 6px;max-width:620px}
 .fest-bill-head{font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin:0 0 8px}
 .fest-bill-acts{display:flex;flex-wrap:wrap;gap:6px}
-.fest-act{font-family:'Bitter',Georgia,serif;font-size:14px;background:rgba(243,234,215,.1);border-radius:999px;padding:5px 12px;line-height:1.3}
+.fest-act{font-family:'Bitter',Georgia,serif;font-size:14px;background:rgba(243,234,215,.1);border-radius:999px;padding:7px 13px;line-height:1.3;color:var(--cream);text-decoration:none}
+a.fest-act{border:1px solid rgba(243,234,215,.3)}
+a.fest-act:hover{background:rgba(243,234,215,.22)}
+.fest-hero.fest-slim{aspect-ratio:auto;min-height:150px}
+.fest-slim h2.fn-name{font-weight:400;font-size:32px;margin:0;color:#f3ead7}
+html:not(.ros-app) .fest-head .venue-name,html:not(.ros-app) .fest-head .venue-info,html:not(.ros-app) .fest-time,html:not(.ros-app) .fest-bill-head{color:var(--cream);opacity:1}
+.fest-set.fest-set-d{grid-template-columns:92px 1fr auto}
+.fest-count{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.fest-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.fest-btn{border:1px solid rgba(243,234,215,.55);border-radius:999px;padding:9px 18px;color:var(--cream);text-decoration:none;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.fest-btn.solid{background:var(--rust);border-color:var(--rust);color:#fff}
+.fest-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding-bottom:2px}
+.fest-tab{flex:0 0 auto;background:none;border:1px solid rgba(243,234,215,.45);color:var(--cream);border-radius:999px;padding:8px 15px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.04em;cursor:pointer}
+.fest-tab.on{background:var(--cream);color:var(--forest);border-color:var(--cream);font-weight:600}
+.fest-tabs-s .fest-tab{font-size:13px;padding:6px 12px}
+.fest-now{background:var(--rust);color:#fff;border-radius:4px;padding:1px 6px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.fest-artist small{font-family:'Oswald',sans-serif;font-weight:400;font-size:12px;opacity:.75;margin-left:6px;white-space:nowrap}
+.fest-artist .fest-artist{font:inherit}
+.fest-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin:0}
+.fest-facts div{background:rgba(243,234,215,.08);border-radius:9px;padding:12px 14px}
+.fest-facts dt{font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);opacity:.75;margin-bottom:3px}
+.fest-facts dd{margin:0;font-family:'Bitter',Georgia,serif;font-size:15px;line-height:1.45;color:var(--cream)}
+.fest-src{font-size:13px;color:var(--cream);opacity:.75;margin:10px 0 0;line-height:1.5}
+.fest-src a{color:inherit}
+.fest-tip{margin:28px 0 8px}
+.fest-bill-acts + .fest-src{margin-top:12px}
+.fest-sec + .dayhead{margin-top:24px}
+.bp-fests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.bp-fest{display:block;background:var(--cream);color:var(--ink);border-radius:9px;border-left:6px solid var(--rust);padding:11px 15px;text-decoration:none;font-size:14px;line-height:1.5}
+.bp-fest b{display:block;font-family:'Alfa Slab One',serif;font-weight:400;color:var(--forest);font-size:17px;line-height:1.25}
+.bp-fest span{display:block}
+.bp-none{margin:16px 0 0;font-family:'Bitter',Georgia,serif;font-size:15px;color:var(--cream)}
 .fest-past{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin-left:8px}
 .fest-lineup{display:flex;flex-direction:column;gap:1px;margin:0 0 14px}
 .fest-set{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;background:rgba(243,234,215,.06);border-radius:6px}
@@ -13425,7 +13641,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 a.fest-artist:hover{text-decoration:underline}
 .fest-venue{font-size:13px;color:var(--cream);opacity:.7;text-decoration:none;white-space:nowrap}
 .fest-venue:hover{opacity:1;text-decoration:underline}
-@media(max-width:520px){.fest-set{grid-template-columns:64px 1fr;} .fest-venue{grid-column:2}}
+@media(max-width:520px){.fest-set{grid-template-columns:64px 1fr;} .fest-set.fest-set-d{grid-template-columns:88px 1fr} .fest-venue{grid-column:2}}
 .pf-section-head .count{font-family:'Bitter',Georgia,serif;font-size:12px;opacity:.6;margin-left:6px}
 .pf-meta,.pf-counts{font-size:13px;opacity:.8;margin-top:3px}
 .pf-follow{border:1px solid var(--cream);background:none;color:var(--cream);border-radius:999px;padding:6px 14px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;flex:0 0 auto}
@@ -14641,7 +14857,16 @@ html.ros-app .dayhead .count{color:#6b5444}
 /* Dec 17 2026: festival pages in the app sit on cream, so their cream-on-green text vanished */
 html.ros-app .fest-blurb,html.ros-app .fest-artist,html.ros-app .fest-venue{color:#4a3526}
 html.ros-app .fest-bill-head,html.ros-app .fest-time{color:#6b5444;opacity:1}
-html.ros-app .fest-act{background:#e9dfc8;color:#4a3526}
+html.ros-app .fest-act{background:#e9dfc8;color:#4a3526;border-color:#cdbf9f}
+html.ros-app .fest-btn,html.ros-app .fest-tab{color:#4a3526;border-color:#a8967a}
+html.ros-app .fest-btn.solid{background:#a14a23;border-color:#a14a23;color:#fff}
+html.ros-app .fest-tab.on{background:#3d574a;border-color:#3d574a;color:#f3ead7}
+html.ros-app .fest-facts div{background:#efe6d2}
+html.ros-app .fest-facts dt,html.ros-app .fest-facts dd,html.ros-app .fest-src,html.ros-app .bp-none{color:#4a3526;opacity:1}
+html.ros-app .fest-sec .bp-sec,html.ros-app #results>.bp .bp-sec,html.ros-app .bp-fests{color:#4a3526}
+html.ros-app .bp-fest{background:#efe6d2}
+html.ros-app h3.bp-sec{color:#4a3526}
+html.ros-app .fest-sec .bp-seeall{color:#4a3526;border-color:#a8967a}
 html.ros-app .fest-set{background:#efe6d2}
 html.ros-app .fest-head .venue-dir{color:#b5532a}
 html.ros-app .fest-head .venue-name{color:#4a3526}
@@ -16757,6 +16982,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var hit = function(s){ var a = showActs(s); for(var i = 0; i < a.length; i++){ if(bandSlug(a[i]) === slug){ if(!name) name = a[i]; return true; } } return false; };
     var up = sortShows(state.shows.filter(function(s){ return (s.date || '') >= t && hit(s); }));
     var arch = []; try{ var a = await loadArchive(); arch = (a && a.shows) || []; }catch(_){}
+    var fests = []; try{ fests = ((await festIndex())[slug] || []).filter(function(x){ return x.up && !x.row; }); }catch(_){}
     if(parseRoute().type !== 'band' || parseRoute().slug !== slug) return;
     var seen = {};
     var past = arch.filter(function(s){ if(!(s.date && s.date < t && hit(s))) return false; var k = s._slug = s._slug || makeSlug(s); if(seen[k]) return false; seen[k] = 1; return true; }).sort(function(x, y){ return x.date < y.date ? 1 : -1; });
@@ -16773,6 +16999,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>'
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No Portland dates right now. Follow and we’ll tell you when they add one.</div>')
+      + festBandHtml(fests, name)
       // Past shows live on the website's band page (Dec 29 2026, Nick: the list "doesn't look good on the app").
       + (past.length && appWebUrl() ? '<a class="ap-web" href="' + e(appWebUrl('#/band/' + slug)) + '" target="_blank" rel="noopener">See ' + past.length + ' past show' + (past.length === 1 ? '' : 's') + ' on rainorshows.com <span aria-hidden="true">↗</span></a>' : '')
       + (ver ? '' : appClaimLink('band', slug));
