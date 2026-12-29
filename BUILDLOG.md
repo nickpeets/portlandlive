@@ -1536,3 +1536,5 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 - 2026-12-24: Map fix bc02c31c6 (Nick: "locations are off"): venue spots checked against addresses, all fine; the card was left on an offscreen venue after zooming. Now, after a pinch or drag, if the picked show is off screen the card jumps to the venue nearest the middle.
 
 - 2026-12-24: 396601e5e Starday Tavern neighborhood corrected to Foster-Powell (was Brentwood-Darlington).
+
+- 2026-12-29: 8ea99124 Google Play links (Nick: "Publish it"): Android has been public since Dec 24. The app popup now shows to Android visitors with "Get it on Google Play" (iPhone sees the App Store, desktop both), the Android menu entry is "Get the Android app" and replaces add-to-home-screen, and the footer links both apps.
