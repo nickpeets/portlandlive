@@ -514,14 +514,48 @@ def parse_hotelvegas(text, today):
     return _rows(items, today)
 
 
-# ---- Sagebrush (SpotHopper, like Portland's Tigardville Station).
+# ---- Sagebrush (SpotHopper). A band night is named by its date ("Saturday 1/16/2027") and the acts are in the text,
+# one a line ("8:15pm - Hayden Redwine"), so each act is its own row. Lessons, house holidays and "Doors" are skipped.
 _SAGE_API = "https://www.spothopperapp.com/api/spots/377618/events"
-_SAGE_SKIP = _re.compile(r"(?i)\b(lessons?|class(es)?|trivia|bingo|karaoke|happy hour|specials?|market|private|closed|open mic|watch party)\b")
+_SAGE_SKIP = _re.compile(r"(?i)\blessons?\b|\bdoors\b|\btba\b|\bopen floor\b|^(beginner|intermediate|advanced)$|trivia|bingo|karaoke|"
+                         r"happy hour|special|market|private|closed|\bday\b|mardi gras|new year|"
+                         r"^(sun|mon|tues|wednes|thurs|fri|satur)day\b.*\d")
+_SAGE_ACT = _re.compile(r"(?i)^(\d{1,2}(?::\d{2})?\s*[ap]m)\s*[-\u2013]\s*(?:\d{1,2}(?::\d{2})?\s*[ap]m\s*[-\u2013]\s*)?(.+)$")
 
 
 def parse_sagebrush(text, today):
-    pick = lambda e: "" if _SAGE_SKIP.search(e.get("name") or "") else _re.sub(r"\s+", " ", e.get("name") or "").strip()
-    return _sv()._spothopper_rows(text, today, "Sagebrush", "https://sagebrushaustin.com/events", pick, api=_SAGE_API)
+    import json as _json, datetime as _dt
+    try:
+        data = _json.loads(text)
+    except Exception:
+        return []
+    sv, items, url = _sv(), [], "https://sagebrushaustin.com/events"
+    pics = {im.get("id"): (im.get("urls") or {}).get("full") or "" for im in (data.get("linked") or {}).get("images") or []}
+    for e in data.get("events") or []:
+        try:
+            d = _dt.date.fromisoformat((e.get("event_date") or "")[:10])
+        except ValueError:
+            continue
+        name = sv._unhtml(e.get("name"))
+        m = _re.search(r"\b(\d{1,2})/(\d{1,2})\b", name)
+        if e.get("show_on_website") is False or (m and (int(m.group(1)), int(m.group(2))) != (d.month, d.day)):
+            continue   # a copied night still carrying another date's name: its acts are last week's
+        img = next((pics[i] for i in (e.get("links") or {}).get("images") or [] if pics.get(i)), "")
+        img = "https:" + img if img.startswith("//") else img
+        acts = []
+        for line in _re.split(r"(?i)<br\s*/?>|</p>|</div>|</li>|\n", e.get("rich_text") or e.get("text") or ""):
+            a = _SAGE_ACT.match(sv._unhtml(line))
+            if a:
+                act = _re.sub(r"\s*\([^)]*\)\s*$", "", a.group(2)).strip()
+                if act and not _SAGE_SKIP.search(act):
+                    acts.append((a.group(1), act))
+        if not acts and name and not _SAGE_SKIP.search(name):
+            t = _re.match(r"(\d{1,2}):(\d{2})", e.get("start_time") or "")
+            acts = [(_dt.time(int(t.group(1)), int(t.group(2))).strftime("%I:%M%p") if t else "", name)]
+        for tm, act in acts:   # "12:30am" on New Year's Eve is after midnight, so the next date
+            late = _re.match(r"(?i)(12|1|2)(:\d{2})?\s*am", tm)
+            items.append(("Sagebrush", d + _dt.timedelta(days=1) if late else d, _clock(tm), act, url, img, "", "", ""))
+    return _rows(items, today)
 
 
 # ---- Timely month calendars (Continental Club + its Gallery, C-Boy's), drawn by script, so read in the runner's
@@ -572,7 +606,7 @@ def parse_cboys(text, today):
 
 SOURCES = [
     {"name": "Hotel Vegas (DICE venue page)", "parser": parse_hotelvegas, "urls": ["https://dice.fm/venue/hotel-vegas-d89q"]},
-    {"name": "Sagebrush (SpotHopper)", "parser": parse_sagebrush, "urls": [_SAGE_API]},
+    {"name": "Sagebrush (SpotHopper)", "parser": parse_sagebrush, "urls": [_SAGE_API, _SAGE_API + "?page=2"]},
     {"name": "Broken Spoke (typed list)", "parser": parse_brokenspoke, "urls": ["https://www.brokenspokeaustintx.net/events-calendar"]},
     {"name": "Continental Club (Timely)", "parser": parse_continental, "browser": True,
      "urls": ["https://events.timely.fun/74avt53i/?venues=678194628&nofilters=1"]},
@@ -629,7 +663,4 @@ _HOME = [
 # Round 1 (_HOME, Dec 29 2026) is done: its copies are what the readers above were written on. Round 2 is the
 # rooms whose first page held no calendar.
 # Every reader is written, so nothing to capture; add ("name", "url"[, "browser"]) here to look at a new site.
-CAPTURE = [
-    ("sagebrush-api", "https://www.spothopperapp.com/api/spots/377618/events", "plain-only"),
-    ("sagebrush-events", "https://sagebrushaustin.com/events", "plain-only"),
-]
+CAPTURE = [("sagebrush-api2", _SAGE_API + "?page=2", "plain-only")]
