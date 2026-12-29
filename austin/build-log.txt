@@ -1,40 +1,51 @@
 Austin: build for 2026-12-29
+  Sahara Lounge (month grid): 38 shows
+  Cap City Comedy Club (SeatEngine): 245 shows
+  The Creek and the Cave (calendar): 172 shows
   Resound Presents (all rooms): 102 shows
-  note: Saxon Pub: Tribe page walk stopped (ConnectionError)
-  Saxon Pub (Tribe REST): 47 shows
+  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=1 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=1)
+  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2)
+  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=3 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=3)
+  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=4 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=4)
+  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=5 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=5)
+  Saxon Pub (Tribe REST): 0 shows
   Flamingo Cantina (Tribe REST): 12 shows
-  Elephant Room (Bandzoogle): 19 shows
-  Sam's Town Point (Bandzoogle): 18 shows
+  Elephant Room (Bandzoogle): 143 shows
+  Sam's Town Point (Bandzoogle): 236 shows
   Kingdom (RHP): 17 shows
   Come and Take It Live (RHP): 21 shows
   Parker Jazz Club (Turntable): 6 shows
   Chess Club (events): 5 shows
-  Little Longhorn Saloon (Google Calendar): 142 shows
+  Little Longhorn Saloon (Google Calendar): 128 shows
+  KEPT: Saxon Pub -- scraped 0 today; showing 47 from the last good scrape (0 day(s) ago)
   KEPT: United Heritage Hall -- scraped 2 (usually ~32); added back 32 (0 day(s) ago)
   note: Ticketmaster says 2027-10-03 but United Heritage Hall lists 2027-10-02 -- 'Roger Waters Presents LEGACY - A Pink Fl'; keeping the venue's date
   Ticketmaster: 1 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
-  Ticketmaster: 348 events -> 62 matched to venue rows, 273 added
-  Not shows: 7 row(s) dropped
-      - Little Longhorn Saloon: Free Two Step Dance Lessons with Hill Country Two Step
-      - Little Longhorn Saloon: Free Two Step Dance Lessons with Hill Country Two Step
-      - Little Longhorn Saloon: Free Two Step Dance Lessons with Hill Country Two Step
-      - Little Longhorn Saloon: Free Two Step Dance Lessons with Hill Country Two Step
-      - Little Longhorn Saloon: Free Two Step Dance Lessons with Hill Country Two Step
-      - Little Longhorn Saloon: Free Two Step Dance Lessons with Hill Country Two Step
-      - Little Longhorn Saloon: Free Two Step Dance Lessons with Hill Country Two Step
-  Show kinds: {'other': 10, 'comedy': 2}
-  Ticketmaster: 66 resale-only links replaced with the venue's own page
-  Same-act twins: 4 row(s) merged into the listing already there (one act, one room, one night)
-  Vivid: 0 catalog nights at our rooms -> 0 resale links
+  Ticketmaster: 348 events -> 86 matched to venue rows, 257 added
+  Not shows: 2 row(s) dropped
+      - Cap City Comedy Club: WRITER'S BLOC: A COMICS' HAPPY HOUR WORKSHOP
+      - Elephant Room: Labor Day
+  Show kinds: {'other': 16, 'comedy': 2}
+  Ticketmaster: 50 resale-only links replaced with the venue's own page
+  Same-act twins: 7 row(s) merged into the listing already there (one act, one room, one night)
+  Multi-show nights: 70 row(s) carry more than one show time (early + late)
+  dawn time: 'HOLD Bailey Savage Film Shoot 1500, to 8p' @ Sahara Lounge 2027-01-17 8:00 AM -> 8:00 PM
+  WARN: Vivid: FTP fetch failed: TimeoutError: timed out
   band edits: 5
-  Act keys: 649 rows with acts, 351 first seen today (351 upcoming)
+  Act keys: 1285 rows with acts, 646 first seen today (646 upcoming)
   Picks: 8 candidates, 5 with a Deezer match; top buzz: Gary Clark Jr. w/ Support TB (105,409); Gary Clark Jr. (SOLO SET) w/ (105,409); Bob Schneider w/ Nicky Diamo (1,098); Jackie Venson's 5th Annual J (147); Benny Turner Album Release & (59)
-  Pages: 683 show pages, 57 venue pages; hubs tonight 12, week 81, weekend 32 (/austin)
-Wrote 683 Austin shows across 43 venues ({'ticketmaster': 273, 'venue feed': 410}); 57 rooms in venues.json
-     135  Little Longhorn Saloon
+  SEO page skipped (name too long): show/2026-12-31-sahara-lounge-le-freak-c-est-chic-2027-nye-boogie-with-austin-bo...
+  Pages: 1380 show pages, 57 venue pages; hubs tonight 13, week 107, weekend 48 (/austin)
+Wrote 1380 Austin shows across 45 venues ({'ticketmaster': 257, 'venue feed': 1123}); 57 rooms in venues.json
+     236  Sam's Town Point
+     172  The Creek and the Cave
+     169  Cap City Comedy Club
+     142  Elephant Room
+     128  Little Longhorn Saloon
       58  Antone's Nightclub
       47  Saxon Pub
       45  ACL Live at the Moody Theater
+      38  Sahara Lounge
       34  Mohawk
       33  United Heritage Hall
       25  29th Street Ballroom
@@ -43,11 +54,8 @@ Wrote 683 Austin shows across 43 venues ({'ticketmaster': 273, 'venue feed': 410
       23  Scoot Inn
       22  Radio/East
       21  3TEN ACL Live
-      19  Elephant Room
       19  Stubb's
-      18  Sam's Town Point
       17  Kingdom
-      16  Cap City Comedy Club
       15  Moody Amphitheater
       13  Moonline
       12  Flamingo Cantina
@@ -69,5 +77,3 @@ Wrote 683 Austin shows across 43 venues ({'ticketmaster': 273, 'venue feed': 410
        1  The 13th Floor
        1  Round Rock Amp
        1  Hotel Vegas
-       1  LifeFamily Austin
-       1  Swan Dive

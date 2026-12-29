@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T21:17:55+00:00",
+  "at": "2026-12-29T21:25:25+00:00",
   "center": "30.2672,-97.7431",
   "radius": {
     "15": {
@@ -136,123 +136,82 @@
   },
   "aeg_ids": [],
   "captures": {
-    "continental-cal": {
-      "url": "https://continentalclub.com/api/open/GetItemsByMonth?month=01-2027&collectionId=56d85e37c2ea51353ba31d34",
-      "bytes": 2,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "continental-main": {
-      "url": "https://continentalclub.com/austin?format=main-content",
-      "bytes": 1991,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "cboys-main": {
-      "url": "https://www.cboys.com/calendar?format=main-content",
-      "bytes": 1962,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "whitehorse-events": {
-      "url": "https://www.thewhitehorseaustin.com/events",
-      "bytes": 848932,
+    "continental-timely": {
+      "url": "https://events.timely.fun/74avt53i/?venues=678194628&nofilters=1",
+      "bytes": 312762,
       "via": "plain",
       "hints": [
-        "static.wixstatic"
+        "eventim"
       ],
       "aeg_ids": []
     },
-    "brokenspoke-events": {
-      "url": "https://www.brokenspokeaustintx.net/events",
-      "error": "TLSHTTPError: HTTP 404 from https://www.brokenspokeaustintx.net/events"
-    },
-    "sahara-shows": {
-      "url": "https://www.saharalounge.com/shows/",
-      "bytes": 37933,
-      "via": "tls",
-      "hints": [],
+    "cboys-timely": {
+      "url": "https://events.timely.fun/r5bk3h1a/",
+      "bytes": 312630,
+      "via": "plain",
+      "hints": [
+        "eventim"
+      ],
       "aeg_ids": []
     },
-    "radiosouth": {
-      "url": "https://radio-coffee-beer.webflow.io/radio-south",
-      "bytes": 51849,
+    "prekindle-loader": {
+      "url": "https://www.prekindle.com/js/pk-cal-loader.js",
+      "bytes": 2060,
       "via": "plain",
       "hints": [
         "prekindle"
       ],
       "aeg_ids": []
     },
-    "farout-events": {
-      "url": "https://www.thefaroutaustin.com/events.html",
-      "bytes": 5230,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "longhorn-ics": {
-      "url": "https://calendar.google.com/calendar/ical/littlelonghorncalendar%40gmail.com/public/basic.ics",
-      "bytes": 2151140,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "mohawk-events": {
-      "url": "https://mohawkaustin.com/events/",
-      "bytes": 39924,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "flamingo-tribe": {
-      "url": "https://flamingocantina.com/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 136000,
+    "prekindle-radio": {
+      "url": "https://www.prekindle.com/api/events/organizer/-2852852648538121270",
+      "bytes": 190923,
       "via": "plain",
       "hints": [
+        "dice.fm",
+        "etix.com",
         "eventbrite.com",
-        "tribe-events"
+        "eventim",
+        "prekindle"
       ],
       "aeg_ids": []
     },
-    "creekcave-cal": {
-      "url": "https://creekandcave.com/calendar",
-      "bytes": 708860,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "capcity-events": {
-      "url": "https://www.capcitycomedy.com/events",
-      "bytes": 999746,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "holeinthewall-2": {
-      "url": "https://holeinthewallaustin.com/",
-      "error": "ChallengeError: challenge status 403 from https://holeinthewallaustin.com/"
-    },
-    "hotelvegas-2": {
-      "url": "https://texashotelvegas.com/",
-      "error": "ChallengeError: challenge status 403 from https://texashotelvegas.com/"
-    },
-    "elephant-p2": {
-      "url": "https://www.elephantroom.com/calendar/features/load/calendar_feature_1147558.turbo_stream?calendar_page=2",
-      "bytes": 250805,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "parker-cal": {
-      "url": "https://parker-jazz.turntabletickets.com/calendar",
-      "bytes": 7595,
+    "whitehorse-home": {
+      "url": "https://www.thewhitehorseaustin.com/",
+      "bytes": 571502,
       "via": "plain",
       "hints": [
-        "turntabletickets"
+        "static.wixstatic"
       ],
+      "aeg_ids": []
+    },
+    "whitehorse-calendar": {
+      "url": "https://www.thewhitehorseaustin.com/calendar",
+      "bytes": 556033,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "brokenspoke-calendar": {
+      "url": "https://www.brokenspokeaustintx.net/events-calendar",
+      "bytes": 829815,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "sagebrush-events": {
+      "url": "https://www.sagebrushtexas.com/events/",
+      "error": "ChallengeError: challenge status 202 from https://www.sagebrushtexas.com/events/"
+    },
+    "sahara-month": {
+      "url": "https://www.brownbearsw.com/cal/sahara?Date=2027-01-01",
+      "bytes": 40213,
+      "via": "plain",
+      "hints": [],
       "aeg_ids": []
     }
   }
