@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T21:25:25+00:00",
+  "at": "2026-12-29T21:33:33+00:00",
   "center": "30.2672,-97.7431",
   "radius": {
     "15": {
@@ -138,8 +138,17 @@
   "captures": {
     "continental-timely": {
       "url": "https://events.timely.fun/74avt53i/?venues=678194628&nofilters=1",
-      "bytes": 312762,
-      "via": "plain",
+      "bytes": 593105,
+      "via": "browser",
+      "hints": [
+        "eventim"
+      ],
+      "aeg_ids": []
+    },
+    "gallery-timely": {
+      "url": "https://events.timely.fun/74avt53i/?nofilters=1",
+      "bytes": 641745,
+      "via": "browser",
       "hints": [
         "eventim"
       ],
@@ -147,71 +156,11 @@
     },
     "cboys-timely": {
       "url": "https://events.timely.fun/r5bk3h1a/",
-      "bytes": 312630,
-      "via": "plain",
+      "bytes": 614264,
+      "via": "browser",
       "hints": [
         "eventim"
       ],
-      "aeg_ids": []
-    },
-    "prekindle-loader": {
-      "url": "https://www.prekindle.com/js/pk-cal-loader.js",
-      "bytes": 2060,
-      "via": "plain",
-      "hints": [
-        "prekindle"
-      ],
-      "aeg_ids": []
-    },
-    "prekindle-radio": {
-      "url": "https://www.prekindle.com/api/events/organizer/-2852852648538121270",
-      "bytes": 190923,
-      "via": "plain",
-      "hints": [
-        "dice.fm",
-        "etix.com",
-        "eventbrite.com",
-        "eventim",
-        "prekindle"
-      ],
-      "aeg_ids": []
-    },
-    "whitehorse-home": {
-      "url": "https://www.thewhitehorseaustin.com/",
-      "bytes": 571502,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "whitehorse-calendar": {
-      "url": "https://www.thewhitehorseaustin.com/calendar",
-      "bytes": 556033,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "brokenspoke-calendar": {
-      "url": "https://www.brokenspokeaustintx.net/events-calendar",
-      "bytes": 829815,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "sagebrush-events": {
-      "url": "https://www.sagebrushtexas.com/events/",
-      "error": "ChallengeError: challenge status 202 from https://www.sagebrushtexas.com/events/"
-    },
-    "sahara-month": {
-      "url": "https://www.brownbearsw.com/cal/sahara?Date=2027-01-01",
-      "bytes": 40213,
-      "via": "plain",
-      "hints": [],
       "aeg_ids": []
     }
   }

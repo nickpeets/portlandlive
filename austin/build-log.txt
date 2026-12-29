@@ -1,14 +1,10 @@
 Austin: build for 2026-12-29
-  Sahara Lounge (month grid): 38 shows
+  Radio Coffee / Radio/East / Rosewood (Prekindle): 103 shows
+  Sahara Lounge (month grid): 35 shows
   Cap City Comedy Club (SeatEngine): 245 shows
   The Creek and the Cave (calendar): 172 shows
   Resound Presents (all rooms): 102 shows
-  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=1 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=1)
-  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2)
-  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=3 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=3)
-  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=4 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=4)
-  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=5 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=5)
-  Saxon Pub (Tribe REST): 0 shows
+  Saxon Pub (Tribe REST): 97 shows
   Flamingo Cantina (Tribe REST): 12 shows
   Elephant Room (Bandzoogle): 143 shows
   Sam's Town Point (Bandzoogle): 236 shows
@@ -17,42 +13,42 @@ Austin: build for 2026-12-29
   Parker Jazz Club (Turntable): 6 shows
   Chess Club (events): 5 shows
   Little Longhorn Saloon (Google Calendar): 128 shows
-  KEPT: Saxon Pub -- scraped 0 today; showing 47 from the last good scrape (0 day(s) ago)
   KEPT: United Heritage Hall -- scraped 2 (usually ~32); added back 32 (0 day(s) ago)
   note: Ticketmaster says 2027-10-03 but United Heritage Hall lists 2027-10-02 -- 'Roger Waters Presents LEGACY - A Pink Fl'; keeping the venue's date
   Ticketmaster: 1 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
-  Ticketmaster: 348 events -> 86 matched to venue rows, 257 added
+  Ticketmaster: 348 events -> 87 matched to venue rows, 256 added
   Not shows: 2 row(s) dropped
       - Cap City Comedy Club: WRITER'S BLOC: A COMICS' HAPPY HOUR WORKSHOP
       - Elephant Room: Labor Day
-  Show kinds: {'other': 16, 'comedy': 2}
-  Ticketmaster: 50 resale-only links replaced with the venue's own page
-  Same-act twins: 7 row(s) merged into the listing already there (one act, one room, one night)
+  Show kinds: {'other': 20, 'comedy': 2}
+  Ticketmaster: 49 resale-only links replaced with the venue's own page
+  Same-act twins: 10 row(s) merged into the listing already there (one act, one room, one night)
   Multi-show nights: 70 row(s) carry more than one show time (early + late)
-  dawn time: 'HOLD Bailey Savage Film Shoot 1500, to 8p' @ Sahara Lounge 2027-01-17 8:00 AM -> 8:00 PM
-  WARN: Vivid: FTP fetch failed: TimeoutError: timed out
+  dawn time: 'to 8p' @ Sahara Lounge 2027-01-17 8:00 AM -> 8:00 PM
+  Vivid: 0 catalog nights at our rooms -> 0 resale links
   band edits: 5
-  Act keys: 1285 rows with acts, 646 first seen today (646 upcoming)
+  Act keys: 1413 rows with acts, 133 first seen today (133 upcoming)
   Picks: 8 candidates, 5 with a Deezer match; top buzz: Gary Clark Jr. w/ Support TB (105,409); Gary Clark Jr. (SOLO SET) w/ (105,409); Bob Schneider w/ Nicky Diamo (1,098); Jackie Venson's 5th Annual J (147); Benny Turner Album Release & (59)
   SEO page skipped (name too long): show/2026-12-31-sahara-lounge-le-freak-c-est-chic-2027-nye-boogie-with-austin-bo...
-  Pages: 1380 show pages, 57 venue pages; hubs tonight 13, week 107, weekend 48 (/austin)
-Wrote 1380 Austin shows across 45 venues ({'ticketmaster': 257, 'venue feed': 1123}); 57 rooms in venues.json
+  Pages: 1516 show pages, 58 venue pages; hubs tonight 13, week 111, weekend 50 (/austin)
+Wrote 1516 Austin shows across 47 venues ({'ticketmaster': 256, 'venue feed': 1260}); 58 rooms in venues.json
      236  Sam's Town Point
      172  The Creek and the Cave
      169  Cap City Comedy Club
      142  Elephant Room
      128  Little Longhorn Saloon
+      97  Saxon Pub
+      59  Radio Coffee & Beer
       58  Antone's Nightclub
-      47  Saxon Pub
+      46  Radio/East
       45  ACL Live at the Moody Theater
-      38  Sahara Lounge
+      35  Sahara Lounge
       34  Mohawk
       33  United Heritage Hall
       25  29th Street Ballroom
       24  Moody Center
       23  Come and Take It Live
       23  Scoot Inn
-      22  Radio/East
       21  3TEN ACL Live
       19  Stubb's
       17  Kingdom
@@ -60,6 +56,7 @@ Wrote 1380 Austin shows across 45 venues ({'ticketmaster': 257, 'venue feed': 11
       13  Moonline
       12  Flamingo Cantina
        6  Parker Jazz Club
+       6  Radio Rosewood
        5  Chess Club
        5  The Concourse Project
        5  Buck's Backyard
@@ -75,5 +72,3 @@ Wrote 1380 Austin shows across 45 venues ({'ticketmaster': 257, 'venue feed': 11
        2  Germania Insurance Amphitheater
        1  Stateside Theatre
        1  The 13th Floor
-       1  Round Rock Amp
-       1  Hotel Vegas
