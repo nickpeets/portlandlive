@@ -2554,7 +2554,8 @@ def festival_summaries(shows):
         out.append({k: f.get(k, "") for k in ("slug", "name", "edition", "start", "end", "neighborhood", "url", "imageUrl", "blurb", "free")}
                    | {"sets": len(lineup) or len(f.get("schedule") or []), "venues": len({l.get("venue") for l in lineup if l.get("venue")}),
                       "upcoming": sum(1 for r in shows if r.get("festival") == f["slug"]),
-                      "acts": len(f.get("bill") or [])})
+                      "acts": len(f.get("bill") or [])}
+                   | ({"faces": list(f["photos"].values())[:4]} if f.get("photos") and not f.get("imageUrl") else {}))
     return out
 
 

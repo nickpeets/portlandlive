@@ -3820,6 +3820,7 @@ function festCard(f, past){
   c.href = '#/festival/' + encodeURIComponent(f.slug);
   const where = [f.neighborhood, f.venues ? `${f.venues} room${f.venues===1?'':'s'}` : '', f.sets ? `${f.sets} sets` : ''].filter(Boolean).join(' \u00b7 ');
   c.innerHTML = (f.imageUrl ? `<div class="fest-media"><img src="${esc(f.imageUrl)}" alt="" loading="lazy"></div>`
+      : (f.faces || []).length > 3 ? `<div class="fest-media fest-photo"><div class="fh-faces four">${f.faces.slice(0, 4).map(u => `<span>${festImg(u)}</span>`).join('')}</div></div>`
       : `<div class="fest-media fest-noimg"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#8fb4e0"/></svg><span class="fn-name">${esc(f.name)}</span>${(f.sets || f.acts) ? '' : '<span class="fn-tba">Lineup coming soon</span>'}</div>`)
     + `<div class="fest-body">`
     +   `<div class="fest-when">${esc(festDates(f))}${f.free ? ' <span class="chip chip-age">Free</span>' : ''}</div>`
@@ -3892,6 +3893,10 @@ function festActParts(text, venue){
 const FEST_NOT_ACT = /contest winners/i;
 function festActLink(n, cls, text){
   return `<a class="${cls}" href="#/band/${encodeURIComponent(festKey(festActTarget(n)))}">${esc(text || n)}</a>`;
+}
+// The same link around ready-made HTML (a photo tile, a timetable block).
+function festActWrap(n, attrs, html){
+  return `<a ${attrs} href="#/band/${encodeURIComponent(festKey(festActTarget(n)))}">${html}</a>`;
 }
 // A lineup row can name more than one act ("Bobby Rush w/ Norman Sylvester"): link each.
 function festRowActs(text, venue){
@@ -4371,6 +4376,25 @@ async function bandAdminPanel(wrap, slug, name, all){
 }
 // ===== END BAND PAGES =====
 
+// Festival listings (Dec 29 2026, Nick: "still kinda bleh, especially in the actual listings"): photo cards, a
+// stage-by-stage timetable on wide screens, and past lineups set like a poster.
+// Pictures, best first: the festival's own photo of the act (`photos` in festivals.json), the act's press photo, a
+// poster where they are the only act. No picture: the act's name on a color.
+const FEST_COLORS = ['#8f3f1f', '#2f4a5c', '#3d574a', '#5c2a3a', '#4a3526', '#7a5a1e'];
+function festColor(n){ let h = 0; for(const c of String(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return FEST_COLORS[h % FEST_COLORS.length]; }
+function festPics(f){
+  const own = {}, press = {}, solo = {};
+  Object.keys(f.photos || {}).forEach(n => { own[festKey(festActTarget(n))] = f.photos[n]; });
+  state.shows.forEach(s => {
+    (s.actsV || []).forEach(a => { if(a.img && a.n) press[festKey(a.n)] = press[festKey(a.n)] || a.img; });
+    if(!s.imageUrl) return;
+    const a = showActs(s); if(a.length === 1) solo[festKey(a[0])] = solo[festKey(a[0])] || s.imageUrl;
+  });
+  return n => { const k = festKey(festActTarget(n)); return own[k] || press[k] || solo[k] || ''; };
+}
+function festImg(u){ return u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''; }
+function festInitials(n){ const w = String(n || '').replace(/^the\s+/i, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
+
 async function renderFestivalRoute(slug){
   try{ if(typeof trackView === 'function') trackView('/' + appHash()); }catch(_){}
   const wrap = $('#results');
@@ -4399,9 +4423,13 @@ async function renderFestivalRoute(slug){
   const w = f.where || {};
   const ext = (u, t, c) => `<a class="fest-btn${c ? ' ' + c : ''}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
   const head = document.createElement('div'); head.className = 'fest-head';
-  head.innerHTML = (f.imageUrl ? `<div class="fest-hero"><img src="${esc(f.imageUrl)}" alt="${esc(f.name)} poster"></div>`
+  const faces = Object.values(f.photos || {}).slice(0, 5);
+  const over_ = `<div class="fh-over"><h2 class="fn-name">${esc(f.name)}</h2>${announced ? '' : `<span class="fn-tba">${(f.start || '').slice(0, 4)} lineup coming soon</span>`}</div>`;
+  const photoHero = f.photoCredit || (!f.imageUrl && faces.length > 2);
+  head.innerHTML = (photoHero ? `<div class="fest-hero fest-photo">${f.imageUrl ? `<img src="${esc(f.imageUrl)}" alt="">` : `<div class="fh-faces">${faces.map(u => `<span>${festImg(u)}</span>`).join('')}</div>`}${over_}</div>${f.photoCredit ? `<div class="fest-credit">${esc(f.photoCredit)}</div>` : ''}`
+      : f.imageUrl ? `<div class="fest-hero"><img src="${esc(f.imageUrl)}" alt="${esc(f.name)} poster"></div>`
       : `<div class="fest-hero fest-media fest-noimg fest-slim"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#8fb4e0"/></svg><h2 class="fn-name">${esc(f.name)}</h2>${f.edition ? `<span class="fn-tba">${esc(f.edition)}</span>` : ''}${announced ? '' : `<span class="fn-tba">${(f.start || '').slice(0, 4)} lineup coming soon</span>`}</div>`)
-    + (f.imageUrl ? `<h2 class="venue-name">${esc(f.name)}${f.edition ? ` <span class="fest-ed">${esc(f.edition)}</span>` : ''}</h2>` : '')
+    + (f.imageUrl && !photoHero ? `<h2 class="venue-name">${esc(f.name)}${f.edition ? ` <span class="fest-ed">${esc(f.edition)}</span>` : ''}</h2>` : '')
     + `<div class="venue-info">${esc(festDates(f))}, ${esc((f.start || '').slice(0, 4))}${f.neighborhood ? ' \u00b7 ' + esc(f.neighborhood) : ''}${f.free ? ' <span class="chip chip-age">Free</span>' : ''} <span class="fest-count">${count}</span></div>`
     + (f.blurb ? `<p class="fest-blurb">${esc(f.blurb)}</p>` : '')
     + `<div class="fest-btns">${f.tickets && !over ? ext(f.tickets, 'Tickets', 'solid') : ''}${w.address ? ext(mapsHref(w.address, w.name), 'Directions') : ''}${f.url ? ext(f.url, 'Festival site') : ''}</div>`;
@@ -4422,27 +4450,71 @@ async function renderFestivalRoute(slug){
         || festRows.find(s => s.date === l.date && s.venue === l.venue && _normTitle(s.title).includes(a.split(' ').slice(0,2).join(' ')));
   };
   const key = l => l.date + timeKey(l.time);
-  const rowHtml = l => {
-    if(l.stage) return `<div class="fest-set"><span class="fest-time">${esc(l.time || '')}</span>${l.event ? `<span class="fest-artist">${esc(l.artist)}</span>` : festActLink(l.artist, 'fest-artist')}<span class="fest-venue">${esc(l.stage)}</span></div>`;
-    const live = l.date >= today ? rowFor(l) : null;
+  const pic = festPics(f);
+  const stages = [...new Set(sched.map(l => l.stage))];
+  const hue = l => l.stage ? ` fs-${stages.indexOf(l.stage) % 4}` : '';
+  // Few pictures on file (a hundred local sets, say): the color block carries the set time instead.
+  const rowPic = l => { const r = l.stage ? null : rowFor(l); return (r && r.imageUrl) || (l.event ? '' : pic(l.artist)); };
+  const allSets = sched.concat(lineup), clock = allSets.filter(rowPic).length < allSets.length / 3;
+  const card = (l, name, where, img, extra) => `<div class="fest-set${hue(l)}${extra || ''}"><span class="fest-th" style="background:${festColor(l.artist)}">${clock ? `<i class="fest-clock">${esc(l.time || '')}</i>` : `<i>${esc(festInitials(l.artist))}</i>${festImg(img)}`}</span>`
+    + `<div class="fest-main">${name}<div class="fest-meta">${clock ? '' : `<span class="fest-time">${esc(l.time || '')}</span>`}${where}</div></div></div>`;
+  const rowHtml = (l, now) => {
+    if(l.stage) return card(l, l.event ? `<span class="fest-artist">${esc(l.artist)}</span>` : festActLink(l.artist, 'fest-artist'), `<span class="fest-venue">${esc(l.stage)}</span>${now ? '<b class="fest-now">On now</b>' : ''}`, rowPic(l), now ? ' on' : '');
+    const row = rowFor(l), live = l.date >= today ? row : null;
     const name = live && live._slug ? `<a class="fest-artist" href="#/show/${encodeURIComponent(live._slug)}">${esc(l.artist)}</a>` : festRowActs(l.artist, l.venue);
-    return `<div class="fest-set"><span class="fest-time">${esc(l.time || '')}</span>${name}<a class="fest-venue" href="#/venue/${encodeURIComponent(venueSlug(l.venue))}">${esc(l.venue)}</a></div>`;
+    return card(l, name, `<a class="fest-venue" href="#/venue/${encodeURIComponent(venueSlug(l.venue))}">${esc(l.venue)}</a>`, rowPic(l));
   };
+  const billActs = bill.length ? bill : [...new Set(sched.filter(l => !l.event).map(l => l.artist))];
+  const drawBill = () => {
+    if(!billActs.length) return;
+    const sec = section('On the bill', `${billActs.length} acts`);
+    const faced = billActs.filter(a => pic(a)).length >= billActs.length / 2;
+    const tile = a => {
+      const at = `class="fest-tile" style="background-color:${festColor(a)}"`, h = `${festImg(pic(a))}<b>${esc(a)}</b>`;
+      return FEST_NOT_ACT.test(a) ? `<span ${at}>${h}</span>` : festActWrap(a, at, h);
+    };
+    const first = billActs.length > 14 ? 10 : billActs.length, rest = billActs.slice(first);
+    addHtml(sec, `<div class="fest-tiles${faced ? '' : ' plain'}">${billActs.slice(0, first).map(tile).join('')}</div>`);
+    if(rest.length){
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'bp-seeall'; more.textContent = `See all ${billActs.length} acts`;
+      more.addEventListener('click', () => { sec.querySelector('.fest-tiles').insertAdjacentHTML('beforeend', rest.map(tile).join('')); more.remove(); });
+      sec.appendChild(more);
+    }
+  };
+  // Before the festival the bill comes first; once it starts, the timetable does.
+  if(left > 0) drawBill();
   if(sched.length){
     // One day at a time, one stage at a time if you like. Opens on today during the festival.
     const sec = section('Who\u2019s on when', `${sched.length} sets`);
-    const dates = [...new Set(sched.map(l => l.date))].sort(), stages = [...new Set(sched.map(l => l.stage))];
+    const dates = [...new Set(sched.map(l => l.date))].sort();
     let day = dates.includes(today) ? today : dates[0], stage = '';
     const box = document.createElement('div'); sec.appendChild(box);
     const tab = (k, v, on, t) => `<button type="button" class="fest-tab${on ? ' on' : ''}" aria-pressed="${on}" data-${k}="${esc(v)}">${esc(t)}</button>`;
     const mins = t => { const [h, m] = timeKey(t).split(':').map(Number); return h * 60 + m; };
+    // Wide screens: every stage side by side, each set drawn at its real length (one grid row is five minutes).
+    const timetable = (sets, on) => {
+      const end = l => { const a = mins(l.time), b = mins(l.end); return b > a ? b : a + 60; };
+      const from = Math.floor(Math.min(...sets.map(l => mins(l.time))) / 60) * 60, to = Math.max(...sets.map(end));
+      const cols = stages.filter(x => sets.some(l => l.stage === x)), r = m => Math.round((m - from) / 5) + 2;
+      let hours = '';
+      for(let m = from; m < to; m += 60) hours += `<span class="tt-h" style="grid-row:${r(m)}/span 12">${(Math.floor(m / 60) + 11) % 12 + 1} ${m >= 720 ? 'PM' : 'AM'}</span>`;
+      return `<div class="fest-tt" style="grid-template-columns:52px repeat(${cols.length},minmax(0,1fr))">`
+        + cols.map((x, i) => `<b class="tt-stage fs-${stages.indexOf(x) % 4}" style="grid-column:${i + 2}">${esc(x)}</b>`).join('') + hours
+        + sets.slice().sort((a, b) => key(a).localeCompare(key(b))).map(l => {
+            const inner = `${l.event ? '' : festImg(pic(l.artist))}<b>${esc(l.artist)}</b><small>${esc(l.time.replace(/ [AP]M$/, ''))}\u2013${esc(l.end)}${on(l) ? ' <i class="fest-now">On now</i>' : ''}</small>`;
+            const at = `background-color:${festColor(l.artist)};grid-column:${cols.indexOf(l.stage) + 2};grid-row:${r(mins(l.time))}/${r(end(l))}`;
+            const cls = `tt-set${hue(l)}${on(l) ? ' on' : ''}`;
+            return l.event ? `<span class="${cls}" style="${at}">${inner}</span>` : festActWrap(l.artist, `class="${cls}" style="${at}"`, inner);
+          }).join('') + `</div>`;
+    };
     const draw = () => {
       const nm = pacificNowMin();
       const list = sched.filter(l => l.date === day && (!stage || l.stage === stage)).sort((a, b) => key(a).localeCompare(key(b)));
       const on = l => day === today && nm >= mins(l.time) && nm < mins(l.end);
       box.innerHTML = `<div class="fest-tabs">${dates.map(d => tab('day', d, d === day, fmtShort(d))).join('')}</div>`
         + `<div class="fest-tabs fest-tabs-s">${tab('stage', '', !stage, 'All stages')}${stages.map(x => tab('stage', x, x === stage, x)).join('')}</div>`
-        + `<div class="fest-lineup">${list.map(l => rowHtml(l).replace('<span class="fest-venue">', on(l) ? '<span class="fest-venue"><b class="fest-now">On now</b> ' : '<span class="fest-venue">')).join('') || '<div class="fest-src">Nothing on this stage that day.</div>'}</div>`;
+        + `<div class="fest-lineup">${list.map(l => rowHtml(l, on(l))).join('') || '<div class="fest-src">Nothing on this stage that day.</div>'}</div>`
+        + timetable(sched.filter(l => l.date === day), on);
     };
     draw();
     box.addEventListener('click', e => {
@@ -4452,11 +4524,7 @@ async function renderFestivalRoute(slug){
     });
     if(f.scheduleUrl) addHtml(sec, `<div class="fest-src">Times from the <a href="${esc(f.scheduleUrl)}" target="_blank" rel="noopener">festival\u2019s schedule</a>${f.checked ? `, checked ${esc(bpShortDate(f.checked))}` : ''}. They can change.</div>`);
   }
-  const billActs = bill.length ? bill : [...new Set(sched.filter(l => !l.event).map(l => l.artist))];
-  if(billActs.length){
-    const sec = section('On the bill', `${billActs.length} acts`);
-    addHtml(sec, `<div class="fest-bill-acts">` + billActs.map(a => FEST_NOT_ACT.test(a) ? `<span class="fest-act">${esc(a)}</span>` : festActLink(a, 'fest-act')).join('') + `</div>`);
-  }
+  if(left <= 0) drawBill();
   // Lineup by day.
   const byDay = {}; lineup.slice().sort((a, b) => key(a).localeCompare(key(b))).forEach(l => { (byDay[l.date] = byDay[l.date] || []).push(l); });
   Object.keys(byDay).sort().forEach(date => {
@@ -4464,7 +4532,7 @@ async function renderFestivalRoute(slug){
     h.innerHTML = `${esc(fmtDay(date))} <span class="count">${byDay[date].length}</span>${date < today ? ' <span class="fest-past">past</span>' : ''}`;
     wrap.appendChild(h);
     const ul = document.createElement('div'); ul.className = 'fest-lineup';
-    ul.innerHTML = byDay[date].map(rowHtml).join('');
+    ul.innerHTML = byDay[date].map(l => rowHtml(l)).join('');
     wrap.appendChild(ul);
   });
 
@@ -4481,12 +4549,19 @@ async function renderFestivalRoute(slug){
     });
     if(hits.length){
       const sec = section(fromPast ? `${f.name} acts playing ${CITIES[currentCity()].name} soon` : `See them in ${CITIES[currentCity()].name}`, `${hits.length}`);
-      const line = ([s, n, y]) => { const sl = s._slug || (s._slug = makeSlug(s)); return `<div class="fest-set fest-set-d"><span class="fest-time">${esc(fmtShort(s.date))}</span><a class="fest-artist" href="#/show/${encodeURIComponent(sl)}">${esc(n)}${fromPast ? ` <small>on the ${y} bill</small>` : ''}</a><a class="fest-venue" href="#/venue/${encodeURIComponent(venueSlug(s.venue))}">${esc(s.venue)}</a></div>`; };
-      const first = hits.slice(0, 8), rest = hits.slice(8);
-      addHtml(sec, `<div class="fest-lineup">${first.map(line).join('')}</div>`);
-      if(rest.length){
+      const cards = list => {
+        const el = listOf(list.map(h => h[0]), true);
+        list.forEach(([s, n, y], i) => {
+          const sub = el.children[i] && el.children[i].querySelector('.s-sub'); if(!sub) return;
+          const t = [_normTitle(s.title).includes(_normTitle(n)) ? '' : n, fromPast ? `${f.name} ${y}` : ''].filter(Boolean).join(' \u00b7 ');
+          if(t) sub.insertAdjacentHTML('beforeend', `<span class="s-age fest-was">${esc(t)}</span>`);
+        });
+        return el;
+      };
+      sec.appendChild(cards(hits.slice(0, 6)));
+      if(hits.length > 6){
         const more = document.createElement('button'); more.type = 'button'; more.className = 'bp-seeall'; more.textContent = `See all ${hits.length}`;
-        more.addEventListener('click', () => { sec.querySelector('.fest-lineup').insertAdjacentHTML('beforeend', rest.map(line).join('')); more.remove(); });
+        more.addEventListener('click', () => { more.replaceWith(cards(hits.slice(6))); });
         sec.appendChild(more);
       }
     }
@@ -4510,8 +4585,8 @@ async function renderFestivalRoute(slug){
       const draw = () => {
         const e = editions.find(x => x.year === yr);
         box.innerHTML = `<div class="fest-tabs">${editions.map(x => `<button type="button" class="fest-tab${x.year === yr ? ' on' : ''}" aria-pressed="${x.year === yr}" data-year="${x.year}">${x.year}</button>`).join('')}</div>`
-          + `<div class="fest-bill-head">${e.dates ? esc(e.dates) + ' \u00b7 ' : ''}${e.acts.length} acts</div>`
-          + `<div class="fest-bill-acts">${e.acts.map(a => festActLink(a, 'fest-act')).join('')}</div>`
+          + `<div class="fest-poster${past.ranked ? '' : ' flat'}"><div class="fp-top">${esc(past.name)} <b>${e.year}</b></div><div class="fp-sub">${e.dates ? esc(e.dates) + ' \u00b7 ' : ''}${e.acts.length} acts</div>`
+          + (past.ranked ? [e.acts.slice(0, 4), e.acts.slice(4, 16), e.acts.slice(16)] : [e.acts]).map((g, i) => `<p class="fp-${past.ranked ? i : 'a'}">${g.map(a => `<span>${festActLink(a, 'fest-act')}</span>`).join(' ')}</p>`).join('') + `</div>`
           + `<div class="fest-src">As announced, from <a href="${esc(e.source)}" target="_blank" rel="noopener">${esc(past.source)}</a>.${past.more ? ` <a href="${esc(past.more.url)}" target="_blank" rel="noopener">${esc(past.more.label)}</a>.` : ''}</div>`;
       };
       draw();
@@ -13184,7 +13259,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .pick-mod-btn{border:1px solid var(--rust);background:none;color:var(--rust);border-radius:999px;padding:4px 10px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
 .pick-mod-btn.on{background:var(--rust);color:var(--cream)}
 .pick-mod-row{padding:0;border:0;align-self:flex-start;margin-top:4px}
-.fest-set .pick-mod-fest{grid-column:2/-1;margin:0}
+.fest-set .pick-mod-fest{margin:0}
 .fest-set .pick-mod-btn:not(.on){background:rgba(243,234,215,.92)}
 .pick-mod-page{display:flex;margin-top:10px}
 .pick-mod-page .pick-mod-btn{font-size:14px;padding:7px 14px}
@@ -13606,8 +13681,7 @@ a.fest-act{border:1px solid rgba(243,234,215,.3)}
 a.fest-act:hover{background:rgba(243,234,215,.22)}
 .fest-hero.fest-slim{aspect-ratio:auto;min-height:150px}
 .fest-slim h2.fn-name{font-weight:400;font-size:32px;margin:0;color:#f3ead7}
-html:not(.ros-app) .fest-head .venue-name,html:not(.ros-app) .fest-head .venue-info,html:not(.ros-app) .fest-time,html:not(.ros-app) .fest-bill-head{color:var(--cream);opacity:1}
-.fest-set.fest-set-d{grid-template-columns:92px 1fr auto}
+html:not(.ros-app) .fest-head .venue-name,html:not(.ros-app) .fest-head .venue-info,html:not(.ros-app) .fest-bill-head{color:var(--cream);opacity:1}
 .fest-count{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .fest-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .fest-btn{border:1px solid rgba(243,234,215,.55);border-radius:999px;padding:9px 18px;color:var(--cream);text-decoration:none;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
@@ -13634,14 +13708,97 @@ html:not(.ros-app) .fest-head .venue-name,html:not(.ros-app) .fest-head .venue-i
 .bp-fest span{display:block}
 .bp-none{margin:16px 0 0;font-family:'Bitter',Georgia,serif;font-size:15px;color:var(--cream)}
 .fest-past{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin-left:8px}
-.fest-lineup{display:flex;flex-direction:column;gap:1px;margin:0 0 14px}
-.fest-set{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;background:rgba(243,234,215,.06);border-radius:6px}
-.fest-time{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.04em;opacity:.75;white-space:nowrap}
-.fest-artist{font-family:'Bitter',Georgia,serif;font-weight:600;font-size:15px;color:var(--cream);text-decoration:none}
-a.fest-artist:hover{text-decoration:underline}
-.fest-venue{font-size:13px;color:var(--cream);opacity:.7;text-decoration:none;white-space:nowrap}
-.fest-venue:hover{opacity:1;text-decoration:underline}
-@media(max-width:520px){.fest-set{grid-template-columns:64px 1fr;} .fest-set.fest-set-d{grid-template-columns:88px 1fr} .fest-venue{grid-column:2}}
+/* Listings: photo cards, like the show cards on the front page. fs-0..3 is the stage's color. */
+.fest-lineup{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:10px;margin:0 0 14px}
+.fs-0{--fs:#b5562b}.fs-1{--fs:#7d4a86}.fs-2{--fs:#3a6b8f}.fs-3{--fs:#c79a2e}
+.fest-set{display:flex;align-items:stretch;background:var(--cream);color:var(--ink);border-radius:9px;overflow:hidden;min-height:84px;border-left:5px solid var(--fs,var(--rust));box-shadow:0 4px 10px rgba(20,40,30,.16)}
+.fest-set.on{outline:3px solid var(--rust)}
+.fest-th{position:relative;flex:0 0 104px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fest-th i{font:normal 400 24px 'Alfa Slab One',serif;color:var(--cream);opacity:.9}
+.fest-th .fest-clock{font:600 18px 'Oswald',sans-serif;opacity:1;white-space:nowrap}
+.fest-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fest-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:10px 14px}
+.fest-artist{font-family:'Alfa Slab One',serif;font-weight:400;font-size:17px;line-height:1.15;color:var(--forest);text-decoration:none;overflow-wrap:anywhere}
+a.fest-artist:hover{text-decoration:underline;text-underline-offset:3px}
+.fest-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fest-set .fest-time,html.ros-app .fest-set .fest-time{font-family:'Oswald',sans-serif;opacity:1;font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
+.fest-venue{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+a.fest-venue:hover{text-decoration:underline}
+span.fest-venue{color:var(--ink)}
+.scard .fest-was{background:rgba(61,87,74,.12);color:var(--forest)}
+/* The bill: photo tiles, the first two larger. */
+.fest-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fest-tile{position:relative;display:flex;align-items:flex-end;aspect-ratio:4/3;border-radius:9px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 4px 10px rgba(20,40,30,.2)}
+.fest-tiles:not(.plain) .fest-tile:nth-child(-n+2){grid-column:span 2;aspect-ratio:16/9}
+.fest-tile img,.tt-set img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+a.fest-tile:hover img{transform:scale(1.04)}
+.fest-tile b{position:relative;width:100%;box-sizing:border-box;padding:34px 12px 11px;font-family:'Alfa Slab One',serif;font-weight:400;font-size:16px;line-height:1.12;overflow-wrap:anywhere;background:linear-gradient(to top,rgba(20,12,6,.88),rgba(20,12,6,.55) 55%,transparent)}
+.fest-tiles:not(.plain) .fest-tile:nth-child(-n+2) b{font-size:25px;padding:50px 16px 15px}
+.fest-tiles.plain .fest-tile{aspect-ratio:2/1}
+.fest-tiles.plain .fest-tile:not(:has(img)) b{background:none}
+/* Timetable (wide screens on the website; phones and the app get the cards). */
+.fest-tt{display:none}
+.tt-stage{font-family:'Alfa Slab One',serif;font-weight:400;font-size:16px;color:var(--cream);padding:0 0 8px;margin:0 0 8px;border-bottom:4px solid var(--fs);position:sticky}
+.tt-h{grid-column:1/-1;border-top:1px solid rgba(243,234,215,.28);font-family:'Oswald',sans-serif;font-size:13px;color:var(--cream);padding-top:3px;pointer-events:none}
+.tt-set{position:relative;display:flex;flex-direction:column;justify-content:flex-end;border-radius:8px;overflow:hidden;color:#fff;text-decoration:none;border-left:5px solid var(--fs);margin:1px 0}
+.tt-set::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,6,.86),rgba(20,12,6,.5) 45%,transparent 85%)}
+.tt-set b,.tt-set small{position:relative;z-index:1;padding:0 10px}
+.tt-set b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:15px;line-height:1.12}
+.tt-set small{font-family:'Oswald',sans-serif;font-size:13px;padding:3px 10px 8px}
+.tt-set i{font-style:normal}
+.tt-set img,.fest-th img{object-position:50% 25%}
+.tt-set.on{outline:3px solid var(--cream)}
+a.tt-set:hover img{transform:scale(1.04)}
+@media(min-width:860px){
+  html:not(.ros-app) .fest-tt{display:grid;grid-auto-rows:9px;grid-template-rows:auto;column-gap:10px}
+  html:not(.ros-app) .fest-tt ~ *{margin-top:14px}
+  html:not(.ros-app) .fest-sec:has(.fest-tt) :is(.fest-tabs-s,.fest-lineup){display:none}
+}
+/* Past lineups, set like a poster. */
+.fest-poster{background:var(--cream);color:var(--ink);border-radius:12px;border-top:6px solid var(--rust);padding:26px 24px 28px;text-align:center;box-shadow:0 6px 14px rgba(20,40,30,.18)}
+.fp-top{font-family:'Alfa Slab One',serif;font-size:34px;line-height:1.1;color:var(--rust-deep)}
+.fp-top b{font-weight:400;color:var(--forest)}
+.fp-sub{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:6px 0 16px;color:var(--ink)}
+.fest-poster p{margin:0 auto 14px;max-width:820px;text-wrap:balance}
+.fest-poster p:last-child{margin-bottom:0}
+.fest-poster span{display:inline}
+:is(.fp-0,.fp-1)>span{display:inline-block!important}
+.fest-poster span:not(:last-child)::after{content:'\2022';color:var(--rust);margin:0 5px 0 8px;font-size:14px;vertical-align:middle}
+.fest-poster .fest-act,html.ros-app .fest-poster .fest-act{background:none;border:0;padding:0;border-radius:0;color:var(--forest);font-family:'Alfa Slab One',serif;line-height:1.35}
+.fest-poster .fest-act:hover{color:var(--rust-deep);text-decoration:underline;text-underline-offset:4px}
+.fp-0 .fest-act{font-size:29px!important}
+.fp-1 .fest-act{font-size:20px!important}
+.fest-poster .fp-2 .fest-act{font-family:'Bitter',Georgia,serif;font-weight:700;font-size:16px;line-height:1.75;color:var(--ink)}
+.fest-poster .fp-a .fest-act{font-size:18px;line-height:1.6}
+/* Header photos */
+.fest-photo{position:relative}
+.fest-hero.fest-photo{height:320px;background:#2c4a3e}
+.fest-hero.fest-photo>img{height:100%;object-position:50% 60%}
+.fh-faces{position:absolute;inset:0;display:flex}
+.fh-faces span{flex:1;position:relative;overflow:hidden}
+.fh-faces img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fest-media.fest-photo .fh-faces{display:grid;grid-template-columns:1fr 1fr}
+.fh-over{position:absolute;inset:auto 0 0;padding:90px 22px 18px;background:linear-gradient(to top,rgba(20,12,6,.88),transparent);color:#fff}
+.fh-over .fn-name{font-family:'Alfa Slab One',serif;font-weight:400;font-size:52px;line-height:1;margin:0;color:#fff}
+.fh-over .fn-tba{display:block;margin-top:8px;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.fest-credit{font-size:12px;color:var(--cream);opacity:.75;margin:-6px 0 10px}
+html.ros-app .fest-credit{color:#4a3526;opacity:1}
+html.ros-app .fest-set{background:#fffaf0}
+@media(max-width:640px){
+  .fest-hero.fest-photo{height:250px}
+  .fh-over .fn-name{font-size:38px}
+  .fh-faces span:nth-child(n+4){display:none}
+  .fest-media.fest-photo .fh-faces span{display:block}
+  .fest-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fest-tile b{font-size:15px}
+  .fest-tiles:not(.plain) .fest-tile:nth-child(2){grid-column:auto;aspect-ratio:4/3}
+  .fest-tiles:not(.plain) .fest-tile:nth-child(2) b{font-size:15px;padding:34px 12px 11px}
+  .fest-tiles:not(.plain) .fest-tile:nth-child(10):last-child{display:none}
+  .fest-poster{padding:22px 14px 24px}
+  .fp-top{font-size:28px}
+  .fp-0 .fest-act{font-size:23px!important}
+  .fp-1 .fest-act{font-size:17px!important}
+}
 .pf-section-head .count{font-family:'Bitter',Georgia,serif;font-size:12px;opacity:.6;margin-left:6px}
 .pf-meta,.pf-counts{font-size:13px;opacity:.8;margin-top:3px}
 .pf-follow{border:1px solid var(--cream);background:none;color:var(--cream);border-radius:999px;padding:6px 14px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;flex:0 0 auto}
@@ -14855,7 +15012,7 @@ html.ros-app .results-inner{max-width:none;padding:0 16px}
 html.ros-app .dayhead{color:#4a3526;text-shadow:none;border-bottom-color:#ddd0b2;font-size:17px}
 html.ros-app .dayhead .count{color:#6b5444}
 /* Dec 17 2026: festival pages in the app sit on cream, so their cream-on-green text vanished */
-html.ros-app .fest-blurb,html.ros-app .fest-artist,html.ros-app .fest-venue{color:#4a3526}
+html.ros-app .fest-blurb,html.ros-app .fest-venue{color:#4a3526}
 html.ros-app .fest-bill-head,html.ros-app .fest-time{color:#6b5444;opacity:1}
 html.ros-app .fest-act{background:#e9dfc8;color:#4a3526;border-color:#cdbf9f}
 html.ros-app .fest-btn,html.ros-app .fest-tab{color:#4a3526;border-color:#a8967a}
@@ -14868,7 +15025,6 @@ html.ros-app .bp-fest{background:#efe6d2}
 html.ros-app .bp-stat{background:#efe6d2;border-color:#cdbf9f;color:#4a3526}
 html.ros-app h3.bp-sec{color:#4a3526}
 html.ros-app .fest-sec .bp-seeall{color:#4a3526;border-color:#a8967a}
-html.ros-app .fest-set{background:#efe6d2}
 html.ros-app .fest-head .venue-dir{color:#b5532a}
 html.ros-app .fest-head .venue-name{color:#4a3526}
 html.ros-app .empty{color:#4a3526}
