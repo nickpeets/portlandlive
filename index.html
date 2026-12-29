@@ -2107,7 +2107,8 @@ function loadPicksData(tries){
     ((res[0] && !res[0].error && res[0].data) || []).forEach(function(r){ pins[r.slug] = r.state; });
     ((res[1] && !res[1].error && res[1].data) || []).forEach(function(r){ hearts[r.fav_key] = r.n; });
     PICK_PINS = pins; PICK_HEARTS = hearts; PICK_LOADED = true;
-    if(state.picks) render();
+    if(state.picks) render(); else pickPaintAll();
+    document.dispatchEvent(new Event('ros:pickmod'));
   });
 }
 async function setPickPin(slug, pinState){
@@ -2116,35 +2117,104 @@ async function setPickPin(slug, pinState){
   const r = await safeRpc(sb.rpc('pick_pin_set', { p_slug: slug, p_state: pinState }));
   if(r.error){ console.warn('[picks] pin failed:', r.error.message || r.error); return false; }
   if(pinState) PICK_PINS[slug] = pinState; else delete PICK_PINS[slug];
+  pickPaintAll();
   return true;
 }
-// Moderator controls on each card. In the Picks view: Pin + Drop. In the
-// main feed (Sep 25 2026, Nick: "I'd like to pin shows for the week"): just
-// Pin, so a week's picks can be set by walking the feed instead of opening
-// each show page.
-async function mountPickControls(wrap){
-  if(typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
-  if(!wrap.isConnected) return;
-  wrap.querySelectorAll('.scard[data-slug]').forEach(function(card){
-    if(card.querySelector('.pick-mod')) return;
-    const slug = card.dataset.slug, pinned = PICK_PINS[slug] === 'in';
-    const box = document.createElement('div');
-    box.className = 'pick-mod' + (state.picks ? '' : ' pick-mod-feed');
-    box.innerHTML = '<button type="button" class="pick-mod-btn' + (pinned ? ' on' : '') + '" data-pick-pin>' + (pinned ? '&#128204; Pinned' : '&#128204; Pin') + '</button>'
-      + (state.picks ? '<button type="button" class="pick-mod-btn" data-pick-drop>&times; Drop</button>' : '');
-    box.addEventListener('click', async function(e){
-      const pin = e.target.closest('[data-pick-pin]'), drop = e.target.closest('[data-pick-drop]');
-      if(!pin && !drop) return;
-      e.preventDefault(); e.stopPropagation();
-      const next = drop ? 'out' : (PICK_PINS[slug] === 'in' ? null : 'in');
-      if(!(await setPickPin(slug, next))) return;
-      // In the feed, flip the button in place; no full redraw, no scroll jump.
-      if(state.picks){ render(); return; }
-      const b = box.querySelector('[data-pick-pin]'); const on = PICK_PINS[slug] === 'in';
-      b.classList.toggle('on', on); b.innerHTML = on ? '&#128204; Pinned' : '&#128204; Pin';
-    });
-    card.appendChild(box);
+// Pin buttons for moderators on every upcoming show, wherever the page draws
+// it (Dec 29 2026, Nick: "I want to be able to pin shows from anywhere
+// they're shown"). Before this only the main feed and Picks had them. One
+// watcher covers venue, band, festival, profile, Following, search and Board
+// lists plus the app's rows and the map card, so a new list gets pins by
+// using the same markup. It runs only once the server says this account is a
+// moderator; pick_pin_set checks that again on every save.
+// In the Picks view the card also gets Drop.
+let PICK_MOD = false, PICK_MOD_ASK = 0;
+function pickSlugUpcoming(slug){ return /^\d{4}-\d\d-\d\d-/.test(slug || '') && slug.slice(0, 10) >= pacificTodayISO(); }
+function pickViewOn(){ return !!(state.picks && isFeedRoute(parseRoute().type)); }
+function pickHrefSlug(a){
+  const m = /#\/show\/([^?#]+)/.exec((a && a.getAttribute('href')) || '');
+  try{ return m ? decodeURIComponent(m[1]) : ''; }catch(_){ return ''; }
+}
+function pickPaintBtn(b){
+  const on = PICK_PINS[b.dataset.pickPin] === 'in';
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on);
+  b.setAttribute('aria-label', on ? 'Unpin from Nick\u2019s Picks' : 'Pin to Nick\u2019s Picks');
+  b.innerHTML = on ? '&#128204; Pinned' : '&#128204; Pin';
+}
+function pickPaintAll(){ document.querySelectorAll('[data-pick-pin]').forEach(pickPaintBtn); }
+function pickBox(slug, cls, drop){
+  const box = document.createElement('span');
+  box.className = 'pick-mod ' + cls;
+  box.innerHTML = '<button type="button" class="pick-mod-btn" data-pick-pin="' + esc(slug) + '"></button>'
+    + (drop ? '<button type="button" class="pick-mod-btn" data-pick-drop>&times; Drop</button>' : '');
+  const b = box.firstChild;
+  pickPaintBtn(b);
+  box.addEventListener('click', async function(e){
+    e.preventDefault(); e.stopPropagation();
+    const isDrop = !!e.target.closest('[data-pick-drop]');
+    if((!isDrop && !e.target.closest('[data-pick-pin]')) || b.disabled) return;
+    b.disabled = true;
+    const ok = await setPickPin(slug, isDrop ? 'out' : (PICK_PINS[slug] === 'in' ? null : 'in'));
+    b.disabled = false;
+    if(!ok){ b.textContent = 'Not saved'; setTimeout(function(){ pickPaintBtn(b); }, 2500); return; }
+    // Picks itself reorders; everywhere else the button flips in place.
+    if(pickViewOn()) render();
   });
+  return box;
+}
+function mountPickControls(){
+  if(!PICK_MOD) return;
+  const picks = pickViewOn();
+  document.querySelectorAll('.scard[data-slug]:not([data-pick-seen])').forEach(function(c){
+    c.setAttribute('data-pick-seen', '');
+    if(pickSlugUpcoming(c.dataset.slug)) c.appendChild(pickBox(c.dataset.slug, picks ? '' : 'pick-mod-feed', picks));
+  });
+  document.querySelectorAll('a.ar[href*="#/show/"]:not([data-pick-seen])').forEach(function(a){
+    a.setAttribute('data-pick-seen', '');
+    const slug = pickHrefSlug(a), m = a.querySelector('.ar-m');
+    if(m && pickSlugUpcoming(slug)) m.appendChild(pickBox(slug, 'pick-mod-row', picks));
+  });
+  document.querySelectorAll('.fest-set a.fest-artist:not([data-pick-seen])').forEach(function(a){
+    a.setAttribute('data-pick-seen', '');
+    const slug = pickHrefSlug(a);
+    if(pickSlugUpcoming(slug)) a.parentNode.appendChild(pickBox(slug, 'pick-mod-row pick-mod-fest'));
+  });
+  document.querySelectorAll('.bd-card [data-bd-show]:not([data-pick-seen])').forEach(function(s){
+    s.setAttribute('data-pick-seen', '');
+    const slug = s.getAttribute('data-bd-show');
+    if(pickSlugUpcoming(slug)) s.insertAdjacentElement('afterend', pickBox(slug, 'pick-mod-row'));
+  });
+  // The app's show page.
+  document.querySelectorAll('.ad-top[data-pick-slug]:not([data-pick-seen])').forEach(function(x){
+    x.setAttribute('data-pick-seen', '');
+    const slug = x.getAttribute('data-pick-slug');
+    if(pickSlugUpcoming(slug)) x.appendChild(pickBox(slug, 'pick-mod-row pick-mod-page'));
+  });
+  // The map's show card is one element redrawn for each show; the pin sits on
+  // its poster, since the button row is already full on a phone.
+  const mc = document.getElementById('swMapCard');
+  if(mc && mc.firstChild && !mc.querySelector('.pick-mod') && pickSlugUpcoming(mc.dataset.slug)) mc.appendChild(pickBox(mc.dataset.slug, 'pick-mod-feed'));
+}
+const PICK_WATCH = new MutationObserver(function(){
+  if(PICK_WATCH.due) return;
+  PICK_WATCH.due = true;
+  setTimeout(function(){ PICK_WATCH.due = false; mountPickControls(); }, 0);
+});
+// Asked again whenever the signed-in account changes; signing out takes the
+// buttons away.
+async function pickModSync(){
+  const ask = ++PICK_MOD_ASK;
+  const mod = await rpIsModerator();
+  if(ask !== PICK_MOD_ASK) return;
+  PICK_MOD = mod;
+  PICK_WATCH.disconnect();
+  if(mod){ PICK_WATCH.observe(document.body, { childList: true, subtree: true }); mountPickControls(); }
+  else {
+    document.querySelectorAll('.pick-mod').forEach(function(x){ x.remove(); });
+    document.querySelectorAll('[data-pick-seen]').forEach(function(x){ x.removeAttribute('data-pick-seen'); });
+  }
+  document.dispatchEvent(new Event('ros:pickmod'));
 }
 // Music / Comedy / Not music (Sep 22 2026, Nick: "Consider This with
 // Stephanie Land -- not a music event"). A moderator sets it on the show
@@ -3709,13 +3779,10 @@ function render(){
       g.innerHTML = `<div class="dayhead">${_heatBtn}${ordinalDate(date)}<span class="count">${shows.length} ${shows.length === 1 ? 'show' : 'shows'}</span></div>`;
       _heatBtn = '';
       g.appendChild(listOf(shows));
-      // Pin buttons for moderators land once the piece is in the page.
-      setTimeout(function(){ mountPickControls(g); }, 0);
       return g;
     });
   } else {
     wrap.appendChild(listOf(list, true));
-    mountPickControls(wrap);
   }
 }
 
@@ -12724,6 +12791,7 @@ async function eggProfileSection(page, p, isMe, withheld){
       // them here stops one account's answers being reused for the next.
       RP_IS_MOD = null;
       RP_MINE.clear();
+      pickModSync();
       // Avatars are per-account only insofar as WHOSE editor shows; the cache
       // itself is keyed by user id so it stays valid across a sign-out.
       avRenderEditor();
@@ -12872,6 +12940,11 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .pick-mod-feed .pick-mod-btn.on{background:var(--rust)}
 .pick-mod-btn{border:1px solid var(--rust);background:none;color:var(--rust);border-radius:999px;padding:4px 10px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
 .pick-mod-btn.on{background:var(--rust);color:var(--cream)}
+.pick-mod-row{padding:0;border:0;align-self:flex-start;margin-top:4px}
+.fest-set .pick-mod-fest{grid-column:2/-1;margin:0}
+.fest-set .pick-mod-btn:not(.on){background:rgba(243,234,215,.92)}
+.pick-mod-page{display:flex;margin-top:10px}
+.pick-mod-page .pick-mod-btn{font-size:14px;padding:7px 14px}
 /* Badges (Sep 23 2026) */
 .bdg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px 12px;margin:4px 0 6px}
 .bdg{text-align:center}
@@ -15618,14 +15691,13 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     el.click();
   }
   document.getElementById('swSec').addEventListener('click', function(ev){ ev.stopPropagation(); leaveSec(); });
-  // Nick's Picks, moderators only: Pin / Unpin and Drop on the card in view.
-  var IS_MOD = false;
-  try{ if(typeof rpIsModerator === 'function') setTimeout(function(){ rpIsModerator().then(function(v){ IS_MOD = !!v; if(SW.open) paintPick(); }, function(){}); }, 1500); }catch(_){}
+  // Moderators only: Pin / Unpin on the card in view, on every list (Dec 29 2026, Nick); Drop too in Nick's Picks.
+  document.addEventListener('ros:pickmod', function(){ if(SW.open) paintPick(); });
   function paintPick(){
     var box = document.getElementById('swPick'), s = SW.list.length ? cur() : null;
-    if(!state.picks || !IS_MOD || !s){ box.hidden = true; return; }
+    if(!PICK_MOD || !s){ box.hidden = true; return; }
     var pinned = PICK_PINS[slugOf(s)] === 'in';
-    box.innerHTML = '<button type="button" data-sw-pin>' + (pinned ? 'Unpin' : '\ud83d\udccc Pin') + '</button><button type="button" class="drop" data-sw-drop>\u00d7 Drop</button>';
+    box.innerHTML = '<button type="button" data-sw-pin>' + (pinned ? 'Unpin' : '\ud83d\udccc Pin') + '</button>' + (state.picks ? '<button type="button" class="drop" data-sw-drop>\u00d7 Drop</button>' : '');
     box.hidden = false;
   }
   document.getElementById('swPick').addEventListener('pointerdown', function(ev){ ev.stopPropagation(); });
@@ -15635,7 +15707,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     ev.stopPropagation();
     var slug = slugOf(s), at = SW.idx;
     var next = drop ? 'out' : (PICK_PINS[slug] === 'in' ? null : 'in');
-    if(!(await setPickPin(slug, next))) return;
+    if(!(await setPickPin(slug, next))){ if(pin) pin.textContent = 'Not saved'; return; }
+    if(!state.picks){ paintPick(); return; }
     render();
     if(drop && SW.list.length){ SW.idx = Math.min(at, SW.list.length - 1); draw(); }
   });
@@ -15761,6 +15834,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   }
   function mapPaintCard(){
     var s = cur(), ok = s && MAP.by[s.venue]; mapCard.hidden = !ok; if(!ok) return;
+    mapCard.dataset.slug = slugOf(s);
     var r = range(SW.mode), oneDay = r && r[0] === r[1], dl = typeof shortDate === 'function' ? shortDate(s.date) : s.date;
     var pr = (s.price == null ? '' : String(s.price)).trim(), age = String(s.age || '').trim();
     var bits = [oneDay ? (s.time || dl) : dl + (s.time ? ' \u00b7 ' + s.time : '')];
@@ -16225,7 +16299,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
         + '<button type="button" class="ad-share" aria-label="Share this show"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>'
         + '<div class="txt"' + ' style="--hink:' + p[1] + '"' + '><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div></div>'
       + '<div class="ad-sheet"><div class="ad-grab"></div>'
-        + '<div class="ad-top"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
+        + '<div class="ad-top" data-pick-slug="' + e(sl) + '"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
           + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'
           + '<div class="ad-when"><b>' + e(dl + (s.time ? ' · ' + (typeof showTimes === 'function' ? showTimes(s) : s.time) : '')) + '</b>' + chips + '</div></div>'
         // Tickets live on the page, not the bottom bar (Nick, Dec 15 2026): the bar is Listen / Heart / I'm going.
