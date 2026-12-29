@@ -39,6 +39,7 @@ try:
     PT = ZoneInfo("America/Los_Angeles")
 except Exception:          # pragma: no cover
     PT = None
+PT_NAME = "America/Los_Angeles"   # build_city.set_clock swaps both for a city in another time zone
 
 SITE = "https://rainorshows.com"
 
@@ -421,7 +422,7 @@ class Pages:
             # If a build is ever skipped, say so instead of quietly showing yesterday.
             body += (f"<div class=\"stale\" id=\"stale\" hidden>This list is from {esc(nice_date(stamp_date))}. "
                      "<a href=\"/\">See today&rsquo;s shows</a>.</div>"
-                     "<script>(function(){try{var d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());"
+                     "<script>(function(){try{var d=new Intl.DateTimeFormat('en-CA',{timeZone:'" + PT_NAME + "'}).format(new Date());"
                      f"if(d!=={json.dumps(stamp_date)})document.getElementById('stale').hidden=false;}}catch(e){{}}}})();</script>")
         body += "<a class=\"cta alt\" data-app href=\"/\">Open the full listings</a>"
         if not rows:

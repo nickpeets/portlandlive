@@ -1344,6 +1344,8 @@ COMEDY_ROOMS = {
     # Seattle
     "Laughs Comedy Club", "Comedy Underground", "Emerald City Comedy Club", "Here-After", "Unexpected Productions",
     "Jet City Improv", "Bremerton Comedy Club",
+    # Austin (Dec 29 2026)
+    "Cap City Comedy Club", "The Creek and the Cave", "Comedy Mothership",
     # Portland
     "Helium Comedy Club", "Curious Comedy Theater", "Kickstand Comedy", "The Siren Theater", "Harvey's Comedy Club",
 }

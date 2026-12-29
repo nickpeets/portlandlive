@@ -40,9 +40,24 @@ def _city(key):
     return importlib.import_module("city_" + key)
 
 
+TZ = "America/Los_Angeles"      # the city's own clock; set from its file's TZ (Seattle has none: Pacific)
+
+
+def set_clock(city):
+    """Dates and UTC feeds follow the city's clock. The shared readers and the page builder keep Pacific as
+    their module default (Portland, Seattle); a city elsewhere (Austin, Central) swaps it for this run only."""
+    global TZ
+    from zoneinfo import ZoneInfo
+    import seo_pages
+    TZ = getattr(city, "TZ", "America/Los_Angeles")
+    bs._sv()._ASP_PDT = ZoneInfo(TZ)
+    seo_pages.PT = ZoneInfo(TZ)
+    seo_pages.PT_NAME = TZ
+
+
 def _today():
     from zoneinfo import ZoneInfo
-    return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    return datetime.datetime.now(ZoneInfo(TZ)).date()
 
 
 _KEYS = re.compile(r"\b(?:[sp]k\.eyJ[A-Za-z0-9_\-]{20,}\.[A-Za-z0-9_\-]{10,}|AIza[0-9A-Za-z_\-]{35}|sk_live_[0-9A-Za-z]{16,}|"
@@ -262,6 +277,7 @@ def write_pages(city, shows, venues, out_dir):
 
 def build(key):
     city = _city(key)
+    set_clock(city)
     out_dir = os.path.join(HERE, city.KEY)
     os.makedirs(out_dir, exist_ok=True)
     today = _today()
@@ -363,6 +379,7 @@ def probe(key):
     """Radius counts, AEG venue ids and page captures -> <city>/probe.json and
     <city>/captures/. Run by the workflow; never fatal."""
     city = _city(key)
+    set_clock(city)
     out_dir = os.path.join(HERE, city.KEY)
     cap_dir = os.path.join(out_dir, "captures")
     os.makedirs(cap_dir, exist_ok=True)
