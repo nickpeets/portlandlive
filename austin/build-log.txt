@@ -1,6 +1,6 @@
 Austin: build for 2026-12-29
   Hotel Vegas (DICE venue page): 12 shows
-  Sagebrush (SpotHopper): 14 shows
+  Sagebrush (SpotHopper): 20 shows
   Broken Spoke (typed list): 40 shows
   Continental Club (Timely): 105 shows
   Continental Club Gallery (Timely): 48 shows
@@ -10,9 +10,7 @@ Austin: build for 2026-12-29
   Cap City Comedy Club (SeatEngine): 245 shows
   The Creek and the Cave (calendar): 172 shows
   Resound Presents (all rooms): 102 shows
-  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=1 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=1)
-  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2)
-  Saxon Pub (Tribe REST): 0 shows
+  Saxon Pub (Tribe REST): 97 shows
   Flamingo Cantina (Tribe REST): 12 shows
   Elephant Room (Bandzoogle): 143 shows
   Sam's Town Point (Bandzoogle): 236 shows
@@ -21,14 +19,11 @@ Austin: build for 2026-12-29
   Parker Jazz Club (Turntable): 6 shows
   Chess Club (events): 5 shows
   Little Longhorn Saloon (Google Calendar): 128 shows
-  KEPT: Saxon Pub -- scraped 0 today; showing 97 from the last good scrape (0 day(s) ago)
   KEPT: United Heritage Hall -- scraped 2 (usually ~32); added back 32 (0 day(s) ago)
   note: Ticketmaster says 2027-10-03 but United Heritage Hall lists 2027-10-02 -- 'Roger Waters Presents LEGACY - A Pink Fl'; keeping the venue's date
   Ticketmaster: 1 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
   Ticketmaster: 348 events -> 87 matched to venue rows, 256 added
-  Not shows: 9 row(s) dropped
-      - Sagebrush: New Year's Eve
-      - Sagebrush: New Years Eve
+  Not shows: 7 row(s) dropped
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo! w/ Christopher Seymore & The Slow Hands
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo with Guitar Grady
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo with The Hens
@@ -41,13 +36,13 @@ Austin: build for 2026-12-29
   Same-act twins: 10 row(s) merged into the listing already there (one act, one room, one night)
   Multi-show nights: 70 row(s) carry more than one show time (early + late)
   dawn time: 'to 8p' @ Sahara Lounge 2027-01-17 8:00 AM -> 8:00 PM
-  WARN: Vivid: FTP fetch failed: TimeoutError: timed out
+  Vivid: 0 catalog nights at our rooms -> 0 resale links
   band edits: 5
-  Act keys: 1663 rows with acts, 15 first seen today (15 upcoming)
+  Act keys: 1667 rows with acts, 9 first seen today (9 upcoming)
   Picks: 8 candidates, 5 with a Deezer match; top buzz: Gary Clark Jr. w/ Support TB (105,409); Gary Clark Jr. (SOLO SET) w/ (105,409); Bob Schneider w/ Nicky Diamo (1,098); Jackie Venson's 5th Annual J (147); Benny Turner Album Release & (59)
   SEO page skipped (name too long): show/2026-12-31-sahara-lounge-le-freak-c-est-chic-2027-nye-boogie-with-austin-bo...
-  Pages: 1783 show pages, 58 venue pages; hubs tonight 22, week 162, weekend 70 (/austin)
-Wrote 1783 Austin shows across 52 venues ({'ticketmaster': 256, 'venue feed': 1527}); 58 rooms in venues.json
+  Pages: 1781 show pages, 58 venue pages; hubs tonight 22, week 165, weekend 71 (/austin)
+Wrote 1781 Austin shows across 52 venues ({'ticketmaster': 256, 'venue feed': 1525}); 58 rooms in venues.json
      236  Sam's Town Point
      172  The Creek and the Cave
      169  Cap City Comedy Club
@@ -75,8 +70,8 @@ Wrote 1783 Austin shows across 52 venues ({'ticketmaster': 256, 'venue feed': 15
       15  Moody Amphitheater
       13  Hotel Vegas
       13  Moonline
-      12  Sagebrush
       12  Flamingo Cantina
+      10  Sagebrush
        6  Parker Jazz Club
        6  Radio Rosewood
        5  Chess Club
