@@ -239,15 +239,13 @@ def _bz_pages(text, origin):
             return
 
 
-_BZ_SKIP = _re.compile(r"(?i)\bclosed\b|in observance of|private (event|party)|\btrivia\b|\bkaraoke\b|\bbingo\b")
+_BZ_SKIP = _re.compile(r"(?i)dance lessons?\b|\bclosed\b|in observance of|private (event|party)|\btrivia\b|\bkaraoke\b|\bbingo\b")
 
 
 def _bandzoogle(text, today, venue, origin, age=""):
     items = []
     for page in _bz_pages(text, origin):
-        s = _soup(page)
-        for t in s.select("template"):      # a turbo-stream answer wraps its rows in <template>
-            t.unwrap()
+        s = _soup(_re.sub(r"</?template[^>]*>", "", page))   # a turbo-stream answer wraps its rows in <template>
         for c in s.select(".event-detail, tr"):
             when = c.select_one(".date-long") or c.select_one(".event-when")
             a = c.select_one(".event-title a[href]") or c.select_one("td.event-name a[href]")
@@ -313,13 +311,120 @@ def parse_chessclub(text, today):
 
 
 def _tribe(venue, url):
-    return lambda t, d: _sv()._tribe_rows(t, d, venue, url, skip=_BZ_SKIP)
+    """One page of a Tribe feed. The later pages are their own source URLs, since Saxon Pub drops the shared
+    page walk's plain requests."""
+    def read(t, d):
+        import json as _json
+        try:
+            data = _json.loads(t)
+        except Exception:
+            return []
+        data.pop("next_rest_url", None)
+        return _sv()._tribe_rows(_json.dumps(data), d, venue, url, skip=_BZ_SKIP)
+    return read
+
+
+# ---- Sahara Lounge (Brownbear month grid): a night is one link, "7p Africa Night Buffet <br> 9p System Positif".
+# Each timed line is an act on the night's one bill; the first line's time is the start.
+def parse_sahara(text, today):
+    import datetime as _dt
+    items = []
+    for a in _soup(text).select(".EventLink a[href]"):
+        m = _re.search(r"'(\d{4})/(\d{1,2})/(\d{1,2})'", a["href"])
+        if not m:
+            continue
+        for br in a.select("br"):
+            br.replace_with("\n")
+        tm, acts = "", []
+        lines = [_re.sub(r"\s+", " ", x).strip() for x in a.get_text().split("\n")]
+        m2 = _re.search(r"(?i)doors at (\d{1,2})\s*p", " ".join(lines))
+        if m2:
+            tm = _clock(m2.group(1) + "pm")
+        for line in lines:
+            if _re.search(r"(?i)\brehearsal\b|\b(doors|party) at \d|^all ages|^free\b", line):   # staff notes, not acts
+                continue
+            t = _re.match(r"(?i)^(\d{1,2})(?::(\d{2}))?\s*(p|pm|a|am)?\s+(.+)$", line)
+            if t:
+                tm = tm or _clock(f"{t.group(1)}:{t.group(2) or '00'}{(t.group(3) or 'p')[0]}m")
+                line = t.group(4)
+            if line and not _BZ_SKIP.search(line) and not _re.search(r"(?i)\bbuffet\b|very special guest", line):
+                acts.append(line)
+        if acts and not _re.search(r"(?i)private event", a.get_text(" ")):
+            items.append(("Sahara Lounge", _dt.date(*map(int, m.groups())), tm, ", ".join(acts),
+                          "https://www.saharalounge.com/shows/", "", "", "", ""))
+    return _rows(items, today)
+
+
+def _months(n):
+    """First days of this month and the n-1 after it (Austin's date)."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    d, out = _dt.datetime.now(ZoneInfo(TZ)).date().replace(day=1), []
+    for _ in range(n):
+        out.append(d.isoformat())
+        d = (d + _dt.timedelta(days=32)).replace(day=1)
+    return out
+
+
+_MIC = _re.compile(r"(?i)\bmic\b|\bclass(es)?\b")
+
+
+def _comedy(rows):
+    for r in rows:
+        r["contentType"] = "comedy"
+    return rows
+
+
+def _local(iso):
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    try:
+        return _dt.datetime.fromisoformat((iso or "").replace("Z", "+00:00")).astimezone(ZoneInfo(TZ))
+    except ValueError:
+        return None
+
+
+# ---- Cap City Comedy Club (SeatEngine, like Helium): the page's JSON-LD Place lists every showtime, in UTC.
+def parse_capcity(text, today):
+    import json as _json
+    items = []
+    for b in _soup(text).select('script[type="application/ld+json"]'):
+        try:
+            data = _json.loads(b.string or "", strict=False)
+        except Exception:
+            continue
+        for e in (data.get("Events") or []) if isinstance(data, dict) else []:
+            dt = _local(e.get("startDate"))
+            title = _re.sub(r"(?i)^special event:\s*", "", e.get("name") or "").strip()
+            if dt and not _MIC.search(title):
+                items.append(("Cap City Comedy Club", dt.date(), dt.strftime("%-I:%M %p"), title,
+                              e.get("url") or "https://www.capcitycomedy.com/events", e.get("image") or "", "18+", "", ""))
+    return _comedy(_rows(items, today))
+
+
+# ---- The Creek and the Cave: /calendar has each showtime's end in UTC and its start as local text.
+def parse_creek(text, today):
+    import datetime as _dt
+    items = []
+    for li in _soup(text).select("li.show-calendar-day__show[data-show-ends]"):
+        end, a = _local(li["data-show-ends"]), li.select_one("a[href]")
+        title, tm = _txt(li.select_one(".show-calendar-day__title")), _clock(_txt(li.select_one(".show-calendar-day__meta")))
+        if not end or not a or not tm or _MIC.search(title):
+            continue
+        start = _dt.datetime.strptime(tm, "%I:%M %p").time()
+        d = end.date() if start <= end.time() else end.date() - _dt.timedelta(days=1)
+        items.append(("The Creek and the Cave", d, tm, title, "https://creekandcave.com" + a["href"].split("?")[0], "", "", "", ""))
+    return _comedy(_rows(items, today))
 
 
 SOURCES = [
+    {"name": "Sahara Lounge (month grid)", "parser": parse_sahara, "tls": True,
+     "urls": ["https://www.brownbearsw.com/cal/sahara?Date=" + m for m in _months(3)]},
+    {"name": "Cap City Comedy Club (SeatEngine)", "parser": parse_capcity, "urls": ["https://www.capcitycomedy.com/events"]},
+    {"name": "The Creek and the Cave (calendar)", "parser": parse_creek, "urls": ["https://creekandcave.com/calendar"]},
     {"name": "Resound Presents (all rooms)", "parser": parse_resound, "urls": ["https://www.resoundpresents.com/"]},
     {"name": "Saxon Pub (Tribe REST)", "parser": _tribe("Saxon Pub", "https://thesaxonpub.com/"), "tls": True,
-     "urls": ["https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50"]},
+     "urls": ["https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=%d" % n for n in range(1, 6)]},
     {"name": "Flamingo Cantina (Tribe REST)", "parser": _tribe("Flamingo Cantina", "https://flamingocantina.com/calendar/list/"),
      "urls": ["https://flamingocantina.com/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Elephant Room (Bandzoogle)", "parser": lambda t, d: _bandzoogle(t, d, "Elephant Room", "https://www.elephantroom.com"),
@@ -359,22 +464,15 @@ _HOME = [
 ]
 # Round 1 (_HOME, Dec 29 2026) is done: its copies are what the readers above were written on. Round 2 is the
 # rooms whose first page held no calendar.
+# Round 3: the calendar services behind Continental / C-Boy's (Timely) and Radio Coffee / Radio/East (Prekindle).
 CAPTURE = [
-    ("continental-cal", "https://continentalclub.com/api/open/GetItemsByMonth?month=01-2027&collectionId=56d85e37c2ea51353ba31d34"),
-    ("continental-main", "https://continentalclub.com/austin?format=main-content"),
-    ("cboys-main", "https://www.cboys.com/calendar?format=main-content"),
-    ("whitehorse-events", "https://www.thewhitehorseaustin.com/events"),
-    ("brokenspoke-events", "https://www.brokenspokeaustintx.net/events"),
-    ("sahara-shows", "https://www.saharalounge.com/shows/"),
-    ("radiosouth", "https://radio-coffee-beer.webflow.io/radio-south"),
-    ("farout-events", "https://www.thefaroutaustin.com/events.html"),
-    ("longhorn-ics", "https://calendar.google.com/calendar/ical/littlelonghorncalendar%40gmail.com/public/basic.ics"),
-    ("mohawk-events", "https://mohawkaustin.com/events/"),
-    ("flamingo-tribe", "https://flamingocantina.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("creekcave-cal", "https://creekandcave.com/calendar"),
-    ("capcity-events", "https://www.capcitycomedy.com/events"),
-    ("holeinthewall-2", "https://holeinthewallaustin.com/"),
-    ("hotelvegas-2", "https://texashotelvegas.com/"),
-    ("elephant-p2", "https://www.elephantroom.com/calendar/features/load/calendar_feature_1147558.turbo_stream?calendar_page=2"),
-    ("parker-cal", "https://parker-jazz.turntabletickets.com/calendar"),
+    ("continental-timely", "https://events.timely.fun/74avt53i/?venues=678194628&nofilters=1"),
+    ("cboys-timely", "https://events.timely.fun/r5bk3h1a/"),
+    ("prekindle-loader", "https://www.prekindle.com/js/pk-cal-loader.js"),
+    ("prekindle-radio", "https://www.prekindle.com/api/events/organizer/-2852852648538121270"),
+    ("whitehorse-home", "https://www.thewhitehorseaustin.com/"),
+    ("whitehorse-calendar", "https://www.thewhitehorseaustin.com/calendar"),
+    ("brokenspoke-calendar", "https://www.brokenspokeaustintx.net/events-calendar"),
+    ("sagebrush-events", "https://www.sagebrushtexas.com/events/"),
+    ("sahara-month", "https://www.brownbearsw.com/cal/sahara?Date=" + _months(2)[1]),
 ]
