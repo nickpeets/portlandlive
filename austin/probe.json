@@ -1,0 +1,483 @@
+{
+  "at": "2026-12-29T21:08:47+00:00",
+  "center": "30.2672,-97.7431",
+  "radius": {
+    "15": {
+      "events": 335,
+      "rooms": 29,
+      "towns": {
+        "Austin": 335
+      },
+      "top_rooms": {
+        "ACL Live at the Moody Theater": 65,
+        "Antone's Nightclub": 60,
+        "Moody Center": 24,
+        "Cap City Comedy Club": 24,
+        "Scoot Inn": 23,
+        "3TEN ACL Live": 22,
+        "United Heritage Hall": 21,
+        "Stubb's": 19,
+        "Moody Amphitheater": 15,
+        "The Mohawk": 9,
+        "Moonline": 7,
+        "Bass Concert Hall": 6,
+        "The Concourse Project": 5,
+        "Michael & Susan Dell Hall": 5,
+        "Auditorium Shores": 5,
+        "04 Center": 4,
+        "Come and Take It Live": 3,
+        "Brushy Street Commons": 3,
+        "McCullough Theater": 3,
+        "Germania Insurance Amphitheater": 2,
+        "Long Center for the Performing Arts": 2,
+        "LifeFamily Austin": 1,
+        "Central Machine Works": 1,
+        "Swan Dive": 1,
+        "Darrell K Royal - Memorial Stadium": 1,
+        "Darrell K Royal Texas Memorial Stadium": 1,
+        "Emo's": 1,
+        "Radio/East": 1,
+        "Stateside Theatre": 1
+      }
+    },
+    "25": {
+      "events": 348,
+      "rooms": 33,
+      "towns": {
+        "Austin": 335,
+        "Cedar Park": 7,
+        "Buda": 5,
+        "Round Rock": 1
+      },
+      "top_rooms": {
+        "ACL Live at the Moody Theater": 65,
+        "Antone's Nightclub": 60,
+        "Moody Center": 24,
+        "Cap City Comedy Club": 24,
+        "Scoot Inn": 23,
+        "3TEN ACL Live": 22,
+        "United Heritage Hall": 21,
+        "Stubb's": 19,
+        "Moody Amphitheater": 15,
+        "The Mohawk": 9,
+        "Moonline": 7,
+        "Bass Concert Hall": 6,
+        "H-E-B Center at Cedar Park": 6,
+        "The Concourse Project": 5,
+        "Buck's Backyard": 5,
+        "Michael & Susan Dell Hall": 5,
+        "Auditorium Shores": 5,
+        "04 Center": 4,
+        "Come and Take It Live": 3,
+        "Brushy Street Commons": 3,
+        "McCullough Theater": 3,
+        "Germania Insurance Amphitheater": 2,
+        "Long Center for the Performing Arts": 2,
+        "Round Rock Amp": 1,
+        "LifeFamily Austin": 1,
+        "Central Machine Works": 1,
+        "Swan Dive": 1,
+        "Haute Spot Event Venue": 1,
+        "Darrell K Royal - Memorial Stadium": 1,
+        "Darrell K Royal Texas Memorial Stadium": 1,
+        "Emo's": 1,
+        "Radio/East": 1,
+        "Stateside Theatre": 1
+      }
+    },
+    "35": {
+      "events": 354,
+      "rooms": 36,
+      "towns": {
+        "Austin": 335,
+        "Cedar Park": 7,
+        "Buda": 5,
+        "Georgetown": 4,
+        "Coupland": 1,
+        "San Marcos": 1,
+        "Round Rock": 1
+      },
+      "top_rooms": {
+        "ACL Live at the Moody Theater": 65,
+        "Antone's Nightclub": 60,
+        "Moody Center": 24,
+        "Cap City Comedy Club": 24,
+        "Scoot Inn": 23,
+        "3TEN ACL Live": 22,
+        "United Heritage Hall": 21,
+        "Stubb's": 19,
+        "Moody Amphitheater": 15,
+        "The Mohawk": 9,
+        "Moonline": 7,
+        "Bass Concert Hall": 6,
+        "H-E-B Center at Cedar Park": 6,
+        "The Concourse Project": 5,
+        "Buck's Backyard": 5,
+        "Michael & Susan Dell Hall": 5,
+        "Auditorium Shores": 5,
+        "04 Center": 4,
+        "San Gabriel Park": 4,
+        "Come and Take It Live": 3,
+        "Brushy Street Commons": 3,
+        "McCullough Theater": 3,
+        "Germania Insurance Amphitheater": 2,
+        "Long Center for the Performing Arts": 2,
+        "Coupland Dance Hall": 1,
+        "UFCU Stadium": 1,
+        "Round Rock Amp": 1,
+        "LifeFamily Austin": 1,
+        "Central Machine Works": 1,
+        "Swan Dive": 1,
+        "Haute Spot Event Venue": 1,
+        "Darrell K Royal - Memorial Stadium": 1,
+        "Darrell K Royal Texas Memorial Stadium": 1,
+        "Emo's": 1,
+        "Radio/East": 1,
+        "Stateside Theatre": 1
+      }
+    }
+  },
+  "aeg_ids": [
+    "413"
+  ],
+  "captures": {
+    "mohawk": {
+      "url": "https://mohawkaustin.com/",
+      "bytes": 35994,
+      "via": "plain",
+      "hints": [
+        "prekindle"
+      ],
+      "aeg_ids": []
+    },
+    "resound": {
+      "url": "https://www.resoundpresents.com/",
+      "bytes": 677438,
+      "via": "plain",
+      "hints": [
+        "axs.com",
+        "etix.com",
+        "eventim",
+        "prekindle",
+        "seetickets.us",
+        "ticketmaster.com",
+        "tribe-events",
+        "wp-json/tribe"
+      ],
+      "aeg_ids": []
+    },
+    "antones": {
+      "url": "https://antonesnightclub.com/",
+      "bytes": 184422,
+      "via": "plain",
+      "hints": [
+        "ticketmaster.com"
+      ],
+      "aeg_ids": []
+    },
+    "stubbs": {
+      "url": "https://www.stubbsaustin.com/",
+      "error": "ChallengeError: challenge status 429 from https://www.stubbsaustin.com/"
+    },
+    "acllive": {
+      "url": "https://www.acllive.com/",
+      "bytes": 104102,
+      "via": "plain",
+      "hints": [
+        "axs.com"
+      ],
+      "aeg_ids": []
+    },
+    "scootinn": {
+      "url": "https://www.scootinnaustin.com/",
+      "error": "ChallengeError: challenge status 429 from https://www.scootinnaustin.com/"
+    },
+    "emos": {
+      "url": "https://www.emosaustin.com/",
+      "error": "ChallengeError: challenge status 429 from https://www.emosaustin.com/"
+    },
+    "elephant": {
+      "url": "https://www.elephantroom.com/calendar",
+      "bytes": 314840,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "parker": {
+      "url": "https://parker-jazz.turntabletickets.com/",
+      "bytes": 59344,
+      "via": "plain",
+      "hints": [
+        "turntabletickets"
+      ],
+      "aeg_ids": []
+    },
+    "flamingo": {
+      "url": "https://www.flamingocantina.com/",
+      "bytes": 80896,
+      "via": "plain",
+      "hints": [
+        "eventbrite.com",
+        "tribe-events",
+        "wp-json/tribe"
+      ],
+      "aeg_ids": []
+    },
+    "kingdom": {
+      "url": "https://www.kingdomnightclub.com/",
+      "bytes": 230821,
+      "via": "plain",
+      "hints": [
+        "etix.com",
+        "rhp-event"
+      ],
+      "aeg_ids": []
+    },
+    "continental": {
+      "url": "https://continentalclub.com/austin",
+      "bytes": 75240,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "continental-tickets": {
+      "url": "https://continentalclub.com/austintickets",
+      "bytes": 102687,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "eventbrite.com",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "cboys": {
+      "url": "https://www.cboys.com/",
+      "bytes": 130713,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "cboys-cal": {
+      "url": "https://www.cboys.com/calendar",
+      "bytes": 73425,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "saxon": {
+      "url": "https://thesaxonpub.com/",
+      "bytes": 118616,
+      "via": "tls",
+      "hints": [
+        "tribe-events",
+        "wp-json/tribe"
+      ],
+      "aeg_ids": []
+    },
+    "brokenspoke": {
+      "url": "https://www.brokenspokeaustintx.net/",
+      "bytes": 864589,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "holeinthewall": {
+      "url": "https://www.holeinthewallaustin.com/",
+      "error": "ChallengeError: challenge status 403 from https://www.holeinthewallaustin.com/"
+    },
+    "hotelvegas": {
+      "url": "https://www.texashotelvegas.com/",
+      "error": "ChallengeError: challenge status 403 from https://www.texashotelvegas.com/"
+    },
+    "whitehorse": {
+      "url": "https://www.thewhitehorseaustin.com/",
+      "bytes": 571358,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "sahara": {
+      "url": "https://www.saharalounge.com/",
+      "bytes": 119499,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "radioeast": {
+      "url": "https://www.radioeastaustin.com/",
+      "bytes": 48421,
+      "via": "plain",
+      "hints": [
+        "prekindle"
+      ],
+      "aeg_ids": []
+    },
+    "radiocoffee": {
+      "url": "https://www.radiocoffeeandbeer.com/",
+      "bytes": 29743,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "samstown": {
+      "url": "https://www.samstownpointatx.com/",
+      "bytes": 73776,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "sagebrush": {
+      "url": "https://www.sagebrushtexas.com/",
+      "bytes": 101027,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "farout": {
+      "url": "https://www.thefaroutaustin.com/",
+      "bytes": 15129,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "comeandtakeit": {
+      "url": "https://comeandtakeitproductions.com/",
+      "bytes": 303749,
+      "via": "plain",
+      "hints": [
+        "etix.com",
+        "rhp-event"
+      ],
+      "aeg_ids": []
+    },
+    "longhorn": {
+      "url": "https://www.thelittlelonghornsaloon.com/",
+      "bytes": 145575,
+      "via": "plain",
+      "hints": [
+        "google.com/calendar"
+      ],
+      "aeg_ids": []
+    },
+    "uhh": {
+      "url": "https://www.unitedheritagehall.com/",
+      "bytes": 189136,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": [
+        "413"
+      ]
+    },
+    "capcity": {
+      "url": "https://www.capcitycomedy.com/",
+      "bytes": 636167,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "creekcave": {
+      "url": "https://creekandcave.com/",
+      "bytes": 251865,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "mothership": {
+      "url": "https://comedymothership.com/shows",
+      "error": "ChallengeError: challenge status 429 from https://comedymothership.com/shows"
+    },
+    "chessclub": {
+      "url": "https://www.chessclubaustin.com/",
+      "bytes": 65672,
+      "via": "plain",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
+    },
+    "thirteenth": {
+      "url": "https://www.the13thflooraustin.com/",
+      "bytes": 32751,
+      "via": "plain",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
+    },
+    "saxon-tribe": {
+      "url": "https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50",
+      "bytes": 176630,
+      "via": "tls",
+      "hints": [
+        "eventbrite.com"
+      ],
+      "aeg_ids": []
+    },
+    "saxon-wpjson": {
+      "url": "https://thesaxonpub.com/wp-json/",
+      "bytes": 1914530,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "sagebrush-wpjson": {
+      "url": "https://www.sagebrushtexas.com/wp-json/",
+      "bytes": 286357,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "sagebrush-tribe": {
+      "url": "https://www.sagebrushtexas.com/wp-json/tribe/events/v1/events?per_page=50",
+      "error": "TLSHTTPError: HTTP 404 from https://www.sagebrushtexas.com/wp-json/tribe/events/v1/events?per_page=50"
+    },
+    "mohawk-wpjson": {
+      "url": "https://mohawkaustin.com/wp-json/",
+      "bytes": 200057,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "resound-wpjson": {
+      "url": "https://www.resoundpresents.com/wp-json/",
+      "bytes": 927445,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "continental-sqs": {
+      "url": "https://continentalclub.com/austin?format=json",
+      "bytes": 10774,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "elephant-2": {
+      "url": "https://www.elephantroom.com/calendar?page=2",
+      "bytes": 314840,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    }
+  }
+}
