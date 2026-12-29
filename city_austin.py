@@ -48,7 +48,7 @@ VENUES = {
     "C-Boy's Heart & Soul": ("South Congress", "2008 S Congress Ave, Austin, TX 78704", "https://www.cboys.com/"),
     "Guero's Oak Garden": ("South Congress", "1412 S Congress Ave, Austin, TX 78704", "https://www.gueros.com/"),
     "Saxon Pub": ("South Lamar", "", "https://thesaxonpub.com/"),
-    "Broken Spoke": ("South Lamar", "", "https://www.brokenspokeaustintx.net/"),
+    "Broken Spoke": ("South Lamar", "3201 S Lamar Blvd, Austin, TX 78704", "https://www.brokenspokeaustintx.net/"),
     "Hole in the Wall": ("UT Campus", "2538 Guadalupe St, Austin, TX 78705", "https://www.holeinthewallaustin.com/"),
     "Hotel Vegas": ("East Austin", "1502 E 6th St, Austin, TX 78702", "https://www.texashotelvegas.com/"),
     "The White Horse": ("East Austin", "", "https://www.thewhitehorseaustin.com/"),
@@ -57,7 +57,7 @@ VENUES = {
     "Radio/East": ("Montopolis", "3504 Montopolis Dr, Austin, TX 78744", "https://www.radioeastaustin.com/"),
     "Radio Coffee & Beer": ("South Austin", "4204 Menchaca Rd, Austin, TX 78704", "https://www.radiocoffeeandbeer.com/"),
     "Sam's Town Point": ("South Austin", "2115 Allred Dr, Austin, TX 78748", "https://www.samstownpointatx.com/"),
-    "Sagebrush": ("South Austin", "5500 S Congress Ave, Austin, TX 78745", "https://www.sagebrushtexas.com/"),
+    "Sagebrush": ("South Austin", "5500 S Congress Ave, Austin, TX 78745", "https://sagebrushaustin.com/"),
     "The Far Out Lounge": ("South Austin", "8504 S Congress Ave, Austin, TX 78745", "https://www.thefaroutaustin.com/"),
     "29th Street Ballroom": ("UT Campus", "", "https://www.resoundpresents.com/"),
     "Emo's": ("Riverside", "", "https://www.emosaustin.com/"),
@@ -447,6 +447,48 @@ def parse_creek(text, today):
     return _comedy(_rows(items, today))
 
 
+# ---- Broken Spoke: a typed list, one line a night: "Fri. Jan. 8th - DARRELL GOLDMAN 9p dancehall & Matt Mouton 6-8p
+# restaurant". The dancehall act is the night's show; the restaurant act is its own free early row.
+_SPOKE_MONTH = _re.compile(r"(?i)^(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})$")
+_SPOKE_LINE = _re.compile(r"(?i)^(?:sun|mon|tue|wed|thu|fri|sat)[a-z]*[.,]?\s+[a-z]{3,9}\.?\s+(\d{1,2})(?:st|nd|rd|th)?\s*[-\u2013]\s*(.+)$")
+
+
+def _spoke_name(s):
+    s = _re.sub(r"\s+", " ", s).strip(" -,&")
+    if _re.fullmatch(r"(?i)(live )?(band|music|tba|tbd)?", s):   # "BAND 9p": not named yet
+        return ""
+    # Headliners are typed in capitals.
+    return " ".join(w.capitalize() if w.isupper() and len(w) > 1 else w for w in s.split(" "))
+
+
+def parse_brokenspoke(text, today):
+    import datetime as _dt
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(text or "", "html.parser")
+    for x in soup(["script", "style"]):
+        x.extract()
+    items, ym, url = [], None, VENUES["Broken Spoke"][2]
+    for line in soup.get_text("\n", strip=True).split("\n"):
+        line = _re.sub(r"[\u200b\xa0\s]+", " ", line).strip()
+        m = _SPOKE_MONTH.match(line)
+        if m:
+            ym = _dt.datetime.strptime(m.group(1) + " " + m.group(2), "%B %Y")
+            continue
+        m = _SPOKE_LINE.match(line)
+        if not m or not ym or _re.search(r"(?i)\bclosed\b|private (party|event)", line):
+            continue
+        try:
+            d = ym.date().replace(day=int(m.group(1)))
+        except ValueError:
+            continue
+        for a in _re.finditer(r"(?i)(.+?)\s+(\d{1,2})(?:\s*-\s*\d{1,2})?\s*pm?\b\s*(dancehall|restaurant)?(?:\s*&\s*|\s*$)", m.group(2)):
+            name = _spoke_name(a.group(1))
+            early = "-" in a.group(0)[len(a.group(1)):]
+            if name:
+                items.append(("Broken Spoke", d, f"{int(a.group(2))}:00 PM", name, url, "", "", "Free" if early else "", ""))
+    return _rows(items, today)
+
+
 # ---- Timely month calendars (Continental Club + its Gallery, C-Boy's), drawn by script, so read in the runner's
 # browser. Each night's aria-label is "Sunday, 9:30pm - 11:59pm, Willie Pipkin & Friends, no location, 6 December 2026".
 _TIMELY = _re.compile(r"(?s)^\w+, (?:today, )?(\d{1,2}:\d{2}[ap]m)(?: - [^,]+)?, (.+), [^,]*, (\d{1,2} \w+ \d{4})$")
@@ -494,6 +536,7 @@ def parse_cboys(text, today):
 
 
 SOURCES = [
+    {"name": "Broken Spoke (typed list)", "parser": parse_brokenspoke, "urls": ["https://www.brokenspokeaustintx.net/events-calendar"]},
     {"name": "Continental Club (Timely)", "parser": parse_continental, "browser": True,
      "urls": ["https://events.timely.fun/74avt53i/?venues=678194628&nofilters=1"]},
     {"name": "Continental Club Gallery (Timely)", "parser": parse_gallery, "browser": True,
@@ -549,4 +592,10 @@ _HOME = [
 # Round 1 (_HOME, Dec 29 2026) is done: its copies are what the readers above were written on. Round 2 is the
 # rooms whose first page held no calendar.
 # Every reader is written, so nothing to capture; add ("name", "url"[, "browser"]) here to look at a new site.
-CAPTURE = []
+CAPTURE = [
+    ("whitehorse-frames", "https://www.thewhitehorseaustin.com/calendar", "frames"),
+    ("whitehorse-events-frames", "https://www.thewhitehorseaustin.com/events", "frames"),
+    ("sagebrush-new", "https://sagebrushaustin.com/"),
+    ("sagebrush-new-browser", "https://sagebrushaustin.com/", "browser"),
+    ("hotelvegas-dice", "https://dice.fm/venue/hotel-vegas-d89q", "plain-only"),
+]

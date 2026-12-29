@@ -57,9 +57,12 @@ def set_clock(city):
     fetch_headless.TIMEZONE = TZ
 
 
-def _rendered(url):
+def _rendered(url, frames=False):
     """A page whose calendar is drawn by its own script (Timely): read it in the runner's browser."""
     import fetch_headless
+    if frames:   # the embedded calendar only: the page around it is large
+        page = fetch_headless.fetch_headless(url, settle_s=12, frames=True)
+        return page[page.find("<!-- frame "):] if "<!-- frame " in page else ""
     return fetch_headless.fetch_headless(url, settle_s=8, click_next="#timely-next-month-arrow", times=2)
 
 
@@ -152,7 +155,7 @@ def run_sources(city, today):
         got = []
         for url in src["urls"]:
             try:
-                page = _rendered(url) if src.get("browser") else sv.fetch_tls(url) if src.get("tls") else sv.fetch(url)
+                page = _rendered(url, src["browser"] == "frames") if src.get("browser") else sv.fetch_tls(url) if src.get("tls") else sv.fetch(url)
                 got += aeg_rows(page, today, ids) if src.get("aeg") else (src["parser"](page, today) or [])
             except Exception as e:
                 print(f"  WARN: {src['name']}: {type(e).__name__}: {str(e)[:160]} ({url})")
@@ -415,9 +418,12 @@ def probe(key):
     for name, url, *opt in city.CAPTURE:
         try:
             try:
-                page = _rendered(url) if opt else sv.fetch(url)
-                how = "browser" if opt else "plain"
+                kind = opt[0] if opt else "plain"
+                page = _rendered(url, kind == "frames") if kind in ("browser", "frames") else sv.fetch(url)
+                how = kind
             except Exception:
+                if opt:   # "plain-only": a site that says no to the plain read is left alone
+                    raise
                 page = sv.fetch_tls(url)
                 how = "tls"
             page = page if isinstance(page, str) else str(page)

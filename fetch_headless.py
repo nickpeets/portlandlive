@@ -198,7 +198,7 @@ def _wait_out_challenge(page, budget_s):
     raise err
 
 
-def fetch_headless(url, wait_s=25, settle_s=2, headed=False, ua=_UA, click_next="", times=0):
+def fetch_headless(url, wait_s=25, settle_s=2, headed=False, ua=_UA, click_next="", times=0, frames=False):
     """Rendered HTML of `url` after the bot challenge clears. headed=True asks
     for a windowed browser (Sep 29 2026: Realm's fallback ran headless)."""
     try:
@@ -227,6 +227,12 @@ def fetch_headless(url, wait_s=25, settle_s=2, headed=False, ua=_UA, click_next=
                     break
                 time.sleep(settle_s)
                 out.append(page.content())
+            if frames:   # an embedded calendar (White Horse) lives in its own frame, outside page.content()
+                for f in page.frames[1:]:
+                    try:
+                        out.append(f"<!-- frame {f.url[:300]} -->\n" + f.content())
+                    except Exception:
+                        pass
             return "\n".join(out)
         finally:
             browser.close()
