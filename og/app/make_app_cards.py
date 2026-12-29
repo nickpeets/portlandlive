@@ -8,7 +8,9 @@ from PIL import Image, ImageDraw
 W, H = 1080, 1350
 CREAM, INK = (239, 226, 196), (40, 32, 26)
 DAYS = [
-  ("2026-12-18", "SWIPE", "RIGHT IF YOU'RE IN", "Every Portland show tonight,\none card at a time.", (47, 69, 57), CREAM, (181, 86, 43)),
+  # Dec 29 2026: this card said "RIGHT IF YOU'RE IN", which is wrong. Left = next show, right = back; swiping never
+  # marks a show (heart = save, check = I'm going). Try any app claim at rainorshows.com/?app=1 before posting it.
+  ("2026-12-18", "SWIPE", "TONIGHT'S PORTLAND SHOWS", "Left for the next show.\nRight to go back.", (47, 69, 57), CREAM, (181, 86, 43)),
   ("2026-12-19", "LISTEN", "BEFORE YOU BUY", "Tap Listen on any show and\nhear the band first.", (181, 86, 43), CREAM, (74, 40, 22)),
   ("2026-12-20", "FOLLOW", "YOUR BANDS", "The app tells you when they\nannounce a show.", (26, 95, 180), CREAM, (14, 50, 100)),
   ("2026-12-21", "GOING?", "TAP IT", "See who else is headed\nto the same show.", (239, 226, 196), INK, (181, 86, 43)),
@@ -30,7 +32,7 @@ for date, big, kick, sub, bg, fg, shadow in DAYS:
     for ln in sub.split("\n"):
         w = d.textlength(ln, font=fs); d.text(((W - w) / 2, y), ln, font=fs, fill=fg); y += 62
     fa = tp._font(54); t = "RAIN OR SHOWS APP"; w = d.textlength(t, font=fa); d.text(((W - w) / 2, H - 330), t, font=fa, fill=fg)
-    fn = tp._sans(34); t = "FREE ON THE APP STORE"; w = d.textlength(t, font=fn); d.text(((W - w) / 2, H - 255), t, font=fn, fill=fg)
+    fn = tp._sans(34); t = "FREE ON IPHONE AND ANDROID"; w = d.textlength(t, font=fn); d.text(((W - w) / 2, H - 255), t, font=fn, fill=fg)
     d.rectangle((0, H - 130, W, H), fill=(181, 86, 43) if bg != (181, 86, 43) else (47, 69, 57))
     fg2 = tp._font(56); g = "GO SEE LIVE MUSIC!"; w = d.textlength(g, font=fg2)
     d.text(((W - w) / 2 + 3, H - 108), g, font=fg2, fill=(90, 40, 18)); d.text(((W - w) / 2, H - 111), g, font=fg2, fill=CREAM)
