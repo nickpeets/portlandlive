@@ -592,6 +592,7 @@ def main():
     sv._mcmenamins_filter_html = lambda s, t, vid: p1
     sv._mcmenamins_scroll_html = lambda s, vid, page_size=100: frag
     sv.MCMENAMINS_VENUES = {"55": "White Eagle Saloon"}
+    sv.MCMENAMINS_FILL_VENUES = {}   # Crystal fill-only rows: dec29_crystal_fill_check
     rows = sv.parse_mcmenamins("<html></html>", TODAY)
     n_t = sum(1 for r in rows if (r.get("time") or "").strip()); n_a = sum(1 for r in rows if (r.get("age") or "").strip())
     # Show time, not doors: 7 of these 10 cards read "7:30pm doors, 8pm show".
@@ -2555,6 +2556,48 @@ def dec21_audit_check():
     print("  ok   dec21 audit                   Beach Hut NYE band in, no-music days out; Birch NYE split; Goodfoot upstairs DJs kept")
 
 
+def dec29_crystal_fill_check():
+    # Dec 29 2026 repair: Crystal Ballroom's McMenamins-promoted nights (Mary
+    # Wallopers, Trampled by Turtles...) reached neither Monqui nor Ticketmaster.
+    # The McMenamins reader now reads location 2 as fill-only: a row lands only
+    # on a date with no other Crystal row, so Monqui/TM rows and slugs stay.
+    import datetime as _dt, build_shows as bld
+    today = _dt.date(2026, 12, 29)
+    frag = open(os.path.join(HERE, "fixtures", "mcmenamins-crystal-fill.html"), encoding="utf-8").read()
+    saved = (sv._mcmenamins_session_get, sv._mcmenamins_filter_html, sv._mcmenamins_scroll_html,
+             sv.MCMENAMINS_VENUES, sv.MCMENAMINS_FILL_VENUES)
+    try:
+        sv._mcmenamins_session_get = lambda s, u: "<html></html>"
+        sv._mcmenamins_filter_html = lambda s, t, vid: "<html></html>"
+        sv._mcmenamins_scroll_html = lambda s, vid, page_size=250: frag if vid == "2" else "<html></html>"
+        sv.MCMENAMINS_VENUES = {}
+        sv.MCMENAMINS_FILL_VENUES = {"2": "Crystal Ballroom"}
+        rows = sv.parse_mcmenamins("<html></html>", today)
+    finally:
+        (sv._mcmenamins_session_get, sv._mcmenamins_filter_html, sv._mcmenamins_scroll_html,
+         sv.MCMENAMINS_VENUES, sv.MCMENAMINS_FILL_VENUES) = saved
+    held = [{"title": "Ninajirachi", "venue": "Crystal Ballroom", "date": "2027-01-05"},
+            {"title": "Sylvan Esso", "venue": "Crystal Ballroom", "date": "2027-02-22"}]
+    other, fill = bld.split_fill_only(held + rows)
+    n = bld.apply_fill_only(other, fill)
+    by = {r["date"]: r for r in other}
+    mw = by.get("2027-03-30", {})
+    ok = (len(rows) == 3 and all(r.get("_fill_only") and r["venue"] == "Crystal Ballroom" for r in rows)
+          and n == 2 and len(other) == 4
+          and by["2027-01-05"]["title"] == "Ninajirachi"          # Monqui row kept, no double
+          and mw.get("title") == "The Mary Wallopers" and mw.get("time") == "8:00 PM"
+          and mw.get("age") == "all-ages" and "TheMaryWallopers" in mw.get("imageUrl", "")
+          and mw.get("venueUrl", "").startswith("https://www.mcmenamins.com/events/278187")
+          and by["2027-02-19"]["age"] == "21+"
+          and not any("_fill_only" in r for r in other)
+          and "2" not in sv.MCMENAMINS_VENUES)
+    if not ok:
+        print(f"  FAIL dec29 crystal fill            n={n} rows={rows} other={other}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   dec29 crystal fill             McMenamins Crystal nights fill open dates only; poster/time/age read; Monqui row kept")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -2603,3 +2646,4 @@ if __name__ == "__main__":
     dec25_repair_check()
     lyonsden_stale_upcoming_check()
     dec28_repair_check()
+    dec29_crystal_fill_check()

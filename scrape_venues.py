@@ -4466,6 +4466,17 @@ MCMENAMINS_VENUES = {
     "5": "McMenamins Hotel Oregon",                   # McMinnville; locationID from its page (Sep 21 2026)
     "152": "McMenamins Wilsonville Old Church & Pub",  # Wilsonville
 }
+# Fill-only rooms (Dec 29 2026, daily auto-repair): Crystal Ballroom's own
+# McMenamins-promoted nights never reach Monqui or Ticketmaster -- the feed held
+# 33 Crystal rows while Songkick and mcmenamins.com list 41 (missing: NYE Bash
+# Dec 31, Fruition Jan 28, Osmani Garcia Feb 6, Trampled by Turtles Feb 19, Mike
+# Gordon Feb 21, The Mary Wallopers Mar 30, Enjambre May 16, The Hellp May 18).
+# These rows carry "_fill_only": build_shows keeps one only on a date where no
+# other source has a row at that room, so every Monqui/Ticketmaster row and its
+# slug stays exactly as it was (the double-listing the comment above warns of).
+MCMENAMINS_FILL_VENUES = {
+    "2": "Crystal Ballroom",
+}
 # Kennedy School is a pub/hotel whose music-calendar entries are mostly NOT
 # music (the first live run was 8-of-10 non-music: building tours, bingo,
 # OMSI Science Pub, a film networking night). Rather than pollute a live-music
@@ -4883,7 +4894,8 @@ def parse_mcmenamins(html, today):
     except Exception as e:
         print(f"  WARN: McMenamins seed GET failed: {e}")
         return out
-    for vid, vname in MCMENAMINS_VENUES.items():
+    fill_ids = set(MCMENAMINS_FILL_VENUES)
+    for vid, vname in list(MCMENAMINS_VENUES.items()) + list(MCMENAMINS_FILL_VENUES.items()):
         try:
             page = _mcmenamins_filter_html(session, token_html, vid)
         except Exception as e:
@@ -4966,6 +4978,8 @@ def parse_mcmenamins(html, today):
                         "age": _age_in_text(card.get_text(" "))}
             if _MCM_COMEDY.search(title):
                 row["contentType"] = "comedy"
+            if vid in fill_ids:
+                row["_fill_only"] = True
             out.append(row)
     return out
 

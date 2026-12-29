@@ -192,6 +192,31 @@ def prefer_venue_feed(shows):
         print(f"  Venue's own feed wins: {dropped} other-source row(s) dropped ({', '.join(VENUE_OWN_FEED)})")
     return out
 
+def split_fill_only(shows):
+    """Pull out rows a source marked "_fill_only" (McMenamins' Crystal Ballroom
+    list, Dec 29 2026). Returns (other rows, fill rows)."""
+    keep, fill = [], []
+    for s in shows:
+        (fill if s.get("_fill_only") else keep).append(s)
+    return keep, fill
+
+
+def apply_fill_only(shows, fill):
+    """Pure: add each fill row only on a date where no other row sits at its
+    venue, so the room's existing rows (and their slugs) are never doubled or
+    renamed. Mutates and returns `shows`; strips the marker."""
+    taken = {(s.get("venue", ""), (s.get("date") or "")[:10]) for s in shows}
+    added = 0
+    for r in fill:
+        k = (r.get("venue", ""), (r.get("date") or "")[:10])
+        if k in taken:
+            continue
+        r = dict(r); r.pop("_fill_only", None)
+        shows.append(r); added += 1
+        taken.add(k)
+    return added
+
+
 def dedupe_shows(shows):
     """One row per (title, venue, date); extra show times go in `times`.
     Returns (deduped, time_collisions)."""
@@ -2955,6 +2980,9 @@ def main():
     # The submissions line: shows venues and people sent in, reviewed and
     # approved. They join the scrape here and go through the same dedupe,
     # so a submitted show that the scraper also found collapses to one row.
+    # Fill-only rows sit out until every other source (submissions, festivals,
+    # Ticketmaster) has placed its rows; see apply_fill_only.
+    shows, _fill = split_fill_only(shows)
     shows = fold_submissions(shows, fetch_approved_submissions())
     festival_apply(shows)
     # Any row missing its neighborhood or address gets them from VENUE_INFO
@@ -2989,6 +3017,10 @@ def main():
         _u = ", ".join(f"{v} ({c})" for v, c in _unc.most_common(15))
         print(f"  Ticketmaster: {len(_tm_events)} events -> {_m} matched, {_a} added"
               + (f"; {sum(_unc.values())} at venues not covered: {_u}" if _unc else ""))
+    if _fill:
+        _fa = apply_fill_only(shows, _fill)
+        print(f"  Fill-only: {_fa} of {len(_fill)} row(s) added on open dates "
+              f"({', '.join(sorted({r.get('venue','') for r in _fill}))})")
 
     # Vivid Seats: exact resale links from the Impact catalog. See the block
     # above. Runs after Ticketmaster so TM-added rows can match too.
