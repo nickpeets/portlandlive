@@ -4477,6 +4477,14 @@ MCMENAMINS_VENUES = {
 MCMENAMINS_FILL_VENUES = {
     "2": "Crystal Ballroom",
 }
+# Location 2 is the whole Crystal block (Ringlers, Lola's Room, the bars): the
+# first build read 115 cards, the ballroom's own nights all linking
+# crystalballroompdx.com/events/<id>, the rest (Music Bingo, Drag Karaoke, the
+# Shamrock Irish nights, Dance Flashbacks) mcmenamins.com/events. Only the
+# ballroom's own links are kept; Lola's Room has its own source. Building
+# tours and the record fair are not shows.
+_MCM_FILL_KEEP = {"Crystal Ballroom": re.compile(r"^https?://(www\.)?crystalballroompdx\.com/", re.I)}
+_MCM_FILL_SKIP = re.compile(r"history\s*&\s*art\s*tour|\brecord\s+show\b|\bbingo\b", re.I)
 # Kennedy School is a pub/hotel whose music-calendar entries are mostly NOT
 # music (the first live run was 8-of-10 non-music: building tours, bingo,
 # OMSI Science Pub, a film networking night). Rather than pollute a live-music
@@ -4979,6 +4987,9 @@ def parse_mcmenamins(html, today):
             if _MCM_COMEDY.search(title):
                 row["contentType"] = "comedy"
             if vid in fill_ids:
+                keep = _MCM_FILL_KEEP.get(vname)
+                if (keep and not keep.match(url)) or _MCM_FILL_SKIP.search(title):
+                    continue
                 row["_fill_only"] = True
             out.append(row)
     return out

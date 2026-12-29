@@ -205,6 +205,9 @@ def apply_fill_only(shows, fill):
     """Pure: add each fill row only on a date where no other row sits at its
     venue, so the room's existing rows (and their slugs) are never doubled or
     renamed. Mutates and returns `shows`; strips the marker."""
+    # Only other sources' rows block a date: two fill rows the same night
+    # (a 10 AM building tour and the evening show, Dec 29 2026) both stand,
+    # else the first one hid Fruition and the NYE ball.
     taken = {(s.get("venue", ""), (s.get("date") or "")[:10]) for s in shows}
     added = 0
     for r in fill:
@@ -213,7 +216,6 @@ def apply_fill_only(shows, fill):
             continue
         r = dict(r); r.pop("_fill_only", None)
         shows.append(r); added += 1
-        taken.add(k)
     return added
 
 

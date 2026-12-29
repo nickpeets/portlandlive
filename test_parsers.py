@@ -2578,16 +2578,21 @@ def dec29_crystal_fill_check():
          sv.MCMENAMINS_VENUES, sv.MCMENAMINS_FILL_VENUES) = saved
     held = [{"title": "Ninajirachi", "venue": "Crystal Ballroom", "date": "2027-01-05"},
             {"title": "Sylvan Esso", "venue": "Crystal Ballroom", "date": "2027-02-22"}]
-    other, fill = bld.split_fill_only(held + rows)
+    # Two fill rows one night both stand (only other sources block a date).
+    two = [{"title": "Early", "venue": "Crystal Ballroom", "date": "2027-07-01", "_fill_only": True},
+           {"title": "Late", "venue": "Crystal Ballroom", "date": "2027-07-01", "_fill_only": True}]
+    other, fill = bld.split_fill_only(held + rows + two)
     n = bld.apply_fill_only(other, fill)
     by = {r["date"]: r for r in other}
     mw = by.get("2027-03-30", {})
-    ok = (len(rows) == 3 and all(r.get("_fill_only") and r["venue"] == "Crystal Ballroom" for r in rows)
-          and n == 2 and len(other) == 4
+    titles = [r["title"] for r in rows]
+    ok = (len(rows) == 4 and all(r.get("_fill_only") and r["venue"] == "Crystal Ballroom" for r in rows)
+          and "Fruition" in titles and not any("Bingo" in t or "Shamrock" in t or "Tour" in t for t in titles)
+          and n == 5 and len(other) == 7
           and by["2027-01-05"]["title"] == "Ninajirachi"          # Monqui row kept, no double
           and mw.get("title") == "The Mary Wallopers" and mw.get("time") == "8:00 PM"
           and mw.get("age") == "all-ages" and "TheMaryWallopers" in mw.get("imageUrl", "")
-          and mw.get("venueUrl", "").startswith("https://www.mcmenamins.com/events/278187")
+          and mw.get("venueUrl", "") == "https://crystalballroompdx.com/events/278187"
           and by["2027-02-19"]["age"] == "21+"
           and not any("_fill_only" in r for r in other)
           and "2" not in sv.MCMENAMINS_VENUES)
@@ -2595,7 +2600,7 @@ def dec29_crystal_fill_check():
         print(f"  FAIL dec29 crystal fill            n={n} rows={rows} other={other}")
         print("GATE FAILURE")
         sys.exit(1)
-    print("  ok   dec29 crystal fill             McMenamins Crystal nights fill open dates only; poster/time/age read; Monqui row kept")
+    print("  ok   dec29 crystal fill             ballroom's own crystalballroompdx.com nights fill open dates only; Ringlers/bingo/tour out; poster/time/age read; Monqui row kept")
 
 
 if __name__ == "__main__":
