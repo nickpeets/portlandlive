@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### claim-on-website — Claiming a page is website-only; the app links to it
+
+**2026-12-29.** Nick: "maybe the claim page as a artist or a venue should be a website only function". In the app, band and venue pages end with one small link, "Is this you? / Is this your venue? Claim it on our website", which opens that page in the phone's browser (appClaimLink, appWebUrl; Portland only until a city is in WEB_CITIES). It ends in ?claim=1, which puts the claim box at the top of the page (CLAIM_FOR). Website: venue pages now have a claim box too (they had none); claims are still an email to corrections@, no sign-in, with the address written out. Also fixed: a band or venue page that opened the app sometimes kept the website's layout, because it was drawn before the app's script ran.
+
 ### 24a755162 — Crystal fill: ballroom's own nights only
 
 **2026-12-29** (daily auto-repair, second pass). The verify build 797829c8 took Crystal Ballroom 33 -> 85: McMenamins location 2 is the whole Crystal block, so Ringlers' Music Bingo, Drag Karaoke, Shamrock Irish nights and Dance Flashbacks came in as ballroom shows (115 cards read, 68 added), and a 10 AM history tour blocked Fruition (Jan 28) and the NYE Y2K Ball (Dec 31). Now only cards linking crystalballroompdx.com/events/ are kept (tours, record fair, bingo skipped), and only other sources' rows block a date. Simulated on today's cards: 49 kept, 19 added, Crystal 52. Test dec29 crystal fill extended (Ringlers card, tour, two fill rows one night).
