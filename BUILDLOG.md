@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 24a755162 — Crystal fill: ballroom's own nights only
+
+**2026-12-29** (daily auto-repair, second pass). The verify build 797829c8 took Crystal Ballroom 33 -> 85: McMenamins location 2 is the whole Crystal block, so Ringlers' Music Bingo, Drag Karaoke, Shamrock Irish nights and Dance Flashbacks came in as ballroom shows (115 cards read, 68 added), and a 10 AM history tour blocked Fruition (Jan 28) and the NYE Y2K Ball (Dec 31). Now only cards linking crystalballroompdx.com/events/ are kept (tours, record fair, bingo skipped), and only other sources' rows block a date. Simulated on today's cards: 49 kept, 19 added, Crystal 52. Test dec29 crystal fill extended (Ringlers card, tour, two fill rows one night).
+
 ### c1a13d229 — Crystal Ballroom fills its McMenamins-promoted nights
 
 **2026-12-29** (daily auto-repair, Tuesday). Health on the 82bcbd85 build: six dark, two stale, the Goodfoot note, Lyons Den quiet. Crystal Ballroom stale (no new show since Dec 8): the feed held 33 rows (11 Monqui, the rest Ticketmaster) while Songkick and mcmenamins.com list 41. The eight missing are the room's own McMenamins bookings: NYE Bash Dec 31, Fruition Jan 28, Osmani Garcia Feb 6, Trampled by Turtles Feb 19, Mike Gordon Feb 21, The Mary Wallopers Mar 30 (checked on mcmenamins.com/events/278187: 8pm, all ages, poster), Enjambre May 16, The Hellp May 18. parse_mcmenamins now reads location 2 as fill-only (MCMENAMINS_FILL_VENUES, rows marked _fill_only); build_shows adds one only on a date with no other Crystal row after Ticketmaster has run, so Monqui/TM rows and slugs stay put. Test dec29 crystal fill. The Goodfoot: live-music list pages 1-2 match the snapshot Dec 29 - Feb 6, stamp moved to Dec 29. Left alone: Wolves & People Bar stale (3 to Feb 27, checked on earlier runs, no other source), dark Midtown Beer Garden 9 days, Norse Hall 24, Portland Art Museum, Tomorrow Theater, The Scout Wine Bar, Winona Grange (quiet rooms, may_be_empty/STALE_OK). Not Monday: no spot audit (next: venues 21-25, after CORNER14).
