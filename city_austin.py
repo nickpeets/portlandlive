@@ -59,6 +59,7 @@ VENUES = {
     "Sam's Town Point": ("South Austin", "2115 Allred Dr, Austin, TX 78748", "https://www.samstownpointatx.com/"),
     "Sagebrush": ("South Austin", "5500 S Congress Ave, Austin, TX 78745", "https://www.sagebrushtexas.com/"),
     "The Far Out Lounge": ("South Austin", "8504 S Congress Ave, Austin, TX 78745", "https://www.thefaroutaustin.com/"),
+    "29th Street Ballroom": ("UT Campus", "", "https://www.resoundpresents.com/"),
     "Emo's": ("Riverside", "", "https://www.emosaustin.com/"),
     "United Heritage Hall": ("Riverside", "", "https://www.unitedheritagehall.com/"),
     "Come and Take It Live": ("Riverside", "", "https://comeandtakeitproductions.com/"),
@@ -86,12 +87,14 @@ TM_ALIASES = {
     "Emos": "Emo's",
     "Emo's Austin": "Emo's",
     "Antone's": "Antone's Nightclub",
-    "Mohawk - Outdoor": "Mohawk", "Mohawk Outdoor": "Mohawk", "Mohawk (Outdoor)": "Mohawk",
+    "The Mohawk": "Mohawk", "Mohawk - Outdoor": "Mohawk", "Mohawk Outdoor": "Mohawk", "Mohawk (Outdoor)": "Mohawk",
     "Mohawk - Indoor": "Mohawk", "Mohawk Indoor": "Mohawk", "Mohawk (Indoor)": "Mohawk", "Mohawk Austin": "Mohawk",
     "RADIO/EAST": "Radio/East", "Radio East": "Radio/East",
     "Historic Scoot Inn": "Scoot Inn", "The Scoot Inn": "Scoot Inn",
     "The Far Out Lounge & Stage": "The Far Out Lounge", "The Far Out Lounge and Stage": "The Far Out Lounge",
     "Far Out Lounge": "The Far Out Lounge",
+    "Darrell K Royal Texas Memorial Stadium": "Darrell K Royal Stadium",
+    "Darrell K Royal - Memorial Stadium": "Darrell K Royal Stadium",
     "13th Floor": "The 13th Floor",
     "Kingdom Nightclub": "Kingdom",
     "White Horse": "The White Horse",
@@ -133,8 +136,206 @@ def neighborhood(name, address="", city="", postal=""):
     return c
 
 
-AEG_IDS = {}
-SOURCES = []                 # readers go here once the captures show each room's calendar
+AEG_IDS = {}                 # the probe finds United Heritage Hall's (413) on its own site
+
+
+def _sv():
+    import scrape_venues
+    return scrape_venues
+
+
+def _soup(text):
+    from bs4 import BeautifulSoup
+    return BeautifulSoup(text or "", "html.parser")
+
+
+def _txt(el):
+    return _re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip() if el else ""
+
+
+def _clock(t):
+    """'8:00PM' / '9 pm' -> '8:00 PM' (or '')."""
+    m = _re.search(r"(?i)\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b", t or "")
+    return f"{int(m.group(1)) % 12 or 12}:{m.group(2) or '00'} {m.group(3).upper()}M" if m else ""
+
+
+def _day(txt, today):
+    """'Thu Dec 31' / 'Saturday, January 2, 2027' -> date; a date with no year is the next one due."""
+    import datetime as _dt
+    m = _re.search(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?\b", txt or "")
+    if not m:
+        return None
+    mon = "jan feb mar apr may jun jul aug sep oct nov dec".split().index(m.group(1).lower()) + 1
+    try:
+        if m.group(3):
+            return _dt.date(int(m.group(3)), mon, int(m.group(2)))
+        d = _dt.date(today.year, mon, int(m.group(2)))
+        return d if d >= today - _dt.timedelta(days=30) else d.replace(year=today.year + 1)
+    except ValueError:
+        return None
+
+
+def _rows(items, today):
+    """(venue, date, time, title, url, img, age, price, tickets) -> rows inside the window, one per night + title."""
+    import datetime as _dt
+    sv = _sv()
+    out, seen, horizon = [], set(), today + _dt.timedelta(days=sv.HORIZON_DAYS)
+    for venue, d, tm, title, url, img, age, price, tix in items:
+        if not d or not title or not (today <= d <= horizon) or (venue, d, tm, title.lower()) in seen:
+            continue
+        seen.add((venue, d, tm, title.lower()))
+        r = sv._batch_row(venue, d.isoformat(), tm, title, url, img, age)
+        if price:
+            r["price"] = price
+        if tix and tix.startswith("http"):
+            r["ticketUrl"] = tix
+        out.append(r)
+    return out
+
+
+# ---- Resound Presents (the promoter behind Mohawk, Radio/East and 29th Street Ballroom): one See Tickets list
+# for every room. It books San Antonio, Dallas and Houston too, so only the Austin rooms below are kept.
+RESOUND_ROOMS = {
+    "Mohawk": "Mohawk", "RADIO/EAST": "Radio/East", "29th Street Ballroom": "29th Street Ballroom",
+    "Moonline": "Moonline", "Antone's Nightclub": "Antone's Nightclub", "Central Machine Works": "Central Machine Works",
+    "United Heritage Hall": "United Heritage Hall", "Kingdom": "Kingdom", "Kingdom Nightclub": "Kingdom",
+    "The 13th Floor": "The 13th Floor", "Hotel Vegas": "Hotel Vegas",
+    "ACL Live at the Moody Theater": "ACL Live at the Moody Theater",
+}
+
+
+def parse_resound(text, today):
+    items = []
+    for c in _soup(text).select(".seetickets-list-event-container"):
+        room = RESOUND_ROOMS.get(_re.sub(r"^at\s+", "", _txt(c.select_one(".venue"))).replace("\u2019", "'"))
+        a = c.select_one(".event-title a[href]")
+        if not room or not a:
+            continue
+        title, sup = _txt(a), _txt(c.select_one(".supporting-talent"))
+        if sup and sup.lower() not in title.lower():
+            title += f" (w/ {_re.sub(r'(?i)^(with|w/)\s*', '', sup)})"
+        im = c.select_one("img.seetickets-list-view-event-image")
+        items.append((room, _day(_txt(c.select_one(".event-date")), today),
+                      _clock(_txt(c.select_one(".see-showtime"))) or _clock(_txt(c.select_one(".see-doortime"))),
+                      title, a["href"], (im.get("src") or "") if im else "", "", "", a["href"]))
+    return _rows(items, today)
+
+
+# ---- Bandzoogle calendars: Elephant Room (cards) and Sam's Town Point (a table). Page 1 is in the page; the
+# later pages come from the pager's own links (calendar_page=N), read until they run out or pass 12.
+def _bz_pages(text, origin):
+    from urllib.parse import urljoin
+    yield text
+    links = [a["href"] for a in _soup(text).select(".pagination a[href*='calendar_page=']")]
+    nums = [int(m.group(1)) for m in (_re.search(r"calendar_page=(\d+)", h) for h in links) if m]
+    if not nums:
+        return
+    base = _re.sub(r"calendar_page=\d+", "calendar_page=%d", links[0].replace("%", "%%"))
+    for n in range(2, min(max(nums), 12) + 1):
+        try:
+            yield _sv().fetch(urljoin(origin, base % n))
+        except Exception as e:
+            print(f"  WARN: {origin}: calendar page {n}: {type(e).__name__}: {str(e)[:120]}")
+            return
+
+
+_BZ_SKIP = _re.compile(r"(?i)\bclosed\b|in observance of|private (event|party)|\btrivia\b|\bkaraoke\b|\bbingo\b")
+
+
+def _bandzoogle(text, today, venue, origin, age=""):
+    items = []
+    for page in _bz_pages(text, origin):
+        s = _soup(page)
+        for t in s.select("template"):      # a turbo-stream answer wraps its rows in <template>
+            t.unwrap()
+        for c in s.select(".event-detail, tr"):
+            when = c.select_one(".date-long") or c.select_one(".event-when")
+            a = c.select_one(".event-title a[href]") or c.select_one("td.event-name a[href]")
+            if not when or not a:
+                continue
+            title = _txt(a)
+            if _BZ_SKIP.search(title):
+                continue
+            im = c.select_one(".event-image img")
+            img = (im.get("src") or "") if im else ""
+            url = a["href"].split("?")[0]
+            items.append((venue, _day(_txt(when), today), _clock(_txt(when.select_one(".time"))), title,
+                          url if url.startswith("http") else origin.rstrip("/") + "/calendar",
+                          "https:" + img if img.startswith("//") else img, age, "", ""))
+    return _rows(items, today)
+
+
+# ---- RockHouse Partners cards (Kingdom, Come and Take It Live): Portland's Wonder Ballroom reader, relabelled.
+_RHP_SKIP = _re.compile(r"(?i)ticket raffle|golden ticket")
+
+
+def _rhp(text, today, venue, slug):
+    """slug: the room in each event's address. Come and Take It books other Texas cities on the same page."""
+    out, s = [], _soup(text)
+    for c in s.select(".rhpSingleEvent"):
+        a = c.select_one("a#eventTitle") or c.select_one("a.url")
+        if not a or f"/{slug}/" not in (a.get("href") or ""):
+            c.decompose()
+    for r in _sv()._wonder_rhp_rows(s, today):
+        if _RHP_SKIP.search(r["title"]):
+            continue
+        r.update({"venue": venue, "neighborhood": VENUES[venue][0], "address": VENUES[venue][1]})
+        out.append(r)
+    return out
+
+
+# ---- Parker Jazz Club (Turntable Tickets): one card per show per night, each set time on the card.
+def parse_parker(text, today):
+    import datetime as _dt
+    items = []
+    for c in _soup(text).select(".show-card"):
+        a, h = c.select_one("a.show-link[href]"), c.select_one("h2")
+        m = _re.search(r"/(\d{4})-(\d{2})-(\d{2})$", a["href"]) if a else None
+        if not m or not h:
+            continue
+        times = _re.findall(r"(?i)\d{1,2}:\d{2}\s*[AP]M(?=\s*SHOW)", _txt(c)) or [""]
+        im = c.select_one("img")
+        items.append(("Parker Jazz Club", _dt.date(*map(int, m.groups())), _clock(times[0]), _txt(h),
+                      "https://parker-jazz.turntabletickets.com" + a["href"], (im.get("src") or "") if im else "", "21+", "", ""))
+    return _rows(items, today)
+
+
+# ---- Chess Club: its own list; the time is the doors time unless the write-up has set times.
+def parse_chessclub(text, today):
+    items = []
+    for c in _soup(text).select(".recspec-events--event"):
+        when, body, im, a = _txt(c.select_one("time")), _txt(c.select_one(".recspec-events--event-content")), c.select_one("img"), c.select_one("a[href]")
+        st = _re.search(r"(?i)set times:\s*(\d{1,2}(?::\d{2})?\s*[ap]m)", body)
+        items.append(("Chess Club", _day(when, today), _clock(st.group(1) if st else when), _txt(c.select_one("h2")),
+                      "https://www.chessclubaustin.com/", (im.get("src") or "") if im else "", _sv()._norm_age(body[:600]), "",
+                      a["href"] if a else ""))
+    return _rows(items, today)
+
+
+def _tribe(venue, url):
+    return lambda t, d: _sv()._tribe_rows(t, d, venue, url, skip=_BZ_SKIP)
+
+
+SOURCES = [
+    {"name": "Resound Presents (all rooms)", "parser": parse_resound, "urls": ["https://www.resoundpresents.com/"]},
+    {"name": "Saxon Pub (Tribe REST)", "parser": _tribe("Saxon Pub", "https://thesaxonpub.com/"), "tls": True,
+     "urls": ["https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50"]},
+    {"name": "Flamingo Cantina (Tribe REST)", "parser": _tribe("Flamingo Cantina", "https://flamingocantina.com/calendar/list/"),
+     "urls": ["https://flamingocantina.com/wp-json/tribe/events/v1/events?per_page=50"]},
+    {"name": "Elephant Room (Bandzoogle)", "parser": lambda t, d: _bandzoogle(t, d, "Elephant Room", "https://www.elephantroom.com"),
+     "urls": ["https://www.elephantroom.com/calendar"]},
+    {"name": "Sam's Town Point (Bandzoogle)", "parser": lambda t, d: _bandzoogle(t, d, "Sam's Town Point", "https://www.samstownpointatx.com"),
+     "urls": ["https://www.samstownpointatx.com/calendar"]},
+    {"name": "Kingdom (RHP)", "parser": lambda t, d: _rhp(t, d, "Kingdom", "kingdom-nightclub"), "urls": ["https://kingdomnightclub.com/events/"]},
+    {"name": "Come and Take It Live (RHP)", "parser": lambda t, d: _rhp(t, d, "Come and Take It Live", "come-and-take-it-live"),
+     "urls": ["https://comeandtakeitproductions.com/"]},
+    {"name": "Parker Jazz Club (Turntable)", "parser": parse_parker, "urls": ["https://parker-jazz.turntabletickets.com/"]},
+    {"name": "Chess Club (events)", "parser": parse_chessclub, "urls": ["https://www.chessclubaustin.com/"]},
+    {"name": "Little Longhorn Saloon (Google Calendar)",
+     "parser": lambda t, d: _sv()._gcal_venue(t, d, "Little Longhorn Saloon", "https://www.thelittlelonghornsaloon.com/music-calendar",
+                                              skip=_BZ_SKIP, repeat_days=45),
+     "urls": ["https://calendar.google.com/calendar/ical/littlelonghorncalendar%40gmail.com/public/basic.ics"]},
+]
 
 # Pages the Actions runner saves to austin/captures/ (the sandbox can't reach venue sites).
 _HOME = [
@@ -156,13 +357,24 @@ _HOME = [
     ("creekcave", "https://creekandcave.com/"), ("mothership", "https://comedymothership.com/shows"),
     ("chessclub", "https://www.chessclubaustin.com/"), ("thirteenth", "https://www.the13thflooraustin.com/"),
 ]
-CAPTURE = _HOME + [
-    ("saxon-tribe", "https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("saxon-wpjson", "https://thesaxonpub.com/wp-json/"),
-    ("sagebrush-wpjson", "https://www.sagebrushtexas.com/wp-json/"),
-    ("sagebrush-tribe", "https://www.sagebrushtexas.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("mohawk-wpjson", "https://mohawkaustin.com/wp-json/"),
-    ("resound-wpjson", "https://www.resoundpresents.com/wp-json/"),
-    ("continental-sqs", "https://continentalclub.com/austin?format=json"),
-    ("elephant-2", "https://www.elephantroom.com/calendar?page=2"),
+# Round 1 (_HOME, Dec 29 2026) is done: its copies are what the readers above were written on. Round 2 is the
+# rooms whose first page held no calendar.
+CAPTURE = [
+    ("continental-cal", "https://continentalclub.com/api/open/GetItemsByMonth?month=01-2027&collectionId=56d85e37c2ea51353ba31d34"),
+    ("continental-main", "https://continentalclub.com/austin?format=main-content"),
+    ("cboys-main", "https://www.cboys.com/calendar?format=main-content"),
+    ("whitehorse-events", "https://www.thewhitehorseaustin.com/events"),
+    ("brokenspoke-events", "https://www.brokenspokeaustintx.net/events"),
+    ("sahara-shows", "https://www.saharalounge.com/shows/"),
+    ("radiosouth", "https://radio-coffee-beer.webflow.io/radio-south"),
+    ("farout-events", "https://www.thefaroutaustin.com/events.html"),
+    ("longhorn-ics", "https://calendar.google.com/calendar/ical/littlelonghorncalendar%40gmail.com/public/basic.ics"),
+    ("mohawk-events", "https://mohawkaustin.com/events/"),
+    ("flamingo-tribe", "https://flamingocantina.com/wp-json/tribe/events/v1/events?per_page=50"),
+    ("creekcave-cal", "https://creekandcave.com/calendar"),
+    ("capcity-events", "https://www.capcitycomedy.com/events"),
+    ("holeinthewall-2", "https://holeinthewallaustin.com/"),
+    ("hotelvegas-2", "https://texashotelvegas.com/"),
+    ("elephant-p2", "https://www.elephantroom.com/calendar/features/load/calendar_feature_1147558.turbo_stream?calendar_page=2"),
+    ("parker-cal", "https://parker-jazz.turntabletickets.com/calendar"),
 ]
