@@ -341,7 +341,7 @@ def parse_sahara(text, today):
         if m2:
             tm = _clock(m2.group(1) + "pm")
         for line in lines:
-            if _re.search(r"(?i)\brehearsal\b|\b(doors|party) at \d|^all ages|^free\b", line):   # staff notes, not acts
+            if _re.search(r"(?i)\brehearsal\b|\b(doors|party) at \d|^all ages|^free\b|\bhold\b|\bfilm shoot\b", line):   # staff notes, not acts
                 continue
             t = _re.match(r"(?i)^(\d{1,2})(?::(\d{2}))?\s*(p|pm|a|am)?\s+(.+)$", line)
             if t:
@@ -352,6 +352,36 @@ def parse_sahara(text, today):
         if acts and not _re.search(r"(?i)private event", a.get_text(" ")):
             items.append(("Sahara Lounge", _dt.date(*map(int, m.groups())), tm, ", ".join(acts),
                           "https://www.saharalounge.com/shows/", "", "", "", ""))
+    return _rows(items, today)
+
+
+# ---- Radio Coffee & Beer / Radio/East / Radio Rosewood: the public feed behind their Prekindle calendar.
+# Music and comedy only: trivia, markets and writers' nights are a big part of the calendar.
+_RADIO = {"Radio Coffee & Beer (South)": "Radio Coffee & Beer", "Radio/East": "Radio/East", "Radio Rosewood": "Radio Rosewood"}
+_RADIO_SKIP = _re.compile(r"(?i)trivia|\bmarket\b|writers|\bsalon\b|storytime|shakespeare|\bbook\b|\byoga\b|\bswap\b|workshop|talent show|\bbingo\b|karaoke")
+
+
+def parse_radio(text, today):
+    import json as _json, datetime as _dt
+    m = _re.search(r"^\s*callback\((.*)\)\s*;?\s*$", text or "", _re.S)
+    try:
+        data = _json.loads(m.group(1) if m else text)
+    except Exception:
+        return []
+    items = []
+    for e in data.get("events") or []:
+        room, title = _RADIO.get(e.get("venue") or ""), (e.get("title") or "").strip()
+        if not room or _RADIO_SKIP.search(title):
+            continue
+        try:
+            d = _dt.datetime.strptime(e.get("date") or "", "%m/%d/%Y").date()
+        except ValueError:
+            continue
+        title = _re.sub(r"(?i)^radio/east presents:\s*", "", title)
+        link = (e.get("dtfLinks") or [""])[0].replace("http://", "https://")
+        price = "Free" if "Free" in (e.get("dtfNames") or []) else ""
+        items.append((room, d, _clock(e.get("time")), title, link or VENUES["Radio/East"][2], e.get("imageUrl") or "",
+                      _sv()._norm_age(e.get("ages") or ""), price, link))
     return _rows(items, today)
 
 
@@ -418,13 +448,15 @@ def parse_creek(text, today):
 
 
 SOURCES = [
+    {"name": "Radio Coffee / Radio/East / Rosewood (Prekindle)", "parser": parse_radio,
+     "urls": ["https://www.prekindle.com/api/events/organizer/-2852852648538121270"]},
     {"name": "Sahara Lounge (month grid)", "parser": parse_sahara, "tls": True,
      "urls": ["https://www.brownbearsw.com/cal/sahara?Date=" + m for m in _months(3)]},
     {"name": "Cap City Comedy Club (SeatEngine)", "parser": parse_capcity, "urls": ["https://www.capcitycomedy.com/events"]},
     {"name": "The Creek and the Cave (calendar)", "parser": parse_creek, "urls": ["https://creekandcave.com/calendar"]},
     {"name": "Resound Presents (all rooms)", "parser": parse_resound, "urls": ["https://www.resoundpresents.com/"]},
     {"name": "Saxon Pub (Tribe REST)", "parser": _tribe("Saxon Pub", "https://thesaxonpub.com/"), "tls": True,
-     "urls": ["https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=%d" % n for n in range(1, 6)]},
+     "urls": ["https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=%d" % n for n in range(1, 3)]},
     {"name": "Flamingo Cantina (Tribe REST)", "parser": _tribe("Flamingo Cantina", "https://flamingocantina.com/calendar/list/"),
      "urls": ["https://flamingocantina.com/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Elephant Room (Bandzoogle)", "parser": lambda t, d: _bandzoogle(t, d, "Elephant Room", "https://www.elephantroom.com"),
@@ -464,15 +496,9 @@ _HOME = [
 ]
 # Round 1 (_HOME, Dec 29 2026) is done: its copies are what the readers above were written on. Round 2 is the
 # rooms whose first page held no calendar.
-# Round 3: the calendar services behind Continental / C-Boy's (Timely) and Radio Coffee / Radio/East (Prekindle).
+# Round 4: Continental / C-Boy's (Timely), rendered: the list is drawn by the page's own script.
 CAPTURE = [
-    ("continental-timely", "https://events.timely.fun/74avt53i/?venues=678194628&nofilters=1"),
-    ("cboys-timely", "https://events.timely.fun/r5bk3h1a/"),
-    ("prekindle-loader", "https://www.prekindle.com/js/pk-cal-loader.js"),
-    ("prekindle-radio", "https://www.prekindle.com/api/events/organizer/-2852852648538121270"),
-    ("whitehorse-home", "https://www.thewhitehorseaustin.com/"),
-    ("whitehorse-calendar", "https://www.thewhitehorseaustin.com/calendar"),
-    ("brokenspoke-calendar", "https://www.brokenspokeaustintx.net/events-calendar"),
-    ("sagebrush-events", "https://www.sagebrushtexas.com/events/"),
-    ("sahara-month", "https://www.brownbearsw.com/cal/sahara?Date=" + _months(2)[1]),
+    ("continental-timely", "https://events.timely.fun/74avt53i/?venues=678194628&nofilters=1", "browser"),
+    ("gallery-timely", "https://events.timely.fun/74avt53i/?nofilters=1", "browser"),
+    ("cboys-timely", "https://events.timely.fun/r5bk3h1a/", "browser"),
 ]

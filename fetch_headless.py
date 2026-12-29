@@ -131,6 +131,9 @@ def _launch(p):
     )
 
 
+TIMEZONE = "America/Los_Angeles"   # build_city.set_clock swaps it for a city in another time zone
+
+
 def _new_context(browser, ua=_UA):
     # ua=None keeps the browser's own user agent (Nov 10 2026). The fixed
     # _UA says Chrome/128 while the runner installs the newest Chromium, so
@@ -141,7 +144,7 @@ def _new_context(browser, ua=_UA):
         **kw,
         viewport={"width": 1366, "height": 900},
         locale="en-US",
-        timezone_id="America/Los_Angeles",
+        timezone_id=TIMEZONE,
     )
 
 

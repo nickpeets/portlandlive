@@ -53,6 +53,14 @@ def set_clock(city):
     bs._sv()._ASP_PDT = ZoneInfo(TZ)
     seo_pages.PT = ZoneInfo(TZ)
     seo_pages.PT_NAME = TZ
+    import fetch_headless
+    fetch_headless.TIMEZONE = TZ
+
+
+def _rendered(url):
+    """A page whose calendar is drawn by its own script (Timely): read it in the runner's browser."""
+    import fetch_headless
+    return fetch_headless.fetch_headless(url, settle_s=10)
 
 
 def _today():
@@ -144,7 +152,7 @@ def run_sources(city, today):
         got = []
         for url in src["urls"]:
             try:
-                page = sv.fetch_tls(url) if src.get("tls") else sv.fetch(url)
+                page = _rendered(url) if src.get("browser") else sv.fetch_tls(url) if src.get("tls") else sv.fetch(url)
                 got += aeg_rows(page, today, ids) if src.get("aeg") else (src["parser"](page, today) or [])
             except Exception as e:
                 print(f"  WARN: {src['name']}: {type(e).__name__}: {str(e)[:160]} ({url})")
@@ -404,11 +412,11 @@ def probe(key):
         print(f"  radius {rad} mi: {len(evs)} events at {len(rooms)} rooms; towns {dict(towns.most_common(12))}")
     sv = bs._sv()
     aeg, caps = set(), {}
-    for name, url in city.CAPTURE:
+    for name, url, *opt in city.CAPTURE:
         try:
             try:
-                page = sv.fetch(url)
-                how = "plain"
+                page = _rendered(url) if opt else sv.fetch(url)
+                how = "browser" if opt else "plain"
             except Exception:
                 page = sv.fetch_tls(url)
                 how = "tls"
