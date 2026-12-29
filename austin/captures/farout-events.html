@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+<head>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-180298906-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-180298906-1');
+</script>
+
+  <title>The Far Out Lounge and Stage - Austin, TX â Events</title>
+  <!-- Compressed CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/foundation-sites@6.4.3/dist/css/foundation.min.css" integrity="sha256-GSio8qamaXapM8Fq9JYdGNTvk/dgs+cMLgPeevOYEx0= sha384-wAweiGTn38CY2DSwAaEffed6iMeflc0FMiuptanbN4J+ib+342gKGpvYRWubPd/+ sha512-QHEb6jOC8SaGTmYmGU19u2FhIfeG+t/hSacIWPpDzOp5yygnthL3JwnilM7LM1dOAbJv62R+/FICfsrKUqv4Gg==" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Roboto:wght@300;400;500;700&family=Rokkitt:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<script
+  src="https://code.jquery.com/jquery-3.4.1.min.js"
+  integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
+  crossorigin="anonymous"></script>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body id="events" class="purple">
+
+  <header>
+    <div class='banner grid-x grid-margin-x align-middle'>
+      <h1 class="show-for-sr">The Far Out Lounge and Stage</h1>
+      <div class="cell shrink title">
+          <img src='imgs/Logo VWB.png' alt='Far Out Lounge Logo' />
+      </div>
+      <div class='cell auto'>
+        <nav class="grid-x">
+          <a class="cell shrink" href="index.html" class="selected">Home</a>
+          <a class="cell shrink selected" href="events.html">Events</a>
+          <a class="cell shrink" href="menus.html">Menus</a>
+          <a class="cell shrink" href="about.html">About</a>
+          <a href="https://vivus-supply.myshopify.com/collections/the-far-out" target="_blank">Merch</a>
+          <a class="cell shrink" href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+
+    <article id="eventList">
+
+      <section>
+
+        <div class="grid-x grid-margin-x align-middle">
+          <div class="cell">
+              <h2>Events</h2>
+          </div>
+        </div>
+
+        <div class="grid-x grid-margin-x list"> </div>
+
+        <div class="grid-x grid-margin-x loading-msg">
+          <div class="cell">
+            <p class="text-center">
+              Loading, please wait...
+            </p>
+          </div>
+        </div>
+
+      </section>
+    </article>
+
+  </main>
+  <footer class="main-footer">
+    <div class="container">
+      <div class="grid-x grid-margin-x align-middle">
+        <div class="cell medium-6 text-right">
+          <div class="hours">
+            <p>
+              HOURS:<br />
+              Sunday - Thursday: 11am - 12am<br />
+              Friday - Saturday: 11am - 2am<br />
+            </p>
+            <p>
+              ADDRESS:<br />
+              8504 S Congress Ave<br />
+              Austin, TX 78745
+            </p>
+          </div>
+
+        </div>
+        <div class="cell medium-4 show-for-medium">
+          <div class="google-maps photo-frame-small red">
+
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3449.256263658215!2d-97.78784288409287!3d30.172672819456885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x865b4d703c30f17b%3A0x61c47cb00c0ef387!2sThe%20Far%20Out%20Lounge%20%26%20Stage!5e0!3m2!1sen!2sus!4v1585680038606!5m2!1sen!2sus" width="400" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center subfooter">
+      <img src="imgs/FOL Logo Small Purple@2x.png" alt="Far Out Lounge Logo"  />
+      <span>&copy; 2021, The Far Out Lounge and Stage. All rights reserved</span>
+    </div>
+  </footer>
+  <script id='tEventListRow' type='x-template'>
+
+    <div class='cell list-row' data-eid="{{eid}}">
+      <div class='grid-x'>
+        <div class='cell medium-2 hide-for-small-only' data-list-poster>
+            <img src='{{posterUrl}}' class='{{posterAlign}}' />
+        </div>
+        <div class='cell auto' data-list-details>
+          <div class='grid-x'>
+            <div class='cell' data-list-date>
+              {{Date}}
+            </div>
+            <div class='cell' data-list-title>
+              {{Title}}
+            </div>
+            <div class='cell' data-list-short>
+              {{shortDescription}}
+            </div>
+            <div class='cell text-right' data-list-status>
+            <a href="{{ticketLink}}" target='_blank' class='{{showTickets}} btn primary auto'>Get Tickets!</a>
+              <a href="eventDetails.html#{{eid}}" class='btn auto'>More Info</a>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-database.js"></script>
+<script src='js/app-dist.js'></script>
+</body>
+<html>
