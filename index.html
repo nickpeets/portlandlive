@@ -5985,7 +5985,8 @@ async function mountVenuePhoto(head, vname){
 // down (search_profiles: handle prefix first, then names). Arrow keys or a
 // tap picks one; it fills in "@handle " at the cursor. Enter posts as usual
 // when the list is closed.
-function mentionAutocomplete(input, after){
+// extra(q) may offer rows of its own, listed first (the Board's @followers).
+function mentionAutocomplete(input, after, extra){
   if(!input || input.__mentionAc) return;
   input.__mentionAc = true;
   const box = document.createElement('div');
@@ -6003,7 +6004,7 @@ function mentionAutocomplete(input, after){
     if(!rows.length){ close(); return; }
     box.innerHTML = rows.map(function(u, i){
       return '<button type="button" class="mac-row' + (i === sel ? ' on' : '') + '" data-mac="' + i + '" role="option">'
-        + (typeof avImg === 'function' ? avImg(u.id, u.display_name, 'av-sm') : '')
+        + (typeof avImg === 'function' && u.id ? avImg(u.id, u.display_name, 'av-sm') : '')
         + '<span class="mac-name">' + esc(u.display_name || u.handle) + '</span><span class="mac-handle">@' + esc(u.handle) + '</span></button>';
     }).join('');
     box.hidden = false;
@@ -6032,6 +6033,7 @@ function mentionAutocomplete(input, after){
       if(!cur || cur.q.toLowerCase() !== q) return;          // typed on
       rows = ((r && !r.error && r.data) || []).filter(function(u){ return !isHiddenHandle(u.handle) && !(typeof MY_BLOCKS !== 'undefined' && MY_BLOCKS.has(u.id)); });
       rows.forEach(function(u){ if(typeof AV_CACHE !== 'undefined') AV_CACHE[u.id] = { id: u.id, display_name: u.display_name, avatar_url: u.avatar_url }; });
+      if(typeof extra === 'function') rows = extra(q).concat(rows);
       sel = 0; token = cur; draw();
     }, 160);
   });
@@ -9073,7 +9075,7 @@ async function inboxLoad(){
         const seenNow = txSeenMap();
         (q.data || []).forEach(function(b){
           items.push({ kind: 'board', seenKey: 'bm:' + b.mention_id, postId: b.post_id, otherId: b.author_id,
-            who: b.display_name || b.handle || 'Someone', kindLabel: 'Mentioned you on the Board',
+            who: b.display_name || b.handle || 'Someone', kindLabel: b.via === 'followers' ? 'Posted to followers on the Board' : 'Mentioned you on the Board',
             snippet: String(b.body || '').slice(0, 80), at: b.created_at, unread: !seenNow['bm:' + b.mention_id], empty: false });
         });
       }
@@ -14546,6 +14548,10 @@ function ugcErrText(err){
 .bd-msg{font-size:14.5px;color:#8a2413;min-height:0}
 .bd-text a.mention,.bd-reply .bub a.mention{color:#a14a23;font-weight:600;text-decoration:none}
 .bd-compose{position:relative}
+.bd-fol{color:#a14a23;font-weight:600}
+.bd-fnote{margin-top:8px;padding:9px 12px;border-radius:12px;background:#e3ece4;color:#2f4a3e;font-size:15px;line-height:1.4}
+.bd-fnote.off{background:#efe5cf;color:#5a4636}
+.bd-fnote[hidden]{display:none}
 .bd-compose .mac-list{left:0;right:56px;top:auto;bottom:100%;margin:0 0 6px}
 html.ros-app .bd-compose .mac-list{left:14px;right:70px}
 .bd-sheet .mac-list{position:relative;left:auto;right:auto}
@@ -14680,7 +14686,15 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     var h = RH[id] || { n: 0, on: false };
     return '<button type="button" class="bd-rheart' + (h.on ? ' on' : '') + '" data-bd-rheart="' + esc(id) + '" aria-pressed="' + h.on + '" title="' + (h.on ? 'Unlike' : 'Like') + '"><i aria-hidden="true">' + (h.on ? '\u2665' : '\u2661') + '</i>Like' + (h.n ? '<b>' + h.n + '</b>' : '') + '</button>';
   }
-  function bodyHtml(id, body){ var e = esc(body || ''); return typeof cmtLinkify === 'function' ? cmtLinkify(e, MEN[id]) : e; }
+  // @followers (Dec 30 2026, Nick): a moderator's post alerts everyone who follows them, once a day
+  // (schema-board-followers.sql decides). It lights up only on a post that really went out.
+  var FOL_RE = /(^|[^A-Za-z0-9_])@followers(?![A-Za-z0-9_])/i;
+  function bodyHtml(id, body){
+    var e = esc(body || ''), m = MEN[id]; if(typeof cmtLinkify !== 'function') return e;
+    if(!m || !m.has('followers')) return cmtLinkify(e, m);
+    var names = new Set(m); names.delete('followers');
+    return cmtLinkify(e, names).replace(new RegExp(FOL_RE.source, 'gi'), function(all, pre){ return pre + '<b class="bd-fol">' + all.slice(pre.length) + '</b>'; });
+  }
   function seed(r){ if(r.author_id) AV_CACHE[r.author_id] = { id: r.author_id, display_name: r.display_name, avatar_url: r.avatar_url }; }
   // Built like Music Friends! on Facebook (Dec 15 2026, Nick: "make sure the community board behaves like
   // MusicFriends group on FB ... want to make it obvious on how to use it"): a pinned welcome post with the
@@ -14881,6 +14895,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       SH.innerHTML = '<div class="bd-sheet" role="dialog" aria-modal="true" aria-label="New post"><div class="grab"></div>'
         + '<h3>Create post <button type="button" data-bd-cancel>Cancel</button></h3>'
         + '<textarea maxlength="2000" placeholder="Write something… (the first line is the title)\n\nA show you’re going to, a ride, a spare ticket, a rec. @handle to tag someone."></textarea>'
+        + '<div class="bd-fnote" role="status" hidden></div>'
         + '<div class="bd-addph"><button type="button" data-bd-addph>📷 Add photos</button><input type="file" accept="image/*" multiple hidden></div>'
         + '<div class="bd-k">Post to</div><div class="bd-chips bd-cities">' + Object.keys(CITIES).sort(function(a, b){ return (b === currentCity()) - (a === currentCity()); }).map(function(k){ return '<button type="button" class="bd-chip" data-bd-city="' + k + '">' + esc(CITIES[k].name) + '</button>'; }).join('') + '</div>'
         + '<div class="bd-k">Category</div><div class="bd-chips bd-cats">' + CATS.map(function(c){ return '<button type="button" class="bd-chip" data-bd-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>'
@@ -14893,7 +14908,22 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       var phb = SH.querySelector('.bd-addph'), add = phb.querySelector('[data-bd-addph]'), fi = phb.querySelector('input'), busy = false;
       SH._ph = [];
       function close(){ if(!busy) SH.hidden = true; }
-      function ok(){ go.disabled = busy || !(ta.value.trim() || SH._ph.length); }
+      function ok(){ go.disabled = busy || !(ta.value.trim() || SH._ph.length); folNote(); }
+      // What @followers will do, before it does it. Nothing shows for anyone who can't use it.
+      var fnote = SH.querySelector('.bd-fnote');
+      function people(n){ return n === 1 ? '1 follower' : n + ' followers'; }
+      function folNote(){
+        var f = SH._fol, on = !!(f && f.allowed && FOL_RE.test(ta.value));
+        fnote.hidden = !on; if(!on) return;
+        fnote.classList.toggle('off', !!f.used || !f.people);
+        fnote.textContent = f.used ? 'You’ve used @followers today, so this post won’t alert anyone. It works again tomorrow.' : !f.people ? 'Nobody follows you yet, so this won’t alert anyone.' : 'This will alert your ' + people(f.people) + '. You can do this once a day.';
+      }
+      SH._folLoad = async function(){
+        SH._fol = null; var c = sb(), turn = SH._turn; if(!c || !(await rpIsModerator())) return;
+        var r = await safe(c.rpc('board_followers_status', {}));
+        if(turn === SH._turn && r && !r.error && r.data && r.data.allowed){ SH._fol = r.data; folNote(); }
+      };
+      function folRow(q){ return SH._fol && 'followers'.indexOf(q) === 0 ? [{ id: '', handle: 'followers', display_name: 'All your followers' }] : []; }
       function dropPhotos(){ SH._ph.forEach(function(x){ URL.revokeObjectURL(x.url); }); SH._ph = []; }
       function thumbs(){
         phb.querySelectorAll('.bd-thumb').forEach(function(x){ x.remove(); });
@@ -14929,7 +14959,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
         return out;
       }
       ta.addEventListener('input', ok);
-      if(typeof mentionAutocomplete === 'function') mentionAutocomplete(ta, ok);
+      if(typeof mentionAutocomplete === 'function') mentionAutocomplete(ta, ok, folRow);
       SH.addEventListener('click', function(e){ if(e.target === SH || e.target.closest('[data-bd-cancel]')) close(); });
       SH.querySelector('.bd-cats').addEventListener('click', function(e){ var b = e.target.closest('[data-bd-cat]'); if(!b) return; SH._cat = b.getAttribute('data-bd-cat'); SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.toggle('on', x === b); }); });
       // The show search follows the city the post goes to; switching city lets go of the tagged show.
@@ -14964,6 +14994,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
         var r = await safe(c.rpc('board_post', args));
         busy = false; add.disabled = false; go.textContent = 'Post'; ok();
         if(r.error){ dropFiles(c, photos); msg.textContent = errText(r.error); return; }
+        if(SH._fol && !SH._fol.used && SH._fol.people && FOL_RE.test(body) && typeof flashStub === 'function') flashStub('Posted. Alerting your ' + people(SH._fol.people) + '.');
         close(); ta.value = ''; dropPhotos(); SH._show = null; SH._cat = null;
         BD.filter = 'all'; if(SH._city !== currentCity()) BD.scope = 'all';
         if(parseRoute().type === 'board') renderBoard(false); else location.hash = '#/board';
@@ -14971,7 +15002,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       SH._reset = function(){ SH._turn = (SH._turn || 0) + 1; dropPhotos(); add.disabled = false; thumbs(); SH._city = null; SH._setCity(currentCity()); ta.value = ''; q.value = ''; SH._show = null; SH._cat = null; msg.textContent = ''; pick.innerHTML = ''; go.disabled = true;
         SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.remove('on'); }); };
     }
-    SH._reset(); SH.hidden = false;
+    SH._reset(); SH._folLoad(); SH.hidden = false;
     if(preset === 'photo'){ SH.querySelector('.bd-addph input').click(); return; }
     if(preset && preset !== 'show'){ var pb = SH.querySelector('[data-bd-cat="' + preset + '"]'); if(pb) pb.click(); }
     if(preset === 'show'){ var qi = SH.querySelector('input[type=search]'); if(qi) setTimeout(function(){ qi.focus(); }, 60); }
