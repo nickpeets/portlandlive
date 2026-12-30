@@ -383,6 +383,7 @@ a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:do
 .bp-claim{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--forest);border-radius:999px;padding:11px 24px;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;box-shadow:0 3px 10px rgba(20,40,30,.25)}
 .bp-claim:hover{background:#fff}
 .bp-claim-sub{margin-top:10px;font-size:14px;opacity:.85}
+.bp-fix-top{margin:8px 0 26px;border-top:0;border:1px solid rgba(243,234,215,.4);border-radius:14px}
 .bp-fixline{margin-top:16px;font-size:13px;opacity:.75}.bp-fixline a{color:var(--cream);text-decoration:underline}
 .bp-admin{margin:28px 0 8px;padding:14px 16px;border:1px dashed rgba(243,234,215,.55);border-radius:10px;color:var(--cream);font-size:14px}
 .bp-admin-h{font-family:'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:12px;opacity:.8;margin-bottom:8px}
@@ -807,6 +808,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 .app-card p{font-size:14px;line-height:1.45;margin:0 0 16px;color:rgba(74,53,38,.85)}
 .app-go{display:block;text-decoration:none;border-radius:10px;background:#111;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.03em;padding:12px;margin-bottom:8px}
 .app-go:hover{background:#1a5fb4}
+.app-go[hidden]{display:none}
 .app-note{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:rgba(74,53,38,.55);margin-bottom:6px}
 .app-later{border:0;background:none;cursor:pointer;font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:rgba(74,53,38,.6);padding:8px}
 /* The feed is scraped, so it will be wrong sometimes. Saying so plainly and
@@ -1689,10 +1691,10 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
     <button type="button" class="app-x" id="appOvX" aria-label="Close">&#215;</button>
     <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#1a5fb4"/></svg></div>
     <div class="app-kicker">New &middot; free</div>
-    <h3 id="appOvTitle">Rain Or Shows is now an iPhone app</h3>
+    <h3 id="appOvTitle">Rain Or Shows is now an app</h3>
     <p>Swipe through tonight&rsquo;s shows, follow bands and friends, message people, and get alerts right on your phone.</p>
     <a class="app-go" id="appOvGo" href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">Download on the App Store</a>
-    <div class="app-note">Android coming soon</div>
+    <a class="app-go" id="appOvGoPlay" href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Get it on Google Play</a>
     <button type="button" class="app-later" id="appOvLater">Maybe later</button>
   </div>
 </div>
@@ -1706,7 +1708,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   <div style="margin-top:8px;opacity:.7">Always confirm dates &amp; times with the venue before heading out.</div>
   <div class="foot-correct">Know a show we&rsquo;re missing? <a href="#/submit">Send it in</a>. Got a correction? <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know</a>.</div>
   <div class="foot-links foot-pdx">Portland shows: <a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">All venues</a></div>
-  <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone app</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
+  <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone app</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android app</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
   <div class="foot-links" style="opacity:.7">&copy; 2026 Scholls Development LLC</div>
 </footer>
 <!-- GoatCounter: visit counts, no cookies, no identification. The code is
@@ -1802,7 +1804,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
     </div>
 
 <!-- Bump ?v= whenever sampler/artist-resolver.js changes, or browsers keep the old copy (Dec 11 2026). -->
-<script src="/sampler/artist-resolver.js?v=20261219a"></script>
+<script src="/sampler/artist-resolver.js?v=20261229a"></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -2106,7 +2108,8 @@ function loadPicksData(tries){
     ((res[0] && !res[0].error && res[0].data) || []).forEach(function(r){ pins[r.slug] = r.state; });
     ((res[1] && !res[1].error && res[1].data) || []).forEach(function(r){ hearts[r.fav_key] = r.n; });
     PICK_PINS = pins; PICK_HEARTS = hearts; PICK_LOADED = true;
-    if(state.picks) render();
+    if(state.picks) render(); else pickPaintAll();
+    document.dispatchEvent(new Event('ros:pickmod'));
   });
 }
 async function setPickPin(slug, pinState){
@@ -2115,35 +2118,104 @@ async function setPickPin(slug, pinState){
   const r = await safeRpc(sb.rpc('pick_pin_set', { p_slug: slug, p_state: pinState }));
   if(r.error){ console.warn('[picks] pin failed:', r.error.message || r.error); return false; }
   if(pinState) PICK_PINS[slug] = pinState; else delete PICK_PINS[slug];
+  pickPaintAll();
   return true;
 }
-// Moderator controls on each card. In the Picks view: Pin + Drop. In the
-// main feed (Sep 25 2026, Nick: "I'd like to pin shows for the week"): just
-// Pin, so a week's picks can be set by walking the feed instead of opening
-// each show page.
-async function mountPickControls(wrap){
-  if(typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
-  if(!wrap.isConnected) return;
-  wrap.querySelectorAll('.scard[data-slug]').forEach(function(card){
-    if(card.querySelector('.pick-mod')) return;
-    const slug = card.dataset.slug, pinned = PICK_PINS[slug] === 'in';
-    const box = document.createElement('div');
-    box.className = 'pick-mod' + (state.picks ? '' : ' pick-mod-feed');
-    box.innerHTML = '<button type="button" class="pick-mod-btn' + (pinned ? ' on' : '') + '" data-pick-pin>' + (pinned ? '&#128204; Pinned' : '&#128204; Pin') + '</button>'
-      + (state.picks ? '<button type="button" class="pick-mod-btn" data-pick-drop>&times; Drop</button>' : '');
-    box.addEventListener('click', async function(e){
-      const pin = e.target.closest('[data-pick-pin]'), drop = e.target.closest('[data-pick-drop]');
-      if(!pin && !drop) return;
-      e.preventDefault(); e.stopPropagation();
-      const next = drop ? 'out' : (PICK_PINS[slug] === 'in' ? null : 'in');
-      if(!(await setPickPin(slug, next))) return;
-      // In the feed, flip the button in place; no full redraw, no scroll jump.
-      if(state.picks){ render(); return; }
-      const b = box.querySelector('[data-pick-pin]'); const on = PICK_PINS[slug] === 'in';
-      b.classList.toggle('on', on); b.innerHTML = on ? '&#128204; Pinned' : '&#128204; Pin';
-    });
-    card.appendChild(box);
+// Pin buttons for moderators on every upcoming show, wherever the page draws
+// it (Dec 29 2026, Nick: "I want to be able to pin shows from anywhere
+// they're shown"). Before this only the main feed and Picks had them. One
+// watcher covers venue, band, festival, profile, Following, search and Board
+// lists plus the app's rows and the map card, so a new list gets pins by
+// using the same markup. It runs only once the server says this account is a
+// moderator; pick_pin_set checks that again on every save.
+// In the Picks view the card also gets Drop.
+let PICK_MOD = false, PICK_MOD_ASK = 0;
+function pickSlugUpcoming(slug){ return /^\d{4}-\d\d-\d\d-/.test(slug || '') && slug.slice(0, 10) >= pacificTodayISO(); }
+function pickViewOn(){ return !!(state.picks && isFeedRoute(parseRoute().type)); }
+function pickHrefSlug(a){
+  const m = /#\/show\/([^?#]+)/.exec((a && a.getAttribute('href')) || '');
+  try{ return m ? decodeURIComponent(m[1]) : ''; }catch(_){ return ''; }
+}
+function pickPaintBtn(b){
+  const on = PICK_PINS[b.dataset.pickPin] === 'in';
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on);
+  b.setAttribute('aria-label', on ? 'Unpin from Nick\u2019s Picks' : 'Pin to Nick\u2019s Picks');
+  b.innerHTML = on ? '&#128204; Pinned' : '&#128204; Pin';
+}
+function pickPaintAll(){ document.querySelectorAll('[data-pick-pin]').forEach(pickPaintBtn); }
+function pickBox(slug, cls, drop){
+  const box = document.createElement('span');
+  box.className = 'pick-mod ' + cls;
+  box.innerHTML = '<button type="button" class="pick-mod-btn" data-pick-pin="' + esc(slug) + '"></button>'
+    + (drop ? '<button type="button" class="pick-mod-btn" data-pick-drop>&times; Drop</button>' : '');
+  const b = box.firstChild;
+  pickPaintBtn(b);
+  box.addEventListener('click', async function(e){
+    e.preventDefault(); e.stopPropagation();
+    const isDrop = !!e.target.closest('[data-pick-drop]');
+    if((!isDrop && !e.target.closest('[data-pick-pin]')) || b.disabled) return;
+    b.disabled = true;
+    const ok = await setPickPin(slug, isDrop ? 'out' : (PICK_PINS[slug] === 'in' ? null : 'in'));
+    b.disabled = false;
+    if(!ok){ b.textContent = 'Not saved'; setTimeout(function(){ pickPaintBtn(b); }, 2500); return; }
+    // Picks itself reorders; everywhere else the button flips in place.
+    if(pickViewOn()) render();
   });
+  return box;
+}
+function mountPickControls(){
+  if(!PICK_MOD) return;
+  const picks = pickViewOn();
+  document.querySelectorAll('.scard[data-slug]:not([data-pick-seen])').forEach(function(c){
+    c.setAttribute('data-pick-seen', '');
+    if(pickSlugUpcoming(c.dataset.slug)) c.appendChild(pickBox(c.dataset.slug, picks ? '' : 'pick-mod-feed', picks));
+  });
+  document.querySelectorAll('a.ar[href*="#/show/"]:not([data-pick-seen])').forEach(function(a){
+    a.setAttribute('data-pick-seen', '');
+    const slug = pickHrefSlug(a), m = a.querySelector('.ar-m');
+    if(m && pickSlugUpcoming(slug)) m.appendChild(pickBox(slug, 'pick-mod-row', picks));
+  });
+  document.querySelectorAll('.fest-set a.fest-artist:not([data-pick-seen])').forEach(function(a){
+    a.setAttribute('data-pick-seen', '');
+    const slug = pickHrefSlug(a);
+    if(pickSlugUpcoming(slug)) a.parentNode.appendChild(pickBox(slug, 'pick-mod-row pick-mod-fest'));
+  });
+  document.querySelectorAll('.bd-card [data-bd-show]:not([data-pick-seen])').forEach(function(s){
+    s.setAttribute('data-pick-seen', '');
+    const slug = s.getAttribute('data-bd-show');
+    if(pickSlugUpcoming(slug)) s.insertAdjacentElement('afterend', pickBox(slug, 'pick-mod-row'));
+  });
+  // The app's show page.
+  document.querySelectorAll('.ad-top[data-pick-slug]:not([data-pick-seen])').forEach(function(x){
+    x.setAttribute('data-pick-seen', '');
+    const slug = x.getAttribute('data-pick-slug');
+    if(pickSlugUpcoming(slug)) x.appendChild(pickBox(slug, 'pick-mod-row pick-mod-page'));
+  });
+  // The map's show card is one element redrawn for each show; the pin sits on
+  // its poster, since the button row is already full on a phone.
+  const mc = document.getElementById('swMapCard');
+  if(mc && mc.firstChild && !mc.querySelector('.pick-mod') && pickSlugUpcoming(mc.dataset.slug)) mc.appendChild(pickBox(mc.dataset.slug, 'pick-mod-feed'));
+}
+const PICK_WATCH = new MutationObserver(function(){
+  if(PICK_WATCH.due) return;
+  PICK_WATCH.due = true;
+  setTimeout(function(){ PICK_WATCH.due = false; mountPickControls(); }, 0);
+});
+// Asked again whenever the signed-in account changes; signing out takes the
+// buttons away.
+async function pickModSync(){
+  const ask = ++PICK_MOD_ASK;
+  const mod = await rpIsModerator();
+  if(ask !== PICK_MOD_ASK) return;
+  PICK_MOD = mod;
+  PICK_WATCH.disconnect();
+  if(mod){ PICK_WATCH.observe(document.body, { childList: true, subtree: true }); mountPickControls(); }
+  else {
+    document.querySelectorAll('.pick-mod').forEach(function(x){ x.remove(); });
+    document.querySelectorAll('[data-pick-seen]').forEach(function(x){ x.removeAttribute('data-pick-seen'); });
+  }
+  document.dispatchEvent(new Event('ros:pickmod'));
 }
 // Music / Comedy / Not music (Sep 22 2026, Nick: "Consider This with
 // Stephanie Land -- not a music event"). A moderator sets it on the show
@@ -2961,6 +3033,18 @@ function currentCity(){
   }catch(_){ return 'pdx'; }
 }
 function cityBase(){ return CITIES[currentCity()].base; }
+// Links from the app out to the website (Dec 29 2026). WEB_CITIES lists the cities whose website is announced:
+// add a city's code at its launch and the app starts linking to it. Until then this returns '' (no link).
+// iPhone: a _blank link to our own address opens Safari. Android's app keeps our own address inside itself, so
+// there the link goes through the site's GitHub Pages address, which forwards to rainorshows.com in the browser.
+const WEB_CITIES = ['pdx'];
+function appWebUrl(hash){
+  const c = currentCity();
+  if(WEB_CITIES.indexOf(c) < 0) return '';
+  let android = false;
+  try{ android = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android'); }catch(_){}
+  return (android ? 'https://nickpeets.github.io/portlandlive' : 'https://rainorshows.com') + CITIES[c].base + '/?noapp=1' + (hash || '');
+}
 async function load(){
   try{
     // cache:'no-store' asks the browser not to cache, but a tab that loaded
@@ -3708,13 +3792,10 @@ function render(){
       g.innerHTML = `<div class="dayhead">${_heatBtn}${ordinalDate(date)}<span class="count">${shows.length} ${shows.length === 1 ? 'show' : 'shows'}</span></div>`;
       _heatBtn = '';
       g.appendChild(listOf(shows));
-      // Pin buttons for moderators land once the piece is in the page.
-      setTimeout(function(){ mountPickControls(g); }, 0);
       return g;
     });
   } else {
     wrap.appendChild(listOf(list, true));
-    mountPickControls(wrap);
   }
 }
 
@@ -3739,6 +3820,7 @@ function festCard(f, past){
   c.href = '#/festival/' + encodeURIComponent(f.slug);
   const where = [f.neighborhood, f.venues ? `${f.venues} room${f.venues===1?'':'s'}` : '', f.sets ? `${f.sets} sets` : ''].filter(Boolean).join(' \u00b7 ');
   c.innerHTML = (f.imageUrl ? `<div class="fest-media"><img src="${esc(f.imageUrl)}" alt="" loading="lazy"></div>`
+      : (f.faces || []).length > 3 ? `<div class="fest-media fest-photo"><div class="fh-faces four">${f.faces.slice(0, 4).map(u => `<span>${festImg(u)}</span>`).join('')}</div></div>`
       : `<div class="fest-media fest-noimg"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#8fb4e0"/></svg><span class="fn-name">${esc(f.name)}</span>${(f.sets || f.acts) ? '' : '<span class="fn-tba">Lineup coming soon</span>'}</div>`)
     + `<div class="fest-body">`
     +   `<div class="fest-when">${esc(festDates(f))}${f.free ? ' <span class="chip chip-age">Free</span>' : ''}</div>`
@@ -3779,6 +3861,96 @@ async function loadFestivalsFull(){
   const d = await r.json();
   _festivalsFull = Array.isArray(d.festivals) ? d.festivals : [];
   return _festivalsFull;
+}
+// Past lineups (Dec 29 2026, Nick: "maybe we'll want to have past lineups"): festival_past.json, one series per
+// festival, every year with the page it was read from. Loaded when a festival or band page opens.
+let _festPast = null;
+async function loadFestPast(){
+  if(_festPast) return _festPast;
+  try{ const r = await fetch(`/festival_past.json?v=${Math.floor(Date.now()/600000)}`); const d = await r.json(); _festPast = d.series || {}; }
+  catch(_){ return {}; }
+  return _festPast;
+}
+// Every act on a festival bill opens a band page (Dec 29 2026, Nick: "those artists ... aren't clickable").
+// An act with no Portland show has nothing in the feed or the archive, so the band page also reads the bills:
+// festIndex() is bandSlug -> every festival spot we know for that act.
+function festActTarget(n){
+  try{ const e = ArtistResolver.applyEdits([n]); if(e.length) return e[0]; }catch(_){}
+  return n;
+}
+// actKey drops a backing band's name, which is right for "Phil Lesh & The Terrapin Family Band" but turns "Mike and the
+// Moonpies" into "Mike", another act entirely. When only one word would be left, a festival act keeps its whole name.
+function festKey(n){
+  const k = bandSlug(n);
+  if(k.indexOf('-') >= 0) return k;
+  return String(n).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/&/g, ' and ').replace(/^the\s+/, '').replace(/[^0-9a-z]+/g, ' ').trim().replace(/ /g, '-') || k;
+}
+function festActParts(text, venue){
+  let a = []; try{ a = ArtistResolver.billActs(text, venue || ''); }catch(_){}
+  // Only names that are really in the text, so each one can be linked where it stands.
+  return a.filter(n => text.indexOf(n) >= 0);
+}
+const FEST_NOT_ACT = /contest winners/i;
+function festActLink(n, cls, text){
+  return `<a class="${cls}" href="#/band/${encodeURIComponent(festKey(festActTarget(n)))}">${esc(text || n)}</a>`;
+}
+// The same link around ready-made HTML (a photo tile, a timetable block).
+function festActWrap(n, attrs, html){
+  return `<a ${attrs} href="#/band/${encodeURIComponent(festKey(festActTarget(n)))}">${html}</a>`;
+}
+// A lineup row can name more than one act ("Bobby Rush w/ Norman Sylvester"): link each.
+function festRowActs(text, venue){
+  const parts = festActParts(text, venue);
+  if(!parts.length) return `<span class="fest-artist">${esc(text)}</span>`;
+  let out = '', at = 0;
+  parts.forEach(n => {
+    const i = text.indexOf(n, at); if(i < 0) return;
+    out += esc(text.slice(at, i)) + festActLink(n, 'fest-artist'); at = i + n.length;
+  });
+  return `<span class="fest-artist">${out + esc(text.slice(at))}</span>`;
+}
+let _festIndex = null;
+async function festIndex(){
+  if(_festIndex) return _festIndex;
+  const ix = {}, today = pacificTodayISO();
+  const add = (n, o) => { const k = festKey(festActTarget(n)); if(k) (ix[k] = ix[k] || []).push(Object.assign({act: n}, o)); };
+  const [full, past] = await Promise.all([loadFestivalsFull().catch(() => []), loadFestPast()]);
+  full.forEach(f => {
+    const o = {slug: f.slug, name: f.name, year: +(f.start || '').slice(0, 4), start: f.start, dates: festDates(f), up: (f.end || f.start || '') >= today};
+    const done = new Set();
+    (f.schedule || []).forEach(l => { if(!l.event){ done.add(bandSlug(l.artist)); add(l.artist, Object.assign({date: l.date, time: l.time, stage: l.stage}, o)); } });
+    (f.bill || []).forEach(n => { if(!done.has(bandSlug(n)) && !FEST_NOT_ACT.test(n)) add(n, o); });
+    // Sets in the lineup are ordinary rows in the feed and the archive already; kept as a fallback only.
+    (f.lineup || []).forEach(l => festActParts(l.artist || '', l.venue).forEach(n => add(n, Object.assign({date: l.date, time: l.time, stage: l.venue, row: true}, o))));
+  });
+  Object.keys(past).forEach(k => {
+    const cur = full.filter(f => f.series === k).sort((a, b) => (b.start || '').localeCompare(a.start || ''))[0];
+    (past[k].editions || []).forEach(e => (e.acts || []).forEach(n => add(n, {slug: cur ? cur.slug : '', name: past[k].name, year: e.year, up: false, past: true})));
+  });
+  if(full.length && Object.keys(past).length) _festIndex = ix;
+  return ix;
+}
+// The band page's festival lines: coming up first (with day, time and stage once the festival posts them), then the years played.
+function festBandHtml(spots, name){
+  if(!spots.length) return '';
+  const up = {}, yrs = {}, yearList = y => [...y].sort((a, b) => b - a).join(', ');
+  spots.forEach(x => {
+    if(x.up) (up[x.slug] = up[x.slug] || []).push(x);
+    else { const y = yrs[x.name] = yrs[x.name] || {slug: x.slug, years: new Set()}; y.years.add(x.year); }
+  });
+  let h = '<h3 class="bp-sec">Festivals</h3><div class="bp-fests">';
+  Object.values(up).sort((a, b) => (a[0].start || '').localeCompare(b[0].start || '')).forEach(l => {
+    const f = l[0], sets = l.filter(x => x.date).sort((a, b) => (a.date + timeKey(a.time)).localeCompare(b.date + timeKey(b.time)));
+    const y = yrs[f.name]; delete yrs[f.name];   // one card per festival: the next one, then the years before
+    h += `<a class="bp-fest" href="#/festival/${encodeURIComponent(f.slug)}"><b>${esc(f.name)}</b><span>${esc(f.dates)}, ${f.year}</span>`
+      + sets.map(x => `<span>${esc(fmtShort(x.date))}, ${esc(x.time || '')}${x.stage ? ' \u00b7 ' + esc(x.stage) : ''}</span>`).join('')
+      + (y ? `<span>Also on the bill in ${esc(yearList(y.years))}</span>` : '') + '</a>';
+  });
+  Object.keys(yrs).forEach(n => {
+    const t = `<b>${esc(n)}</b><span>On the bill in ${esc(yearList(yrs[n].years))}</span>`;
+    h += yrs[n].slug ? `<a class="bp-fest" href="#/festival/${encodeURIComponent(yrs[n].slug)}">${t}</a>` : `<div class="bp-fest">${t}</div>`;
+  });
+  return h + '</div>';
 }
 // ===== BAND PAGES (Dec 11 2026, Nick: "make them interesting pages" / "YES build it") =====
 // A page for every act in the feed and the archive, built from the site's own
@@ -3933,19 +4105,23 @@ async function renderBandRoute(slug){
   $('#resultCount').textContent = '';
   try{ clearTogglePills(); }catch(_){}
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  let arch = [];
-  try{ const a = await loadArchive(); arch = (a && a.shows) || []; }catch(_){}
+  let arch = [], fests = [], spots = {};
+  try{ const l = await Promise.all([loadArchive(), festIndex().catch(() => ({}))]); arch = (l[0] && l[0].shows) || []; spots = l[1]; }catch(_){}
   const r = parseRoute();
   if(r.type !== 'band' || r.slug !== slug) return;          // navigated away meanwhile
-  const hit = s => showActs(s).some(n => bandSlug(n) === slug);
+  const same = n => bandSlug(n) === slug || festKey(n) === slug;   // festKey: the longer address a festival bill links to
+  const hit = s => showActs(s).some(same);
   const up = sortShows(state.shows.filter(s => (s.date || '') >= today && hit(s)));
   const seen = new Set(up.map(s => s._slug || (s._slug = makeSlug(s))));
   const past = arch.filter(s => s.date && s.date < today && hit(s))
     .filter(s => { const k = s._slug = s._slug || makeSlug(s); if(seen.has(k)) return false; seen.add(k); return true; })
     .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
   const all = up.concat(past);
+  { const ks = new Set([slug]); all.forEach(s => showActs(s).forEach(n => { if(same(n)) ks.add(festKey(n)); })); ks.forEach(k => { fests = fests.concat(spots[k] || []); }); }
+  if(all.length) fests = fests.filter(x => !x.row);   // those sets are already listed as shows
+  try{ const he = ArtistResolver.getEdits()[slug.replace(/-/g, ' ')]; if(he && he.hidden) fests = []; }catch(_){}
   wrap.innerHTML = '';
-  if(!all.length){
+  if(!all.length && !fests.length){
     // An old address: the act was renamed or merged by a moderator, or the
     // resolver now reads its name differently ("Nick Peets opening").
     const key = slug.replace(/-/g, ' ');
@@ -3967,15 +4143,15 @@ async function renderBandRoute(slug){
   }
   // The name as the calendars write it most often (ties: the fuller form).
   const names = {};
-  all.forEach(s => showActs(s).forEach(n => { if(bandSlug(n) === slug) names[n] = (names[n] || 0) + 1; }));
+  all.forEach(s => showActs(s).forEach(n => { if(same(n)) names[n] = (names[n] || 0) + 1; }));
   // Verified (Dec 11 2026): Ticketmaster's record for this act, if any show
   // carries one. Its name, press photo, genre and website win.
   let ver = null;
   all.forEach(s => (s.actsV || []).forEach(v => {
-    if(bandSlug(v.n) !== slug) return;
+    if(!same(v.n)) return;
     if(!ver || (!ver.img && v.img) || (!ver.web && v.web) || (!ver.g && v.g)) ver = Object.assign({}, ver || {}, v, {img: (ver && ver.img) || v.img, web: (ver && ver.web) || v.web, g: (ver && ver.g) || v.g});
   }));
-  const name = ver ? ver.n : Object.keys(names).sort((a, b) => names[b] - names[a] || b.length - a.length)[0];
+  const name = ver ? ver.n : (Object.keys(names).sort((a, b) => names[b] - names[a] || b.length - a.length)[0] || festActTarget(fests[0].act));
   let handVer = false;
   try{ const ed = ArtistResolver.getEdits()[ArtistResolver.actKey(name)]; handVer = !!(ed && ed.verified); }catch(_){}
   if(!ver && handVer) ver = {n: name};
@@ -3986,7 +4162,7 @@ async function renderBandRoute(slug){
   // where they headline.
   const pick = up.concat(past);
   const solo = pick.find(s => s.imageUrl && showActs(s).length === 1)
-            || pick.find(s => s.imageUrl && bandSlug(showActs(s)[0] || '') === slug);
+            || pick.find(s => s.imageUrl && same(showActs(s)[0] || ''));
   const img = (ver && ver.img) || (solo ? solo.imageUrl : '');
 
   // Rooms, bills, first seen.
@@ -3995,7 +4171,7 @@ async function renderBandRoute(slug){
   const roomList = Object.keys(rooms).sort((a, b) => rooms[b] - rooms[a] || a.localeCompare(b));
   const co = {}, coName = {};
   all.forEach(s => showActs(s).forEach(n => {
-    const k = bandSlug(n); if(!k || k === slug) return;
+    const k = bandSlug(n); if(!k || same(n)) return;
     co[k] = (co[k] || 0) + 1; if(!coName[k] || n.length > coName[k].length) coName[k] = n;
   }));
   const coList = Object.keys(co).sort((a, b) => co[b] - co[a] || coName[a].localeCompare(coName[b])).slice(0, 14);
@@ -4007,7 +4183,7 @@ async function renderBandRoute(slug){
   head.className = 'bp';
   let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '><div class="bp-in">'
     + '<div class="bp-kick">' + (ver ? '<span class="bp-ver">Verified band</span> \u00b7 ' : '')
-      + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + 'On Rain Or Shows since ' + esc(bpMonthYear(first)) + '</div>'
+      + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + (first ? 'On Rain Or Shows since ' + esc(bpMonthYear(first)) : 'Festival act') + '</div>'
     + '<h2 class="bp-name">' + esc(name) + (ver ? ' ' + verDrop(30) : '') + '</h2>'
     + '<div class="bp-btns"><button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>'
     + '<button type="button" class="bp-b bp-fol' + (followed() ? ' on' : '') + '" data-bpfollow>' + (followed() ? 'Following' : 'Follow') + '</button>'
@@ -4023,7 +4199,10 @@ async function renderBandRoute(slug){
       + '<div class="bp-ns">' + [n.neighborhood, n.age === 'all-ages' ? 'All Ages' : n.age, n.price].filter(Boolean).map(esc).join(' · ') + '</div></div>'
       + '<span class="bp-go">Details →</span></a>';
   }
-  h += '<div class="bp-stats">'
+  const festHtml = festBandHtml(fests, name);
+  if(!up.length) h += festHtml;
+  if(!all.length) h += '<p class="bp-none">No ' + esc(CITIES[currentCity()].name) + ' dates right now. Follow them and we\u2019ll tell you when they add one.</p>';
+  else h += '<div class="bp-stats">'
     + '<div class="bp-stat"><b>' + all.length + '</b><span>show' + (all.length === 1 ? '' : 's') + ' on the site</span></div>'
     + '<div class="bp-stat"><b>' + up.length + '</b><span>coming up</span></div>'
     + '<div class="bp-stat"><b>' + roomList.length + '</b><span>room' + (roomList.length === 1 ? '' : 's') + ' played</span></div>'
@@ -4041,6 +4220,7 @@ async function renderBandRoute(slug){
       + coList.map(k => '<a class="bp-chip" href="#/band/' + encodeURIComponent(k) + '">' + esc(coName[k]) + '</a>').join('')
       + '</div>';
   }
+  if(up.length) h += festHtml;
   head.innerHTML = h;
   wrap.appendChild(head);
   head.addEventListener('click', function(e){
@@ -4097,12 +4277,37 @@ async function renderBandRoute(slug){
   const mail = function(subj, body){ return 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] ' + subj + ': ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n'); };
   const fx = document.createElement('div'); fx.className = 'bp-fix';
   // Claim is the big one (Nick: "make the claim this page stand out more").
-  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : '<div class="bp-claim-q">Is this your band?</div>'
-    + '<a class="bp-claim" href="' + esc(mail('Claim band page', 'I\u2019m in this band. My name and role:\n\nBest way to confirm it\u2019s us (website, Bandcamp or Instagram that lists this email):\n')) + '">' + verDrop(16) + ' Claim this page</a>'
-    + '<div class="bp-claim-sub">Get the verified mark and help keep your shows right.</div>'
+  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : claimBoxHtml('band', name, url)
     + '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>';
-  wrap.appendChild(fx);
+  if(!ver && CLAIM_FOR === 'band:' + slug){ fx.classList.add('bp-fix-top'); wrap.prepend(fx); }
+  else wrap.appendChild(fx);
   bandAdminPanel(wrap, slug, name, all);
+}
+// Claiming a band or venue page happens on the website only (Dec 29 2026, Nick). The app shows one small link
+// here (appClaimLink) ending in ?claim=1, which puts the claim box at the top of that page instead of the bottom.
+// No sign-in: a claim is an email, and the address is written out for anyone without a mail app.
+const CLAIM_FOR = (function(){
+  try{
+    if(!/[?&]claim=1(&|$)/.test(location.hash) && !/[?&]claim=1(&|$)/.test(location.search)) return '';
+    const r = parseRoute(); return (r.type === 'band' || r.type === 'venue') ? r.type + ':' + r.slug : '';
+  }catch(_){ return ''; }
+})();
+function appClaimLink(type, slug){
+  const u = appWebUrl('#/' + type + '/' + encodeURIComponent(slug) + '?claim=1');
+  return u ? '<a class="ap-claim" href="' + esc(u) + '" target="_blank" rel="noopener">Is this ' + (type === 'venue' ? 'your venue' : 'you') + '? Claim it on our website <span aria-hidden="true">\u2197</span></a>' : '';
+}
+function claimMail(type, name, url){
+  const body = type === 'venue'
+    ? 'I work at this venue. My name and role:\n\nBest way to confirm it\u2019s us (a venue email address, or a website or Instagram that lists this one):\n'
+    : 'I\u2019m in this band. My name and role:\n\nBest way to confirm it\u2019s us (website, Bandcamp or Instagram that lists this email):\n';
+  return 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] Claim ' + type + ' page: ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n');
+}
+function claimBoxHtml(type, name, url){
+  const v = type === 'venue';
+  return '<div class="bp-claim-q">Is this your ' + type + '?</div>'
+    + '<a class="bp-claim" href="' + esc(claimMail(type, name, url)) + '">' + (v ? '' : verDrop(16) + ' ') + 'Claim this page</a>'
+    + '<div class="bp-claim-sub">' + (v ? 'Tell us who you are and help keep your calendar right.' : 'Get the verified mark and help keep your shows right.') + '</div>'
+    + '<div class="bp-claim-sub">The button opens an email to us. No mail app? Write to <b>corrections@rainorshows.com</b>.</div>';
 }
 // Save one edit (moderators only; the RPC refuses anyone else), then reload
 // the edits so every page agrees.
@@ -4171,6 +4376,25 @@ async function bandAdminPanel(wrap, slug, name, all){
 }
 // ===== END BAND PAGES =====
 
+// Festival listings (Dec 29 2026, Nick: "still kinda bleh, especially in the actual listings"): photo cards, a
+// stage-by-stage timetable on wide screens, and past lineups set like a poster.
+// Pictures, best first: the festival's own photo of the act (`photos` in festivals.json), the act's press photo, a
+// poster where they are the only act. No picture: the act's name on a color.
+const FEST_COLORS = ['#8f3f1f', '#2f4a5c', '#3d574a', '#5c2a3a', '#4a3526', '#7a5a1e'];
+function festColor(n){ let h = 0; for(const c of String(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return FEST_COLORS[h % FEST_COLORS.length]; }
+function festPics(f){
+  const own = {}, press = {}, solo = {};
+  Object.keys(f.photos || {}).forEach(n => { own[festKey(festActTarget(n))] = f.photos[n]; });
+  state.shows.forEach(s => {
+    (s.actsV || []).forEach(a => { if(a.img && a.n) press[festKey(a.n)] = press[festKey(a.n)] || a.img; });
+    if(!s.imageUrl) return;
+    const a = showActs(s); if(a.length === 1) solo[festKey(a[0])] = solo[festKey(a[0])] || s.imageUrl;
+  });
+  return n => { const k = festKey(festActTarget(n)); return own[k] || press[k] || solo[k] || ''; };
+}
+function festImg(u){ return u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''; }
+function festInitials(n){ const w = String(n || '').replace(/^the\s+/i, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
+
 async function renderFestivalRoute(slug){
   try{ if(typeof trackView === 'function') trackView('/' + appHash()); }catch(_){}
   const wrap = $('#results');
@@ -4181,53 +4405,197 @@ async function renderFestivalRoute(slug){
   let f = null;
   try{ f = (await loadFestivalsFull()).find(x => x.slug === slug) || null; }catch(_){}
   if(!f){
+    wrap.innerHTML = '';
     const em = document.createElement('div'); em.className = 'empty';
     em.innerHTML = 'That festival isn\u2019t on file. <a href="#/festivals">See festivals</a>';
     wrap.appendChild(em); return;
   }
   $('#resultCount').textContent = f.name;
-  const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  try{ document.title = f.name + ' ' + (f.start || '').slice(0, 4) + ' — Rain Or Shows'; }catch(_){}
+  const past = f.series ? (await loadFestPast())[f.series] : null;
+  { const r = parseRoute(); if(r.type !== 'festival' || r.slug !== slug) return; }
+  wrap.innerHTML = '';   // two renders can overlap while the files load; nothing below waits, so the last one wins
+  const today = pacificTodayISO(), over = (f.end || f.start || '') < today;
+  const inApp = document.documentElement.classList.contains('ros-app');
+  const lineup = f.lineup || [], sched = f.schedule || [], bill = f.bill || [];
+  const announced = !!(lineup.length || sched.length || bill.length);
+  const days = n => Math.round((new Date(n + 'T12:00:00') - new Date(today + 'T12:00:00')) / 864e5);
+  const left = f.start ? days(f.start) : 0;
+  const count = over ? 'This one has happened' : left > 1 ? `${left} days away` : left === 1 ? 'Starts tomorrow' : 'On now';
+  const w = f.where || {};
+  const ext = (u, t, c) => `<a class="fest-btn${c ? ' ' + c : ''}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
   const head = document.createElement('div'); head.className = 'fest-head';
-  head.innerHTML = (f.imageUrl ? `<div class="fest-hero"><img src="${esc(f.imageUrl)}" alt=""></div>`
-      : `<div class="fest-hero fest-media fest-noimg" style="aspect-ratio:16/7"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#8fb4e0"/></svg><span class="fn-name">${esc(f.name)}</span>${((f.lineup||[]).length || (f.bill||[]).length) ? '' : '<span class="fn-tba">Lineup coming soon</span>'}</div>`)
-    + `<h2 class="venue-name">${esc(f.name)}${f.edition ? ` <span class="fest-ed">${esc(f.edition)}</span>` : ''}</h2>`
-    + `<div class="venue-info">${esc(festDates(f))}${f.neighborhood ? ' \u00b7 ' + esc(f.neighborhood) : ''}${f.free ? ' <span class="chip chip-age">Free</span>' : ''}</div>`
+  const faces = Object.values(f.photos || {}).slice(0, 5);
+  const over_ = `<div class="fh-over"><h2 class="fn-name">${esc(f.name)}</h2>${announced ? '' : `<span class="fn-tba">${(f.start || '').slice(0, 4)} lineup coming soon</span>`}</div>`;
+  const photoHero = f.photoCredit || (!f.imageUrl && faces.length > 2);
+  head.innerHTML = (photoHero ? `<div class="fest-hero fest-photo">${f.imageUrl ? `<img src="${esc(f.imageUrl)}" alt="">` : `<div class="fh-faces">${faces.map(u => `<span>${festImg(u)}</span>`).join('')}</div>`}${over_}</div>${f.photoCredit ? `<div class="fest-credit">${esc(f.photoCredit)}</div>` : ''}`
+      : f.imageUrl ? `<div class="fest-hero"><img src="${esc(f.imageUrl)}" alt="${esc(f.name)} poster"></div>`
+      : `<div class="fest-hero fest-media fest-noimg fest-slim"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z" fill="#8fb4e0"/></svg><h2 class="fn-name">${esc(f.name)}</h2>${f.edition ? `<span class="fn-tba">${esc(f.edition)}</span>` : ''}${announced ? '' : `<span class="fn-tba">${(f.start || '').slice(0, 4)} lineup coming soon</span>`}</div>`)
+    + (f.imageUrl && !photoHero ? `<h2 class="venue-name">${esc(f.name)}${f.edition ? ` <span class="fest-ed">${esc(f.edition)}</span>` : ''}</h2>` : '')
+    + `<div class="venue-info">${esc(festDates(f))}, ${esc((f.start || '').slice(0, 4))}${f.neighborhood ? ' \u00b7 ' + esc(f.neighborhood) : ''}${f.free ? ' <span class="chip chip-age">Free</span>' : ''} <span class="fest-count">${count}</span></div>`
     + (f.blurb ? `<p class="fest-blurb">${esc(f.blurb)}</p>` : '')
-    // The bill: every act on the poster, for a festival whose lineup is
-    // announced but not yet scheduled per act (Nick, Sep 2026).
-    + (Array.isArray(f.bill) && f.bill.length
-        ? `<div class="fest-bill"><div class="fest-bill-head">On the bill</div>`
-          + `<div class="fest-bill-acts">` + f.bill.map(a => `<span class="fest-act">${esc(a)}</span>`).join('') + `</div></div>`
-        : '')
-    + (f.url ? `<div class="venue-info"><a class="venue-dir" href="${esc(f.url)}" target="_blank" rel="noopener">Festival site</a></div>` : '');
+    + `<div class="fest-btns">${f.tickets && !over ? ext(f.tickets, 'Tickets', 'solid') : ''}${w.address ? ext(mapsHref(w.address, w.name), 'Directions') : ''}${f.url ? ext(f.url, 'Festival site') : ''}</div>`;
   wrap.appendChild(head);
-  // Lineup by day. A set still ahead links to its show page (the feed row the
-  // build made for it); every set links to its venue.
-  // A set's feed row: same festival, date and venue, artist in the title.
-  // Not rebuilt from the slug -- a row the build TAGGED (already in the
-  // feed from the venue's calendar) keeps its own, longer title.
+  const section = (title, small) => {
+    const el = document.createElement('section'); el.className = 'fest-sec';
+    el.innerHTML = `<h3 class="bp-sec">${esc(title)}${small ? ` <small>${esc(small)}</small>` : ''}</h3>`;
+    wrap.appendChild(el); return el;
+  };
+  const addHtml = (el, h) => el.insertAdjacentHTML('beforeend', h);
+
+  // Who's playing, where and when. `schedule` is the festival's own stage-by-stage timetable (it stays on this page);
+  // `lineup` is sets at real Portland rooms, which are also rows in the feed: one still ahead links to its show page.
   const festRows = state.shows.filter(s => s.festival === f.slug);
   const rowFor = l => {
     const a = _normTitle(l.artist);
     return festRows.find(s => s.date === l.date && s.venue === l.venue && _normTitle(s.title).includes(a))
         || festRows.find(s => s.date === l.date && s.venue === l.venue && _normTitle(s.title).includes(a.split(' ').slice(0,2).join(' ')));
   };
-  const lineup = (f.lineup || []).slice().sort((a,b) => (a.date+timeKey(a.time)).localeCompare(b.date+timeKey(b.time)));
-  const days = {}; lineup.forEach(l => { (days[l.date] = days[l.date] || []).push(l); });
-  Object.keys(days).sort().forEach(date => {
+  const key = l => l.date + timeKey(l.time);
+  const pic = festPics(f);
+  const stages = [...new Set(sched.map(l => l.stage))];
+  const hue = l => l.stage ? ` fs-${stages.indexOf(l.stage) % 4}` : '';
+  // Few pictures on file (a hundred local sets, say): the color block carries the set time instead.
+  const rowPic = l => { const r = l.stage ? null : rowFor(l); return (r && r.imageUrl) || (l.event ? '' : pic(l.artist)); };
+  const allSets = sched.concat(lineup), clock = allSets.filter(rowPic).length < allSets.length / 3;
+  const card = (l, name, where, img, extra) => `<div class="fest-set${hue(l)}${extra || ''}"><span class="fest-th" style="background:${festColor(l.artist)}">${clock ? `<i class="fest-clock">${esc(l.time || '')}</i>` : `<i>${esc(festInitials(l.artist))}</i>${festImg(img)}`}</span>`
+    + `<div class="fest-main">${name}<div class="fest-meta">${clock ? '' : `<span class="fest-time">${esc(l.time || '')}</span>`}${where}</div></div></div>`;
+  const rowHtml = (l, now) => {
+    if(l.stage) return card(l, l.event ? `<span class="fest-artist">${esc(l.artist)}</span>` : festActLink(l.artist, 'fest-artist'), `<span class="fest-venue">${esc(l.stage)}</span>${now ? '<b class="fest-now">On now</b>' : ''}`, rowPic(l), now ? ' on' : '');
+    const row = rowFor(l), live = l.date >= today ? row : null;
+    const name = live && live._slug ? `<a class="fest-artist" href="#/show/${encodeURIComponent(live._slug)}">${esc(l.artist)}</a>` : festRowActs(l.artist, l.venue);
+    return card(l, name, `<a class="fest-venue" href="#/venue/${encodeURIComponent(venueSlug(l.venue))}">${esc(l.venue)}</a>`, rowPic(l));
+  };
+  const billActs = bill.length ? bill : [...new Set(sched.filter(l => !l.event).map(l => l.artist))];
+  const drawBill = () => {
+    if(!billActs.length) return;
+    const sec = section('On the bill', `${billActs.length} acts`);
+    const faced = billActs.filter(a => pic(a)).length >= billActs.length / 2;
+    const tile = a => {
+      const at = `class="fest-tile" style="background-color:${festColor(a)}"`, h = `${festImg(pic(a))}<b>${esc(a)}</b>`;
+      return FEST_NOT_ACT.test(a) ? `<span ${at}>${h}</span>` : festActWrap(a, at, h);
+    };
+    const first = billActs.length > 14 ? 10 : billActs.length, rest = billActs.slice(first);
+    addHtml(sec, `<div class="fest-tiles${faced ? '' : ' plain'}">${billActs.slice(0, first).map(tile).join('')}</div>`);
+    if(rest.length){
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'bp-seeall'; more.textContent = `See all ${billActs.length} acts`;
+      more.addEventListener('click', () => { sec.querySelector('.fest-tiles').insertAdjacentHTML('beforeend', rest.map(tile).join('')); more.remove(); });
+      sec.appendChild(more);
+    }
+  };
+  // Before the festival the bill comes first; once it starts, the timetable does.
+  if(left > 0) drawBill();
+  if(sched.length){
+    // One day at a time, one stage at a time if you like. Opens on today during the festival.
+    const sec = section('Who\u2019s on when', `${sched.length} sets`);
+    const dates = [...new Set(sched.map(l => l.date))].sort();
+    let day = dates.includes(today) ? today : dates[0], stage = '';
+    const box = document.createElement('div'); sec.appendChild(box);
+    const tab = (k, v, on, t) => `<button type="button" class="fest-tab${on ? ' on' : ''}" aria-pressed="${on}" data-${k}="${esc(v)}">${esc(t)}</button>`;
+    const mins = t => { const [h, m] = timeKey(t).split(':').map(Number); return h * 60 + m; };
+    // Wide screens: every stage side by side, each set drawn at its real length (one grid row is five minutes).
+    const timetable = (sets, on) => {
+      const end = l => { const a = mins(l.time), b = mins(l.end); return b > a ? b : a + 60; };
+      const from = Math.floor(Math.min(...sets.map(l => mins(l.time))) / 60) * 60, to = Math.max(...sets.map(end));
+      const cols = stages.filter(x => sets.some(l => l.stage === x)), r = m => Math.round((m - from) / 5) + 2;
+      let hours = '';
+      for(let m = from; m < to; m += 60) hours += `<span class="tt-h" style="grid-row:${r(m)}/span 12">${(Math.floor(m / 60) + 11) % 12 + 1} ${m >= 720 ? 'PM' : 'AM'}</span>`;
+      return `<div class="fest-tt" style="grid-template-columns:52px repeat(${cols.length},minmax(0,1fr))">`
+        + cols.map((x, i) => `<b class="tt-stage fs-${stages.indexOf(x) % 4}" style="grid-column:${i + 2}">${esc(x)}</b>`).join('') + hours
+        + sets.slice().sort((a, b) => key(a).localeCompare(key(b))).map(l => {
+            const inner = `${l.event ? '' : festImg(pic(l.artist))}<b>${esc(l.artist)}</b><small>${esc(l.time.replace(/ [AP]M$/, ''))}\u2013${esc(l.end)}${on(l) ? ' <i class="fest-now">On now</i>' : ''}</small>`;
+            const at = `background-color:${festColor(l.artist)};grid-column:${cols.indexOf(l.stage) + 2};grid-row:${r(mins(l.time))}/${r(end(l))}`;
+            const cls = `tt-set${hue(l)}${on(l) ? ' on' : ''}`;
+            return l.event ? `<span class="${cls}" style="${at}">${inner}</span>` : festActWrap(l.artist, `class="${cls}" style="${at}"`, inner);
+          }).join('') + `</div>`;
+    };
+    const draw = () => {
+      const nm = pacificNowMin();
+      const list = sched.filter(l => l.date === day && (!stage || l.stage === stage)).sort((a, b) => key(a).localeCompare(key(b)));
+      const on = l => day === today && nm >= mins(l.time) && nm < mins(l.end);
+      box.innerHTML = `<div class="fest-tabs">${dates.map(d => tab('day', d, d === day, fmtShort(d))).join('')}</div>`
+        + `<div class="fest-tabs fest-tabs-s">${tab('stage', '', !stage, 'All stages')}${stages.map(x => tab('stage', x, x === stage, x)).join('')}</div>`
+        + `<div class="fest-lineup">${list.map(l => rowHtml(l, on(l))).join('') || '<div class="fest-src">Nothing on this stage that day.</div>'}</div>`
+        + timetable(sched.filter(l => l.date === day), on);
+    };
+    draw();
+    box.addEventListener('click', e => {
+      const b = e.target.closest('.fest-tab'); if(!b) return;
+      if(b.dataset.day) day = b.dataset.day; else stage = b.dataset.stage;
+      draw();
+    });
+    if(f.scheduleUrl) addHtml(sec, `<div class="fest-src">Times from the <a href="${esc(f.scheduleUrl)}" target="_blank" rel="noopener">festival\u2019s schedule</a>${f.checked ? `, checked ${esc(bpShortDate(f.checked))}` : ''}. They can change.</div>`);
+  }
+  if(left <= 0) drawBill();
+  // Lineup by day.
+  const byDay = {}; lineup.slice().sort((a, b) => key(a).localeCompare(key(b))).forEach(l => { (byDay[l.date] = byDay[l.date] || []).push(l); });
+  Object.keys(byDay).sort().forEach(date => {
     const h = document.createElement('div'); h.className = 'dayhead';
-    h.innerHTML = `${esc(fmtDay(date))} <span class="count">${days[date].length}</span>${date < today ? ' <span class="fest-past">past</span>' : ''}`;
+    h.innerHTML = `${esc(fmtDay(date))} <span class="count">${byDay[date].length}</span>${date < today ? ' <span class="fest-past">past</span>' : ''}`;
     wrap.appendChild(h);
     const ul = document.createElement('div'); ul.className = 'fest-lineup';
-    days[date].forEach(l => {
-      const row = document.createElement('div'); row.className = 'fest-set';
-      const live = date >= today ? rowFor(l) : null;
-      const name = live && live._slug ? `<a class="fest-artist" href="#/show/${encodeURIComponent(live._slug)}">${esc(l.artist)}</a>` : `<span class="fest-artist">${esc(l.artist)}</span>`;
-      row.innerHTML = `<span class="fest-time">${esc(l.time || '')}</span>${name}<a class="fest-venue" href="#/venue/${encodeURIComponent(venueSlug(l.venue))}">${esc(l.venue)}</a>`;
-      ul.appendChild(row);
-    });
+    ul.innerHTML = byDay[date].map(l => rowHtml(l)).join('');
     wrap.appendChild(ul);
   });
+
+  // What a festival's own site can't tell you: which of these acts you can see in Portland, and when.
+  const editions = (past && past.editions) || [];
+  if(!over && (billActs.length || editions.length)){
+    const fromPast = !billActs.length, want = {};
+    if(fromPast) editions.forEach(e => e.acts.forEach(n => { const k = festKey(festActTarget(n)); if(!want[k]) want[k] = e.year; }));
+    else billActs.forEach(n => { want[festKey(festActTarget(n))] = 1; });
+    const seen = new Set(), hits = [];
+    sortShows(state.shows.filter(s => (s.date || '') >= today && s.festival !== f.slug && !s.outOfTown)).forEach(s => {
+      const n = showActs(s).find(x => want[festKey(x)]); if(!n) return;
+      const k = festKey(n); if(seen.has(k)) return; seen.add(k); hits.push([s, n, want[k]]);
+    });
+    if(hits.length){
+      const sec = section(fromPast ? `${f.name} acts playing ${CITIES[currentCity()].name} soon` : `See them in ${CITIES[currentCity()].name}`, `${hits.length}`);
+      const cards = list => {
+        const el = listOf(list.map(h => h[0]), true);
+        list.forEach(([s, n, y], i) => {
+          const sub = el.children[i] && el.children[i].querySelector('.s-sub'); if(!sub) return;
+          const t = [_normTitle(s.title).includes(_normTitle(n)) ? '' : n, fromPast ? `${f.name} ${y}` : ''].filter(Boolean).join(' \u00b7 ');
+          if(t) sub.insertAdjacentHTML('beforeend', `<span class="s-age fest-was">${esc(t)}</span>`);
+        });
+        return el;
+      };
+      sec.appendChild(cards(hits.slice(0, 6)));
+      if(hits.length > 6){
+        const more = document.createElement('button'); more.type = 'button'; more.className = 'bp-seeall'; more.textContent = `See all ${hits.length}`;
+        more.addEventListener('click', () => { more.replaceWith(cards(hits.slice(6))); });
+        sec.appendChild(more);
+      }
+    }
+  }
+
+  if(Array.isArray(f.facts) && f.facts.length && !over){
+    const sec = section('Good to know');
+    addHtml(sec, `<dl class="fest-facts">${w.name ? `<div><dt>Where</dt><dd>${esc(w.name)}, ${esc(w.address || '')}</dd></div>` : ''}${f.facts.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`
+      + `<div class="fest-src">From the festival\u2019s site${f.checked ? `, checked ${esc(bpShortDate(f.checked))}` : ''}.</div>`);
+  }
+
+  if(editions.length){
+    const yrs = editions.map(e => e.year);
+    // The app sends people to the website for history (Nick, Dec 29 2026).
+    const web = inApp && typeof appWebUrl === 'function' ? appWebUrl('#/festival/' + encodeURIComponent(f.slug)) : '';
+    const sec = section('Past lineups', `${Math.min(...yrs)} to ${Math.max(...yrs)}`);
+    if(web) addHtml(sec, `<a class="ap-web" href="${esc(web)}" target="_blank" rel="noopener">See ${editions.length} past lineups on rainorshows.com <span aria-hidden="true">\u2197</span></a>`);
+    else {
+      let yr = yrs[0];
+      const box = document.createElement('div'); sec.appendChild(box);
+      const draw = () => {
+        const e = editions.find(x => x.year === yr);
+        box.innerHTML = `<div class="fest-tabs">${editions.map(x => `<button type="button" class="fest-tab${x.year === yr ? ' on' : ''}" aria-pressed="${x.year === yr}" data-year="${x.year}">${x.year}</button>`).join('')}</div>`
+          + `<div class="fest-poster${past.ranked ? '' : ' flat'}"><div class="fp-top">${esc(past.name)} <b>${e.year}</b></div><div class="fp-sub">${e.dates ? esc(e.dates) + ' \u00b7 ' : ''}${e.acts.length} acts</div>`
+          + (past.ranked ? [e.acts.slice(0, 4), e.acts.slice(4, 16), e.acts.slice(16)] : [e.acts]).map((g, i) => `<p class="fp-${past.ranked ? i : 'a'}">${g.map(a => `<span>${festActLink(a, 'fest-act')}</span>`).join(' ')}</p>`).join('') + `</div>`
+          + `<div class="fest-src">As announced, from <a href="${esc(e.source)}" target="_blank" rel="noopener">${esc(past.source)}</a>.${past.more ? ` <a href="${esc(past.more.url)}" target="_blank" rel="noopener">${esc(past.more.label)}</a>.` : ''}</div>`;
+      };
+      draw();
+      box.addEventListener('click', ev => { const b = ev.target.closest('[data-year]'); if(!b) return; const x = b.parentNode.scrollLeft; yr = +b.dataset.year; draw(); box.querySelector('.fest-tabs').scrollLeft = x; });
+    }
+  }
+  if(!over) addHtml(wrap, `<div class="fest-src fest-tip">Going, or know something we\u2019re missing? <a href="mailto:corrections@rainorshows.com?subject=${encodeURIComponent('[ROS] Festival: ' + f.name)}">Tell us</a>.</div>`);
 }
 function timeKey(t){
   const m = /^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i.exec((t||'').trim());
@@ -4343,6 +4711,14 @@ function renderVenues(){
         batch();
         if(shown < rows.length){ more.addEventListener('click', batch); past.appendChild(more); }
       }).catch(function(){ past.innerHTML += '<div class="pf-empty">Past shows unavailable right now.</div>'; });
+      // Claim this venue (Dec 29 2026): website only; the app's venue page has its own link here.
+      if(!document.documentElement.classList.contains('ros-app')){
+        const vs = venueSlug(vname), cb = document.createElement('div');
+        cb.className = 'bp-fix';
+        cb.innerHTML = claimBoxHtml('venue', vname, 'https://rainorshows.com' + cityBase() + '/venue/' + vs + '/');
+        if(CLAIM_FOR === 'venue:' + vs){ cb.classList.add('bp-fix-top'); wrap.prepend(cb); }
+        else wrap.appendChild(cb);
+      }
     }
     return;
   } else {
@@ -5863,13 +6239,15 @@ function srNotFound(wrap){
 // cities"). history/<city>.json is written by each city's daily history task (verified pieces: the bill,
 // date, venue, a few lines of colour, setlist, lineup). The page opens on today's piece for the city
 // you're in, with the earlier days below.
-const HIST_FILE = { pdx: 'portland', sea: 'seattle' };
+// Dec 29 2026 (Nick: "only a website feature ... drive people to the website"): the app no longer shows this
+// page, it links out to it. Every city in CITIES gets its own section by itself: history/<city name>.json.
+function histFile(c){ return CITIES[c].name.toLowerCase().replace(/[^a-z]+/g, '-'); }
 let HIST_CACHE = {};
 async function histLoad(){
   const c = currentCity();
   if(HIST_CACHE[c]) return HIST_CACHE[c];
   try{
-    const r = await fetch('/history/' + HIST_FILE[c] + '.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
+    const r = await fetch('/history/' + histFile(c) + '.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
     HIST_CACHE[c] = r.ok ? await r.json() : { entries: [] };
   }catch(_){ HIST_CACHE[c] = { entries: [] }; }
   return HIST_CACHE[c];
@@ -5883,6 +6261,16 @@ function histBody(t){
   }).join('');
 }
 async function renderHistoryRoute(date){
+  if(document.documentElement.classList.contains('ros-app')){
+    // An old link or a comment alert can still land here inside the app: one card that opens the website.
+    const hw = $('#results'), hu = appWebUrl('#/history' + (date ? '/' + date : ''));
+    $('#resultCount').textContent = 'On This Day';
+    clearTogglePills();
+    hw.innerHTML = '<article class="sr-page hs-page"><h1 class="sr-title">This Day in ' + esc(CITIES[currentCity()].name) + ' Live Music History</h1>'
+      + '<p class="sub-lead">' + (hu ? 'The show, the setlist and the story, every day on our website.' : 'Not open yet for this city.') + '</p>'
+      + (hu ? '<a class="ap-web" href="' + esc(hu) + '" target="_blank" rel="noopener">Read it on rainorshows.com <span aria-hidden="true">\u2197</span></a>' : '') + '</article>';
+    return;
+  }
   const wrap = $('#results');
   const city = CITIES[currentCity()].name;
   $('#resultCount').textContent = 'On This Day';
@@ -5909,7 +6297,7 @@ async function renderHistoryRoute(date){
     }).join('') + '</div>';
   }
   wrap.innerHTML = html + '</article>';
-  if(e){ const art = wrap.querySelector('.hs-page'); if(art && typeof mountComments === 'function') mountComments(art, 'history-' + HIST_FILE[currentCity()] + '-' + e.date); }
+  if(e){ const art = wrap.querySelector('.hs-page'); if(art && typeof mountComments === 'function') mountComments(art, 'history-' + histFile(currentCity()) + '-' + e.date); }
 }
 async function renderStoriesRoute(){
   linerNotesSeen();
@@ -11696,15 +12084,17 @@ $('#browseSelect').addEventListener('change', e => {
   var isSmall = window.matchMedia && window.matchMedia('(max-width: 699px)').matches;
   // iPhone/iPad: there is a real app now (Dec 17 2026), so the menu entry
   // sends people to the App Store and the add-to-home-screen bar stays off
-  // (the app popup and Safari's own app banner cover it).
-  if(isIOS){
+  // (the app popup and Safari's own app banner cover it). Android the same,
+  // to Google Play (public since Dec 24 2026).
+  var isAndroid = /Android/i.test(ua);
+  if(isIOS || isAndroid){
     if(isSmall){
-      btn.textContent = 'Get the iPhone app';
+      btn.textContent = isAndroid ? 'Get the Android app' : 'Get the iPhone app';
       btn.hidden = false;
       if(divider) divider.hidden = false;
       btn.addEventListener('click', function(){
         var ql = document.getElementById('quickMenuList'); if(ql) ql.hidden = true;
-        window.open('https://apps.apple.com/app/rain-or-shows/id6846834797', '_blank');
+        window.open(isAndroid ? 'https://play.google.com/store/apps/details?id=com.rainorshows.app' : 'https://apps.apple.com/app/rain-or-shows/id6846834797', '_blank');
       });
     }
     return;
@@ -11809,9 +12199,9 @@ $('#browseSelect').addEventListener('change', e => {
 })();
 
 // ===== "WE'RE AN APP" POPUP =====
-// Dec 17 2026: the iPhone app is live. Tell every website visitor once
-// (iPhone, iPad, desktop); never inside the app itself, never on Android
-// (no public Play listing yet), and never on top of another open dialog.
+// The iPhone app is live (Dec 17 2026) and so is Android (Dec 24 2026). Tell
+// every website visitor once; never inside the app itself, and never on top of
+// another open dialog. Phones see only their own store; desktop sees both.
 (function(){
   var ov = document.getElementById('appOv');
   if(!ov) return;
@@ -11821,7 +12211,9 @@ $('#browseSelect').addEventListener('change', e => {
       || !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
   }
   var ua = navigator.userAgent || '';
-  if(/Android/i.test(ua)) return;
+  var goIos = document.getElementById('appOvGo'), goPlay = document.getElementById('appOvGoPlay');
+  if(/Android/i.test(ua)) goIos.hidden = true;
+  else if(/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) goPlay.hidden = true;
   try { if(localStorage.getItem(KEY) === '1') return; } catch(e){ return; }
   if(/[?&]noapp=1(&|$)/.test(location.search)) return;
   function busy(){
@@ -11846,12 +12238,12 @@ $('#browseSelect').addEventListener('change', e => {
   }
   document.getElementById('appOvX').addEventListener('click', close);
   document.getElementById('appOvLater').addEventListener('click', close);
-  document.getElementById('appOvGo').addEventListener('click', function(){
+  [goIos, goPlay].forEach(function(go){ go.addEventListener('click', function(){
     if(typeof window.goatcounter === 'object' && window.goatcounter.count){
       try { window.goatcounter.count({ path: 'app-popup-click', title: 'App popup click', event: true }); } catch(e){}
     }
     setTimeout(close, 300);
-  });
+  }); });
   ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
   setTimeout(show, 4000);
 })();
@@ -12719,6 +13111,7 @@ async function eggProfileSection(page, p, isMe, withheld){
       // them here stops one account's answers being reused for the next.
       RP_IS_MOD = null;
       RP_MINE.clear();
+      pickModSync();
       // Avatars are per-account only insofar as WHOSE editor shows; the cache
       // itself is keyed by user id so it stays valid across a sign-out.
       avRenderEditor();
@@ -12867,6 +13260,11 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .pick-mod-feed .pick-mod-btn.on{background:var(--rust)}
 .pick-mod-btn{border:1px solid var(--rust);background:none;color:var(--rust);border-radius:999px;padding:4px 10px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
 .pick-mod-btn.on{background:var(--rust);color:var(--cream)}
+.pick-mod-row{padding:0;border:0;align-self:flex-start;margin-top:4px}
+.fest-set .pick-mod-fest{margin:0}
+.fest-set .pick-mod-btn:not(.on){background:rgba(243,234,215,.92)}
+.pick-mod-page{display:flex;margin-top:10px}
+.pick-mod-page .pick-mod-btn{font-size:14px;padding:7px 14px}
 /* Badges (Sep 23 2026) */
 .bdg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px 12px;margin:4px 0 6px}
 .bdg{text-align:center}
@@ -13280,16 +13678,129 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .fest-bill{margin:14px 0 6px;max-width:620px}
 .fest-bill-head{font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin:0 0 8px}
 .fest-bill-acts{display:flex;flex-wrap:wrap;gap:6px}
-.fest-act{font-family:'Bitter',Georgia,serif;font-size:14px;background:rgba(243,234,215,.1);border-radius:999px;padding:5px 12px;line-height:1.3}
+.fest-act{font-family:'Bitter',Georgia,serif;font-size:14px;background:rgba(243,234,215,.1);border-radius:999px;padding:7px 13px;line-height:1.3;color:var(--cream);text-decoration:none}
+a.fest-act{border:1px solid rgba(243,234,215,.3)}
+a.fest-act:hover{background:rgba(243,234,215,.22)}
+.fest-hero.fest-slim{aspect-ratio:auto;min-height:150px}
+.fest-slim h2.fn-name{font-weight:400;font-size:32px;margin:0;color:#f3ead7}
+html:not(.ros-app) .fest-head .venue-name,html:not(.ros-app) .fest-head .venue-info,html:not(.ros-app) .fest-bill-head{color:var(--cream);opacity:1}
+.fest-count{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.fest-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.fest-btn{border:1px solid rgba(243,234,215,.55);border-radius:999px;padding:9px 18px;color:var(--cream);text-decoration:none;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.fest-btn.solid{background:var(--rust);border-color:var(--rust);color:#fff}
+.fest-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding-bottom:2px}
+.fest-tab{flex:0 0 auto;background:none;border:1px solid rgba(243,234,215,.45);color:var(--cream);border-radius:999px;padding:8px 15px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.04em;cursor:pointer}
+.fest-tab.on{background:var(--cream);color:var(--forest);border-color:var(--cream);font-weight:600}
+.fest-tabs-s .fest-tab{font-size:13px;padding:6px 12px}
+.fest-now{background:var(--rust);color:#fff;border-radius:4px;padding:1px 6px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.fest-artist small{font-family:'Oswald',sans-serif;font-weight:400;font-size:12px;opacity:.75;margin-left:6px;white-space:nowrap}
+.fest-artist .fest-artist{font:inherit}
+.fest-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin:0}
+.fest-facts div{background:rgba(243,234,215,.08);border-radius:9px;padding:12px 14px}
+.fest-facts dt{font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);opacity:.75;margin-bottom:3px}
+.fest-facts dd{margin:0;font-family:'Bitter',Georgia,serif;font-size:15px;line-height:1.45;color:var(--cream)}
+.fest-src{font-size:13px;color:var(--cream);opacity:.75;margin:10px 0 0;line-height:1.5}
+.fest-src a{color:inherit}
+.fest-tip{margin:28px 0 8px}
+.fest-bill-acts + .fest-src{margin-top:12px}
+.fest-sec + .dayhead{margin-top:24px}
+.bp-fests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.bp-fest{display:block;background:var(--cream);color:var(--ink);border-radius:9px;border-left:6px solid var(--rust);padding:11px 15px;text-decoration:none;font-size:14px;line-height:1.5}
+.bp-fest b{display:block;font-family:'Alfa Slab One',serif;font-weight:400;color:var(--forest);font-size:17px;line-height:1.25}
+.bp-fest span{display:block}
+.bp-none{margin:16px 0 0;font-family:'Bitter',Georgia,serif;font-size:15px;color:var(--cream)}
 .fest-past{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin-left:8px}
-.fest-lineup{display:flex;flex-direction:column;gap:1px;margin:0 0 14px}
-.fest-set{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;background:rgba(243,234,215,.06);border-radius:6px}
-.fest-time{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.04em;opacity:.75;white-space:nowrap}
-.fest-artist{font-family:'Bitter',Georgia,serif;font-weight:600;font-size:15px;color:var(--cream);text-decoration:none}
-a.fest-artist:hover{text-decoration:underline}
-.fest-venue{font-size:13px;color:var(--cream);opacity:.7;text-decoration:none;white-space:nowrap}
-.fest-venue:hover{opacity:1;text-decoration:underline}
-@media(max-width:520px){.fest-set{grid-template-columns:64px 1fr;} .fest-venue{grid-column:2}}
+/* Listings: photo cards, like the show cards on the front page. fs-0..3 is the stage's color. */
+.fest-lineup{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:10px;margin:0 0 14px}
+.fs-0{--fs:#b5562b}.fs-1{--fs:#7d4a86}.fs-2{--fs:#3a6b8f}.fs-3{--fs:#c79a2e}
+.fest-set{display:flex;align-items:stretch;background:var(--cream);color:var(--ink);border-radius:9px;overflow:hidden;min-height:84px;border-left:5px solid var(--fs,var(--rust));box-shadow:0 4px 10px rgba(20,40,30,.16)}
+.fest-set.on{outline:3px solid var(--rust)}
+.fest-th{position:relative;flex:0 0 104px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fest-th i{font:normal 400 24px 'Alfa Slab One',serif;color:var(--cream);opacity:.9}
+.fest-th .fest-clock{font:600 18px 'Oswald',sans-serif;opacity:1;white-space:nowrap}
+.fest-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fest-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:10px 14px}
+.fest-artist{font-family:'Alfa Slab One',serif;font-weight:400;font-size:17px;line-height:1.15;color:var(--forest);text-decoration:none;overflow-wrap:anywhere}
+a.fest-artist:hover{text-decoration:underline;text-underline-offset:3px}
+.fest-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fest-set .fest-time,html.ros-app .fest-set .fest-time{font-family:'Oswald',sans-serif;opacity:1;font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
+.fest-venue{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+a.fest-venue:hover{text-decoration:underline}
+span.fest-venue{color:var(--ink)}
+.scard .fest-was{background:rgba(61,87,74,.12);color:var(--forest)}
+/* The bill: photo tiles, the first two larger. */
+.fest-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fest-tile{position:relative;display:flex;align-items:flex-end;aspect-ratio:4/3;border-radius:9px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 4px 10px rgba(20,40,30,.2)}
+.fest-tiles:not(.plain) .fest-tile:nth-child(-n+2){grid-column:span 2;aspect-ratio:16/9}
+.fest-tile img,.tt-set img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+a.fest-tile:hover img{transform:scale(1.04)}
+.fest-tile b{position:relative;width:100%;box-sizing:border-box;padding:34px 12px 11px;font-family:'Alfa Slab One',serif;font-weight:400;font-size:16px;line-height:1.12;overflow-wrap:anywhere;background:linear-gradient(to top,rgba(20,12,6,.88),rgba(20,12,6,.55) 55%,transparent)}
+.fest-tiles:not(.plain) .fest-tile:nth-child(-n+2) b{font-size:25px;padding:50px 16px 15px}
+.fest-tiles.plain .fest-tile{aspect-ratio:2/1}
+.fest-tiles.plain .fest-tile:not(:has(img)) b{background:none}
+/* Timetable (wide screens on the website; phones and the app get the cards). */
+.fest-tt{display:none}
+.tt-stage{font-family:'Alfa Slab One',serif;font-weight:400;font-size:16px;color:var(--cream);padding:0 0 8px;margin:0 0 8px;border-bottom:4px solid var(--fs);position:sticky}
+.tt-h{grid-column:1/-1;border-top:1px solid rgba(243,234,215,.28);font-family:'Oswald',sans-serif;font-size:13px;color:var(--cream);padding-top:3px;pointer-events:none}
+.tt-set{position:relative;display:flex;flex-direction:column;justify-content:flex-end;border-radius:8px;overflow:hidden;color:#fff;text-decoration:none;border-left:5px solid var(--fs);margin:1px 0}
+.tt-set::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,6,.86),rgba(20,12,6,.5) 45%,transparent 85%)}
+.tt-set b,.tt-set small{position:relative;z-index:1;padding:0 10px}
+.tt-set b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:15px;line-height:1.12}
+.tt-set small{font-family:'Oswald',sans-serif;font-size:13px;padding:3px 10px 8px}
+.tt-set i{font-style:normal}
+.tt-set img,.fest-th img{object-position:50% 25%}
+.tt-set.on{outline:3px solid var(--cream)}
+a.tt-set:hover img{transform:scale(1.04)}
+@media(min-width:860px){
+  html:not(.ros-app) .fest-tt{display:grid;grid-auto-rows:9px;grid-template-rows:auto;column-gap:10px}
+  html:not(.ros-app) .fest-tt ~ *{margin-top:14px}
+  html:not(.ros-app) .fest-sec:has(.fest-tt) :is(.fest-tabs-s,.fest-lineup){display:none}
+}
+/* Past lineups, set like a poster. */
+.fest-poster{background:var(--cream);color:var(--ink);border-radius:12px;border-top:6px solid var(--rust);padding:26px 24px 28px;text-align:center;box-shadow:0 6px 14px rgba(20,40,30,.18)}
+.fp-top{font-family:'Alfa Slab One',serif;font-size:34px;line-height:1.1;color:var(--rust-deep)}
+.fp-top b{font-weight:400;color:var(--forest)}
+.fp-sub{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:6px 0 16px;color:var(--ink)}
+.fest-poster p{margin:0 auto 14px;max-width:820px;text-wrap:balance}
+.fest-poster p:last-child{margin-bottom:0}
+.fest-poster span{display:inline}
+:is(.fp-0,.fp-1)>span{display:inline-block!important}
+.fest-poster span:not(:last-child)::after{content:'\2022';color:var(--rust);margin:0 5px 0 8px;font-size:14px;vertical-align:middle}
+.fest-poster .fest-act,html.ros-app .fest-poster .fest-act{background:none;border:0;padding:0;border-radius:0;color:var(--forest);font-family:'Alfa Slab One',serif;line-height:1.35}
+.fest-poster .fest-act:hover{color:var(--rust-deep);text-decoration:underline;text-underline-offset:4px}
+.fp-0 .fest-act{font-size:29px!important}
+.fp-1 .fest-act{font-size:20px!important}
+.fest-poster .fp-2 .fest-act{font-family:'Bitter',Georgia,serif;font-weight:700;font-size:16px;line-height:1.75;color:var(--ink)}
+.fest-poster .fp-a .fest-act{font-size:18px;line-height:1.6}
+/* Header photos */
+.fest-photo{position:relative}
+.fest-hero.fest-photo{height:320px;background:#2c4a3e}
+.fest-hero.fest-photo>img{height:100%;object-position:50% 60%}
+.fh-faces{position:absolute;inset:0;display:flex}
+.fh-faces span{flex:1;position:relative;overflow:hidden}
+.fh-faces img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fest-media.fest-photo .fh-faces{display:grid;grid-template-columns:1fr 1fr}
+.fh-over{position:absolute;inset:auto 0 0;padding:90px 22px 18px;background:linear-gradient(to top,rgba(20,12,6,.88),transparent);color:#fff}
+.fh-over .fn-name{font-family:'Alfa Slab One',serif;font-weight:400;font-size:52px;line-height:1;margin:0;color:#fff}
+.fh-over .fn-tba{display:block;margin-top:8px;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.fest-credit{font-size:12px;color:var(--cream);opacity:.75;margin:-6px 0 10px}
+html.ros-app .fest-credit{color:#4a3526;opacity:1}
+html.ros-app .fest-set{background:#fffaf0}
+@media(max-width:640px){
+  .fest-hero.fest-photo{height:250px}
+  .fh-over .fn-name{font-size:38px}
+  .fh-faces span:nth-child(n+4){display:none}
+  .fest-media.fest-photo .fh-faces span{display:block}
+  .fest-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fest-tile b{font-size:15px}
+  .fest-tiles:not(.plain) .fest-tile:nth-child(2){grid-column:auto;aspect-ratio:4/3}
+  .fest-tiles:not(.plain) .fest-tile:nth-child(2) b{font-size:15px;padding:34px 12px 11px}
+  .fest-tiles:not(.plain) .fest-tile:nth-child(10):last-child{display:none}
+  .fest-poster{padding:22px 14px 24px}
+  .fp-top{font-size:28px}
+  .fp-0 .fest-act{font-size:23px!important}
+  .fp-1 .fest-act{font-size:17px!important}
+}
 .pf-section-head .count{font-family:'Bitter',Georgia,serif;font-size:12px;opacity:.6;margin-left:6px}
 .pf-meta,.pf-counts{font-size:13px;opacity:.8;margin-top:3px}
 .pf-follow{border:1px solid var(--cream);background:none;color:var(--cream);border-radius:999px;padding:6px 14px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;flex:0 0 auto}
@@ -14242,7 +14753,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 </script>
 <!-- APP DESIGN (Dec 13 2026, Nick: "the new design will be the app"). Runs ONLY inside the
      iPhone app (Capacitor) or with ?app=1 for testing; rainorshows.com is unchanged. Swipe deck as home,
-     poster cards with the info over them, tap the poster for a lightbox, tab bar Swipe/Following/Messages/You.
+     poster cards with the info over them, tap a card for its show page (the poster zooms from there), tab bar Swipe/Following/Messages/You.
      Built from SWIPE MODE: Tinder-style browsing on phones. Left =
      next show, right = back (browsing, not judging). Heart / Listen / I'm going
      / Tickets sit under the card. A mode you switch into from the feed; the
@@ -14316,6 +14827,24 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 .sw-tag{position:absolute;top:18px;z-index:3;padding:6px 12px;border:3px solid #fff;border-radius:8px;font-family:'Oswald',sans-serif;font-weight:700;font-size:20px;letter-spacing:1px;color:#fff;opacity:0;pointer-events:none;transition:opacity .12s}
 .sw-tag.l{left:16px;background:rgba(63,101,85,.85);transform:rotate(-8deg)}
 .sw-tag.r{right:16px;background:rgba(181,86,43,.9);transform:rotate(8deg)}
+/* Ticket giveaway in the app (Dec 29 2026, Nick): the slide-up ticket. */
+.gwt{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:rgba(20,14,10,0);transition:background .3s;padding:0 14px calc(var(--tabbar,56px) + 14px);box-sizing:border-box}
+.gwt.on{background:rgba(20,14,10,.62)}
+.gwt-t{position:relative;width:100%;max-width:400px;transform:translateY(120%);transition:transform .45s cubic-bezier(.2,.9,.3,1.08);filter:drop-shadow(0 10px 24px rgba(0,0,0,.4));color:#3a2a1e;text-align:center}
+.gwt.on .gwt-t{transform:none}
+.gwt-a{background:#b5562b;color:#fbf6ea;border-radius:18px 18px 0 0;padding:13px 16px 11px;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.gwt-b{background:#fbf6ea;padding:20px 20px 16px}
+.gwt-b h2{margin:0;font-family:'Alfa Slab One',serif;font-weight:400;font-size:29px;line-height:1.12;color:#3a2a1e}
+.gwt-b p{margin:10px 0 0;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.03em;color:#8f3f1f}
+.gwt-c{position:relative;padding:20px 20px 16px;border-radius:0 0 18px 18px;background:radial-gradient(circle at 0 0,transparent 11px,#fbf6ea 11.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 0,transparent 11px,#fbf6ea 11.5px) right/51% 100% no-repeat}
+.gwt-c:before{content:'';position:absolute;left:18px;right:18px;top:-1px;border-top:2.5px dashed #c9b994}
+.gwt-c p{margin:0 0 8px;font-family:'Bitter',Georgia,serif;font-size:16px;line-height:1.45}
+.gwt-c .cl{font-size:14.5px;color:#5a4636}
+.gwt-c button{display:block;width:100%;min-height:50px;border:0;border-radius:25px;cursor:pointer;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.gwt-c .go{margin-top:14px;background:#b5562b;color:#fff;font-size:17px}
+.gwt-c .no{min-height:44px;margin-top:4px;background:none;color:#5a4636;font-size:14px}
+@media (prefers-reduced-motion:reduce){.gwt,.gwt-t{transition:none}}
+.gw-badge.gw-app{margin:0 0 14px}
 .sw-info{position:absolute;left:0;right:0;bottom:0;z-index:2;min-height:35%;box-sizing:border-box;padding:56px 66px 16px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;
   background:linear-gradient(180deg,rgba(20,14,10,0) 0%,rgba(20,14,10,.62) 38%,rgba(20,14,10,.85) 100%);color:#f3ead7}
 .sw-title{font-family:'Alfa Slab One',serif;font-size:24px;line-height:1.1;color:#f3ead7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 3px rgba(0,0,0,.4)}
@@ -14485,10 +15014,19 @@ html.ros-app .results-inner{max-width:none;padding:0 16px}
 html.ros-app .dayhead{color:#4a3526;text-shadow:none;border-bottom-color:#ddd0b2;font-size:17px}
 html.ros-app .dayhead .count{color:#6b5444}
 /* Dec 17 2026: festival pages in the app sit on cream, so their cream-on-green text vanished */
-html.ros-app .fest-blurb,html.ros-app .fest-artist,html.ros-app .fest-venue{color:#4a3526}
+html.ros-app .fest-blurb,html.ros-app .fest-venue{color:#4a3526}
 html.ros-app .fest-bill-head,html.ros-app .fest-time{color:#6b5444;opacity:1}
-html.ros-app .fest-act{background:#e9dfc8;color:#4a3526}
-html.ros-app .fest-set{background:#efe6d2}
+html.ros-app .fest-act{background:#e9dfc8;color:#4a3526;border-color:#cdbf9f}
+html.ros-app .fest-btn,html.ros-app .fest-tab{color:#4a3526;border-color:#a8967a}
+html.ros-app .fest-btn.solid{background:#a14a23;border-color:#a14a23;color:#fff}
+html.ros-app .fest-tab.on{background:#3d574a;border-color:#3d574a;color:#f3ead7}
+html.ros-app .fest-facts div{background:#efe6d2}
+html.ros-app .fest-facts dt,html.ros-app .fest-facts dd,html.ros-app .fest-src,html.ros-app .bp-none{color:#4a3526;opacity:1}
+html.ros-app .fest-sec .bp-sec,html.ros-app #results>.bp .bp-sec,html.ros-app .bp-fests{color:#4a3526}
+html.ros-app .bp-fest{background:#efe6d2}
+html.ros-app .bp-stat{background:#efe6d2;border-color:#cdbf9f;color:#4a3526}
+html.ros-app h3.bp-sec{color:#4a3526}
+html.ros-app .fest-sec .bp-seeall{color:#4a3526;border-color:#a8967a}
 html.ros-app .fest-head .venue-dir{color:#b5532a}
 html.ros-app .fest-head .venue-name{color:#4a3526}
 html.ros-app .empty{color:#4a3526}
@@ -14591,13 +15129,17 @@ html.ros-app .sw-card{box-shadow:0 8px 24px rgba(74,53,38,.28)}
 .ap-note b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px}
 .ap-past{font-size:14px;line-height:1.6;color:#4a3526}
 .ap-past a{color:#4a3526;text-decoration:none}
-.ap-claim{display:block;margin:20px 0 4px;padding:14px;border:2px dashed #1a5fb4;border-radius:14px;text-align:center;color:#1a5fb4;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;text-decoration:none}
+.ap-claim{display:block;margin:22px 0 4px;padding:12px;text-align:center;color:#1a5fb4;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 
 /* ---- 3. Show details (Detail.dc.html): hero, cream sheet, green directions, rust Miracles, bottom action bar ---- */
-html.ros-app.ros-detail #siteHeader,html.ros-app.ros-detail #appTabs,html.ros-app.ros-thread #appTabs{display:none !important}
+html.ros-app.ros-detail:not(.ros-peek) #siteHeader,html.ros-app.ros-detail:not(.ros-peek) #appTabs,html.ros-app.ros-thread #appTabs{display:none !important}
 html.ros-app.ros-detail body{padding-bottom:calc(64px + var(--tabpad))}
 html.ros-app.ros-detail .results-inner{padding:0}
 html.ros-app.ros-detail .show-grid{display:none}
+/* Swipe down to go back (Dec 29 2026): the page follows the finger with the deck showing behind it. */
+html.ros-app.ros-detail{overscroll-behavior-y:none}
+html.ros-app.ros-peek .sw-ov{display:flex;pointer-events:none}
+.ad.ad-pull{position:fixed;left:0;right:0;top:0;z-index:70;overflow:hidden;background:#f3ead7;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(20,14,10,.35);will-change:transform}
 .ad-hero{position:relative;height:calc(200px + var(--sat));overflow:hidden;background:#2f3e46}
 .ad-hero .sun{position:absolute;width:200px;height:200px;border-radius:50%;right:-40px;top:calc(40px + var(--sat))}
 .ad-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -14787,6 +15329,8 @@ html.ros-app #appTabs button.on{color:#a14a23}
 .ap-note{font-size:16px}
 .ap-past{font-size:16px;line-height:1.7}
 .ap-claim{font-size:15px}
+html.ros-app .bp-past{display:none}
+.ap-web{display:block;margin:22px 0 4px;padding:14px 16px;border-radius:14px;background:#3d574a;color:#f3ead7;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-align:center;text-decoration:none}
 /* Detail */
 .ad-where{font-size:17px;color:#2f4a3e}
 .ad-where a{color:#2f4a3e}
@@ -15308,7 +15852,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     coach(top);
     if(top){
       top.addEventListener('pointerdown', dragStart);
-      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; lightbox(); });
+      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; details(); });   // Dec 29 2026 (Nick): a tap always opens the show page; the poster opens from there
       var more = top.querySelector('[data-sw-more]');
       if(more){ more.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); }); more.addEventListener('click', function(ev){ ev.stopPropagation(); details(); }); }
     }
@@ -15360,6 +15904,61 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     });
     return back ? b : nxOf(c);
   }
+  // ---- Ticket giveaway in the app (Dec 29 2026, Nick: "I do not see any banner on the app") ----
+  // The feed's banner sits on the plain list, which the deck always covers here. So the app has its own:
+  // a ticket that slides up once per giveaway on this phone. Everything comes from the giveaways row (show, title,
+  // dates), so the next giveaway needs a new row and nothing here.
+  var GW = { g: null, st: null, tried: 0 };
+  function gwShow(){ return GW.g ? state.shows.find(function(s){ return slugOf(s) === GW.g.show_slug; }) : null; }
+  function gwOn(s){ return !!(s && giveawayOpen(GW.g) && slugOf(s) === GW.g.show_slug); }
+  function gwMine(){ return (GW.st && !GW.st.is_moderator && GW.st.total) | 0; }
+  function gwEntries(n){ return n + (n === 1 ? ' entry' : ' entries'); }
+  async function gwStatus(){
+    var sb = (typeof txClient === 'function') ? txClient() : null; if(!sb || !GW.g) return;
+    var sess = (await sb.auth.getSession()).data.session; if(!sess){ GW.st = null; return; }
+    var r = await sb.rpc('giveaway_my_status', { p_slug: GW.g.slug });
+    if(r && !r.error && Array.isArray(r.data)) GW.st = r.data[0] || null;
+  }
+  async function gwInit(){
+    if(GW.g){ gwTicket(); return; }
+    if(currentCity() !== 'pdx' || Date.now() - GW.tried < 5000) return;   // giveaways are Portland shows
+    GW.tried = Date.now();
+    try{
+      var g = await giveawayLoad(); if(!giveawayOpen(g)) return;
+      GW.g = g;
+      if(!gwShow()) return;
+      await gwStatus();
+      gwTicket();
+    }catch(_){}
+  }
+  function gwOpen(){ location.hash = '#/giveaway'; }
+  // The slide-up: once per giveaway on this phone, over the deck, after the boot splash has lifted.
+  function gwTicket(){
+    var g = GW.g, s = gwShow(), key = 'ros_gw_seen:' + g.slug;
+    try{ if(localStorage.getItem(key) === '1') return; }catch(_){ return; }
+    if(!REVEALED){ setTimeout(gwTicket, 300); return; }
+    if(!SW.open || MAP.on || document.querySelector('.gwt')) return;
+    try{ localStorage.setItem(key, '1'); }catch(_){}
+    var n = gwMine(), d = document.createElement('div');
+    var closes = new Date(g.ends_at).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'long', month: 'long', day: 'numeric' });
+    d.className = 'gwt'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Ticket giveaway');
+    d.innerHTML = '<div class="gwt-t"><div class="gwt-a">Ticket giveaway</div><div class="gwt-b"><h2>' + (n ? 'You\u2019re in for ' : 'Win a pair to ') + e(g.title) + '</h2>'
+      + '<p>' + e(shortDate(s.date)) + (s.time ? ' \u00b7 ' + e(s.time) : '') + ' \u00b7 ' + e(s.venue) + '</p></div>'
+      + '<div class="gwt-c"><p>' + (n ? 'You have ' + gwEntries(n) + '. Get one more for every friend who joins with your link and taps \u201cI\u2019m going\u201d on a show.'
+          : 'Free to enter. Sign up, tap \u201cI\u2019m going\u201d on any show and you\u2019re in. Pick this show and it counts twice.') + '</p>'
+      + '<p class="cl">18 and up. Entries close ' + e(closes) + '.</p>'
+      + '<button type="button" class="go">' + (n ? 'Invite a friend' : 'Enter to win') + '</button><button type="button" class="no">Not now</button></div></div>';
+    var shut = function(){ d.classList.remove('on'); setTimeout(function(){ d.remove(); }, 350); };
+    d.addEventListener('click', function(ev){ if(ev.target.closest('.go')){ shut(); gwOpen(); } else if(ev.target === d || ev.target.closest('.no')) shut(); });
+    document.body.appendChild(d); d.offsetWidth; d.classList.add('on');
+  }
+  // The show's own page in the app: the site's Enter line lands in a part of the page the app doesn't show.
+  async function gwPage(wrap, s){
+    if(!GW.g) await gwInit();   // opened straight from a link
+    if(!gwOn(s)) return;
+    var sh = wrap.querySelector('.ad-sheet .ad-grab'); if(!sh || wrap.querySelector('.gw-app')) return;
+    sh.insertAdjacentHTML('afterend', '<a class="gw-banner gw-badge gw-app" href="#/giveaway"><span class="gw-ticket">\ud83c\udf9f\ufe0f</span><span class="gw-text"><b>We\u2019re giving away a pair to this show.</b></span><span class="gw-go">Enter \u2192</span></a>');
+  }
   function dropBack(){ var b = deck.querySelector('.sw-card.sw-prev'); if(b) b.remove(); deck.querySelectorAll('.sw-card').forEach(function(x){ x.style.visibility = ''; }); }
   function go(step){
     var n = SW.list.length; if(n < 2 || SW.busy) return;
@@ -15371,11 +15970,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     }
     setTimeout(function(){ SW.busy = false; SW.idx = (SW.idx + step + n) % n; draw(); }, c ? 240 : 0);
   }
-  var LB_FROM_PAGE = false;
-  function lightbox(s0, fromPage){
-    var s = (s0 && typeof s0 === 'object' && 'title' in s0) ? s0 : cur(); if(!s) return;
-    LB_FROM_PAGE = !!fromPage;
-    if(!s.imageUrl){ details(); return; }
+  // The poster, full screen. Opened from the show page only.
+  function lightbox(s){
+    if(!s || !s.imageUrl) return;
     var lb = document.getElementById('swLight');
     document.getElementById('swLightImg').src = s.imageUrl;
     document.getElementById('swLightImg').alt = (s.title || 'Show') + ' poster';
@@ -15384,7 +15981,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false');
     LBZ.reset(); var im = document.getElementById('swLightImg'); if(im.complete && im.naturalWidth) LBZ.fit();
   }
-  function lightboxClose(){ var lb = document.getElementById('swLight'); if(!lb.classList.contains('on')) return; lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); LBZ.reset(); }
+  function lightboxClose(){ var lb = document.getElementById('swLight'); if(!lb.classList.contains('on')) return; lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); lb.style.transition = lb.style.opacity = lb.style.pointerEvents = ''; LBZ.reset(); }
   document.getElementById('swLightX').addEventListener('click', lightboxClose);
   // ---- Zoom / pan / swipe-down for the poster (Dec 14 2026). Pointer events, one transform on the <img>:
   // two fingers pinch (1x-4x, anchored between the fingers), one finger pans when zoomed, double-tap toggles
@@ -15453,7 +16050,11 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       var k = g; g = null;
       if(k.kind === 'drag' && k.moved){
         var dt = performance.now() - k.t0, v = Y / Math.max(dt, 1);
-        if(Math.abs(Y) > 110 || Math.abs(v) > 0.6){ lightboxClose(); return; }
+        if(Math.abs(Y) > 110 || Math.abs(v) > 0.6){   // keep sliding the way it was thrown while it fades, then close
+          Y = (Y < 0 ? -1 : 1) * window.innerHeight; paint(true);
+          lb.style.transition = 'opacity .2s ease'; lb.style.opacity = '0'; lb.style.pointerEvents = 'none';
+          setTimeout(lightboxClose, 210); return;
+        }
         X = 0; Y = 0; bg(1); paint(true); return;
       }
       if(k.moved) return;
@@ -15476,10 +16077,11 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     return { reset: reset, fit: fit, state: function(){ return { S: S, X: X, Y: Y, W: W, H: H }; } };
   })();
   window.__rosLBZ = LBZ;
-  document.getElementById('swLightGo').addEventListener('click', function(){ lightboxClose(); if(!LB_FROM_PAGE) details(); });
+  document.getElementById('swLightGo').addEventListener('click', function(){ lightboxClose(); });
+  var FROM_DECK = '';   // the show page opened from the deck (the deck is what sits behind it)
   function details(){
     var s = cur(); if(!s) return;
-    SW.resume = true; hide();
+    SW.resume = true; FROM_DECK = slugOf(s); hide();
     location.hash = '#/show/' + encodeURIComponent(slugOf(s));
   }
   var SWIPE_PX = 90;   // Last Call's DECK_SWIPE_PX
@@ -15550,8 +16152,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     if(!showList()){ if(typeof flashStub === 'function') flashStub('Swipe works on show lists'); return; }
     if(!keep){ SW.mode = sectionOn() ? 'all' : 'tonight'; mirSnap(); }
     place();
-    SW.open = true; ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
-    refresh(keep);
+    SW.open = true; SW.resume = false; ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false'); root.classList.remove('ros-peek');
+    refresh(keep); gwInit();
     try{ unveil(); }catch(_){}
     loadGoing();
   }
@@ -15567,12 +16169,12 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   // festival list. The app always opens on Tonight with no section (nothing here is saved between launches).
   var SECS = [['picks','Nick\u2019s Picks','Big shows worth the ticket','picksToggle'],['allAges','All Ages','Confirmed all-ages only','allAgesToggle'],
               ['outOfTown','Further Out','An hour or more away','outOfTownToggle'],['comedy','Comedy','Stand-up, improv and sketch','comedyToggle'],['festivals','Festivals','Opens the festival list','festivalsToggle'],
-              ['history','On This Day','Today in live music history','']];
+              ['history','On This Day','On our website','']];
   var SEC_FLAGS = ['tonight','thisWeek','picks','following','comedy','allAges','outOfTown','heating','festivals','byHood','myShows'];
   function curSec(){ return state.picks ? 'picks' : state.allAges ? 'allAges' : state.outOfTown ? 'outOfTown' : state.comedy ? 'comedy' : null; }
   function secInfo(k){ for(var i = 0; i < SECS.length; i++) if(SECS[i][0] === k) return SECS[i]; return null; }
   function secCount(k){
-    if(k === 'history') return '';
+    if(k === 'history') return '\u2197';
     if(k === 'festivals'){
       var t = todayISO(); return (state.festivalsMeta || []).filter(function(f){ return (f.end || f.start || '') >= t; }).length;
     }
@@ -15585,7 +16187,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   }
   function setSec(k){
     closeMenu();
-    if(k === 'history'){ hide(); location.hash = '#/history'; setTimeout(paintTabs, 60); return; }
+    if(k === 'history'){   // website only: leaves the app, the deck stays where it was
+      var hl = document.createElement('a'); hl.href = appWebUrl('#/history'); hl.target = '_blank'; hl.rel = 'noopener';
+      document.body.appendChild(hl); hl.click(); hl.remove(); return;
+    }
     var info = secInfo(k), el = info && document.getElementById(info[3]); if(!el) return;
     if(k === 'festivals'){
       hide();
@@ -15606,14 +16211,13 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     el.click();
   }
   document.getElementById('swSec').addEventListener('click', function(ev){ ev.stopPropagation(); leaveSec(); });
-  // Nick's Picks, moderators only: Pin / Unpin and Drop on the card in view.
-  var IS_MOD = false;
-  try{ if(typeof rpIsModerator === 'function') setTimeout(function(){ rpIsModerator().then(function(v){ IS_MOD = !!v; if(SW.open) paintPick(); }, function(){}); }, 1500); }catch(_){}
+  // Moderators only: Pin / Unpin on the card in view, on every list (Dec 29 2026, Nick); Drop too in Nick's Picks.
+  document.addEventListener('ros:pickmod', function(){ if(SW.open) paintPick(); });
   function paintPick(){
     var box = document.getElementById('swPick'), s = SW.list.length ? cur() : null;
-    if(!state.picks || !IS_MOD || !s){ box.hidden = true; return; }
+    if(!PICK_MOD || !s){ box.hidden = true; return; }
     var pinned = PICK_PINS[slugOf(s)] === 'in';
-    box.innerHTML = '<button type="button" data-sw-pin>' + (pinned ? 'Unpin' : '\ud83d\udccc Pin') + '</button><button type="button" class="drop" data-sw-drop>\u00d7 Drop</button>';
+    box.innerHTML = '<button type="button" data-sw-pin>' + (pinned ? 'Unpin' : '\ud83d\udccc Pin') + '</button>' + (state.picks ? '<button type="button" class="drop" data-sw-drop>\u00d7 Drop</button>' : '');
     box.hidden = false;
   }
   document.getElementById('swPick').addEventListener('pointerdown', function(ev){ ev.stopPropagation(); });
@@ -15623,7 +16227,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     ev.stopPropagation();
     var slug = slugOf(s), at = SW.idx;
     var next = drop ? 'out' : (PICK_PINS[slug] === 'in' ? null : 'in');
-    if(!(await setPickPin(slug, next))) return;
+    if(!(await setPickPin(slug, next))){ if(pin) pin.textContent = 'Not saved'; return; }
+    if(!state.picks){ paintPick(); return; }
     render();
     if(drop && SW.list.length){ SW.idx = Math.min(at, SW.list.length - 1); draw(); }
   });
@@ -15749,6 +16354,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   }
   function mapPaintCard(){
     var s = cur(), ok = s && MAP.by[s.venue]; mapCard.hidden = !ok; if(!ok) return;
+    mapCard.dataset.slug = slugOf(s);
     var r = range(SW.mode), oneDay = r && r[0] === r[1], dl = typeof shortDate === 'function' ? shortDate(s.date) : s.date;
     var pr = (s.price == null ? '' : String(s.price)).trim(), age = String(s.age || '').trim();
     var bits = [oneDay ? (s.time || dl) : dl + (s.time ? ' \u00b7 ' + s.time : '')];
@@ -15831,6 +16437,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     });
     html += '<div class="sw-mh">Sections</div>';
     SECS.forEach(function(x){
+      if(x[0] === 'history' && !appWebUrl()) return;   // this city's website isn't announced yet
       var on = curSec() === x[0];
       html += '<button type="button" role="menuitemradio" aria-checked="' + on + '" data-sw-sec="' + x[0] + '"' + (on ? ' class="on"' : '') + '>'
         + '<span>' + x[1] + '<span class="sub">' + e(x[2]) + '</span></span><span class="rt"><span class="n">' + secCount(x[0]) + '</span>' + '<svg class="ck" viewBox="0 0 20 20" aria-hidden="true">' + (on ? '<path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="#b5562b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' : '') + '</svg>' + '</span></button>';
@@ -16195,6 +16802,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   function appDetail(wrap, show, kind){
     var grid = wrap.querySelector('.show-grid'); if(!grid) return;
     var old = wrap.querySelector('.ad'); if(old) old.remove();
+    root.classList.remove('ros-peek');
     AD.show = show; AD.kind = kind;
     var s = show, p = palOf(s), sl = slugOf(s);
     var hd = document.createElement('div'); hd.className = 'ad';
@@ -16212,7 +16820,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
         + '<button type="button" class="ad-share" aria-label="Share this show"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>'
         + '<div class="txt"' + ' style="--hink:' + p[1] + '"' + '><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div></div>'
       + '<div class="ad-sheet"><div class="ad-grab"></div>'
-        + '<div class="ad-top"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
+        + '<div class="ad-top" data-pick-slug="' + e(sl) + '"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
           + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'
           + '<div class="ad-when"><b>' + e(dl + (s.time ? ' · ' + (typeof showTimes === 'function' ? showTimes(s) : s.time) : '')) + '</b>' + chips + '</div></div>'
         // Tickets live on the page, not the bottom bar (Nick, Dec 15 2026): the bar is Listen / Heart / I'm going.
@@ -16257,24 +16865,77 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       var dg = dc.querySelector('.ad-dym-go'); if(dg) dg.addEventListener('click', function(){ iwtB.click(); });
       hd.querySelector('.ad-top').insertAdjacentElement('afterend', dc);
     }
-    var hint = document.createElement('div'); hint.className = 'ad-hint'; hint.textContent = 'Swipe down to go back'; hd.querySelector('.ad-sheet').appendChild(hint);
     // Wiring
-    hd.querySelector('.ad-back').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); back(); });
+    hd.querySelector('.ad-back').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); leave(hd, sl); });
     hd.querySelector('.ad-share').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); rosShareShow(s); });
     var hero = hd.querySelector('.ad-hero');
-    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back') || ev.target.closest('.ad-share')) return; if(s.imageUrl) lightbox(s, true); });
+    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back') || ev.target.closest('.ad-share')) return; if(s.imageUrl) lightbox(s); });
     hd.querySelector('[data-ad-listen]').addEventListener('click', function(ev){ ev.stopPropagation(); if(this.classList.contains('off')) return; if(typeof openSample === 'function') openSample(s.title, s.venue || ''); });
     hd.querySelector('[data-ad-heart]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(favKey(s)); paintBar(); paintActs(); });
     var gb = hd.querySelector('[data-ad-going]'); if(gb) gb.addEventListener('click', function(ev){ ev.stopPropagation(); toggleGoing(s, this); });
     var tx2 = hd.querySelector('.ad-sheet .tx'); if(tx2) foldMiracles(tx2, sl);
     var wg2 = hd.querySelector('.ad-sheet .wg'); if(wg2) foldGoing(wg2);
-    // Pull down from the top of the page to go back ("Swipe down to go back").
-    var y0 = null;
-    hd.addEventListener('touchstart', function(ev){ y0 = (window.scrollY <= 0 && ev.touches.length === 1) ? ev.touches[0].clientY : null; }, { passive: true });
-    hd.addEventListener('touchend', function(ev){ if(y0 == null) return; var dy = ev.changedTouches[0].clientY - y0; y0 = null; if(dy > 110 && window.scrollY <= 0) back(); }, { passive: true });
+    pullBack(hd, sl);
     window.scrollTo(0, 0);
     paintBar();
     if(SW.going === null) loadGoing().then(paintBar);
+  }
+  // Dec 29 2026 (Nick: "you can swipe down to get back, but it's a little janky"): the page used to sit still
+  // until you let go, then blink through an empty header to the deck. Now it moves with the finger, the deck
+  // is already drawn behind it, and letting go either slides it away or springs it back. The arrow does the same slide.
+  function lift(hd, sl){   // take the page out of the flow, looking the same, and put the deck behind it
+    hd.style.height = window.innerHeight + 'px'; hd.classList.add('ad-pull');
+    var prev = HIST.length > 1 ? HIST[HIST.length - 2].k : '';
+    if(FROM_DECK === sl && SW.list.length && TAB === 'swipe' && !/#\/|^\/(show|venue|band)\//.test(prev)){ root.classList.add('ros-peek'); place(); }
+  }
+  function drop(hd){ hd.classList.remove('ad-pull'); hd.style.height = hd.style.transform = hd.style.transition = ''; root.classList.remove('ros-peek'); }
+  function slide(hd, y, ms, then){
+    hd.style.transition = 'transform ' + ms + 'ms cubic-bezier(.2,.7,.3,1)'; hd.style.transform = 'translate3d(0,' + y + 'px,0)';
+    setTimeout(then, ms + 20);
+  }
+  function leave(hd, sl){
+    if(hd._leaving) return; hd._leaving = true;
+    if(!hd.classList.contains('ad-pull')){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){} lift(hd, sl); hd.getBoundingClientRect(); }
+    slide(hd, window.innerHeight + 40, 220, function(){
+      back();
+      setTimeout(function(){ if(parseRoute().type === 'show' && hd.isConnected){ hd._leaving = false; drop(hd); } else root.classList.remove('ros-peek'); }, 1200);   // never leave it half open
+    });
+  }
+  function pullBack(hd, sl){
+    var g = null;
+    hd.addEventListener('touchstart', function(ev){
+      if(g && g.on){ settle(false); return; }   // a second finger lets go of the page
+      g = null;
+      if(hd._leaving || hd.classList.contains('ad-pull') || ev.touches.length !== 1 || window.scrollY > 0) return;
+      if(ev.target.closest('input,textarea,select,video,audio,iframe')) return;
+      var f = document.activeElement; if(f && /^(input|textarea)$/i.test(f.tagName)) return;   // keyboard up
+      for(var n = ev.target; n && n !== hd; n = n.parentElement) if(n.scrollTop > 0) return;     // a list inside the page, mid-scroll
+      var t = ev.touches[0]; g = { x: t.clientX, y: t.clientY, dy: 0, v: 0, ly: t.clientY, lt: ev.timeStamp, on: false, raf: 0 };
+    }, { passive: true });
+    hd.addEventListener('touchmove', function(ev){
+      if(!g) return;
+      var t = ev.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+      if(!g.on){
+        if(!dx && !dy) return;
+        // The first move decides: mostly down from the very top is ours, anything else is the page's own scroll.
+        if(dy <= 0 || dy < Math.abs(dx) * 1.2 || window.scrollY > 0 || !ev.cancelable){ g = null; return; }
+        g.on = true; g.y = t.clientY; dy = 0; lift(hd, sl); hd.style.transition = 'none';
+      }
+      if(ev.cancelable) ev.preventDefault();
+      var now = ev.timeStamp; if(now > g.lt){ g.v = .7 * (t.clientY - g.ly) / (now - g.lt) + .3 * g.v; g.ly = t.clientY; g.lt = now; }
+      g.dy = Math.max(0, dy);
+      if(!g.raf) g.raf = requestAnimationFrame(function(){ if(g && g.on){ g.raf = 0; hd.style.transform = 'translate3d(0,' + g.dy + 'px,0)'; } });
+    }, { passive: false });
+    function settle(ok, at){
+      var k = g; g = null; if(!k || !k.on) return;
+      if(k.raf) cancelAnimationFrame(k.raf);
+      if(!hd.isConnected){ root.classList.remove('ros-peek'); return; }   // the page redrew itself mid-pull
+      var v = at - k.lt > 80 ? 0 : k.v;
+      if(ok && v > -.2 && (k.dy > 110 || (v > .5 && k.dy > 30))) leave(hd, sl);
+      else slide(hd, 0, 200, function(){ if(!hd._leaving) drop(hd); });
+    }
+    hd.addEventListener('touchend', function(ev){ settle(true, ev.timeStamp); });
+    hd.addEventListener('touchcancel', function(){ settle(false); });
   }
   // Back from a show page: the previous screen if we came from one in the app, else the deck.
   var ROUTES = 0;
@@ -16336,7 +16997,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     renderShowDetail = function(wrap, show, kind){
       var goM = window.__goMiracles;
       var r = _rsd.apply(this, arguments);
-      try{ setPageClass(); appDetail(wrap, show, kind); unveil(); if(goM){ var tx = wrap.querySelector('.ad-sheet .tx'); if(tx){ tx.classList.add('ad-open'); setTimeout(function(){ try{ tx.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(_){} }, 500); } } }catch(err){ console.warn('[app] detail', err); }
+      try{ setPageClass(); appDetail(wrap, show, kind); gwPage(wrap, show); unveil(); if(goM){ var tx = wrap.querySelector('.ad-sheet .tx'); if(tx){ tx.classList.add('ad-open'); setTimeout(function(){ try{ tx.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(_){} }, 500); } } }catch(err){ console.warn('[app] detail', err); }
       return r;
     };
   }
@@ -16461,7 +17122,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + '</div></div>'
       + '<div class="ap-k">Coming up · ' + up.length + (up.length === 1 ? ' show' : ' shows') + '</div>'
       + (up.length ? up.slice(0, 200).map(function(s){ return appRow(s, { noVenue: true, extra: chipsOf(s).join(' · ') }); }).join('') : '<div class="ap-empty">Nothing on the calendar right now. Know a show here we’re missing? <a href="#/submit">Send it in</a>.</div>')
-      + '<div class="ap-k">Past shows</div><div class="ap-past" data-ap-vpast>Loading…</div>';
+      + '<div class="ap-k">Past shows</div><div class="ap-past" data-ap-vpast>Loading…</div>'
+      + appClaimLink('venue', venueSlug(name));
     wrap.innerHTML = html;
     wrap.querySelector('[data-ap-vfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appVenue(); });
     // The venue page's Swipe button is gone (Nick, Dec 15 2026: "doesn't work, and we don't need it").
@@ -16479,8 +17141,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var hit = function(s){ var a = showActs(s); for(var i = 0; i < a.length; i++){ if(bandSlug(a[i]) === slug){ if(!name) name = a[i]; return true; } } return false; };
     var up = sortShows(state.shows.filter(function(s){ return (s.date || '') >= t && hit(s); }));
     var arch = []; try{ var a = await loadArchive(); arch = (a && a.shows) || []; }catch(_){}
+    var fests = []; try{ fests = ((await festIndex())[slug] || []).filter(function(x){ return x.up && !x.row; }); }catch(_){}
     if(parseRoute().type !== 'band' || parseRoute().slug !== slug) return;
-    var past = arch.filter(function(s){ return s.date && s.date < t && hit(s); }).sort(function(x, y){ return x.date < y.date ? 1 : -1; });
+    var seen = {};
+    var past = arch.filter(function(s){ if(!(s.date && s.date < t && hit(s))) return false; var k = s._slug = s._slug || makeSlug(s); if(seen[k]) return false; seen[k] = 1; return true; }).sort(function(x, y){ return x.date < y.date ? 1 : -1; });
     if(!name) return;                                   // nothing known: keep the site's own "no shows" page
     var p = PALS[hash(name) % PALS.length];
     var fk = bandFavKey(name), on = state.favorites.has(fk);
@@ -16494,8 +17158,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>'
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No Portland dates right now. Follow and we’ll tell you when they add one.</div>')
-      + (past.length ? '<div class="ap-k">Past shows</div><div class="ap-past">' + past.slice(0, 12).map(function(s){ s._slug = s._slug || makeSlug(s); return '<a href="#/show/' + encodeURIComponent(s._slug) + '">' + e(s.venue || '') + ' · ' + e(typeof bpShortDate === 'function' ? bpShortDate(s.date) : s.date) + '</a>'; }).join(' &nbsp;·&nbsp; ') + '</div>' : '')
-      + (ver ? '' : '<a class="ap-claim" href="mailto:hello@rainorshows.com?subject=' + encodeURIComponent('Claim band page: ' + name) + '">In this band? Claim this page</a>');
+      + festBandHtml(fests, name)
+      // Past shows live on the website's band page (Dec 29 2026, Nick: the list "doesn't look good on the app").
+      + (past.length && appWebUrl() ? '<a class="ap-web" href="' + e(appWebUrl('#/band/' + slug)) + '" target="_blank" rel="noopener">See ' + past.length + ' past show' + (past.length === 1 ? '' : 's') + ' on rainorshows.com <span aria-hidden="true">↗</span></a>' : '')
+      + (ver ? '' : appClaimLink('band', slug));
     // Keep the site's own extras (follow alerts line, moderator tools) below, hidden from view if empty.
     wrap.innerHTML = html;
     wrap.querySelector('[data-ap-bfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appBand(slug); });
@@ -16509,6 +17175,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       unveil();
       return r;
     };
+    // A band page that opened the app can be drawn before this script runs, and then kept the website's
+    // layout (claim button and all). Draw it again the app's way (Dec 29 2026).
+    if(state.shows.length && parseRoute().type === 'band') renderBandRoute(parseRoute().slug);
   }
 
   // ---- 4. You (You.dc.html): your own profile gets the green head, Going / Hearted / Stubs tabs, phone alerts ----
@@ -16824,7 +17493,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     // A tab on its way to another screen (Following toggles 120ms after going home) gets a moment first.
     _plainT = setTimeout(function(){
       if(SW.open || !plainFeed() || !state.shows || !state.shows.length) return;
-      TAB = 'swipe'; show(false); paintTabs();
+      // Back from a show page: the same day and card as before, not Tonight's first card (a tab or logo tap still starts over).
+      var keep = SW.resume && SW.list.length > 0 && Date.now() - FORCE_TOP > 1500;
+      TAB = 'swipe'; show(keep); paintTabs();
     }, TAB === 'swipe' ? 0 : 600);
   }
   // The logo: the Swipe screen, like the Swipe tab (the site's own handler still runs; the guard turns its feed into the deck).
@@ -16852,6 +17523,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     }catch(err){ console.warn('[app] page', err); }
     return r;
   };
+  // Same for a venue page drawn before this ran.
+  if(state.shows && state.shows.length && state.view === 'venues' && state.selectedVenue) render();
 })();
 </script>
 </body>

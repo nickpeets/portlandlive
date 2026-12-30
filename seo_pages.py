@@ -264,7 +264,9 @@ class Pages:
         if any(len(part.encode("utf-8")) > 200 for part in rel.split("/")):
             print(f"  SEO page skipped (name too long): {rel[:80]}...")
             return
-        path = os.path.join(self.show_dir if rel.startswith("show/") else self.venue_dir,
+        root = (self.show_dir if rel.startswith("show/") else self.venue_dir if rel.startswith("venue/")
+                else os.path.join(os.path.dirname(self.show_dir), "festival"))
+        path = os.path.join(root,
                             *rel.split("/")[1:], "index.html")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
@@ -399,6 +401,62 @@ class Pages:
             body += "<p style=\"margin-top:16px\">Nothing on the calendar right now. Check back soon.</p>"
         body += "</main>"
         self.write(f"venue/{vs}", head + body + self.footer())
+
+    # ---- one festival (Dec 29 2026) ----------------------------------
+    # Was a 1 KB redirect that said "0 sets". Now the page itself: dates,
+    # place, timetable by stage, the bill and past lineups, so a search for
+    # "pickathon 2019 lineup" has something to find.
+    def festival_page(self, f, past, image):
+        name, slug = f["name"], f["slug"]
+        start, end = f.get("start") or "", f.get("end") or f.get("start") or ""
+        year = start[:4]
+        w = f.get("where") or {}
+        place = ", ".join(x for x in (w.get("name"), w.get("address") or f.get("neighborhood")) if x)
+        sched, lineup = f.get("schedule") or [], f.get("lineup") or []
+        bill = f.get("bill") or list(dict.fromkeys(l["artist"] for l in sched + lineup if l.get("artist") and not l.get("event")))
+        eds = (past or {}).get("editions") or []
+        when = nice_date(start) + (f" to {nice_date(end)}" if end != start else "") + f", {year}"
+        desc = f"{name} {year}: {when}" + (f" at {place}" if place else "") + "."
+        if bill:
+            desc += " " + ", ".join(bill[:6]) + (" and more." if len(bill) > 6 else ".")
+        else:
+            desc += " Lineup to be announced."
+        if eds:
+            desc += f" Past lineups {eds[-1]['year']} to {eds[0]['year']}."
+        ld = {"@context": "https://schema.org", "@type": "Festival", "name": f"{name} {year}",
+              "startDate": start, "endDate": end, "url": f"{SITE}/festival/{slug}/",
+              "eventStatus": "https://schema.org/EventScheduled",
+              "location": {"@type": "Place", "name": w.get("name") or f.get("neighborhood") or name,
+                           "address": w.get("address") or f.get("neighborhood") or ""}}
+        if image and not image.endswith("/logo_share.png"):
+            ld["image"] = [image]
+        if bill:
+            ld["performer"] = [{"@type": "MusicGroup", "name": a} for a in bill[:60]]
+        title = f"{name} {year} \u2014 " + ("Lineup & Schedule" if sched or lineup else "Lineup" if bill else "Dates & Past Lineups" if eds else "Dates & Lineup") + " | Rain Or Shows"
+        head = self.head(title, desc, f"{SITE}/festival/{slug}/", image, app_hash=f"#/festival/{slug}", jsonld=ld)
+        body = (f"{self.topbar()}<main><h1>{esc(name)} {year}</h1><p class=\"lede\">{esc(when)}{' &middot; ' + esc(place) if place else ''}</p>"
+                f"<p>{esc(f.get('blurb') or '')}</p>"
+                f"<a class=\"cta alt\" data-app href=\"/#/festival/{slug}\">Open in Rain Or Shows</a>")
+        if f.get("url"):
+            body += f"<a class=\"cta\" href=\"{esc(f['url'])}\" rel=\"noopener\">Festival site</a>"
+        rows = [(l.get("date") or "", l.get("time") or "", l.get("artist") or "", l.get("stage") or l.get("venue") or "") for l in sched + lineup]
+        rows.sort(key=lambda r: (r[0], sort_key({"time": r[1]})))
+        day = None
+        for d, t, a, v in rows:
+            if d != day:
+                body += ("</ul>" if day else "") + f"<h2>{nice_date(d)}</h2><ul class=\"shows\">"
+                day = d
+            body += f"<li><span class=\"t\">{esc(t)}</span><span class=\"n\">{esc(a)}</span><span class=\"v\">{esc(v)}</span></li>"
+        if day:
+            body += "</ul>"
+        if bill and not rows:
+            body += f"<h2>On the bill</h2><p>{esc(', '.join(bill))}</p>"
+        for k, v in f.get("facts") or []:
+            body += f"<h2>{esc(k)}</h2><p>{esc(v)}</p>"
+        for e in eds:
+            body += (f"<h2>{esc(name)} {e['year']} lineup</h2><p>{esc(', '.join(e['acts']))}</p>"
+                     f"<p class=\"lede\"><a href=\"{esc(e['source'])}\" rel=\"noopener\">Source</a></p>")
+        self.write(f"festival/{slug}", head + body + "</main>" + self.footer())
 
     def venue_index(self, venues, counts):
         rows = sorted(venues, key=lambda v: re.sub(r"^the\s+", "", (v.get("name") or "").lower()))

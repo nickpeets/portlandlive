@@ -1631,6 +1631,11 @@ _P5_TALK = re.compile(r"\bliterary arts\b|\barts (?:&|and) lectures\b|\blecture\
                       r"\bbook signing\b|\breading and signing\b|\bkeynote\b", re.I)
 
 
+# A page that says "Pulitzer" or "lecture" about an orchestra is still a concert (Dec 29 2026: Jazz at Lincoln Center
+# Orchestra with Wynton Marsalis, a Pulitzer winner, was filed as a talk).
+_P5_MUSIC_TITLE = re.compile(r"(?i)\b(?:orchestra|symphony|philharmonic|quartet|quintet|trio|ensemble|choir|chorus|band|in\s+concert|concerto)\b")
+
+
 def _p5_detail(html):
     """age, time, image, date, kind (comedy/other) from one portland5.com event page.
 
@@ -1700,6 +1705,8 @@ def _p5_enrich(rows, today=None):
             age, doors, img, ddate, kind = _p5_detail(h)
         except Exception:
             continue
+        if kind == "other" and _P5_MUSIC_TITLE.search(r.get("title") or ""):
+            kind = ""
         if kind and not r.get("contentType"):
             r["contentType"] = kind
         if ddate and ddate != r.get("date"):
@@ -1794,6 +1801,8 @@ def _ar_enrich(rows, today=None):
             kind = _page_kind(fetch(u), r.get("title", ""))
         except Exception:
             continue
+        if kind == "other" and _P5_MUSIC_TITLE.search(r.get("title") or ""):
+            kind = ""
         if kind and not r.get("contentType"):
             r["contentType"] = kind
             n += 1

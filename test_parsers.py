@@ -701,6 +701,30 @@ def main():
     else:
         fails += 1
         print(f"  FAIL festivals.json               {len(frows)} rows, {len(bad)} malformed, summaries {fsum}")
+    # Timetables and past lineups (Dec 29 2026): a festival's own stages stay on its page and never
+    # become feed rows; every past edition names the page it was read from.
+    _fests, _past = bs.load_festivals(), bs.load_festival_past()
+    _fp = [f"{f['slug']}: {l}" for f in _fests for l in f.get("schedule") or []
+           if not (l.get("date") and l.get("time") and l.get("end") and l.get("stage") and l.get("artist"))
+           or not f["start"] <= l["date"] <= f["end"]]
+    for f in _fests:
+        _sp = [(l["date"], l["stage"], l["time"]) for l in f.get("schedule") or []]
+        if len(_sp) != len(set(_sp)):
+            _fp.append(f"{f['slug']}: two sets on one stage at the same time")
+        if f.get("series") and f["series"] not in _past:
+            _fp.append(f"{f['slug']}: no past lineups for series {f['series']}")
+    for k, v in _past.items():
+        _y = [e["year"] for e in v["editions"]]
+        if _y != sorted(set(_y), reverse=True):
+            _fp.append(f"{k}: years out of order or repeated")
+        _fp += [f"{k} {e['year']}: no source or no acts" for e in v["editions"] if not str(e.get("source", "")).startswith("https://") or not e.get("acts")]
+    if any(r["venue"] in ("Grand", "Evergreen", "Regency", "Auditorium") for r in frows):
+        _fp.append("a festival stage leaked into the feed")
+    if _fp:
+        fails += 1
+        print("  FAIL festival_past.json           " + "; ".join(_fp[:5]))
+    else:
+        print(f"  ok   festival_past.json           {sum(len(v['editions']) for v in _past.values()):3d} past lineups, each with its source; timetables stay off the feed")
     # Fold: Crystal lists the Friday as "Portland's Folk Festival"; the feed
     # must carry ONE row that night -- the set -- with Crystal's ticket link.
     _pf = [r for r in frows if r.get("festival") == "portlands-folk-festival-2027" and r["date"] == "2027-01-29"]
@@ -2488,6 +2512,27 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def sorting_pins_check():
+    """Dec 29 2026 (Nick: sorting is ongoing "across markets"). Every title a review found sorted wrong is pinned in
+    sorting/pins.json and must stay right, in every city, by the rules alone. A mended title keeps its address."""
+    sys.path.insert(0, HERE)
+    import eval_kinds as ek
+    import sort_check as sc
+    bs = ek.load_bs(HERE)
+    n, probs = sc.pin_failures(bs)
+    for bad, good in (("Oregon Symphony presents Beethoven???s Emperor", "Oregon Symphony presents Beethoven\u2019s Emperor"),
+                      ("V??kingur ??lafsson Plays Debussy", "V\u00edkingur \u00d3lafsson Plays Debussy"),
+                      ("Eduardo Mendon\u00c3\u00a7a & Show Brazil", "Eduardo Mendon\u00e7a & Show Brazil"), ("Where's West?", "Where's West?")):
+        slug = lambda t: bs.make_slug({"title": t, "venue": "X", "date": "2027-01-01"})
+        if bs.clean_title(bad) != good or slug(bad) != slug(good):
+            probs.append(f"mend {bad!r} -> {bs.clean_title(bad)!r}, {slug(bad)} / {slug(good)}")
+    if not n or probs:
+        print("  FAIL sorting pins                  " + ("; ".join(probs) or "sorting/pins.json is empty"))
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   sorting pins                  {n} titles found wrong in review stay right (sorting/pins.json)")
+
+
 def eventbrite_series_check():
     # Dec 21 2026: a repeating Eventbrite event shows only its next date on
     # the organizer page. Occurrences come from the series' own JSON.
@@ -2648,6 +2693,7 @@ if __name__ == "__main__":
     seattle_rooms2_check()
     seattle_rooms3_check()
     show_kinds_check()
+    sorting_pins_check()
     dec25_repair_check()
     lyonsden_stale_upcoming_check()
     dec28_repair_check()
