@@ -78,7 +78,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bevan&family=Oswald:wght@400;500;600;700&family=Bitter:ital,wght@0,400;0,500;0,600;1,400&family=Josefin+Slab:wght@300;400;600;700&family=Yeseva+One&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Permanent+Marker&family=Bevan&family=Oswald:wght@400;500;600;700&family=Bitter:ital,wght@0,400;0,500;0,600;1,400&family=Josefin+Slab:wght@300;400;600;700&family=Yeseva+One&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#4a3526;          /* warm brown text */
@@ -6326,13 +6326,85 @@ async function histLoad(){
   }catch(_){ HIST_CACHE[c] = { entries: [] }; }
   return HIST_CACHE[c];
 }
-function histBody(t){
-  return String(t || '').split(/\n\s*\n/).map(function(b, i){
-    const lines = b.split('\n');
-    if(i === 0) return '<p class="hs-bill"><b>' + esc(lines[0]) + '</b>' + lines.slice(1).map(function(l){ return '<br>' + esc(l); }).join('') + '</p>';
-    if(lines.length > 1 && /:$/.test(lines[0])) return '<p><b>' + esc(lines[0]) + '</b>' + lines.slice(1).map(function(l){ return '<br>' + esc(l); }).join('') + '</p>';
-    return '<p>' + lines.map(esc).join('<br>') + '</p>';
+// Dec 30 2026 (Nick: "needs a reskin ... cut down on naming the sources"): the piece is still one block of
+// text in the JSON; histParts reads it into a ticket, story, setlist, lineup and listen link. Any part can be
+// missing. The research notes in `sources` stay in the JSON; the page shows only histCredit's short line.
+function histParts(e){
+  const bl = String(e.body || '').split(/\n\s*\n/).map(function(b){ return b.split('\n').map(function(l){ return l.trim(); }).filter(Boolean); }).filter(function(b){ return b.length; });
+  const top = bl[0] || [], dm = /^(\d{1,2})\.(\d{1,2})\.(\d{2})$/.exec(top[1] || '');
+  if(!dm) return null;
+  const yNow = +e.date.slice(0, 4), yy = +dm[3], year = (yy > yNow % 100 ? 1900 : 2000) + yy;
+  const when = new Date(year, dm[1] - 1, +dm[2], 12), art = e.artist || top[0];
+  // The rest of the bill: every act but the one the piece is about.
+  const others = top[0].split(/\s+\/\s+/).map(function(x){
+    if(x.toLowerCase().indexOf(art.toLowerCase()) !== 0) return x;
+    const r = x.slice(art.length); return r.charAt(0) === ',' ? r.slice(1).trim() : (r === '' || /^[\s(]/.test(r) ? '' : x);
+  }).filter(Boolean);
+  const vm = /^([^(,]+)(.*)$/.exec(top[2] || '') || ['', top[2] || '', ''];
+  const o = { artist: art, others: others.join(', '), when: when, year: year, ago: yNow - year, venue: vm[1].trim(),
+    venueNote: vm[2].replace(/^,\s*/, '').trim().replace(/^\(([^()]*)\)$/, '$1'), story: [], sets: [], lineup: [], listen: null };
+  bl.slice(1).forEach(function(b){
+    if(/^listen\b/i.test(b[0])){
+      const t = b.join(' '), u = /https?:\/\/\S+/.exec(t) || /\(((?:www\.)?archive\.org\/[^\s)]+)\)/.exec(t);
+      if(u) o.listen = { url: u[1] ? 'https://' + u[1] : u[0], note: ((/^listen\s*\(([^)]*)\)/i.exec(t) || [])[1] || '') };
+      else o.story.push(t);
+      return;
+    }
+    if(b.length > 1 && /:$/.test(b[0])){
+      const h = b[0].replace(/:$/, ''), set = { head: '', rows: [] };
+      if(/^(set|setlist|encore)\b/i.test(h) && h.length < 34) set.head = h.replace(/^setlist\s*(?:\(([^()]*)\))?$/i, '$1');
+      else set.rows.push({ note: h.replace(/^setlist\s*\((.*)\)$/i, function(_, x){ return x.charAt(0).toUpperCase() + x.slice(1); }) + (/^setlist/i.test(h) ? '' : ':') });
+      b.slice(1).forEach(function(l){
+        if(/^\(?(none documented|not marked on|the encore split)/i.test(l)) return;
+        if(/:$/.test(l)) set.rows.push(l.length > 30 ? { note: l } : { sub: l.slice(0, -1) });
+        else if(/^\(.*\)$/.test(l)) set.rows.push({ note: l.slice(1, -1) });
+        else { const m = /^(.*?\S)\s+(\([^()]*\))$/.exec(l); set.rows.push(m ? { song: m[1], by: m[2] } : { song: l }); }
+      });
+      if(set.rows.some(function(r){ return r.song; })) o.sets.push(set);
+      return;
+    }
+    if(b.length > 1){ o.lineup.push({ name: b[0], rows: b.slice(1).map(function(l){ const m = /^(.+?) - (.+)$/.exec(l); return m ? [m[1], m[2]] : [l, '']; }) }); return; }
+    if(/^no encore\b/i.test(b[0]) && o.sets.length) o.sets[o.sets.length - 1].rows.push({ note: b[0] });
+    else o.story.push(b[0]);
+  });
+  return o;
+}
+function histCredit(src){
+  const t = String(src || '').split(';').filter(function(x){ return !/^\s*no\b/i.test(x); }).join(';');
+  const got = [[/setlist\.fm/i, 'setlist.fm'], [/archive\.org/i, 'archive.org'], [/willamette week|wweek/i, 'Willamette Week'], [/portland mercury/i, 'Portland Mercury'],
+    [/oregonian/i, 'The Oregonian'], [/seattle times/i, 'The Seattle Times'], [/seattle weekly/i, 'Seattle Weekly'], [/the stranger/i, 'The Stranger'], [/vortex/i, 'Vortex Magazine'],
+    [/oregon encyclopedia/i, 'Oregon Encyclopedia'], [/historylink/i, 'HistoryLink'], [/concertarchives/i, 'Concert Archives'], [/jambase/i, 'JamBase'], [/wikipedia/i, 'Wikipedia']]
+    .filter(function(x){ return x[0].test(t); }).map(function(x){ return x[1]; }).slice(0, 3);
+  return got.length ? 'With thanks to ' + (got.length > 1 ? got.slice(0, -1).join(', ') + ' and ' : '') + got[got.length - 1] : '';
+}
+function histDay(d, long){ return d.toLocaleDateString('en-US', long ? { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }); }
+function histTicket(p, city){
+  return '<header class="hs-ticket"><div class="hs-tk-main"><div class="hs-tk-bar">On This Day in ' + esc(city) + '</div>'
+    + '<h1>' + esc(p.artist) + '</h1>' + (p.others ? '<p class="hs-tk-with">with ' + esc(p.others) + '</p>' : '')
+    + '<div class="hs-tk-foot"><b>' + esc(p.venue) + '</b>' + (p.venueNote ? '<i>' + esc(p.venueNote) + '</i>' : '') + '<span>' + esc(histDay(p.when, true)) + '</span></div></div>'
+    + '<div class="hs-tk-stub"><b>' + esc(histDay(p.when)) + '</b><strong>' + p.year + '</strong><img src="/logo_raindrop.svg" alt="" width="64" height="64">'
+    + '<span>' + (p.ago > 0 ? p.ago + (p.ago === 1 ? ' year ago' : ' years ago') : '') + '</span></div></header>';
+}
+function histPiece(e, p, city){
+  const sets = p.sets.map(function(s){
+    return '<div class="hs-set">' + (s.head ? '<h3>' + esc(s.head) + '</h3>' : '') + s.rows.map(function(r){
+      return r.note ? '<p class="hs-set-note">' + esc(r.note) + '</p>' : r.sub ? '<h3>' + esc(r.sub) + '</h3>'
+        : '<div class="hs-song">' + esc(r.song) + (r.by ? ' <small>' + esc(r.by) + '</small>' : '') + '</div>';
+    }).join('') + '</div>';
   }).join('');
+  const credit = histCredit(e.sources);
+  const songs = p.sets.reduce(function(n, x){ return n + x.rows.filter(function(r){ return r.song; }).length; }, 0);
+  return histTicket(p, city) + '<div class="hs-cols' + (!sets ? ' hs-one' : songs > 26 ? ' hs-long' : '') + '"><div class="hs-left"><div class="hs-story">'
+    + (e.image ? '<img src="' + esc(e.image) + '" alt="">' : '') + p.story.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join('')
+    + (p.listen ? '<a class="hs-listen" href="' + esc(p.listen.url) + '" target="_blank" rel="noopener"><span aria-hidden="true">\u25b6</span><b>Listen to the recording</b>' + (p.listen.note ? '<small>' + esc(p.listen.note) + '</small>' : '') + '</a>' : '') + '</div>'
+    + p.lineup.map(function(l){ return '<div class="hs-band"><h2>On stage</h2><p class="hs-band-n">' + esc(l.name) + '</p><dl>' + l.rows.map(function(r){ return r[1] ? '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>' : '<div class="hs-wide"><dd>' + esc(r[0]) + '</dd></div>'; }).join('') + '</dl></div>'; }).join('')
+    + (credit ? '<p class="hs-src">' + esc(credit) + '</p>' : '') + '</div>'
+    + (sets ? '<div class="hs-paper"><h2>Setlist</h2>' + sets + '</div>' : '') + '</div>';
+}
+function histStub(x){
+  const p = histParts(x), d = new Date(x.date + 'T12:00:00');
+  return '<a class="hs-stub" href="#/history/' + esc(x.date) + '"><span class="hs-stub-d"><b>' + esc(histDay(d)) + '</b>' + (p ? '<strong>' + p.year + '</strong>' : '') + '</span>'
+    + '<span class="hs-stub-t"><b>' + esc(x.artist) + '</b>' + (p ? '<i>' + esc(p.venue) + '</i>' : '') + '</span></a>';
 }
 async function renderHistoryRoute(date){
   if(document.documentElement.classList.contains('ros-app')){
@@ -6356,21 +6428,19 @@ async function renderHistoryRoute(date){
   const all = (d.entries || []).slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
   const today = (typeof pacificTodayISO === 'function' ? pacificTodayISO() : new Date().toISOString().slice(0, 10));
   let e = date ? all.find(function(x){ return x.date === date; }) : (all.find(function(x){ return x.date === today; }) || all.find(function(x){ return x.mmdd === today.slice(5); }));
-  let html = '<article class="sr-page sr-article hs-page"><div class="sr-kicker">On This Day \u00b7 ' + esc(city) + '</div>';
-  if(e){
-    html += '<h1 class="sr-title">' + esc(e.title) + '</h1>'
-      + (e.image ? '<img class="sr-cover" src="' + esc(e.image) + '" alt="">' : '')
-      + '<div class="sr-paper">' + histBody(e.body) + (e.sources ? '<p class="hs-src">Sources: ' + esc(e.sources) + '</p>' : '') + '</div>';
-  } else {
-    html += '<h1 class="sr-title">This Day in ' + esc(city) + ' Live Music History</h1><p class="sub-lead">Today\u2019s piece isn\u2019t up yet. Check back later today.</p>';
-  }
-  const rest = all.filter(function(x){ return !e || x.date !== e.date; });
+  const parts = e && histParts(e);
+  let html = '<article class="sr-page sr-article hs-page hs-new" data-city="' + esc(histFile(currentCity())) + '">';
+  if(parts) html += histPiece(e, parts, city);
+  else if(e) html += '<h1 class="sr-title">' + esc(e.title) + '</h1><div class="sr-paper">' + String(e.body || '').split(/\n\s*\n/).map(function(b){ return '<p>' + b.split('\n').map(esc).join('<br>') + '</p>'; }).join('') + '</div>';
+  else html += '<h1 class="sr-title">On This Day in ' + esc(city) + '</h1><p class="sub-lead">Today\u2019s piece isn\u2019t up yet. Check back later today.</p>';
+  const rest = all.filter(function(x){ return !e || x.date !== e.date; }), FIRST = 18;
   if(rest.length){
-    html += '<div class="hs-more"><div class="sr-kicker">More days</div>' + rest.map(function(x){
-      return '<a class="sr-draft" href="#/history/' + esc(x.date) + '"><b>' + esc(x.artist) + '</b><span>' + esc(new Date(x.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + '</span></a>';
-    }).join('') + '</div>';
+    html += '<section class="hs-more"><h2>More days</h2><div class="hs-stubs">' + rest.slice(0, FIRST).map(histStub).join('') + '</div>'
+      + (rest.length > FIRST ? '<button type="button" class="hs-all">Show all ' + rest.length + ' days</button>' : '') + '</section>';
   }
   wrap.innerHTML = html + '</article>';
+  const allBtn = wrap.querySelector('.hs-all');
+  if(allBtn) allBtn.addEventListener('click', function(){ wrap.querySelector('.hs-stubs').insertAdjacentHTML('beforeend', rest.slice(FIRST).map(histStub).join('')); allBtn.remove(); });
   if(e){ const art = wrap.querySelector('.hs-page'); if(art && typeof mountComments === 'function') mountComments(art, 'history-' + histFile(currentCity()) + '-' + e.date); }
 }
 async function renderStoriesRoute(){
@@ -13365,7 +13435,61 @@ a.inbox-thread-who:hover{text-decoration:underline}
 @keyframes eggGlow{0%,100%{filter:none;transform:none}25%{filter:drop-shadow(0 0 10px #ffff00) brightness(1.25);transform:scale(1.12)}55%{filter:drop-shadow(0 0 16px #ffff00) brightness(1.35);transform:scale(1.06)}}
 /* ===== Stories (Sep 23 2026) ===== */
 .sr-page{max-width:680px;margin:0 auto;padding:6px 0 40px;color:var(--cream)}
-.hs-page .hs-bill{font-size:1.05em}.hs-page .hs-src{font-size:13px;opacity:.7;line-height:1.5}.hs-more{margin-top:22px;display:flex;flex-direction:column;gap:8px}
+/* On This Day reskin (Dec 30 2026): the ticket stub from the Facebook posts, a taped-up setlist, stubs for the other days. */
+.hs-new{max-width:960px;--tk:var(--rust)}
+.hs-new[data-city="seattle"]{--tk:#2f6480}
+.hs-ticket{position:relative;display:flex;color:var(--ink);background:radial-gradient(circle at calc(100% - 210px) 0,transparent 15px,var(--cream) 15.5px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 210px) 100%,transparent 15px,var(--cream) 15.5px) bottom/100% 50% no-repeat;border-radius:12px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18));margin:4px 0 28px}
+.hs-tk-main{flex:1;min-width:0;margin:12px 26px 12px 12px;border:2px solid var(--forest);border-radius:6px;text-align:center;display:flex;flex-direction:column}
+.hs-tk-bar{background:var(--forest);color:var(--cream);font:500 15px 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px}
+.hs-ticket h1{font:400 44px/1.1 'Alfa Slab One',serif;color:var(--tk);margin:auto 0 0;padding:26px 20px 0;overflow-wrap:anywhere;text-wrap:balance}
+.hs-tk-with{font:500 16px/1.45 'Bitter',Georgia,serif;margin:10px 24px 0;text-wrap:balance}
+.hs-tk-foot{margin:auto 26px 0;padding:14px 0 16px;font-family:'Bitter',Georgia,serif;display:flex;flex-direction:column;gap:2px}
+.hs-tk-foot:before{content:"";border-top:2px solid var(--forest);opacity:.6;margin:20px 0 12px}
+.hs-tk-foot b{font:400 21px/1.2 'Alfa Slab One',serif;color:var(--forest)}.hs-tk-foot i{font-size:14px}.hs-tk-foot span{font-size:16px}
+.hs-tk-stub{flex:0 0 210px;box-sizing:border-box;border-left:3px dashed var(--tk);margin:22px 0;padding:6px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.hs-tk-stub b{font:500 20px 'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+.hs-tk-stub strong{font:400 42px/1 'Alfa Slab One',serif;color:var(--tk)}
+.hs-tk-stub img{margin:12px 0 8px;border-radius:50%}
+.hs-tk-stub span{font:500 14px 'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:36px;align-items:start}.hs-one{grid-template-columns:minmax(0,680px)}
+.hs-story{font:400 18px/1.7 'Bitter',Georgia,serif}.hs-story p{margin:0 0 18px}.hs-story>img{width:100%;border-radius:10px;margin:0 0 18px}
+.hs-story p:first-of-type:first-letter{font:400 58px/.8 'Alfa Slab One',serif;float:left;padding:7px 9px 0 0;color:#f0c987}
+.hs-listen{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 12px;background:var(--rust);color:var(--cream);text-decoration:none;border-radius:12px;padding:12px 18px;margin:2px 0 6px;font:500 16px/1.4 'Bitter',Georgia,serif}
+.hs-listen small{flex-basis:100%;font-size:14px}
+.hs-new h2{font:400 21px/1.2 'Alfa Slab One',serif;margin:0 0 4px}
+.hs-band{margin-top:22px;border-top:1px solid rgba(243,234,215,.3);padding-top:20px}.hs-band-n{font:500 15px/1.5 'Bitter',Georgia,serif;margin:0 0 10px}
+.hs-band dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}.hs-band dt{font:600 16px/1.35 'Bitter',Georgia,serif}.hs-band dd{margin:0;font:400 14.5px/1.4 'Bitter',Georgia,serif;opacity:.9}.hs-wide{grid-column:1/-1}
+.hs-page .hs-src{font:400 13.5px/1.5 'Bitter',Georgia,serif;opacity:.85;margin:24px 0 0}
+.hs-paper{position:relative;background:#fffdf6;color:#2b2420;padding:34px 26px 24px;transform:rotate(.7deg);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.hs-paper:before{content:"";position:absolute;top:-13px;left:50%;width:120px;height:27px;margin-left:-60px;background:rgba(233,205,140,.88);transform:rotate(-2deg)}
+.hs-paper h2{color:var(--tk);margin-bottom:12px}
+.hs-song{font:400 18px/1.32 'Permanent Marker','Bitter',cursive;padding:3px 0}.hs-song small{font:400 13.5px/1.3 'Bitter',Georgia,serif;color:#5d5048}
+.hs-set+.hs-set{border-top:2px solid #2b2420;margin-top:14px;padding-top:12px}
+.hs-set h3{font:500 14px 'Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tk);margin:8px 0 6px}
+.hs-set-note{font:italic 400 14.5px/1.5 'Bitter',Georgia,serif;margin:0 0 10px;color:#5d5048}
+.hs-more{margin-top:44px}.hs-more h2{margin-bottom:14px}
+.hs-stubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hs-stub{display:flex;min-height:84px;color:var(--ink);text-decoration:none;border-radius:8px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.16));background:radial-gradient(circle at 88px 0,transparent 7px,var(--cream) 7.5px) top/100% 51% no-repeat,radial-gradient(circle at 88px 100%,transparent 7px,var(--cream) 7.5px) bottom/100% 50% no-repeat;transition:transform .12s}
+.hs-stub:hover{transform:translateY(-2px)}
+.hs-stub-d{flex:0 0 88px;box-sizing:border-box;border-right:2px dashed var(--tk);margin:12px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.hs-stub-d b{font:500 14px 'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}.hs-stub-d strong{font:400 21px/1 'Alfa Slab One',serif;color:var(--tk)}
+.hs-stub-t{flex:1;min-width:0;padding:12px 12px 12px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.hs-stub-t b{font:600 16.5px/1.25 'Bitter',Georgia,serif;overflow-wrap:anywhere}.hs-stub-t i{font:400 13.5px/1.3 'Bitter',Georgia,serif}
+.hs-all{display:block;margin:20px auto 0;background:transparent;color:var(--cream);border:1.5px solid var(--cream);border-radius:999px;padding:10px 22px;font:500 15px 'Oswald',sans-serif;letter-spacing:.06em;cursor:pointer}
+@media(min-width:761px){
+ .hs-long{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-long .hs-left{display:contents}.hs-long .hs-band{margin:0;border:0;padding:0}
+ .hs-long .hs-paper{grid-column:1/-1;order:2;transform:none;padding:34px 34px 26px}.hs-long .hs-src{grid-column:1/-1;order:3;margin:0}
+ .hs-long .hs-set{columns:3;column-gap:28px}.hs-long .hs-song{break-inside:avoid}.hs-long .hs-set-note,.hs-long .hs-set h3:first-child{column-span:all}
+}
+@media(max-width:900px){.hs-stubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .hs-cols{grid-template-columns:minmax(0,1fr);gap:30px}.hs-left{display:contents}.hs-story{order:1}.hs-paper{order:2;margin:0 4px}.hs-band{order:3;margin-top:0}.hs-page .hs-src{order:4;margin:0}
+ .hs-ticket{flex-direction:column;background:radial-gradient(circle at 0 calc(100% - 78px),transparent 12px,var(--cream) 12.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - 78px),transparent 12px,var(--cream) 12.5px) right/50% 100% no-repeat}
+ .hs-tk-main{margin:10px 10px 14px}.hs-ticket h1{font-size:32px;padding:22px 12px 0}.hs-tk-bar{font-size:13.5px}.hs-tk-with{font-size:15px;margin:8px 14px 0}.hs-tk-foot{margin:0 16px}.hs-tk-foot b{font-size:19px}.hs-tk-foot span{font-size:15px}
+ .hs-tk-stub{flex:0 0 78px;height:78px;flex-direction:row;border-left:0;border-top:3px dashed var(--tk);margin:0 18px;padding:0;gap:12px}.hs-tk-stub strong{font-size:27px}.hs-tk-stub b{font-size:17px}.hs-tk-stub img{display:none}
+ .hs-story{font-size:17px}
+}
+@media(max-width:600px){.hs-stubs{grid-template-columns:minmax(0,1fr);gap:11px}.hs-band dl{gap:12px 16px}}
 .sr-kicker{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 8px}
 .sr-kicker a{color:var(--cream)}
 .sr-draftflag{background:var(--rust);border-radius:999px;padding:1px 8px;letter-spacing:.06em}
