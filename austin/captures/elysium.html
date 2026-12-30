@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	
+		<meta charset="UTF-8"/>
+		<link rel="profile" href="http://gmpg.org/xfn/11"/>
+		
+				<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=yes">
+		<title>Elysium Nightclub &#8211; Hosting Austin&#8217;s Alternative Nightlife Since 2001</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='dns-prefetch' href='//s.w.org' />
+<link rel="alternate" type="application/rss+xml" title="Elysium Nightclub &raquo; Feed" href="http://www.elysiumonline.net/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Elysium Nightclub &raquo; Comments Feed" href="http://www.elysiumonline.net/comments/feed/" />
+		<!-- This site uses the Google Analytics by MonsterInsights plugin v8.8.2 - Using Analytics tracking - https://www.monsterinsights.com/ -->
+							<script
+				src="//www.googletagmanager.com/gtag/js?id=G-J4JV1DYWGC"  data-cfasync="false" data-wpfc-render="false" type="text/javascript" async></script>
+			<script data-cfasync="false" data-wpfc-render="false" type="text/javascript">
+				var mi_version = '8.8.2';
+				var mi_track_user = true;
+				var mi_no_track_reason = '';
+				
+								var disableStrs = [
+										'ga-disable-G-J4JV1DYWGC',
+														];
+
+				/* Function to detect opted out users */
+				function __gtagTrackerIsOptedOut() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						if (document.cookie.indexOf(disableStrs[index] + '=true') > -1) {
+							return true;
+						}
+					}
+
+					return false;
+				}
+
+				/* Disable tracking if the opt-out cookie exists. */
+				if (__gtagTrackerIsOptedOut()) {
+					for (var index = 0; index < disableStrs.length; index++) {
+						window[disableStrs[index]] = true;
+					}
+				}
+
+				/* Opt-out function */
+				function __gtagTrackerOptout() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						document.cookie = disableStrs[index] + '=true; expires=Thu, 31 Dec 2099 23:59:59 UTC; path=/';
+						window[disableStrs[index]] = true;
+					}
+				}
+
+				if ('undefined' === typeof gaOptout) {
+					function gaOptout() {
+						__gtagTrackerOptout();
+					}
+				}
+								window.dataLayer = window.dataLayer || [];
+
+				window.MonsterInsightsDualTracker = {
+					helpers: {},
+					trackers: {},
+				};
+				if (mi_track_user) {
+					function __gtagDataLayer() {
+						dataLayer.push(arguments);
+					}
+
+					function __gtagTracker(type, name, parameters) {
+						if (!parameters) {
+							parameters = {};
+						}
+
+						if (parameters.send_to) {
+							__gtagDataLayer.apply(null, arguments);
+							return;
+						}
+
+						if (type === 'event') {
+														parameters.send_to = monsterinsights_frontend.v4_id;
+							var hookName = name;
+							if (typeof parameters['event_category'] !== 'undefined') {
+								hookName = parameters['event_category'] + ':' + name;
+							}
+
+							if (typeof MonsterInsightsDualTracker.trackers[hookName] !== 'undefined') {
+								MonsterInsightsDualTracker.trackers[hookName](parameters);
+							} else {
+								__gtagDataLayer('event', name, parameters);
+							}
+							
+													} else {
+							__gtagDataLayer.apply(null, arguments);
+						}
+					}
+
+					__gtagTracker('js', new Date());
+					__gtagTracker('set', {
+						'developer_id.dZGIzZG': true,
+											});
+										__gtagTracker('config', 'G-J4JV1DYWGC', {"forceSSL":"true","link_attribution":"true"} );
+															window.gtag = __gtagTracker;										(function () {
+						/* https://developers.google.com/analytics/devguides/collection/analyticsjs/ */
+						/* ga and __gaTracker compatibility shim. */
+						var noopfn = function () {
+							return null;
+						};
+						var newtracker = function () {
+							return new Tracker();
+						};
+						var Tracker = function () {
+							return null;
+						};
+						var p = Tracker.prototype;
+						p.get = noopfn;
+						p.set = noopfn;
+						p.send = function () {
+							var args = Array.prototype.slice.call(arguments);
+							args.unshift('send');
+							__gaTracker.apply(null, args);
+						};
+						var __gaTracker = function () {
+							var len = arguments.length;
+							if (len === 0) {
+								return;
+							}
+							var f = arguments[len - 1];
+							if (typeof f !== 'object' || f === null || typeof f.hitCallback !== 'function') {
+								if ('send' === arguments[0]) {
+									var hitConverted, hitObject = false, action;
+									if ('event' === arguments[1]) {
+										if ('undefined' !== typeof arguments[3]) {
+											hitObject = {
+												'eventAction': arguments[3],
+												'eventCategory': arguments[2],
+												'eventLabel': arguments[4],
+												'value': arguments[5] ? arguments[5] : 1,
+											}
+										}
+									}
+									if ('pageview' === arguments[1]) {
+										if ('undefined' !== typeof arguments[2]) {
+											hitObject = {
+												'eventAction': 'page_view',
+												'page_path': arguments[2],
+											}
+										}
+									}
+									if (typeof arguments[2] === 'object') {
+										hitObject = arguments[2];
+									}
+									if (typeof arguments[5] === 'object') {
+										Object.assign(hitObject, arguments[5]);
+									}
+									if ('undefined' !== typeof arguments[1].hitType) {
+										hitObject = arguments[1];
+										if ('pageview' === hitObject.hitType) {
+											hitObject.eventAction = 'page_view';
+										}
+									}
+									if (hitObject) {
+										action = 'timing' === arguments[1].hitType ? 'timing_complete' : hitObject.eventAction;
+										hitConverted = mapArgs(hitObject);
+										__gtagTracker('event', action, hitConverted);
+									}
+								}
+								return;
+							}
+
+							function mapArgs(args) {
+								var arg, hit = {};
+								var gaMap = {
+									'eventCategory': 'event_category',
+									'eventAction': 'event_action',
+									'eventLabel': 'event_label',
+									'eventValue': 'event_value',
+									'nonInteraction': 'non_interaction',
+									'timingCategory': 'event_category',
+									'timingVar': 'name',
+									'timingValue': 'value',
+									'timingLabel': 'event_label',
+									'page': 'page_path',
+									'location': 'page_location',
+									'title': 'page_title',
+								};
+								for (arg in args) {
+																		if (!(!args.hasOwnProperty(arg) || !gaMap.hasOwnProperty(arg))) {
+										hit[gaMap[arg]] = args[arg];
+									} else {
+										hit[arg] = args[arg];
+									}
+								}
+								return hit;
+							}
+
+							try {
+								f.hitCallback();
+							} catch (ex) {
+							}
+						};
+						__gaTracker.create = newtracker;
+						__gaTracker.getByName = newtracker;
+						__gaTracker.getAll = function () {
+							return [];
+						};
+						__gaTracker.remove = noopfn;
+						__gaTracker.loaded = true;
+						window['__gaTracker'] = __gaTracker;
+					})();
+									} else {
+										console.log("");
+					(function () {
+						function __gtagTracker() {
+							return null;
+						}
+
+						window['__gtagTracker'] = __gtagTracker;
+						window['gtag'] = __gtagTracker;
+					})();
+									}
+			</script>
+				<!-- / Google Analytics by MonsterInsights -->
+		<script type="text/javascript">
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/13.1.0\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/13.1.0\/svg\/","svgExt":".svg","source":{"concatemoji":"http:\/\/www.elysiumonline.net\/wp-includes\/js\/wp-emoji-release.min.js?ver=5.9.13"}};
+/*! This file is auto-generated */
+!function(e,a,t){var n,r,o,i=a.createElement("canvas"),p=i.getContext&&i.getContext("2d");function s(e,t){var a=String.fromCharCode;p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,e),0,0);e=i.toDataURL();return p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,t),0,0),e===i.toDataURL()}function c(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(o=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},r=0;r<o.length;r++)t.supports[o[r]]=function(e){if(!p||!p.fillText)return!1;switch(p.textBaseline="top",p.font="600 32px Arial",e){case"flag":return s([127987,65039,8205,9895,65039],[127987,65039,8203,9895,65039])?!1:!s([55356,56826,55356,56819],[55356,56826,8203,55356,56819])&&!s([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]);case"emoji":return!s([10084,65039,8205,55357,56613],[10084,65039,8203,55357,56613])}return!1}(o[r]),t.supports.everything=t.supports.everything&&t.supports[o[r]],"flag"!==o[r]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[o[r]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(n=t.source||{}).concatemoji?c(n.concatemoji):n.wpemoji&&n.twemoji&&(c(n.twemoji),c(n.wpemoji)))}(window,document,window._wpemojiSettings);
+</script>
+<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 0.07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+	<link rel='stylesheet' id='wp-block-library-css'  href='http://www.elysiumonline.net/wp-includes/css/dist/block-library/style.min.css?ver=5.9.13' type='text/css' media='all' />
+<style id='global-styles-inline-css' type='text/css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--duotone--dark-grayscale: url('#wp-duotone-dark-grayscale');--wp--preset--duotone--grayscale: url('#wp-duotone-grayscale');--wp--preset--duotone--purple-yellow: url('#wp-duotone-purple-yellow');--wp--preset--duotone--blue-red: url('#wp-duotone-blue-red');--wp--preset--duotone--midnight: url('#wp-duotone-midnight');--wp--preset--duotone--magenta-yellow: url('#wp-duotone-magenta-yellow');--wp--preset--duotone--purple-green: url('#wp-duotone-purple-green');--wp--preset--duotone--blue-orange: url('#wp-duotone-blue-orange');--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+</style>
+<link rel='stylesheet' id='rs-plugin-settings-css'  href='http://www.elysiumonline.net/wp-content/plugins/revslider/public/assets/css/rs6.css?ver=6.4.11' type='text/css' media='all' />
+<style id='rs-plugin-settings-inline-css' type='text/css'>
+#rs-demo-id {}
+</style>
+<link rel='stylesheet' id='offbeat-edge-default-style-css'  href='http://www.elysiumonline.net/wp-content/themes/offbeat/style.css?ver=5.9.13' type='text/css' media='all' />
+<link rel='stylesheet' id='offbeat-edge-modules-css'  href='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/css/modules.min.css?ver=5.9.13' type='text/css' media='all' />
+<style id='offbeat-edge-modules-inline-css' type='text/css'>
+/* generated in /home/oro5c20ipm8i/public_html/wp-content/themes/offbeat/framework/admin/options/general/map.php offbeat_edge_page_general_style function */
+.page-id-35.edgtf-boxed .edgtf-wrapper { background-attachment: fixed;}
+
+/* generated in /home/oro5c20ipm8i/public_html/wp-content/themes/offbeat/framework/modules/header/helper-functions.php offbeat_edge_header_area_style function */
+.page-id-35 .edgtf-page-header .edgtf-menu-area { background-color: rgba(0, 0, 0, 1);}
+
+/* generated in /home/oro5c20ipm8i/public_html/wp-content/themes/offbeat/functions.php offbeat_edge_container_style function */
+.page-id-35 .edgtf-content, .page-id-35 .edgtf-content .edgtf-content-inner > .edgtf-container, .page-id-35 .edgtf-content .edgtf-content-inner > .edgtf-full-width { background-color: #000000;}
+
+
+</style>
+<link rel='stylesheet' id='edgtf-font_awesome-css'  href='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/css/font-awesome/css/font-awesome.min.css?ver=5.9.13' type='text/css' media='all' />
+<link rel='stylesheet' id='edgtf-font_elegant-css'  href='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/css/elegant-icons/style.min.css?ver=5.9.13' type='text/css' media='all' />
+<link rel='stylesheet' id='edgtf-ion_icons-css'  href='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/css/ion-icons/css/ionicons.min.css?ver=5.9.13' type='text/css' media='all' />
+<link rel='stylesheet' id='edgtf-linea_icons-css'  href='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/css/linea-icons/style.css?ver=5.9.13' type='text/css' media='all' />
+<link rel='stylesheet' id='mediaelement-css'  href='http://www.elysiumonline.net/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.16' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-mediaelement-css'  href='http://www.elysiumonline.net/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=5.9.13' type='text/css' media='all' />
+<link rel='stylesheet' id='offbeat-edge-style-dynamic-css'  href='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/css/style_dynamic.css?ver=1646683343' type='text/css' media='all' />
+<link rel='stylesheet' id='offbeat-edge-modules-responsive-css'  href='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/css/modules-responsive.min.css?ver=5.9.13' type='text/css' media='all' />
+<link rel='stylesheet' id='offbeat-edge-style-dynamic-responsive-css'  href='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/css/style_dynamic_responsive.css?ver=1646683343' type='text/css' media='all' />
+<link rel='stylesheet' id='offbeat-edge-google-fonts-css'  href='http://fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C500%2C600%2C700%7CRoboto%3A300%2C400%2C500%2C600%2C700&#038;subset=latin-ext&#038;ver=1.0.0' type='text/css' media='all' />
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/google-analytics-for-wordpress/assets/js/frontend-gtag.min.js?ver=8.8.2' id='monsterinsights-frontend-script-js'></script>
+<script data-cfasync="false" data-wpfc-render="false" type="text/javascript" id='monsterinsights-frontend-script-js-extra'>/* <![CDATA[ */
+var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions":"doc,pdf,ppt,zip,xls,docx,pptx,xlsx","inbound_paths":"[{\"path\":\"\\\/go\\\/\",\"label\":\"affiliate\"},{\"path\":\"\\\/recommend\\\/\",\"label\":\"affiliate\"}]","home_url":"http:\/\/www.elysiumonline.net","hash_tracking":"false","ua":"","v4_id":"G-J4JV1DYWGC"};/* ]]> */
+</script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-includes/js/jquery/jquery.min.js?ver=3.6.0' id='jquery-core-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.3.2' id='jquery-migrate-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/revslider/public/assets/js/rbtools.min.js?ver=6.4.8' id='tp-tools-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/revslider/public/assets/js/rs6.min.js?ver=6.4.11' id='revmin-js'></script>
+<link rel="https://api.w.org/" href="http://www.elysiumonline.net/wp-json/" /><link rel="alternate" type="application/json" href="http://www.elysiumonline.net/wp-json/wp/v2/pages/35" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://www.elysiumonline.net/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="http://www.elysiumonline.net/wp-includes/wlwmanifest.xml" /> 
+<meta name="generator" content="WordPress 5.9.13" />
+<link rel="canonical" href="http://www.elysiumonline.net/" />
+<link rel='shortlink' href='http://www.elysiumonline.net/' />
+<link rel="alternate" type="application/json+oembed" href="http://www.elysiumonline.net/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fwww.elysiumonline.net%2F" />
+<link rel="alternate" type="text/xml+oembed" href="http://www.elysiumonline.net/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fwww.elysiumonline.net%2F&#038;format=xml" />
+<meta name="generator" content="Powered by WPBakery Page Builder - drag and drop page builder for WordPress."/>
+<meta name="generator" content="Powered by Slider Revolution 6.4.11 - responsive, Mobile-Friendly Slider Plugin for WordPress with comfortable drag and drop interface." />
+<link rel="icon" href="http://www.elysiumonline.net/wp-content/uploads/2022/02/cropped-elysium-favicon-32x32.png" sizes="32x32" />
+<link rel="icon" href="http://www.elysiumonline.net/wp-content/uploads/2022/02/cropped-elysium-favicon-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="http://www.elysiumonline.net/wp-content/uploads/2022/02/cropped-elysium-favicon-180x180.png" />
+<meta name="msapplication-TileImage" content="http://www.elysiumonline.net/wp-content/uploads/2022/02/cropped-elysium-favicon-270x270.png" />
+<script type="text/javascript">function setREVStartSize(e){
+			//window.requestAnimationFrame(function() {				 
+				window.RSIW = window.RSIW===undefined ? window.innerWidth : window.RSIW;	
+				window.RSIH = window.RSIH===undefined ? window.innerHeight : window.RSIH;	
+				try {								
+					var pw = document.getElementById(e.c).parentNode.offsetWidth,
+						newh;
+					pw = pw===0 || isNaN(pw) ? window.RSIW : pw;
+					e.tabw = e.tabw===undefined ? 0 : parseInt(e.tabw);
+					e.thumbw = e.thumbw===undefined ? 0 : parseInt(e.thumbw);
+					e.tabh = e.tabh===undefined ? 0 : parseInt(e.tabh);
+					e.thumbh = e.thumbh===undefined ? 0 : parseInt(e.thumbh);
+					e.tabhide = e.tabhide===undefined ? 0 : parseInt(e.tabhide);
+					e.thumbhide = e.thumbhide===undefined ? 0 : parseInt(e.thumbhide);
+					e.mh = e.mh===undefined || e.mh=="" || e.mh==="auto" ? 0 : parseInt(e.mh,0);		
+					if(e.layout==="fullscreen" || e.l==="fullscreen") 						
+						newh = Math.max(e.mh,window.RSIH);					
+					else{					
+						e.gw = Array.isArray(e.gw) ? e.gw : [e.gw];
+						for (var i in e.rl) if (e.gw[i]===undefined || e.gw[i]===0) e.gw[i] = e.gw[i-1];					
+						e.gh = e.el===undefined || e.el==="" || (Array.isArray(e.el) && e.el.length==0)? e.gh : e.el;
+						e.gh = Array.isArray(e.gh) ? e.gh : [e.gh];
+						for (var i in e.rl) if (e.gh[i]===undefined || e.gh[i]===0) e.gh[i] = e.gh[i-1];
+											
+						var nl = new Array(e.rl.length),
+							ix = 0,						
+							sl;					
+						e.tabw = e.tabhide>=pw ? 0 : e.tabw;
+						e.thumbw = e.thumbhide>=pw ? 0 : e.thumbw;
+						e.tabh = e.tabhide>=pw ? 0 : e.tabh;
+						e.thumbh = e.thumbhide>=pw ? 0 : e.thumbh;					
+						for (var i in e.rl) nl[i] = e.rl[i]<window.RSIW ? 0 : e.rl[i];
+						sl = nl[0];									
+						for (var i in nl) if (sl>nl[i] && nl[i]>0) { sl = nl[i]; ix=i;}															
+						var m = pw>(e.gw[ix]+e.tabw+e.thumbw) ? 1 : (pw-(e.tabw+e.thumbw)) / (e.gw[ix]);					
+						newh =  (e.gh[ix] * m) + (e.tabh + e.thumbh);
+					}				
+					if(window.rs_init_css===undefined) window.rs_init_css = document.head.appendChild(document.createElement("style"));					
+					document.getElementById(e.c).height = newh+"px";
+					window.rs_init_css.innerHTML += "#"+e.c+"_wrapper { height: "+newh+"px }";				
+				} catch(e){
+					console.log("Failure at Presize of Slider:" + e)
+				}					   
+			//});
+		  };</script>
+		<style type="text/css" id="wp-custom-css">
+			#menu-main a
+{
+    color:#fff !important;
+}
+
+#menu-main a:hover
+{
+    color:#8133e0 !important;
+}		</style>
+		<noscript><style> .wpb_animate_when_almost_visible { opacity: 1; }</style></noscript></head>
+<body class="home page-template-default page page-id-35 offbeat-core-1.3 offbeat-ver-1.6 edgtf-grid-1100 edgtf-empty-google-api edgtf-predefined-text-skin edgtf-wide-dropdown-menu-content-in-grid edgtf-dark-header edgtf-sticky-header-on-scroll-up edgtf-dropdown-animate-height edgtf-header-standard edgtf-menu-area-shadow-disable edgtf-menu-area-in-grid-shadow-disable edgtf-menu-area-border-disable edgtf-menu-area-in-grid-border-disable edgtf-header-vertical-shadow-disable edgtf-header-vertical-border-disable edgtf-default-mobile-header edgtf-sticky-up-mobile-header wpb-js-composer js-comp-ver-6.6.0 vc_responsive" itemscope itemtype="http://schema.org/WebPage">
+	
+    <div class="edgtf-wrapper">
+        <div class="edgtf-wrapper-inner">
+            
+<header class="edgtf-page-header">
+		
+				
+	<div class="edgtf-menu-area edgtf-menu-left">
+				
+						
+			<div class="edgtf-vertical-align-containers">
+				<div class="edgtf-position-left"><!--
+				 --><div class="edgtf-position-left-inner">
+						
+
+<div class="edgtf-logo-wrapper">
+    <a itemprop="url" href="http://www.elysiumonline.net/" style="height: 25px;">
+        <img itemprop="image" class="edgtf-normal-logo" src="http://www.elysiumonline.net/wp-content/uploads/2022/02/elysium-menu-logo.png" width="385" height="50"  alt="logo"/>
+        <img itemprop="image" class="edgtf-dark-logo" src="http://www.elysiumonline.net/wp-content/uploads/2022/02/elysium-menu-logo.png" width="385" height="50"  alt="dark logo"/>        <img itemprop="image" class="edgtf-light-logo" src="http://www.elysiumonline.net/wp-content/uploads/2022/02/elysium-menu-logo.png" width="385" height="50"  alt="light logo"/>    </a>
+</div>
+
+													
+<nav class="edgtf-main-menu edgtf-drop-down edgtf-default-nav">
+    <ul id="menu-main" class="clearfix"><li id="nav-menu-item-70" class="menu-item menu-item-type-post_type menu-item-object-page  narrow"><a href="http://www.elysiumonline.net/about-2/" class=""><span class="item_outer"><span class="item_text">ABOUT</span></span></a></li>
+<li id="nav-menu-item-366" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-has-children edgtf-active-item has_sub narrow"><a href="http://www.elysiumonline.net" class=" current  no_link" onclick="JavaScript: return false;"><span class="item_outer"><span class="item_text">GALLERY</span><i class="edgtf-menu-arrow fa fa-angle-down"></i></span></a>
+<div class="second"><div class="inner"><ul>
+	<li id="nav-menu-item-367" class="menu-item menu-item-type-post_type menu-item-object-page "><a href="http://www.elysiumonline.net/sxsw-2022/" class=""><span class="item_outer"><span class="item_text">SXSW 2022</span></span></a></li>
+</ul></div></div>
+</li>
+<li id="nav-menu-item-71" class="menu-item menu-item-type-post_type menu-item-object-page  narrow"><a href="http://www.elysiumonline.net/local/" class=""><span class="item_outer"><span class="item_text">SUPPORT LOCAL</span></span></a></li>
+<li id="nav-menu-item-72" class="menu-item menu-item-type-custom menu-item-object-custom  narrow"><a href="https://www.facebook.com/elysiumaustin/events" class=""><span class="item_outer"><span class="item_text">FB EVENTS</span></span></a></li>
+</ul></nav>
+
+											</div>
+				</div>
+								<div class="edgtf-position-right"><!--
+				 --><div class="edgtf-position-right-inner">
+																	</div>
+				</div>
+			</div>
+			
+			</div>
+			
+		
+	
+<div class="edgtf-sticky-header">
+        <div class="edgtf-sticky-holder edgtf-menu-left">
+                    <div class="edgtf-vertical-align-containers">
+                <div class="edgtf-position-left"><!--
+                 --><div class="edgtf-position-left-inner">
+                        
+
+<div class="edgtf-logo-wrapper">
+    <a itemprop="url" href="http://www.elysiumonline.net/" style="height: 25px;">
+        <img itemprop="image" class="edgtf-normal-logo" src="http://www.elysiumonline.net/wp-content/uploads/2022/02/elysium-menu-logo.png" width="385" height="50"  alt="logo"/>
+        <img itemprop="image" class="edgtf-dark-logo" src="http://www.elysiumonline.net/wp-content/uploads/2022/02/elysium-menu-logo.png" width="385" height="50"  alt="dark logo"/>        <img itemprop="image" class="edgtf-light-logo" src="http://www.elysiumonline.net/wp-content/uploads/2022/02/elysium-menu-logo.png" width="385" height="50"  alt="light logo"/>    </a>
+</div>
+
+                                                    
+<nav class="edgtf-main-menu edgtf-drop-down edgtf-sticky-nav">
+    <ul id="menu-main-1" class="clearfix"><li id="sticky-nav-menu-item-70" class="menu-item menu-item-type-post_type menu-item-object-page  narrow"><a href="http://www.elysiumonline.net/about-2/" class=""><span class="item_outer"><span class="item_text">ABOUT</span><span class="plus"></span></span></a></li>
+<li id="sticky-nav-menu-item-366" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-has-children edgtf-active-item has_sub narrow"><a href="http://www.elysiumonline.net" class=" current  no_link" onclick="JavaScript: return false;"><span class="item_outer"><span class="item_text">GALLERY</span><span class="plus"></span><i class="edgtf-menu-arrow fa fa-angle-down"></i></span></a>
+<div class="second"><div class="inner"><ul>
+	<li id="sticky-nav-menu-item-367" class="menu-item menu-item-type-post_type menu-item-object-page "><a href="http://www.elysiumonline.net/sxsw-2022/" class=""><span class="item_outer"><span class="item_text">SXSW 2022</span><span class="plus"></span></span></a></li>
+</ul></div></div>
+</li>
+<li id="sticky-nav-menu-item-71" class="menu-item menu-item-type-post_type menu-item-object-page  narrow"><a href="http://www.elysiumonline.net/local/" class=""><span class="item_outer"><span class="item_text">SUPPORT LOCAL</span><span class="plus"></span></span></a></li>
+<li id="sticky-nav-menu-item-72" class="menu-item menu-item-type-custom menu-item-object-custom  narrow"><a href="https://www.facebook.com/elysiumaustin/events" class=""><span class="item_outer"><span class="item_text">FB EVENTS</span><span class="plus"></span></span></a></li>
+</ul></nav>
+
+                                            </div>
+                </div>
+                                <div class="edgtf-position-right"><!--
+                 --><div class="edgtf-position-right-inner">
+                                                                    </div>
+                </div>
+            </div>
+                </div>
+	</div>
+
+	
+	</header>
+
+
+<header class="edgtf-mobile-header">
+		
+	<div class="edgtf-mobile-header-inner">
+		<div class="edgtf-mobile-header-holder">
+			<div class="edgtf-grid">
+				<div class="edgtf-vertical-align-containers">
+					<div class="edgtf-vertical-align-containers">
+													<div class="edgtf-mobile-menu-opener edgtf-mobile-menu-opener-icon-pack">
+								<a href="javascript:void(0)">
+									<span class="edgtf-mobile-menu-icon">
+										<span aria-hidden="true" class="edgtf-icon-font-elegant icon_menu "></span>									</span>
+																	</a>
+							</div>
+												<div class="edgtf-position-center"><!--
+						 --><div class="edgtf-position-center-inner">
+								
+
+<div class="edgtf-mobile-logo-wrapper">
+    <a itemprop="url" href="http://www.elysiumonline.net/" style="height: 25px">
+        <img itemprop="image" src="http://www.elysiumonline.net/wp-content/uploads/2022/02/elysium-menu-logo.png" width="385" height="50"  alt="Mobile Logo"/>
+    </a>
+</div>
+
+							</div>
+						</div>
+						<div class="edgtf-position-right"><!--
+						 --><div class="edgtf-position-right-inner">
+								<div id="block-5" class="widget widget_block edgtf-right-from-mobile-logo">
+<div class="wp-container-1 wp-block-group"><div class="wp-block-group__inner-container"></div></div>
+</div><div id="block-6" class="widget widget_block edgtf-right-from-mobile-logo">
+<div class="wp-container-2 wp-block-group"><div class="wp-block-group__inner-container"></div></div>
+</div>							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+<nav class="edgtf-mobile-nav">
+    <div class="edgtf-grid">
+        <ul id="menu-main-2" class=""><li id="mobile-menu-item-70" class="menu-item menu-item-type-post_type menu-item-object-page "><a href="http://www.elysiumonline.net/about-2/" class=""><span>ABOUT</span></a></li>
+<li id="mobile-menu-item-366" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-has-children edgtf-active-item has_sub"><h6><span>GALLERY</span></h6><span class="mobile_arrow"><i class="edgtf-sub-arrow fa fa-angle-right"></i><i class="fa fa-angle-down"></i></span>
+<ul class="sub_menu">
+	<li id="mobile-menu-item-367" class="menu-item menu-item-type-post_type menu-item-object-page "><a href="http://www.elysiumonline.net/sxsw-2022/" class=""><span>SXSW 2022</span></a></li>
+</ul>
+</li>
+<li id="mobile-menu-item-71" class="menu-item menu-item-type-post_type menu-item-object-page "><a href="http://www.elysiumonline.net/local/" class=""><span>SUPPORT LOCAL</span></a></li>
+<li id="mobile-menu-item-72" class="menu-item menu-item-type-custom menu-item-object-custom "><a href="https://www.facebook.com/elysiumaustin/events" class=""><span>FB EVENTS</span></a></li>
+</ul>    </div>
+</nav>
+
+	</div>
+	
+	</header>
+
+	        
+            <div class="edgtf-content" style="margin-top: -98px">
+                <div class="edgtf-content-inner">	<div class="edgtf-slider">
+		<div class="edgtf-slider-inner">
+			
+			<!-- START Slider 2 REVOLUTION SLIDER 6.4.11 --><p class="rs-p-wp-fix"></p>
+			<rs-module-wrap id="rev_slider_3_1_wrapper" data-source="gallery" style="background:transparent;padding:0;margin:0px auto;margin-top:0;margin-bottom:0;">
+				<rs-module id="rev_slider_3_1" style="" data-version="6.4.11">
+					<rs-slides>
+						<rs-slide data-key="rs-3" data-title="Slide" data-in="o:0;" data-out="a:false;">
+							<img src="//www.elysiumonline.net/wp-content/uploads/2022/02/slider-hero-woods.jpg" title="slider-hero-woods" width="1920" height="1080" class="rev-slidebg tp-rs-img" data-panzoom="d:40000ms;ss:100;se:140%;" data-no-retina>
+<!--
+							--><rs-layer
+								id="slider-3-slide-3-layer-3" 
+								data-type="image"
+								data-rsp_ch="on"
+								data-xy="x:c;y:c;"
+								data-text="w:normal;"
+								data-dim="w:1145px;h:644px;"
+								data-frame_999="o:0;st:w;"
+								style="z-index:5;"
+							><img src="//www.elysiumonline.net/wp-content/uploads/2026/06/elysium-wp-est2001.png" class="tp-rs-img" width="1024" height="576" data-no-retina> 
+							</rs-layer><!--
+-->						</rs-slide>
+					</rs-slides>
+				</rs-module>
+				<script type="text/javascript">
+					setREVStartSize({c: 'rev_slider_3_1',rl:[1240,1024,778,480],el:[900],gw:[1240],gh:[900],type:'hero',justify:'',layout:'fullwidth',mh:"0"});
+					var	revapi3,
+						tpj;
+					function revinit_revslider31() {
+					jQuery(function() {
+						tpj = jQuery;
+						revapi3 = tpj("#rev_slider_3_1");
+						if(revapi3==undefined || revapi3.revolution == undefined){
+							revslider_showDoubleJqueryError("rev_slider_3_1");
+						}else{
+							revapi3.revolution({
+								sliderType:"hero",
+								DPR:"dpr",
+								sliderLayout:"fullwidth",
+								visibilityLevels:"1240,1024,778,480",
+								gridwidth:1240,
+								gridheight:900,
+								perspective:600,
+								perspectiveType:"global",
+								editorheight:"900,768,960,720",
+								responsiveLevels:"1240,1024,778,480",
+								progressBar:{disableProgressBar:true},
+								navigation: {
+									onHoverStop:false
+								},
+								fallbacks: {
+									allowHTML5AutoPlayOnAndroid:true
+								},
+							});
+						}
+						
+					});
+					} // End of RevInitScript
+				var once_revslider31 = false;
+				if (document.readyState === "loading") {document.addEventListener('readystatechange',function() { if((document.readyState === "interactive" || document.readyState === "complete") && !once_revslider31 ) { once_revslider31 = true; revinit_revslider31();}});} else {once_revslider31 = true; revinit_revslider31();}
+				</script>
+			</rs-module-wrap>
+			<!-- END REVOLUTION SLIDER -->
+		</div>
+	</div>
+
+<div class="edgtf-container edgtf-default-page-template">
+		
+	<div class="edgtf-container-inner clearfix">
+        					<div class="edgtf-grid-row">
+				<div class="edgtf-page-content-holder edgtf-grid-col-12">
+					
+<hr class="wp-block-separator has-text-color has-background has-vivid-purple-background-color has-vivid-purple-color"/>
+
+
+
+<div class="wp-block-image"><figure class="aligncenter size-full"><a href="https://www.instagram.com/elysiumaustintx/"><img width="1024" height="241" src="http://www.elysiumonline.net/wp-content/uploads/2023/06/follow.jpg" alt="" class="wp-image-944" srcset="http://www.elysiumonline.net/wp-content/uploads/2023/06/follow.jpg 1024w, http://www.elysiumonline.net/wp-content/uploads/2023/06/follow-300x71.jpg 300w, http://www.elysiumonline.net/wp-content/uploads/2023/06/follow-768x181.jpg 768w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure></div>
+
+
+
+<div class="wp-block-columns">
+<div class="wp-block-column">
+<div class="wp-block-columns">
+<div class="wp-block-column">
+<figure class="wp-block-image size-large"><img loading="lazy" width="1024" height="668" src="http://www.elysiumonline.net/wp-content/uploads/2024/01/elysium-90s-web-1024x668.jpg" alt="" class="wp-image-1175" srcset="http://www.elysiumonline.net/wp-content/uploads/2024/01/elysium-90s-web-1024x668.jpg 1024w, http://www.elysiumonline.net/wp-content/uploads/2024/01/elysium-90s-web-300x196.jpg 300w, http://www.elysiumonline.net/wp-content/uploads/2024/01/elysium-90s-web-768x501.jpg 768w, http://www.elysiumonline.net/wp-content/uploads/2024/01/elysium-90s-web-1536x1001.jpg 1536w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+</div>
+
+
+
+<div class="wp-block-column">
+<figure class="wp-block-image size-large"><img loading="lazy" width="1024" height="668" src="http://www.elysiumonline.net/wp-content/uploads/2024/01/elysium-80s-web-1024x668.jpg" alt="" class="wp-image-1176" srcset="http://www.elysiumonline.net/wp-content/uploads/2024/01/elysium-80s-web-1024x668.jpg 1024w, http://www.elysiumonline.net/wp-content/uploads/2024/01/elysium-80s-web-300x196.jpg 300w, http://www.elysiumonline.net/wp-content/uploads/2024/01/elysium-80s-web-768x501.jpg 768w, http://www.elysiumonline.net/wp-content/uploads/2024/01/elysium-80s-web-1536x1001.jpg 1536w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<hr class="wp-block-separator has-text-color has-background has-vivid-purple-background-color has-vivid-purple-color"/>
+
+
+
+<div class="wp-block-columns">
+<div class="wp-block-column">
+<figure class="wp-block-gallery has-nested-images columns-1 is-cropped">
+<figure class="wp-block-image size-large"><a href="levitation.fm/tix" target="_blank" rel="noopener"><img loading="lazy" width="1024" height="1024" src="http://www.elysiumonline.net/wp-content/uploads/2026/05/SQUARE-LEV-2026-LINEUP-PREVIEW-1024x1024.jpg" alt="" class="wp-image-1624" srcset="http://www.elysiumonline.net/wp-content/uploads/2026/05/SQUARE-LEV-2026-LINEUP-PREVIEW-1024x1024.jpg 1024w, http://www.elysiumonline.net/wp-content/uploads/2026/05/SQUARE-LEV-2026-LINEUP-PREVIEW-300x300.jpg 300w, http://www.elysiumonline.net/wp-content/uploads/2026/05/SQUARE-LEV-2026-LINEUP-PREVIEW-150x150.jpg 150w, http://www.elysiumonline.net/wp-content/uploads/2026/05/SQUARE-LEV-2026-LINEUP-PREVIEW-768x768.jpg 768w, http://www.elysiumonline.net/wp-content/uploads/2026/05/SQUARE-LEV-2026-LINEUP-PREVIEW-1536x1536.jpg 1536w, http://www.elysiumonline.net/wp-content/uploads/2026/05/SQUARE-LEV-2026-LINEUP-PREVIEW-550x550.jpg 550w, http://www.elysiumonline.net/wp-content/uploads/2026/05/SQUARE-LEV-2026-LINEUP-PREVIEW-1100x1100.jpg 1100w, http://www.elysiumonline.net/wp-content/uploads/2026/05/SQUARE-LEV-2026-LINEUP-PREVIEW.jpg 1600w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure>
+
+
+
+<figure class="wp-block-image size-large"><a href="https://events.ticketleap.com/tickets/elysium-austin/ultra-sunn-the-beast-in-you-tour-1961270424" target="_blank" rel="noopener"><img loading="lazy" width="1024" height="536" src="http://www.elysiumonline.net/wp-content/uploads/2026/05/ultrasunn-fb-1024x536.jpg" alt="" class="wp-image-1614" srcset="http://www.elysiumonline.net/wp-content/uploads/2026/05/ultrasunn-fb-1024x536.jpg 1024w, http://www.elysiumonline.net/wp-content/uploads/2026/05/ultrasunn-fb-300x157.jpg 300w, http://www.elysiumonline.net/wp-content/uploads/2026/05/ultrasunn-fb-768x402.jpg 768w, http://www.elysiumonline.net/wp-content/uploads/2026/05/ultrasunn-fb-1536x804.jpg 1536w, http://www.elysiumonline.net/wp-content/uploads/2026/05/ultrasunn-fb.jpg 1920w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure>
+</figure>
+</div>
+</div>
+
+
+
+<h5 class="has-text-align-center has-white-color has-text-color">ELYSIUM ✦ 705 RED RIVER, AUSTIN, TX 78701</h5>
+
+
+
+<p></p>
+				</div>
+							</div>
+		        	</div>
+	
+	</div>
+
+</div> <!-- close div.content_inner -->
+	</div>  <!-- close div.content -->
+			</div> <!-- close div.edgtf-wrapper-inner  -->
+</div> <!-- close div.edgtf-wrapper -->
+<link href="https://fonts.googleapis.com/css?family=Roboto:400" rel="stylesheet" property="stylesheet" media="all" type="text/css" >
+
+<style>.wp-container-1 .alignleft { float: left; margin-right: 2em; }.wp-container-1 .alignright { float: right; margin-left: 2em; }</style>
+<style>.wp-container-2 .alignleft { float: left; margin-right: 2em; }.wp-container-2 .alignright { float: right; margin-left: 2em; }</style>
+		<script type="text/javascript">
+		if(typeof revslider_showDoubleJqueryError === "undefined") {
+			function revslider_showDoubleJqueryError(sliderID) {
+				var err = "<div class='rs_error_message_box'>";
+				err += "<div class='rs_error_message_oops'>Oops...</div>";
+				err += "<div class='rs_error_message_content'>";
+				err += "You have some jquery.js library include that comes after the Slider Revolution files js inclusion.<br>";
+				err += "To fix this, you can:<br>&nbsp;&nbsp;&nbsp; 1. Set 'Module General Options' -> 'Advanced' -> 'jQuery & OutPut Filters' -> 'Put JS to Body' to on";
+				err += "<br>&nbsp;&nbsp;&nbsp; 2. Find the double jQuery.js inclusion and remove it";
+				err += "</div>";
+			err += "</div>";
+				var slider = document.getElementById(sliderID); slider.innerHTML = err; slider.style.display = "block";
+			}
+		}
+		</script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-includes/js/jquery/ui/core.min.js?ver=1.13.1' id='jquery-ui-core-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-includes/js/jquery/ui/tabs.min.js?ver=1.13.1' id='jquery-ui-tabs-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-includes/js/jquery/ui/accordion.min.js?ver=1.13.1' id='jquery-ui-accordion-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.13.1' id='jquery-ui-datepicker-js'></script>
+<script type='text/javascript' id='jquery-ui-datepicker-js-after'>
+jQuery(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"Close","currentText":"Today","monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Previous","dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"dateFormat":"MM d, yy","firstDay":1,"isRTL":false});});
+</script>
+<script type='text/javascript' id='mediaelement-core-js-before'>
+var mejsL10n = {"language":"en","strings":{"mejs.download-file":"Download File","mejs.install-flash":"You are using a browser that does not have Flash player enabled or installed. Please turn on your Flash player plugin or download the latest version from https:\/\/get.adobe.com\/flashplayer\/","mejs.fullscreen":"Fullscreen","mejs.play":"Play","mejs.pause":"Pause","mejs.time-slider":"Time Slider","mejs.time-help-text":"Use Left\/Right Arrow keys to advance one second, Up\/Down arrows to advance ten seconds.","mejs.live-broadcast":"Live Broadcast","mejs.volume-help-text":"Use Up\/Down Arrow keys to increase or decrease volume.","mejs.unmute":"Unmute","mejs.mute":"Mute","mejs.volume-slider":"Volume Slider","mejs.video-player":"Video Player","mejs.audio-player":"Audio Player","mejs.captions-subtitles":"Captions\/Subtitles","mejs.captions-chapters":"Chapters","mejs.none":"None","mejs.afrikaans":"Afrikaans","mejs.albanian":"Albanian","mejs.arabic":"Arabic","mejs.belarusian":"Belarusian","mejs.bulgarian":"Bulgarian","mejs.catalan":"Catalan","mejs.chinese":"Chinese","mejs.chinese-simplified":"Chinese (Simplified)","mejs.chinese-traditional":"Chinese (Traditional)","mejs.croatian":"Croatian","mejs.czech":"Czech","mejs.danish":"Danish","mejs.dutch":"Dutch","mejs.english":"English","mejs.estonian":"Estonian","mejs.filipino":"Filipino","mejs.finnish":"Finnish","mejs.french":"French","mejs.galician":"Galician","mejs.german":"German","mejs.greek":"Greek","mejs.haitian-creole":"Haitian Creole","mejs.hebrew":"Hebrew","mejs.hindi":"Hindi","mejs.hungarian":"Hungarian","mejs.icelandic":"Icelandic","mejs.indonesian":"Indonesian","mejs.irish":"Irish","mejs.italian":"Italian","mejs.japanese":"Japanese","mejs.korean":"Korean","mejs.latvian":"Latvian","mejs.lithuanian":"Lithuanian","mejs.macedonian":"Macedonian","mejs.malay":"Malay","mejs.maltese":"Maltese","mejs.norwegian":"Norwegian","mejs.persian":"Persian","mejs.polish":"Polish","mejs.portuguese":"Portuguese","mejs.romanian":"Romanian","mejs.russian":"Russian","mejs.serbian":"Serbian","mejs.slovak":"Slovak","mejs.slovenian":"Slovenian","mejs.spanish":"Spanish","mejs.swahili":"Swahili","mejs.swedish":"Swedish","mejs.tagalog":"Tagalog","mejs.thai":"Thai","mejs.turkish":"Turkish","mejs.ukrainian":"Ukrainian","mejs.vietnamese":"Vietnamese","mejs.welsh":"Welsh","mejs.yiddish":"Yiddish"}};
+</script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-includes/js/mediaelement/mediaelement-and-player.min.js?ver=4.2.16' id='mediaelement-core-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-includes/js/mediaelement/mediaelement-migrate.min.js?ver=5.9.13' id='mediaelement-migrate-js'></script>
+<script type='text/javascript' id='mediaelement-js-extra'>
+/* <![CDATA[ */
+var _wpmejsSettings = {"pluginPath":"\/wp-includes\/js\/mediaelement\/","classPrefix":"mejs-","stretching":"responsive"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-includes/js/mediaelement/wp-mediaelement.min.js?ver=5.9.13' id='wp-mediaelement-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/jquery.appear.js?ver=5.9.13' id='appear-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/modernizr.min.js?ver=5.9.13' id='modernizr-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-includes/js/hoverIntent.min.js?ver=1.10.2' id='hoverIntent-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/jquery.plugin.js?ver=5.9.13' id='jquery-plugin-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/owl.carousel.min.js?ver=5.9.13' id='owl-carousel-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/jquery.waypoints.min.js?ver=5.9.13' id='waypoints-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/fluidvids.min.js?ver=5.9.13' id='fluidvids-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/js_composer/assets/lib/prettyphoto/js/jquery.prettyPhoto.min.js?ver=6.6.0' id='prettyphoto-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/perfect-scrollbar.jquery.min.js?ver=5.9.13' id='perfect-scrollbar-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/ScrollToPlugin.min.js?ver=5.9.13' id='ScrollToPlugin-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/parallax.min.js?ver=5.9.13' id='parallax-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/jquery.waitforimages.js?ver=5.9.13' id='waitforimages-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/jquery.easing.1.3.js?ver=5.9.13' id='jquery-easing-1.3-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/js_composer/assets/lib/bower/isotope/dist/isotope.pkgd.min.js?ver=6.6.0' id='isotope-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/packery-mode.pkgd.min.js?ver=5.9.13' id='packery-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules/plugins/jquery.geocomplete.min.js?ver=5.9.13' id='geocomplete-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/offbeat-core/shortcodes/countdown/assets/js/plugins/jquery.countdown.min.js?ver=5.9.13' id='countdown-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/offbeat-core/shortcodes/counter/assets/js/plugins/counter.js?ver=5.9.13' id='counter-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/offbeat-core/shortcodes/counter/assets/js/plugins/absoluteCounter.min.js?ver=5.9.13' id='absoluteCounter-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/offbeat-core/shortcodes/custom-font/assets/js/plugins/typed.js?ver=5.9.13' id='typed-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/offbeat-core/shortcodes/full-screen-sections/assets/js/plugins/jquery.fullPage.min.js?ver=5.9.13' id='fullPage-js'></script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/plugins/offbeat-core/shortcodes/pie-chart/assets/js/plugins/easypiechart.js?ver=5.9.13' id='easypiechart-js'></script>
+<script type='text/javascript' id='offbeat-edge-modules-js-extra'>
+/* <![CDATA[ */
+var edgtfGlobalVars = {"vars":{"edgtfAddForAdminBar":0,"edgtfElementAppearAmount":-100,"edgtfAjaxUrl":"http:\/\/www.elysiumonline.net\/wp-admin\/admin-ajax.php","edgtfStickyHeaderHeight":62,"edgtfStickyHeaderTransparencyHeight":62,"edgtfTopBarHeight":0,"edgtfLogoAreaHeight":0,"edgtfMenuAreaHeight":98,"edgtfMobileHeaderHeight":70}};
+var edgtfPerPageVars = {"vars":{"edgtfMobileHeaderHeight":70,"edgtfStickyScrollAmount":300,"edgtfHeaderTransparencyHeight":0,"edgtfHeaderVerticalWidth":0}};
+/* ]]> */
+</script>
+<script type='text/javascript' src='http://www.elysiumonline.net/wp-content/themes/offbeat/assets/js/modules.min.js?ver=5.9.13' id='offbeat-edge-modules-js'></script>
+</body>
+<script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpsh-oh'},{'server':'p3plzcpnl507019'},{'dcenter':'p3'},{'cp_id':'7166631'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src='https://img1.wsimg.com/traffic-assets/js/tccl.min.js'></script></html>
