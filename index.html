@@ -40,10 +40,10 @@
     if((k = new RegExp('^' + cb + '\\/(show|venue)\\/([^\\/?#]+)').exec(f))) location.hash = '#/' + k[1] + '/' + k[2];
     else location.assign(f);
   }, true);
-  document.documentElement.classList.add('ros-city-sea');
+  document.documentElement.classList.add('ros-city-path');
 }catch(_){}})();
 </script>
-<style>html.ros-city-sea .foot-pdx{display:none}</style>
+<style>html.ros-city-path .foot-pdx{display:none}</style>
 <style>html.ros-boot{background:#3f6555 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center 45%/44px 55px no-repeat;height:100%;overflow:hidden}html.ros-boot body{visibility:hidden}</style>
 <!-- Impact.com publisher verification: proves ownership of the domain for the affiliate
      account. A passive meta tag -- no script, no tracking, no data leaves the page. -->
@@ -1704,7 +1704,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
     <span class="foot-mark" aria-hidden="true"></span>
     <span>Rain Or Shows</span>
   </div>
-  <div>Every night of live music in Portland, OR · Updated every morning from the venues&rsquo; own calendars</div>
+  <div>Every night of live music in <span id="footCity">Portland, OR</span> · Updated every morning from the venues&rsquo; own calendars</div>
   <div style="margin-top:8px;opacity:.7">Always confirm dates &amp; times with the venue before heading out.</div>
   <div class="foot-correct">Know a show we&rsquo;re missing? <a href="#/submit">Send it in</a>. Got a correction? <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know</a>.</div>
   <div class="foot-links foot-pdx">Portland shows: <a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">All venues</a></div>
@@ -1909,7 +1909,7 @@ function miracleWord(n){ return n + ' free ticket' + (n === 1 ? '' : 's'); }
 function loadMiracles(tries){
   const sb = window.__plAuth;
   if(!sb){ if((tries || 0) < 25) setTimeout(function(){ loadMiracles((tries || 0) + 1); }, 200); return; }
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: cityTZ() }).format(new Date());
   const live = {};
   state.shows.forEach(function(x){ if(x._slug && (x.date || '') >= today) live[x._slug] = 1; });
   Promise.resolve(sb.from('ticket_posts').select('id,show_slug,quantity')).then(async function(r){
@@ -2056,7 +2056,7 @@ let HEAT_SET = new Set();
 function heatScore(s){ return 2 * ((s._slug && TALLIES.g[s._slug]) || 0) + (TALLIES.h[favKey(s)] || 0); }
 function heatLive(){ return HEAT_SET.size >= HEAT_MIN_SHOWS; }
 function heatRebuild(){
-  const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const end = new Date(today + 'T12:00:00'); end.setDate(end.getDate() + HEAT_DAYS);
   const last = end.toISOString().slice(0, 10);
   HEAT_SET = new Set(state.shows.filter(function(s){
@@ -2686,7 +2686,7 @@ function isFestivalShow(s){ return festivalFor(s) !== null; }
 // Festivals with at least one show still ahead of us. Drives whether the pill
 // is offered at all -- an empty Festivals view is worse than no pill.
 function liveFestivals(){
-  const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const meta = state.festivalsMeta || [];
   if(meta.length) return meta; // the view shows upcoming AND recent, so any entry earns the pill
   return FESTIVALS.filter(f => f.end >= today);
@@ -2717,13 +2717,13 @@ const _SRCH_QUAD = {ne:'northeast', se:'southeast', sw:'southwest', nw:'northwes
 function placeWords(neighborhood, address){
   const hood = String(neighborhood||''), addr = String(address||'');
   let city = '';
-  const m = addr.match(/,\s*([A-Za-z .'-]+?)\s*(?:,\s*(?:OR|WA)\b|$)/);
-  if(m && !/^\s*(OR|WA)\s*$/i.test(m[1])) city = m[1];
+  const m = addr.match(/,\s*([A-Za-z .'-]+?)\s*(?:,\s*(?:OR|WA|TX)\b|$)/);
+  if(m && !/^\s*(OR|WA|TX)\s*$/i.test(m[1])) city = m[1];
   if(!city){
     const h = hood.toLowerCase();
     city = _SRCH_TOWNS.find(t => h.includes(t)) || '';
   }
-  if(!city) city = 'Portland';
+  if(!city) city = CITIES[currentCity()].name;
   let words = city;
   if(/^portland$/i.test(city.trim())){
     words += ' pdx';
@@ -3023,7 +3023,16 @@ function showStalenessBanner(generatedDate){
 }
 
 // City (Dec 17 2026): the app can switch to Seattle; the website stays Portland (Seattle unlisted there).
-const CITIES = { pdx: { code: 'PDX', name: 'Portland', base: '' }, sea: { code: 'SEA', name: 'Seattle', base: '/seattle' } };
+// Dec 30 2026 (for the next city): state = the letters on an address, region = the word in a sentence, tz = the clock the
+// city's shows run on, near = "far out" towns for that pill's tip. A new city is a line here, a path in
+// CITY_PATHS at the top, a button in #cityMenu, and its own <city>/index.html.
+const CITIES = {
+  pdx: { code: 'PDX', name: 'Portland', base: '', state: 'OR', region: 'Oregon', tz: 'America/Los_Angeles' },
+  sea: { code: 'SEA', name: 'Seattle', base: '/seattle', state: 'WA', region: 'Washington', tz: 'America/Los_Angeles' }
+};
+// The clock "tonight" is read from: the city being looked at, not the reader's phone and not always Portland's.
+function cityTZ(){ try{ return CITIES[currentCity()].tz; }catch(_){ return 'America/Los_Angeles'; } }
+function cityToday(){ return new Intl.DateTimeFormat('en-CA', { timeZone: cityTZ(), year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
 function currentCity(){
   try{
     // <base>/...: the full site on that city's feed (any city but Portland; Seattle unlisted for now)
@@ -3106,11 +3115,11 @@ function applyTimeFilters(arr){
   let out = arr;
   if(state.myShows) out = out.filter(s => isFav(s));
   if(state.tonight){
-    const t = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    const t = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     out = out.filter(s => s.date === t);
   }
   if(state.thisWeek){
-    const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     const upper = new Date(today + 'T00:00:00'); upper.setDate(upper.getDate() + 6);
     const end = `${upper.getFullYear()}-${String(upper.getMonth()+1).padStart(2,'0')}-${String(upper.getDate()).padStart(2,'0')}`;
     out = out.filter(s => s.date >= today && s.date <= end);
@@ -3127,10 +3136,10 @@ function parseTimeMin(t){
   return h*60 + mi;
 }
 function pacificTodayISO(){
-  return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  return new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 }
 function pacificNowMin(){
-  var parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var parts = new Intl.DateTimeFormat('en-US',{timeZone:cityTZ(),hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
   var h=0, mi=0;
   parts.forEach(function(x){ if(x.type==='hour') h=parseInt(x.value,10); if(x.type==='minute') mi=parseInt(x.value,10); });
   if(h===24) h=0;
@@ -3161,7 +3170,7 @@ function sortShows(arr){
 function filtered(){
   // Hide past-dated shows client-side using the SAME Pacific-date method as the
   // filters, so the default view is correct 24/7 regardless of when shows.json was built.
-  const todayPacific = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const todayPacific = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   let out = state.shows.filter(s => s.date >= todayPacific);
   const _allUpcoming = out;   // Picks: pinned shows skip the gates below
   // Content-type gate: music only by default. Comedy toggle shows comedy.
@@ -3832,7 +3841,7 @@ function festCard(f, past){
 function renderFestivals(){
   const wrap = $('#results');
   wrap.innerHTML = '';
-  const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const meta = (state.festivalsMeta || []).slice().sort((a,b) => (a.start||'').localeCompare(b.start||''));
   const up = meta.filter(f => (f.end || f.start || '') >= today);
   const past = meta.filter(f => (f.end || f.start || '') < today).reverse();
@@ -4095,7 +4104,7 @@ async function bpAlertLine(head, on){
     try{ const sb = inboxClient(); const r = sb ? await sb.rpc('band_alert_email_get') : null; BP_EMAIL = (r && !r.error) ? r.data !== false : true; }
     catch(_){ BP_EMAIL = true; }
   }
-  el.innerHTML = '\uD83D\uDD14 You\u2019ll get a notification when they add a Portland show'
+  el.innerHTML = '\uD83D\uDD14 You\u2019ll get a notification when they add ' + (/^[AEIOU]/.test(CITIES[currentCity()].name) ? 'an ' : 'a ') + esc(CITIES[currentCity()].name) + ' show'
     + (BP_EMAIL ? ', and an email. <a href="#" data-bpemail="off">Stop emails</a>' : '. <a href="#" data-bpemail="on">Email me too</a>');
 }
 async function renderBandRoute(slug){
@@ -4104,7 +4113,7 @@ async function renderBandRoute(slug){
   wrap.innerHTML = '<div class="empty">Loading…</div>';
   $('#resultCount').textContent = '';
   try{ clearTogglePills(); }catch(_){}
-  const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   let arch = [], fests = [], spots = {};
   try{ const l = await Promise.all([loadArchive(), festIndex().catch(() => ({}))]); arch = (l[0] && l[0].shows) || []; spots = l[1]; }catch(_){}
   const r = parseRoute();
@@ -4609,7 +4618,7 @@ function renderVenues(){
   wrap.innerHTML = "";
   // Same past-date guard so venue show-counts (and the venue list itself) reflect only
   // current/upcoming shows; a venue with no remaining shows drops out entirely.
-  const todayPacific = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const todayPacific = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   let all = state.shows.filter(s => s.date >= todayPacific);
   all = applyTimeFilters(all);
   // Same content gate as the feed: a venue page is music unless the Comedy
@@ -5219,7 +5228,7 @@ async function router(){
   var route = parseRoute();
   // Leaving a ghost page puts the tab title back (Sep 26 2026: it kept saying
   // "The Green Room (gone, not forgotten)" on the home feed).
-  if(route.type !== 'ghost' && /gone, not forgotten/.test(document.title)) document.title = 'Rain Or Shows \u2014 Portland Live Music Listings';
+  if(route.type !== 'ghost' && /gone, not forgotten/.test(document.title)) document.title = 'Rain Or Shows \u2014 ' + CITIES[currentCity()].name + ' Live Music Listings';
   var _back = navNote();
   syncSharePath(route);
   _routedHref = location.href;
@@ -5336,7 +5345,7 @@ function renderShowNotFound(wrap, slug){
 // page is also what affiliate reviewers look for.
 const STATIC_PAGES = {
   about: {title: 'About', html:
-    '<p>Rain Or Shows is a guide to live music in Portland, Oregon. Every night, every room we can find \u2014 arenas to dive bars \u2014 in one place, updated every morning from the venues\u2019 own calendars.</p>'
+    '<p>Rain Or Shows is a guide to live music in ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].region + '. Every night, every room we can find \u2014 arenas to dive bars \u2014 in one place, updated every morning from the venues\u2019 own calendars.</p>'
   + '<p>Listings are pulled from public venue calendars and Ticketmaster, then checked for duplicates, rescheduled dates and cancellations. Times, ages and prices come from the venue. Always confirm with the venue before heading out \u2014 things change.</p>'
   + '<p><strong>Miracles</strong> are spare tickets given away free, never sold. <strong>Nick\u2019s Picks</strong> are shows Nick thinks are worth your night. <strong>Stubs</strong> are your own record of where you\u2019ve been.</p>'
   + '<p>Missing a show? <a href="#/submit">Send it in.</a> Something wrong? <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know.</a> Run a venue and want your calendar handled a certain way? Same address.</p>'
@@ -5406,7 +5415,7 @@ function renderSubmitRoute(){
     // These appear the moment the typed venue isn't one on file.
     + '<div class="sub-newvenue" id="subNewVenue" hidden>'
     +   '<p class="sub-hint">New room for us. Where is it?</p>'
-    +   '<label>Address<input type="text" name="address" maxlength="160" placeholder="Street address, Portland, OR"></label>'
+    +   '<label>Address<input type="text" name="address" maxlength="160" placeholder="Street address, ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].state + '"></label>'
     +   '<label>Neighborhood<input type="text" name="neighborhood" list="subHoods" maxlength="60" placeholder="e.g. Buckman, St. Johns, Multnomah Village">'
     +   '<datalist id="subHoods">' + hoods.map(function(h){ return '<option value="' + esc(h) + '">'; }).join('') + '</datalist></label>'
     + '</div>'
@@ -7203,7 +7212,7 @@ async function renderProfileRoute(handle){
 function mapsHref(address, venue){
   var q = (address && String(address).trim())
     ? String(address)
-    : (venue ? String(venue) + ', Portland, OR' : '');
+    : (venue ? String(venue) + ', ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].state : '');
   if(!q) return '';
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 }
@@ -11470,7 +11479,7 @@ function favKey(s){ return s.keyPin || ((s.venue||'') + '|' + (s.date||'') + '|'
       }catch(e){ console.warn('[attended] load threw:', e); }
     }
     // Today as an ISO YYYY-MM-DD string in Portland time (mirrors the feed's todayPacific).
-    function stubToday(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date()); }
+    function stubToday(){ return new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ()}).format(new Date()); }
     // Deterministic 0..3 header-band color from the title (never changes between renders).
     function stubVariant(o){ var k=(o.title||''), h=0; for(var i=0;i<k.length;i++){ h=(h*31+k.charCodeAt(i))>>>0; } return h%4; }
     // Mint: snapshot a show into the permanent collection. Dedupe is a gentle no-op.
@@ -11891,7 +11900,7 @@ $('#outOfTownToggle') && $('#outOfTownToggle').addEventListener('click',()=>{
   try{
     const r = await fetch(`/news.json?v=${Math.floor(Date.now()/60000)}`, {cache:'no-store'});
     const d = await r.json();
-    const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     items = (d.items || []).filter(i => i && i.text && (!i.from || i.from <= today) && (!i.until || i.until >= today));
   }catch(_){ return; }
   // Lines written from the header menu (Sep 18 2026) lead the rotation. The
@@ -12174,8 +12183,11 @@ $('#browseSelect').addEventListener('change', e => {
 (function(){
   var sw = document.getElementById('citySw'), pill = document.getElementById('cityPill'), menu = document.getElementById('cityMenu');
   if(!sw || !pill || !menu) return;
-  if(!document.documentElement.classList.contains('ros-app')) return;
   var cur = currentCity();
+  // The footer names the city you're in, on the website and in the app (Dec 30 2026: it said Portland everywhere).
+  var fc = document.getElementById('footCity'); if(fc) fc.textContent = CITIES[cur].name + ', ' + CITIES[cur].state;
+  var far = document.getElementById('outOfTownPill'); if(far && cur !== 'pdx') far.title = 'Shows a long drive from ' + CITIES[cur].name;
+  if(!document.documentElement.classList.contains('ros-app')) return;
   sw.hidden = false;
   document.getElementById('cityCode').textContent = CITIES[cur].code;
   pill.setAttribute('aria-label', 'Change city, now ' + CITIES[cur].name);
@@ -12752,7 +12764,8 @@ const GHOSTS_SEA = [
     src:[['getmorestreams','https://getmorestreams.com/?p=9061']],
     alias:['madame lous','madame lou\'s','here-after','here after','hereafter'] }
 ];
-const GHOSTS = (typeof currentCity === 'function' && currentCity() === 'sea') ? GHOSTS_SEA : GHOSTS_PDX;
+// A city with no closed rooms written up yet (Dec 30 2026) has none: nobody there finds Portland's.
+const GHOSTS = ({ pdx: GHOSTS_PDX, sea: GHOSTS_SEA })[typeof currentCity === 'function' ? currentCity() : 'pdx'] || [];
 const GHOST_BY_SLUG = {}; GHOSTS.forEach(function(g){ GHOST_BY_SLUG[g.slug] = g; });
 function ghostNorm(s){ return String(s || '').toLowerCase().replace(/[\u2018\u2019']/g, '\'').replace(/\s+/g, ' ').trim(); }
 function ghostForQuery(q){
@@ -12927,7 +12940,7 @@ function ghostShelf(cur){
   return '<div class="gv-shelf"><div class="gv-k"><b>' + n + ' of ' + GHOSTS.length + ' found</b>' + (r ? '<span>' + esc(r[1]) + '</span>' : '') + '</div><div class="gv-row">'
     + GHOSTS.map(function(x){ const f = eggs.indexOf('ghost:' + x.slug) !== -1, sv = '<svg width="22" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="' + shape + '"/>' + (f ? '<circle cx="9" cy="10" r="1.500"/><circle cx="15" cy="10" r="1.500"/>' : '') + '</svg>';
       return f ? '<a href="#/ghost/' + esc(x.slug) + '" class="on' + (cur === x.slug ? ' cur' : '') + '" aria-label="' + esc(x.name) + '">' + sv + '</a>' : '<i>' + sv + '</i>'; }).join('')
-    + '</div>' + (n < GHOSTS.length ? '<p>Search the name of another closed ' + (GHOSTS === GHOSTS_SEA ? 'Seattle' : 'Portland') + ' room to find the next one.</p>' : '<p>You found every one. The flame stays lit.</p>') + '</div>';
+    + '</div>' + (n < GHOSTS.length ? '<p>Search the name of another closed ' + CITIES[currentCity()].name + ' room to find the next one.</p>' : '<p>You found every one. The flame stays lit.</p>') + '</div>';
 }
 // ---- The ghost card that floats up from a search ---------------------------
 let _ghostShown = '';
@@ -13069,10 +13082,10 @@ async function eggProfileSection(page, p, isMe, withheld){
   const sec = document.createElement('section'); sec.className = 'pf-section pf-eggs';
   sec.innerHTML = '<h3 class="pf-section-head">Easter eggs' + (isMe ? ' <span class="egg-private">people who can see your profile see this</span>' : '') + '</h3>'
     + '<div class="egg-panel">'
-    + '<p class="egg-why"><b>Ghost venues</b> are Portland music rooms that have closed \u2014 search one by its name to find it and pay tribute.</p>'
+    + (!GHOSTS.length ? '' : '<p class="egg-why"><b>Ghost venues</b> are ' + CITIES[currentCity()].name + ' music rooms that have closed \u2014 search one by its name to find it and pay tribute.</p>')
     + '<div class="egg-tiles">'
     + '<div class="egg-tile"><span class="egg-tile-e">\ud83e\udd5a</span><div><b>' + eggN + ' of ' + EGG_LIST.length + '</b><span>easter eggs found</span></div></div>'
-    + '<div class="egg-tile' + (nF >= GHOSTS.length ? ' gold' : '') + '">' + ghostSvg(nF, 40) + '<div><b>' + nF + ' of ' + GHOSTS.length + '</b><span>ghost venues found' + (rank ? ' \u00b7 rank: ' + esc(rank[1]) : '') + '</span></div></div>'
+    + (!GHOSTS.length ? '' : '<div class="egg-tile' + (nF >= GHOSTS.length ? ' gold' : '') + '">' + ghostSvg(nF, 40) + '<div><b>' + nF + ' of ' + GHOSTS.length + '</b><span>ghost venues found' + (rank ? ' \u00b7 rank: ' + esc(rank[1]) : '') + '</span></div></div>')
     + '</div>'
     + (found.length
       ? '<div class="egg-sub">' + (isMe ? 'Your ghost venues' : 'Ghost venues found') + '</div><div class="ghost-found">' + found.map(function(g){
@@ -17114,7 +17127,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var fk = venueFavKey(name), on = state.favorites.has(fk);
     var mh = typeof mapsHref === 'function' ? mapsHref(addr, name) : '';
     var ages = {}; up.forEach(function(s){ if(s.age) ages[/all/i.test(s.age) ? 'All ages' : s.age] = 1; });
-    var meta = [String(addr).replace(/,\s*Portland,?\s*OR.*$/i, '')].concat(Object.keys(ages).length === 1 ? Object.keys(ages) : []).filter(Boolean).join(' · ');
+    var meta = [String(addr).replace(new RegExp(',\\s*' + CITIES[currentCity()].name + ',?\\s*' + CITIES[currentCity()].state + '\\b.*$', 'i'), '')].concat(Object.keys(ages).length === 1 ? Object.keys(ages) : []).filter(Boolean).join(' · ');
     var html = '<div class="ap-band"><div class="ap-kick">Venue' + (hd ? ' · ' + e(hd) : '') + '</div><h2>' + e(name) + '</h2>'
       + (meta ? '<div class="ap-sub">' + e(meta) + '</div>' : '')
       + '<div class="ap-btns"><button type="button" class="ap-btn' + (on ? ' solid' : '') + '" data-ap-vfav>' + (on ? ICON.smHeart + ' Following' : 'Follow') + '</button>'
@@ -17157,7 +17170,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + '<div class="ap-btns" style="margin-top:14px"><button type="button" class="ap-btn solid" style="flex:1" data-ap-bfav>' + ICON.smHeart + ' ' + (on ? 'Following' : 'Follow') + '</button>'
       + '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>'
       + '<div class="ap-k">Next shows</div>'
-      + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No Portland dates right now. Follow and we’ll tell you when they add one.</div>')
+      + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No ' + e(CITIES[currentCity()].name) + ' dates right now. Follow and we’ll tell you when they add one.</div>')
       + festBandHtml(fests, name)
       // Past shows live on the website's band page (Dec 29 2026, Nick: the list "doesn't look good on the app").
       + (past.length && appWebUrl() ? '<a class="ap-web" href="' + e(appWebUrl('#/band/' + slug)) + '" target="_blank" rel="noopener">See ' + past.length + ' past show' + (past.length === 1 ? '' : 's') + ' on rainorshows.com <span aria-hidden="true">↗</span></a>' : '')
