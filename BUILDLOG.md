@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### TONIGHT posts: no classical, and a known band beats a big room
+
+**2026-12-30** (Nick: "you couldn't have picked a hipper show than a classical music show for New Year's Eve to promote on socials?"). Instagram's Dec 30 pick was "New Year's Eve with Beethoven's Ninth": its title never says symphony, and the Schnitz being the biggest room was enough to win. tonight_post.py now leaves out classical programs, decade and emo theme nights, raves, Disney/Broadway and drinks fests (NOT_HIP, title or Deezer genre); ranks by room size plus the band's Deezer fans (og/tonight/fans.json, kept 30 days) instead of room size first; looks at seven more music rooms (The Get Down, Jack London Revue, LaurelThirst and others); puts sold-out shows and vague party/fest names last; drops "(8pm Doors)" from names. On a slow night Instagram tries another band in a listed room before repeating Facebook's show. The site's listings are unchanged. Real fan counts first load in the next nightly build.
+
 ### Band pages: tap the photo, and a few fan photos from their shows
 
 **2026-12-30** (Nick: "can't click on band page photos? will we have a section for photos/videos? ... not a stockpile, but maybe a mention"). The picture up top opens whole, with its show under it when it is a show's poster. New small section, website and app: the newest 6 photos and clips fans added to that band's show pages, each naming the person and linking to the show, then a line inviting whoever was at the last show. Reads photos_for_show for the band's newest 20 past shows; no database change. Adding is still on the show page, stub required. On a shared bill a photo can be of another act, so the heading says "from their shows". Also fixed: a band page opened from a link turned into the home feed about a second later (loadBandEdits called render()).

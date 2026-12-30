@@ -52,6 +52,26 @@ assert out[0]["act"] == "Jackstraw" and out[0]["ig_act"] == "Jackstraw" and out[
 out, _ = run([show("2026-12-14", "Crystal Ballroom", "Band One"),
               show("2026-12-14", "Aladdin Theater", "Band Two")], {"band one": "a", "band two": "b"})
 assert out[0]["ig_act"] and out[0]["ig_act"] != out[0]["act"], out[0]; ok += 1
+# Dec 30 2026: classical, theme nights and drinks fests never win, however big the room
+for title in ("New Year\u2019s Eve with Beethoven\u2019s Ninth", "Classical Top Ten", "Decadent 80s",
+              "2000s New Year's Eve Y2K Ball", "Emo Nite at Holocene presented by Emo Nite LA",
+              "2nd Annual Dry January Fest", "Blade Rave"):
+    out, _ = run([show("2026-12-14", "Arlene Schnitzer Concert Hall", title),
+                  show("2026-12-14", "Laurelthirst Public House", "Local Band"),
+                  show("2026-12-14", "Star Theater", "Other Local")], {})
+    assert {out[0]["act"], out[0]["ig_act"]} == {"Local Band", "Other Local"}, (title, out[0]); ok += 1
+assert not t.NOT_HIP.search("Ravelry Bachman Operator Raven"); ok += 1
+# a band with fans in a smaller room beats an unknown one in a bigger room
+shows = [show("2026-12-14", "Crystal Ballroom", "Nobody Knows"), show("2026-12-14", "The Get Down", "The Motet: Funk is Dead")]
+assert t.pick(shows, "2026-12-14", fans={"the motet": 20000, "nobody knows": 0})["title"].startswith("The Motet"); ok += 1
+assert t.lead_acts({"title": "The Disco Biscuits NYE"}) == ["The Disco Biscuits"]; ok += 1
+# a party or festival name goes last unless the act is known
+shows = [show("2026-12-14", "Crystal Ballroom", "Winter Fest"), show("2026-12-14", "Star Theater", "Real Band")]
+assert t.pick(shows, "2026-12-14", relaxed=True)["title"] == "Real Band"; ok += 1
+# sold-out shows lose to anything you can still get into
+shows = [show("2026-12-14", "Roseland Theater", "Big Band", soldOut=True), show("2026-12-14", "Star Theater", "Real Band")]
+assert t.pick(shows, "2026-12-14", fans={"big band": 90000}, relaxed=True)["title"] == "Real Band"; ok += 1
+assert t.headline("THIRSTY CITY (8pm Doors)") == "THIRSTY CITY"; ok += 1
 # with the flag off, posts.json never carries a null message (old noon job)
 t.SKIPS_IN_POSTS = False
 d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "og", "tonight"))
