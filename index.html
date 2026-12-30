@@ -4405,6 +4405,7 @@ async function renderFestivalRoute(slug){
   let f = null;
   try{ f = (await loadFestivalsFull()).find(x => x.slug === slug) || null; }catch(_){}
   if(!f){
+    wrap.innerHTML = '';
     const em = document.createElement('div'); em.className = 'empty';
     em.innerHTML = 'That festival isn\u2019t on file. <a href="#/festivals">See festivals</a>';
     wrap.appendChild(em); return;
@@ -4413,6 +4414,7 @@ async function renderFestivalRoute(slug){
   try{ document.title = f.name + ' ' + (f.start || '').slice(0, 4) + ' — Rain Or Shows'; }catch(_){}
   const past = f.series ? (await loadFestPast())[f.series] : null;
   { const r = parseRoute(); if(r.type !== 'festival' || r.slug !== slug) return; }
+  wrap.innerHTML = '';   // two renders can overlap while the files load; nothing below waits, so the last one wins
   const today = pacificTodayISO(), over = (f.end || f.start || '') < today;
   const inApp = document.documentElement.classList.contains('ros-app');
   const lineup = f.lineup || [], sched = f.schedule || [], bill = f.bill || [];
