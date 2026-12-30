@@ -49,6 +49,7 @@ VENUES = {
     "Guero's Oak Garden": ("South Congress", "1412 S Congress Ave, Austin, TX 78704", "https://www.gueros.com/"),
     "Saxon Pub": ("South Lamar", "", "https://thesaxonpub.com/"),
     "Carousel Lounge": ("Windsor Park", "1110 E 52nd St, Austin, TX 78752", "https://carousellounge.com/"),
+    "Evangeline Cafe": ("South Austin", "8106 Brodie Ln, Austin, TX 78745", "https://www.evangelinecafe.com/"),
     "Cactus Cafe": ("UT Campus", "2247 Guadalupe St, Austin, TX 78712", "https://cactuscafe.org/"),
     "Vulcan Gas Company": ("Downtown", "418 E 6th St, Austin, TX 78701", "https://www.vulcanatx.com/"),
     "Donn's Depot": ("Clarksville", "1600 W 5th St, Austin, TX 78703", "https://donnsdepot.com/"),
@@ -751,6 +752,24 @@ def parse_hideout(text, today):
     return _comedy(_rows(items, today))
 
 
+def _jsonld(venue, url):
+    """Any page whose nights are schema.org Event blocks."""
+    def read(t, d):
+        import json as _json
+        items = []
+        for b in _soup(t).select('script[type="application/ld+json"]'):
+            try:
+                e = _json.loads(b.string or "", strict=False)
+            except Exception:
+                continue
+            dt = _local(e.get("startDate")) if isinstance(e, dict) and str(e.get("@type", "")).endswith("Event") else None
+            if dt and "Cancel" not in (e.get("eventStatus") or ""):
+                im = e.get("image") or ""
+                items.append((venue, dt.date(), dt.strftime("%-I:%M %p"), _sv()._unhtml(e.get("name")), url, im if isinstance(im, str) else "", "", "", ""))
+        return _laugh_rows(items, d)
+    return read
+
+
 def _sqs(venue, url):
     """A Squarespace events collection (?format=json)."""
     def read(t, d):
@@ -772,6 +791,8 @@ SOURCES = [
      "urls": ["https://carousellounge.com/wp-json/tribe/events/v1/events?per_page=50&page=%d" % n for n in (1, 2, 3)]},
     {"name": "Guero's Oak Garden (Tribe REST)", "parser": _tribe("Guero's Oak Garden", "https://gueros.com/"),
      "urls": ["https://gueros.com/wp-json/tribe/events/v1/events?per_page=50"]},
+    {"name": "Evangeline Cafe (browser)", "parser": _jsonld("Evangeline Cafe", "https://www.evangelinecafe.com/events"), "browser": True,
+     "urls": ["https://www.evangelinecafe.com/events"]},
     {"name": "Cactus Cafe (UT events)", "parser": parse_cactus, "urls": ["https://cactuscafe.org/events"]},
     {"name": "Vulcan Gas Company", "parser": parse_vulcan, "urls": ["https://www.vulcanatx.com/"]},
     {"name": "Donn's Depot (EventON)", "parser": parse_donns, "urls": ["https://donnsdepot.com/", "https://donnsdepot.com/event-schedule/"]},
@@ -779,8 +800,9 @@ SOURCES = [
     {"name": "Jester King Brewery", "parser": parse_jesterking, "urls": ["https://jesterkingbrewery.com/events-calendar"]},
     {"name": "The Far Out Lounge (browser)", "parser": parse_farout, "browser": True, "urls": ["https://www.thefaroutaustin.com/events.html"]},
     {"name": "Meanwhile Brewing", "parser": parse_meanwhile, "urls": ["https://www.meanwhilebeer.com/events"]},
-    {"name": "Kick Butt Coffee", "parser": parse_kickbutt, "urls": ["https://kickbuttcoffee.com/shows/"]},
-    {"name": "The Hideout Theatre", "parser": parse_hideout, "urls": ["https://www.hideouttheatre.com/calendar"]},
+    {"name": "Kick Butt Coffee", "parser": parse_kickbutt, "urls": ["https://kickbuttcoffee.com/"]},
+    {"name": "The Hideout Theatre", "parser": parse_hideout,
+     "urls": ["https://www.hideouttheatre.com/calendar"] + ["https://www.hideouttheatre.com/calendar/?mo=%d&yr=%s" % (int(m[5:7]), m[:4]) for m in _months(2)[1:]]},
     {"name": "Batch (Squarespace)", "parser": _sqs("Batch", "https://www.batchatx.com/new-events"), "urls": ["https://www.batchatx.com/new-events?format=json"]},
     {"name": "Mayfair (Squarespace)", "parser": _sqs("Mayfair", "https://www.mayfairaustin.com/upcomingevents"), "urls": ["https://www.mayfairaustin.com/upcomingevents?format=json"]},
     {"name": "San Jac Saloon (Google Calendars)", "parser": _gcal("San Jac Saloon", "https://www.sanjacsaloon.com/events"),
@@ -849,9 +871,8 @@ _HOME = [
 # Every reader is written, so nothing to capture; add ("name", "url"[, "browser"]) here to look at a new site.
 # Round 6 (Nick, Dec 29 2026: "Is 52 venues really all there is?"): the rooms the first list left out.
 CAPTURE = [
-    ("donns-schedule", "https://donnsdepot.com/event-schedule/"), ("kickbutt-shows", "https://kickbuttcoffee.com/shows/"),
-    ("evangeline-events", "https://www.evangelinecafe.com/events"), ("pershing-cal", "https://thepershing.com/calendar/"),
-    ("hanovers-dir", "https://hanoversaustin.com/event-directory/"), ("longcenter-cal", "https://thelongcenter.org/calendar/"),
-    ("hideout-next", "https://www.hideouttheatre.com/calendar/?mo=1&yr=2027"), ("mayfair-home", "https://www.mayfairaustin.com/"),
-    ("monks-home", "https://www.monksjazz.com/pages/about"), ("moontower-music", "https://www.moontowersaloon.com/austin-menchaca-moontower-saloon-events"),
+    ("evangeline-browser", "https://www.evangelinecafe.com/events", "browser"),
+    ("hanovers-browser", "https://hanoversaustin.com/event-directory/", "browser"),
+    ("pershing-browser", "https://thepershing.com/calendar/", "frames"),
+    ("donns-browser", "https://donnsdepot.com/event-schedule/", "browser"),
 ]
