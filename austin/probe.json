@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T01:15:08+00:00",
+  "at": "2026-12-30T01:20:29+00:00",
   "center": "30.2672,-97.7431",
   "radius": {
     "15": {
@@ -136,14 +136,500 @@
   },
   "aeg_ids": [],
   "captures": {
-    "pershing-prekindle": {
-      "url": "https://www.prekindle.com/api/events/organizer/-2852852648763447191",
-      "bytes": 18882,
+    "meaneyedcat": {
+      "url": "https://www.themeaneyedcat.com/",
+      "bytes": 19417,
       "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "mercer": {
+      "url": "https://www.mercerdancehall.com/",
+      "bytes": 204387,
+      "via": "tls",
       "hints": [
-        "prekindle"
+        "turntabletickets"
       ],
       "aeg_ids": []
+    },
+    "mercury": {
+      "url": "https://www.mercuryhall.com/",
+      "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to sharonshinn.net:443. See"
+    },
+    "midtown": {
+      "url": "https://www.midtownlive.com/",
+      "error": "ChallengeError: challenge status 403 from https://www.midtownlive.com/"
+    },
+    "mozarts": {
+      "url": "https://www.mozartscoffee.com/",
+      "bytes": 363669,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "oasis": {
+      "url": "https://oasis-austin.com/",
+      "bytes": 138935,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "neworldeli": {
+      "url": "https://www.neworldeli.com/",
+      "bytes": 139096,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "one2one": {
+      "url": "https://www.one2onebar.com/",
+      "bytes": 295660,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "opals": {
+      "url": "https://www.opaldivines.com/",
+      "bytes": 504164,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "hillscafe": {
+      "url": "https://www.hillscafe.com/",
+      "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to www.hillscafe.com:443. S"
+    },
+    "vista": {
+      "url": "https://www.vistabrewingtx.com/",
+      "bytes": 226423,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "fitzhugh": {
+      "url": "https://www.fitzhughbrewing.com/",
+      "bytes": 1145978,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "ghostnote": {
+      "url": "https://www.ghostnotebrewing.com/",
+      "bytes": 48734,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "hudsons": {
+      "url": "https://www.hudsonsonmercer.com/",
+      "bytes": 331228,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
+    },
+    "mercerstreet": {
+      "url": "https://www.mercerstreetdancehall.com/",
+      "bytes": 11694,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "bellsprings": {
+      "url": "https://www.bellspringswinery.com/",
+      "bytes": 322678,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "deepeddy": {
+      "url": "https://www.deepeddyvodka.com/",
+      "bytes": 40137,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "dessertdoor": {
+      "url": "https://dessertdoor.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: dessertdoor.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more d"
+    },
+    "barrow": {
+      "url": "https://www.barrowbrewing.com/",
+      "bytes": 174946,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "rentsch": {
+      "url": "https://www.rentschbrewery.com/",
+      "bytes": 131312,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "bluecorn": {
+      "url": "https://www.bluecornharvest.com/",
+      "bytes": 226002,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
+    },
+    "mesquite": {
+      "url": "https://www.mesquitecreekoutfitters.com/",
+      "bytes": 99443,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "flatcreek": {
+      "url": "https://www.flatcreekestate.com/",
+      "bytes": 441530,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "infamous": {
+      "url": "https://www.infamousbrewing.com/",
+      "bytes": 171236,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
+    },
+    "whitestone": {
+      "url": "https://www.whitestonebrewery.com/",
+      "bytes": 4763987,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "redhorn": {
+      "url": "https://www.redhornbrew.com/",
+      "bytes": 374784,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "hopsquad": {
+      "url": "https://www.hopsquad.com/",
+      "bytes": 177897,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "celis": {
+      "url": "https://www.celisbeers.com/",
+      "bytes": 1631265,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "pinthouse": {
+      "url": "https://pinthouse.com/",
+      "bytes": 218306,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "austineastciders": {
+      "url": "https://www.austineastciders.com/",
+      "bytes": 307992,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "stelmo": {
+      "url": "https://www.stelmobrewing.com/",
+      "bytes": 105165,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "lazarus": {
+      "url": "https://www.lazarusbrewing.com/",
+      "bytes": 385121,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "blueowl": {
+      "url": "https://www.blueowlbrewing.com/",
+      "bytes": 34792,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "hopsngrain": {
+      "url": "https://www.hopsandgrain.com/",
+      "bytes": 48944,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "frontyard": {
+      "url": "https://www.fybrewing.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.fybrewing.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
+    },
+    "lastand": {
+      "url": "https://www.laststandbrewing.com/",
+      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.laststandbrewing.com'. See https://curl.se/libcurl/c/lib"
+    },
+    "twistedx": {
+      "url": "https://www.texmexbeer.com/",
+      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10). See https://curl.se/libcurl/c/libcurl-errors.html first for m"
+    },
+    "nomadic": {
+      "url": "https://www.nomadicbeerworks.com/",
+      "bytes": 924910,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "blindpig": {
+      "url": "https://www.blindpigpub.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.blindpigpub.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
+    },
+    "darwins": {
+      "url": "https://www.darwinspub.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.darwinspub.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mor"
+    },
+    "rustictap": {
+      "url": "https://www.therustictap.com/",
+      "bytes": 835859,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "buckshot": {
+      "url": "https://www.thebuckshotbar.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.thebuckshotbar.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for"
+    },
+    "banger": {
+      "url": "https://www.bangersaustin.com/",
+      "bytes": 117070,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "lustre": {
+      "url": "https://www.lustrepearlaustin.com/",
+      "bytes": 375406,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "halfstep": {
+      "url": "https://www.halfstepbar.com/",
+      "bytes": 53453,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "nickelcity": {
+      "url": "https://www.nickelcitybar.com/austin",
+      "bytes": 86451,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "thunderbird": {
+      "url": "https://www.thunderbirdaustin.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.thunderbirdaustin.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first "
+    },
+    "cedarcreek": {
+      "url": "https://www.cedarcreekcafe.com/",
+      "bytes": 382844,
+      "via": "tls",
+      "hints": [
+        "eventbrite.com"
+      ],
+      "aeg_ids": []
+    },
+    "abgb": {
+      "url": "https://theabgb.com/",
+      "bytes": 185488,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
+    },
+    "abgb-music": {
+      "url": "https://theabgb.com/calendar/",
+      "bytes": 312108,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
+    },
+    "quacks": {
+      "url": "https://www.captainquacks.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.captainquacks.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
+    },
+    "cosmic": {
+      "url": "https://www.cosmichospitalitygroup.com/",
+      "bytes": 98774,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "cosmicsalt": {
+      "url": "https://www.cosmicsaltillo.com/",
+      "bytes": 98774,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "thirstyplanet": {
+      "url": "https://www.thirstyplanet.beer/",
+      "bytes": 220301,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "bastrop-opera": {
+      "url": "https://www.bastropoperahouse.org/",
+      "bytes": 578712,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "neighbors": {
+      "url": "https://www.neighborskitchenandyard.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.neighborskitchenandyard.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html "
+    },
+    "copershill": {
+      "url": "https://www.coppershotdistillery.com/",
+      "bytes": 300938,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
+    },
+    "lockhart": {
+      "url": "https://www.oldpalbar.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.oldpalbar.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
+    },
+    "buda-mill": {
+      "url": "https://www.themillonmain.com/",
+      "error": "ChallengeError: challenge status 403 from https://www.themillonmain.com/"
+    },
+    "haute": {
+      "url": "https://www.hautespotvenue.com/",
+      "bytes": 418158,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "unclebilly": {
+      "url": "https://www.unclebillysaustin.com/",
+      "error": "ChallengeError: challenge status 403 from https://www.unclebillysaustin.com/"
+    },
+    "austinjazz": {
+      "url": "https://www.austinjazzworkshop.com/",
+      "bytes": 197966,
+      "via": "tls",
+      "hints": [
+        "tribe-events",
+        "wp-json/tribe"
+      ],
+      "aeg_ids": []
+    },
+    "stringsinwoods": {
+      "url": "https://www.stringsinthewoods.com/",
+      "bytes": 65808,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "kmfa": {
+      "url": "https://www.kmfa.org/",
+      "bytes": 91788,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "blanton": {
+      "url": "https://texasperformingarts.org/",
+      "bytes": 293093,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "utmusic": {
+      "url": "https://music.utexas.edu/events",
+      "bytes": 142751,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "austinsymphony": {
+      "url": "https://austinsymphony.org/",
+      "bytes": 108321,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "austinchamber": {
+      "url": "https://www.austinchambermusic.org/",
+      "bytes": 112012,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "dolcevida": {
+      "url": "https://www.thedriskill.com/dining/driskill-bar/",
+      "error": "TLSHTTPError: HTTP 404 from https://www.thedriskill.com/dining/driskill-bar/"
+    },
+    "sidebar": {
+      "url": "https://www.sidebaraustin.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.sidebaraustin.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
+    },
+    "valhalla2": {
+      "url": "https://www.valhallaaustin.net/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.valhallaaustin.net (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for"
     }
   }
 }
