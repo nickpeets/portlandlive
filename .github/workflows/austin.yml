@@ -1,13 +1,16 @@
-name: Austin listings (private branch)
-# Nick, Dec 29 2026: "Build Austin privately". Runs only from the austin-private branch and commits only there,
-# so nothing reaches rainorshows.com (GitHub Pages serves main).
+name: Austin listings
+# Austin (Dec 30 2026). On austin-private it runs when the build files change and commits only there. The nightly
+# schedule runs only from main, so it starts by itself the day Austin goes live. It only ever commits austin/.
+# 11:20 UTC is 5:20 AM in Austin (6:20 in summer), before Portland's and Seattle's runs.
 "on":
+  schedule:
+    - cron: '20 11 * * *'
+  workflow_dispatch:
   push:
-    branches: [austin-private]
+    branches: [main, austin-private]
     paths:
       - build_city.py
       - city_austin.py
-      - build_shows.py
       - fetch_headless.py
       - .github/workflows/austin.yml
 permissions:
@@ -18,6 +21,8 @@ concurrency:
 jobs:
   austin:
     runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -28,12 +33,6 @@ jobs:
       - name: Install headless Chromium (Continental and C-Boy's calendars are drawn by script)
         continue-on-error: true
         run: python3 -m playwright install chromium --with-deps
-      - name: Probe (radius counts, AEG ids, page captures)
-        if: github.event_name != 'schedule'
-        continue-on-error: true
-        env:
-          TM_API_KEY: ${{ secrets.TM_API_KEY }}
-        run: python3 build_city.py austin --probe
       - name: Build austin/shows.json
         env:
           TM_API_KEY: ${{ secrets.TM_API_KEY }}
@@ -49,7 +48,7 @@ jobs:
           git commit -m "Austin listings $(date -u +%F)"
           pushed=0
           for i in 1 2 3; do
-            if git pull --rebase -X theirs origin austin-private && git push origin HEAD:austin-private; then pushed=1; break; fi
+            if git pull --rebase -X theirs origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then pushed=1; break; fi
             git rebase --abort 2>/dev/null || true
             echo "push attempt $i failed, retrying"; sleep 5
           done

@@ -2512,6 +2512,27 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def austin_check():
+    """Austin (Dec 30 2026): its readers against Dec 29 2026 captures, and tidy_title / tidy on titles seen that day."""
+    import datetime as _dt
+    import city_austin as ca
+    T = _dt.date(2026, 12, 29)
+    rd = lambda n: open(os.path.join(FIX, "austin-" + n + ".html")).read()
+    got = {"bangers": ca.parse_bangers(rd("bangers"), T), "abgb": ca._spothopper("The ABGB")(rd("abgb"), T),
+           "continental": ca.parse_continental(rd("continental"), T), "hotelvegas": ca.parse_hotelvegas(rd("hotelvegas"), T),
+           "chessclub": ca.parse_chessclub(rd("chessclub"), T)}
+    low = {"bangers": 30, "abgb": 15, "continental": 4, "hotelvegas": 5, "chessclub": 5}
+    short = {k: len(v) for k, v in got.items() if len(v) < low[k]}
+    bad = [(k, r) for k, v in got.items() for r in v if not r.get("title") or not r.get("date") or r["date"] < "2026-12-29"]
+    two = ca.tidy([dict(venue="Radio/East", date="2027-01-10", time="7:00 PM", title="Some Band with Openers"),
+                   dict(venue="Radio/East", date="2027-01-10", time="8:00 PM", title="Some Band", imageUrl="x"),
+                   dict(venue="Mohawk", date="2027-01-10", time="8:00 PM", title="PENDING")])
+    if short or bad or len(two) != 1 or two[0].get("imageUrl") != "x":
+        print(f"  FAIL austin                        short {short}; bad {bad[:2]}; tidy {two}")
+        sys.exit(1)
+    print("  ok   austin                        " + ", ".join(f"{k} {len(v)}" for k, v in got.items()) + "; twins joined, PENDING dropped")
+
+
 def sorting_pins_check():
     """Dec 29 2026 (Nick: sorting is ongoing "across markets"). Every title a review found sorted wrong is pinned in
     sorting/pins.json and must stay right, in every city, by the rules alone. A mended title keeps its address."""
@@ -2693,6 +2714,7 @@ if __name__ == "__main__":
     seattle_rooms2_check()
     seattle_rooms3_check()
     show_kinds_check()
+    austin_check()
     sorting_pins_check()
     dec25_repair_check()
     lyonsden_stale_upcoming_check()
