@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Band pages: tap the photo, and a few fan photos from their shows
+
+**2026-12-30** (Nick: "can't click on band page photos? will we have a section for photos/videos? ... not a stockpile, but maybe a mention"). The picture up top opens whole, with its show under it when it is a show's poster. New small section, website and app: the newest 6 photos and clips fans added to that band's show pages, each naming the person and linking to the show, then a line inviting whoever was at the last show. Reads photos_for_show for the band's newest 20 past shows; no database change. Adding is still on the show page, stub required. On a shared bill a photo can be of another act, so the heading says "from their shows". Also fixed: a band page opened from a link turned into the home feed about a second later (loadBandEdits called render()).
+
 ### Mama Sam & the Jam keeps its whole name
 
 **2026-12-30** (Nick: "this band is called Mama Sam & the Jam"; the page said "Mama Sam & the"). The name reader cuts "... Jam" as a jam night ("Ron Steen Vocal Jazz Jam"). stripTails now keeps it after "& the" / "and the" and in "Traffic Jam" (Buffalo Traffic Jam read "Buffalo Traffic"). FULL_NAMES shows one name for a band billed several ways, so the "& Friends" and "& The Jam" shows share one page at /band/mama-sam/. OLD_KEYS sends the old cut-short addresses, and follows saved under them, to the right band on the site; _ros_act_key in Supabase does not know them, so a follow saved as "Mama Sam & the" gets no new-show alert until the band is followed again. Four new bill cases. Old vs new reader over all 13,461 listed and past shows: only Mama Sam and Buffalo Traffic Jam changed.

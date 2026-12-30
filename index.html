@@ -351,6 +351,17 @@ a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:do
 .bp-hero{position:relative;height:340px;border-radius:9px;overflow:hidden;background:var(--forest) center 30%/cover no-repeat;box-shadow:0 6px 14px rgba(20,40,30,.25)}
 .bp-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(30,45,38,.94) 0%,rgba(30,45,38,.4) 45%,rgba(0,0,0,0) 72%)}
 .bp-hero.bp-noimg{height:auto;min-height:170px}
+.bp-zoom{position:absolute;inset:0;z-index:1;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.bp-zoom span{position:absolute;right:12px;top:12px;background:rgba(20,30,25,.72);color:#fff;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.bp-zoom:focus-visible{outline:3px solid #ffff00;outline-offset:-3px}
+.bph .ph-cap{display:block;padding:7px 9px 8px}
+.bph .ph-by,.bph-at{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bph .ph-open{position:relative}
+.bph-at{color:var(--rust);text-decoration:none;margin-top:2px}
+.bph-at:hover{text-decoration:underline}
+.bph-ask{margin:10px 0 0;font-family:'Bitter',Georgia,serif;font-size:14px;line-height:1.5;color:var(--cream)}
+.bph-ask a{color:inherit;font-weight:600}
+html.ros-app .bph-ask{color:#3a2a1e;font-size:15px}
 .bp-hero.bp-noimg:after{display:none}
 .bp-in{position:absolute;left:22px;right:22px;bottom:18px;z-index:1;color:var(--cream)}
 .bp-noimg .bp-in{position:relative;left:auto;right:auto;bottom:auto;padding:26px 22px 20px}
@@ -3986,7 +3997,8 @@ function loadBandEdits(tries){
     // feed (Dec 19 2026, Nick: a show link shared on Facebook landed on the home
     // feed whenever band edits arrived after the show page had opened).
     if(Object.keys(map).length && t === 'show') router();
-    else if(Object.keys(map).length && (t === 'band' || isFeedRoute(t))) render();
+    else if(Object.keys(map).length && t === 'band') renderBandRoute(parseRoute().slug);   // render() here put the feed over a band page opened from a link (Dec 30 2026)
+    else if(Object.keys(map).length && isFeedRoute(t)) render();
   }).catch(function(){ BAND_EDITS_LOADED = true; });
 }
 function showActs(s){
@@ -4191,7 +4203,8 @@ async function renderBandRoute(slug){
 
   const head = document.createElement('div');
   head.className = 'bp';
-  let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '><div class="bp-in">'
+  let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '>'
+    + (img ? '<button type="button" class="bp-zoom" data-bpzoom aria-label="See the whole photo"><span aria-hidden="true">See photo</span></button>' : '') + '<div class="bp-in">'
     + '<div class="bp-kick">' + (ver ? '<span class="bp-ver">Verified band</span> \u00b7 ' : '')
       + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + (first ? 'On Rain Or Shows since ' + esc(bpMonthYear(first)) : 'Festival act') + '</div>'
     + '<h2 class="bp-name">' + esc(name) + (ver ? ' ' + verDrop(30) : '') + '</h2>'
@@ -4233,6 +4246,16 @@ async function renderBandRoute(slug){
   if(up.length) h += festHtml;
   head.innerHTML = h;
   wrap.appendChild(head);
+  // The picture up top is cropped to a band; a tap shows all of it (Dec 30 2026, Nick). A poster links to its show.
+  const zoom = head.querySelector('[data-bpzoom]');
+  if(zoom){
+    const from = !(ver && ver.img) && solo ? solo : null;
+    zoom.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      phLightbox(img, null, { title: name, venue: from ? from.venue : '', date: from ? from.date : '' }, from ? (from._slug || makeSlug(from)) : null);
+    });
+    const test = new Image(); test.onerror = function(){ zoom.remove(); }; test.src = img;   // a dead picture gets no button
+  }
   head.addEventListener('click', function(e){
     const f = e.target.closest('[data-bpfollow]'); if(!f) return;
     e.preventDefault(); e.stopPropagation();
@@ -4268,6 +4291,8 @@ async function renderBandRoute(slug){
       wrap.appendChild(more);
     }
   }
+  // The app draws its own band page over this one and adds the photos there.
+  if(!document.documentElement.classList.contains('ros-app')) mountBandPhotos(wrap, past);
   if(past.length){
     const ps = document.createElement('section'); ps.className = 'bp-past';
     const chips = past.slice().reverse().map(s => '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>');
@@ -4292,6 +4317,45 @@ async function renderBandRoute(slug){
   if(!ver && CLAIM_FOR === 'band:' + slug){ fx.classList.add('bp-fix-top'); wrap.prepend(fx); }
   else wrap.appendChild(fx);
   bandAdminPanel(wrap, slug, name, all);
+}
+// Fan photos on a band page (Dec 30 2026, Nick: "not a stockpile, but maybe a mention"): the newest few photos and
+// clips people added to this band's show pages, each crediting the person and linking to the show. Adding still
+// happens on the show page, with its stub rule. No photos: one line inviting whoever was at the last show.
+// Asks photos_for_show once per show, newest BPH_SHOWS shows only, so it needs no new database function.
+const BPH_SHOWS = 20, BPH_MAX = 6;
+async function mountBandPhotos(wrap, past){
+  const sb = phClient();
+  if(!sb || !past.length) return;
+  const host = document.createElement('section');
+  host.className = 'bph'; host.hidden = true;
+  wrap.appendChild(host);
+  const got = await Promise.all(past.slice(0, BPH_SHOWS).map(function(s){
+    return safeRpc(sb.rpc('photos_for_show', { p_slug: s._slug })).then(function(r){
+      return (r && !r.error && r.data || []).map(function(x){ return { x: x, s: s }; });
+    });
+  }));
+  if(!host.isConnected) return;
+  const all = [].concat.apply([], got).sort(function(a, b){ return a.x.created_at < b.x.created_at ? 1 : -1; }).slice(0, BPH_MAX);
+  const href = function(s){ return '#/show/' + encodeURIComponent(s._slug); };
+  const at = function(s){ return (bpShortVenue(s.venue) || s.venue || 'Show') + ' \u00b7 ' + bpShortDate(s.date); };
+  const last = past[0];
+  host.innerHTML = (all.length ? '<h3 class="bp-sec">Photos from their shows</h3><div class="ph-grid">' + all.map(function(o, i){
+      const x = o.x, vid = x.kind === 'video' && x.video_path;
+      PH_LIKES[x.id] = { likes: x.likes | 0, liked: !!x.liked };
+      return '<figure class="ph-item"><button type="button" class="ph-open" data-bph="' + i + '" aria-label="' + (vid ? 'Play clip' : 'Open photo') + '"><img src="' + esc(phUrl(x.path)) + '" alt="" loading="lazy">'
+        + (vid ? '<span class="ph-play" aria-hidden="true">&#9654;</span>' : '') + '</button>'
+        + '<figcaption class="ph-cap"><span class="ph-by">' + phCredit(x.display_name || 'Someone', x.handle, vid ? 'Clip' : 'Photo') + '</span>'
+        + '<a class="bph-at" href="' + href(o.s) + '">' + esc(at(o.s)) + '</a></figcaption></figure>';
+    }).join('') + '</div>' : '')
+    + '<p class="bph-ask">Were you at ' + esc(last.venue || 'their last show') + ' on ' + esc(bpShortDate(last.date)) + '? <a href="' + href(last) + '">Add your photos or clips</a></p>';
+  host.addEventListener('click', function(e){
+    const t = e.target.closest('[data-bph]'); if(!t) return;
+    e.preventDefault(); e.stopPropagation();
+    const o = all[+t.getAttribute('data-bph')], x = o.x, lk = PH_LIKES[x.id] || {};
+    phLightbox(phUrl(x.path), x.kind === 'video' && x.video_path ? vdUrl(x.video_path) : null,
+      { title: o.s.title, venue: o.s.venue, date: o.s.date, by: x.display_name, handle: x.handle, id: x.id, likes: lk.likes | 0, liked: !!lk.liked }, o.s._slug);
+  });
+  host.hidden = false;
 }
 // Claiming a band or venue page happens on the website only (Dec 29 2026, Nick). The app shows one small link
 // here (appClaimLink) ending in ?claim=1, which puts the claim box at the top of that page instead of the bottom.
@@ -17173,12 +17237,14 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No ' + e(CITIES[currentCity()].name) + ' dates right now. Follow and we’ll tell you when they add one.</div>')
       + festBandHtml(fests, name)
+      + '<div data-ap-bphotos></div>'
       // Past shows live on the website's band page (Dec 29 2026, Nick: the list "doesn't look good on the app").
       + (past.length && appWebUrl() ? '<a class="ap-web" href="' + e(appWebUrl('#/band/' + slug)) + '" target="_blank" rel="noopener">See ' + past.length + ' past show' + (past.length === 1 ? '' : 's') + ' on rainorshows.com <span aria-hidden="true">↗</span></a>' : '')
       + (ver ? '' : appClaimLink('band', slug));
     // Keep the site's own extras (follow alerts line, moderator tools) below, hidden from view if empty.
     wrap.innerHTML = html;
     wrap.querySelector('[data-ap-bfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appBand(slug); });
+    mountBandPhotos(wrap.querySelector('[data-ap-bphotos]'), past);
     wrap.querySelector('[data-ap-blisten]').addEventListener('click', function(){ if(tier && tier.tier !== 3 && typeof openSample === 'function') openSample(name, ''); });
   }
   if(typeof renderBandRoute === 'function'){
