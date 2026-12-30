@@ -81,7 +81,8 @@ def poster(i, p):
     c.t(134, 577, "RAIN OR SHOWS", F(36), CREAM)
     c.t(1090, 577, "SETLIST + STORY", F(30), CREAM, None, 0, "r"); c.save(p)
 
-def ticket(i, p):   # lettering kept modest: Nick, Dec 30 2026, found the huge letters "a little forward"
+def ticket(i, p):   # Portland: big lettering, which Nick likes on the ticket (Dec 30 2026; his "a little forward" was about the app posts)
+    big = i["city"] != "SEATTLE"; z = lambda a, b: a if big else b
     bg, shade, frame, name, yr = TICKET.get(i["city"], TICKET["PORTLAND"])
     c = C(bg); x0, y0, x1, y1, px = 50, 45, 1150, 585, 872
     c.rr((x0+9, y0+10, x1+9, y1+10), 18, fill=shade); c.rr((x0, y0, x1, y1), 18, fill=CREAM)
@@ -90,16 +91,16 @@ def ticket(i, p):   # lettering kept modest: Nick, Dec 30 2026, found the huge l
     c.rr((x0+18, y0+18, px-40, y1-18), 8, outline=frame, width=4*S)
     mx = (x0+18+px-40)/2; mw = px-40-x0-18-60
     t = f"ON THIS DAY IN {i['city']}"; c.d.rectangle([v*S for v in (x0+18, y0+18, px-40, y0+92)], fill=frame)
-    c.t(mx, y0+55, t, F(c.fit(t, F, mw, 32)), CREAM, None, 0, "c")
-    o = withline(c, i["others"], B(20), mw); fo = B(c.fit(o, B, mw, 27))   # shrink before leaving an opener out
-    c.put(i["artist"], mx, 268 if o else 290, mw - 70, 175, 92, name, None, "c")
+    c.t(mx, y0+55, t, F(c.fit(t, F, mw, z(42, 32))), CREAM, None, 0, "c")
+    o = withline(c, i["others"], B(20), mw); fo = B(c.fit(o, B, mw, z(32, 27)))   # shrink before leaving an opener out
+    c.put(i["artist"], mx, z(262, 268) if o else z(280, 290), z(mw, mw - 70), z(230, 175), z(200, 92), name, None, "c")
     if o: c.t(mx, 408, o, fo, INK, None, 0, "c")
     c.d.line([v*S for v in (x0+48, 446, px-70, 446)], fill=frame, width=3*S)
-    c.t(mx, 484, i["venue"], F(c.fit(i["venue"], F, mw, 36)), frame, None, 0, "c")
+    c.t(mx, 484, i["venue"], F(c.fit(i["venue"], F, mw, z(42, 36))), frame, None, 0, "c")
     c.t(mx, 534, f"{i['date']:%A, %B} {i['date'].day}, {i['date'].year}", B(27), INK, None, 0, "c")
-    sx = (px+x1)/2+4; c.t(sx, 110, f"{i['date']:%b} {i['date'].day}".upper(), F(42), frame, None, 0, "c")
-    c.t(sx, 178, str(i["date"].year), F(64), yr, None, 0, "c"); c.drop(sx-70, 275, 140)
-    c.t(sx, 462, "RAIN OR", F(30), frame, None, 0, "c"); c.t(sx, 500, "SHOWS", F(30), frame, None, 0, "c"); c.save(p)
+    sx = (px+x1)/2+4; c.t(sx, z(112, 110), f"{i['date']:%b} {i['date'].day}".upper(), F(z(54, 42)), frame, None, 0, "c")
+    c.t(sx, z(200, 178), str(i["date"].year), F(z(88, 64)), yr, None, 0, "c"); c.drop(sx-70, 275, 140)
+    c.t(sx, 462, "RAIN OR", F(z(38, 30)), frame, None, 0, "c"); c.t(sx, z(506, 500), "SHOWS", F(z(38, 30)), frame, None, 0, "c"); c.save(p)
 
 def songs(e):   # only when the entry has this exact show's own setlist; never another night's songs
     m = re.search(r"Setlist[^\n]*:\n(.+?)(?:\n\n|$)", e["body"], re.S)
