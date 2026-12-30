@@ -48,6 +48,20 @@ VENUES = {
     "C-Boy's Heart & Soul": ("South Congress", "2008 S Congress Ave, Austin, TX 78704", "https://www.cboys.com/"),
     "Guero's Oak Garden": ("South Congress", "1412 S Congress Ave, Austin, TX 78704", "https://www.gueros.com/"),
     "Saxon Pub": ("South Lamar", "", "https://thesaxonpub.com/"),
+    "Carousel Lounge": ("Windsor Park", "1110 E 52nd St, Austin, TX 78752", "https://carousellounge.com/"),
+    "Cactus Cafe": ("UT Campus", "2247 Guadalupe St, Austin, TX 78712", "https://cactuscafe.org/"),
+    "Vulcan Gas Company": ("Downtown", "418 E 6th St, Austin, TX 78701", "https://www.vulcanatx.com/"),
+    "Donn's Depot": ("Clarksville", "1600 W 5th St, Austin, TX 78703", "https://donnsdepot.com/"),
+    "Still Austin Whiskey": ("South Austin", "4211 Willow Springs Rd, Austin, TX 78745", "https://www.stillaustin.com/"),
+    "Jester King Brewery": ("Hill Country", "13187 Fitzhugh Rd, Austin, TX 78736", "https://jesterkingbrewery.com/"),
+    "Meanwhile Brewing": ("Southeast Austin", "3901 Promontory Point Dr, Austin, TX 78744", "https://www.meanwhilebeer.com/"),
+    "Kick Butt Coffee": ("Airport Blvd", "5775 Airport Blvd, Austin, TX 78752", "https://kickbuttcoffee.com/"),
+    "The Hideout Theatre": ("Downtown", "617 Congress Ave, Austin, TX 78701", "https://www.hideouttheatre.com/"),
+    "Batch": ("East Austin", "3220 Manor Rd, Austin, TX 78723", "https://www.batchatx.com/"),
+    "Mayfair": ("Downtown", "501 W 6th St, Austin, TX 78701", "https://www.mayfairaustin.com/"),
+    "San Jac Saloon": ("Downtown", "300 E 6th St, Austin, TX 78701", "https://www.sanjacsaloon.com/"),
+    "The Velveeta Room": ("Downtown", "521 E 6th St, Austin, TX 78701", "https://www.thevelveetaroom.com/"),
+    "Monks Jazz Club": ("South Austin", "310 E St Elmo Rd, Austin, TX 78745", "https://www.monksjazz.com/"),
     "Broken Spoke": ("South Lamar", "3201 S Lamar Blvd, Austin, TX 78704", "https://www.brokenspokeaustintx.net/"),
     "Hole in the Wall": ("UT Campus", "2538 Guadalupe St, Austin, TX 78705", "https://www.holeinthewallaustin.com/"),
     "Hotel Vegas": ("East Austin", "1502 E 6th St, Austin, TX 78702", "https://www.texashotelvegas.com/"),
@@ -283,18 +297,18 @@ def _rhp(text, today, venue, slug):
 
 
 # ---- Parker Jazz Club (Turntable Tickets): one card per show per night, each set time on the card.
-def parse_parker(text, today):
+def parse_parker(text, today, room="Parker Jazz Club", home="https://parker-jazz.turntabletickets.com", age="21+"):
     import datetime as _dt
     items = []
     for c in _soup(text).select(".show-card"):
         a, h = c.select_one("a.show-link[href]"), c.select_one("h2")
         m = _re.search(r"/(\d{4})-(\d{2})-(\d{2})$", a["href"]) if a else None
-        if not m or not h:
+        if not m or not h or _BZ_SKIP.search(_txt(h)):
             continue
         times = _re.findall(r"(?i)\d{1,2}:\d{2}\s*[AP]M(?=\s*SHOW)", _txt(c)) or [""]
         im = c.select_one("img")
-        items.append(("Parker Jazz Club", _dt.date(*map(int, m.groups())), _clock(times[0]), _txt(h),
-                      "https://parker-jazz.turntabletickets.com" + a["href"], (im.get("src") or "") if im else "", "21+", "", ""))
+        items.append((room, _dt.date(*map(int, m.groups())), _clock(times[0]), _txt(h),
+                      home + a["href"], (im.get("src") or "") if im else "", age, "", ""))
     return _rows(items, today)
 
 
@@ -415,7 +429,7 @@ def _local(iso):
 
 
 # ---- Cap City Comedy Club (SeatEngine, like Helium): the page's JSON-LD Place lists every showtime, in UTC.
-def parse_capcity(text, today):
+def parse_capcity(text, today, room="Cap City Comedy Club", home="https://www.capcitycomedy.com/events"):
     import json as _json
     items = []
     for b in _soup(text).select('script[type="application/ld+json"]'):
@@ -427,8 +441,8 @@ def parse_capcity(text, today):
             dt = _local(e.get("startDate"))
             title = _re.sub(r"(?i)^special event:\s*", "", e.get("name") or "").strip()
             if dt and not _MIC.search(title):
-                items.append(("Cap City Comedy Club", dt.date(), dt.strftime("%-I:%M %p"), title,
-                              e.get("url") or "https://www.capcitycomedy.com/events", e.get("image") or "", "18+", "", ""))
+                items.append((room, dt.date(), dt.strftime("%-I:%M %p"), title,
+                              e.get("url") or home, e.get("image") or "", "18+", "", ""))
     return _comedy(_rows(items, today))
 
 
@@ -604,7 +618,177 @@ def parse_cboys(text, today):
     return _timely_rows("C-Boy's Heart & Soul", _timely(text), today)
 
 
+# ---- Second list (Nick, Dec 29 2026: "Is 52 venues really all there is?").
+_NOT_SHOW = _re.compile(r"(?i)adjusted hours|\bhours\b|\bclos(ed|ing)\b|trivia|karaoke|bingo|open mic|watch party|\bclass\b|workshop|"
+                        r"market|bazaar|goat|\btour\b$|yoga|fundraiser for the|cocoa with|\brave\b.*baby|baby rave|\bchoir\b|"
+                        r"queen of hearts|valentine's day$|st\. patrick's day$|happy hour|\(empty\)|not open|^private|brunch|"
+                        r"\bjams?\b.*humanity|caf\u00e9 con letras|community event|sip and|paint")
+_LAUGHS = _re.compile(r"(?i)\bcomed(y|ian|ians)\b|kill tony|stand-?up|has no friends|really big headliner|about last night")
+
+
+def _laugh_rows(items, today):
+    rows = _rows([i for i in items if not _NOT_SHOW.search(i[3])], today)
+    for r in rows:
+        if _LAUGHS.search(r["title"]):
+            r["contentType"] = "comedy"
+    return rows
+
+
+def parse_cactus(text, today):
+    """Cactus Cafe (UT): the union's event list, dates in full."""
+    items, base = [], "https://universityunions.utexas.edu"
+    for c in _soup(text).select(".views-row"):
+        a, im, when = c.select_one(".views-field-title a[href]"), c.select_one("img"), _txt(c.select_one(".views-field-field-utevent-datetime"))
+        if not a or "cactus" not in _txt(c.select_one(".views-field-field-utevent-location")).lower() or _re.search(r"(?i)cancel", _txt(c.select_one(".views-field-field-utevent-status"))):
+            continue
+        title = _re.sub(r"(?i)\s*[-,]?\s*(live\s+)?(at|@) (the )?cactus cafe!?$", "", _txt(a)).strip()
+        items.append(("Cactus Cafe", _day(when, today), _clock(when), title, base + a["href"], base + im["src"] if im and im.get("src", "").startswith("/") else "", "", "", ""))
+    return _laugh_rows(items, today)
+
+
+def parse_vulcan(text, today):
+    items = []
+    for c in _soup(text).select(".w-dyn-item"):
+        name, a = _txt(c.select_one(".event-name")), c.select_one("a.button.primary[href^=http]")
+        when = _txt(c.select_one(".event-month")) + " " + _txt(c.select_one(".event-date"))
+        if name:
+            items.append(("Vulcan Gas Company", _day(when, today), _clock(_txt(c.select_one(".event-time"))), name, a["href"] if a else VENUES["Vulcan Gas Company"][2],
+                          "", "", "", a["href"] if a else ""))
+    return _laugh_rows(items, today)
+
+
+def parse_donns(text, today):
+    """Donn's Depot (EventON): each act is a weekly series whose card lists its later nights ("5 January 2027 9:00 pm")."""
+    import datetime as _dt
+    items = []
+    for c in _soup(text).select(".eventon_list_event"):
+        name, start = c.select_one("[itemprop=name]"), c.select_one("meta[itemprop=startDate]")
+        m = _re.match(r"(\d{4})-(\d{1,2})-(\d{1,2})T(\d{1,2}):(\d{2})", (start.get("content") or "") if start else "")
+        if not name or not m:
+            continue
+        y, mo, d, hh, mm = map(int, m.groups())
+        title, link, im = _txt(name), c.select_one("a[itemprop=url]"), c.select_one("meta[itemprop=image]")
+        nights = {(_dt.date(y, mo, d), _clock(_dt.time(hh, mm).strftime("%I:%M %p")))}
+        for dd, mon, yy, tm in _re.findall(r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})\s+(\d{1,2}:\d{2} [ap]m)", c.get_text(" ")):
+            nights.add((_dt.datetime.strptime(f"{dd} {mon} {yy}", "%d %B %Y").date(), _clock(tm)))
+        for day, tm in sorted(nights):
+            if day <= today + _dt.timedelta(days=45):   # a standing weekly night, as at Little Longhorn: six weeks out
+                items.append(("Donn's Depot", day, tm, title, (link.get("href") if link else "") or VENUES["Donn's Depot"][2], (im.get("content") or "") if im else "", "", "", ""))
+    return _laugh_rows(items, today)
+
+
+def parse_stillaustin(text, today):
+    """Still Austin Whiskey: each music night's drawer holds its band and a hidden full start time."""
+    import datetime as _dt
+    items = []
+    for c in _soup(text).select(".contact-modal3_component"):
+        name, im = _txt(c.select_one(".event-title")), c.select_one("img")
+        try:
+            t = _dt.datetime.strptime(_txt(c.select_one(".event-start")), "%B %d, %Y %I:%M %p")
+        except ValueError:
+            continue
+        free = "Free" if _re.search(r"(?i)\bfree\b", _txt(c.select_one(".qtr-drawer_time"))) else ""
+        if name:
+            items.append(("Still Austin Whiskey", t.date(), _clock(t.strftime("%I:%M %p")), name, "https://www.stillaustin.com/live-music", (im.get("src") or "") if im else "", "", free, ""))
+    return _laugh_rows(items, today)
+
+
+def parse_jesterking(text, today):
+    """Jester King: the time is in the title ("Clara Bodhaine 5pm-8pm"); a listing with no time is a class or a hold."""
+    items = []
+    for c in _soup(text).select(".eventColl-itemInner"):
+        a, im = c.select_one(".eventColl-eventInfo a[href]"), c.select_one("img.contentImg")
+        m = _re.match(r"(?i)^(.*?)[\s,-]+(\d{1,2}(?::\d{2})?\s*(?:[ap]m)?)\s*-\s*\d{1,2}(?::\d{2})?\s*([ap]m)$", _txt(a) if a else "")
+        if not m:
+            continue
+        tm = m.group(2) if _re.search(r"(?i)[ap]m", m.group(2)) else m.group(2) + m.group(3)
+        when = _txt(c.select_one(".eventColl-month")) + " " + _txt(c.select_one(".eventColl-date"))
+        items.append(("Jester King Brewery", _day(when, today), _clock(tm), m.group(1).strip(), "https://jesterkingbrewery.com" + a["href"], (im.get("src") or "") if im else "", "", "", ""))
+    return _laugh_rows(items, today)
+
+
+def parse_farout(text, today):
+    """The Far Out Lounge: the list is drawn by script, so read in the runner's browser. It gives no start time."""
+    items = []
+    for c in _soup(text).select("[data-list-details]"):
+        name, tix = _txt(c.select_one("[data-list-title]")), c.select_one("a.primary[href^=http]")
+        name = _re.sub(r"(?i)^kutx presents:\s*", "", name).strip()
+        if name:
+            items.append(("The Far Out Lounge", _day(_re.sub(r"(\d{1,2}) (\d{4})", r"\1, \2", _txt(c.select_one("[data-list-date]"))), today), "", name,
+                          "https://www.thefaroutaustin.com/events.html", "", "", "", tix["href"] if tix else ""))
+    return _laugh_rows(items, today)
+
+
+def parse_meanwhile(text, today):
+    items = []
+    for c in _soup(text).select(".w-dyn-item"):
+        a, name, subs = c.select_one('a[href^="/events/"]'), _txt(c.select_one(".beer-name.events")), [_txt(x) for x in c.select(".beer-style.events")]
+        if a and name:
+            title = _re.sub(r"(?i)^free concert:\s*", "", name)
+            items.append(("Meanwhile Brewing", _day(" ".join(subs[:1]), today), _clock(" ".join(subs[1:])), title, "https://www.meanwhilebeer.com" + a["href"], "", "",
+                          "Free" if "Free Event" in subs else "", ""))
+    return _laugh_rows(items, today)
+
+
+def parse_kickbutt(text, today):
+    items, base = [], "https://kickbuttcoffee.com"
+    for a in _soup(text).select("a.poster[href]"):
+        when, im = _txt(a.select_one(".date")), a.select_one("img")
+        t = _re.search(r"(?i)show (\d{1,2}(?::\d{2})?\s*[ap]m)", when)
+        items.append(("Kick Butt Coffee", _day(when, today), _clock(t.group(1) if t else when), _txt(a.select_one(".name")), base + a["href"],
+                      base + im["src"] if im and im.get("src", "").startswith("/") else "", "", "", ""))
+    return _laugh_rows(items, today)
+
+
+def parse_hideout(text, today):
+    """The Hideout Theatre: improv shows; its classes are listed elsewhere."""
+    items, base = [], "https://www.hideouttheatre.com"
+    for a in _soup(text).select('a[href^="/shows/"][href*="event_id"]'):
+        name, when = _txt(a.select_one(".event_name")), _txt(a.select_one(".event_date"))
+        p = _re.search(r"\$\d+(?:\s*\u2013\s*\$\d+)?", when)
+        if name and not _re.search(r"(?i)student showcase|class", name):
+            items.append(("The Hideout Theatre", _day(when, today), _clock(when), name, base + a["href"], "", "", p.group(0) if p else "", ""))
+    return _comedy(_rows(items, today))
+
+
+def _sqs(venue, url):
+    """A Squarespace events collection (?format=json)."""
+    def read(t, d):
+        rows = _sv()._sqs_json_rows(t, d, venue, url, skip=_NOT_SHOW)
+        for r in rows:
+            r["title"] = _re.sub(r"\s+", " ", r["title"]).strip()
+            if _LAUGHS.search(r["title"]):
+                r["contentType"] = "comedy"
+        return rows
+    return read
+
+
+def _gcal(venue, url):
+    return lambda t, d: _sv()._gcal_venue(t, d, venue, url, skip=_NOT_SHOW, repeat_days=45)
+
+
 SOURCES = [
+    {"name": "Carousel Lounge (Tribe REST)", "parser": _tribe("Carousel Lounge", "https://carousellounge.com/"),
+     "urls": ["https://carousellounge.com/wp-json/tribe/events/v1/events?per_page=50&page=%d" % n for n in (1, 2, 3)]},
+    {"name": "Guero's Oak Garden (Tribe REST)", "parser": _tribe("Guero's Oak Garden", "https://gueros.com/"),
+     "urls": ["https://gueros.com/wp-json/tribe/events/v1/events?per_page=50"]},
+    {"name": "Cactus Cafe (UT events)", "parser": parse_cactus, "urls": ["https://cactuscafe.org/events"]},
+    {"name": "Vulcan Gas Company", "parser": parse_vulcan, "urls": ["https://www.vulcanatx.com/"]},
+    {"name": "Donn's Depot (EventON)", "parser": parse_donns, "urls": ["https://donnsdepot.com/", "https://donnsdepot.com/event-schedule/"]},
+    {"name": "Still Austin Whiskey", "parser": parse_stillaustin, "urls": ["https://www.stillaustin.com/live-music"]},
+    {"name": "Jester King Brewery", "parser": parse_jesterking, "urls": ["https://jesterkingbrewery.com/events-calendar"]},
+    {"name": "The Far Out Lounge (browser)", "parser": parse_farout, "browser": True, "urls": ["https://www.thefaroutaustin.com/events.html"]},
+    {"name": "Meanwhile Brewing", "parser": parse_meanwhile, "urls": ["https://www.meanwhilebeer.com/events"]},
+    {"name": "Kick Butt Coffee", "parser": parse_kickbutt, "urls": ["https://kickbuttcoffee.com/shows/"]},
+    {"name": "The Hideout Theatre", "parser": parse_hideout, "urls": ["https://www.hideouttheatre.com/calendar"]},
+    {"name": "Batch (Squarespace)", "parser": _sqs("Batch", "https://www.batchatx.com/new-events"), "urls": ["https://www.batchatx.com/new-events?format=json"]},
+    {"name": "Mayfair (Squarespace)", "parser": _sqs("Mayfair", "https://www.mayfairaustin.com/upcomingevents"), "urls": ["https://www.mayfairaustin.com/upcomingevents?format=json"]},
+    {"name": "San Jac Saloon (Google Calendars)", "parser": _gcal("San Jac Saloon", "https://www.sanjacsaloon.com/events"),
+     "urls": ["https://calendar.google.com/calendar/ical/sanjacsaloon%40gmail.com/public/basic.ics",
+              "https://calendar.google.com/calendar/ical/mfgm3bii42jvfbluljkje8p2b0%40group.calendar.google.com/public/basic.ics"]},
+    {"name": "The Velveeta Room (SeatEngine)", "parser": lambda t, d: parse_capcity(t, d, "The Velveeta Room", "https://www.thevelveetaroom.com/"),
+     "urls": ["https://the-velveeta-room-the-velveeta-room.seatengine.com/events"]},
+    {"name": "Monks Jazz (Turntable)", "parser": lambda t, d: parse_parker(t, d, "Monks Jazz Club", "https://tickets.monksjazz.com", ""), "urls": ["https://tickets.monksjazz.com/"]},
     {"name": "Hotel Vegas (DICE venue page)", "parser": parse_hotelvegas, "urls": ["https://dice.fm/venue/hotel-vegas-d89q"]},
     {"name": "Sagebrush (SpotHopper)", "parser": parse_sagebrush, "urls": [_SAGE_API, _SAGE_API + "?page=2"]},
     {"name": "Broken Spoke (typed list)", "parser": parse_brokenspoke, "urls": ["https://www.brokenspokeaustintx.net/events-calendar"]},
@@ -665,55 +849,9 @@ _HOME = [
 # Every reader is written, so nothing to capture; add ("name", "url"[, "browser"]) here to look at a new site.
 # Round 6 (Nick, Dec 29 2026: "Is 52 venues really all there is?"): the rooms the first list left out.
 CAPTURE = [
-    ("cheerup-tribe", "https://cheerupcharlies.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("gueros-tribe", "https://gueros.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("carousel-tribe", "https://carousellounge.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("oneworld-tribe", "https://oneworldtheatre.org/wp-json/tribe/events/v1/events?per_page=50"),
-    ("cpc-tribe", "https://cpcaustin.org/wp-json/tribe/events/v1/events?per_page=50"),
-    ("cactus-events", "https://cactuscafe.org/events"),
-    ("coupland-shows", "https://www.couplanddancehall.com/shows"),
-    ("mayfair-json", "https://www.mayfairaustin.com/upcomingevents?format=json"),
-    ("sanjac-ics", "https://calendar.google.com/calendar/ical/sanjacsaloon%40gmail.com/public/basic.ics"),
-    ("stillaustin-ics", "https://calendar.google.com/calendar/ical/mfgm3bii42jvfbluljkje8p2b0%40group.calendar.google.com/public/basic.ics"),
-    ("beerworks-ics", "https://calendar.google.com/calendar/ical/austinbeerworks.com_dp5ecib6132j0v2ab39htj1edo%40group.calendar.google.com/public/basic.ics"),
-    ("sanjac-shows", "https://www.sanjacsaloon.com/shows"),
-    ("stillaustin-music", "https://www.stillaustin.com/live-music"),
-    ("geraldines-music", "https://www.geraldinesaustin.com/live-music"),
-    ("moontower-api", "https://www.spothopperapp.com/api/spots/106045/events"),
-    ("velveeta-se", "https://the-velveeta-room-the-velveeta-room.seatengine.com/events"),
-    ("parish-music", "https://parishaustin.com/pages/view-all-music", "browser"),
-    ("monks-tix", "https://tickets.monksjazz.com/"),
-    ("lostwell-events", "https://www.thelostwell.com/events", "frames"),
-    ("friendsbar-cal", "https://www.friendsbar.com/calendar", "frames"),
-    ("batch-events", "https://www.batchatx.com/new-events?format=json"),
-    ("housewine-events", "https://www.housewineaustin.com/events?format=json"),
-    ("spokesman-events", "https://www.spokesmancoffee.com/events-calendar?format=json"),
-    ("treatyoak-events", "https://treatyoakdistilling.com/events-calendar?format=json"),
-    ("jesterking-events", "https://jesterkingbrewery.com/events-calendar"),
-    ("farout-events", "https://www.thefaroutaustin.com/events.html", "browser"),
-    ("meanwhile-events", "https://www.meanwhilebeer.com/events"),
-    ("hideout-cal", "https://www.hideouttheatre.com/calendar"),
-    ("paramount-events", "https://tickets.austintheatre.org/events", "browser"),
-    ("hardtails-events", "https://hardtailsbarandgrill.com/events/"),
-    ("scholz-cal", "http://www.scholzgarten.com/calendar/"),
-    ("highball-events", "https://thehighball.com/events", "browser"),
-    ("kickbutt2", "https://kickbuttcoffee.com/"),
-    ("skylark2", "https://skylarkaustin.com/"),
-    ("wildgregs2", "https://wildgregsaustin.com/"),
-    ("armadillo2", "https://armadilloden.com/"),
-    ("hanovers2", "https://hanoversaustin.com/"),
-    ("greenmesquite", "https://greenmesquite.com/"),
-    ("nutty", "https://www.nuttybrown.com/"),
-    ("evangeline", "https://www.evangelinecafe.com/"),
-    ("neworldeli", "https://www.neworlddeli.com/"),
-    ("opa", "https://www.opaaustin.com/"),
-    ("petes", "https://www.petesduelingpianobar.com/"),
-    ("statetheatre-gg", "https://www.gruenehall.com/"),
-    ("devilsbackbone", "https://www.devilsbackbonetavern.com/"),
-    ("pershing", "https://www.thepershing.com/"),
-    ("rosettes", "https://www.rosettesoffifth.com/"),
-    ("eastendballroom", "https://www.eastendballroom.com/"),
-    ("inncahoots", "https://www.inncahoots.com/"),
-    ("valhalla", "https://www.valhallaaustin.com/"),
-    ("longcenter", "https://thelongcenter.org/calendar/"),
+    ("donns-schedule", "https://donnsdepot.com/event-schedule/"), ("kickbutt-shows", "https://kickbuttcoffee.com/shows/"),
+    ("evangeline-events", "https://www.evangelinecafe.com/events"), ("pershing-cal", "https://thepershing.com/calendar/"),
+    ("hanovers-dir", "https://hanoversaustin.com/event-directory/"), ("longcenter-cal", "https://thelongcenter.org/calendar/"),
+    ("hideout-next", "https://www.hideouttheatre.com/calendar/?mo=1&yr=2027"), ("mayfair-home", "https://www.mayfairaustin.com/"),
+    ("monks-home", "https://www.monksjazz.com/pages/about"), ("moontower-music", "https://www.moontowersaloon.com/austin-menchaca-moontower-saloon-events"),
 ]
