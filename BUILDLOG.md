@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### On This Day posts get a ticket stub picture of the day's show
+
+**2026-12-30** (Nick on the picture under today's Facebook history post: "terrible image"; he picked the ticket stub). Every daily post linked to /history/, whose preview was the plain og-default.png. New `history/day_page.py <city> <date>` draws a 1200x630 ticket (band, openers, room, date) from the day's entry and writes a page with its own address, history/<date>/ (Seattle: history/seattle/<date>/), because Facebook keeps one picture per address. The page opens the story at #/history/<date>. Portland's newest day is also the picture on /history/ itself. The two daily history tasks run it. Checked on all 46 entries.
+
 ### Seattle's website opened (Nick: "Yes, open it")
 
 **2026-12-30.** Seattle is no longer hidden from search engines: LISTED = True in city_seattle.py, noindex removed from seattle/index.html and from the show and venue pages at the next Seattle build, which also writes seattle/sitemap.xml (named in robots.txt). The website footer has a "Cities: Portland, Seattle" line (hidden in the app). WEB_CITIES includes Seattle, so the app links to its website. The footer, About, alerts line, submit form, directions and empty-venue text name the city you are in; they said Portland everywhere. og/seattle/announce-ig.jpg now says 40+ more rooms (Seattle has 53 in all). Checked: test_parsers passed; Seattle, Portland and app pages opened in Chromium with no errors.
