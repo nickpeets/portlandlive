@@ -10,7 +10,7 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ### On This Day posts get a ticket stub picture of the day's show
 
-**2026-12-30** (Nick on the picture under today's Facebook history post: "terrible image"; he picked the ticket stub). Every daily post linked to /history/, whose preview was the plain og-default.png. New `history/day_page.py <city> <date>` draws a 1200x630 ticket (band, openers, room, date) from the day's entry and writes a page with its own address, history/<date>/ (Seattle: history/seattle/<date>/), because Facebook keeps one picture per address. The page opens the story at #/history/<date>. Portland's newest day is also the picture on /history/ itself. The two daily history tasks run it. Checked on all 46 entries.
+**2026-12-30** (Nick on the picture under today's Facebook history post: "terrible image"; he picked the ticket stub). Every daily post linked to /history/, whose preview was the plain og-default.png. New `history/day_page.py <city> <date>` draws a 1200x630 ticket (band, openers, room, date) from the day's entry and writes a page with its own address, history/<date>/ (Seattle: history/seattle/<date>/), because Facebook keeps one picture per address. The page opens the story at #/history/<date>. Portland's newest day is also the picture on /history/ itself. The two daily history tasks run it. Checked on all 46 entries. Same day, Nick on the post pictures' lettering: "a little forward", so the ticket's band name, year and headings were made smaller (from Dec 31's picture on).
 
 ### Seattle's website opened (Nick: "Yes, open it")
 

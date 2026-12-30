@@ -76,7 +76,7 @@ def poster(i, p):
     c.t(134, 577, "RAIN OR SHOWS", F(36), CREAM)
     c.t(1090, 577, "SETLIST + STORY", F(30), CREAM, None, 0, "r"); c.save(p)
 
-def ticket(i, p):
+def ticket(i, p):   # lettering kept modest: Nick, Dec 30 2026, found the huge letters "a little forward"
     c = C(RUST); x0, y0, x1, y1, px = 50, 45, 1150, 585, 872
     c.rr((x0+9, y0+10, x1+9, y1+10), 18, fill=(120, 50, 22)); c.rr((x0, y0, x1, y1), 18, fill=CREAM)
     for y in (y0, y1): c.d.ellipse([v*S for v in (px-26, y-26, px+26, y+26)], fill=RUST)
@@ -84,16 +84,16 @@ def ticket(i, p):
     c.rr((x0+18, y0+18, px-40, y1-18), 8, outline=FOREST, width=4*S)
     mx = (x0+18+px-40)/2; mw = px-40-x0-18-60
     t = f"ON THIS DAY IN {i['city']}"; c.d.rectangle([v*S for v in (x0+18, y0+18, px-40, y0+92)], fill=FOREST)
-    c.t(mx, y0+55, t, F(c.fit(t, F, mw, 42)), CREAM, None, 0, "c")
-    o = withline(c, i["others"], B(20), mw); fo = B(c.fit(o, B, mw, 32))   # shrink before leaving an opener out
-    c.put(i["artist"], mx, 262 if o else 280, mw, 230, 200, RUST, None, "c")
+    c.t(mx, y0+55, t, F(c.fit(t, F, mw, 32)), CREAM, None, 0, "c")
+    o = withline(c, i["others"], B(20), mw); fo = B(c.fit(o, B, mw, 27))   # shrink before leaving an opener out
+    c.put(i["artist"], mx, 268 if o else 290, mw - 70, 175, 92, RUST, None, "c")
     if o: c.t(mx, 408, o, fo, INK, None, 0, "c")
     c.d.line([v*S for v in (x0+48, 446, px-70, 446)], fill=FOREST, width=3*S)
-    c.t(mx, 484, i["venue"], F(c.fit(i["venue"], F, mw, 42)), FOREST, None, 0, "c")
+    c.t(mx, 484, i["venue"], F(c.fit(i["venue"], F, mw, 36)), FOREST, None, 0, "c")
     c.t(mx, 534, f"{i['date']:%A, %B} {i['date'].day}, {i['date'].year}", B(27), INK, None, 0, "c")
-    sx = (px+x1)/2+4; c.t(sx, 112, f"{i['date']:%b} {i['date'].day}".upper(), F(54), FOREST, None, 0, "c")
-    c.t(sx, 200, str(i["date"].year), F(88), RUST, None, 0, "c"); c.drop(sx-70, 275, 140)
-    c.t(sx, 462, "RAIN OR", F(38), FOREST, None, 0, "c"); c.t(sx, 506, "SHOWS", F(38), FOREST, None, 0, "c"); c.save(p)
+    sx = (px+x1)/2+4; c.t(sx, 110, f"{i['date']:%b} {i['date'].day}".upper(), F(42), FOREST, None, 0, "c")
+    c.t(sx, 178, str(i["date"].year), F(64), RUST, None, 0, "c"); c.drop(sx-70, 275, 140)
+    c.t(sx, 462, "RAIN OR", F(30), FOREST, None, 0, "c"); c.t(sx, 500, "SHOWS", F(30), FOREST, None, 0, "c"); c.save(p)
 
 def year(i, p):
     c = C(FOREST); L = 420; c.d.rectangle((0, 0, L*S, H*S), fill=RUST); y = str(i["date"].year)
