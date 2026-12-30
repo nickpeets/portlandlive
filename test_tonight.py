@@ -72,6 +72,11 @@ assert t.pick(shows, "2026-12-14", relaxed=True)["title"] == "Real Band"; ok += 
 shows = [show("2026-12-14", "Roseland Theater", "Big Band", soldOut=True), show("2026-12-14", "Star Theater", "Real Band")]
 assert t.pick(shows, "2026-12-14", fans={"big band": 90000}, relaxed=True)["title"] == "Real Band"; ok += 1
 assert t.headline("THIRSTY CITY (8pm Doors)") == "THIRSTY CITY"; ok += 1
+# "Revue" in Jack London Revue's name must not count as a revue show
+shows = [show("2026-12-14", "Jack London Revue", "The Mike Dillon Band Feat Brian Haas")]
+assert t.pick(shows, "2026-12-14", fans={"the mike dillon band": 2000}); ok += 1
+assert t.lead_acts(shows[0])[0] == "The Mike Dillon Band"; ok += 1
+assert not t.pick([show("2026-12-14", "Jack London Revue", "BURLY-Q REVUE")], "2026-12-14", relaxed=True); ok += 1
 # with the flag off, posts.json never carries a null message (old noon job)
 t.SKIPS_IN_POSTS = False
 d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "og", "tonight"))

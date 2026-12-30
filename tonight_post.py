@@ -136,7 +136,7 @@ def _deezer_fans(act, fetch):
 
 def lead_acts(show):
     """Names to look the headliner up by: the full billing, then its first act."""
-    full = re.split(r"\s+(?:w/|with)\s+", headline(show.get("title")))[0].strip()
+    full = re.split(r"(?i)\s+(?:w/|with|feat\.?|featuring)\s+", headline(show.get("title")))[0].strip()
     full = re.sub(r"(?i)\s+NYE(?:\s+\d{4})?$", "", full).strip()
     first = (acts_of(full) or [full])[0]
     return list(dict.fromkeys(n for n in (full, first) if n))
@@ -148,6 +148,12 @@ def fans_of(show, fans):
     if show.get("buzz") is not None:
         got.append(show["buzz"])
     return max(got) if got else None
+
+
+def skip_text(show):
+    """Title + venue for SKIP. "Revue" in a venue's name is not a revue: Jack
+    London Revue's bands were all being skipped (Dec 30 2026)."""
+    return f"{show.get('title', '')} {show.get('venue', '')}".replace("Jack London Revue", "")
 
 
 def is_classical(show, genres):
@@ -380,7 +386,7 @@ def pick(shows, day, recent_acts=(), need_image=False, genres=None, ok=None, rel
         # Keller, Schnitz). Nick, Nov 25 2026. Music wins a tie.
         if comedy and _tier(s.get("venue")) > 0:
             continue
-        blob = f"{s.get('title', '')} {s.get('venue', '')}"
+        blob = skip_text(s)
         if SKIP.search(blob) and not comedy:
             continue
         if comedy and HARD_SKIP.search(blob):
@@ -470,7 +476,7 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
     for x in shows:
         if (x.get("date") not in days_iso or x.get("contentType") in ("comedy", "other")
                 or x.get("outOfTown") or _tier(x.get("venue")) >= len(TIERS)
-                or SKIP.search(f"{x.get('title', '')} {x.get('venue', '')}") or is_classical(x, genres)):
+                or SKIP.search(skip_text(x)) or is_classical(x, genres)):
             continue
         for name in lead_acts(x):
             if name.lower() in fanlog or looked >= 200:
