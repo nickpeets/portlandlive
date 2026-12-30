@@ -50,6 +50,7 @@ VENUES = {
     "Saxon Pub": ("South Lamar", "", "https://thesaxonpub.com/"),
     "Carousel Lounge": ("Windsor Park", "1110 E 52nd St, Austin, TX 78752", "https://carousellounge.com/"),
     "Evangeline Cafe": ("South Austin", "8106 Brodie Ln, Austin, TX 78745", "https://www.evangelinecafe.com/"),
+    "Pershing Hall": ("East Austin", "2415 E 5th St, Austin, TX 78702", "https://thepershing.com/"),
     "Cactus Cafe": ("UT Campus", "2247 Guadalupe St, Austin, TX 78712", "https://cactuscafe.org/"),
     "Vulcan Gas Company": ("Downtown", "418 E 6th St, Austin, TX 78701", "https://www.vulcanatx.com/"),
     "Donn's Depot": ("Clarksville", "1600 W 5th St, Austin, TX 78703", "https://donnsdepot.com/"),
@@ -376,7 +377,7 @@ _RADIO = {"Radio Coffee & Beer (South)": "Radio Coffee & Beer", "Radio/East": "R
 _RADIO_SKIP = _re.compile(r"(?i)trivia|\bmarket\b|writers|\bsalon\b|storytime|shakespeare|\bbook\b|\byoga\b|\bswap\b|workshop|talent show|\bbingo\b|karaoke")
 
 
-def parse_radio(text, today):
+def parse_radio(text, today, rooms=None, home=""):
     import json as _json, datetime as _dt
     m = _re.search(r"^\s*callback\((.*)\)\s*;?\s*$", text or "", _re.S)
     try:
@@ -385,7 +386,7 @@ def parse_radio(text, today):
         return []
     items = []
     for e in data.get("events") or []:
-        room, title = _RADIO.get(e.get("venue") or ""), (e.get("title") or "").strip()
+        room, title = (rooms or _RADIO).get(e.get("venue") or ""), (e.get("title") or "").strip()
         if not room or _RADIO_SKIP.search(title):
             continue
         try:
@@ -395,7 +396,7 @@ def parse_radio(text, today):
         title = _re.sub(r"(?i)^radio/east presents:\s*", "", title)
         link = (e.get("dtfLinks") or [""])[0].replace("http://", "https://")
         price = "Free" if "Free" in (e.get("dtfNames") or []) else ""
-        items.append((room, d, _clock(e.get("time")), title, link or VENUES["Radio/East"][2], e.get("imageUrl") or "",
+        items.append((room, d, _clock(e.get("time")), title, link or home or VENUES["Radio/East"][2], e.get("imageUrl") or "",
                       _sv()._norm_age(e.get("ages") or ""), price, link))
     return _rows(items, today)
 
@@ -752,22 +753,15 @@ def parse_hideout(text, today):
     return _comedy(_rows(items, today))
 
 
-def _jsonld(venue, url):
-    """Any page whose nights are schema.org Event blocks."""
-    def read(t, d):
-        import json as _json
-        items = []
-        for b in _soup(t).select('script[type="application/ld+json"]'):
-            try:
-                e = _json.loads(b.string or "", strict=False)
-            except Exception:
-                continue
-            dt = _local(e.get("startDate")) if isinstance(e, dict) and str(e.get("@type", "")).endswith("Event") else None
-            if dt and "Cancel" not in (e.get("eventStatus") or ""):
-                im = e.get("image") or ""
-                items.append((venue, dt.date(), dt.strftime("%-I:%M %p"), _sv()._unhtml(e.get("name")), url, im if isinstance(im, str) else "", "", "", ""))
-        return _laugh_rows(items, d)
-    return read
+def parse_evangeline(text, today):
+    """Evangeline Cafe: cards drawn by script (the page's own JSON-LD is a stale month), so read in the browser."""
+    items = []
+    for c in _soup(text).select("article.event-card[id^=event-]"):
+        when, name = _txt(c.select_one(".date-month")) + " " + _txt(c.select_one(".date-day")), _txt(c.select_one(".event-name"))
+        if name and "closed" not in (c.get("data-type") or "").lower():
+            items.append(("Evangeline Cafe", _day(when, today), _clock(_txt(c.select_one(".event-time"))), name,
+                          "https://www.evangelinecafe.com/events", "", "", "Free" if "No Cover" in _txt(c) else "", ""))
+    return _laugh_rows(items, today)
 
 
 def _sqs(venue, url):
@@ -791,8 +785,10 @@ SOURCES = [
      "urls": ["https://carousellounge.com/wp-json/tribe/events/v1/events?per_page=50&page=%d" % n for n in (1, 2, 3)]},
     {"name": "Guero's Oak Garden (Tribe REST)", "parser": _tribe("Guero's Oak Garden", "https://gueros.com/"),
      "urls": ["https://gueros.com/wp-json/tribe/events/v1/events?per_page=50"]},
-    {"name": "Evangeline Cafe (browser)", "parser": _jsonld("Evangeline Cafe", "https://www.evangelinecafe.com/events"), "browser": True,
+    {"name": "Evangeline Cafe (browser)", "parser": parse_evangeline, "browser": True,
      "urls": ["https://www.evangelinecafe.com/events"]},
+    {"name": "Pershing Hall (Prekindle)", "parser": lambda t, d: parse_radio(t, d, {"Pershing Hall": "Pershing Hall"}, "https://thepershing.com/calendar/"),
+     "urls": ["https://www.prekindle.com/api/events/organizer/-2852852648763447191"]},
     {"name": "Cactus Cafe (UT events)", "parser": parse_cactus, "urls": ["https://cactuscafe.org/events"]},
     {"name": "Vulcan Gas Company", "parser": parse_vulcan, "urls": ["https://www.vulcanatx.com/"]},
     {"name": "Donn's Depot (EventON)", "parser": parse_donns, "urls": ["https://donnsdepot.com/", "https://donnsdepot.com/event-schedule/"]},
@@ -871,8 +867,5 @@ _HOME = [
 # Every reader is written, so nothing to capture; add ("name", "url"[, "browser"]) here to look at a new site.
 # Round 6 (Nick, Dec 29 2026: "Is 52 venues really all there is?"): the rooms the first list left out.
 CAPTURE = [
-    ("evangeline-browser", "https://www.evangelinecafe.com/events", "browser"),
-    ("hanovers-browser", "https://hanoversaustin.com/event-directory/", "browser"),
-    ("pershing-browser", "https://thepershing.com/calendar/", "frames"),
-    ("donns-browser", "https://donnsdepot.com/event-schedule/", "browser"),
+    ("pershing-prekindle", "https://www.prekindle.com/api/events/organizer/-2852852648763447191"),
 ]
