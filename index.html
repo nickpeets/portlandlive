@@ -3046,7 +3046,7 @@ function cityBase(){ return CITIES[currentCity()].base; }
 // add a city's code at its launch and the app starts linking to it. Until then this returns '' (no link).
 // iPhone: a _blank link to our own address opens Safari. Android's app keeps our own address inside itself, so
 // there the link goes through the site's GitHub Pages address, which forwards to rainorshows.com in the browser.
-const WEB_CITIES = ['pdx'];
+const WEB_CITIES = ['pdx', 'sea'];
 function appWebUrl(hash){
   const c = currentCity();
   if(WEB_CITIES.indexOf(c) < 0) return '';

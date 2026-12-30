@@ -24,7 +24,7 @@ LABEL = "Seattle"
 # state for page text, whether search engines may list it yet, and its big rooms for Nick's Picks.
 BASE = "/seattle"
 REGION = "WA"
-LISTED = False          # unlisted until the launch announcement (Nick, Dec 17 2026)
+LISTED = True           # open to search engines from the day Nick opens Seattle (was unlisted since Dec 17 2026)
 # Resale (Vivid via Impact): only catalog rows with a Seattle-area ZIP, plus the catalog's spellings of our rooms
 # where the loose match can't tell (Dec 17 2026, Nick: "make sure second market tickets ... are wired in").
 VIVID_ZIPS = ("980", "981", "982", "983", "984")
