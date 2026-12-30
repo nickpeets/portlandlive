@@ -36,7 +36,7 @@ import re
 import eval_kinds as ek
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FEEDS = {"portland": "shows.json", "seattle": "seattle/shows.json"}
+FEEDS = {"portland": "shows.json", "seattle": "seattle/shows.json", "austin": "austin/shows.json"}
 REVIEWED = os.path.join(HERE, "sorting", "reviewed.json")
 PINS = os.path.join(HERE, "sorting", "pins.json")
 
