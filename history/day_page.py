@@ -8,17 +8,22 @@ each with index.html (link preview tags, then opens the story) and card.jpg (120
 Portland's newest day also becomes the picture on /history/ itself.
 
 Run after adding the day's entry:  python3 history/day_page.py portland 2026-12-31
-Prints the address to post. Needs Pillow."""
+Prints the address to post. Needs Pillow.
+Seattle has its own colors and Instagram card (Nick picked "Raindrop", Dec 30 2026):
+    python3 history/day_page.py seattle 2026-12-31 --instagram /tmp/ig.jpg   (1080x1350, not committed)"""
 import datetime as dt, html, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO)
 import tonight_post as tp
-from PIL import Image, ImageDraw, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 SITE = tp.SITE
 DESIGN = "ticket"   # ticket | poster | year
 S = 2; W, H = 1200, 630
 FOREST, RUST, CREAM, INK = tp.FOREST, tp.RUST, tp.CREAM, tp.INK
 AMBER, DARK = (233, 160, 102), (32, 49, 40)
+NAVY, BLUE, SKY = (15, 47, 92), (26, 95, 180), (156, 192, 236)
+# ticket colors: around the ticket, its shadow, frame and venue, artist, year
+TICKET = {"PORTLAND": (RUST, (120, 50, 22), FOREST, RUST, RUST), "SEATTLE": (NAVY, (8, 28, 58), BLUE, NAVY, RUST)}
 F = lambda n: tp._font(int(n * S)); B = lambda n: tp._sans(int(n * S))
 
 def info(e, city):
@@ -77,23 +82,54 @@ def poster(i, p):
     c.t(1090, 577, "SETLIST + STORY", F(30), CREAM, None, 0, "r"); c.save(p)
 
 def ticket(i, p):   # lettering kept modest: Nick, Dec 30 2026, found the huge letters "a little forward"
-    c = C(RUST); x0, y0, x1, y1, px = 50, 45, 1150, 585, 872
-    c.rr((x0+9, y0+10, x1+9, y1+10), 18, fill=(120, 50, 22)); c.rr((x0, y0, x1, y1), 18, fill=CREAM)
-    for y in (y0, y1): c.d.ellipse([v*S for v in (px-26, y-26, px+26, y+26)], fill=RUST)
-    for y in range(y0+44, y1-36, 24): c.rr((px-2.5, y, px+2.5, y+12), 2, fill=RUST)
-    c.rr((x0+18, y0+18, px-40, y1-18), 8, outline=FOREST, width=4*S)
+    bg, shade, frame, name, yr = TICKET.get(i["city"], TICKET["PORTLAND"])
+    c = C(bg); x0, y0, x1, y1, px = 50, 45, 1150, 585, 872
+    c.rr((x0+9, y0+10, x1+9, y1+10), 18, fill=shade); c.rr((x0, y0, x1, y1), 18, fill=CREAM)
+    for y in (y0, y1): c.d.ellipse([v*S for v in (px-26, y-26, px+26, y+26)], fill=bg)
+    for y in range(y0+44, y1-36, 24): c.rr((px-2.5, y, px+2.5, y+12), 2, fill=bg)
+    c.rr((x0+18, y0+18, px-40, y1-18), 8, outline=frame, width=4*S)
     mx = (x0+18+px-40)/2; mw = px-40-x0-18-60
-    t = f"ON THIS DAY IN {i['city']}"; c.d.rectangle([v*S for v in (x0+18, y0+18, px-40, y0+92)], fill=FOREST)
+    t = f"ON THIS DAY IN {i['city']}"; c.d.rectangle([v*S for v in (x0+18, y0+18, px-40, y0+92)], fill=frame)
     c.t(mx, y0+55, t, F(c.fit(t, F, mw, 32)), CREAM, None, 0, "c")
     o = withline(c, i["others"], B(20), mw); fo = B(c.fit(o, B, mw, 27))   # shrink before leaving an opener out
-    c.put(i["artist"], mx, 268 if o else 290, mw - 70, 175, 92, RUST, None, "c")
+    c.put(i["artist"], mx, 268 if o else 290, mw - 70, 175, 92, name, None, "c")
     if o: c.t(mx, 408, o, fo, INK, None, 0, "c")
-    c.d.line([v*S for v in (x0+48, 446, px-70, 446)], fill=FOREST, width=3*S)
-    c.t(mx, 484, i["venue"], F(c.fit(i["venue"], F, mw, 36)), FOREST, None, 0, "c")
+    c.d.line([v*S for v in (x0+48, 446, px-70, 446)], fill=frame, width=3*S)
+    c.t(mx, 484, i["venue"], F(c.fit(i["venue"], F, mw, 36)), frame, None, 0, "c")
     c.t(mx, 534, f"{i['date']:%A, %B} {i['date'].day}, {i['date'].year}", B(27), INK, None, 0, "c")
-    sx = (px+x1)/2+4; c.t(sx, 110, f"{i['date']:%b} {i['date'].day}".upper(), F(42), FOREST, None, 0, "c")
-    c.t(sx, 178, str(i["date"].year), F(64), RUST, None, 0, "c"); c.drop(sx-70, 275, 140)
-    c.t(sx, 462, "RAIN OR", F(30), FOREST, None, 0, "c"); c.t(sx, 500, "SHOWS", F(30), FOREST, None, 0, "c"); c.save(p)
+    sx = (px+x1)/2+4; c.t(sx, 110, f"{i['date']:%b} {i['date'].day}".upper(), F(42), frame, None, 0, "c")
+    c.t(sx, 178, str(i["date"].year), F(64), yr, None, 0, "c"); c.drop(sx-70, 275, 140)
+    c.t(sx, 462, "RAIN OR", F(30), frame, None, 0, "c"); c.t(sx, 500, "SHOWS", F(30), frame, None, 0, "c"); c.save(p)
+
+def songs(e):   # only when the entry has this exact show's own setlist; never another night's songs
+    m = re.search(r"Setlist[^\n]*:\n(.+?)(?:\n\n|$)", e["body"], re.S)
+    ls = [l.strip() for l in m.group(1).split("\n") if l.strip()] if m else []
+    if re.search(r"no setlist|here's what they played", e["body"], re.I) or any(l.endswith(":") for l in ls): return []
+    return ls
+
+def instagram(e, i, p):   # Seattle's raindrop card; headline sizes stay calm
+    W2, H2 = 1080, 1350
+    im = Image.open(os.path.join(REPO, "og/seattle/raindrop-bg.jpg")).convert("RGB"); d = ImageDraw.Draw(im)
+    bar = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), n)
+    def line(t, y, mk, n, fill, mw=920):
+        while n > 22 and d.textlength(t, font=mk(n)) > mw: n -= 1
+        d.text((W2/2, y), t, font=mk(n), fill=fill, anchor="ms")
+    line("On this day in Seattle", 590, bar, 44, SKY)
+    ws = i["artist"].split(); two = d.textlength(i["artist"], font=tp._font(56)) > 920 and len(ws) > 1
+    if two:
+        k = min(range(1, len(ws)), key=lambda k: abs(len(" ".join(ws[:k])) - len(" ".join(ws[k:]))))
+        line(" ".join(ws[:k]), 662, tp._font, 58, CREAM); line(" ".join(ws[k:]), 726, tp._font, 58, CREAM); y = 726
+    else: line(i["artist"], 672, tp._font, 74, CREAM); y = 672
+    o = i["others"][:3]
+    if o: y += 54; line("with " + ", ".join(o), y, bar, 38, CREAM)
+    y += 54; line(f"{i['venue']}, {i['date']:%B} {i['date'].day}, {i['date'].year}", y, bar, 40, SKY)
+    ls = songs(e); room = int((1190 - (y + 62)) // 43); show = ls[:min(8, room - 1)]
+    if len(ls) == len(show) + 1 and len(ls) <= room: show = ls
+    y += 66
+    if not ls: line("The full story is on Rain Or Shows", y, bar, 36, CREAM)
+    for t in show: line(t, y, bar, 36, CREAM); y += 43
+    if len(ls) > len(show): line(f"and {len(ls) - len(show)} more", y, bar, 34, SKY)
+    im.save(p, quality=93)
 
 def year(i, p):
     c = C(FOREST); L = 420; c.d.rectangle((0, 0, L*S, H*S), fill=RUST); y = str(i["date"].year)
@@ -154,4 +190,8 @@ def make(city, date, root=REPO):
     return f"{SITE}/{rel}"
 
 if __name__ == "__main__":
-    print(make(sys.argv[1], sys.argv[2]))
+    if "--instagram" in sys.argv:
+        if sys.argv[1] != "seattle": raise SystemExit("the raindrop card is Seattle's")
+        e = next(x for x in json.load(open(os.path.join(HERE, "seattle.json")))["entries"] if x["date"] == sys.argv[2])
+        out = sys.argv[sys.argv.index("--instagram") + 1]; instagram(e, info(e, "seattle"), out); print(out)
+    else: print(make(sys.argv[1], sys.argv[2]))
