@@ -14595,9 +14595,9 @@ html.ros-app .bd-compose .mac-list{left:14px;right:70px}
 .bd-div b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.8px;text-transform:uppercase;color:#2f4a3e}
 /* App: the cream page is the card. */
 /* On a computer (Dec 30 2026, Nick: "the actual board design kind of looks weird on the website"): the Board fills
-   the site's column, with the filters and the welcome beside the posts. bdLay() moves those two; phones and the app
-   keep the single column. */
-.bd-side h5{display:none}
+   the site's column. The filters are a drop-down beside the city tabs, not a side column (Nick: "you're giving up
+   like a third of the visible space"). Phones and the app keep the row of chips. */
+.bd-fsel{display:none}
 @media (min-width:600px){
   html:not(.ros-app) .bd-seg,html:not(.ros-app) .bd-wrap{margin-left:auto;margin-right:auto}
   html:not(.ros-app) .bd-photos.n1 button{width:100%;max-height:700px;background:#efe5cf}
@@ -14605,23 +14605,21 @@ html.ros-app .bd-compose .mac-list{left:14px;right:70px}
 }
 @media (min-width:900px){
   html:not(.ros-app) .bd-seg,html:not(.ros-app) .bd-wrap{max-width:none}
-  html:not(.ros-app) .bd-wrap{padding:18px 24px 14px}
-  html:not(.ros-app) .bd-wrap.bd-thread{padding-left:calc((100% - 600px)/2);padding-right:calc((100% - 600px)/2)}
-  .bd-wrap.wide{display:grid;grid-template-columns:minmax(0,1fr) 232px;column-gap:28px;align-items:start}
-  .bd-wrap.wide .bd-ct{grid-column:1/-1;margin-bottom:18px}
-  .bd-wrap.wide .bd-side{grid-column:2;grid-row:2;position:sticky;top:88px}
-  .bd-wrap.wide .bd-main{grid-column:1;grid-row:2;min-width:0}
-  .bd-wrap.wide .bd-new{margin:0;border:1px solid #e4d8bd;border-bottom:0;border-radius:16px 16px 0 0;padding:14px}
-  .bd-wrap.wide .bd-quick{gap:0;margin:0 0 16px;padding:0 8px;background:#fffaf0;border:1px solid #e4d8bd;border-radius:0 0 16px 16px;box-shadow:inset 0 1px 0 #efe5cf}
-  .bd-wrap.wide .bd-quick button{background:none;height:46px}
-  .bd-wrap.wide .bd-quick button:hover,.bd-wrap.wide .bd-chip:not(.on):hover{background:#efe5cf}
-  .bd-wrap.wide .bd-card{margin-bottom:16px;padding:16px}
-  .bd-side h5{display:block;margin:0 0 8px;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#2f4a3e}
-  .bd-side .bd-chips{flex-direction:column;gap:2px;padding:0 0 18px;overflow:visible}
-  .bd-side .bd-chip{width:100%;text-align:left;border-color:transparent;border-radius:10px;height:38px;padding:0 12px}
-  .bd-side .bd-chip.on{border-color:var(--rust)}
-  .bd-side:has(.bd-pin:not(.closed)){position:static !important}
-  .bd-side .bd-pin h4{font-size:16.5px}
+  html:not(.ros-app) .bd-wrap{padding:16px 24px 14px}
+  html:not(.ros-app) .bd-ct{margin-bottom:14px}
+  html:not(.ros-app) .bd-wrap > .bd-chips{display:none}
+  html:not(.ros-app) .bd-fsel{display:block;margin:0 0 8px auto;height:38px;padding:0 34px 0 14px;border-radius:19px;border:1.5px solid #b9a77f;color:#3a2a1e;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;-webkit-appearance:none;appearance:none;background:#fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%233a2a1e' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+  html:not(.ros-app) .bd-fsel.on{border-color:var(--rust);color:#a14a23}
+  html:not(.ros-app) .bd-pin.closed{display:flex;align-items:center;gap:14px;padding:8px 14px}
+  html:not(.ros-app) .bd-pin.closed .k{font-size:0;letter-spacing:0;gap:0}
+  html:not(.ros-app) .bd-pin.closed .k::before{content:'📌';font-size:15px}
+  html:not(.ros-app) .bd-pin.closed h4{font-size:16px;margin:0}
+  html:not(.ros-app) .bd-pin.closed .tog{margin-left:auto}
+  html:not(.ros-app) .bd-new{margin:0;border:1px solid #e4d8bd;border-bottom:0;border-radius:16px 16px 0 0;padding:14px}
+  html:not(.ros-app) .bd-quick{gap:0;margin:0 0 16px;padding:0 8px;background:#fffaf0;border:1px solid #e4d8bd;border-radius:0 0 16px 16px}
+  html:not(.ros-app) .bd-quick button{background:none;height:46px}
+  html:not(.ros-app) .bd-quick button:hover{background:#efe5cf}
+  html:not(.ros-app) .bd-list > .bd-card{margin-bottom:16px;padding:16px}
 }
 html.ros-app .bd-wrap{background:transparent;box-shadow:none;padding:0;margin:0;max-width:none}
 html.ros-app .bd-seg{background:#e4d8bd;max-width:none;margin:12px 0 10px}
@@ -14803,25 +14801,6 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       + '<a href="#/messages" class="' + (which === 'direct' ? 'on' : '') + '">Direct<i' + (n && n !== '0' ? '' : ' hidden') + '>' + esc(n) + '</i></a></nav>';
   }
   window.rosBoardSeg = seg;
-  // Two columns on a computer: posts on the left, filters and the welcome on the right. Narrow puts them back.
-  var WIDE = window.matchMedia ? window.matchMedia('(min-width:900px)') : { matches: false };
-  function bdLay(){
-    var w = document.querySelector('#results .bd-wrap:not(.bd-thread)'); if(!w) return;
-    var on = WIDE.matches && !document.documentElement.classList.contains('ros-app');
-    if(on === w.classList.contains('wide')) return;
-    var q = function(s){ return w.querySelector(s); };
-    var ct = q('.bd-ct'), pin = q('.bd-pin'), nw = q('.bd-new'), quick = q('.bd-quick'), chips = q('.bd-chips'), list = q('.bd-list');
-    w.classList.toggle('wide', on);
-    if(on){
-      var main = document.createElement('div'), side = document.createElement('aside'), h = document.createElement('h5');
-      main.className = 'bd-main'; side.className = 'bd-side'; h.textContent = 'Show posts about';
-      main.append(nw, quick, list); side.append(h, chips, pin); w.append(ct, main, side);
-    } else {
-      w.append(ct, pin, nw, quick, chips, list);
-      w.querySelectorAll('.bd-main,.bd-side').forEach(function(x){ x.remove(); });
-    }
-  }
-  if(WIDE.addEventListener) WIDE.addEventListener('change', bdLay);
   // The Direct count follows the inbox badge live (the inbox loads after the page draws).
   (function(){
     var src = document.getElementById('inboxBadge'); if(!src) return;
@@ -14829,6 +14808,9 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       document.querySelectorAll('.bd-seg i').forEach(function(i){ i.hidden = !on; i.textContent = on ? n : ''; }); }
     new MutationObserver(sync).observe(src, { attributes: true, childList: true, characterData: true, subtree: true });
   })();
+  document.addEventListener('change', function(e){
+    var f = e.target.closest && e.target.closest('[data-bd-fsel]'); if(f){ BD.filter = f.value; renderBoard(false); }
+  });
   function remember(t){ try{ localStorage.setItem('ros_msg_tab', t); }catch(_){} }
   window.rosMsgTab = function(){ try{ return localStorage.getItem('ros_msg_tab') === 'direct' ? 'direct' : 'board'; }catch(_){ return 'board'; } };
 
@@ -14840,12 +14822,12 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     $('#resultCount').textContent = 'Board';
     if(!append){
       wrap.innerHTML = seg('board') + '<div class="bd-wrap"><nav class="bd-ct" aria-label="Which city">'
-        + [['mine', CITIES[currentCity()].name], ['all', 'All cities']].map(function(x){ return '<button type="button" class="' + (BD.scope === x[0] ? 'on' : '') + '" aria-pressed="' + (BD.scope === x[0]) + '" data-bd-scope="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</nav>' + pinCard()
+        + [['mine', CITIES[currentCity()].name], ['all', 'All cities']].map(function(x){ return '<button type="button" class="' + (BD.scope === x[0] ? 'on' : '') + '" aria-pressed="' + (BD.scope === x[0]) + '" data-bd-scope="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('')
+        + '<select class="bd-fsel' + (BD.filter === 'all' ? '' : ' on') + '" data-bd-fsel aria-label="Show posts about">' + FILTERS.map(function(f){ return '<option value="' + f[0] + '"' + (BD.filter === f[0] ? ' selected' : '') + '>' + (f[0] === 'all' ? 'All posts' : f[1]) + '</option>'; }).join('') + '</select></nav>' + pinCard()
         + '<button type="button" class="bd-new" data-bd-new>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '') + 'Write something…<b>Post</b></button>'
         + '<div class="bd-quick"><button type="button" data-bd-quick="photo">📷 Photo</button><button type="button" data-bd-quick="show">🎵 Show</button><button type="button" data-bd-quick="rides">🚗 Ride</button><button type="button" data-bd-quick="tickets">🎟️ Tix</button></div>'
         + '<div class="bd-chips">' + FILTERS.map(function(f){ return '<button type="button" class="bd-chip' + (BD.filter === f[0] ? ' on' : '') + '" data-bd-filter="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>'
         + '<div class="bd-list"><div class="bd-empty">Loading…</div></div></div>';
-      bdLay();
       BD.rows = [];
     }
     var c = sb(), list = wrap.querySelector('.bd-list');
