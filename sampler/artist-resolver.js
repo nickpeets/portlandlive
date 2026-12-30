@@ -124,7 +124,16 @@ function stripVenue(s, venue){
 }
 function stripTails(s){
   var prev;
-  do { prev = s; for (var i = 0; i < TAILS.length; i++) s = s.replace(TAILS[i], ''); s = cleanup(s); } while (s !== prev);
+  do {
+    prev = s;
+    for (var i = 0; i < TAILS.length; i++) {
+      var cut = s.replace(TAILS[i], '');
+      // "Mama Sam & the Jam", "Buffalo Traffic Jam": the Jam is the band, not a jam night (Dec 30 2026, Nick).
+      if (cut !== s && /^\s*jam\b/i.test(s.slice(cut.length)) && /(?:(?:&|\band)\s+the|\btraffic)\s*$/i.test(cut)) continue;
+      s = cut;
+    }
+    s = cleanup(s);
+  } while (s !== prev);
   return s;
 }
 function none(reason){ return {artist:null,isArtist:false,confidence:null,mediaType:null,reason:reason}; }
@@ -484,13 +493,17 @@ function billFrom(rawTitle, venue){
 // actKey(name) -> the identity of an act: case, accents, a leading "The" and
 // a backing-band tail ("& The Starlettes", "and his Orchestra", "& Friends")
 // don't make a different act. slug = actKey with hyphens.
+// Keys from names the resolver once cut short. Old band addresses and follows
+// saved under them still reach the band (Dec 30 2026).
+var OLD_KEYS = {'mama sam the': 'mama sam', 'buffalo traffic': 'buffalo traffic jam'};
 function actKey(name){
   var s = (name||'').toString();
   try { s = s.normalize('NFKD').replace(/[̀-ͯ]/g, ''); } catch (_) {}
   s = s.toLowerCase().replace(/[‘’']/g, '');
   s = s.replace(/\s+(?:&|and)\s+(?:the|her|his|their)\s+.*$/, '').replace(/\s+(?:&|and)\s+friends$/, '');
   s = s.replace(/^the\s+/, '');
-  return s.replace(/[^0-9a-z]+/g, ' ').trim();
+  s = s.replace(/[^0-9a-z]+/g, ' ').trim();
+  return OLD_KEYS.hasOwnProperty(s) ? OLD_KEYS[s] : s;
 }
 function actSlug(name){ return actKey(name).replace(/\s+/g, '-'); }
 
@@ -529,6 +542,9 @@ function learnedTrim(n){
   }
   return n;
 }
+// One band billed several ways ("Mama Sam & Friends", "Mama Sam & The Jam"):
+// the name it goes by (Dec 30 2026, Nick). A moderator edit still wins.
+var FULL_NAMES = {'mama sam': 'Mama Sam & the Jam'};
 function applyEdits(names){
   var out = [], seen = {};
   for (var i = 0; i < (names || []).length; i++) {
@@ -541,6 +557,7 @@ function applyEdits(names){
       n = e.name; k = actKey(n);
     }
     if (gone) continue;
+    if (!EDITS[k] && FULL_NAMES.hasOwnProperty(k)) n = FULL_NAMES[k];
     // A name with " + " splits one billed name into separate bands
     // (Dec 11 2026: "Willy Vlautin & Wonderly" -> "Willy Vlautin + Wonderly").
     var each = /\s\+\s/.test(n) ? n.split(/\s+\+\s+/) : [n];

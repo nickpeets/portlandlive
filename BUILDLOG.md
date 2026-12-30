@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Mama Sam & the Jam keeps its whole name
+
+**2026-12-30** (Nick: "this band is called Mama Sam & the Jam"; the page said "Mama Sam & the"). The name reader cuts "... Jam" as a jam night ("Ron Steen Vocal Jazz Jam"). stripTails now keeps it after "& the" / "and the" and in "Traffic Jam" (Buffalo Traffic Jam read "Buffalo Traffic"). FULL_NAMES shows one name for a band billed several ways, so the "& Friends" and "& The Jam" shows share one page at /band/mama-sam/. OLD_KEYS sends the old cut-short addresses, and follows saved under them, to the right band on the site; _ros_act_key in Supabase does not know them, so a follow saved as "Mama Sam & the" gets no new-show alert until the band is followed again. Four new bill cases. Old vs new reader over all 13,461 listed and past shows: only Mama Sam and Buffalo Traffic Jam changed.
+
 ### On This Day posts get a ticket stub picture of the day's show
 
 **2026-12-30** (Nick on the picture under today's Facebook history post: "terrible image"; he picked the ticket stub). Every daily post linked to /history/, whose preview was the plain og-default.png. New `history/day_page.py <city> <date>` draws a 1200x630 ticket (band, openers, room, date) from the day's entry and writes a page with its own address, history/<date>/ (Seattle: history/seattle/<date>/), because Facebook keeps one picture per address. The page opens the story at #/history/<date>. Portland's newest day is also the picture on /history/ itself. The two daily history tasks run it. Checked on all 46 entries.
