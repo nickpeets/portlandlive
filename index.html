@@ -8851,7 +8851,7 @@ async function mountModPanel(wrap){
           + '</div>'
           + (r.target_type === 'avatar' && r.body
               ? '<p class="mod-item-body"><img class="av av-lg" src="'+esc(r.body)+'" alt="Reported photo"></p>'
-              : '<p class="mod-item-body">' + esc(r.body || '(content no longer exists)') + '</p>')
+              : '<p class="mod-item-body">' + reportBodyHtml(r.target_type, r.body) + '</p>')
           + '<div class="mod-item-acts">'
             + '<button type="button" class="mod-uphold" data-mod-uphold="'+esc(r.report_id)+'">Remove it</button>'
             + '<button type="button" class="mod-dismiss" data-mod-dismiss="'+esc(r.report_id)+'">Put it back</button>'
@@ -9009,7 +9009,7 @@ async function inboxLoad(){
             at: r.created_at,
             who: 'Reported ' + String(r.target_type || '').replace('_', ' '),
             kindLabel: r.reason,
-            snippet: r.target_type === 'avatar' ? '(photo)' : (r.body || '(already deleted)'),
+            snippet: r.target_type === 'avatar' ? '(photo)' : (r.target_type === 'board_post' ? String(r.body || '').replace(/\n\[photos\] \S[^\n]*$/, ' (with photos)') : r.body) || '(already deleted)',
             slug: '',
             otherId: null,
             // A pending report is unread by definition -- it stays lit until
@@ -9786,7 +9786,7 @@ function inboxRenderReport(idx){
     + '<div class="inbox-thread-about">Reason: ' + esc(item.reason || '') + '</div>'
     + (item.targetType === 'avatar' && item.body
         ? '<div class="inbox-report-body"><img class="av av-lg" src="'+esc(item.body)+'" alt="Reported photo"></div>'
-        : '<div class="inbox-report-body">' + esc(item.body || '(content no longer exists)') + '</div>')
+        : '<div class="inbox-report-body">' + reportBodyHtml(item.targetType, item.body) + '</div>')
     + '<div class="inbox-report-acts">'
       + '<button type="button" class="mod-uphold" data-inbox-resolve="upheld">Remove it</button>'
       + '<button type="button" class="mod-dismiss" data-inbox-resolve="dismissed">Put it back</button>'
@@ -10607,6 +10607,12 @@ function phClient(){ return window.__plAuth || null; }
 function phUrl(path){
   const sb = phClient();
   try{ return sb.storage.from('photos').getPublicUrl(path).data.publicUrl; }catch(e){ return ''; }
+}
+// A reported Board post's photo paths follow its text as "[photos] a b" (report_queue); the moderator sees the pictures.
+function reportBodyHtml(type, body){
+  const m = type === 'board_post' ? /^([\s\S]*)\n\[photos\] (\S[^\n]*)$/.exec(body || '') : null;
+  if(!m) return esc(body || '(content no longer exists)');
+  return esc(m[1]) + '<br>' + m[2].split(' ').map(function(p){ return '<img src="' + esc(phUrl(p)) + '" alt="Reported photo" style="max-width:100%;max-height:260px;border-radius:8px;margin:8px 6px 0 0;display:inline-block">'; }).join('');
 }
 function phResize(file){
   return new Promise(function(resolve, reject){
@@ -14557,6 +14563,19 @@ html.ros-app .bd-compose .mac-list{left:14px;right:70px}
 .bd-note{font-size:14px;line-height:1.4;color:#5a4636;margin-top:12px}
 .bd-post{width:100%;height:50px;border-radius:25px;border:0;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:17px;letter-spacing:.8px;text-transform:uppercase;margin-top:14px;cursor:pointer}
 .bd-post:disabled{opacity:.5}
+/* Photos on posts (Dec 30 2026) */
+.bd-photos{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px;border-radius:12px;overflow:hidden}
+.bd-photos button{display:block;border:0;padding:0;background:#e4d8bd;cursor:zoom-in;aspect-ratio:1/1;min-width:0;overflow:hidden}
+.bd-photos img{width:100%;height:100%;object-fit:cover;display:block}
+.bd-photos.n1{grid-template-columns:1fr}
+.bd-photos.n1 button{max-height:480px}
+.bd-photos.n3 button:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.bd-addph{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.bd-addph > button{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #b9a77f;background:#fffaf0;color:#3a2a1e;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer}
+.bd-addph > button:disabled{opacity:.5}
+.bd-thumb{position:relative;width:72px;height:72px}
+.bd-thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.bd-thumb button{position:absolute;right:-6px;top:-6px;width:30px;height:30px;border-radius:50%;border:2px solid #fbf6ea;background:#3a2a1e;color:#fff;font-size:16px;line-height:1;padding:0;cursor:pointer}
 /* The Board by city (Dec 30 2026) */
 .bd-ct{display:flex;gap:22px;margin:0 0 12px;border-bottom:1.5px solid #ddd0b2}
 .bd-ct button{border:0;background:none;min-height:40px;padding:4px 0 8px;margin-bottom:-1.5px;border-bottom:3px solid transparent;font-family:'Alfa Slab One',serif;font-size:19px;color:#7c6a55;cursor:pointer}
@@ -14584,6 +14603,13 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
   // The city lives on the post (supabase/schema-board-cities.sql). A new city in CITIES needs nothing here.
   var FILL_UNDER = 10;
   var BD = { scope: 'mine', filter: 'all', rows: [], more: false, fill: false, seq: 0 };
+  // Photos on posts (Dec 30 2026, Nick): up to 4, in the show photos' bucket under <me>/board/ (schema-board-photos.sql).
+  var MAX_PH = 4, PHS = {};
+  function photosHtml(p){
+    var a = Array.isArray(p.photos) ? p.photos : []; PHS[p.id] = a; if(!a.length) return '';
+    return '<div class="bd-photos n' + a.length + '">' + a.map(function(x, i){ var u = esc(phUrl(x.path));
+      return '<button type="button" data-bd-photo="' + u + '" aria-label="Open photo ' + (i + 1) + '"' + (a.length === 1 ? ' style="aspect-ratio:' + (x.w | 0 || 1) + '/' + (x.h | 0 || 1) + '"' : '') + '><img src="' + u + '" alt="Photo by ' + esc(p.display_name || p.handle || 'someone') + '" loading="lazy"></button>'; }).join('') + '</div>';
+  }
   function cityKey(p){ return CITIES[p.city] ? p.city : 'pdx'; }
   // Another city's shows, fetched only when a post tags one (this page holds only its own city's feed).
   var CS = {}, CSP = {};
@@ -14719,7 +14745,8 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       + '<div class="bd-top">' + avImg(p.author_id, p.display_name) + '<a class="bd-who" href="#/u/' + encodeURIComponent(p.handle || '') + '"><b>' + esc(p.display_name || p.handle || 'Someone') + '</b><span><span class="cy">' + esc(CITIES[ct].name) + '</span> · ' + esc(ago(p.created_at)) + (p.edited_at ? ' · edited' : '') + '</span></a>'
       + '<span class="bd-cat ' + esc(p.category) + '">' + esc(catName(p.category)) + '</span></div>'
       + (tb[0] ? '<div class="bd-title">' + bodyHtml(p.id, tb[0]) + '</div>' : '')
-      + '<p class="bd-text">' + bodyHtml(p.id, long ? body.slice(0, 280).replace(/\s+\S*$/, '') + '…' : body) + (long ? ' <button type="button" class="bd-seemore" data-bd-open>See more</button>' : '') + '</p>'
+      + (!body ? '' : '<p class="bd-text">' + bodyHtml(p.id, long ? body.slice(0, 280).replace(/\s+\S*$/, '') + '…' : body) + (long ? ' <button type="button" class="bd-seemore" data-bd-open>See more</button>' : '') + '</p>')
+      + photosHtml(p)
       + (ct !== currentCity() && p.show_slug ? '<div class="bd-xshow">' + (s ? showChip(s, '', ct) : '') + '</div>' : s ? showChip(s) : '') + (p.show_slug && ct === currentCity() ? mirLine(p.show_slug) : '')
       + foot + '</div>';
   }
@@ -14750,7 +14777,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       wrap.innerHTML = seg('board') + '<div class="bd-wrap"><nav class="bd-ct" aria-label="Which city">'
         + [['mine', CITIES[currentCity()].name], ['all', 'All cities']].map(function(x){ return '<button type="button" class="' + (BD.scope === x[0] ? 'on' : '') + '" aria-pressed="' + (BD.scope === x[0]) + '" data-bd-scope="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</nav>' + pinCard()
         + '<button type="button" class="bd-new" data-bd-new>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '') + 'Write something…<b>Post</b></button>'
-        + '<div class="bd-quick"><button type="button" data-bd-quick="show">🎵 Show</button><button type="button" data-bd-quick="rides">🚗 Ride</button><button type="button" data-bd-quick="tickets">🎟️ Extra tix</button></div>'
+        + '<div class="bd-quick"><button type="button" data-bd-quick="photo">📷 Photo</button><button type="button" data-bd-quick="show">🎵 Show</button><button type="button" data-bd-quick="rides">🚗 Ride</button><button type="button" data-bd-quick="tickets">🎟️ Tix</button></div>'
         + '<div class="bd-chips">' + FILTERS.map(function(f){ return '<button type="button" class="bd-chip' + (BD.filter === f[0] ? ' on' : '') + '" data-bd-filter="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>'
         + '<div class="bd-list"><div class="bd-empty">Loading…</div></div></div>';
       BD.rows = [];
@@ -14836,6 +14863,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
   function errText(err){
     var m = String((err && (err.message || err)) || '');
     if(typeof ugcErrText === 'function' && ugcErrText(err)) return ugcErrText(err);
+    if(/photo_limit/.test(m)) return 'Up to ' + MAX_PH + ' photos in a post.';
     if(/rate_limited/.test(m)) return 'That’s a lot of posting for one day. Try again tomorrow.';
     if(/handle_required/.test(m)) return 'Pick a handle in your account menu first.';
     if(/blocked/.test(m)) return 'You can’t reply to this post.';
@@ -14843,6 +14871,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     return 'Couldn’t send that. Try again.';
   }
 
+  function dropFiles(c, a){ if(a && a.length) try{ Promise.resolve(c.storage.from('photos').remove(a.map(function(x){ return x.path; }))).catch(function(){}); }catch(_){} }
   // ---- New post sheet
   var SH = null;
   function openSheet(preset){
@@ -14852,6 +14881,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       SH.innerHTML = '<div class="bd-sheet" role="dialog" aria-modal="true" aria-label="New post"><div class="grab"></div>'
         + '<h3>Create post <button type="button" data-bd-cancel>Cancel</button></h3>'
         + '<textarea maxlength="2000" placeholder="Write something… (the first line is the title)\n\nA show you’re going to, a ride, a spare ticket, a rec. @handle to tag someone."></textarea>'
+        + '<div class="bd-addph"><button type="button" data-bd-addph>📷 Add photos</button><input type="file" accept="image/*" multiple hidden></div>'
         + '<div class="bd-k">Post to</div><div class="bd-chips bd-cities">' + Object.keys(CITIES).sort(function(a, b){ return (b === currentCity()) - (a === currentCity()); }).map(function(k){ return '<button type="button" class="bd-chip" data-bd-city="' + k + '">' + esc(CITIES[k].name) + '</button>'; }).join('') + '</div>'
         + '<div class="bd-k">Category</div><div class="bd-chips bd-cats">' + CATS.map(function(c){ return '<button type="button" class="bd-chip" data-bd-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>'
         + '<div class="bd-k">Tag a show <span style="text-transform:none;letter-spacing:0;font-family:Bitter,serif;color:#5a4636">(optional)</span></div>'
@@ -14859,9 +14889,45 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
         + '<div class="bd-note">Spare tickets go on the show’s <b>Miracles</b>, free only — the Board can point to them but never sell. Posts follow the <a href="#/terms">Terms</a>: slurs are blocked, and anyone can report or block.</div>'
         + '<div class="bd-msg" role="status"></div><button type="button" class="bd-post" disabled>Post</button></div>';
       document.body.appendChild(SH);
-      var ta = SH.querySelector('textarea'), q = SH.querySelector('input'), pick = SH.querySelector('.bd-pick'), go = SH.querySelector('.bd-post'), msg = SH.querySelector('.bd-msg');
-      function close(){ SH.hidden = true; }
-      function ok(){ go.disabled = !ta.value.trim(); }
+      var ta = SH.querySelector('textarea'), q = SH.querySelector('input[type=search]'), pick = SH.querySelector('.bd-pick'), go = SH.querySelector('.bd-post'), msg = SH.querySelector('.bd-msg');
+      var phb = SH.querySelector('.bd-addph'), add = phb.querySelector('[data-bd-addph]'), fi = phb.querySelector('input'), busy = false;
+      SH._ph = [];
+      function close(){ if(!busy) SH.hidden = true; }
+      function ok(){ go.disabled = busy || !(ta.value.trim() || SH._ph.length); }
+      function dropPhotos(){ SH._ph.forEach(function(x){ URL.revokeObjectURL(x.url); }); SH._ph = []; }
+      function thumbs(){
+        phb.querySelectorAll('.bd-thumb').forEach(function(x){ x.remove(); });
+        SH._ph.forEach(function(x, i){ add.insertAdjacentHTML('beforebegin', '<div class="bd-thumb"><img src="' + x.url + '" alt=""><button type="button" data-bd-unph="' + i + '" aria-label="Remove photo">×</button></div>'); });
+        add.hidden = SH._ph.length >= MAX_PH; ok();
+      }
+      phb.addEventListener('click', function(e){
+        if(busy) return;
+        if(e.target.closest('[data-bd-addph]')){ e.preventDefault(); fi.click(); return; }
+        var u = e.target.closest('[data-bd-unph]'); if(u){ e.preventDefault(); var g = SH._ph.splice(+u.getAttribute('data-bd-unph'), 1)[0]; if(g) URL.revokeObjectURL(g.url); msg.textContent = ''; thumbs(); }
+      });
+      fi.addEventListener('change', async function(){
+        var all = Array.from(fi.files || []), files = all.slice(0, MAX_PH - SH._ph.length), bad = 0, turn = SH._turn; fi.value = '';
+        if(!files.length) return;
+        add.disabled = true; msg.textContent = '';
+        for(var f of files){
+          try{ var o = await phResize(f); if(turn !== SH._turn) return; if(SH._ph.length < MAX_PH) SH._ph.push({ blob: o.blob, w: o.width, h: o.height, url: URL.createObjectURL(o.blob) }); }
+          catch(e){ bad++; console.warn('[board] photo:', e); }
+        }
+        if(turn !== SH._turn) return;
+        add.disabled = false; thumbs();
+        msg.textContent = bad ? (files.length === 1 ? 'That photo didn’t open. Try a different one.' : bad + ' of those photos didn’t open. Try different ones.') : all.length > files.length ? 'Up to ' + MAX_PH + ' photos in a post.' : '';
+      });
+      // Up they go, all or none. Returns what the post stores.
+      async function sendPhotos(c){
+        var out = [];
+        for(var x of SH._ph){
+          var path = state._uid + '/board/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+          var up = await safe(c.storage.from('photos').upload(path, x.blob, { contentType: 'image/jpeg', upsert: false }));
+          if(!up || up.error){ dropFiles(c, out); throw (up && up.error) || new Error('upload failed'); }
+          out.push({ path: path, w: x.w, h: x.h });
+        }
+        return out;
+      }
       ta.addEventListener('input', ok);
       if(typeof mentionAutocomplete === 'function') mentionAutocomplete(ta, ok);
       SH.addEventListener('click', function(e){ if(e.target === SH || e.target.closest('[data-bd-cancel]')) close(); });
@@ -14883,21 +14949,30 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
         q.value = ''; results();
       }, true);
       go.addEventListener('click', async function(){
-        var body = ta.value.trim(); if(!body) return;
+        var body = ta.value.trim(); if(busy || !(body || SH._ph.length)) return;
         var c = sb(); if(!c) return;
-        go.disabled = true; msg.textContent = '';
+        busy = true; go.disabled = add.disabled = true; msg.textContent = '';
+        var photos = [];
+        if(SH._ph.length){
+          go.textContent = 'Sending photos…';
+          try{ photos = await sendPhotos(c); }
+          catch(e){ console.warn('[board] upload:', e); busy = false; add.disabled = false; go.textContent = 'Post'; ok(); msg.textContent = 'Your photos didn’t upload, so nothing was posted. Try again.'; return; }
+        }
         var s = SH._show;
-        var r = await safe(c.rpc('board_post', { p_body: body, p_category: SH._cat || 'chat', p_show_slug: s ? s._slug : null, p_show_date: s ? s.date : null, p_city: SH._city }));
-        go.disabled = false;
-        if(r.error){ msg.textContent = errText(r.error); return; }
-        close(); ta.value = ''; SH._show = null; SH._cat = null;
+        var args = { p_body: body, p_category: SH._cat || 'chat', p_show_slug: s ? s._slug : null, p_show_date: s ? s.date : null, p_city: SH._city };
+        if(photos.length) args.p_photos = photos;
+        var r = await safe(c.rpc('board_post', args));
+        busy = false; add.disabled = false; go.textContent = 'Post'; ok();
+        if(r.error){ dropFiles(c, photos); msg.textContent = errText(r.error); return; }
+        close(); ta.value = ''; dropPhotos(); SH._show = null; SH._cat = null;
         BD.filter = 'all'; if(SH._city !== currentCity()) BD.scope = 'all';
         if(parseRoute().type === 'board') renderBoard(false); else location.hash = '#/board';
       });
-      SH._reset = function(){ SH._city = null; SH._setCity(currentCity()); ta.value = ''; q.value = ''; SH._show = null; SH._cat = null; msg.textContent = ''; pick.innerHTML = ''; go.disabled = true;
+      SH._reset = function(){ SH._turn = (SH._turn || 0) + 1; dropPhotos(); add.disabled = false; thumbs(); SH._city = null; SH._setCity(currentCity()); ta.value = ''; q.value = ''; SH._show = null; SH._cat = null; msg.textContent = ''; pick.innerHTML = ''; go.disabled = true;
         SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.remove('on'); }); };
     }
     SH._reset(); SH.hidden = false;
+    if(preset === 'photo'){ SH.querySelector('.bd-addph input').click(); return; }
     if(preset && preset !== 'show'){ var pb = SH.querySelector('[data-bd-cat="' + preset + '"]'); if(pb) pb.click(); }
     if(preset === 'show'){ var qi = SH.querySelector('input[type=search]'); if(qi) setTimeout(function(){ qi.focus(); }, 60); }
     else { var tx = SH.querySelector('textarea'); if(tx) setTimeout(function(){ tx.focus(); }, 60); }
@@ -14932,6 +15007,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       else if(navigator.share) navigator.share({ title: 'Rain Or Shows Board', text: tl.slice(0, 120), url: url }).catch(function(err){ if(!(err && err.name === 'AbortError')) copy(); });
       else copy();
       return; }
+    var ph = t.closest('[data-bd-photo]'); if(ph){ e.preventDefault(); phLightbox(ph.getAttribute('data-bd-photo')); return; }
     var sp = t.closest('[data-bd-scope]'); if(sp){ BD.scope = sp.getAttribute('data-bd-scope'); renderBoard(false); return; }
     var f = t.closest('[data-bd-filter]'); if(f){ BD.filter = f.getAttribute('data-bd-filter'); renderBoard(false); return; }
     if(t.closest('[data-bd-older]')){ renderBoard(true); return; }
@@ -14978,7 +15054,8 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     if(t.closest('[data-bd-signin]')){ needIn('report or block'); return; }
     if(t.closest('[data-bd-del]')){
       var cd2 = t.closest('.bd-card'); if(!c || !confirm('Delete this post?')) return;
-      await safe(c.rpc('board_delete_own', { p_kind: 'post', p_id: cd2.getAttribute('data-bd-post') }));
+      var gone = cd2.getAttribute('data-bd-post'), dl = await safe(c.rpc('board_delete_own', { p_kind: 'post', p_id: gone }));
+      if(!dl.error) dropFiles(c, PHS[gone]);
       if(r === 'boardpost') location.hash = '#/board'; else renderBoard(false);
       return;
     }
