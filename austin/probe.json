@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T01:00:10+00:00",
+  "at": "2026-12-30T01:08:40+00:00",
   "center": "30.2672,-97.7431",
   "radius": {
     "15": {
@@ -136,81 +136,40 @@
   },
   "aeg_ids": [],
   "captures": {
-    "donns-schedule": {
-      "url": "https://donnsdepot.com/event-schedule/",
-      "bytes": 56588,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "kickbutt-shows": {
-      "url": "https://kickbuttcoffee.com/shows/",
-      "bytes": 30979,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "evangeline-events": {
+    "evangeline-browser": {
       "url": "https://www.evangelinecafe.com/events",
-      "bytes": 67402,
-      "via": "plain",
-      "hints": [],
+      "bytes": 82747,
+      "via": "browser",
+      "hints": [
+        "google.com/calendar"
+      ],
       "aeg_ids": []
     },
-    "pershing-cal": {
+    "hanovers-browser": {
+      "url": "https://hanoversaustin.com/event-directory/",
+      "bytes": 117876,
+      "via": "browser",
+      "hints": [
+        "eventbrite.com",
+        "google.com/calendar"
+      ],
+      "aeg_ids": []
+    },
+    "pershing-browser": {
       "url": "https://thepershing.com/calendar/",
-      "bytes": 100157,
-      "via": "plain",
+      "bytes": 75776,
+      "via": "frames",
       "hints": [
         "prekindle"
       ],
       "aeg_ids": []
     },
-    "hanovers-dir": {
-      "url": "https://hanoversaustin.com/event-directory/",
-      "bytes": 76476,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "longcenter-cal": {
-      "url": "https://thelongcenter.org/calendar/",
-      "bytes": 464959,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "hideout-next": {
-      "url": "https://www.hideouttheatre.com/calendar/?mo=1&yr=2027",
-      "bytes": 279349,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "mayfair-home": {
-      "url": "https://www.mayfairaustin.com/",
-      "bytes": 223825,
-      "via": "plain",
+    "donns-browser": {
+      "url": "https://donnsdepot.com/event-schedule/",
+      "bytes": 388629,
+      "via": "browser",
       "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "monks-home": {
-      "url": "https://www.monksjazz.com/pages/about",
-      "bytes": 123310,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "moontower-music": {
-      "url": "https://www.moontowersaloon.com/austin-menchaca-moontower-saloon-events",
-      "bytes": 267450,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
+        "google.com/calendar"
       ],
       "aeg_ids": []
     }
