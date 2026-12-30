@@ -1,4 +1,10 @@
 Austin: build for 2026-12-29
+  note: next-month button failed (TimeoutError); kept 1 month(s)
+  Banger's (browser): 36 shows
+  The ABGB (SpotHopper): 18 shows
+  Copper Shot Distillery (SpotHopper): 28 shows
+  Infamous Brewing (SpotHopper): 3 shows
+  Hudson's on Mercer (SpotHopper): 2 shows
   Carousel Lounge (Tribe REST): 113 shows
   Guero's Oak Garden (Tribe REST): 1 shows
   note: next-month button failed (TimeoutError); kept 1 month(s)
@@ -12,8 +18,7 @@ Austin: build for 2026-12-29
   note: next-month button failed (TimeoutError); kept 1 month(s)
   The Far Out Lounge (browser): 18 shows
   Meanwhile Brewing: 1 shows
-  WARN: Kick Butt Coffee: ChallengeError: challenge signature 'One moment' from https://kickbuttcoffee.com/ (https://kickbuttcoffee.com/)
-  Kick Butt Coffee: 0 shows
+  Kick Butt Coffee: 5 shows
   The Hideout Theatre: 26 shows
   Batch (Squarespace): 27 shows
   Mayfair (Squarespace): 5 shows
@@ -31,9 +36,7 @@ Austin: build for 2026-12-29
   Cap City Comedy Club (SeatEngine): 245 shows
   The Creek and the Cave (calendar): 172 shows
   Resound Presents (all rooms): 102 shows
-  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=1 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=1)
-  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2)
-  Saxon Pub (Tribe REST): 0 shows
+  Saxon Pub (Tribe REST): 99 shows
   Flamingo Cantina (Tribe REST): 12 shows
   Elephant Room (Bandzoogle): 143 shows
   Sam's Town Point (Bandzoogle): 234 shows
@@ -42,12 +45,11 @@ Austin: build for 2026-12-29
   Parker Jazz Club (Turntable): 5 shows
   Chess Club (events): 5 shows
   Little Longhorn Saloon (Google Calendar): 127 shows
-  KEPT: Kick Butt Coffee -- scraped 0 today; showing 5 from the last good scrape (0 day(s) ago)
-  KEPT: Saxon Pub -- scraped 0 today; showing 99 from the last good scrape (0 day(s) ago)
   KEPT: United Heritage Hall -- scraped 2 (usually ~32); added back 32 (0 day(s) ago)
   note: Ticketmaster says 2027-10-03 but United Heritage Hall lists 2027-10-02 -- 'Roger Waters Presents LEGACY - A Pink Fl'; keeping the venue's date
   Ticketmaster: 1 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
-  Ticketmaster: 346 events -> 86 matched to venue rows, 255 added
+  Ticketmaster: 345 events -> 85 matched to venue rows, 255 added
+  Tidied titles: 2616 rows -> 2507
   Not shows: 7 row(s) dropped
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo! w/ Christopher Seymore & The Slow Hands
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo with Guitar Grady
@@ -56,25 +58,24 @@ Austin: build for 2026-12-29
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo! w/ Lindsay Beaver
       - Cap City Comedy Club: WRITER'S BLOC: A COMICS' HAPPY HOUR WORKSHOP
       - Elephant Room: Labor Day
-  Show kinds: {'other': 25, 'comedy': 2}
-  Ticketmaster: 48 resale-only links replaced with the venue's own page
-  Same-act twins: 10 row(s) merged into the listing already there (one act, one room, one night)
-  Multi-show nights: 127 row(s) carry more than one show time (early + late)
-  dawn time: 'to 8p' @ Sahara Lounge 2027-01-17 8:00 AM -> 8:00 PM
-  WARN: Vivid: FTP fetch failed: TimeoutError: timed out
+  Show kinds: {'other': 27, 'music': 12, 'comedy': 3}
+  Ticketmaster: 47 resale-only links replaced with the venue's own page
+  Same-act twins: 2 row(s) merged into the listing already there (one act, one room, one night)
+  Multi-show nights: 70 row(s) carry more than one show time (early + late)
+  Vivid: 0 catalog nights at our rooms -> 0 resale links
   band edits: 5
-  Act keys: 2206 rows with acts, 0 first seen today (0 upcoming)
+  Act keys: 2300 rows with acts, 124 first seen today (124 upcoming)
   Picks: 8 candidates, 5 with a Deezer match; top buzz: Gary Clark Jr. w/ Support TB (105,410); Gary Clark Jr. (SOLO SET) w/ (105,410); Bob Schneider w/ Nicky Diamo (1,098); Jackie Venson's 5th Annual J (147); Benny Turner Album Release & (59)
   SEO page skipped (name too long): show/2026-12-31-sahara-lounge-le-freak-c-est-chic-2027-nye-boogie-with-austin-bo...
-  Pages: 2360 show pages, 74 venue pages; hubs tonight 27, week 233, weekend 108 (/austin)
-Wrote 2360 Austin shows across 70 venues ({'ticketmaster': 255, 'venue feed': 2105}); 74 rooms in venues.json
+  Pages: 2428 show pages, 79 venue pages; hubs tonight 27, week 248, weekend 121 (/austin)
+Wrote 2428 Austin shows across 75 venues ({'ticketmaster': 254, 'venue feed': 2174}); 79 rooms in venues.json
      234  Sam's Town Point
      172  The Creek and the Cave
      169  Cap City Comedy Club
      168  The Velveeta Room
      142  Elephant Room
      134  San Jac Saloon
-     127  Little Longhorn Saloon
+     122  Little Longhorn Saloon
      113  Carousel Lounge
      105  Continental Club
       99  Saxon Pub
@@ -82,13 +83,15 @@ Wrote 2360 Austin shows across 70 venues ({'ticketmaster': 255, 'venue feed': 21
       58  Antone's Nightclub
       50  C-Boy's Heart & Soul
       48  Continental Club Gallery
-      46  Radio/East
       44  ACL Live at the Moody Theater
       40  Broken Spoke
-      35  Sahara Lounge
-      34  Mohawk
+      38  Radio/East
+      36  Banger's
+      33  Mohawk
       33  United Heritage Hall
+      30  Sahara Lounge
       28  Jester King Brewery
+      28  Copper Shot Distillery
       27  Batch
       25  29th Street Ballroom
       24  Moody Center
@@ -97,6 +100,7 @@ Wrote 2360 Austin shows across 70 venues ({'ticketmaster': 255, 'venue feed': 21
       23  Scoot Inn
       21  3TEN ACL Live
       19  Stubb's
+      18  The ABGB
       18  The Far Out Lounge
       17  Kingdom
       15  Still Austin Whiskey
@@ -105,6 +109,3 @@ Wrote 2360 Austin shows across 70 venues ({'ticketmaster': 255, 'venue feed': 21
       13  Moonline
       12  Flamingo Cantina
       11  Vulcan Gas Company
-      10  Sagebrush
-      10  Cactus Cafe
-       8  Donn's Depot

@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-30T01:31:19+00:00",
+  "at": "2026-12-30T01:51:01+00:00",
   "center": "30.2672,-97.7431",
   "radius": {
     "15": {
-      "events": 333,
+      "events": 332,
       "rooms": 28,
       "towns": {
-        "Austin": 333
+        "Austin": 332
       },
       "top_rooms": {
         "ACL Live at the Moody Theater": 64,
         "Antone's Nightclub": 60,
         "Moody Center": 24,
         "Scoot Inn": 23,
-        "Cap City Comedy Club": 23,
         "3TEN ACL Live": 22,
+        "Cap City Comedy Club": 22,
         "United Heritage Hall": 21,
         "Stubb's": 19,
         "Moody Amphitheater": 15,
@@ -40,10 +40,10 @@
       }
     },
     "25": {
-      "events": 346,
+      "events": 345,
       "rooms": 32,
       "towns": {
-        "Austin": 333,
+        "Austin": 332,
         "Cedar Park": 7,
         "Buda": 5,
         "Round Rock": 1
@@ -53,8 +53,8 @@
         "Antone's Nightclub": 60,
         "Moody Center": 24,
         "Scoot Inn": 23,
-        "Cap City Comedy Club": 23,
         "3TEN ACL Live": 22,
+        "Cap City Comedy Club": 22,
         "United Heritage Hall": 21,
         "Stubb's": 19,
         "Moody Amphitheater": 15,
@@ -84,10 +84,10 @@
       }
     },
     "35": {
-      "events": 352,
+      "events": 351,
       "rooms": 35,
       "towns": {
-        "Austin": 333,
+        "Austin": 332,
         "Cedar Park": 7,
         "Buda": 5,
         "Georgetown": 4,
@@ -100,8 +100,8 @@
         "Antone's Nightclub": 60,
         "Moody Center": 24,
         "Scoot Inn": 23,
-        "Cap City Comedy Club": 23,
         "3TEN ACL Live": 22,
+        "Cap City Comedy Club": 22,
         "United Heritage Hall": 21,
         "Stubb's": 19,
         "Moody Amphitheater": 15,
@@ -135,301 +135,5 @@
     }
   },
   "aeg_ids": [],
-  "captures": {
-    "hudsons-api": {
-      "url": "https://www.spothopperapp.com/api/spots/553187/events",
-      "bytes": 101045,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "bluecorn-api": {
-      "url": "https://www.spothopperapp.com/api/spots/292875/events",
-      "bytes": 84533,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "infamous-api": {
-      "url": "https://www.spothopperapp.com/api/spots/205887/events",
-      "bytes": 209381,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "coppershot-api": {
-      "url": "https://www.spothopperapp.com/api/spots/67187/events",
-      "bytes": 456994,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "abgb-api": {
-      "url": "https://www.spothopperapp.com/api/spots/60189/events",
-      "bytes": 322544,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "meaneyedcat-ev": {
-      "url": "https://www.themeaneyedcat.com/events",
-      "bytes": 15630,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "mercer-cal": {
-      "url": "https://www.mercerdancehall.com/calendar/",
-      "error": "ChallengeError: challenge status 202 from https://www.mercerdancehall.com/calendar/"
-    },
-    "oasis-cal": {
-      "url": "https://oasis-austin.com/calendar/",
-      "bytes": 112281,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "neworldeli-music": {
-      "url": "https://www.neworldeli.com/music?format=json",
-      "bytes": 10983,
-      "via": "plain",
-      "hints": [
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "neworldeli-ev": {
-      "url": "https://www.neworldeli.com/events?format=json",
-      "bytes": 11446,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "vista-weekly": {
-      "url": "https://www.vistabrewingtx.com/weekly-live-music?format=json",
-      "bytes": 22799,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "vista-cal": {
-      "url": "https://www.vistabrewingtx.com/calendars",
-      "bytes": 1803186,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "vista-tix": {
-      "url": "https://www.vistabrewingtx.com/ticketed-events-1?format=json",
-      "bytes": 21776,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "ghostnote-music": {
-      "url": "https://www.ghostnotebrewing.com/live-music-schedule",
-      "bytes": 37696,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "barrow-ev": {
-      "url": "https://www.barrowbrewing.com/events",
-      "bytes": 209918,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "rentsch-b": {
-      "url": "https://www.rentschbrewery.com/",
-      "bytes": 177252,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "flatcreek-cal": {
-      "url": "https://flatcreekestate.com/events-calendar/",
-      "error": "ChallengeError: challenge status 202 from https://flatcreekestate.com/events-calendar/"
-    },
-    "redhorn-ev": {
-      "url": "https://redhornbrew.com/pages/events",
-      "bytes": 363437,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "hopsquad-ev": {
-      "url": "https://www.hopsquad.com/events?format=json",
-      "bytes": 47919,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "hopsquad-cal": {
-      "url": "https://www.hopsquad.com/calendar",
-      "bytes": 432251,
-      "via": "frames",
-      "hints": [
-        "google.com/calendar"
-      ],
-      "aeg_ids": []
-    },
-    "stelmo-ev": {
-      "url": "https://www.stelmobrewing.com/events?format=json",
-      "bytes": 12296,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "pinthouse-ev": {
-      "url": "https://pinthouse.com/events",
-      "bytes": 213583,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "blueowl-ev": {
-      "url": "https://blueowlbrewing.com/events/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://blueowlbrewing.com/events/"
-    },
-    "hopsngrain-ev": {
-      "url": "https://www.hopsandgrain.com/events",
-      "bytes": 48943,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "nomadic-ev": {
-      "url": "https://www.nomadicbeerworks.com/events-new",
-      "bytes": 7573,
-      "via": "frames",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "banger-cal": {
-      "url": "https://www.bangersaustin.com/pages/event-calendar",
-      "bytes": 424812,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "cosmic-ev": {
-      "url": "https://cosmichospitalitygroup.com/events/",
-      "bytes": 85613,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "haute-cal": {
-      "url": "https://www.hautespotvenue.com/calendar?format=json",
-      "error": "TLSHTTPError: HTTP 404 from https://www.hautespotvenue.com/calendar?format=json"
-    },
-    "symphony-ev": {
-      "url": "https://austinsymphony.org/events/",
-      "bytes": 106440,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "butler-cal": {
-      "url": "https://music.utexas.edu/events",
-      "bytes": 142751,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "chamber-ev": {
-      "url": "https://austinchambermusic.org/",
-      "bytes": 112012,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "halfstep-ev": {
-      "url": "https://www.halfstepbar.com/events",
-      "bytes": 30879,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "mozarts-ev": {
-      "url": "https://mozartscoffee.com/pages/events",
-      "bytes": 468004,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "fitzhugh-b": {
-      "url": "https://www.fitzhughbrewing.com/",
-      "bytes": 1151502,
-      "via": "browser",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "celis-b": {
-      "url": "https://www.celisbeers.com/",
-      "bytes": 1670806,
-      "via": "browser",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "bellsprings-ev": {
-      "url": "https://www.bellspringswinery.com/events",
-      "bytes": 139,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "strings-ev": {
-      "url": "https://www.stringsinthewoods.com/events.html",
-      "bytes": 51777,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "lazarus-b": {
-      "url": "https://www.lazarusbrewing.com/events",
-      "error": "ChallengeError: challenge status 403 from https://www.lazarusbrewing.com/events"
-    },
-    "whitestone-b": {
-      "url": "https://www.whitestonebrewery.com/",
-      "bytes": 4763764,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "mesquite-ev": {
-      "url": "https://www.mesquitecreekoutfitters.com/events",
-      "bytes": 65956,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    }
-  }
+  "captures": {}
 }
