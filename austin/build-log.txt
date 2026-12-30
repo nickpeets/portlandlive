@@ -1,4 +1,21 @@
 Austin: build for 2026-12-29
+  Carousel Lounge (Tribe REST): 113 shows
+  Guero's Oak Garden (Tribe REST): 1 shows
+  Cactus Cafe (UT events): 10 shows
+  Vulcan Gas Company: 11 shows
+  Donn's Depot (EventON): 8 shows
+  Still Austin Whiskey: 15 shows
+  Jester King Brewery: 28 shows
+  note: next-month button failed (TimeoutError); kept 1 month(s)
+  The Far Out Lounge (browser): 18 shows
+  Meanwhile Brewing: 1 shows
+  Kick Butt Coffee: 0 shows
+  The Hideout Theatre: 4 shows
+  Batch (Squarespace): 27 shows
+  Mayfair (Squarespace): 5 shows
+  San Jac Saloon (Google Calendars): 135 shows
+  The Velveeta Room (SeatEngine): 224 shows
+  Monks Jazz (Turntable): 6 shows
   Hotel Vegas (DICE venue page): 12 shows
   Sagebrush (SpotHopper): 20 shows
   Broken Spoke (typed list): 40 shows
@@ -7,7 +24,8 @@ Austin: build for 2026-12-29
   C-Boy's Heart & Soul (Timely): 55 shows
   Radio Coffee / Radio/East / Rosewood (Prekindle): 103 shows
   Sahara Lounge (month grid): 35 shows
-  Cap City Comedy Club (SeatEngine): 245 shows
+  WARN: Cap City Comedy Club (SeatEngine): HTTPError: 503 Server Error: Service Unavailable for url: https://www.capcitycomedy.com/events (https://www.capcitycomedy.com/events)
+  Cap City Comedy Club (SeatEngine): 0 shows
   The Creek and the Cave (calendar): 172 shows
   Resound Presents (all rooms): 102 shows
   Saxon Pub (Tribe REST): 99 shows
@@ -18,7 +36,8 @@ Austin: build for 2026-12-29
   Come and Take It Live (RHP): 21 shows
   Parker Jazz Club (Turntable): 6 shows
   Chess Club (events): 5 shows
-  Little Longhorn Saloon (Google Calendar): 128 shows
+  Little Longhorn Saloon (Google Calendar): 127 shows
+  KEPT: Cap City Comedy Club -- scraped 0 today; showing 245 from the last good scrape (0 day(s) ago)
   KEPT: United Heritage Hall -- scraped 2 (usually ~32); added back 32 (0 day(s) ago)
   note: Ticketmaster says 2027-10-03 but United Heritage Hall lists 2027-10-02 -- 'Roger Waters Presents LEGACY - A Pink Fl'; keeping the venue's date
   Ticketmaster: 1 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
@@ -29,25 +48,28 @@ Austin: build for 2026-12-29
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo with The Hens
       - C-Boy's Heart & Soul: Funky Chicken $#!+ Bingo! w/ Blue Tongue
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo! w/ Lindsay Beaver
-      - Cap City Comedy Club: WRITER'S BLOC: A COMICS' HAPPY HOUR WORKSHOP
       - Elephant Room: Labor Day
-  Show kinds: {'other': 21, 'comedy': 2}
+      - Cap City Comedy Club: WRITER'S BLOC: A COMICS' HAPPY HOUR WORKSHOP
+  Show kinds: {'other': 24, 'comedy': 2}
   Ticketmaster: 49 resale-only links replaced with the venue's own page
   Same-act twins: 10 row(s) merged into the listing already there (one act, one room, one night)
-  Multi-show nights: 70 row(s) carry more than one show time (early + late)
+  Multi-show nights: 127 row(s) carry more than one show time (early + late)
   dawn time: 'to 8p' @ Sahara Lounge 2027-01-17 8:00 AM -> 8:00 PM
   Vivid: 0 catalog nights at our rooms -> 0 resale links
   band edits: 5
-  Act keys: 1670 rows with acts, 1 first seen today (1 upcoming)
+  Act keys: 2177 rows with acts, 508 first seen today (508 upcoming)
   Picks: 8 candidates, 5 with a Deezer match; top buzz: Gary Clark Jr. w/ Support TB (105,409); Gary Clark Jr. (SOLO SET) w/ (105,409); Bob Schneider w/ Nicky Diamo (1,098); Jackie Venson's 5th Annual J (147); Benny Turner Album Release & (59)
   SEO page skipped (name too long): show/2026-12-31-sahara-lounge-le-freak-c-est-chic-2027-nye-boogie-with-austin-bo...
-  Pages: 1781 show pages, 58 venue pages; hubs tonight 22, week 165, weekend 71 (/austin)
-Wrote 1781 Austin shows across 52 venues ({'ticketmaster': 256, 'venue feed': 1525}); 58 rooms in venues.json
+  Pages: 2329 show pages, 72 venue pages; hubs tonight 29, week 229, weekend 106 (/austin)
+Wrote 2329 Austin shows across 67 venues ({'ticketmaster': 256, 'venue feed': 2073}); 72 rooms in venues.json
      234  Sam's Town Point
      172  The Creek and the Cave
      169  Cap City Comedy Club
+     168  The Velveeta Room
      142  Elephant Room
-     128  Little Longhorn Saloon
+     134  San Jac Saloon
+     127  Little Longhorn Saloon
+     113  Carousel Lounge
      105  Continental Club
       99  Saxon Pub
       59  Radio Coffee & Beer
@@ -60,26 +82,23 @@ Wrote 1781 Austin shows across 52 venues ({'ticketmaster': 256, 'venue feed': 15
       35  Sahara Lounge
       34  Mohawk
       33  United Heritage Hall
+      28  Jester King Brewery
+      27  Batch
       25  29th Street Ballroom
       24  Moody Center
       23  Come and Take It Live
       23  Scoot Inn
       21  3TEN ACL Live
       19  Stubb's
+      18  The Far Out Lounge
       17  Kingdom
+      15  Still Austin Whiskey
       15  Moody Amphitheater
       13  Hotel Vegas
       13  Moonline
       12  Flamingo Cantina
+      11  Vulcan Gas Company
       10  Sagebrush
-       6  Parker Jazz Club
-       6  Radio Rosewood
-       5  Chess Club
-       5  The Concourse Project
-       5  Buck's Backyard
-       5  Bass Concert Hall
-       5  Michael & Susan Dell Hall
-       5  H-E-B Center at Cedar Park
-       4  04 Center
-       4  Central Machine Works
-       3  Auditorium Shores
+      10  Cactus Cafe
+       8  Donn's Depot
+       6  Monks Jazz Club

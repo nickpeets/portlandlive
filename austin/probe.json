@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T00:49:03+00:00",
+  "at": "2026-12-30T01:00:10+00:00",
   "center": "30.2672,-97.7431",
   "radius": {
     "15": {
@@ -136,380 +136,82 @@
   },
   "aeg_ids": [],
   "captures": {
-    "cheerup-tribe": {
-      "url": "https://cheerupcharlies.com/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 214,
+    "donns-schedule": {
+      "url": "https://donnsdepot.com/event-schedule/",
+      "bytes": 56588,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "gueros-tribe": {
-      "url": "https://gueros.com/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 5194,
+    "kickbutt-shows": {
+      "url": "https://kickbuttcoffee.com/shows/",
+      "bytes": 30979,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "carousel-tribe": {
-      "url": "https://carousellounge.com/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 122203,
+    "evangeline-events": {
+      "url": "https://www.evangelinecafe.com/events",
+      "bytes": 67402,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "oneworld-tribe": {
-      "url": "https://oneworldtheatre.org/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 214,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "cpc-tribe": {
-      "url": "https://cpcaustin.org/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 179035,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "cactus-events": {
-      "url": "https://cactuscafe.org/events",
-      "bytes": 78195,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "coupland-shows": {
-      "url": "https://www.couplanddancehall.com/shows",
-      "bytes": 334443,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "etix.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "mayfair-json": {
-      "url": "https://www.mayfairaustin.com/upcomingevents?format=json",
-      "bytes": 251151,
-      "via": "plain",
-      "hints": [
-        "eventim",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "sanjac-ics": {
-      "url": "https://calendar.google.com/calendar/ical/sanjacsaloon%40gmail.com/public/basic.ics",
-      "bytes": 747407,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "stillaustin-ics": {
-      "url": "https://calendar.google.com/calendar/ical/mfgm3bii42jvfbluljkje8p2b0%40group.calendar.google.com/public/basic.ics",
-      "bytes": 213344,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "beerworks-ics": {
-      "url": "https://calendar.google.com/calendar/ical/austinbeerworks.com_dp5ecib6132j0v2ab39htj1edo%40group.calendar.google.com/public/basic.ics",
-      "bytes": 1072029,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com",
-        "tixr.com"
-      ],
-      "aeg_ids": []
-    },
-    "sanjac-shows": {
-      "url": "https://www.sanjacsaloon.com/shows",
-      "bytes": 261872,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "stillaustin-music": {
-      "url": "https://www.stillaustin.com/live-music",
-      "bytes": 160545,
-      "via": "plain",
-      "hints": [
-        "google.com/calendar"
-      ],
-      "aeg_ids": []
-    },
-    "geraldines-music": {
-      "url": "https://www.geraldinesaustin.com/live-music",
-      "error": "TLSHTTPError: HTTP 404 from https://www.geraldinesaustin.com/live-music"
-    },
-    "moontower-api": {
-      "url": "https://www.spothopperapp.com/api/spots/106045/events",
-      "bytes": 84017,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "velveeta-se": {
-      "url": "https://the-velveeta-room-the-velveeta-room.seatengine.com/events",
-      "bytes": 523385,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "parish-music": {
-      "url": "https://parishaustin.com/pages/view-all-music",
-      "bytes": 423280,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "monks-tix": {
-      "url": "https://tickets.monksjazz.com/",
-      "bytes": 78884,
-      "via": "plain",
-      "hints": [
-        "turntabletickets"
-      ],
-      "aeg_ids": []
-    },
-    "lostwell-events": {
-      "url": "https://www.thelostwell.com/events",
-      "bytes": 0,
-      "via": "frames",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "friendsbar-cal": {
-      "url": "https://www.friendsbar.com/calendar",
-      "bytes": 8226,
-      "via": "frames",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "batch-events": {
-      "url": "https://www.batchatx.com/new-events?format=json",
-      "bytes": 242514,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "housewine-events": {
-      "url": "https://www.housewineaustin.com/events?format=json",
-      "bytes": 187192,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "spokesman-events": {
-      "url": "https://www.spokesmancoffee.com/events-calendar?format=json",
-      "bytes": 165792,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "treatyoak-events": {
-      "url": "https://treatyoakdistilling.com/events-calendar?format=json",
-      "bytes": 131296,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "jesterking-events": {
-      "url": "https://jesterkingbrewery.com/events-calendar",
-      "bytes": 85308,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "farout-events": {
-      "url": "https://www.thefaroutaustin.com/events.html",
-      "bytes": 26718,
-      "via": "browser",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "meanwhile-events": {
-      "url": "https://www.meanwhilebeer.com/events",
-      "bytes": 32698,
+    "pershing-cal": {
+      "url": "https://thepershing.com/calendar/",
+      "bytes": 100157,
       "via": "plain",
       "hints": [
         "prekindle"
       ],
       "aeg_ids": []
     },
-    "hideout-cal": {
-      "url": "https://www.hideouttheatre.com/calendar",
-      "bytes": 175643,
+    "hanovers-dir": {
+      "url": "https://hanoversaustin.com/event-directory/",
+      "bytes": 76476,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "paramount-events": {
-      "url": "https://tickets.austintheatre.org/events",
-      "error": "HeadlessChallengeError: challenge did not clear within 25s (title='')"
-    },
-    "hardtails-events": {
-      "url": "https://hardtailsbarandgrill.com/events/",
-      "bytes": 46784,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "scholz-cal": {
-      "url": "http://www.scholzgarten.com/calendar/",
-      "bytes": 24670,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "highball-events": {
-      "url": "https://thehighball.com/events",
-      "bytes": 276730,
-      "via": "browser",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "kickbutt2": {
-      "url": "https://kickbuttcoffee.com/",
-      "bytes": 28456,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "skylark2": {
-      "url": "https://skylarkaustin.com/",
-      "error": "TLSHTTPError: HTTP 404 from https://skylarkaustin.com/"
-    },
-    "wildgregs2": {
-      "url": "https://wildgregsaustin.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: wildgregsaustin.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
-    },
-    "armadillo2": {
-      "url": "https://armadilloden.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: armadilloden.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more "
-    },
-    "hanovers2": {
-      "url": "https://hanoversaustin.com/",
-      "bytes": 67726,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "greenmesquite": {
-      "url": "https://greenmesquite.com/",
-      "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to greenmesquite.com:443. S"
-    },
-    "nutty": {
-      "url": "https://www.nuttybrown.com/",
-      "error": "TLSHTTPError: HTTP 522 from https://www.nuttybrown.com/"
-    },
-    "evangeline": {
-      "url": "https://www.evangelinecafe.com/",
-      "bytes": 89994,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "neworldeli": {
-      "url": "https://www.neworlddeli.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.neworlddeli.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
-    },
-    "opa": {
-      "url": "https://www.opaaustin.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.opaaustin.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
-    },
-    "petes": {
-      "url": "https://www.petesduelingpianobar.com/",
-      "bytes": 128013,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "statetheatre-gg": {
-      "url": "https://www.gruenehall.com/",
-      "bytes": 175336,
-      "via": "plain",
-      "hints": [
-        "prekindle",
-        "prekindle",
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "devilsbackbone": {
-      "url": "https://www.devilsbackbonetavern.com/",
-      "bytes": 193082,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "prekindle",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "pershing": {
-      "url": "https://www.thepershing.com/",
-      "bytes": 119385,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "rosettes": {
-      "url": "https://www.rosettesoffifth.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.rosettesoffifth.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first fo"
-    },
-    "eastendballroom": {
-      "url": "https://www.eastendballroom.com/",
-      "bytes": 168789,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "inncahoots": {
-      "url": "https://www.inncahoots.com/",
-      "bytes": 147619,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "valhalla": {
-      "url": "https://www.valhallaaustin.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.valhallaaustin.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for"
-    },
-    "longcenter": {
+    "longcenter-cal": {
       "url": "https://thelongcenter.org/calendar/",
       "bytes": 464959,
       "via": "plain",
       "hints": [],
+      "aeg_ids": []
+    },
+    "hideout-next": {
+      "url": "https://www.hideouttheatre.com/calendar/?mo=1&yr=2027",
+      "bytes": 279349,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "mayfair-home": {
+      "url": "https://www.mayfairaustin.com/",
+      "bytes": 223825,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "monks-home": {
+      "url": "https://www.monksjazz.com/pages/about",
+      "bytes": 123310,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "moontower-music": {
+      "url": "https://www.moontowersaloon.com/austin-menchaca-moontower-saloon-events",
+      "bytes": 267450,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
       "aeg_ids": []
     }
   }
