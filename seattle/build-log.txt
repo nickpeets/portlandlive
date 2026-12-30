@@ -1,61 +1,59 @@
-Seattle: build for 2026-12-29
-  The Crocodile (calendar): 85 shows
-  Kremwerk (Squarespace events): 17 shows
-  Little Red Hen (calendar): 2 shows
+Seattle: build for 2026-12-30
+  The Crocodile (calendar): 88 shows
+  Kremwerk (Squarespace events): 20 shows
+  Little Red Hen (calendar): 1 shows
   Town Hall Seattle (Tribe REST): 10 shows
-  Nectar Lounge + Hidden Hall (calendar JSON-LD): 101 shows
+  Nectar Lounge + Hidden Hall (calendar JSON-LD): 106 shows
   El Corazon + The Funhouse (calendar): 77 shows
   Neumos (events): 12 shows
   Central Saloon (JSON-LD): 12 shows
-  The Royal Room (calendar): 45 shows
+  The Royal Room (calendar): 46 shows
   Substation (event feed): 51 shows
-  Dimitriou's Jazz Alley (calendar): 82 shows
+  Dimitriou's Jazz Alley (calendar): 81 shows
   The Triple Door (mainstage calendar): 3 shows
   Skylark Cafe (calendar): 6 shows
-  note: Ticketmaster says 2026-12-29 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2026-12-30 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
-  Ticketmaster: 4 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
-  Ticketmaster: 602 events -> 67 matched to venue rows, 508 added
-  Not shows: 6 row(s) dropped
-      - The Funhouse: KARAOKE
+  Ticketmaster: 3 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
+  Ticketmaster: 602 events -> 66 matched to venue rows, 510 added
+  Not shows: 5 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
       - The Royal Room: The Bushwick Book Club Seattle: Homer’s The Odyssey
-  Show kinds: {'other': 38, 'comedy': 7}
-  Ticketmaster: 68 resale-only links replaced with the venue's own page
+  Show kinds: {'other': 42, 'comedy': 8}
+  Ticketmaster: 70 resale-only links replaced with the venue's own page
   Same-act twins: 1 row(s) merged into the listing already there (one act, one room, one night)
   Multi-show nights: 1 row(s) carry more than one show time (early + late)
   Left out: 32 show(s) at excluded rooms
-  Vivid: 956 catalog nights at our rooms -> 442 resale links
-  Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 92; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 48; Tacoma Little Theatre 34; ShoWare Center 28; Q Nightclub - Seattle 26; Angel of the Winds Arena 24; Bagley Wright Theatre 22; Mount Baker Theatre 21; Tacoma Dome 19; Alaska Airlines Arena 17; Edmonds Center for the Arts 16; Seattle University Redhawk Center 15; Baba Yaga 11; Woodland Park Zoo 9; McMenamins Elks Temple 8; Muckleshoot Events Center 8; Nate Jacksons Super Funny Comedy Club 8; Arctic Club Hotel 7; Airport Tavern 7; Emerald Queen Casino 6; Bainbridge Performing Arts 6; APEX Art and Culture Center 4; The Museum of Flight 4; Benaroya Hall - Nordstrom Recital Hall 4; Wild Buffalo 3; Historic Everett Theatre 3; National Nordic Museum 3
+  Vivid: 993 catalog nights at our rooms -> 447 resale links
+  Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 91; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 48; Tacoma Little Theatre 34; ShoWare Center 28; Q Nightclub - Seattle 26; Angel of the Winds Arena 24; Bagley Wright Theatre 21; Mount Baker Theatre 21; Tacoma Dome 19; Alaska Airlines Arena 17; Edmonds Center for the Arts 16; Seattle University Redhawk Center 15; Arctic Club Hotel 13; Baba Yaga 11; Muckleshoot Events Center 8; Nate Jacksons Super Funny Comedy Club 8; Woodland Park Zoo 8; McMenamins Elks Temple 7; Airport Tavern 7; Emerald Queen Casino 6; Bainbridge Performing Arts 6; APEX Art and Culture Center 5; Seattle Public Library 5; Seattle Repertory Theatre 5; The Museum of Flight 4; The Historic Roxy Theatre 4; Seattle Convention Center 4
   band edits: 5
-  Act keys: 900 rows with acts, 8 first seen today (8 upcoming)
-  Picks: 22 candidates, 15 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,925); Brandi Carlile: Burn The Set (52,925); Brandi Carlile: Burn The Set (52,925); Brandi Carlile: Burn The Set (52,925); High On Fire (18,633)
-  Pages: 971 show pages, 66 venue pages; hubs tonight 6, week 54, weekend 24 (/seattle)
-Wrote 971 Seattle shows across 52 venues ({'venue feed': 495, 'ticketmaster': 476}); 66 rooms in venues.json
-     112  Chop Suey
-      81  Dimitriou's Jazz Alley
-      80  The Neptune Theatre
+  Act keys: 916 rows with acts, 27 first seen today (27 upcoming)
+  Picks: 23 candidates, 16 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,943); Brandi Carlile: Burn The Set (52,943); Brandi Carlile: Burn The Set (52,943); Brandi Carlile: Burn The Set (52,943); High On Fire (18,639)
+  Pages: 984 show pages, 66 venue pages; hubs tonight 7, week 54, weekend 26 (/seattle)
+Wrote 984 Seattle shows across 53 venues ({'venue feed': 506, 'ticketmaster': 478}); 66 rooms in venues.json
+     113  Chop Suey
+      80  Dimitriou's Jazz Alley
+      79  The Neptune Theatre
       60  The Crocodile
-      55  Hidden Hall
+      59  Hidden Hall
       52  Substation
-      46  Nectar Lounge
-      44  The Royal Room
+      47  Nectar Lounge
+      45  The Royal Room
       44  Paramount Theatre
-      42  El Corazon
+      43  El Corazon
       31  The Funhouse
-      25  The Showbox
+      26  The Showbox
       25  Showbox SoDo
       24  Taper Auditorium
       24  The Moore Theatre
+      24  Bottlerocket Social Hall
       22  Climate Pledge Arena
-      22  Bottlerocket Social Hall
-      19  Neumos
-      17  Kremwerk
+      20  Kremwerk
+      20  Neumos
       16  WaMu Theater
       15  Tractor Tavern
       14  Clock-Out Lounge
@@ -70,10 +68,10 @@ Wrote 971 Seattle shows across 52 venues ({'venue feed': 495, 'ticketmaster': 47
        4  Remlinger Farms
        3  Rialto Theater
        3  T-Mobile Park
-       2  Little Red Hen
        2  The Triple Door
        2  Barboza
        2  The Shop
        2  McCaw Hall
        2  Vashon Center for the Arts
        2  Lumen Field
+       1  Little Red Hen
