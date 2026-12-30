@@ -1390,6 +1390,55 @@ def _monqui_event_time(url):
     return (url, "", "")
 
 
+# ---- Start times that live only on each event's own page (Dec 30 2026) -------
+# Mississippi Pizza's calendar prints no times or ages any more (0 of 42 rows
+# had either), and Twilight's month grid never did. Both print them on the
+# event page: JSON-LD startDate, local time (all 47 and a sample of 5 checked).
+EVENT_PAGE_FILL = True      # test_parsers.py turns this off: fixtures never touch the network
+EVENT_PAGE_BUDGET_S = 90    # a slow site leaves the rest blank; it never holds the build
+
+
+def _event_page_facts(html, date):
+    """(time, age) from one event page, or ('', ''). A page about another
+    date (a series page, a moved show) says nothing about this row."""
+    for m in _LD_JSON.finditer(html or ""):
+        tm = re.search(r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})', m.group(1))
+        if not tm:
+            continue
+        if tm.group(1) != date:
+            return "", ""
+        hh, mi = int(tm.group(2)), tm.group(3)
+        t = "" if (hh, mi) == (0, "00") else to_time(f"{hh % 12 or 12}:{mi} {'am' if hh < 12 else 'pm'}")
+        return t, _age_from(BeautifulSoup(html, "html.parser"))
+    return "", ""
+
+
+def _fill_from_event_pages(rows, link_part, today):
+    """Fill a blank time (and age) from each row's own event page. Four at a
+    time; any failure leaves the row as the listing had it. Never raises."""
+    if not EVENT_PAGE_FILL:
+        return
+    import concurrent.futures
+    want = [r for r in rows if not r.get("time") and link_part in (r.get("venueUrl") or "")
+            and r.get("date", "") >= today.isoformat()]
+    stop = time.monotonic() + EVENT_PAGE_BUDGET_S
+
+    def one(r):
+        if time.monotonic() > stop:
+            return "", ""
+        try:
+            return _event_page_facts(fetch(r["venueUrl"]), r["date"])
+        except Exception:
+            return "", ""
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for r, (t, age) in zip(want, ex.map(one, want)):
+            r["time"] = t
+            if age and not r.get("age"):
+                r["age"] = age
+    if want:
+        print(f"  {want[0]['venue']}: {sum(1 for r in want if r['time'])} of {len(want)} start times read from event pages")
+
+
 def parse_monqui(html, today):
     soup = BeautifulSoup(html, "html.parser")
     shows = []
@@ -3126,6 +3175,7 @@ def parse_mississippipizza(html, today):
                       "venueUrl": a.get("href", ""),
                       "imageUrl": img_by_url.get((a.get("href", "") or "").split("?")[0], ""),
                       "age": _age_from(e)})
+    _fill_from_event_pages(shows, "mississippipizza.com/event/", today)
     return shows
 
 
@@ -3505,7 +3555,7 @@ def parse_twilight(html, today):
     # /calendar_list page server-renders month-grid <table>s: a th.heading
     # holds "Month YYYY", each td.daywrap has a .daylabel day number and any
     # events as .event-title (+ a .cal_flyer_wrap/.cal_buy link). No showtime
-    # is exposed in the grid, so time is left blank. Max one event per cell.
+    # is exposed in the grid; it comes from the event page. Max one event per cell.
     soup = BeautifulSoup(html, "html.parser")
     nb, addr = VENUE_INFO["Twilight Cafe & Bar"]
     shows, seen = [], set()
@@ -3548,6 +3598,7 @@ def parse_twilight(html, today):
                 shows.append({"title": title, "venue": "Twilight Cafe & Bar",
                               "neighborhood": nb, "address": addr,
                               "date": date, "time": "", "venueUrl": href, "imageUrl": img})
+    _fill_from_event_pages(shows, "twilightcafeandbar.com/event/", today)
     return shows
 
 

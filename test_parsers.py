@@ -36,6 +36,7 @@ TODAY = datetime.date(2026, 9, 14)
 spec = importlib.util.spec_from_file_location("sv", os.path.join(HERE, "scrape_venues.py"))
 sv = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sv)
+sv.EVENT_PAGE_FILL = False   # fixtures never touch the network
 
 
 # A regression suite must never touch the network, or it is testing the
@@ -2601,6 +2602,37 @@ def dec21_audit_check():
     print("  ok   dec21 audit                   Beach Hut NYE band in, no-music days out; Birch NYE split; Goodfoot upstairs DJs kept")
 
 
+def dec30_event_page_times_check():
+    """Dec 30 2026: Mississippi Pizza's calendar lost its times and ages; Twilight's never had times. Both are read from
+    the event page. Another date's page, a failed fetch and a row that has a time are left alone."""
+    today = datetime.date(2026, 12, 30)
+    page = ('<div class="col-12 eventAgeRestriction px-0"> Ages 21 and up </div>'
+            '<script type="application/ld+json">{"@type":"WebSite"}</script>'
+            '<script type="application/ld+json">{"@type": "Event", "startDate": "2027-01-25T19:00:00-0800"}</script>')
+    row = lambda d, u, t="": {"title": "x", "venue": "Mississippi Pizza", "date": d, "time": t, "venueUrl": u, "age": ""}
+    base = "https://mississippipizza.com/event/"
+    rows = [row("2027-01-25", base + "a/"), row("2027-01-26", base + "a/"), row("2027-01-25", base + "down/"),
+            row("2027-01-25", base + "a/", "5:00 PM"), row("2027-01-25", "https://elsewhere.com/event/a/")]
+    asked, saved = [], (sv.fetch, sv.EVENT_PAGE_FILL)
+
+    def fake(u):
+        asked.append(u)
+        if "down" in u:
+            raise RuntimeError("down")
+        return page
+    try:
+        sv.fetch, sv.EVENT_PAGE_FILL = fake, True
+        sv._fill_from_event_pages(rows, "mississippipizza.com/event/", today)
+    finally:
+        sv.fetch, sv.EVENT_PAGE_FILL = saved
+    got = [(r["time"], r["age"]) for r in rows]
+    if got != [("7:00 PM", "21+"), ("", ""), ("", ""), ("5:00 PM", ""), ("", "")] or len(asked) != 3:
+        print(f"  FAIL dec30 event page times         {got} {asked}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   dec30 event page times         time and age read from the event page; other date, failure, timed row, other site left alone")
+
+
 def dec29_crystal_fill_check():
     # Dec 29 2026 repair: Crystal Ballroom's McMenamins-promoted nights (Mary
     # Wallopers, Trampled by Turtles...) reached neither Monqui nor Ticketmaster.
@@ -2698,3 +2730,4 @@ if __name__ == "__main__":
     lyonsden_stale_upcoming_check()
     dec28_repair_check()
     dec29_crystal_fill_check()
+    dec30_event_page_times_check()

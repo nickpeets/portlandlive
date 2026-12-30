@@ -718,7 +718,6 @@ _TITLE_MAX = 140
 # it means one extra fetch per show -- a runtime decision, not a parser bug.
 # Listed here so the 0%-time check does not keep reporting them as broken.
 _NO_LISTING_TIME = {
-    "Twilight Cafe & Bar",   # twilightcafeandbar.com/calendar_list: title, flyer, link
     "NOVA PDX",              # novapdxevents.com/event-calendar: same shape
     # musicmillennium.com/InStore, captured through the headless tier (a plain
     # fetch returns a challenge page). No time in any format. The only "Show:"
@@ -780,7 +779,7 @@ def check_shape(shows):
     # 2. Venues where NO show has a time. One missing time is normal; a venue
     #    at 0% is either a parser missing data the page carries (Dante's:
     #    the block was the name wrapper, time sat one level up) or a listing
-    #    page that never carries a time at all (Twilight, NOVA PDX: title +
+    #    page that never carries a time at all (NOVA PDX: title +
     #    flyer + link, nothing else -- the time is on each detail page). The
     #    check cannot tell those apart, so it says so rather than blaming the
     #    parser. Sources known to publish no time on the listing are named in
@@ -1386,6 +1385,8 @@ KIND_PINS = [
     ("tolkien birthday", "other"),        # Kennedy School's book party
     ("laser spectacular", "other"),       # lasers to records, no band
     ("karaoke bar world tour", "music"),  # Angus & Julia Stone's tour name
+    ("free! covers only", "other"),       # Mississippi Pizza: an open mic for other people's songs and poems
+    ("song sharing circle", "other"),     # Mississippi Pizza: a sit-in-a-circle song session, no one on the bill
 ]
 _TM_KIND_OTHER = {"film", "sports"}
 

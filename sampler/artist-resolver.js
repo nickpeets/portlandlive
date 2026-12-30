@@ -205,7 +205,7 @@ function sampleFor(title, venue){
 // title's own words. Unlike deriveArtist it does NOT split on "&" or a bare
 // "and" ("Heather Christie & The Starlettes", "Rob & Victor" are one act);
 // it splits on + , w/ with feat. | // and a spaced " / ".
-var ACT_SPLIT = /\s+(?:with|feat[.:]?|featuring:?|ft[.:]?|plus|b2b|followed by|accompanied by|backed by|and\s+(?:special\s+)?guests?)\s+|\s+w\/\s*|\s*(?:\/\/|\+|,|;|•|·|\||\s\*\s)\s*|\s+\/\s+/i;
+var ACT_SPLIT = /\s+(?:with|feat[.:]?|featuring:?|ft[.:]?|plus|b2b|followed by|accompanied by|backed by|and\s+(?:special\s+)?guests?)\s+|\s+w\/\s*|\s*,\s+and\s+(?!(?:the|his|her|their|more|friends?|others|many|special|guests?)\b)|\s*(?:\/\/|\+|,|;|•|·|\||\s\*\s)\s*|\s+\/\s+/i;   // ", and Male Biter": the last act of a list
 // Words that make a name an event, a series or a production, not a band
 // (Dec 11 2026, Nick: "we only want bands"). Whole words, case-insensitive.
 // Dec 14 2026 (eval_kinds.py, both cities): student showcases, film and game
@@ -321,7 +321,8 @@ function ampSplit(p, support){
 var VERIFIED_ACTS = [
   'Vlad Holiday', 'Tuesday String Band', 'Earth to Eve', 'Night Talks', 'Variety Jones', 'Musical Malpractice', 'Pierre & the Night Cats',
   'Bonzai and the Blues in the Night', 'Angus & Julia Stone', 'The Violet Crown Affair', 'DJ Hot Moon Vinyl', 'Cool Style Golf', 'The Brew',
-  'Trabants', 'Six Sundays'
+  'Trabants', 'Six Sundays', "Mr. Vale's Math Class", 'Mr. Vale\u2019s Math Class', 'Carrie Clark and the Lonesome Lovers',
+  'The Saloon Ensemble', 'Kris Deelane and The Hurt'
 ];
 var VERIFIED_RE = new RegExp('(^|[^\\w])(' + VERIFIED_ACTS.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=$|[^\\w])', 'ig');
 // The parts of a title that say something about the night, not who plays.
@@ -330,8 +331,10 @@ function plainBill(t, venue){
   var at = /^(.+?)\s+@\s+(.+)$/.exec(t);
   if (at && venue && actKey(venue).indexOf(actKey(at[2])) === 0 && actKey(at[2])) t = at[1];
   return t
+    .replace(/\s+a\s+celebration\s+of\s.*$/i, '')                                                                 // "... Celebrates Robert Burns A celebration of Scottish music, dance, and poetry!"
+    .replace(/([a-z]{4})\.\s*$/, '$1')                                                                             // "..., and Emma's Revolution."
     .replace(/\s+[-\u2013]\s+karaoke\s+bar\s+world\s+tour$/i, '')                                                   // Angus & Julia Stone's tour name
-    .replace(/\s*[-\u2013(]?\s*\bnight\s+(?:one|two|three|four|[1-9])\b\)?\s*$/i, '')                             // "SAXSQUATCH NIGHT ONE"
+    .replace(/\s*[-\u2013(]?\s*\b(?:night|day)\s+(?:one|two|three|four|[1-9])\b\)?\s*$/i, '')                       // "SAXSQUATCH NIGHT ONE", "WINTERFEST 2027 – DAY 1"
     .replace(/^(?:[\w'\u2019-]+\s+)?(?:organ|piano|well-being|crozier)\s+(?:recital|concert)s?:\s*/i, '')            // "Organ Recital: Susan Powell"
     .replace(/^(?:well-being|crozier)\s+concert:\s*/i, '')
     .replace(/^(?:[\w\s'\u2019]{0,24}\s)?jam\s+hosted\s+by:?\s+/i, '')                                              // "Jazz Jam hosted by: Kris Kimura"
@@ -345,7 +348,12 @@ function plainBill(t, venue){
 function billActs(rawTitle, venue){
   var held = [], t = plainBill(rawTitle, venue).replace(VERIFIED_RE, function(all, pre, name){ held.push(name); return pre + 'Qzverified' + 'abcdefghij'.charAt(held.length - 1) + ' Act'; });
   if (held.length > 10) return billFrom(rawTitle, venue);
-  var acts = billFrom(t, venue).map(function(n){
+  var bill = billFrom(t, venue), one = /Qzverified[a-j] Act/ig;
+  // A verified name is an act even when the rest of the title is the night's name ("Carrie Clark and the Lonesome Lovers
+  // Aquarian Celebration"), and two run together are two acts ("New Year's Eve Bash The Saloon Ensemble Kris Deelane and The Hurt").
+  if (held.length && !bill.length) bill = t.match(one);
+  bill = bill.reduce(function(out, n){ var v = n.match(one) || []; return out.concat(v.length > 1 ? v : [n]); }, []);
+  var acts = bill.map(function(n){
     return n.replace(/Qzverified([a-j]) Act/ig, function(_, c){ return held['abcdefghij'.indexOf(c.toLowerCase())]; });
   });
   return held.length ? applyEdits(acts) : acts;
