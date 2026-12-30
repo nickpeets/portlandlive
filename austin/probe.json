@@ -1,19 +1,19 @@
 {
-  "at": "2026-12-30T01:08:40+00:00",
+  "at": "2026-12-30T01:15:08+00:00",
   "center": "30.2672,-97.7431",
   "radius": {
     "15": {
-      "events": 335,
+      "events": 334,
       "rooms": 28,
       "towns": {
-        "Austin": 335
+        "Austin": 334
       },
       "top_rooms": {
         "ACL Live at the Moody Theater": 65,
         "Antone's Nightclub": 60,
         "Moody Center": 24,
-        "Cap City Comedy Club": 24,
         "Scoot Inn": 23,
+        "Cap City Comedy Club": 23,
         "3TEN ACL Live": 22,
         "United Heritage Hall": 21,
         "Stubb's": 19,
@@ -40,10 +40,10 @@
       }
     },
     "25": {
-      "events": 348,
+      "events": 347,
       "rooms": 32,
       "towns": {
-        "Austin": 335,
+        "Austin": 334,
         "Cedar Park": 7,
         "Buda": 5,
         "Round Rock": 1
@@ -52,8 +52,8 @@
         "ACL Live at the Moody Theater": 65,
         "Antone's Nightclub": 60,
         "Moody Center": 24,
-        "Cap City Comedy Club": 24,
         "Scoot Inn": 23,
+        "Cap City Comedy Club": 23,
         "3TEN ACL Live": 22,
         "United Heritage Hall": 21,
         "Stubb's": 19,
@@ -84,10 +84,10 @@
       }
     },
     "35": {
-      "events": 354,
+      "events": 353,
       "rooms": 35,
       "towns": {
-        "Austin": 335,
+        "Austin": 334,
         "Cedar Park": 7,
         "Buda": 5,
         "Georgetown": 4,
@@ -99,8 +99,8 @@
         "ACL Live at the Moody Theater": 65,
         "Antone's Nightclub": 60,
         "Moody Center": 24,
-        "Cap City Comedy Club": 24,
         "Scoot Inn": 23,
+        "Cap City Comedy Club": 23,
         "3TEN ACL Live": 22,
         "United Heritage Hall": 21,
         "Stubb's": 19,
@@ -136,40 +136,12 @@
   },
   "aeg_ids": [],
   "captures": {
-    "evangeline-browser": {
-      "url": "https://www.evangelinecafe.com/events",
-      "bytes": 82747,
-      "via": "browser",
-      "hints": [
-        "google.com/calendar"
-      ],
-      "aeg_ids": []
-    },
-    "hanovers-browser": {
-      "url": "https://hanoversaustin.com/event-directory/",
-      "bytes": 117876,
-      "via": "browser",
-      "hints": [
-        "eventbrite.com",
-        "google.com/calendar"
-      ],
-      "aeg_ids": []
-    },
-    "pershing-browser": {
-      "url": "https://thepershing.com/calendar/",
-      "bytes": 75776,
-      "via": "frames",
+    "pershing-prekindle": {
+      "url": "https://www.prekindle.com/api/events/organizer/-2852852648763447191",
+      "bytes": 18882,
+      "via": "plain",
       "hints": [
         "prekindle"
-      ],
-      "aeg_ids": []
-    },
-    "donns-browser": {
-      "url": "https://donnsdepot.com/event-schedule/",
-      "bytes": 388629,
-      "via": "browser",
-      "hints": [
-        "google.com/calendar"
       ],
       "aeg_ids": []
     }
