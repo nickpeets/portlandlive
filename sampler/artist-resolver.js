@@ -232,7 +232,7 @@ function isBandName(n){
   return true;
 }
 // A night's name, not an act ("An Evening with ...", "UGLY SWEATER SHOW! with").
-var NOT_BILLED = /^(?:an? (?:[\w-]+ )?(?:evening|night|afternoon)|nye|new year.?s(?: eve)?|.*\b(?:show|party|bash|celebration|dancing|eve|match|benefit|fundraiser|reunion|showcase|night|holidays?)s?|.*\b(?:eve|masquerade|gras|annual|holiday|charity|winter|prom|valentine['\u2019]?s(?: day)?)\s+ball)\s*[!.]*$/i;
+var NOT_BILLED = /^(?:[A-Z]{3,5} \d+(?:st|nd|rd|th) birthday|an? (?:[\w-]+ )?(?:evening|night|afternoon)|nye|new year.?s(?: eve)?|.*\b(?:show|party|bash|celebration|dancing|eve|match|benefit|fundraiser|reunion|showcase|night|holidays?)s?|.*\b(?:eve|masquerade|gras|annual|holiday|charity|winter|prom|valentine['\u2019]?s(?: day)?)\s+ball)\s*[!.]*$/i;
 // ---- Dec 14 2026 (Seattle + Portland eval, eval_kinds.py) -----------------
 // Names with a comma, "&", "+" or "and" in them that are ONE act. Matched
 // case-insensitively and protected before the bill is split.
@@ -315,7 +315,42 @@ function ampSplit(p, support){
   var ok = lw >= 2 && rw >= 2 && Math.max(lw, rw) >= 3;
   return ok ? [l].concat(ampSplit(r, support)) : [p];
 }
+// ---- Dec 29 2026 (daily sorting check, sort_check.py; Nick: "refining and verifying band names") ----
+// Real acts whose name holds a word the rules read as a kind of night ("Holiday", "Night", "Tuesday", "Eve").
+// Each was checked before it was added. Matched as whole names, kept as written on the bill.
+var VERIFIED_ACTS = [
+  'Vlad Holiday', 'Tuesday String Band', 'Earth to Eve', 'Night Talks', 'Variety Jones', 'Musical Malpractice', 'Pierre & the Night Cats',
+  'Bonzai and the Blues in the Night', 'Angus & Julia Stone', 'The Violet Crown Affair', 'DJ Hot Moon Vinyl', 'Cool Style Golf', 'The Brew',
+  'Trabants', 'Six Sundays'
+];
+var VERIFIED_RE = new RegExp('(^|[^\\w])(' + VERIFIED_ACTS.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=$|[^\\w])', 'ig');
+// The parts of a title that say something about the night, not who plays.
+function plainBill(t, venue){
+  t = String(t || '').replace(/^\s*(?:\*+\s*)?sold\s+out!?\s*(?:\*+)?\s*[:\-\u2013]?\s+/i, '').replace(/^\s*free!\s+/i, '');
+  var at = /^(.+?)\s+@\s+(.+)$/.exec(t);
+  if (at && venue && actKey(venue).indexOf(actKey(at[2])) === 0 && actKey(at[2])) t = at[1];
+  return t
+    .replace(/\s+[-\u2013]\s+karaoke\s+bar\s+world\s+tour$/i, '')                                                   // Angus & Julia Stone's tour name
+    .replace(/\s*[-\u2013(]?\s*\bnight\s+(?:one|two|three|four|[1-9])\b\)?\s*$/i, '')                             // "SAXSQUATCH NIGHT ONE"
+    .replace(/^(?:[\w'\u2019-]+\s+)?(?:organ|piano|well-being|crozier)\s+(?:recital|concert)s?:\s*/i, '')            // "Organ Recital: Susan Powell"
+    .replace(/^(?:well-being|crozier)\s+concert:\s*/i, '')
+    .replace(/^(?:[\w\s'\u2019]{0,24}\s)?jam\s+hosted\s+by:?\s+/i, '')                                              // "Jazz Jam hosted by: Kris Kimura"
+    .replace(/^new\s+year['\u2019]?s?\s+eve\s+(?:dance|celebration|show)\s+(?:w\/|with)\s*/i, '')                    // "New Year's Eve Dance w/ Alvin Crow"
+    .replace(/^((?:(?!\b(?:venue|club|records|the)\b)[\w.'\u2019&-]+\s+){1,3}?)(?:\d+(?:st|nd|rd|th)\s+)?(?:birthday|anniversary)\s+(?:show|celebration)\s*!*$/i, '$1')  // "Chance Hayden 40th Birthday Show"
+    .replace(/^((?:[\w.'\u2019-]+\s+){2,3})\w+day\s+residency$/i, '$1')                                               // "Ben Larsen Sunday Residency"
+    .replace(/\s*(?:w\/|\bwith\b|\bw\b|\+|\u2022|,|&|\/)?\s*(?:(?:special\s+)?guests?|support|\d\s+more)?\s*\bTB[AD]\b!?/ig, '')   // "+ TBA", "w/ Support TBA"
+    .replace(/\s*(?:&|\band\b|\+|,)\s+more(?:\s+special\s+guests)?\s*!*\s*$/i, '')                                   // "Paige Plaisance & More"
+    .trim();
+}
 function billActs(rawTitle, venue){
+  var held = [], t = plainBill(rawTitle, venue).replace(VERIFIED_RE, function(all, pre, name){ held.push(name); return pre + 'Qzverified' + 'abcdefghij'.charAt(held.length - 1) + ' Act'; });
+  if (held.length > 10) return billFrom(rawTitle, venue);
+  var acts = billFrom(t, venue).map(function(n){
+    return n.replace(/Qzverified([a-j]) Act/ig, function(_, c){ return held['abcdefghij'.indexOf(c.toLowerCase())]; });
+  });
+  return held.length ? applyEdits(acts) : acts;
+}
+function billFrom(rawTitle, venue){
   // A student showcase has no band to follow (Dec 14 2026).
   if (/\bschool of rock\b/i.test(rawTitle || '')) return [];
   // "Nite Wave's 80s Prom Party": the band throwing the party.
@@ -332,7 +367,7 @@ function billActs(rawTitle, venue){
     .replace(/\s*\|\s*(?:ticket|vip|hotel)[^|]*$/i, '')                  // | Ticket + Hotel Packages
     .replace(/(\S+)\s+(?:(?:\d+(?:st|nd|rd|th)|20[2-3]\d)\s+)?(?:world|north american?|u\.?s\.?a?|european|international|farewell|reunion|headline|arena|anniversary)\s+tour\b/ig,
              function(all, prev){ return /^eat$/i.test(prev) ? all : prev + ' Tour'; })   // "Stray Kids World Tour" (not "Jimmy Eat World")
-    .replace(/(\bpresents?:\s*)the\s+[^:|]{0,40}?\btour\s*[:\u2013]\s*/i, '$1')       // "El Corazon presents: The Sea-Tac Tour: REVEREND HORTON HEAT"
+    .replace(/(\bpresents?:\s*)the\s+[^:|]{0,40}?\btour\s*(?:[:\u2013]|-(?=\s))\s*/i, '$1')       // "El Corazon presents: The Sea-Tac Tour: REVEREND HORTON HEAT"
     .replace(/\btour\s+(?:winter|spring|summer|fall|autumn)\b/ig, 'Tour')                  // "The Movement Tour Winter 2027"
     .replace(/\(\s*(?:w\/|with)\s+([^)]*)\)/ig, ' w/ $1 ')
     .replace(/\s*\([^)]*\)\s+(?=[A-Z0-9])/g, ' + ')   // "A (tribute) B": two acts

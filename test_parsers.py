@@ -2512,6 +2512,27 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def sorting_pins_check():
+    """Dec 29 2026 (Nick: sorting is ongoing "across markets"). Every title a review found sorted wrong is pinned in
+    sorting/pins.json and must stay right, in every city, by the rules alone. A mended title keeps its address."""
+    sys.path.insert(0, HERE)
+    import eval_kinds as ek
+    import sort_check as sc
+    bs = ek.load_bs(HERE)
+    n, probs = sc.pin_failures(bs)
+    for bad, good in (("Oregon Symphony presents Beethoven???s Emperor", "Oregon Symphony presents Beethoven\u2019s Emperor"),
+                      ("V??kingur ??lafsson Plays Debussy", "V\u00edkingur \u00d3lafsson Plays Debussy"),
+                      ("Eduardo Mendon\u00c3\u00a7a & Show Brazil", "Eduardo Mendon\u00e7a & Show Brazil"), ("Where's West?", "Where's West?")):
+        slug = lambda t: bs.make_slug({"title": t, "venue": "X", "date": "2027-01-01"})
+        if bs.clean_title(bad) != good or slug(bad) != slug(good):
+            probs.append(f"mend {bad!r} -> {bs.clean_title(bad)!r}, {slug(bad)} / {slug(good)}")
+    if not n or probs:
+        print("  FAIL sorting pins                  " + ("; ".join(probs) or "sorting/pins.json is empty"))
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   sorting pins                  {n} titles found wrong in review stay right (sorting/pins.json)")
+
+
 def eventbrite_series_check():
     # Dec 21 2026: a repeating Eventbrite event shows only its next date on
     # the organizer page. Occurrences come from the series' own JSON.
@@ -2672,6 +2693,7 @@ if __name__ == "__main__":
     seattle_rooms2_check()
     seattle_rooms3_check()
     show_kinds_check()
+    sorting_pins_check()
     dec25_repair_check()
     lyonsden_stale_upcoming_check()
     dec28_repair_check()

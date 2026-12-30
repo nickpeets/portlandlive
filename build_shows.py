@@ -20,6 +20,24 @@ _TAG_RE = re.compile(r"<[^>]+>")
 _NONALNUM = re.compile(r"[^0-9a-z]+")
 
 
+_LOST_LETTERS = {"V??kingur ??lafsson": "V\u00edkingur \u00d3lafsson"}
+
+
+def _mend_letters(t):
+    """Letters a source broke on the way to us (Dec 29 2026): "Beethoven???s Emperor", "Eduardo Mendon\u00c3\u00a7a". A slug
+    drops every non-ASCII letter, so the mended title keeps the address the broken one had (test_parsers checks)."""
+    t = re.sub(r"(?<=\w)\?\?\?(?=s\b)", "\u2019", t)
+    for bad, good in _LOST_LETTERS.items():
+        t = t.replace(bad, good)
+    if re.search("\u00c3[\u0080-\u00bf]|\u00e2\u20ac", t):
+        for enc in ("latin-1", "cp1252"):
+            try:
+                return t.encode(enc).decode("utf-8")
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                pass
+    return t
+
+
 def clean_title(t):
     # Strip HTML tags and decode entities so raw markup (e.g. a <span> from
     # a source feed) never reaches shows.json. Decode first (entities can
@@ -27,7 +45,7 @@ def clean_title(t):
     t = _html.unescape(t or "")
     t = _TAG_RE.sub("", t)
     t = _html.unescape(t)
-    return re.sub(r"\s+", " ", t).strip()
+    return _mend_letters(re.sub(r"\s+", " ", t).strip())
 
 
 # Age restriction, derived from the title. Sources put it there as a trailing
@@ -1354,11 +1372,20 @@ KNOWN_COMEDIANS = {
     "mohanad elshieky",   # Crocodile (Seattle), Revolution Hall (Portland)
     "luke kidgell",       # Washington Hall (Seattle), Polaris Hall (Portland)
     "edi patterson",      # Crocodile, "EDI PATTERSON: PLAYGIRL"
+    # Dec 29 2026: comedy at a comedy club or by Ticketmaster in one city, music in another.
+    "liza treyger", "sindhu vee", "whitney cummings", "updating", "david cross", "small town murder",
+    "welcome to night vale",
 }
 # (title fragment, kind) -- a fragment of the lowercased title.
 KIND_PINS = [
     ("karaoke from hell", "music"),       # Dante's: karaoke with a live band (Nick, Sep 15 2026)
     ("dancing with the stars", "other"),  # the TV dance tour; Ticketmaster files it under Music
+    ("rent party", "music"),              # a swing band's name
+    ("strictly hardly marty", "music"),   # Marty's monthly band night
+    ("free week:", "music"),              # a January run of free shows: bands
+    ("tolkien birthday", "other"),        # Kennedy School's book party
+    ("laser spectacular", "other"),       # lasers to records, no band
+    ("karaoke bar world tour", "music"),  # Angus & Julia Stone's tour name
 ]
 _TM_KIND_OTHER = {"film", "sports"}
 
@@ -1379,7 +1406,7 @@ def tm_content_type(r):
 
 # The site's comedy words (classifyByKeyword) plus podcast / live taping.
 _COMEDY_SNIFF = re.compile(r"(?i)\bcomedy\b|stand[\s-]?up|standup|\bimprov\b|\bsketch\b|\broast\b|\bfunny\b|\bcomedian|"
-                           r"\bcomics?\b(?!\s*(?:book|con)\b)|\btaping\b|\bjokes?\b|\blaugh|\bpodcast\b|\bwhose\s+(?:line|live)\b|\bpuppet up\b")
+                           r"\bcomics?\b(?!\s*(?:book|con)\b)|\bparody\b|\bimprovised?\b(?!\s+(?:music|session|set|sound))|\btaping\b|\brecords\s+(?:a|his|her|their)\s+(?:\w+\s+)?special\b|\bjokes?\b|\blaugh|\bpodcast\b|\bwhose\s+(?:line|live)\b|\bpuppet up\b")
 # The site's own comedy regex, to know when a Ticketmaster music event's
 # title would be mis-filed by it ("... Laughing ...").
 _APP_COMEDY = re.compile(r"(?i)\bcomedy\b|stand[\s-]?up|standup|\bimprov\b|\bsketch\b|\broast\b|comedy showcase|comedy night|"
@@ -1389,6 +1416,8 @@ _APP_COMEDY = re.compile(r"(?i)\bcomedy\b|stand[\s-]?up|standup|\bimprov\b|\bske
 _MUSIC_CONTEXT = re.compile(r"(?i)\b(music|musical|musician|jazz|orchestra|ensemble|guild|band|concert|songs?|album|symphony|quartet|trio)\b")
 _DRAG = re.compile(r"(?i)\bdrag\b(?!\s*(?:race\s+watch|racing|strip))")
 _DRAG_NOT_SHOW = re.compile(r"(?i)\bdrag\s+(?:brunch|bingo|story\s*time)\b")
+# "SIMS FUNDRAISER ft. Whereabouts, BOO85, The Swift Drag": the word is in a band's name on the bill, not the kind of night.
+_DRAG_IN_BILL = re.compile(r"(?i)^((?!.*\bdrag\b.*\b(?:ft|feat|featuring)\b).*?)\b(?:ft\.?|feat\.?|featuring)\s+[^,]+,.*\bdrag\b(?!\s+(?:queens?|kings?|shows?|performers?|artists?|race))")
 _DRAG_MUSIC = re.compile(r"(?i)\btribute\b|band\b|\bsings?\b|\bconcert\b|\bquartet\b|\btrio\b|\borchestra\b")   # "Drag in the New Year with ... Tradwife Stringband\"
 _FOLLOWED_BY_SET = re.compile(r"(?i)^(.{2,60}?)\s+followed by\s+.*\b(cabaret|burlesque|drag|variety)\b")
 # Themed dance nights: the site's danceOnly words widened by the Dec 14 2026
@@ -1397,9 +1426,11 @@ _DANCE_NIGHT = re.compile(r"""(?ix)
     \bdance\s+(?:party|night)\b | \bclub\s+night\b | \bday\s+club\b | \brave\b(?!\s+(?:on|up)\b) | (?<!\()\bdisco\b(?!\s+(?:biscuits|inferno\s+band))
   | \bsilent\s+disco\b | \bdiscotheque\b | \bdj\s+night\b | \bemo\s+nite?\b | \bemo\s+night\b | \bglee\s+night\b
   | \bthrowbacks?\b | \by2k\b | \brecession\s+pop\b | \bbangers\b | \banthems\b | \bdance\s+the\s+decades\b | \bdecades\s+(?:dance|party|night)\b | \bmusic\s+video\s+party\b
+  | \b(?:20[012]\d|(?:19)?[89]0s?)\s*(?:-|–|to)\s*(?:20[012]\d|0s)\b.*\b(?:pop|edm|hip-?hop|hits)\b | \bvs\.?\s+[\w'’]+\s+night\b | \bhip-?hop\s*(?:&|and)\s*r&b\s+night\b
   | \bplaying\b[^()]*\band\s+more\b | \ba\s+night\s+(?:of|for)\s+the\b | \bx\s+[\w'.-]+(?:\s+[\w'.-]+)?\s+night\b
   | \bparty\s*[!.)]*\s*$ | \bparty\s*[-:(] | \bparty(?=\s+(?:w/|with|feat\.?|featuring|ft\.?)\s) | \b(?:nye|new\s+years?'?\s+eve|christmas|holiday|halloween|launch|kids|dance|club|throwback|retro|pop|emo|hip\s+hop|r&b|y2k|(?:19|20)?\d0'?s)\s+party\b
 """)
+_BIRTHDAY = re.compile(r"(?i)^(?!happy\b|the\b|our\b|\d)[\w.'’&-]+(?:\s+[\w.'’&-]+){1,3}\s+birthday\s+(?:party|bash|show|celebration)\s*$")   # "Jed Rogers Birthday Party": the singer's own show
 _PARTY_OK = re.compile(r"(?i)\b(?:record|album|ep|single|cd|vinyl|tape|cassette|lp|video)\s+release\b|\blistening\s+party\b|\brelease\s+party\b|\bparty\s+(?:band|hits)\b|\bjam\b|\bband\b|\blive\s+music\b|\bconcert\b|\borchestra\b"
                        # the site's genre-tag rule: "HOTWAX disco~glam~metal~punk~hiphop" is music-night branding
                        r"|\b(?:disco|glam|metal|punk|hip-?hop|funk|soul|techno|house|indie|rock|pop|jazz|blues|folk|country|emo|synth|wave|garage)\s*[~/]\s*(?:disco|glam|metal|punk|hip-?hop|funk|soul|techno|house|indie|rock|pop|jazz|blues|folk|country|emo|synth|wave|garage)\b")
@@ -1409,6 +1440,17 @@ _LIVE_ACT = re.compile(r"(?i)(?:(?:\bw/\s*|\bwith\s+|\bfeat(?:uring)?\.?:?\s+|\b
                        r"(?!(?:feat\.?\s+)?(?:dj|djs|mc|special\s+guests?|guests?|friends|more|dancing|drinks|food|prizes|costume)\b)[A-Z0-9\"'“]"
                        r"|:\s+[A-Z0-9][^:]*\s(?:•|·|,)\s*[A-Z0-9])")    # "Electric Disco Night: Kidd Nostalgia • Shaneco • DJ Joshy D": named DJs
 _OWNER_PARTY = re.compile(r"^\s*(?!(?:new\s+year|valentine|mother|father|st\.?\s|saint|halloween|santa)\w*)[A-Z][A-Za-z.&-]*(?:\s+[A-Z][A-Za-z.&-]*){0,3}(?:['’]s|s['’])\s+.*\b[Pp][Aa][Rr][Tt][Yy]\b", re.I)    # "Nite Wave's 80s Prom Party": the band's party
+# Not a concert, whatever the room (Dec 29 2026 review of every city): film nights and festivals, games on the
+# big screen, dance recitals, talk series, poetry nights, vendor markets.
+_NOT_CONCERT = re.compile(r"""(?ix)
+    \bfilm\s+fest(?:ival)?\b | \bfilmmakers?\b.*\b(?:social|meet\s?-?up|mixer)\b
+  | \b(?:nfc|afc|ncaa|nba|nfl|mls|super\s+bowl)\b.*\b(?:game|championship|playoffs?|bowl)\b
+  | \bsuper\s?bowl\s+sunday\b | \bart\s+show\b | \bwedding\s+show\b | \bdinner\s*$ | \b\d-show\s+package\b
+  | \bplay-?a-?thon\b | \bstories\s+by\s+urbanwork\b | \bpoetry\s+(?:and\s+arts|night|slam|reading|open\s+mic)\b
+  | \b(?:academy|school|studio|company)\b.*\bdance\s+(?:concert|recital|showcase)\b | \bdance\s+company\b(?!.*\b(?:band|orchestra|live\s+music)\b)
+  | \bacademy\s+of\s+(?:irish\s+)?dance\b | \bbelly\s?dancers?\b
+  | \bmarket\s+with\s+.*\bvendors\b | \bvendor\s+market\b | ^\W*(?:new\s+year'?’?s?\s+(?:day|eve)|christmas(?:\s+(?:day|eve))?|thanksgiving)\s*[-–—:]\s*closed\W*$
+""")
 _NOT_MUSIC_TALK = re.compile(r"(?i)\bin\s+conversation\b|\bconversation\s+with\b|\bbook\s+(?:launch|signing|reading|faire?)\b|"
                              r"\bsound\s+bath\b|\bdate\s+night\b|\bauthor\s+(?:talk|event|reading)\b|\bpanel\s+discussion\b")
 # Ticketmaster attractions that are the event's name, not an act.
@@ -1461,6 +1503,8 @@ def _kind_of(r, comics):
         return "music"                          # "VACILANDO followed by Sinferno Cabaret"
     if r.get("venue") in COMEDY_ROOMS:
         return "comedy"
+    if _BIRTHDAY.match(t):
+        return "comedy" if _COMEDY_SNIFF.search(t) else "music"
     if _DANCE_NIGHT.search(t) and not _PARTY_OK.search(t) and not _OWNER_PARTY.match(t) and not _LIVE_ACT.search(t):
         # A theme night, Ticketmaster's Music segment or not (Chop Suey's are
         # Music/Dance), unless Ticketmaster names a real act on it.
@@ -1473,14 +1517,14 @@ def _kind_of(r, comics):
     if _head_key(t) in comics:
         return "comedy"
     hit = _COMEDY_SNIFF.search(t)
-    if _DRAG.search(t) and not _DRAG_MUSIC.search(t) and not hit:
+    if _DRAG.search(t) and not _DRAG_IN_BILL.match(t) and not _DRAG_MUSIC.search(t) and not hit:
         return "other"                          # Nick's Nov 30 2026 audit: drag nights aren't music
 
     if hit:
         w = hit.group(0).lower()
         if not (w in ("improv", "podcast", "taping") and _MUSIC_CONTEXT.search(t)):
             return "comedy"
-    if _NOT_MUSIC_TALK.search(t):
+    if _NOT_MUSIC_TALK.search(t) or _NOT_CONCERT.search(t):
         return "other"
     return ""
 
@@ -1539,10 +1583,12 @@ def show_kinds(rows, others=()):
 
 
 def kind_context(root, city):
-    """Rows the comedian list learns from besides the city's own: the other
-    city's feed and Portland's archive (rows carry their contentType).
-    city: 'portland' or 'seattle'. Missing files are skipped."""
-    files = ["archive.json"] + (["seattle/shows.json"] if city == "portland" else ["shows.json"])
+    """Rows the comedian list learns from besides the city's own: every other
+    city's feed and Portland's archive (rows carry their contentType), so a
+    comic seen at a club in one market is comedy in all of them.
+    city: a key of feeds. Missing files are skipped."""
+    feeds = {"portland": "shows.json", "seattle": "seattle/shows.json"}
+    files = ["archive.json"] + [f for c, f in feeds.items() if c != city]
     out = []
     for f in files:
         try:
