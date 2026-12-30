@@ -258,6 +258,31 @@ def write_pages(city, shows, venues, out_dir):
     pages.venue_index(venues, counts)
     t, w, we = pages.hubs(shows)
     print(f"  Pages: {n} show pages, {nv} venue pages; hubs tonight {t}, week {w}, weekend {we} ({base})")
+    write_sitemap(out_dir, base, getattr(city, "LISTED", True))
+
+
+def write_sitemap(out_dir, base, listed):
+    """<city>/sitemap.xml for search engines (named in robots.txt): the city's front page and every page just
+    written. An unlisted city gets none, and an old one is removed."""
+    path = os.path.join(out_dir, "sitemap.xml")
+    if not listed:
+        if os.path.exists(path):
+            os.remove(path)
+        return 0
+    urls = [f"{base}/"]
+    for kind in ("show", "venue"):
+        root = os.path.join(out_dir, kind)
+        if os.path.exists(os.path.join(root, "index.html")):
+            urls.append(f"{base}/{kind}/")
+        for slug in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+            if os.path.exists(os.path.join(root, slug, "index.html")):
+                urls.append(f"{base}/{kind}/{slug}/")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        f.writelines(f"  <url><loc>https://rainorshows.com{u}</loc></url>\n" for u in urls)
+        f.write("</urlset>\n")
+    print(f"  Sitemap: {len(urls)} urls")
+    return len(urls)
 
 
 def build(key):
