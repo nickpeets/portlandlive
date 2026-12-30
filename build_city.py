@@ -312,6 +312,10 @@ def build(key):
         finally:
             bs._sv().VENUE_INFO = saved
         print(f"  Ticketmaster: {len(events)} events -> {m} matched to venue rows, {a} added")
+    if hasattr(city, "tidy"):   # a new city's own title rules, before slugs exist
+        n0 = len(rows)
+        rows = city.tidy(rows)
+        print(f"  Tidied titles: {n0} rows -> {len(rows)}")
     shows = finish(rows, today, city)
     ex = getattr(city, "EXCLUDE_VENUE", None)
     if ex is not None:

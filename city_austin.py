@@ -59,6 +59,11 @@ VENUES = {
     "Meanwhile Brewing": ("Southeast Austin", "3901 Promontory Point Dr, Austin, TX 78744", "https://www.meanwhilebeer.com/"),
     "Kick Butt Coffee": ("Airport Blvd", "5775 Airport Blvd, Austin, TX 78752", "https://kickbuttcoffee.com/"),
     "The Hideout Theatre": ("Downtown", "617 Congress Ave, Austin, TX 78701", "https://www.hideouttheatre.com/"),
+    "Banger's": ("Rainey Street", "79 Rainey St, Austin, TX 78701", "https://www.bangersaustin.com/pages/event-calendar"),
+    "The ABGB": ("South Austin", "1305 W Oltorf St, Austin, TX 78704", "https://theabgb.com/"),
+    "Copper Shot Distillery": ("Bastrop", "809 Main St, Bastrop, TX 78602", "https://coppershotdistillery.com/"),
+    "Infamous Brewing": ("Hudson Bend", "4602 Weletka Dr, Austin, TX 78734", "https://infamousbrewing.com/"),
+    "Hudson's on Mercer": ("Dripping Springs", "381 Mercer St, Dripping Springs, TX 78620", "https://hudsonsonmercer.com/"),
     "Batch": ("East Austin", "3220 Manor Rd, Austin, TX 78723", "https://www.batchatx.com/"),
     "Mayfair": ("Downtown", "501 W 6th St, Austin, TX 78701", "https://www.mayfairaustin.com/"),
     "San Jac Saloon": ("Downtown", "300 E 6th St, Austin, TX 78701", "https://www.sanjacsaloon.com/"),
@@ -764,6 +769,139 @@ def parse_evangeline(text, today):
     return _laugh_rows(items, today)
 
 
+_BANG = _re.compile(r"\|([A-Z][a-z]{2})\|(\d{1,2})\|LIVE MUSIC\|([^|]+)\|(?:\w+day\|)?(\d{1,2}:\d{2} [AP]M)")
+
+
+def parse_bangers(text, today):
+    """Banger's (drawn by an Elfsight widget): the visible cards. The hidden JSON-LD is in UTC, so its evening shows
+    are a day late; the cards are right."""
+    s = _soup(text)
+    for x in s(["script", "style"]):
+        x.extract()
+    return _laugh_rows([("Banger's", _day(f"{m.group(1)} {m.group(2)}", today), _clock(m.group(4)), m.group(3).strip(),
+                         VENUES["Banger's"][2], "", "", "", "") for m in _BANG.finditer("|" + s.get_text("|", strip=True))], today)
+
+
+# Rooms whose own site runs on SpotHopper: a public JSON list, one event per night, mixed in with bar holidays.
+_SPOT_SKIP = _re.compile(r"(?i)\bday$|\beve$|^mardi gras$|^easter$|everyone's birthday|meetup|cal+igraphy|shakespeare|steak (?:&|and) movie|"
+                         r"catering|gift card|open mic|trivia|music bingo|happy hour|\blessons?\b")
+
+
+def _iso(x):
+    import datetime as _dt
+    try:
+        return _dt.date.fromisoformat((x or "")[:10])
+    except ValueError:
+        return None
+
+
+def _spothopper(venue):
+    def parse(text, today):
+        import json as _json
+        try:
+            data = _json.loads(text)
+        except Exception:
+            return []
+        pics = {im.get("id"): (im.get("urls") or {}).get("full") or "" for im in (data.get("linked") or {}).get("images") or []}
+        items = []
+        for e in data.get("events") or []:
+            name = _re.sub(r"(?i)^sunday best with\s+|^steak night with\s+|\s+live$|\s*\(ticketed event\)$", "", _sv()._unhtml(e.get("name")) or "").strip()
+            if not name or e.get("show_on_website") is False or _SPOT_SKIP.search(name) or _NOT_SHOW.search(name):
+                continue
+            img = next((pics[i] for i in (e.get("links") or {}).get("images") or [] if pics.get(i)), "")
+            h, _, m = (e.get("start_time") or "").partition(":")
+            tm = f"{int(h) % 12 or 12}:{m[:2]} {'PM' if int(h) >= 12 else 'AM'}" if h.isdigit() and m else ""
+            items.append((venue, _iso(e.get("event_date")), tm, name, VENUES[venue][2],
+                          "https:" + img if img.startswith("//") else img, "", "", ""))
+        return _laugh_rows(items, today)
+    return parse
+
+
+# ---- Titles, tidied for the whole city before anything is published. Austin has no saved slugs yet, so a title can
+# still be cleaned here; once it is live this list must not change what an existing title becomes (slugs are permanent).
+_PRESENTER = _re.compile(r"(?i)^(?:(?:resound|aeg|special delivery|radio/east|kutx(?: 98\.9)?|krox|billboard|starfire|ajs|ripplefest texas|briscoe|"
+                         r"c3|sagebrush|cap city|live nation)(?:\s*(?:&|and|\+)\s*)?)+\s+presents?\s*:?\s+(?=\S)")
+_AGE_TAIL = _re.compile(r"(?i)\s*(?:[-\u2013]\s*)?\(?\b(?:ages\s+)?(?:(\d{2})\s*(?:\+|and over)(?:\s+event)?|17 (?:and|&) under (?:with|admitted with a) (?:guardian|parent or guardian only))\)?\s*$")
+_TAILS = _re.compile(r"(?i)\s*[-\u2013]\s*(?:buy tickets below!?|austin(?:,\s*(?:tx|texas))?|every \w+day!?)\s*$|\s+at the far out lounge$|\s+all night long!*$|,?\s*(?:&|\+|and)\s+another band$")
+_STAFF = _re.compile(r"(?i)\bsent e?mail\b|\bto close$|^(?:to|til)\s+\d|^\W*(?:band\s+)?(?:pending|tba|tbd|hold|doors|reggae)\W*$|available also|^mardis? gras is|"
+                     r"^grand reopening|^\W*\d{1,2}\s*p?\W*$|\bmusic mixer\b|^rodeo ride|^\W*ladies night\W*$")
+_ACT_FIX = [(_re.compile(p), r) for p, r in (
+    (r"(?i)\s*@\s*(?:\d{1,2}(?::\d{2})?\s*[ap]?m?)?\s*$", ""),            # "Nether Hour @10", "Karla Rose @"
+    (r"(?i)\s+\d{1,2}(?::\d{2})?(?:\s*[ap]m)?\s*-\s*(?:\d{1,2}(?::\d{2})?\s*(?:[ap]m)?|midnite|midnight)\b", ""),   # "Drinkin Lincolns 11pm-1am"
+    (r"(?i)^\s*\d{1,2}\s*-\s*\d{1,2}\s+|^\s*\d{1,2}\s*p\s*$", ""),      # "7-9 Absolution Train"
+    (r"(?i)\s+booking (?:the )?night$|^i am\s+(?=\w+ booking)|\s+pending$|\s*\(mardis? gras\?\)$|\s*\(two sets\)$|\s*\?$", ""),
+    (r"^\s*[-\u2013]\s*", ""),
+    (r"(?i)^(reggae)\?\s+", ""),
+)]
+_CREW = _re.compile(r"\s*\((?:Christopher|Joel|Mack|Dave|Peace|A\. Gomez|\d)\)$")   # Carousel's bartender or a repeat count, not the act
+_ONE_ACT = {"Little Longhorn Saloon", "Carousel Lounge", "Sahara Lounge", "Continental Club", "Continental Club Gallery", "C-Boy's Heart & Soul"}
+_NAME_FIX = {"Carhole": "Carehole", "Pierre & s Nightcats": "Pierre & the Night Cats", "Emory & The Stiches": "Emory & The Stitches",
+             "Jesse Jay Harrris": "Jesse Jay Harris", "Old School Old School": "Old School", "Jimmy Reed Dance Pary with Johnny Nicholas & the Hidden Charms":
+             "Jimmy Reed Dance Party with Johnny Nicholas & the Hidden Charms"}
+
+
+def tidy_title(title, venue=""):
+    """(title, age) as it should be published; ('', '') when the line names no act (a staff note, 'PENDING')."""
+    t = _re.sub(r"\s+", " ", title or "").strip()
+    age, m = "", _AGE_TAIL.search(t)
+    while m and m.start() > 0:
+        age, t = age or (m.group(1) + "+" if m.group(1) in ("18", "21") else ""), t[:m.start()].strip()
+        m = _AGE_TAIL.search(t)
+    t = _TAILS.sub("", _TAILS.sub("", _re.sub(r"(?i)^the stage at sxsw\s*-\s*", "", _PRESENTER.sub("", t))))
+    if venue in _ONE_ACT:
+        acts = []
+        for a in _re.split(r",\s+(?![^(]*\))", t):
+            if _STAFF.search(a):
+                continue
+            for rx, new in _ACT_FIX:
+                a = rx.sub(new, a).strip()
+            a = _CREW.sub("", a).strip()
+            if a and not _STAFF.search(a) and not _re.fullmatch(r"(?i)[\W\d]*|early|late", a) and a.lower() not in [x.lower() for x in acts]:
+                acts.append(_NAME_FIX.get(a, a))
+        t = ", ".join(acts)
+    return (_NAME_FIX.get(t, t) if t and not _STAFF.search(t) else ""), age
+
+
+def _norm(t):
+    return _re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
+
+
+def tidy(rows):
+    """Clean every title, drop lines that name no act, and join one show listed twice by two sources: same room, same
+    night, one title beginning with (or naming) the other's headliner, start times within two hours."""
+    out, nights = [], {}
+    for r in rows:
+        t, age = tidy_title(r.get("title"), r.get("venue"))
+        if not t:
+            continue
+        r["title"] = t
+        if age and not (r.get("age") or "").strip():
+            r["age"] = age
+        nights.setdefault((r.get("venue"), r.get("date")), []).append(r)
+    head = lambda r: _norm(_re.split(r"(?i)\s*(?:\(|:|\bw/|\bwith\b|\bfeat|\s[-\u2013]\s|,)", r["title"])[0])
+    for (venue, _d), rs in nights.items():
+        kept = []
+        for r in sorted(rs, key=lambda x: -len(x["title"])):
+            h = head(r)
+            twin = next((k for k in kept if len(h) >= 5 and _near(k.get("time"), r.get("time")) and (h == head(k) or _norm(k["title"]).startswith(h + " ") or (venue == "Radio/East" and h == _norm(r["title"]) and f" {h} " in f" {_norm(k['title'])} "))), None)
+            if twin is None:
+                kept.append(r)
+                continue
+            for f in ("time", "imageUrl", "ticketUrl", "age", "price", "contentType", "actsV", "about"):
+                if r.get(f) and not twin.get(f):
+                    twin[f] = r[f]
+        out += kept
+    return out
+
+
+def _near(a, b):
+    def mins(t):
+        m = _re.match(r"(\d{1,2}):(\d{2})\s*([AP])M", t or "")
+        return None if not m else (int(m.group(1)) % 12 + (12 if m.group(3) == "P" else 0)) * 60 + int(m.group(2))
+    x, y = mins(a), mins(b)
+    return x is None or y is None or abs(x - y) <= 120
+
+
 def _sqs(venue, url):
     """A Squarespace events collection (?format=json)."""
     def read(t, d):
@@ -781,6 +919,12 @@ def _gcal(venue, url):
 
 
 SOURCES = [
+    {"name": "Banger's (browser)", "parser": parse_bangers, "browser": True, "urls": ["https://www.bangersaustin.com/pages/event-calendar"]},
+    {"name": "The ABGB (SpotHopper)", "parser": _spothopper("The ABGB"), "urls": ["https://www.spothopperapp.com/api/spots/60189/events"]},
+    {"name": "Copper Shot Distillery (SpotHopper)", "parser": _spothopper("Copper Shot Distillery"),
+     "urls": ["https://www.spothopperapp.com/api/spots/67187/events"]},
+    {"name": "Infamous Brewing (SpotHopper)", "parser": _spothopper("Infamous Brewing"), "urls": ["https://www.spothopperapp.com/api/spots/205887/events"]},
+    {"name": "Hudson's on Mercer (SpotHopper)", "parser": _spothopper("Hudson's on Mercer"), "urls": ["https://www.spothopperapp.com/api/spots/553187/events"]},
     {"name": "Carousel Lounge (Tribe REST)", "parser": _tribe("Carousel Lounge", "https://carousellounge.com/"),
      "urls": ["https://carousellounge.com/wp-json/tribe/events/v1/events?per_page=50&page=%d" % n for n in (1, 2, 3)]},
     {"name": "Guero's Oak Garden (Tribe REST)", "parser": _tribe("Guero's Oak Garden", "https://gueros.com/"),
@@ -867,44 +1011,4 @@ _HOME = [
 # Every reader is written, so nothing to capture; add ("name", "url"[, "browser"]) here to look at a new site.
 # Round 6 (Nick, Dec 29 2026: "Is 52 venues really all there is?"): the rooms the first list left out.
 CAPTURE = [
-    ("hudsons-api", "https://www.spothopperapp.com/api/spots/553187/events"),
-    ("bluecorn-api", "https://www.spothopperapp.com/api/spots/292875/events"),
-    ("infamous-api", "https://www.spothopperapp.com/api/spots/205887/events"),
-    ("coppershot-api", "https://www.spothopperapp.com/api/spots/67187/events"),
-    ("abgb-api", "https://www.spothopperapp.com/api/spots/60189/events"),
-    ("meaneyedcat-ev", "https://www.themeaneyedcat.com/events"),
-    ("mercer-cal", "https://www.mercerdancehall.com/calendar/"),
-    ("oasis-cal", "https://oasis-austin.com/calendar/"),
-    ("neworldeli-music", "https://www.neworldeli.com/music?format=json"),
-    ("neworldeli-ev", "https://www.neworldeli.com/events?format=json"),
-    ("vista-weekly", "https://www.vistabrewingtx.com/weekly-live-music?format=json"),
-    ("vista-cal", "https://www.vistabrewingtx.com/calendars"),
-    ("vista-tix", "https://www.vistabrewingtx.com/ticketed-events-1?format=json"),
-    ("ghostnote-music", "https://www.ghostnotebrewing.com/live-music-schedule"),
-    ("barrow-ev", "https://www.barrowbrewing.com/events", "browser"),
-    ("rentsch-b", "https://www.rentschbrewery.com/", "browser"),
-    ("flatcreek-cal", "https://flatcreekestate.com/events-calendar/"),
-    ("redhorn-ev", "https://redhornbrew.com/pages/events", "browser"),
-    ("hopsquad-ev", "https://www.hopsquad.com/events?format=json"),
-    ("hopsquad-cal", "https://www.hopsquad.com/calendar", "frames"),
-    ("stelmo-ev", "https://www.stelmobrewing.com/events?format=json"),
-    ("pinthouse-ev", "https://pinthouse.com/events"),
-    ("blueowl-ev", "https://blueowlbrewing.com/events/"),
-    ("hopsngrain-ev", "https://www.hopsandgrain.com/events"),
-    ("nomadic-ev", "https://www.nomadicbeerworks.com/events-new", "frames"),
-    ("banger-cal", "https://www.bangersaustin.com/pages/event-calendar", "browser"),
-    ("cosmic-ev", "https://cosmichospitalitygroup.com/events/", "browser"),
-    ("haute-cal", "https://www.hautespotvenue.com/calendar?format=json"),
-    ("symphony-ev", "https://austinsymphony.org/events/"),
-    ("butler-cal", "https://music.utexas.edu/events"),
-    ("chamber-ev", "https://austinchambermusic.org/"),
-    ("halfstep-ev", "https://www.halfstepbar.com/events"),
-    ("mozarts-ev", "https://mozartscoffee.com/pages/events", "browser"),
-    ("fitzhugh-b", "https://www.fitzhughbrewing.com/", "browser"),
-    ("celis-b", "https://www.celisbeers.com/", "browser"),
-    ("bellsprings-ev", "https://www.bellspringswinery.com/events", "browser"),
-    ("strings-ev", "https://www.stringsinthewoods.com/events.html"),
-    ("lazarus-b", "https://www.lazarusbrewing.com/events"),
-    ("whitestone-b", "https://www.whitestonebrewery.com/", "browser"),
-    ("mesquite-ev", "https://www.mesquitecreekoutfitters.com/events"),
 ]
