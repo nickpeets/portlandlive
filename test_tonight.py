@@ -124,7 +124,7 @@ for c in ("seattle", "austin"):
     with t._as_city(dict(rooms=[], color=m.TONIGHT_COLORS[0], back=m.TONIGHT_COLORS[1], base="/" + c, scene=(c, m.LABEL, m.TONIGHT_ACCENT))):
         for k, act in (("photo", "Band"), ("", "A Very Long Name That Runs On And On w/ Someone Else & Another Band Entirely")):
             f = os.path.join(d, c + k + ".jpg")
-            t.make_card({"venue": "A Room With A Rather Long Name Indeed", "date": "2027-01-05", "time": "7:30 PM", "imageUrl": k}, act, f, fetch=lambda u: buf.getvalue())
+            t.city_card({"venue": "A Room With A Rather Long Name Indeed", "date": "2027-01-05", "time": "7:30 PM", "imageUrl": k}, act, f, fetch=lambda u: buf.getvalue())
             assert Image.open(f).size == (1080, 1350); ok += 1
 assert t.SCENE is None; ok += 1
 shutil.rmtree(d)
