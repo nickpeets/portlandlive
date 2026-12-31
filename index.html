@@ -52,7 +52,7 @@
   if(h.classList.contains('ros-app')) return;
   var m = /^\/(seattle|austin)(\/|$)/.exec(location.pathname), city = m ? m[1].slice(0, 3) : 'pdx';
   h.setAttribute('data-px', city);
-  window.rosLook = function(set){
+  window.rosLook = function(set, box){
     if(set) try{ localStorage.setItem('ros:look', set); }catch(_){}
     var rows = false, me = /#\/u\//.test(location.hash);
     try{ rows = localStorage.getItem('ros:look') === 'rows'; }catch(_){}
@@ -60,7 +60,7 @@
     h.classList.toggle('px', mq.matches ? !rows : me);
     var t = document.querySelector('meta[name="theme-color"]');
     if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#0b2447', aus: '#241837' }[city] : '#3f6555';
-    var b = document.querySelectorAll('.look-sw button');
+    var b = (box || document).querySelectorAll('.look-sw button,button[data-look]');
     for(var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String((b[i].getAttribute('data-look') === 'rows') === rows));
   };
   rosLook();
@@ -1553,7 +1553,7 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
   .px .list:not(.plain){gap:38px}
   .px .list:not(.plain) .scard{display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:36px}
   .px .list:not(.plain) .scard::before{left:123px}
-  .px .list:not(.plain) .s-media{grid-column:1;grid-row:1/-1;align-self:center}
+  .px .list:not(.plain) .s-media{grid-column:1;grid-row:1/-1;align-self:start}
   .px .list:not(.plain) .s-body{grid-column:2;grid-row:2;align-items:flex-start;text-align:left;padding:0}
   .px .list:not(.plain) .s-sub{justify-content:flex-start}
   .px .list:not(.plain) .s-foot{grid-column:2;grid-row:3;justify-content:flex-start}
@@ -5260,7 +5260,7 @@ function lookSwitch(){
   const d = document.createElement('div');
   d.className = 'look-sw'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'How shows are listed');
   d.innerHTML = '<button type="button" data-look="photos">Photos</button><button type="button" data-look="rows">Short list</button>';
-  if(window.rosLook) setTimeout(rosLook, 0);
+  if(window.rosLook) rosLook(null, d);   // it isn't on the page yet
   return d;
 }
 function listOf(items, showDate){
