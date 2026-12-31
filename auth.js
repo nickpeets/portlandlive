@@ -409,6 +409,9 @@
       '<button type="button" class="quick-menu-pill ticker-head" data-tk-toggle aria-expanded="false">Ticker <span class="ticker-caret">&#9656;</span></button>' +
       '<div class="handle-edit ticker-edit" hidden>' +
         '<input id="tkText" type="text" maxlength="200" placeholder="A line for the bar\u2026" data-tk-text>' +
+        // One city or all of them (Dec 31 2026, Nick: the bar must be city specific). Saved as "[Seattle] the line".
+        '<select data-tk-city aria-label="Which city sees this line"><option value="">Every city</option>' +
+          (typeof CITIES === "undefined" ? [] : Object.keys(CITIES)).map(function (c) { return '<option value="' + CITIES[c].name + '">' + CITIES[c].name + ' only</option>'; }).join("") + '</select>' +
         '<label class="av-edit-note" style="padding:6px 0 0" for="tkUntil">Runs until</label>' +
         '<div class="ticker-edit-row">' +
         '<input id="tkUntil" type="date" value="' + dflt + '" min="' + today + '" data-tk-until>' +
@@ -455,7 +458,9 @@
       const ed = e.target.closest("[data-tk-edit]");
       if (ed) {
         editingId = ed.getAttribute("data-tk-edit");
-        slot.querySelector("[data-tk-text]").value = ed.getAttribute("data-tk-edit-text") || "";
+        const was = (ed.getAttribute("data-tk-edit-text") || "").match(/^(?:\[([^\]]+)\]\s*)?([\s\S]*)$/);
+        const ci = slot.querySelector("[data-tk-city]"); ci.value = was[1] || ""; if (ci.selectedIndex < 0) ci.value = "";
+        slot.querySelector("[data-tk-text]").value = ci.value === (was[1] || "") ? was[2] : was[0];
         const u = ed.getAttribute("data-tk-edit-until") || "";
         const ui = slot.querySelector("[data-tk-until]"); if (u) { if (u < ui.min) ui.min = u; ui.value = u; }
         const b = slot.querySelector("[data-tk-add]"); b.textContent = "Save";
@@ -470,7 +475,8 @@
       if (e.target.closest("[data-tk-cancel]")) { stopEditing(); slot.querySelector("[data-tk-text]").value = ""; msg.textContent = ""; return; }
       const add = e.target.closest("[data-tk-add]");
       if (add) {
-        const text = slot.querySelector("[data-tk-text]").value.trim(), until = slot.querySelector("[data-tk-until]").value;
+        const typed = slot.querySelector("[data-tk-text]").value.trim(), only = slot.querySelector("[data-tk-city]").value;
+        const text = typed && only ? "[" + only + "] " + typed : typed, until = slot.querySelector("[data-tk-until]").value;
         if (!text) { msg.textContent = "Type the line first."; return; }
         if (!until) { msg.textContent = "Pick the last day it runs."; return; }
         const wasEditing = editingId;

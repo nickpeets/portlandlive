@@ -563,6 +563,10 @@ def build(key):
     with open(path, "w") as f:
         json.dump({"generated": gen, "city": city.LABEL, "source": "Ticketmaster + venue feeds",
                    "counts": dict(by_src), "health": health, "shows": pub}, f, indent=2, ensure_ascii=False)
+    try:   # the bar at the top of the site: this city's own news
+        bs.update_news(pub, venues, today, path=os.path.join(out_dir, "news.json"), city=city.LABEL)
+    except Exception as e:
+        print(f"  News skipped ({type(e).__name__}: {e})")
     with open(state_path, "w") as f:
         json.dump(state, f, indent=1, ensure_ascii=False, default=str)
     with open(os.path.join(out_dir, "venues.json"), "w") as f:
