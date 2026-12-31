@@ -255,9 +255,61 @@ def apply_fill_only(shows, fill):
     return added
 
 
+_TWIN_STOP = {"with", "from", "night", "show", "live", "music", "band", "tribute", "presents", "present", "special", "guest", "party", "dance"}
+
+
+def _twin_words(title):
+    return {w for w in re.sub(r"['\u2019]", "", (title or "").lower()).replace("/", " ").split()
+            for w in [re.sub(r"[^a-z0-9]", "", w)] if len(w) >= 4 and w not in _TWIN_STOP}
+
+
+def fold_double_entries(shows):
+    """Two single-room calendars that enter one show twice (Dec 31 2026 sorting check). Returns the rows to keep.
+
+    Starday Tavern: the calendar carries a standing entry and a second one with the bill ("2nd Base" and "2ND BASE /
+    THE BLAZING SUNS", both 8 PM). Same start time and a shared name is one show; the fuller title stays. A "Special
+    Guest" placeholder gives way to whatever else is in its slot.
+    WOW Hall: TicketWeb words the title and the time its own way. The hall's own row stays and takes the ticket link.
+    The row that stays keeps its own title, so its address doesn't move."""
+    gone = set()
+    slots = {}
+    for i, r in enumerate(shows):
+        if r.get("venue") in ("Starday Tavern", "WOW Hall"):
+            slots.setdefault((r["venue"], r.get("date")), []).append(i)
+    squeeze = lambda i: len(re.sub(r"[^a-z0-9]", "", (shows[i].get("title") or "").lower()))
+    ticketweb = lambda i: "ticketweb.com" in (shows[i].get("venueUrl") or "")
+    guest = lambda i: bool(re.match(r"(?i)special guest\b", shows[i].get("title") or ""))
+    for (venue, _d), idx in slots.items():
+        for a in idx:
+            for b in idx:
+                if a >= b or a in gone or b in gone:
+                    continue
+                A, B = shows[a], shows[b]
+                shared = _twin_words(A.get("title")) & _twin_words(B.get("title"))
+                if venue == "Starday Tavern":
+                    if not (A.get("time") and A.get("time") == B.get("time") and (shared or guest(a) != guest(b))):
+                        continue
+                    rank = lambda i: (not guest(i), squeeze(i), -len((shows[i].get("title") or "").split()))
+                    keep, drop = (a, b) if rank(a) >= rank(b) else (b, a)
+                else:
+                    if not shared or ticketweb(a) == ticketweb(b):
+                        continue
+                    keep, drop = (b, a) if ticketweb(a) else (a, b)
+                for f in ("time", "imageUrl", "ticketUrl", "age", "price", "about"):
+                    if not (shows[keep].get(f) or "").strip() and (shows[drop].get(f) or "").strip():
+                        shows[keep][f] = shows[drop][f]
+                if shows[drop].get("soldOut"):
+                    shows[keep]["soldOut"] = True
+                gone.add(drop)
+    if gone:
+        print(f"  Double entries: {len(gone)} row(s) folded into the same show's other listing")
+    return [r for i, r in enumerate(shows) if i not in gone]
+
+
 def dedupe_shows(shows):
     """One row per (title, venue, date); extra show times go in `times`.
     Returns (deduped, time_collisions)."""
+    shows = fold_double_entries(shows)
     # dedupe on (normalized title, normalized venue, date)
     seen, deduped = {}, []
     time_collisions = []
@@ -938,6 +990,7 @@ def _venue_key(v):
 # its real name every time it comes back.
 TITLE_RENAMES = {
     ("Starday Tavern", "James T & Friends"): "James T's Treasure Chest",   # monthly, 3rd Tuesday; James T's own name for it
+    ("Starday Tavern", "JAMES T AND FRIENDS"): "James T's Treasure Chest",   # the calendar's second entry for the same night (Dec 31 2026)
     # Oct 28 2026: one night only, so keyed by date too (a third item). The
     # venue calendar says just "Ezra Meredith"; the band's poster bills it this way.
     ("Switchback Saloon", "Ezra Meredith", "2026-11-07"):
@@ -946,6 +999,9 @@ TITLE_RENAMES = {
     # that night; Dante's/TicketWeb lineup adds Proleterror and Scontro.
     ("Dante's", "ALL OUT \u2013 ALBUM RELEASE with Not Here (Album Release),", "2027-01-22"):
         "ALL OUT & NOT HERE \u2013 Double Album Release with Proleterror & Scontro",
+    # Dec 31 2026 (sorting check): one show listed twice under two spellings.
+    ("Aladdin Theater", "Rising Appalachia", "2027-03-20"): "Rising Appalachia - Trade My Troubles Tour (Early Show)",   # the 9:30 is its own row
+    ("El Corazon", "Aesthertic Perfection - Ages 21+", "2027-04-12"): "Aesthetic Perfection",   # Ticketmaster's typo
 }
 
 
@@ -1405,6 +1461,10 @@ KIND_PINS = [
     ("karaoke bar world tour", "music"),  # Angus & Julia Stone's tour name
     ("free! covers only", "other"),       # Mississippi Pizza: an open mic for other people's songs and poems
     ("song sharing circle", "other"),     # Mississippi Pizza: a sit-in-a-circle song session, no one on the bill
+    ("beverage fest", "other"),           # Crystal Ballroom's alcohol-free drinks tasting
+    ("music industry gathering", "other"),   # Artichoke Music: a meetup
+    ("fatlesque fest", "other"),          # The Triple Door: burlesque festivals
+    ("boylesque festival", "other"),
 ]
 _TM_KIND_OTHER = {"film", "sports"}
 
@@ -1468,7 +1528,7 @@ _NOT_CONCERT = re.compile(r"""(?ix)
   | \bplay-?a-?thon\b | \bstories\s+by\s+urbanwork\b | \bpoetry\s+(?:and\s+arts|night|slam|reading|open\s+mic)\b
   | \b(?:academy|school|studio|company)\b.*\bdance\s+(?:concert|recital|showcase)\b | \bdance\s+company\b(?!.*\b(?:band|orchestra|live\s+music)\b)
   | \bacademy\s+of\s+(?:irish\s+)?dance\b | \bbelly\s?dancers?\b
-  | \bmarket\s+with\s+.*\bvendors\b | \bvendor\s+market\b | ^\W*(?:new\s+year'?’?s?\s+(?:day|eve)|christmas(?:\s+(?:day|eve))?|thanksgiving)\s*[-–—:]\s*closed\W*$
+  | ^\W*vinyl\s+night\W*$ | \bmarket\s+with\s+.*\bvendors\b | \bvendor\s+market\b | ^\W*(?:new\s+year'?’?s?\s+(?:day|eve)|christmas(?:\s+(?:day|eve))?|thanksgiving)\s*[-–—:]\s*closed\W*$
 """)
 _NOT_MUSIC_TALK = re.compile(r"(?i)\bin\s+conversation\b|\bconversation\s+with\b|\bbook\s+(?:launch|signing|reading|faire?)\b|"
                              r"\bsound\s+bath\b|\bdate\s+night\b|\bauthor\s+(?:talk|event|reading)\b|\bpanel\s+discussion\b")

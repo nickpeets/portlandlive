@@ -340,6 +340,7 @@ def finish(shows, today, city=None):
         print(f"  Ticketmaster: {n} resale-only links replaced with the venue's own page")
     bs.apply_ticketers(shows)
     shows = [s for s in shows if (s.get("date") or "") >= today.isoformat()]
+    bs.apply_title_renames(shows)
     deduped, _coll = bs.dedupe_shows(shows)
     bs.fix_dawn_times(deduped)
     try:

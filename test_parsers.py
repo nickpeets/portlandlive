@@ -893,6 +893,20 @@ def submission_fold_check():
         print("GATE FAILURE")
         sys.exit(1)
     print("  ok   submission fold               The Starday Tavern -> Starday Tavern; same-night look-alike folded; 9:30 show kept")
+    # One show entered twice on a single-room calendar (Dec 31 2026, sorting check).
+    st = lambda t, tm="8:00 PM", d="2027-01-29", v="Starday Tavern", **k: dict(title=t, venue=v, date=d, time=tm, **k)
+    tw2 = bs.fold_double_entries([st("2ND BASE / THE BLAZING SUNS"), st("2nd Base"), st("Paul Brainard", "7:00 PM"),
+                                  st("KOKO AND KARMA", d="2027-05-07"), st("Special Guest By Flowtenders", d="2027-05-07"),
+                                  st("Wolf Truck", d="2027-01-30"), st("Normal Dog", d="2027-01-30"),
+                                  st("KR3TURE", v="WOW Hall", venueUrl="https://wowhall.org/event/kr3ture/"),
+                                  st("InSight & Ohm Present: Kr3ture", "8:30 PM", v="WOW Hall", venueUrl="https://www.ticketweb.com/x", ticketUrl="https://www.ticketweb.com/x"),
+                                  st("2nd Base", v="No Fun"), st("2nd Base / Another", v="No Fun")])
+    if not ([r["title"] for r in tw2] == ["2ND BASE / THE BLAZING SUNS", "Paul Brainard", "KOKO AND KARMA", "Wolf Truck", "Normal Dog",
+                                                          "KR3TURE", "2nd Base", "2nd Base / Another"] and tw2[5]["ticketUrl"].endswith("/x")):
+        print(f"  FAIL double entries                {[r['title'] for r in tw2]}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   double entries                one show entered twice at Starday / WOW Hall kept once; other rooms untouched")
 
 
 def tm_same_act_check():

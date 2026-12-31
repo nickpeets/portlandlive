@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Starday Tavern's double listings folded; sorting check
+
+**2026-12-31** (daily sorting check). 26 new titles judged. Starday's calendar enters most recurring nights twice ("2nd Base" and "2ND BASE / THE BLAZING SUNS", both 8 PM), so 85 of its nights showed twice; WOW Hall had two shows twice because TicketWeb words the title and time differently. New `fold_double_entries()` keeps one row at those two rooms only, with its own title and address. Rising Appalachia's early show and Seattle's Aesthetic Perfection (a Ticketmaster typo) were also double (TITLE_RENAMES, which Seattle's build now applies too). Stu Hamm's solo bass tour is music again: "storytelling" in the title had hidden it, and the Dec 30 verdict was wrong. Out of the music list: NA Beverage Fest, a brewery's Vinyl Night, a music industry meetup, and the Triple Door's two burlesque festivals. Band names now read from "1967 / A / B", "... Metal Show: A / B", a quoted night name before "w/", Eric Blu & The Soul Revue, and Come On, Let's Go!
+
 ### Aurora Vineyards moves to Further Out
 
 **2026-12-31** (Nick, with a link to its New Year's Eve show: "This should be in the further out portion"). Added to OUT_OF_TOWN_VENUES, and its shows in today's shows.json carry the flag already so it doesn't wait for the next refresh. Addresses and ids unchanged. Newberg and Ridgefield, about as far, still sit in the main list by his Sep 21 rule.

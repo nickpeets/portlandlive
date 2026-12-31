@@ -331,7 +331,8 @@ var VERIFIED_ACTS = [
   'Vlad Holiday', 'Tuesday String Band', 'Earth to Eve', 'Night Talks', 'Variety Jones', 'Musical Malpractice', 'Pierre & the Night Cats',
   'Bonzai and the Blues in the Night', 'Angus & Julia Stone', 'The Violet Crown Affair', 'DJ Hot Moon Vinyl', 'Cool Style Golf', 'The Brew',
   'Trabants', 'Six Sundays', "Mr. Vale's Math Class", 'Mr. Vale\u2019s Math Class', 'Carrie Clark and the Lonesome Lovers',
-  'The Saloon Ensemble', 'Kris Deelane and The Hurt'
+  'The Saloon Ensemble', 'Kris Deelane and The Hurt',
+  'Eric Blu & The Soul Revue', "Come On, Let's Go!", 'Come On, Let\u2019s Go!'
 ];
 var VERIFIED_RE = new RegExp('(^|[^\\w])(' + VERIFIED_ACTS.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=$|[^\\w])', 'ig');
 // The parts of a title that say something about the night, not who plays.
@@ -340,6 +341,9 @@ function plainBill(t, venue){
   var at = /^(.+?)\s+@\s+(.+)$/.exec(t);
   if (at && venue && actKey(venue).indexOf(actKey(at[2])) === 0 && actKey(at[2])) t = at[1];
   return t
+    .replace(/^["\u201c][^"\u201c\u201d]{3,60}["\u201d]\s+w\/\s+(?=.*(?:\sw\/|,))/i, '')                                    // "\"St Paddy's Day Assault\" w/ Red Panda Death March w/ Archvile, Maneater"
+    .replace(/^[^:\/]{3,40}\s(?:metal|punk|hardcore|goth|ska)\s+show:\s+(?=[^:]*\s\/\s)/i, '')                              // "420 Stoner Metal Show: FarReaches / Hexecutioner"
+    .replace(/^\d{2,4}\s+\/\s+(?=\S.*\s\/\s)/, '')                                                                        // "1967 / Bowlers and Spoons / Gipfel": a name with no letters blanked the whole bill
     .replace(/\s+a\s+celebration\s+of\s.*$/i, '')                                                                 // "... Celebrates Robert Burns A celebration of Scottish music, dance, and poetry!"
     .replace(/([a-z]{4})\.\s*$/, '$1')                                                                             // "..., and Emma's Revolution."
     .replace(/\s+[-\u2013]\s+karaoke\s+bar\s+world\s+tour$/i, '')                                                   // Angus & Julia Stone's tour name
