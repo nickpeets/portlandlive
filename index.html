@@ -43,6 +43,36 @@
   document.documentElement.classList.add('ros-city-path');
 }catch(_){}})();
 </script>
+<script>
+/* The website's listing look (Dec 31 2026, Nick): on a phone every show is one big taped photo with a dated ticket, in the
+   city's own dark color, like our social pictures. A switch gives the short rows back (saved as ros:look). A computer
+   keeps its rows, except on a member's page. The apps are untouched. px-bg = the dark page, px = the photo listings. */
+(function(){try{
+  var h = document.documentElement, mq = matchMedia('(max-width:600px)');
+  if(h.classList.contains('ros-app')) return;
+  var m = /^\/(seattle|austin)(\/|$)/.exec(location.pathname), city = m ? m[1].slice(0, 3) : 'pdx';
+  h.setAttribute('data-px', city);
+  window.rosLook = function(set){
+    if(set) try{ localStorage.setItem('ros:look', set); }catch(_){}
+    var rows = false, me = /#\/u\//.test(location.hash);
+    try{ rows = localStorage.getItem('ros:look') === 'rows'; }catch(_){}
+    h.classList.toggle('px-bg', mq.matches || me);
+    h.classList.toggle('px', mq.matches ? !rows : me);
+    var t = document.querySelector('meta[name="theme-color"]');
+    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#0b2447', aus: '#241837' }[city] : '#3f6555';
+    var b = document.querySelectorAll('.look-sw button');
+    for(var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String((b[i].getAttribute('data-look') === 'rows') === rows));
+  };
+  rosLook();
+  window.addEventListener('hashchange', function(){ rosLook(); });
+  window.addEventListener('popstate', function(){ rosLook(); });
+  document.addEventListener('DOMContentLoaded', function(){ rosLook(); });
+  if(mq.addEventListener) mq.addEventListener('change', function(){ rosLook(); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.look-sw button'); if(b) rosLook(b.getAttribute('data-look'));
+  });
+}catch(_){}})();
+</script>
 <style>html.ros-app .foot-cities{display:none}</style>
 <style>html.ros-boot{background:#3f6555 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center 45%/44px 55px no-repeat;height:100%;overflow:hidden}html.ros-boot body{visibility:hidden}</style>
 <!-- Impact.com publisher verification: proves ownership of the domain for the affiliate
@@ -508,45 +538,6 @@ button.tix{border:0;cursor:pointer}
 }
 .scard:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(20,40,30,.26)}
 
-/* Promoted show or venue in the list, with the golden ticket hidden in it (Dec 31 2026). Always marked AD. */
-.promo{grid-column:1/-1;background:#fffaf0;border-radius:9px;overflow:hidden;box-shadow:0 6px 14px rgba(20,40,30,.18);color:var(--ink);font-family:'Bitter',Georgia,serif}
-.promo-ad{display:flex;align-items:center;gap:8px;padding:11px 16px;background:#e9dcc0;font:600 13px/1.3 'Oswald',sans-serif;letter-spacing:.04em}
-.promo-ad b{flex:none;background:var(--ink);color:var(--cream);padding:4px 7px 5px;border-radius:4px;line-height:1;letter-spacing:.08em}
-.promo a{color:inherit;text-decoration:none}
-.promo a:hover{text-decoration:underline;text-underline-offset:3px}
-.promo .promo-t{font:400 27px/1.1 'Alfa Slab One',serif;color:var(--forest);overflow-wrap:anywhere}
-.promo-w{font:600 16px/1.3 'Oswald',sans-serif;color:var(--rust-deep)}
-.promo-m{display:flex}
-.promo-hide{position:relative;overflow:hidden}
-.promo-pic{flex:0 0 46%;min-height:270px;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:var(--forest);color:var(--cream);text-align:center;font:400 24px/1.15 'Alfa Slab One',serif}
-.promo-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.promo-b{flex:1;min-width:0;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;font-size:16px}
-.promo a.promo-x{margin-top:5px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 20px;border-radius:8px;background:var(--rust);color:#fff;font:600 15px 'Oswald',sans-serif}
-.promo-v{padding:16px 20px 64px;min-height:270px;box-sizing:border-box}
-.promo-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}
-.promo .promo-all{padding:10px 0;font:600 15px 'Oswald',sans-serif;color:var(--rust-deep);text-decoration:underline}
-.promo-r{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid #e6dcc4;font-weight:600;font-size:16px;line-height:1.25;color:var(--forest)}
-.promo-r img,.promo-r i{flex:0 0 62px;width:62px;height:62px;border-radius:6px;object-fit:cover;background:var(--forest)}
-.promo-r span{display:block;margin-bottom:3px;font-size:14px}
-.promo-shade{position:absolute;inset:0;background:rgba(20,14,10,.6);opacity:0;transition:opacity .35s;pointer-events:none}
-.promo-gt{position:absolute;width:280px;max-width:calc(100% - 24px);height:158px;padding:0;border:0;border-radius:9px;overflow:hidden;cursor:pointer;text-align:center;color:#3a2a10;background:linear-gradient(100deg,#d9a02a,#f6dc8a 45%,#e3b23c 75%,#c98f1f);box-shadow:0 5px 18px rgba(0,0,0,.5);
-  left:calc(100% - 107px);top:calc(100% - 98px);transform:rotate(-26deg);transition:left .7s cubic-bezier(.2,.9,.3,1.1),top .7s cubic-bezier(.2,.9,.3,1.1),transform .7s cubic-bezier(.2,.9,.3,1.1)}
-.promo-gt::before{content:'';position:absolute;inset:7px;border:2px dashed rgba(58,42,16,.45);border-radius:5px}
-.promo-gt::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-110%)}
-.promo-gt>*{opacity:0;transition:opacity .3s .25s}
-.promo-gt strong{display:block;margin:20px 16px 0;font:400 23px/1.15 'Alfa Slab One',serif}
-.promo-gt span{display:block;margin:5px 16px 10px;font:500 15px/1.35 'Bitter',Georgia,serif}
-.promo-gt em{position:relative;z-index:1;display:inline-block;padding:13px 20px;border-radius:7px;background:#3a2a10;color:#f6dc8a;font:600 16px/1 'Oswald',sans-serif}
-/* The twitch that catches the eye (Nick, Dec 31 2026: "I like that it kind of glitches"). */
-.promo-gt:not(.out){animation:promoPeek 5s 1.5s infinite}
-@keyframes promoPeek{0%,88%,100%{translate:0 0}91%{translate:-9px -6px}94%{translate:0 0}97%{translate:-6px -4px}}
-.promo-gt.out{left:calc(50% - min(140px,50% - 12px));top:calc(50% - 79px);transform:rotate(-3deg)}
-.promo-gt.out>*{opacity:1}
-.promo-gt.out::after{transform:translateX(110%);transition:transform 1s .5s}
-.promo-shade.on{opacity:1;pointer-events:auto}
-.promo-gt:focus-visible,.promo a:focus-visible{outline:3px solid #f3b560;outline-offset:-3px}
-@media(max-width:600px){.promo-m{display:block}.promo-pic{min-height:0;aspect-ratio:4/3}.promo-b{padding:15px 16px 18px}.promo .promo-t{font-size:23px}.promo-v{padding:14px 16px 64px}}
-@media(prefers-reduced-motion:reduce){.promo-gt,.promo-gt::after,.promo-gt>*,.promo-shade{transition:none!important;animation:none!important}}
 /* text colors inside the cream card */
 .scard .s-when{font-family:'Oswald';font-weight:600;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--rust-deep)}
 .scard .s-title{font-family:'Alfa Slab One',serif;line-height:1.08;color:var(--forest)}
@@ -1496,6 +1487,138 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .cmt-signin{flex-direction:column;align-items:flex-start}
   .cmt-signin-btn{margin-left:0}
 }
+</style>
+<style>
+/* ===== PHOTO LISTINGS (Dec 31 2026, Nick) ===== html.px = big taped photos; html.px-bg = the city's dark, rainy page.
+   rosLook() at the top of the file turns them on. One listing per row, always (Nick). */
+html{--px-bg:#2f4539;--px-deep:#263a2f;--px-tk:#b5562b;--px-tape:rgba(235,155,95,.9)}
+html[data-px="sea"]{--px-bg:#0f2f5c;--px-deep:#0b2447;--px-tk:#1f5fb8;--px-tape:rgba(150,186,236,.9)}
+html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:rgba(240,163,95,.9)}
+.s-tk,.soon,.look-sw{display:none}
+.px-bg body,.px-bg .foot-bar{background:var(--px-bg)}
+.px-bg .masthead{background:var(--px-deep)}
+.px-bg .results-wrap .venue-most-k{color:var(--cream);opacity:.85}
+.px-bg .controls{background:var(--px-bg);border-top-color:transparent}
+.px-bg .results-wrap{background:var(--px-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23fff' stroke-opacity='.13' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M28 40l-6 21M120 96l-7 25M214 30l-5 18M330 74l-7 24M372 180l-5 19M64 214l-6 22M176 268l-7 24M288 236l-5 19M20 356l-5 18M142 402l-7 25M250 380l-6 20M352 344l-7 24M84 512l-6 21M206 540l-5 18M310 494l-7 25M380 566l-6 20'/%3E%3C/svg%3E")}
+@media(max-width:600px){
+  .px-bg .look-sw{display:flex;justify-content:flex-end;gap:0;margin:14px 0 -8px}
+  .px-bg .pf-page .look-sw{margin:-10px 0 16px}
+  .look-sw button{min-height:40px;padding:0 15px;border:1px solid rgba(243,234,215,.45);background:none;color:var(--cream);font:500 14px 'Oswald',sans-serif;letter-spacing:.03em;cursor:pointer}
+  .look-sw button:first-child{border-radius:20px 0 0 20px}
+  .look-sw button:last-child{border-radius:0 20px 20px 0;border-left:0}
+  .look-sw button[aria-pressed="true"]{background:var(--cream);color:var(--ink);font-weight:600}
+}
+.px .list:not(.plain){display:flex;flex-direction:column;gap:46px;padding:16px 2px 8px}
+.px .list:not(.plain) .scard{display:flex;flex-direction:column;align-items:center;min-height:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;isolation:isolate}
+.px .list:not(.plain) .scard:hover{transform:none}
+.px .list:not(.plain) .scard::before{content:"";position:absolute;z-index:3;top:-11px;left:calc(50% - 42px);width:84px;height:22px;background:var(--px-tape);transform:rotate(3deg);pointer-events:none}
+.px .list:not(.plain) .s-media{display:block;align-self:stretch;width:auto;aspect-ratio:16/11;min-height:0;box-sizing:border-box;background:var(--px-bg);border:9px solid #f8f1e0;box-shadow:0 7px 14px rgba(0,0,0,.42);transform:rotate(-1.3deg);z-index:2}
+.px .list:not(.plain) .scard:nth-child(even) .s-media{transform:rotate(1.1deg)}
+.px .list:not(.plain) .scard:nth-child(3n)::before{transform:rotate(-4deg)}
+.px .list:not(.plain) .s-img{object-position:50% 28%}
+.px .list:not(.plain) .s-scrim{background:none}
+/* No picture, or it didn't load: the city's raindrop. */
+.px .list:not(.plain) .s-tile{background:url(/assets/drop-pdx.png) center/auto 86% no-repeat!important}
+.px[data-px="sea"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-sea.png)!important}
+.px[data-px="aus"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-aus.png)!important}
+.px .list:not(.plain) .s-tile-t{display:none}
+.px .list:not(.plain) .s-under{display:contents}
+.px .list:not(.plain) .s-body{align-self:stretch;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:16px 0 0;text-align:center}
+.px .list:not(.plain) .s-title{margin:0;font-size:26px;line-height:1.12;text-wrap:balance}
+.px .list:not(.plain) .s-title a.rtitle,.px .list:not(.plain) .s-title .rtitle{color:var(--cream)}
+.px .list:not(.plain) .s-when,.px .list:not(.plain) .s-sub>:is(.s-time,.s-date,.s-venue,.rdot,.s-brk){display:none}
+.px .list:not(.plain) .s-sub{order:3;justify-content:center;gap:6px 8px}
+.px .list:not(.plain) .s-sub:not(:has(.s-nb,.s-age,.follow-reason)){display:none}
+.px .list:not(.plain) .s-sub .s-nb,.px .list:not(.plain) .s-sub .s-age,.px .list:not(.plain) .s-sub .follow-reason{background:rgba(243,234,215,.13);color:var(--cream);font-size:12.5px;padding:4px 10px;letter-spacing:.04em}
+.px .list:not(.plain) .s-sub .s-sold{background:var(--cream);color:var(--ink)}
+.px .list:not(.plain) .s-sub .s-miracle{background:#e3b23c;color:#3a2a10}
+.px .list:not(.plain) .s-tk{order:2;display:flex;align-items:stretch;max-width:100%;background:var(--px-tk);color:#f8f1e0;border-radius:7px}
+.px .s-tk-v{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 16px;color:inherit;text-decoration:none;font:400 17px/1.15 'Alfa Slab One',serif;overflow-wrap:anywhere}
+.px .s-tk-d{position:relative;display:flex;flex-direction:column;justify-content:center;padding:7px 15px;border-left:2px dashed var(--px-bg);white-space:nowrap;text-transform:uppercase;font:500 15px/1.22 'Oswald',sans-serif}
+.px .s-tk-d b{font-weight:600;font-size:17px}
+.px .s-tk-d::before,.px .s-tk-d::after{content:"";position:absolute;left:-6px;width:10px;height:10px;border-radius:50%;background:var(--px-bg)}
+.px .s-tk-d::before{top:-5px}.px .s-tk-d::after{bottom:-5px}
+.px .list:not(.plain) .s-tally{order:4;margin:0;color:var(--cream);opacity:1;font-size:15px}
+.px .list:not(.plain) .s-tally .t-you{color:var(--cream)}
+.px .list:not(.plain) .s-tally .av{vertical-align:middle}
+.px .list:not(.plain) .s-foot{align-self:stretch;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:13px 0 0}
+.px .list:not(.plain) .s-foot :is(.listen,.plan-btn,.promo-x){order:0;align-self:center;min-height:38px;box-sizing:border-box;padding:0 16px;font-size:12.5px;display:inline-flex;align-items:center}
+.px .list:not(.plain) .s-foot .listen{background:var(--cream);color:var(--ink)}
+.px .list:not(.plain) .s-foot .plan-btn{background:none;color:var(--cream);border-color:rgba(243,234,215,.55)}
+.px .list:not(.plain) .s-foot .heart{position:absolute;z-index:4;top:14px;right:14px;order:0;margin:0;min-width:44px;height:44px;box-sizing:border-box;padding:0 10px;justify-content:center;border-radius:22px;background:rgba(248,241,224,.95);color:var(--ink);opacity:1}
+.px .list:not(.plain) .s-foot .heart.on{color:var(--rust)}
+.px .list:not(.plain) .pick-mod-feed{left:14px;top:14px;bottom:auto;padding:0;z-index:4}
+/* A computer: a member's page, still one show per row, photo beside the words. */
+@media(min-width:601px){
+  .px .list:not(.plain){gap:38px}
+  .px .list:not(.plain) .scard{display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:36px}
+  .px .list:not(.plain) .scard::before{left:123px}
+  .px .list:not(.plain) .s-media{grid-column:1;grid-row:1/-1;align-self:center}
+  .px .list:not(.plain) .s-body{grid-column:2;grid-row:2;align-items:flex-start;text-align:left;padding:0}
+  .px .list:not(.plain) .s-sub{justify-content:flex-start}
+  .px .list:not(.plain) .s-foot{grid-column:2;grid-row:3;justify-content:flex-start}
+  .px .list:not(.plain) .s-foot .heart{right:auto;left:272px}
+}
+/* The member's page itself */
+.px-bg .pf-head{position:relative;background:#f8f1e0;border-radius:6px;padding:20px 18px;margin:24px 0 36px;color:var(--ink);box-shadow:0 7px 14px rgba(0,0,0,.35)}
+.px-bg .pf-head::before{content:"";position:absolute;top:-11px;left:calc(50% - 46px);width:92px;height:22px;background:var(--px-tape);transform:rotate(-2deg)}
+.px-bg .pf-head :is(.pf-handle,.pf-you,.pf-meta,.pf-counts,.pf-count){color:#5a4636;opacity:1}
+.px-bg .pf-head .pf-handle,.px-bg .pf-head .pf-meta,.px-bg .pf-head .pf-counts{font-size:15px}
+.px-bg .pf-counts .pf-count{margin-left:0;text-decoration-color:rgba(74,53,38,.45)}
+.px-bg .pf-head .pf-follow{border-color:var(--rust);color:var(--rust-deep)}
+.px-bg .pf-head .pf-follow:not(.is-following):not(.is-requested):not(.pf-message){background:var(--rust);color:#fff}
+.px-bg .pf-head :is(.pf-blocked,.blk-more){color:var(--ink)}
+.px-bg .pf-section{margin-bottom:46px}
+.px-bg .pf-section-head{font:400 21px/1.2 'Alfa Slab One',serif;letter-spacing:0;text-transform:none;opacity:1;margin-bottom:14px}
+.px-bg .pf-section-head :is(.count,.pf-count){font:500 16px 'Oswald',sans-serif;opacity:.8;margin-left:6px}
+.px-bg .pf-prize,.px-bg .pf-stub-how{font-size:15px;opacity:.95}
+.px-bg .pf-stubs{background:none;padding:0}
+@media(min-width:601px){.px-bg .pf-head{padding:24px 28px}.px-bg .pf-name{font-size:32px}.px-bg .pf-section-head{font-size:25px}}
+
+/* ===== PROMOTED SHOW OR VENUE (Dec 31 2026, Nick) ===== A normal listing in a gold skin, a small Ad line by the name, and
+   the golden ticket tucked behind the photo. */
+.scard.promo{overflow:visible;isolation:isolate;border-top-color:#e3b23c;background:#fdf0c4;box-shadow:0 0 0 3px #e3b23c,0 6px 14px rgba(20,40,30,.3);margin-top:20px}
+.promo .s-media{border-radius:5px 0 0 9px}
+.promo-ad{font:500 13px/1.3 'Oswald',sans-serif;letter-spacing:.03em;color:var(--ink)}
+.promo-ad b{display:inline-block;border:1px solid;border-radius:3px;padding:0 5px;margin-right:6px;font-weight:600}
+.promo a.promo-x{display:inline-flex;align-items:center;justify-content:center;background:var(--rust);color:#fff;border-radius:999px;padding:6px 12px;font:600 11px 'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.promo-r{display:block;padding:7px 0;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3}
+.promo-r span{display:block;font:600 13.5px/1.3 'Oswald',sans-serif;color:var(--rust-deep)}
+.promo-r:hover,.promo .promo-all:hover{text-decoration:underline;text-underline-offset:3px}
+.promo-shade{position:absolute;inset:0;z-index:4;border-radius:6px;background:rgba(20,14,10,.6);opacity:0;transition:opacity .35s;pointer-events:none}
+.promo-shade.on{opacity:1;pointer-events:auto}
+.promo-gt{position:absolute;z-index:1;box-sizing:border-box;right:28px;top:-27px;width:140px;height:23px;padding:0;border:0;border-radius:7px 7px 0 0;cursor:pointer;text-align:center;color:#3a2a10;background:linear-gradient(100deg,#d9a02a,#f6dc8a 45%,#e3b23c 75%,#c98f1f);box-shadow:0 3px 9px rgba(0,0,0,.35);
+  transition:right .6s cubic-bezier(.2,.9,.3,1.1),top .6s cubic-bezier(.2,.9,.3,1.1),width .5s,height .5s,transform .6s}
+.promo-gt::before{content:"";position:absolute;inset:5px 5px 0;border:2px dashed rgba(58,42,16,.45);border-bottom:0;border-radius:4px 4px 0 0}
+.promo-gt::after{content:"";position:absolute;inset:-16px -12px 0}   /* easier to tap than it looks */
+.promo-gt>*{display:none}
+.promo-gt strong{margin:22px 16px 0;font:400 23px/1.15 'Alfa Slab One',serif}
+.promo-gt span{margin:5px 16px 11px;font:500 15px/1.35 'Bitter',Georgia,serif}
+.promo-gt em{position:relative;z-index:1;padding:14px 22px;border-radius:7px;background:#3a2a10;color:#f6dc8a;font:600 16px/1 'Oswald',sans-serif}
+/* The twitch that catches the eye (Nick: "I like that it kind of glitches"). */
+.promo-gt:not(.out){animation:promoPeek 5s 1.5s infinite}
+@keyframes promoPeek{0%,86%,100%{translate:0 0;rotate:0deg}89%{translate:-3px -8px;rotate:-3deg}92%{translate:1px 0;rotate:1deg}95%{translate:-2px -6px;rotate:-2deg}}
+.promo-gt.out{z-index:5;width:min(280px,92%);height:166px;right:calc(50% - min(140px,46%));top:calc(50% - 83px);border-radius:9px;transform:rotate(-3deg);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.promo-gt.out::before{inset:7px;border-bottom:2px dashed rgba(58,42,16,.45);border-radius:5px}
+.promo-gt.out::after{display:none}
+.promo-gt.out>*{display:block;animation:promoIn .3s .2s both}
+.promo-gt.out em{display:inline-block}
+@keyframes promoIn{from{opacity:0}to{opacity:1}}
+.promo-gt:focus-visible,.promo a:focus-visible{outline:3px solid #f3b560;outline-offset:2px}
+.px .list:not(.plain) .scard.promo{margin-top:12px}
+.px .promo .s-media{border-radius:0}
+.px .list:not(.plain) .promo .s-media{border-color:#e9bd4b}
+.px .list:not(.plain) .promo::before{background:rgba(248,241,224,.94)}
+.px .list:not(.plain) .promo .s-title a.rtitle{color:#f6d77e}
+.px .promo-ad{color:var(--cream);font-size:14px}
+.px .promo .soon{order:1;display:block;font:600 18px/1.25 'Oswald',sans-serif;color:#f6d77e;letter-spacing:.02em}
+.px .list:not(.plain) .promo .s-tk{background:linear-gradient(100deg,#dba632,#f6dc8a 48%,#e3b23c);color:#3a2a10}
+.px .promo .promo-list{order:1;align-self:stretch}
+.px .promo-r{color:var(--cream);font-size:17px;padding:9px 0}.px .promo-r span{color:#f6d77e;font-size:15px}
+.px .promo-gt:not(.out){top:-28px;width:150px;height:74px;border-radius:7px;transform:rotate(8deg)}
+.px .promo-gt:not(.out)::before{inset:5px;border-bottom:2px dashed rgba(58,42,16,.45)}
+@media(max-width:600px){.px .promo-gt.out{top:36px}.px .promo-shade{bottom:auto;aspect-ratio:16/11;border-radius:0;transform:rotate(-1.3deg)}.px .promo:nth-child(even) .promo-shade{transform:rotate(1.1deg)}}
+@media(prefers-reduced-motion:reduce){.promo-gt,.promo-gt>*,.promo-shade{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -3654,14 +3777,15 @@ function drawDaysInPieces(wrap, days, drawDay){
 }
 
 // ===== PROMOTED SHOWS AND VENUES (Dec 31 2026, Nick) =====
-// One paid spot in the plain list, after the eighth show, read from /promoted.json. Nick's rules: only shows and
-// venues we already list, always marked AD, and every one brings the fan a deal. The deal is a golden ticket hidden
-// in the box: a gold corner twitches, a tap slides it out. Everyone who finds it gets the same code, so nothing is
+// One paid spot in the plain list, after the eighth show (the fifth big photo on a phone), read from /promoted.json. It
+// runs from the day it's paid for until the show, so it always says its own date. Nick's rules: only shows and venues we
+// already list, a normal listing in a gold skin with a small "Ad" line (the FTC wants it said), and every one brings the
+// fan a deal: a golden ticket tucked behind the photo twitches, a tap slides it out. Everyone who finds it gets the same code, so nothing is
 // won by chance. Website only: the apps need a way to report an ad first (Apple 2.5.18).
 // An entry: {"id","city":"pdx","show":"<slug>" or "venue":"<name>","paidBy","deal":"$5 off","how":"Use code RAIN at
 // checkout","code":"RAIN","tickets":"<where the code works>","from":"2027-01-20","to":"2027-01-28","draft":true}.
 // A draft shows only at ?promo=<id>, so the promoter can approve it. No deal, a past or sold-out show: no box.
-const PROMO_AFTER = 8, PROMO_FOUND = new Set(), PROMO_COUNTED = new Set();
+const PROMO_AFTER = 8, PROMO_AFTER_PHOTOS = 5, PROMO_FOUND = new Set(), PROMO_COUNTED = new Set();
 let PROMO_P = null;
 function promoLoad(){
   if(!PROMO_P) PROMO_P = fetch('/promoted.json?v=' + Math.floor(Date.now() / 600000)).then(function(r){ return r.ok ? r.json() : []; })
@@ -3695,26 +3819,34 @@ async function mountPromo(wrap){
   const first = wrap.querySelector('.scard');
   const p = promoPick(await promoLoad());
   if(!p || !first || !first.isConnected || wrap.querySelector('.promo')) return;
-  const cards = wrap.querySelectorAll('.scard'), at = cards[Math.min(PROMO_AFTER, cards.length) - 1];
+  const after = document.documentElement.classList.contains('px') ? PROMO_AFTER_PHOTOS : PROMO_AFTER;
+  const cards = wrap.querySelectorAll('.scard'), at = cards[Math.min(after, cards.length) - 1];
   const shows = promoShows(p), s = shows[0], out = PROMO_FOUND.has(p.id);
   const web = function(u){ return /^https:\/\//.test(u || '') ? u : ''; };
-  const img = function(x){ return web(x.imageUrl) ? '<img src="' + esc(x.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : ''; };
-  const href = function(x){ return '#/show/' + encodeURIComponent(x._slug); };
-  const ticket = '<div class="promo-shade' + (out ? ' on' : '') + '"></div><button type="button" class="promo-gt' + (out ? ' out' : '') + '" aria-label="' + (out ? 'Copy code ' + esc(p.code) : 'Golden ticket') + '">'
-    + '<strong>You found it: ' + esc(p.deal) + '</strong><span>' + esc(p.how) + '</span><em>Copy code</em></button>';
-  const box = document.createElement('section');
-  box.className = 'promo'; box.setAttribute('aria-label', 'Ad');
   const tix = web(p.tickets) || web(s.venueUrl);
-  box.innerHTML = '<div class="promo-ad"><b>AD</b><span>Paid for by ' + esc(p.paidBy) + '</span></div>' + (p.show
-    ? '<div class="promo-m"><div class="promo-pic promo-hide"><span>' + esc(s.title) + '</span>' + img(s) + ticket + '</div><div class="promo-b">'
-      + '<a class="promo-t" href="' + href(s) + '">' + esc(s.title) + '</a><div class="promo-w">' + esc(promoWhen(s)) + '</div>'
-      + '<a href="#/venue/' + encodeURIComponent(venueSlug(s.venue)) + '" data-venue="' + esc(s.venue) + '">' + esc(s.venue) + '</a>'
-      + (tix ? '<a class="promo-x" href="' + esc(tix) + '" target="_blank" rel="noopener sponsored">Tickets</a>' : '') + '</div></div>'
-    : '<div class="promo-v promo-hide"><div class="promo-h"><div class="promo-t">' + esc(p.venue) + '</div>'
-      + '<a class="promo-all" href="#/venue/' + encodeURIComponent(venueSlug(p.venue)) + '" data-venue="' + esc(p.venue) + '">See all their shows</a></div>'
-      + shows.slice(0, 3).map(function(x){ return '<a class="promo-r" href="' + href(x) + '">' + (img(x) || '<i></i>') + '<div><span class="promo-w">' + esc(promoWhen(x)) + '</span>' + esc(x.title) + '</div></a>'; }).join('')
-      + ticket + '</div>');
-  const gt = box.querySelector('.promo-gt'), em = gt.querySelector('em');
+  // The listing everyone else gets (listOf), dressed in gold. It carries no id or slug of its own: those belong to the
+  // show's normal listing, which stays where it is on its own day.
+  const box = listOf([s], true).firstElementChild;
+  box.classList.add('promo'); box.removeAttribute('id'); delete box.dataset.showid; delete box.dataset.slug;
+  box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Ad, paid for by ' + p.paidBy);
+  const title = box.querySelector('.s-title');
+  title.insertAdjacentHTML('beforebegin', '<div class="promo-ad"><b>Ad</b>Paid for by ' + esc(p.paidBy) + '</div>');
+  if(p.show){
+    title.insertAdjacentHTML('afterend', '<div class="soon">' + (s.date === cityToday() ? 'Tonight' : 'Coming up ' + new Date(s.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + '</div>');
+  } else {
+    title.innerHTML = '<a class="rtitle promo-all" href="#/venue/' + encodeURIComponent(venueSlug(p.venue)) + '" data-venue="' + esc(p.venue) + '">' + esc(p.venue) + '</a>';
+    box.querySelectorAll('.s-tk,.s-sub,.s-tally,.s-foot').forEach(function(x){ x.remove(); });
+    title.insertAdjacentHTML('afterend', '<div class="promo-list">' + shows.slice(0, 3).map(function(x){
+      return '<a class="promo-r" href="#/show/' + encodeURIComponent(x._slug) + '"><span>' + esc(promoWhen(x)) + '</span>' + esc(x.title) + '</a>'; }).join('') + '</div>');
+  }
+  const foot = box.querySelector('.s-foot');
+  if(foot && tix) foot.firstElementChild.insertAdjacentHTML('afterend', '<a class="promo-x" href="' + esc(tix) + '" target="_blank" rel="noopener sponsored">Tickets</a>');
+  box.insertAdjacentHTML('beforeend', '<div class="promo-shade' + (out ? ' on' : '') + '"></div><button type="button" class="promo-gt' + (out ? ' out' : '') + '" aria-label="' + (out ? 'Copy code ' + esc(p.code) : 'Golden ticket') + '">'
+    + '<strong>You found it: ' + esc(p.deal) + '</strong><span>' + esc(p.how) + '</span><em>Copy code</em></button>');
+  const gt = box.querySelector('.promo-gt'), em = gt.querySelector('em'), shade = box.querySelector('.promo-shade');
+  box.addEventListener('click', function(e){
+    if(p.show && !e.target.closest('a,button,.promo-shade,.s-img--zoom,.s-media:has(> .s-img--zoom) .s-scrim')) location.hash = '#/show/' + encodeURIComponent(s._slug);
+  });
   gt.addEventListener('click', async function(){
     if(!gt.classList.contains('out')){
       gt.classList.add('out'); shade.classList.add('on');
@@ -3724,8 +3856,7 @@ async function mountPromo(wrap){
     promoCount(p.id, 'copied');
     try{ await navigator.clipboard.writeText(p.code); em.textContent = 'Copied'; }catch(_){ em.textContent = 'Code: ' + p.code; }
   });
-  // A tap beside the ticket tucks it back, so the photo or the venue's shows can be seen again.
-  const shade = box.querySelector('.promo-shade');
+  // A tap beside the ticket tucks it back, so the listing can be seen again.
   shade.addEventListener('click', function(){
     gt.classList.remove('out'); shade.classList.remove('on'); em.textContent = 'Copy code';
     gt.setAttribute('aria-label', 'Golden ticket'); PROMO_FOUND.delete(p.id);
@@ -3960,6 +4091,8 @@ function render(){
 
   { const bc = bandMatchChips(); if(bc) wrap.appendChild(bc); }
   { const vc = venueMatchChips(); if(vc) wrap.appendChild(vc); }
+
+  if(PX_CARDS) wrap.appendChild(lookSwitch());
 
   if(state.byHood && !state.picks){
     // DAY-first, NEIGHBORHOOD-second: day headers in date order, each containing
@@ -5117,6 +5250,19 @@ function followReasonChips(s, followSet){
   return chips.join('');
 }
 
+const PX_CARDS = !document.documentElement.classList.contains('ros-app');
+function pxDay(d){
+  const x = new Date(d + 'T12:00:00'); if(isNaN(x)) return '';
+  return x.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + x.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+// Photos or a short list: the switch over the listings (phones only, see rosLook).
+function lookSwitch(){
+  const d = document.createElement('div');
+  d.className = 'look-sw'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'How shows are listed');
+  d.innerHTML = '<button type="button" data-look="photos">Photos</button><button type="button" data-look="rows">Short list</button>';
+  if(window.rosLook) setTimeout(rosLook, 0);
+  return d;
+}
 function listOf(items, showDate){
   const l=document.createElement('div');
   const eff = (state.picks && isFeedRoute(parseRoute().type)) ? 'b' : state.cardLayout;   // big Picks cards only in the Picks feed, not on a profile you open from it (Sep 23 2026)
@@ -5161,6 +5307,9 @@ function listOf(items, showDate){
     // 🔥 sits right after the title (Sep 24 2026, Nick's card format).
     const heatBit = (heatLive() && HEAT_SET.has(s._slug) && !state.heating) ? ` <button type="button" class="s-heat" data-heat-on title="Heating up \u2014 see what's hot in the next 2 weeks">\ud83d\udd25</button>` : '';
 
+    // The dated ticket of the photo listings (Dec 31 2026): drawn on the website only, shown only when html.px is on.
+    const tk = PX_CARDS ? `<div class="s-tk"><a class="s-tk-v" href="#" data-venue="${esc(s.venue)}">${esc(s.venue)}</a><span class="s-tk-d"><b>${esc(pxDay(s.date))}</b>${s.time ? esc(showTimes(s).replace(/:00/g, '')) : ''}</span></div>` : '';
+
     if(eff === 'b'){
       // VERTICAL: the big image on top; below it, the same row the main list
       // uses -- text on the left, vertically centred, actions stacked on
@@ -5171,6 +5320,7 @@ function listOf(items, showDate){
         +   `<div class="s-body">`
         +     `<div class="s-when">${dateBit||''}${(dateBit&&timeBit)?' \u00b7 ':''}${timeBit||''}</div>`
         +     `<div class="s-title">${titleHtml}${heatBit}</div>`
+        +     tk
         +     `<div class="s-sub">${venueLink}${nb}${ageBit}${reasonChip}</div>`
         +     tallyHtml(s)
         +   `</div>`
@@ -5184,6 +5334,7 @@ function listOf(items, showDate){
       c.innerHTML = media
         + `<div class="s-body">`
         +   `<div class="s-title">${titleHtml}${heatBit}</div>`
+        +   tk
         +   `<div class="s-sub">${timeBit}${sep1}${dateBit}${dateBit?'<span class="s-brk s-brk-dt"></span>':''}${(dateBit||timeBit)?`<span class="rdot rdot-v">\u00b7</span>`:''}${venueLink}${(nb||ageBit||reasonChip)?'<span class="s-brk s-brk-ch"></span>':''}${nb}${ageBit}${reasonChip}</div>`
         +   tallyHtml(s)
         + `</div>`
@@ -6684,7 +6835,7 @@ function srMountShows(root){
   root.querySelectorAll('[data-sr-show]').forEach(function(host){
     const slug = host.getAttribute('data-sr-show');
     const s = state.shows.find(function(x){ return x._slug === slug; });
-    if(s){ host.appendChild(listOf([s], true)); }
+    if(s){ const l = listOf([s], true); l.classList.add('plain'); host.appendChild(l); }
     else { host.innerHTML = '<a class="sr-showlink" href="#/show/' + esc(slug) + '">Open the show \u2192</a>'; }
   });
 }
@@ -7798,6 +7949,7 @@ async function renderProfileRoute(handle){
   // viewer may see it. An empty list and "not allowed" look the same on the
   // wire by design; upcoming_visibility (public in the header row) is what
   // lets the page word the difference.
+  if(PX_CARDS) page.appendChild(lookSwitch());
   var up = document.createElement('section');
   up.className = 'pf-section';
   up.innerHTML = '<h3 class="pf-section-head">Upcoming shows</h3>';
@@ -8094,7 +8246,7 @@ function renderShowDetail(wrap, show, kind){
   })();
 
   const listWrap = document.createElement('div');
-  listWrap.className = 'list list--b';
+  listWrap.className = 'list list--b plain';
   listWrap.appendChild(card);
   // Hearts / going / people you follow sit right under the ticket card
   // (Sep 24 2026, Nick), above everything else on the page.
