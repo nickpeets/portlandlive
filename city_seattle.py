@@ -1012,6 +1012,13 @@ def parse_seamonster(text, today):
     home = "https://www.seamonsterlounge.com"
     sv = _sv()
     rows = [r for r in sv._wix_rows(sv._wix_all_events(home + "/", text), "Sea Monster Lounge", home, today) if not _NIGHT_OFF.search(r["title"])]
+    # Its weekly residencies are posted through 2030: a night that recurs more than eight times keeps its next 45 days
+    # (the same rule as every other room's weeklies), and nothing past the site's own window.
+    import collections
+    import datetime as _dt
+    n = collections.Counter(r["title"].lower() for r in rows)
+    near, far = (today + _dt.timedelta(days=45)).isoformat(), (today + _dt.timedelta(days=sv.HORIZON_DAYS)).isoformat()
+    rows = [r for r in rows if r["date"] <= (near if n[r["title"].lower()] > 8 else far)]
     for r in rows:   # this site's event pages are under /event-info/
         r["venueUrl"] = r["venueUrl"].replace("/event-details/", "/event-info/")
     return rows
@@ -1075,6 +1082,25 @@ def _venuepilot(rooms, page):
     return read
 
 
+def parse_conorbyrne(text, today):
+    """Conor Byrne Pub (a co-op): its calendar page holds every coming night as JSON. The Monday and Tuesday dance
+    lessons and the plain open mic sign-ups are left out where they are only that; a named band's dance night stays."""
+    from bs4 import BeautifulSoup
+    import json as _json
+    s = BeautifulSoup(text or "", "html.parser").select_one("#calendar-data")
+    out, home = [], "https://calendar.conorbyrnepub.com"
+    for e in _json.loads(s.string):
+        title = _re.sub(r"\s+", " ", e.get("name") or "").strip()
+        if not title or (e.get("date") or "") < today.isoformat() or _NIGHT_OFF.search(title) or _re.search(r"(?i)cancel|postpone", e.get("status") or ""):
+            continue
+        url = home + (e.get("path") or "/calendar/")
+        r = _row("Conor Byrne Pub", e["date"], _clock(e.get("time") or ""), title, url, e.get("image") or "", "", "Free" if e.get("free") else "", url)
+        if "sold out" in (e.get("status") or "").lower():
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
+
 def parse_clockout(text, today):
     """Clock-Out Lounge's home page: its TicketWeb list, 20 a page. Trivia, movies, video games and closures stay out."""
     from bs4 import BeautifulSoup
@@ -1112,6 +1138,35 @@ def parse_rabbitbox(text, today):
     for r in rows:
         r["title"] = _re.sub(r"\s+", " ", r["title"]).strip()
     return rows
+
+
+# Ticketmaster files some nights under the room that books them: "Tractor Presents: X AT The Sunset" sat on the
+# Tractor's page (Dec 31 2026). The title says where it is, so the row goes there, or goes away if that room has it.
+_AT_ROOM = _re.compile(r"\s+at (?:the )?(sunset|neumos|barboza|conor byrne|crocodile|tractor|rabbit box)(?: tavern| pub)?\s*$", _re.I)
+_AT_NAMES = {"sunset": "Sunset Tavern", "neumos": "Neumos", "barboza": "Barboza", "conor byrne": "Conor Byrne Pub", "crocodile": "The Crocodile",
+             "tractor": "Tractor Tavern", "rabbit box": "The Rabbit Box"}
+_BOOKER = _re.compile(r"(?i)^(?:tractor(?: tavern)?|the crocodile|clock-?out lounge) presents:?\s*(?=\w)")
+
+
+def tidy(rows):
+    words = lambda t: {w for w in _re.findall(r"[a-z]{4,}", _BOOKER.sub("", _AT_ROOM.sub("", t or "")).lower())} - {"guests", "special", "presents", "show", "with"}
+    by = {}
+    for r in rows:
+        by.setdefault((r.get("venue"), r.get("date")), []).append(r)
+    out = []
+    for r in rows:
+        t = r.get("title") or ""
+        if _re.search(r"(?i)\(\d-show pass\)", t):   # both nights on one ticket, not a show
+            continue
+        m = _AT_ROOM.search(t)
+        room = _AT_NAMES[m.group(1).lower()] if m else ""
+        if room and room != r.get("venue"):
+            if room not in VENUES or any(words(t) & words(x.get("title")) for x in by.get((room, r.get("date")), [])):
+                continue
+            r.update({"venue": room, "neighborhood": VENUES[room][0], "address": VENUES[room][1]})
+        r["title"] = _BOOKER.sub("", _AT_ROOM.sub("", t) if room else t).strip() or t
+        out.append(r)
+    return out
 
 
 SOURCES = [
