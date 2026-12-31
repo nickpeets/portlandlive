@@ -16,7 +16,7 @@ LABEL = "Austin"
 TZ = "America/Chicago"
 BASE = "/austin"
 REGION = "TX"
-LISTED = False
+LISTED = True           # open to search engines
 VIVID_ZIPS = ("786", "787")
 VIVID_ALIASES = {           # the catalog's spellings, from the build log's "Vivid venues we don't carry" (Dec 31 2026)
     "Austin City Limits Live at The Moody Theater": "ACL Live at the Moody Theater",
