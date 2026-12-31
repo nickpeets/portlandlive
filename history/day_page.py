@@ -4,7 +4,7 @@ Facebook history posts is terrible). Each day gets its own address, because Face
 per address:
     history/<date>/          Portland   -> /#/history/<date>
     history/seattle/<date>/  Seattle    -> /seattle/#/history/<date>
-each with index.html (link preview tags, then opens the story) and card.jpg (1200x630, no photos).
+each with index.html (link preview tags, then opens the story) and card.jpg (1200x630, no photos)
 and instagram.jpg (1080x1350, the raindrop card), ready to post.
 Portland's newest day also becomes the picture on /history/ itself.
 
@@ -137,8 +137,10 @@ def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and 
     # the venue and date on a ticket, the setlist handwritten on taped paper. Plain centered text looked "gobbledygooky" to him
     from PIL import ImageFilter
     PAPER, PEN = (248, 241, 224), (43, 36, 32)
-    art, AMB, TIX, BG = {"PORTLAND": ("assets/raindrop-portland.png", (233, 160, 102), RUST, (47, 69, 57)),   # picture, accent, ticket, background
-                         "SEATTLE": ("og/seattle/raindrop-bg.jpg", SKY, BLUE, NAVY)}[i["city"]]
+    looks = {"PORTLAND": ("assets/raindrop-portland.png", (233, 160, 102), RUST, (47, 69, 57)),   # picture, accent, ticket, background
+                         "SEATTLE": ("og/seattle/raindrop-bg.jpg", SKY, BLUE, NAVY)}
+    if i["city"] not in looks: raise SystemExit(f"{i['city'].title()} needs its own raindrop first: a 1080x1350 picture with a local scene in the drop, and its colors, in raindrop(). See history/MEDIA.md")
+    art, AMB, TIX, BG = looks[i["city"]]
     im = Image.open(os.path.join(REPO, art)).convert("RGB"); d = ImageDraw.Draw(im)
     bar = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), n)
     pen = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/PermanentMarker.ttf"), int(n*S))

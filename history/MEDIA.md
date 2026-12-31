@@ -4,6 +4,10 @@
 
 Every entry gets a `line`: one true, surprising thing from the story, about 40 to 65 characters, no period at the end. It is printed on the day's ticket picture under the band (Nick, Dec 31 2026: the ticket had "a lot of cream space"). Only say what the story or its sources say. Don't repeat the band's name, the venue or the date, which are already on the ticket. Examples: "Ten bucks on New Year's Eve, nine months before Nevermind" and "Their first Seattle show, and they were the opening act". Run day_page.py after adding it.
 
+## The Instagram card, every city
+
+Nick, Dec 31 2026: "this is the format for on this day in live music history for each city until otherwise instructed." The raindrop with the city's own scene inside, the band big, the venue and date on a small ticket, the setlist handwritten on taped paper. day_page.py draws it as instagram.jpg. A new city needs its own scene and colors in raindrop() before its first story (no trademarked landmarks, such as Seattle's Space Needle); the layout stays the same.
+
 ## Extras
 
 Optional extras on an entry in history/<city>.json. Leave a field out when nothing real turns up: a story without extras is fine, a wrong one is not.
