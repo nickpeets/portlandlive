@@ -175,6 +175,8 @@ def _read(src, url, saved):
         if isinstance(e, sv.ChallengeError) or code in (401, 403, 404, 410):
             raise
         time.sleep(RETRY_WAIT)
+        if code == 406:   # refused for how the request looks (Neumos, Dec 31 2026): knock the other way
+            get = sv.fetch if src.get("tls") else sv.fetch_tls
         page = get(url)
         print(f"  note: {src['name']}: second try worked ({type(e).__name__} on the first)")
         return page

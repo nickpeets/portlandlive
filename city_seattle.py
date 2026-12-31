@@ -832,10 +832,10 @@ SOURCES = [
      "urls": ["https://www.nectarlounge.com/events/calendar/"]},
     {"name": "El Corazon + The Funhouse (calendar)", "parser": parse_elcorazon,
      "urls": ["https://www.elcorazonseattle.com/calendar"]},
-    {"name": "Neumos (events)", "parser": parse_neumos,
-     "urls": [_axs_list("www.neumos.com")], "fallback_urls": ["https://www.neumos.com/events"]},
-    {"name": "Barboza (events)", "parser": parse_barboza,
-     "urls": [_axs_list("www.thebarboza.com")], "fallback_urls": ["https://www.thebarboza.com/events"]},
+    {"name": "Neumos (events)", "parser": parse_neumos, "tls": True,   # 406 to plain requests
+     "urls": [_axs_list("www.neumos.com")], "fallback_urls": ["https://www.neumos.com/events/events_ajax/0?per_page=200", "https://www.neumos.com/events"]},
+    {"name": "Barboza (events)", "parser": parse_barboza, "tls": True,
+     "urls": [_axs_list("www.thebarboza.com")], "fallback_urls": ["https://www.thebarboza.com/events/events_ajax/0?per_page=200", "https://www.thebarboza.com/events"]},
     # Round 3 (Dec 17 2026)
     {"name": "Central Saloon (JSON-LD)", "parser": parse_centralsaloon, "tls": True, "urls": ["https://centralsaloon.com/music-events/"],
      "fallback_urls": ["https://www.centralsaloon.com/"]},   # plain requests get dropped from the runner

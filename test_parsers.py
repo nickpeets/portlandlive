@@ -2484,7 +2484,7 @@ def seattle_whole_lists_check():
     class C:
         KEY, SOURCES = "seattle", [{"name": "A (x)", "parser": lambda t, d: [{"venue": "A", "date": "2027-01-02", "title": t}], "urls": ["u/new"], "fallback_urls": ["u/old"]}]
         VENUES = {}
-    keep, asked = (sv.fetch, bc.RETRY_WAIT, bc.probe_pages), []
+    keep, asked = (sv.fetch, bc.RETRY_WAIT, bc.probe_pages, sv.fetch_tls), []
     def fetch(bad):
         def f(u):
             asked.append(u)
@@ -2498,9 +2498,13 @@ def seattle_whole_lists_check():
         for bad in (None, "u/new"):
             asked.clear(); sv.fetch = fetch(bad); zero = []
             doors.append(([r["title"] for r in bc.run_sources(C, T, zero, {})], list(asked), [z[1][:5] for z in zero]))
+        def refuse(u):
+            raise sv.TLSHTTPError(406, u)
+        sv.fetch_tls, sv.fetch = refuse, lambda u: "plain " + u
+        other = bc._read({"name": "A (x)", "tls": True}, "u", {})
     finally:
-        sv.fetch, bc.RETRY_WAIT, bc.probe_pages = keep
-    ok = (same and [(r["venue"], r["date"], r["title"], r["age"]) for r in nm] == [("Neumos", "2027-09-04", "Osees", "all-ages"), ("Neumos", "2027-03-15", "Bo Staloch (w/ RYMAN)", "all-ages")]
+        sv.fetch, bc.RETRY_WAIT, bc.probe_pages, sv.fetch_tls = keep
+    ok = (same and other == "plain u" and [(r["venue"], r["date"], r["title"], r["age"]) for r in nm] == [("Neumos", "2027-09-04", "Osees", "all-ages"), ("Neumos", "2027-03-15", "Bo Staloch (w/ RYMAN)", "all-ages")]
           and [(r["venue"], r["title"]) for r in ba] == [("Barboza", "Nat & Alex Wolff"), ("Barboza", "Xana")]
           and [(r["title"], r["time"], r["price"]) for r in ce] == [("Surfing For Daisy", "8:00 PM", "$22")]
           and bs.make_slug(pin[1]) == "2027-03-15-neumos-bo-staloch-the-too-big-too-big-tour" and bs.make_slug(pin[0]) == bs.make_slug(nm[0])
