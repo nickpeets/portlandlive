@@ -1070,6 +1070,10 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .sub-newvenue{background:rgba(243,234,215,.08);border-radius:10px;padding:10px 12px 4px;margin:0 0 12px}
   .sub-hint{font-family:'Bitter',Georgia,serif;font-size:13px;opacity:.8;margin:0 0 8px}
   .sub-page{max-width:560px;margin:0 auto;padding:8px 0 32px}
+  .nl-cities{display:flex;flex-direction:column;gap:8px;margin:18px 0 10px}
+  .nl-city{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;background:#fff;border:1px solid rgba(61,87,74,.25);border-radius:10px;font-size:17px;color:var(--ink,#4a3526);cursor:pointer}
+  .nl-city input{width:20px;height:20px;accent-color:var(--rust)}
+  .nl-msg{min-height:1.4em;font-size:15px}
   .static-body{font-family:'Bitter',Georgia,serif;font-size:16px;line-height:1.6;color:var(--cream)}
   .static-body p{margin:0 0 14px}
   .static-body a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
@@ -5191,6 +5195,7 @@ function parseRoute(){
   if(m) return {type:'story', key:m[1]};
   m = /^#\/unsubscribe\/([0-9a-f-]{36})\/?$/.exec(h);
   if(m) return {type:'unsubscribe', token:m[1]};
+  if(/^#\/newsletter\/?$/.test(h)) return {type:'newsletter'};
   return {type:'feed'};
 }
 
@@ -5361,6 +5366,7 @@ async function router(){
   }
   if(route.type === 'review'){ await renderReviewRoute(route); return; }
   if(route.type === 'unsubscribe'){ await renderUnsubscribeRoute(route); return; }
+  if(route.type === 'newsletter'){ await renderNewsletterRoute(); return; }
   if(route.type === 'giveaway'){ await renderGiveawayRoute(); return; }
   if(route.type === 'requests'){
     // From the follow-request email (Sep 23 2026): land on the feed with the
@@ -5653,6 +5659,41 @@ async function renderUnsubscribeRoute(route){
     + '<p class="sub-lead">You won\u2019t get emails about new messages or follow requests. They still show under the envelope and the bell on the site. To turn emails back on, open the bookmark menu and check \u201cEmail me about messages and follow requests.\u201d</p></div>';
 }
 
+// #/newsletter (Dec 31 2026): which cities' newsletter and free-ticket emails a member gets. Linked from every
+// newsletter ("Change city") and from the account menu. Saves on each tap (supabase/schema-newsletter-cities.sql).
+async function renderNewsletterRoute(){
+  const wrap = $('#results');
+  const here = function(){ return parseRoute().type === 'newsletter'; };
+  const page = function(html){ wrap.innerHTML = '<div class="sub-page"><h1 class="sub-title">Newsletter city</h1>' + html + '</div>'; };
+  $('#resultCount').textContent = '';
+  clearTogglePills();
+  page('<p class="sub-lead">One moment\u2026</p>');
+  for(let i = 0; i < 16 && !state._signedIn; i++){ await new Promise(function(r){ setTimeout(r, 250); }); if(!here()) return; }
+  if(!state._signedIn){
+    page('<p class="sub-lead">Sign in to choose which city\u2019s shows you get by email.</p><button type="button" class="mast-join nl-signin">Sign in</button>');
+    wrap.querySelector('.nl-signin').addEventListener('click', function(){ const b = document.getElementById('authSignInBtn'); if(b) b.click(); });
+    return;
+  }
+  const res = await safeRpc(txClient().rpc('newsletter_cities_get'));
+  if(!here()) return;
+  if(res.error || !Array.isArray(res.data)){ page('<p class="sub-lead">Couldn\u2019t load your choice. Reload and try again.</p>'); return; }
+  page('<p class="sub-lead">Every Thursday, the week\u2019s music and comedy. Pick one city or more. Free-ticket alerts follow the same choice.</p>'
+    + '<div class="nl-cities">' + res.data.map(function(c){
+        return '<label class="nl-city"><input type="checkbox" value="' + esc(c.city) + '"' + (c.on ? ' checked' : '') + '><span>' + esc(c.name) + '</span></label>'; }).join('')
+    + '</div><p class="sub-lead nl-msg" role="status"></p>');
+  const boxes = Array.from(wrap.querySelectorAll('.nl-city input')), msg = wrap.querySelector('.nl-msg');
+  boxes.forEach(function(b){ b.addEventListener('change', async function(){
+    const on = boxes.filter(function(x){ return x.checked; });
+    if(!on.length){ b.checked = true; msg.textContent = 'Keep at least one city. To stop the emails, use Unsubscribe at the bottom of any newsletter.'; return; }
+    boxes.forEach(function(x){ x.disabled = true; });
+    msg.textContent = 'Saving\u2026';
+    const r = await safeRpc(txClient().rpc('newsletter_cities_set', { p_cities: on.map(function(x){ return x.value; }) }));
+    boxes.forEach(function(x){ x.disabled = false; });
+    if(r.error || r.data !== true){ b.checked = !b.checked; msg.textContent = 'Couldn\u2019t save. Try again.'; return; }
+    msg.textContent = 'Saved. You get ' + on.map(function(x){ return x.nextElementSibling.textContent; }).join(' and ') + '.';
+  }); });
+}
+
 // ===== PROFILE PAGES (Fork Stage 10, Part 2) =====
 // #/u/<handle>. Every read on this page goes through a SECURITY DEFINER
 // function in supabase/schema-profile-pages.sql: profile_by_handle for the
@@ -5935,6 +5976,18 @@ function renderPeopleSearch(q){
     wrap.innerHTML = rows.length ? '<div class="people-list">' + rows.map(function(u){ return peopleRow(u); }).join('') + '</div>'
                                  : '<div class="empty">No one matching \u201c@' + esc(term) + '\u201d yet.</div>';
   }, 220);
+}
+
+// The city a new member signed up in decides which newsletter they get (Dec 31 2026). The server only takes it for
+// an account made in the last day that hasn't chosen; asked once per account on each device.
+function reportSignupCity(){
+  try{
+    const sb = window.__plAuth, key = 'ros:nlcity:' + state._uid;
+    if(!sb || !state._signedIn || !state._uid || localStorage.getItem(key)) return;
+    Promise.resolve(sb.rpc('newsletter_city_signup', { p_city: currentCity() }))
+      .then(function(r){ if(r && !r.error){ try{ localStorage.setItem(key, '1'); }catch(_){} } })
+      .catch(function(){});
+  }catch(_){}
 }
 
 // Report the ?ref= a new member arrived with, once (Sep 22 2026). The server
@@ -8155,7 +8208,8 @@ function bindExchange(host, slug){
       const { error } = await sb.from('ticket_posts')
         .insert({ show_slug: slug, price_type: priceType, quantity: qty,
                   show_title: shw.title ? String(shw.title).slice(0, 160) : null,
-                  show_venue: shw.venue ? String(shw.venue).slice(0, 80) : null });
+                  show_venue: shw.venue ? String(shw.venue).slice(0, 80) : null,
+                  city: shw._pdx ? 'pdx' : currentCity() });   // the alert goes to that city's members only
       if(error){
         msg.textContent = 'Couldn’t post that. Try again.';
         msg.hidden = false;
@@ -12577,7 +12631,7 @@ $('#browseSelect').addEventListener('change', e => {
   var tries = 0;
   function show(){
     if(inApp()) return;
-    if(/^#\/review\//.test(location.hash)) return;
+    if(/^#\/(review|newsletter)\b/.test(location.hash)) return;   // came for one thing
     if(busy()){ if(++tries < 6) setTimeout(show, 5000); return; }
     try { localStorage.setItem(KEY, '1'); } catch(e){}
     ov.classList.add('on');
@@ -13467,6 +13521,7 @@ async function eggProfileSection(page, p, isMe, withheld){
       // itself is keyed by user id so it stays valid across a sign-out.
       avRenderEditor();
       reportSignupRef();
+      reportSignupCity();
       storiesCheck().then(function(){ if(STORIES_VISIBLE && parseRoute().type === 'feed') render(); });
       await loadMyBlocks();
       await plLoadUserData();
@@ -14485,7 +14540,7 @@ html.ros-app .fest-set{background:#fffaf0}
 })();
 </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-    <script src="/auth.js?v=20261217b" defer></script>
+    <script src="/auth.js?v=20261231n" defer></script>
 <script>
 // ===== DID YOU MAKE IT? from your going marks (Sep 18 2026) =====
 // The shows you marked "I'm going" whose date has passed and that have no
