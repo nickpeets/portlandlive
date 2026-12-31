@@ -1,22 +1,28 @@
 Seattle: build for 2026-12-31
   The Crocodile (calendar): 87 shows
-  Kremwerk (Squarespace events): 20 shows
+  Kremwerk (Squarespace events): 22 shows
   Little Red Hen (calendar): 24 shows
   Town Hall Seattle (Tribe REST): 10 shows
   Nectar Lounge + Hidden Hall (calendar JSON-LD): 106 shows
   El Corazon + The Funhouse (calendar): 78 shows
   Neumos (events): 71 shows
   Barboza (events): 51 shows
-  Central Saloon (JSON-LD): 31 shows
-  The Royal Room (calendar): 46 shows
+  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://centralsaloon.com/music-events/ (https://centralsaloon.com/music-events/)
+  note: Central Saloon (JSON-LD): nothing at its main address, trying https://www.centralsaloon.com/
+  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://www.centralsaloon.com/ (https://www.centralsaloon.com/)
+  Central Saloon (JSON-LD): 0 shows
+  WARN: The Royal Room (calendar): ConnectTimeout: HTTPSConnectionPool(host='theroyalroomseattle.com', port=443): Max retries exceeded with url: /calendar/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='t (https://theroyalroomseattle.com/calendar/)
+  The Royal Room (calendar): 0 shows
   Substation (event feed): 51 shows
   Dimitriou's Jazz Alley (calendar): 80 shows
   The Triple Door (mainstage calendar): 103 shows
   Darrell's Tavern (typed list): 21 shows
   Egan's Ballard Jam House (typed schedule): 23 shows
   Skylark Cafe (calendar): 6 shows
+  note: Emerald City Comedy Club (SeatEngine): second try worked (TLSHTTPError on the first)
   Emerald City Comedy Club (SeatEngine): 123 shows
-  Laughs Comedy Club (Eventbrite list): 92 shows
+  WARN: Laughs Comedy Club (Eventbrite list): ChallengeError: challenge signature 'One moment' from https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100 (https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100)
+  Laughs Comedy Club (Eventbrite list): 0 shows
   Unexpected Productions (Tribe REST): 177 shows
   Tractor Tavern (Opendate list): 71 shows
   note: next-month button failed (TimeoutError); kept 2 month(s)
@@ -25,25 +31,26 @@ Seattle: build for 2026-12-31
   note: Wix https://www.seamonsterlounge.com: API 403 of total 403; most: [('Tarik & Friends', 42), ('Bigtooth', 42), ('Dub Lounge International', 42), ('Hurricane Dreamz', 42), ('Hot Rod', 42)]
   note: Wix https://www.seamonsterlounge.com: 408 canceled event(s); most: [('JAMMAH', 47), ('Sea Monster Salsa Saturday', 25), ('Black Dogs', 23), ('Emerald City Ragtime Band', 22), ('Paige Sandusky Band', 16), ('CELESTIAL NAVIGATION', 16)]
   Sea Monster Lounge (Wix Events): 93 shows
-  The Vera Project (its calendar): 25 shows
+  The Vera Project (its calendar): 43 shows
   Add-a-Ball (VenuePilot): 26 shows
   Clock-Out Lounge (TicketWeb list): 24 shows
+  Conor Byrne Pub (its calendar): 46 shows
+  Slim's Last Chance (VenuePilot): 17 shows
+  Blue Moon Tavern (Google Calendar): 27 shows
   The Rabbit Box (Squarespace): 24 shows
-  KEPT: Sea Monster Lounge -- scraped 93 (usually ~403); added back 310 (0 day(s) ago)
   Further Out: 53 Ticketmaster events; rooms we don't carry: Nate Jackson's Super Funny Comedy Club (Tacoma) 29; Tacoma Comedy Club - 6th and Proctor (Tacoma) 5; Tacoma Comedy Club (Tacoma) 2
   note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
   Ticketmaster: 2 skipped as rescheduled (venue date kept), 5 skipped as cancelled/offsale
   Ticketmaster: 653 events -> 110 matched to venue rows, 512 added
-  Tidied titles: 2341 rows -> 2336
+  Tidied titles: 2141 rows -> 2136
   Not shows: 6 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
-      - The Royal Room: The Bushwick Book Club Seattle: Homer’s The Odyssey
       - Darrell's Tavern: DARRELL’S NYE KARAOKE COUNTDOWN
-  Show kinds: {'other': 51, 'comedy': 10}
+  Show kinds: {'other': 52, 'comedy': 10, 'music': 1}
   Ticketmaster: 58 resale-only links replaced with the venue's own page
   Title renames: 1 row(s) renamed from TITLE_RENAMES
   Same-act twins: 1 row(s) merged into the listing already there (one act, one room, one night)
@@ -79,26 +86,25 @@ Seattle: build for 2026-12-31
   Address kept: 2027-04-15-the-rabbit-box-alberto-lombardi -> 2027-04-15-the-rabbit-box-alberto-lombardi-at-the-rabbit-box
   Address kept: 2027-05-06-clock-out-lounge-sex-mex-w-wimps-killbuzz -> 2027-05-06-clock-out-lounge-clock-out-lounge-presents-sex-mex-w-wimps-killbuzz
   Addresses kept: 27 show(s) whose title changed since the last feed
-  Vivid: 1109 catalog nights at our rooms -> 600 resale links
+  Vivid: 1109 catalog nights at our rooms -> 601 resale links
   Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 88; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 48; ShoWare Center 28; Q Nightclub - Seattle 25; Town Toyota Center 19; Alaska Airlines Arena 18; Edmonds Center for the Arts 17; Arctic Club Hotel 16; Seattle University Redhawk Center 15; Tacoma Little Theatre 14; Numerica Performing Arts Center 13; Federal Way Performing Arts Center 13; Bagley Wright Theatre 12; Baba Yaga 11; National Nordic Museum 10; Muckleshoot Events Center 8; Nate Jacksons Super Funny Comedy Club 8; Woodland Park Zoo 8; Suquamish Clearwater Casino 7; Starfire Sports Complex 7; McMenamins Elks Temple 6; Seattle Public Library 6; Emerald Queen Casino 6; The Skookum Creek Event Center 6; Bainbridge Performing Arts 6; APEX Art and Culture Center 5; Seattle Repertory Theatre 5
-  Affiliate links: 238 Ticketmaster, 600 Vivid resale, of 2222 shows
+  Affiliate links: 238 Ticketmaster, 601 Vivid resale, of 2022 shows
   Affiliate audit: 238 tracked link(s); 0 need a look
-  HEALTH: venue Sea Monster Lounge, kind partial, scraped 93, usual 403, added 310, since 2026-12-31, drops 2027-01-08, days 0
   band edits: 5
-  Act keys: 1986 rows with acts, 37 first seen today (37 upcoming)
-  Picks: 22 candidates, 16 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,966); Brandi Carlile: Burn The Set (52,966); Brandi Carlile: Burn The Set (52,966); Brandi Carlile: Burn The Set (52,966); High On Fire (18,646)
-  Map: 75 of 75 rooms have a spot
-  News: 2 new line(s): 2 new venues on the calendar: Tacoma Dome and Angel of the Winds Arena.; Further Out: Gorge Amphitheatre, APEX Everett, Mount Baker Theatre and 3 more — new on the calendar. Tap Further Out.
-Archive: +0 new past show(s), 169 total in archive.json
+  Act keys: 1769 rows with acts, 93 first seen today (93 upcoming)
+  Picks: 22 candidates, 16 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,968); Brandi Carlile: Burn The Set (52,968); Brandi Carlile: Burn The Set (52,968); Brandi Carlile: Burn The Set (52,968); High On Fire (18,646)
+  Map: 79 of 79 rooms have a spot
+  News: 1 new line(s): 4 new venues on the calendar: Conor Byrne Pub, Blue Moon Tavern, Black Lodge and 1 more.
+Archive: +3 new past show(s), 172 total in archive.json
   SEO page skipped (name too long): show/2026-12-18-el-corazon-rain-city-doom-fest-2026-w-yob-king-woman-earthless-c...
-  Pages: 2367 show pages, 75 venue pages; 5 festival pages; hubs tonight 24, week 104, weekend 54 (/seattle)
-  Sitemap: 2307 urls
+  Pages: 2167 show pages, 79 venue pages; 5 festival pages; hubs tonight 27, week 118, weekend 60 (/seattle)
+  Sitemap: 2111 urls
 Wrote seattle/newsletter/latest.html (7 nights, 3 pictures, 4 comedy, 0 Liner Notes)
 Wrote seattle/tonight/posts.json (8 nights)
-Wrote 2222 Seattle shows across 68 venues ({'venue feed': 1752, 'ticketmaster': 470}); 75 rooms in venues.json
-     403  Sea Monster Lounge
+Wrote 2022 Seattle shows across 72 venues ({'venue feed': 1552, 'ticketmaster': 470}); 79 rooms in venues.json
      177  Unexpected Productions
      114  Chop Suey
+      93  Sea Monster Lounge
       89  Emerald City Comedy Club
       84  The Triple Door
       79  Dimitriou's Jazz Alley
@@ -112,12 +118,14 @@ Wrote 2222 Seattle shows across 68 venues ({'venue feed': 1752, 'ticketmaster': 
       52  Substation
       51  Barboza
       47  Nectar Lounge
+      46  Conor Byrne Pub
       45  The Royal Room
       44  Paramount Theatre
       42  El Corazon
       32  The Funhouse
       31  Central Saloon
       29  The Rabbit Box
+      27  Blue Moon Tavern
       26  Add-a-Ball
       26  The Showbox
       25  Showbox SoDo
@@ -128,11 +136,9 @@ Wrote 2222 Seattle shows across 68 venues ({'venue feed': 1752, 'ticketmaster': 
       24  Bottlerocket Social Hall
       23  Egan's Ballard Jam House
       23  The Vera Project
+      22  Kremwerk
       22  Climate Pledge Arena
-      20  Kremwerk
       20  Darrell's Tavern
+      18  Black Lodge
+      17  Slim's Last Chance
       16  WaMu Theater
-      15  Gorge Amphitheatre
-      13  The 5th Avenue Theatre
-      10  Town Hall Seattle
-       9  Tacoma Dome
