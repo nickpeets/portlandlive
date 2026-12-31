@@ -1868,6 +1868,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 
 <!-- Bump ?v= whenever sampler/artist-resolver.js changes, or browsers keep the old copy (Dec 11 2026). -->
 <script src="/sampler/artist-resolver.js?v=20261231a"></script>
+<script src="/assets/live-drop.js?v=20261231a" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -3107,6 +3108,10 @@ function currentCity(){
   }catch(_){ return 'pdx'; }
 }
 function cityBase(){ return CITIES[currentCity()].base; }
+// A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
+// with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
+const DROP_BG = { pdx: '#2f4539', sea: '#0f2f5c', aus: '#2f2148' };
+function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
 // The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
 // from a setting, not the address).
 function homePath(){ return document.documentElement.classList.contains('ros-city-path') ? cityBase() + '/' : '/'; }
@@ -16104,6 +16109,8 @@ html.ros-app.ros-peek .sw-ov{display:flex;pointer-events:none}
 .ad.ad-pull{position:fixed;left:0;right:0;top:0;z-index:70;overflow:hidden;background:#f3ead7;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(20,14,10,.35);will-change:transform}
 .ad-hero{position:relative;height:calc(200px + var(--sat));overflow:hidden;background:#2f3e46}
 .ad-hero .sun{position:absolute;width:200px;height:200px;border-radius:50%;right:-40px;top:calc(40px + var(--sat))}
+.ad-drop{position:absolute;left:0;right:0;top:var(--sat);bottom:20px}
+.live-drop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ad-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ad-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.25) 0%,rgba(20,14,10,0) 35%,rgba(20,14,10,.7) 100%)}
 .ad-hero .txt{position:absolute;left:22px;right:22px;bottom:36px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
@@ -16692,7 +16699,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   function topOffset(){ var h = document.getElementById('siteHeader'); var b = h ? h.getBoundingClientRect().bottom : 0; return Math.max(0, Math.round(b)); }
   function place(){ ov.style.top = topOffset() + 'px'; }
   // The drawn stand-in poster (no imageUrl, or it fails): kicker, big slab name, a sun, a stripe band -- like the mock.
+  // Dec 31 2026 (Nick): now the city's living raindrop; the name is printed on the card just below it.
   function art(s){
+    var drop = dropStill(9, 56); if(drop) return '<div class="sw-art is-drop" style="background:' + drop + '"></div>';
     var p = PALS[hash(s.title || '') % PALS.length];
     var title = String(s.title || '');
     var m = title.match(/^(.*?)\s+(?:w\/|with|feat\.?|ft\.?|\+)\s+(.+)$/i);
@@ -17780,7 +17789,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var old = wrap.querySelector('.ad'); if(old) old.remove();
     root.classList.remove('ros-peek');
     AD.show = show; AD.kind = kind;
-    var s = show, p = palOf(s), sl = slugOf(s);
+    var s = show, p = palOf(s), sl = slugOf(s), drop = dropStill(5, 90);
     var hd = document.createElement('div'); hd.className = 'ad';
     var dl = (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) || '';
     var chips = chipsOf(s).map(function(c){ return '<span class="ad-fact">' + e(c) + '</span>'; }).join('')
@@ -17789,12 +17798,12 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var url = kind === 'upcoming' ? (s.affiliateUrl || s.venueUrl || '') : '';
     var fb = /(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(s.venueUrl).hostname; }catch(_){ return ''; } })());
     var tier = (typeof smTier === 'function') ? smTier(s.title, s.venue) : null;
-    hd.innerHTML = '<div class="ad-hero' + (s.imageUrl ? ' has-img' : '') + '" style="background:' + p[0] + '">'
-        + '<div class="sun" style="background:' + p[2] + '"></div>'
+    hd.innerHTML = '<div class="ad-hero' + (s.imageUrl ? ' has-img' : '') + '" style="background:' + (drop ? drop.split(' ')[0] : p[0]) + '">'
+        + (drop ? '<div class="ad-drop" style="background:' + drop + '"></div>' : '<div class="sun" style="background:' + p[2] + '"></div>')
         + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" onerror="this.parentNode.classList.remove(\'has-img\');this.nextSibling.remove();this.remove()"><div class="shade"></div>' : '')
         + '<button type="button" class="ad-back" aria-label="Back">' + ICON.down + '</button>'
         + '<button type="button" class="ad-share" aria-label="Share this show"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>'
-        + '<div class="txt"' + ' style="--hink:' + p[1] + '"' + '><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div></div>'
+        + (drop ? '' : '<div class="txt"' + ' style="--hink:' + p[1] + '"' + '><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div>') + '</div>'
       + '<div class="ad-sheet"><div class="ad-grab"></div>'
         + '<div class="ad-top" data-pick-slug="' + e(sl) + '"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
           + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'

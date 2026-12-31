@@ -36,6 +36,8 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
 - Raindrop scene for On This Day: copy og/austin/raindrop_scene.js, draw the city's own scene (no trademarked landmarks),
   save it as og/<key>/raindrop-bg.jpg, and add the city's colors to `TICKET` and `looks` in history/day_page.py and to
   `.hs-new[data-city=...]` in index.html. The layout stays the same for every city (Nick's standing rule).
+- The moving raindrop on shows with no picture: the city's colors and scene in `CITY` in assets/live-drop.js, its color in `DROP_BG`
+  in index.html, and the still drop, assets/drop-<key>.png. Without them the app keeps its plain colored stand-in.
 - Swap the dot color in `.city-dot-<code>` to match.
 
 ## 4. Check it
