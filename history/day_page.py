@@ -161,25 +161,27 @@ def instagram(e, i, p):   # Seattle's raindrop card; headline sizes stay calm
 def raindrop(e, i, p):   # Portland's Instagram card (Nick, Dec 31 2026): Mt. Hood and the St. Johns Bridge in the drop,
     # the venue and date on a ticket, the setlist handwritten on taped paper. Plain centered text looked "gobbledygooky" to him
     from PIL import ImageFilter
-    AMB, PAPER, PEN, BG = (233, 160, 102), (248, 241, 224), (43, 36, 32), (47, 69, 57)
-    im = Image.open(os.path.join(REPO, "assets/raindrop-portland.png")).convert("RGB"); d = ImageDraw.Draw(im)
+    PAPER, PEN = (248, 241, 224), (43, 36, 32)
+    art, AMB, TIX, BG = {"PORTLAND": ("assets/raindrop-portland.png", (233, 160, 102), RUST, (47, 69, 57)),   # picture, accent, ticket, background
+                         "SEATTLE": ("og/seattle/raindrop-bg.jpg", SKY, BLUE, NAVY)}[i["city"]]
+    im = Image.open(os.path.join(REPO, art)).convert("RGB"); d = ImageDraw.Draw(im)
     bar = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), n)
     pen = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/PermanentMarker.ttf"), int(n*S))
     def line(t, y, mk, n, fill, mw=920):
         while n > 20 and d.textlength(t, font=mk(n)) > mw: n -= 1
         d.text((540, y), t, font=mk(n), fill=fill, anchor="ms")
-    line("On this day in Portland", 564, bar, 42, AMB)
+    line(f"On this day in {i['city'].title()}", 564, bar, 42, AMB)
     ws = i["artist"].split()
     if d.textlength(i["artist"], font=tp._font(64)) > 936 and len(ws) > 1:
         k = min(range(1, len(ws)), key=lambda k: max(d.textlength(" ".join(q), font=tp._font(60)) for q in (ws[:k], ws[k:])))
         line(" ".join(ws[:k]), 636, tp._font, 64, CREAM); line(" ".join(ws[k:]), 704, tp._font, 64, CREAM); y = 704
     else: line(i["artist"], 662, tp._font, 96, CREAM); y = 662
-    if i["others"]: y += 48; line("with " + ", ".join(i["others"][:4]), y, bar, 34, CREAM)
+    if i["others"]: y += 64 if re.search("[gjpqy]", ws[-1] if y > 700 else i["artist"]) else 48; line("with " + ", ".join(i["others"][:4]), y, bar, 34, CREAM)
     # the ticket
     y += 30; h = 66; n = 32; day = f"{i['date']:%b} {i['date'].day}, {i['date'].year}".upper()
     while d.textlength(i["venue"], font=tp._font(n)) + d.textlength(day, font=bar(n+6)) > 780: n -= 1
     a = d.textlength(i["venue"], font=tp._font(n)); w = a + d.textlength(day, font=bar(n+6)) + 124; x = (1080-w)/2; px = x+a+62
-    d.rounded_rectangle((x, y, x+w, y+h), 10, fill=RUST)
+    d.rounded_rectangle((x, y, x+w, y+h), 10, fill=TIX)
     for v in (y, y+h): d.ellipse((px-11, v-11, px+11, v+11), fill=BG)
     for v in range(int(y)+17, int(y+h)-14, 10): d.rectangle((px-1.5, v, px+1.5, v+5), fill=BG)
     d.text((x+31, y+h/2), i["venue"], font=tp._font(n), fill=CREAM, anchor="lm"); d.text((px+31, y+h/2), day, font=bar(n+6), fill=CREAM, anchor="lm")
@@ -187,7 +189,7 @@ def raindrop(e, i, p):   # Portland's Instagram card (Nick, Dec 31 2026): Mt. Ho
     y = int(y+h+34); pw, ph = 860, 1186-y; paper = Image.new("RGBA", (pw*S, ph*S), PAPER+(255,)); q = ImageDraw.Draw(paper)
     ls = [re.sub(r"\s*\([^)]*cover\)", "", t) for t in songs(e)]
     if ls:
-        q.text((46*S, 46*S), "SETLIST", font=bar(28*S), fill=RUST, anchor="ls"); q.line((46*S, 60*S, (pw-46)*S, 60*S), fill=PEN, width=3*S)
+        q.text((46*S, 46*S), "SETLIST", font=bar(28*S), fill=TIX, anchor="ls"); q.line((46*S, 60*S, (pw-46)*S, 60*S), fill=PEN, width=3*S)
         rows = max(3, min(5, int((ph-84)//50))); cw = (pw-126)/2; step = (ph-84)/rows; big = min(36, int(step*.7))
         def split(t):   # a long title takes two rows instead of shrinking
             w = t.split()
@@ -196,7 +198,7 @@ def raindrop(e, i, p):   # Portland's Instagram card (Nick, Dec 31 2026): Mt. Ho
             k = min(cuts, key=lambda k: max(len(" ".join(w[:k])), len(" ".join(w[k:]))))
             return [" ".join(w[:k]), "   " + " ".join(w[k:])]
         def flow(n):   # the first n songs in two columns, or None when they don't fit
-            its = [(split(t), PEN) for t in ls[:n]] + ([([f"+ {len(ls)-n} more"], RUST)] if n < len(ls) else [])
+            its = [(split(t), PEN) for t in ls[:n]] + ([([f"+ {len(ls)-n} more"], TIX)] if n < len(ls) else [])
             half = -(-sum(len(t) for t, _ in its)//2); out = []; c = r = 0
             for t, col in its:
                 if c == 0 and r and r + len(t) > half: c, r = 1, 0
