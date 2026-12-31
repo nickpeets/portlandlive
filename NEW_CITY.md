@@ -68,6 +68,25 @@ comedy"). Leave the website link and the app line off until the city is open. Bi
 <City>, every night / <room> to <room>, N+ rooms / GO SEE LIVE MUSIC!" The website link goes on the
 accounts, and the first post goes out, only once the city is live.
 
+## 5b. The launch campaign, planned before the city opens
+
+Nick, Dec 31 2026: "whenever we open up a new city ... we need to schedule a marketing campaign full of social posts and
+liking prominent people in the city or organizations in the city that are music or comedy related, and really make a push
+to have a presence." Every city gets one, and Nick approves it as one batch.
+
+1. Copy og/campaign/austin.js to og/campaign/<key>.js and write eight posts over two weeks, noon city time, at least half
+   with comedy: Now in <City>, comedy, the app, one post only that city could have, What room are we missing?, weekend
+   picks on both Thursdays, and one more local theme (comedy open mics, jazz, neighborhoods).
+   `node og/campaign/cards.js og/campaign/<key>.js <folder>` draws them and names any that run too long.
+   The large drop: `node og/<key>/raindrop_scene.js big.png big`, saved as og/<key>/raindrop-big.jpg.
+2. List about 24 local Instagram accounts: rooms, comedy clubs, radio, press, promoters, bands and comics, some of them
+   well known. Open each one first: right place, still posting. A room's own site links to its account; don't guess.
+3. Post only once the city is live. Date a post that names rooms or neighborhoods on a day when they all have a show
+   (Seattle's neighborhood post was first set for a Tuesday when four of its five had none). Recheck each show, room count and app step the day before, and tap the link after.
+4. Follow three a day, by hand, from the day after the first post, and like two show posts from each. The city's Facebook
+   Page likes the same names' Pages. Stop for two days at any warning. No bulk tools, comments, messages, ads or boosts.
+5. Day 15: count followers, visits and rooms people suggested, and keep what worked.
+
 ## 6. Open it (only after Nick says yes)
 
 1. `python3 new_city.py open <key>` on the branch: search engines, footer, app links, sitemap line.
@@ -75,5 +94,5 @@ accounts, and the first post goes out, only once the city is live.
 3. Run supabase/schema-band-alerts-<key>.sql in Supabase.
 4. Run the city's listings job once, then repeat the hand check on the real site.
 5. On This Day: the first stories in history/<key>.json (rules: history/MEDIA.md), then a daily task like Seattle's.
-6. Put the city's address on both accounts, check it opens, then post.
+6. Put the city's address on both accounts, check it opens, then start the launch campaign (5b).
 7. Later: closed rooms to find (`GHOSTS_<CODE>` in index.html).

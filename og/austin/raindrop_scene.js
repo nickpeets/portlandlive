@@ -18,9 +18,9 @@ let bats='';for(const [x,y,s,a] of [[520,286,.62,-14],[566,330,.8,12],[486,362,.
 const wv=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="6" rx="3" fill="${LIL}"/>`;
 const scene=`<path d="${D}" fill="#f0a35f"/><g clip-path="url(#d)"><circle cx="540" cy="560" r="86" fill="#f8cf8a"/>${sky}${hills}<rect x="280" y="${W}" width="520" height="160" fill="${LAKE}"/>${br}${bats}${wv(500,738,84)}${wv(346,746,60)}${wv(660,752,70)}${wv(430,782,50)}${wv(560,790,90)}</g>`;
 const html=`<style>@font-face{font-family:A;src:url(data:font/ttf;base64,${b64('assets/AlfaSlabOne.ttf')})}@font-face{font-family:B;src:url(data:font/ttf;base64,${b64('assets/BarlowCondensed-SemiBold.ttf')})}body{margin:0;background:${BG};color:${CR};font-family:B}.a{position:absolute}.s{font-family:A}</style>
-<svg class=a width=1080 height=1350><defs><clipPath id=d><path d="${D}"/></clipPath></defs>${rain}<g transform="translate(${540-540*.56} ${140-176*.56}) scale(.56)">${scene}</g></svg>
+<svg class=a width=1080 height=1350><defs><clipPath id=d><path d="${D}"/></clipPath></defs>${rain}<g transform="${process.argv[3]==='big'?'':`translate(${540-540*.56} ${140-176*.56}) scale(.56)`}">${scene}</g></svg>
 <img class=a src="data:image/png;base64,${b64('logo_raindrop.png')}" style="left:72px;top:72px;width:76px"><div class="a s" style="left:166px;top:88px;font-size:36px">RAIN OR SHOWS</div>
 <div class="a s" style="left:72px;top:1226px;font-size:36px">GO SEE LIVE MUSIC!</div><div class=a style="right:72px;top:1232px;font-size:36px">rainorshows.com/austin</div>`;
-// Run: node og/austin/raindrop_scene.js bg.png, then save as og/austin/raindrop-bg.jpg. A new city copies this file and draws
+// Add the word big for the large drop the launch posts use (save as raindrop-big.jpg). Run: node og/austin/raindrop_scene.js bg.png, then save as og/austin/raindrop-bg.jpg. A new city copies this file and draws
 // its own scene and BG/RAIN colors; the drop, logo and text stay put. No trademarked landmarks.
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});await p.setContent(html);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:OUT});await b.close()})();
