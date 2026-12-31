@@ -27,10 +27,10 @@ create or replace function public.newsletter_join(p_email text, p_city text)
 returns text language plpgsql security definer set search_path = public as $$
 declare
   v_email text := lower(trim(coalesce(p_email, '')));
-  v_name text; v_ip text := md5('ros-nl:' || coalesce(public.request_ip(), '')); v_row public.newsletter_subs; v_url text;
+  v_name text; v_base text; v_ip text := md5('ros-nl:' || coalesce(public.request_ip(), '')); v_row public.newsletter_subs; v_url text;
 begin
   if length(v_email) > 254 or v_email !~ '^[a-z0-9][a-z0-9._+-]*@([a-z0-9-]+\.)+[a-z]{2,}$' then return 'bad'; end if;
-  select name into v_name from public.newsletter_cities where city = p_city and segment_id is not null;
+  select name, base into v_name, v_base from public.newsletter_cities where city = p_city and segment_id is not null;
   if v_name is null then return 'bad'; end if;
 
   perform pg_advisory_xact_lock(hashtext('newsletter_join'));      -- so the counts below hold
@@ -50,7 +50,7 @@ begin
     sends = case when newsletter_subs.sent_at > now() - interval '1 day' then newsletter_subs.sends + 1 else 1 end
   returning * into v_row;
 
-  v_url := 'https://rainorshows.com/#/newsletter/confirm/' || v_row.token;
+  v_url := 'https://rainorshows.com' || v_base || '/#/newsletter/confirm/' || v_row.token;
   perform public._ros_send_email(v_email, 'Confirm: ' || v_name || '''s shows, every Thursday',
     '<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#222;max-width:560px">'
     || '<p style="font-size:20px;font-weight:700;margin:0 0 8px">One tap and you''re in</p>'
