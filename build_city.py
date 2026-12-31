@@ -564,6 +564,16 @@ def far_events(city, today, have, cache):
     return out
 
 
+_BZ_SMALL = re.compile(r"(images\.zoogletools\.com/.*?/b%3A)[^/]+")
+
+
+def big_pictures(shows):
+    """Bandzoogle calendars link a 125-200 px copy of each picture; ask its image server for the 1000 px one."""
+    for s in shows:
+        if "zoogletools" in (s.get("imageUrl") or ""):   # [["resize",[1000,null,{"withoutEnlargement":true,"fit":"outside"}]]]
+            s["imageUrl"] = _BZ_SMALL.sub(r"\g<1>W1sicmVzaXplIixbMTAwMCxudWxsLHsid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlLCJmaXQiOiJvdXRzaWRlIn1dXV0%3D", s["imageUrl"])
+
+
 def mark_far(city, shows):
     """outOfTown on the shows at the city's faraway rooms: off the everyday feed, under Further Out (Portland's rule,
     Nick, Sep 21 and Dec 31 2026: an hour or more away, and smaller rooms about 20 miles out; big stages stay)."""
@@ -763,6 +773,7 @@ def build(key):
         print(f"  Leads skipped ({type(e).__name__}: {e})")
     from collections import Counter
     by_src = Counter("ticketmaster" if s.get("_tm") else "venue feed" for s in shows)
+    big_pictures(shows)
     pub = public(shows)
     # Act-level firstSeen + <city>/new-acts.json for band alerts (Portland's pass); the slug pass is the fallback.
     try:
