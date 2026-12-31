@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:34:44+00:00",
+  "at": "2026-12-31T17:50:35+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -202,7 +202,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 59394,
+      "bytes": 59187,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -262,7 +262,12 @@
     },
     "sunset": {
       "url": "https://sunsettavern.com/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://sunsettavern.com/"
+      "bytes": 63849,
+      "via": "plain",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
     },
     "clockout": {
       "url": "https://clockoutlounge.com/",
@@ -314,15 +319,26 @@
     },
     "addaball": {
       "url": "https://www.addaball.com/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://www.addaball.com/"
+      "bytes": 32419,
+      "via": "plain",
+      "hints": [
+        "venuepilot"
+      ],
+      "aeg_ids": []
     },
     "fremontabbey": {
       "url": "https://fremontabbey.org/events/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 253613,
+      "via": "plain",
+      "hints": [
+        "eventbrite.com",
+        "ticketweb.com"
+      ],
+      "aeg_ids": []
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1111912,
+      "bytes": 1111799,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -351,7 +367,10 @@
     },
     "royalroom": {
       "url": "https://theroyalroomseattle.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 71868,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "columbiacity": {
       "url": "https://columbiacitytheater.com/",
@@ -380,7 +399,10 @@
     },
     "laughs": {
       "url": "https://www.laughscomedyclub.com/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://www.laughscomedyclub.com/"
+      "bytes": 260942,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "jazzalley": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp",
@@ -429,7 +451,7 @@
     },
     "townhall": {
       "url": "https://townhallseattle.org/events/",
-      "bytes": 205702,
+      "bytes": 205424,
       "via": "plain",
       "hints": [
         "tribe-events",
@@ -469,7 +491,10 @@
     },
     "royalroom-wpjson": {
       "url": "https://theroyalroomseattle.com/wp-json/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 537587,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "vera-wpjson": {
       "url": "https://theveraproject.org/wp-json/",
@@ -487,7 +512,10 @@
     },
     "laughs-wpjson": {
       "url": "https://www.laughscomedyclub.com/wp-json/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://www.laughscomedyclub.com/wp-json/"
+      "bytes": 481978,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "townhall-tribe": {
       "url": "https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=50",
@@ -551,7 +579,12 @@
     },
     "fremontabbey-cal": {
       "url": "https://fremontabbey.org/calendar",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 27903,
+      "via": "plain",
+      "hints": [
+        "google.com/calendar"
+      ],
+      "aeg_ids": []
     },
     "skylark-cal": {
       "url": "https://www.skylarkcafe.com/calendar",
@@ -572,7 +605,7 @@
     "neumos-events": {
       "url": "https://www.neumos.com/events",
       "bytes": 35688,
-      "via": "plain",
+      "via": "tls",
       "hints": [
         "axs.com"
       ],
@@ -590,11 +623,21 @@
     },
     "sunset-2": {
       "url": "https://www.sunsettavern.com/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://www.sunsettavern.com/"
+      "bytes": 63849,
+      "via": "plain",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
     },
     "sunset-shows": {
       "url": "https://sunsettavern.com/shows/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://sunsettavern.com/shows/"
+      "bytes": 50363,
+      "via": "plain",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
     },
     "crocodile-page": {
       "url": "https://www.thecrocodile.com/the-crocodile",
@@ -673,11 +716,17 @@
     },
     "royalroom-events": {
       "url": "https://theroyalroomseattle.com/wp-json/wp/v2/event_listing?per_page=100",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 205049,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "royalroom-cal": {
       "url": "https://theroyalroomseattle.com/calendar/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 240344,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "vera-mc": {
       "url": "https://theveraproject.org/wp-json/my-calendar/v1/events",
@@ -688,7 +737,10 @@
     },
     "laughs-eb": {
       "url": "https://www.laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100",
-      "error": "ChallengeError: challenge signature 'One moment' from https://www.laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100"
+      "bytes": 314326,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "tractor-shows": {
       "url": "https://www.tractortavern.com/shows/",
@@ -725,7 +777,13 @@
     },
     "fremontabbey-events": {
       "url": "https://fremontabbey.org/events/?format=json",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 253613,
+      "via": "plain",
+      "hints": [
+        "eventbrite.com",
+        "ticketweb.com"
+      ],
+      "aeg_ids": []
     },
     "tripledoor-next": {
       "url": "https://thetripledoor.net/mainstage-calendar?month=1&year=2027",
@@ -765,7 +823,7 @@
     },
     "bluemoon": {
       "url": "https://www.thebluemoonseattle.com/",
-      "bytes": 715743,
+      "bytes": 715898,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -774,18 +832,18 @@
     },
     "darrells": {
       "url": "https://www.darrellstavern.com/",
-      "bytes": 142742,
+      "bytes": 142738,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
     "timstavern": {
       "url": "https://www.timslivemusic.com/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.timslivemusic.com/"
+      "error": "ChallengeError: challenge status 403 from https://www.timslivemusic.com/"
     },
     "slims": {
       "url": "https://www.slimslastchance.com/",
-      "bytes": 675782,
+      "bytes": 675803,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -813,7 +871,7 @@
     "jazzalley-2": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp?page=2",
       "bytes": 38137,
-      "via": "plain",
+      "via": "tls",
       "hints": [],
       "aeg_ids": []
     },
@@ -833,7 +891,7 @@
     },
     "darrells-cal": {
       "url": "https://darrellstavern.com/live-music-calendar/",
-      "bytes": 106165,
+      "bytes": 106088,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
