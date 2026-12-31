@@ -287,6 +287,11 @@ def suggest(name, url, page):
         m = re.search(rx, page, re.I)
         if m:
             one = unquote(m.group(1)).replace("@", "%40") if m.groups() else ""
+            if system == "RHP":      # .../event/<show>/<room>/<town>/: one page often covers several rooms
+                from collections import Counter
+                slugs = Counter(re.findall(r"/event/[^/\"']+/([a-z0-9-]+)/[a-z0-9-]+/?[\"']", page))
+                if slugs:
+                    return "\n".join(f'    {{"name": "{x} (RHP)", "parser": readers.rhp("{x}", "{x}"), "urls": ["{url}"]}},' for x, _ in slugs.most_common(4))
             f = lambda t: t.replace("{{", "{").replace("}}", "}").replace("{n}", name).replace("{u}", url.rstrip("/")).replace("{o}", o).replace("{1}", one)
             return f'    {{"name": "{name} ({system})", "parser": {f(parser)}, "urls": ["{f(addr)}"]}},'
     return None

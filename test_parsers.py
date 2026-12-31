@@ -2619,7 +2619,8 @@ def new_city_check():
         compile(rd("city_boise.py"), "city_boise.py", "exec")
         g = n["suggest"]("Room", "https://room.com/shows/", '<iframe src="https://calendar.google.com/calendar/embed?src=abc%40group.calendar.google.com&ctz=x">') or ""
         q = n["suggest"]("Room", "https://room.com/shows", "Static.SQUARESPACE_CONTEXT") or ""
-        ok = ok and "ical/abc%40group.calendar.google.com/public" in g and "shows?format=json" in q and n["suggest"]("R", "https://r.com", "plain") is None
+        h = n["suggest"]("Room", "https://room.com/", '<div class="rhpSingleEvent"><a href="https://room.com/event/a-band/the-room/reno-nevada/">') or ""
+        ok = ok and 'rhp("the-room", "the-room")' in h and "ical/abc%40group.calendar.google.com/public" in g and "shows?format=json" in q and n["suggest"]("R", "https://r.com", "plain") is None
     if not ok:
         print("  FAIL new city                      see new_city_check"); print("GATE FAILURE"); sys.exit(1)
     print("  ok   new city                      one command sets it up private, another opens it; ready readers found")

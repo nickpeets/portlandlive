@@ -12,6 +12,7 @@ unlisted, not secret.
 Key, name, state, state name, three-letter app code, clock, downtown, and the first three digits of its ZIP codes (for
 resale links). Commit and push the branch. The first build runs by itself and brings in every Ticketmaster show within 25
 miles, with show pages, venue pages and paid links. `<key>/probe.json` lists the busiest rooms.
+Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster and 373 resale links, 77 seconds after the push.
 
 ## 2. The rooms (most of the work)
 
