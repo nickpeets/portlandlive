@@ -3044,7 +3044,10 @@ def posters_check():
         **{f"https://b.com/e/{n}": '<meta property="og:image" content="https://b.com/front-door.jpg">' for n in range(5)},
         "https://frankkohl.com/": '<meta property="og:image" content="https://frankkohl.com/frank.jpg">',
         "https://www.ballardjamhouse.com/schedule.html": '<p>Fri Jan 8 7pm - Frank Kohl Trio, with John Stowell (guitar) <a href="https://frankkohl.com/">Website</a>'
-                                                         ' 9pm - Chip Parker sings <a href="https://chipparkersings.com/">Website</a></p>',
+                                                         ' 9pm - Silence of The Sea 9pm - Chip Parker sings <a href="https://chipparkersings.com/">Website</a></p>',
+        "https://chipparkersings.com/": '<meta property="og:image" content="http://chipparkersings.com/chip.jpg">',
+        "https://a.com/shows/gone": '<meta property="og:image" content="https://a.com/dead.jpg">',
+        "https://a.com/shows/sauce": '<meta property="og:image" content="https://a.com/saas/logos/image_179.webp">',
         "https://www.funhouselounge.com/": '<img src="/wp/roast.jpg" alt="Roast Battle Portland"><img src="/wp/header.png" alt="Funhouse Lounge">'
                                            '<img src="/wp/couch.jpg" alt="Couch Change: A Comedy Show">',
         "http://www.littleredhen.com/pages/cal.html": '<table><tr><td>2 Santa Poco $5 cover <a href="poster/1.jpg">poster</a></td><td>3 Jukebox $5 cover</td></tr></table>',
@@ -3058,6 +3061,7 @@ def posters_check():
     shows = [row("A", "One", "https://a.com/shows/one"), row("A", "Two", "https://a.com/shows/two"), row("A", "X", "https://a.com/private/x"),
              *[row("B", f"Band {n}{n}", f"https://b.com/e/{n}") for n in range(5)],
              row("Egan's Ballard Jam House", "Frank Kohl Trio"), row("Egan's Ballard Jam House", "Chip Parker sings"),
+             row("Egan's Ballard Jam House", "Silence of The Sea"), row("A", "Gone", "https://a.com/shows/gone"), row("A", "Sauce", "https://a.com/shows/sauce"),
              row("Funhouse Lounge", "Couch Change Comedy"), row("Funhouse Lounge", "Clue, the Improvised Mystery"),
              row("Little Red Hen", "Santa Poco"), row("Little Red Hen", "Jukebox"), row("Esther's Follies", "Esther's Follies"),
              row("C", "Dale Watson", ak=["dale watson"], imageUrl="https://static.spotapps.co/spots/1/full"),
@@ -3068,14 +3072,14 @@ def posters_check():
              row("D", "Ann Bee", ak=["ann bee"]),
              row("E", "Stocky", imageUrl="https://s1.ticketm.net/dam/c/1/x.jpg")]
     with tempfile.TemporaryDirectory() as tmp:
-        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0)
+        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u)
         before = dict(pages)
         pages.clear()   # the second build opens nothing it already knows
         again = [dict(s, imageUrl="") for s in shows[:2]]
-        p.fill(again, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0)
+        p.fill(again, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u)
         pages.update(before)
-    want = ["https://a.com/one.jpg", "https://a.com/two.webp", "", "", "", "", "", "", "https://frankkohl.com/frank.jpg", "",
-            "https://www.funhouselounge.com/wp/couch.jpg", "", "http://www.littleredhen.com/pages/poster/1.jpg", "", p.SERIES["Esther's Follies"],
+    want = ["https://a.com/one.jpg", "https://a.com/two.webp", "", "", "", "", "", "", "https://frankkohl.com/frank.jpg", "https://chipparkersings.com/chip.jpg", "", "", "https://a.com/saas/logos/image_179.webp",
+            "https://www.funhouselounge.com/wp/couch.jpg", "", "https://www.littleredhen.com/pages/poster/1.jpg", "", p.SERIES["Esther's Follies"],
             "https://static.spotapps.co/spots/1/full", "https://static.spotapps.co/spots/1/full", "", "https://static.spotapps.co/spots/2/full",
             "https://c.com/old-band-dec-12-flyer.jpg", "", "https://static.spotapps.co/spots/3/full", "https://static.spotapps.co/spots/3/full", "", "https://s1.ticketm.net/dam/c/1/x.jpg"]
     have = [s["imageUrl"] for s in shows]
