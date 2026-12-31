@@ -7,10 +7,7 @@ Seattle: build for 2026-12-31
   El Corazon + The Funhouse (calendar): 78 shows
   Neumos (events): 71 shows
   Barboza (events): 51 shows
-  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://centralsaloon.com/music-events/ (https://centralsaloon.com/music-events/)
-  note: Central Saloon (JSON-LD): nothing at its main address, trying https://www.centralsaloon.com/
-  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://www.centralsaloon.com/ (https://www.centralsaloon.com/)
-  Central Saloon (JSON-LD): 0 shows
+  Central Saloon (JSON-LD): 31 shows
   The Royal Room (calendar): 46 shows
   Substation (event feed): 51 shows
   Dimitriou's Jazz Alley (calendar): 80 shows
@@ -18,7 +15,6 @@ Seattle: build for 2026-12-31
   Darrell's Tavern (typed list): 21 shows
   Egan's Ballard Jam House (typed schedule): 23 shows
   Skylark Cafe (calendar): 6 shows
-  KEPT: Central Saloon -- scraped 0 today; showing 31 from the last good scrape (0 day(s) ago)
   note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
   Ticketmaster: 2 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
@@ -39,23 +35,20 @@ Seattle: build for 2026-12-31
   Left out: 32 show(s) at excluded rooms
   Address kept: 2027-02-16-neumos-gutta-child-tour-w-tiger-lewis -> 2027-02-16-neumos-gutta-child-tour
   Address kept: 2027-03-15-neumos-bo-staloch-w-ryman -> 2027-03-15-neumos-bo-staloch-the-too-big-too-big-tour
+  Address kept: 2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quintet -> 2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quartet
   Address kept: 2027-03-28-neumos-charlotte-adig-ry-bolis-pupul -> 2027-03-28-neumos-charlotte-adigery-w-bolis-pupul
   Address kept: 2027-03-31-neumos-butcher-brown -> 2027-03-31-neumos-butcher-brown-21-and-over
   Address kept: 2027-04-08-neumos-gus-dapperton-w-booyah-kids -> 2027-04-08-neumos-gus-dapperton
   Address kept: 2027-04-13-neumos-destroy-boys-w-illuminati-hotties-the-rat-utopia-experiment -> 2027-04-13-neumos-destroy-boys
-  Address kept: 2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quintet -> 2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quartet
-  Addresses kept: 7 show(s) whose title changed since the last feed
-  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
-  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
-  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
-  WARN: Vivid: catalog didn't come; 520 resale links kept from 2026-12-31
-  Affiliate links: 218 Ticketmaster, 520 Vivid resale, of 1254 shows
+  Address kept: 2027-01-09-el-corazon-for-the-love-invitational-w-con-crete-dyspherix-forced-to-watch-hillside-77-hell-awaits-the-slayer-tribute-lilith-re-buried-karaoke -> 2027-01-09-el-corazon-for-the-love-invitational-w-con-crete-dyspherix-forced-to-watch-hillside-77-hell-awaits-the-slayer-tribute-lilith-karaoke
+  Addresses kept: 8 show(s) whose title changed since the last feed
+  Vivid: 1019 catalog nights at our rooms -> 521 resale links
+  Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 90; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 48; ShoWare Center 28; Q Nightclub - Seattle 25; Angel of the Winds Arena 24; Mount Baker Theatre 21; Tacoma Dome 19; Alaska Airlines Arena 18; Edmonds Center for the Arts 17; Arctic Club Hotel 16; Seattle University Redhawk Center 15; Tacoma Little Theatre 14; Federal Way Performing Arts Center 13; Bagley Wright Theatre 12; Baba Yaga 11; National Nordic Museum 10; Muckleshoot Events Center 8; Nate Jacksons Super Funny Comedy Club 8; Woodland Park Zoo 8; Suquamish Clearwater Casino 7; Starfire Sports Complex 7; McMenamins Elks Temple 6; Seattle Public Library 6; Emerald Queen Casino 6; Airport Tavern 6; Bainbridge Performing Arts 6; APEX Art and Culture Center 5
+  Affiliate links: 218 Ticketmaster, 521 Vivid resale, of 1254 shows
   Affiliate audit: 218 tracked link(s); 0 need a look
-  HEALTH: venue Central Saloon, kind zero, scraped 0, shown 31, since 2026-12-31, drops 2027-01-08, days 0, why ChallengeError: challenge status 202 from https://www.centralsaloon.com/
-  HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 520 links kept from 2026-12-31, dropped after 3 days.
   band edits: 5
-  Act keys: 1163 rows with acts, 1 first seen today (1 upcoming)
-  Picks: 22 candidates, 16 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,961); Brandi Carlile: Burn The Set (52,961); Brandi Carlile: Burn The Set (52,961); Brandi Carlile: Burn The Set (52,961); High On Fire (18,644)
+  Act keys: 1163 rows with acts, 0 first seen today (0 upcoming)
+  Picks: 22 candidates, 16 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,961); Brandi Carlile: Burn The Set (52,961); Brandi Carlile: Burn The Set (52,961); Brandi Carlile: Burn The Set (52,961); High On Fire (18,645)
 Archive: +0 new past show(s), 160 total in archive.json
   SEO page skipped (name too long): show/2026-12-18-el-corazon-rain-city-doom-fest-2026-w-yob-king-woman-earthless-c...
   Pages: 1399 show pages, 67 venue pages; hubs tonight 15, week 62, weekend 32 (/seattle)
