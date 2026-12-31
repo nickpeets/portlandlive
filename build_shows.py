@@ -2379,14 +2379,14 @@ def vivid_fetch_feed():
 _VIVID_CITY_TAIL = re.compile(r"\s*(?:-|,|at)?\s*(?:seattle|portland|wa|or|washington|oregon)\s*$")
 
 
-def _vivid_norm(name):
+def _vivid_norm(name, tail=None):
     """Loose venue key so 'Paramount Theatre - Seattle' meets 'Paramount Theatre' and 'Showbox at the
     Market' meets 'The Showbox' only through VIVID_VENUE_MAP (Dec 17 2026: Seattle's big rooms had no
     resale links because the catalog spells them differently)."""
     n = (name or "").lower().replace("&", " and ").replace("theater", "theatre")
     n = re.sub(r"[\u2019'`.]", "", n)
     for _ in range(3):
-        n = _VIVID_CITY_TAIL.sub("", n.strip())
+        n = (tail or _VIVID_CITY_TAIL).sub("", n.strip())
     n = re.sub(r"^the\s+", "", n)
     return re.sub(r"[^a-z0-9]+", " ", n).strip()
 
@@ -2394,9 +2394,14 @@ def _vivid_norm(name):
 VIVID_UNMATCHED = {}   # in-area catalog venues the site doesn't know, with counts (written to the build log)
 
 
-def vivid_index(feed_text, venue_names, zips=None):
-    """{(venue, date): (tracked_url, lowest_price)} for Portland-area rows at
-    venues the site knows. Pure; used by the suite against a saved sample."""
+def vivid_index(feed_text, venue_names, zips=None, places=None):
+    """{(venue, date): (tracked_url, lowest_price)} for rows at venues the
+    site knows. Pure; used by the suite against a saved sample.
+
+    zips: the city's ZIP prefixes. They decide what is local on their own;
+    without them it is Oregon and Washington (Portland). Until Dec 31 2026 the
+    OR/WA test ran even with ZIPs, so a city in any other state got no links.
+    places: the city's name and state, the words its catalog names end with."""
     lines = feed_text.splitlines()
     if not lines:
         return {}
@@ -2408,8 +2413,11 @@ def vivid_index(feed_text, venue_names, zips=None):
         return {}
     known = set(venue_names)
     loose = {}
+    tail = None
+    if places:
+        tail = re.compile(r"\s*(?:-|,|at)?\s*\b(?:" + "|".join([re.escape(p.lower()) for p in places if p] + ["seattle", "portland", "wa", "or", "washington", "oregon"]) + r")\s*$")
     for k in known:
-        loose.setdefault(_vivid_norm(k), set()).add(k)
+        loose.setdefault(_vivid_norm(k, tail), set()).add(k)
     VIVID_UNMATCHED.clear()
     out = {}
     for line in lines[1:]:
@@ -2417,15 +2425,15 @@ def vivid_index(feed_text, venue_names, zips=None):
         if len(cols) <= max(ix[k] for k in need):
             continue
         addr = cols[ix["Text3"]]
-        if not _VIVID_AREA.search(addr):
+        if not zips and not _VIVID_AREA.search(addr):
             continue
         if zips:
-            mz = re.search(r"\b(\d{5})\b", addr)
+            mz = re.search(r", [A-Z]{2} (\d{5})\b", addr)
             if not mz or not mz.group(1).startswith(tuple(zips)):
                 continue
         venue = VIVID_VENUE_MAP.get(cols[ix["Text1"]], cols[ix["Text1"]])
         if venue not in known:
-            cand = loose.get(_vivid_norm(venue)) or set()
+            cand = loose.get(_vivid_norm(venue, tail)) or set()
             if len(cand) == 1:
                 venue = next(iter(cand))
             else:
