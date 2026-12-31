@@ -203,7 +203,8 @@ def make(city, date, root=REPO):
     e = next((x for x in json.load(open(os.path.join(HERE, city + ".json")))["entries"] if x["date"] == date), None)
     if not e: raise SystemExit(f"no {city} entry dated {date}")
     i = info(e, city)
-    if not i["line"]: print(f'note: no "line" in the {date} entry, so the ticket has no story line', file=sys.stderr)
+    if not i["line"] and date > "2026-12-31":   # every new story needs one, or the ticket is half empty again
+        raise SystemExit(f'the {date} entry has no "line". Add one (40-65 characters, one true thing from the story; see history/MEDIA.md), then run this again')
     rel = f"history/{date}/" if city == "portland" else f"history/{city}/{date}/"
     out = os.path.join(root, rel); os.makedirs(out, exist_ok=True)
     DESIGNS[DESIGN](i, os.path.join(out, "card.jpg"))
