@@ -1,4 +1,5 @@
 -- Weekly newsletter (Nick Nov 19 2026; rebuilt Nov 25 2026).
+-- SENDING NOW LIVES IN schema-newsletter-cities.sql (Dec 31 2026, one letter per city). Don't re-run this one alone.
 --
 -- Every Thursday at 9am Pacific, every Rain Or Shows account holder gets the
 -- week's shows. The nightly build writes og/newsletter/latest.html

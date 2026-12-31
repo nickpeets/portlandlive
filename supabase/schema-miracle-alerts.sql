@@ -1,5 +1,6 @@
 -- ============================================================================
 -- Miracle alerts (Nov 25 2026).
+-- SENDING NOW LIVES IN schema-newsletter-cities.sql (Dec 31 2026, by city). Do not re-run this one alone.
 --
 -- Nick: whenever someone posts a miracle, every Rain Or Shows account holder
 -- gets an email, and the email links to that show's page.

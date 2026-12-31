@@ -580,6 +580,13 @@ def build(key):
         write_pages(city, pub, venues, out_dir, past)
     except Exception as e:
         print(f"  WARN: {city.LABEL} show/venue pages not written ({type(e).__name__}: {e})")
+    if getattr(city, "LISTED", True):   # its Thursday email (<city>/newsletter/latest.html), once the city is open
+        try:
+            import newsletter
+            newsletter.build(pub, bs.make_slug, HERE, key=city.KEY, label=city.LABEL, base=getattr(city, "BASE", "/" + city.KEY),
+                             rooms=getattr(city, "PICK_ROOMS", None))
+        except Exception as e:
+            print(f"  WARN: {city.LABEL} newsletter not written ({type(e).__name__}: {e})")
     print(f"Wrote {len(pub)} {city.LABEL} shows across {len(rooms)} venues ({dict(by_src)}); "
           f"{len(venues)} rooms in venues.json")
     for v, c in rooms.most_common(40):

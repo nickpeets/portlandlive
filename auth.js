@@ -314,6 +314,8 @@
         '<label class="av-edit-note" style="padding:2px 0 0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-pymk-pref="show_card" checked> Show People you may know</label>' +
         // Message emails (Sep 22 2026): one email per unread conversation.
         '<label class="av-edit-note" style="padding:2px 0 0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-dm-email checked> Email me about messages and follow requests</label>' +
+        // Which cities' newsletter (Dec 31 2026): its own small page, also linked from every newsletter.
+        '<a class="av-edit-note" style="padding:6px 0 0;display:inline-block;text-decoration:underline" href="#/newsletter">Newsletter city</a>' +
       "</div>";
     const sel = slot.querySelector("[data-vis-select]");
     const msg = slot.querySelector("[data-vis-msg]");
@@ -329,6 +331,7 @@
       }).catch(function () {});
     };
     slot._readPymk();
+    slot.querySelector('a[href="#/newsletter"]').addEventListener("click", function () { if (window.quickMenuClose) window.quickMenuClose(); });
     const dmEmailBox = slot.querySelector("[data-dm-email]");
     Promise.resolve(sb.rpc("dm_email_pref_get")).then(function (r) {
       if (r && !r.error && dmEmailBox) dmEmailBox.checked = r.data !== false;
