@@ -6,6 +6,7 @@ Exit 2 (LOOK) means part of it couldn't be checked from this computer: open it i
 
     python3 postcheck.py --history portland [2026-12-31]     On This Day: story, its page and its picture
     python3 postcheck.py --tonight [2026-12-31]              the noon TONIGHT posts, Facebook and Instagram
+    python3 postcheck.py --tonight --city seattle [date]     the same for another city
     python3 postcheck.py --text "<caption>" [--about "<act>"]  every link in a caption (or pass bare links)
 
 A pass means the pages load, are the right ones, and their pictures load. For a claim about how something works,
@@ -88,8 +89,8 @@ def link(url, about="", day=""):
     img = meta(page, "og:image")
     return picture(urllib.parse.urljoin(url, img)) if img else f"{url}: no picture for the preview"
 
-def tonight(day):
-    d = feed("/og/tonight/posts.json")
+def tonight(day, city="portland"):
+    d = feed("/og/tonight/posts.json" if city == "portland" else f"/{city}/tonight/posts.json")
     if d is None: return ["the list of TONIGHT posts won't load"]
     e = next((x for x in d.get("posts", []) if x["date"] == day), None)
     if not e: return [f"no TONIGHT post is ready for {day}"]
@@ -108,7 +109,7 @@ def main(a):
     if "--history" in a:
         city = opt("--history"); res = [(f"{city} story", history(city, a[0] if a else today(), about))]
     elif "--tonight" in a:
-        a.remove("--tonight"); res = [("TONIGHT", x) for x in tonight(a[0] if a else today())]
+        city = opt("--city") or "portland"; a.remove("--tonight"); res = [("TONIGHT", x) for x in tonight(a[0] if a else today(), city)]
     else:
         text = opt("--text") + " " + " ".join(a)
         urls = [u.rstrip(".,!?)") for u in re.findall(r"https?://\S+|(?<![\w/.@])rainorshows\.com[^\s]*", text)]

@@ -4,6 +4,9 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### TONIGHT picks, hand-added shows and fixes for every city
+
+**2026-12-31** (Nick: "we should have the same operating structure in any city."). Seattle's and Austin's builds now pick each night's TONIGHT show the way Portland's does and draw its Instagram picture in a new look (Nick: "revisit the design"): the city's rainy background and raindrop, the band's photo as a taped print, and the room, day and time on a ticket. Files: `<city>/tonight/posts.json`, rooms from `TONIGHT_ROOMS` in city_<city>.py. Nothing posts by itself; Supabase still reads only Portland's file. `postcheck.py --tonight --city <city>` checks them. DROP_SHOWS now works in every city, and a show added by hand goes in `<city>/hand_shows.json`. The picks also skip jam nights and drop "(18+)", "(2 nights!)" and "w/ Support TBA" from names, Portland included. NEW_CITY.md section 7 lists everything an open city runs.
 ### A calmer footer
 
 **2026-12-31** (Nick: "that footer is busy.. you could cut out the CITIES: and just put the city names"). Same links, about half the words, no capitals or labels. Tonight, This week, This weekend and Venues now show in every city and open that city's pages (they were Portland only). "Submit a show" is "Send in a show".

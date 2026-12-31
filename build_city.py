@@ -531,6 +531,23 @@ def link_check(city, shows):
     return warn
 
 
+def hand_rows(out_dir):
+    """Shows added by hand, from corrections and new-show emails: <city>/hand_shows.json, a list of rows written
+    like the city's shows.json. finish() drops them once they are past; delete a row when the venue lists it."""
+    try:
+        with open(os.path.join(out_dir, "hand_shows.json")) as fh:
+            rows = json.load(fh)
+        rows = [dict(r) for r in rows if r.get("title") and r.get("venue") and r.get("date")]
+    except FileNotFoundError:
+        return []
+    except Exception as e:   # noqa: BLE001  (a typo there must never stop the listings)
+        print(f"::warning::hand_shows.json not read ({type(e).__name__}: {e})")
+        return []
+    if rows:
+        print(f"  Hand-added shows: {len(rows)}")
+    return rows
+
+
 def build(key):
     city = _city(key)
     set_clock(city)
@@ -570,6 +587,7 @@ def build(key):
         finally:
             bs._sv().VENUE_INFO = saved
         print(f"  Ticketmaster: {len(events)} events -> {m} matched to venue rows, {a} added")
+    rows = bs.drop_wrong_rows(rows) + hand_rows(out_dir)
     if hasattr(city, "tidy"):   # a new city's own title rules, before slugs exist
         n0 = len(rows)
         rows = city.tidy(rows)
@@ -668,6 +686,12 @@ def build(key):
                              rooms=getattr(city, "PICK_ROOMS", None))
         except Exception as e:
             print(f"  WARN: {city.LABEL} newsletter not written ({type(e).__name__}: {e})")
+        if getattr(city, "TONIGHT_ROOMS", None):   # tonight's picks and their Instagram pictures (<city>/tonight/)
+            try:
+                import tonight_post
+                tonight_post.build_city(city, pub, bs.make_slug, HERE)
+            except Exception as e:   # noqa: BLE001
+                print(f"  WARN: {city.LABEL} TONIGHT picks not written ({type(e).__name__}: {e})")
     print(f"Wrote {len(pub)} {city.LABEL} shows across {len(rooms)} venues ({dict(by_src)}); "
           f"{len(venues)} rooms in venues.json")
     for v, c in rooms.most_common(40):
