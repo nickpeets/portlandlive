@@ -1892,8 +1892,9 @@ def affiliate_audit(shows):
 # "Only places it takes a while to get to": roughly an hour or more from
 # downtown Portland. These rooms' shows carry outOfTown: true; the site keeps
 # them out of the everyday feed and shows them under the Out of Town button
-# (and in search, on venue pages and show pages as usual). Newberg, Ridgefield,
-# Sauvie Island and the like stay local. McMinnville is the line (~1 hr).
+# (and in search, on venue pages and show pages as usual). Since Dec 31 2026
+# small rooms in Newberg, Ridgefield, Estacada and Aurora are out too (below);
+# Ridgefield's big stages and Sauvie Island stay local.
 EUGENE_LATLONG = "44.0521,-123.0868"
 # Ticketmaster pulls outside the Portland radius, one small circle per town.
 # Only venues in VENUE_INFO (or TM_VENUE_MAP) are kept; everything else in the
@@ -1917,6 +1918,15 @@ OUT_OF_TOWN_VENUES = {
     "PRAx",                       # Corvallis (Oregon State, Dec 15 2026)
     "The Pickled Fish",           # Long Beach WA
     "Aurora Vineyards",           # Aurora (Nick, Dec 31 2026: about 20 miles, but he wants it here)
+    # Smaller rooms about 20 miles out (Nick, Dec 31 2026: "smaller venues are in the further out section"). The big
+    # stages there, Cascades Amphitheater and ilani (both Ridgefield), stay on the main page.
+    "Ridgefield Craft Brewing",   # Ridgefield WA
+    "Old Liberty Theater",        # Ridgefield WA
+    "Stoller Wine Bar Newberg",   # Newberg
+    "Wolves & People Bar",        # Newberg
+    "Chehalem Valley Brewing",    # Newberg
+    "Chehalem Cultural Center",   # Newberg
+    "The Cazadero",               # Estacada
     "Hayden Homes Amphitheater",  # Bend
     "Gorge Amphitheatre",         # George WA
     "Volcanic Theatre Pub",       # Bend
