@@ -298,7 +298,7 @@ body{
 .controls-inner .ctl-row + .ctl-row .ctl-group{display:contents}
 #followingPill{order:0} #followingPill[hidden]{display:none} #venuesPill{order:1} #picksPill{order:2} #comedyPill{order:3} #festivalsPill{order:4}
 #allAgesPill{order:5} #outOfTownPill{order:6} #storiesPill{order:8}
-#storiesPill{text-decoration:none} #storiesPill[hidden]{display:none} .controls-inner .ctl-row + .ctl-row .browse-pill{order:9}
+#storiesPill{text-decoration:none} #storiesPill[hidden],#festivalsPill[hidden],#outOfTownPill[hidden]{display:none!important} .controls-inner .ctl-row + .ctl-row .browse-pill{order:9}
 
 .search-pill{flex:1 1 auto;min-width:220px;background:rgba(255,255,255,.14)}
 .search-pill input{flex:1;width:100%}
@@ -1601,7 +1601,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
           <option value="comedy">Comedy</option>
           <option value="festivals" id="phoneBrowseFestivals" hidden>Festivals</option>
           <option value="allages">All Ages</option>
-          <option value="outoftown">Further Out</option>
+          <option value="outoftown" id="phoneBrowseFar">Further Out</option>
           <option value="history">On This Day</option>
           <option value="stories" id="phoneBrowseStories" hidden>Liner Notes</option>
         </select>
@@ -1677,7 +1677,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
           <option value="picks">Nick’s Picks</option>
           <option value="allages">All Ages</option>
           <option value="festivals" id="browseFestivals" hidden>Festivals</option>
-          <option value="outoftown">Further Out</option>
+          <option value="outoftown" id="browseFar">Further Out</option>
         </select>
       </div>
       </div>
@@ -2725,7 +2725,7 @@ function liveFestivals(){
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const meta = state.festivalsMeta || [];
   if(meta.length) return meta; // the view shows upcoming AND recent, so any entry earns the pill
-  return FESTIVALS.filter(f => f.end >= today);
+  return currentCity() === 'pdx' ? FESTIVALS.filter(f => f.end >= today) : [];   // this list is Portland's
 }
 
 // Normalize a title for matching: lowercase + collapse whitespace.
@@ -6240,14 +6240,28 @@ function badgeCheckNew(before, after){
 // (schema-stories.sql). A story is a title, a cover photo and a list of
 // blocks -- text (light markdown), photo, and a live show card.
 let STORIES_VISIBLE = false, STORIES_WRITER = false;
+// A story belongs to the city its title names ("Today in Seattle ..."), and to Portland when it names none (Dec 31 2026,
+// Nick: another city's things were turning up on Seattle). A city with no stories shows no Liner Notes button; a link
+// straight to a story still opens it anywhere.
+let STORIES_HERE = false;
+function srHere(x){
+  const t = String((x && x.title) || '');
+  const k = Object.keys(CITIES).find(function(c){ return c !== 'pdx' && new RegExp('\\bin ' + CITIES[c].name + '\\b', 'i').test(t); }) || 'pdx';
+  return k === currentCity();
+}
 let SR_DIRTY = function(){ return false; };   // the open editor has unsaved changes
 window.addEventListener('beforeunload', function(ev){ if(SR_DIRTY()){ ev.preventDefault(); ev.returnValue = ''; } });
 async function storiesCheck(){
   const sb = window.__plAuth;
-  if(!sb){ STORIES_VISIBLE = STORIES_WRITER = false; storiesNav(); return; }
+  if(!sb){ STORIES_VISIBLE = STORIES_WRITER = STORIES_HERE = false; storiesNav(); return; }
   const [v, w] = await Promise.all([safeRpc(sb.rpc('stories_visible')), safeRpc(sb.rpc('is_writer'))]);
   STORIES_VISIBLE = !!(v && !v.error && v.data);
   STORIES_WRITER = !!(w && !w.error && w.data);
+  STORIES_HERE = STORIES_VISIBLE;
+  if(STORIES_VISIBLE && !STORIES_WRITER && currentCity() !== 'pdx'){
+    const l = await safeRpc(sb.rpc('stories_list'));
+    STORIES_HERE = ((l && !l.error && l.data) || []).some(function(x){ return srLive(x) && srHere(x); });
+  }
   storiesNav();
 }
 // A small dot on the Liner Notes button (and the phone Browse button) when a
@@ -6263,7 +6277,7 @@ async function linerNotesDot(){
   if(!STORIES_VISIBLE){ on(false); return; }
   const sb = window.__plAuth; if(!sb){ on(false); return; }
   const r = await safeRpc(sb.rpc('stories_list'));
-  const newest = ((r && !r.error && r.data) || []).filter(function(x){ return srLive(x) && x.published_at; })
+  const newest = ((r && !r.error && r.data) || []).filter(function(x){ return srLive(x) && srHere(x) && x.published_at; })
     .map(function(x){ return Date.parse(x.published_at); }).sort(function(a, b){ return b - a; })[0] || 0;
   let seen = 0; try{ seen = +localStorage.getItem(LN_SEEN) || 0; }catch(_){}
   on(newest > seen && Date.now() - newest < 14 * 864e5);
@@ -6274,9 +6288,9 @@ function linerNotesSeen(){
   const o = document.getElementById('phoneBrowseStories'); if(o) o.textContent = 'Liner Notes';
 }
 function storiesNav(){
-  const p = document.getElementById('storiesPill'); if(p) p.hidden = !STORIES_VISIBLE;
-  const o = document.getElementById('phoneBrowseStories'); if(o) o.hidden = !STORIES_VISIBLE;
-  const f = document.getElementById('footStories'); if(f) f.hidden = !STORIES_VISIBLE;
+  const p = document.getElementById('storiesPill'); if(p) p.hidden = !STORIES_HERE;
+  const o = document.getElementById('phoneBrowseStories'); if(o) o.hidden = !STORIES_HERE;
+  const f = document.getElementById('footStories'); if(f) f.hidden = !STORIES_HERE;
   if(!/^#\/(stories|story)(\/|$)/.test(location.hash || '')) linerNotesDot();
 }
 function srInline(t){
@@ -6562,7 +6576,7 @@ async function renderStoriesRoute(){
   const r = await safeRpc(sb.rpc('stories_list'));
   if(parseRoute().type !== 'stories') return;
   const rows = (r && !r.error && r.data) || [];
-  const pub = rows.filter(srLive);
+  const pub = rows.filter(function(x){ return srLive(x) && srHere(x); });
   const sched = rows.filter(srScheduled).sort(function(a, b){ return Date.parse(a.published_at) - Date.parse(b.published_at); });
   const drafts = rows.filter(function(s){ return s.status !== 'published'; });
   let html = '<div class="sr-page"><div class="sr-kicker">Liner Notes</div>';
@@ -6583,7 +6597,7 @@ async function renderStoriesRoute(){
     }
   }
   if(!pub.length){
-    html += '<p class="sub-lead">No stories yet.' + (STORIES_WRITER ? ' Start one with <b>New story</b>.' : '') + '</p>';
+    html += '<p class="sub-lead">No stories yet' + (currentCity() === 'pdx' ? '' : ' in ' + esc(CITIES[currentCity()].name)) + '.' + (STORIES_WRITER ? ' Start one with <b>New story</b>.' : '') + '</p>';
   } else {
     html += pub.map(function(s, i){
       const href = '#/story/' + esc(s.slug);
@@ -6840,7 +6854,7 @@ async function mountStoryStrip(wrap){
   const anchor = wrap.querySelector('.gw-banner'); if(anchor) anchor.insertAdjacentElement('afterend', host); else wrap.insertBefore(host, wrap.firstChild);
   const sb = window.__plAuth; if(!sb){ host.remove(); return; }
   const r = await safeRpc(sb.rpc('stories_list'));
-  const s = ((r && !r.error && r.data) || []).find(function(x){ return srLive(x); });
+  const s = ((r && !r.error && r.data) || []).find(function(x){ return srLive(x) && srHere(x); });
   if(!host.isConnected || !s || Date.now() - new Date(s.published_at).getTime() > 5 * 864e5){ host.remove(); return; }
   host.href = '#/story/' + encodeURIComponent(s.slug);
   host.innerHTML = (s.cover_url ? '<span class="sr-strip-img" style="background-image:url(\'' + esc(s.cover_url) + '\')"></span>' : '')
@@ -10799,6 +10813,8 @@ async function mountPhotoStrip(wrap){
     const r = await Promise.resolve(sb.rpc('latest_photos', { p_limit: 20 })).catch(function(e){ return { error: e }; });
     if(r.error || !host.isConnected) return;
     rows = r.data || [];
+    // Everyone's photos come back together; away from Portland, keep the ones from this city's rooms (Dec 31 2026).
+    if(currentCity() !== 'pdx'){ const here = new Set(state.shows.map(s => s.venue)); rows = rows.filter(x => here.has(x.venue)); }
     PH_STRIP_CACHE = { at: Date.now(), rows: rows };
   }
   if(!host.isConnected || !rows.length) return;
@@ -12190,13 +12206,15 @@ $('#outOfTownToggle') && $('#outOfTownToggle').addEventListener('click',()=>{
   if(!bar || !el) return;
   let items = [];
   try{
-    const r = await fetch(`/news.json?v=${Math.floor(Date.now()/60000)}`, {cache:'no-store'});
-    const d = await r.json();
+    const get = function(u){ return fetch(`${u}?v=${Math.floor(Date.now()/60000)}`, {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }); };
+    const [d, own] = await Promise.all([get('/news.json'), currentCity() === 'pdx' ? {} : get(cityBase() + '/news.json')]);
     const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     items = (d.items || []).filter(i => i && i.text && (!i.from || i.from <= today) && (!i.until || i.until >= today));
     // news.json is written by Portland's build: its venue, festival and Miracle lines are Portland's, so other
-    // cities show only the lines for everyone (Dec 30 2026: Seattle was advertising Portland's Folk Festival).
-    if(currentCity() !== 'pdx') items = items.filter(function(i){ return /^(hand|members):/.test(i.key || ''); });
+    // cities take only the welcome line and Nick's own lines from it (Dec 30 2026: Seattle was advertising Portland's
+    // Folk Festival), and add their own new rooms and Miracles from <city>/news.json (Dec 31 2026).
+    if(currentCity() !== 'pdx') items = (own.items || []).filter(i => i && i.text && (!i.from || i.from <= today) && (!i.until || i.until >= today))
+      .concat(items.filter(function(i){ return /^(hand|members):/.test(i.key || ''); }));
   }catch(_){ return; }
   // Lines written from the header menu (Sep 18 2026) lead the rotation. The
   // Supabase client loads after this script, so wait for it briefly; the
@@ -12213,6 +12231,16 @@ $('#outOfTownToggle') && $('#outOfTownToggle').addEventListener('click',()=>{
       items = fresh.concat(items);
     }
   }catch(_){}
+  // A line of Nick's for one city is saved as "[Seattle] the line" (the menu's city box). One with no tag runs everywhere,
+  // unless it names another city and not this one. Welcome lines are never touched: new members are for everyone.
+  const names = Object.keys(CITIES).map(function(c){ return CITIES[c].name; }), here = CITIES[currentCity()].name;
+  items = items.map(function(i){ return Object.assign({}, i); }).filter(function(i){
+    if(!/^hand:/.test(i.key || '')) return true;
+    const m = String(i.text).match(/^\[([^\]]+)\]\s*/);
+    if(m && names.indexOf(m[1]) >= 0){ i.text = i.text.slice(m[0].length); return m[1] === here; }
+    const said = names.filter(function(n){ return new RegExp('\\b' + n + '\\b').test(i.text); });
+    return !said.length || said.indexOf(here) >= 0;
+  });
   if(!items.length) return;
   let k = 0;
   const phone = window.matchMedia ? window.matchMedia('(max-width:600px)') : { matches: false };
@@ -12270,6 +12298,9 @@ $('#outOfTownToggle') && $('#outOfTownToggle').addEventListener('click',()=>{
   }
 })();
 function revealFestivalsPill(){
+  // Further Out only shows where the city has rooms that far away (Dec 31 2026: it opened on nothing in Seattle).
+  const far = !(state.shows || []).length || state.shows.some(s => s.outOfTown);
+  ['outOfTownPill', 'browseFar', 'phoneBrowseFar'].forEach(id => { const el = document.getElementById(id); if(el) el.hidden = !far; });
   if(!liveFestivals().length) return;
   const pill = document.getElementById('festivalsPill');
   const opt  = document.getElementById('browseFestivals');
@@ -12481,6 +12512,8 @@ $('#browseSelect').addEventListener('change', e => {
   var cur = currentCity();
   // The footer names the city you're in, on the website and in the app (Dec 30 2026: it said Portland everywhere).
   var fc = document.getElementById('footCity'); if(fc) fc.textContent = CITIES[cur].name + ', ' + CITIES[cur].state;
+  // The app is one page for every city, so its title is set here; a city's website already has its own.
+  if(cur !== 'pdx') document.title = document.title.replace(/Portland/, CITIES[cur].name);
   var far = document.getElementById('outOfTownPill'); if(far && cur !== 'pdx') far.title = 'Shows a long drive from ' + CITIES[cur].name;
   // On the website the city name in the masthead opens the same list (Dec 30 2026, Nick).
   var web = !document.documentElement.classList.contains('ros-app');
@@ -13953,7 +13986,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .handle-edit-row input{flex:1;min-width:0;font-family:'Bitter',Georgia,serif;font-size:13px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:8px;padding:6px 8px}
 .handle-edit-row input:focus{outline:2px solid var(--water-d);outline-offset:1px}
 .handle-edit-msg{font-family:'Bitter',Georgia,serif;font-size:10.5px;color:#7c6a55;min-height:1.1em;margin-top:4px}
-.ticker-edit input[type="text"],.ticker-edit input[type="date"]{width:100%;box-sizing:border-box;font-family:'Bitter',Georgia,serif;font-size:13px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:8px;padding:6px 8px;margin-top:4px}
+.ticker-edit input[type="text"],.ticker-edit input[type="date"],.ticker-edit select{width:100%;box-sizing:border-box;font-family:'Bitter',Georgia,serif;font-size:13px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:8px;padding:6px 8px;margin-top:4px}
 .ticker-edit-row{display:flex;align-items:center;gap:6px;margin-top:4px}
 .ticker-head{display:flex;justify-content:space-between;align-items:center}
 .ticker-caret{opacity:.7}
@@ -17042,6 +17075,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     });
     html += '<div class="sw-mh">Sections</div>';
     SECS.forEach(function(x){
+      if((x[0] === 'festivals' || x[0] === 'outOfTown') && !secCount(x[0]) && curSec() !== x[0]) return;   // nothing there in this city
       if(x[0] === 'history' && !appWebUrl()) return;   // this city's website isn't announced yet
       var on = curSec() === x[0];
       html += '<button type="button" role="menuitemradio" aria-checked="' + on + '" data-sw-sec="' + x[0] + '"' + (on ? ' class="on"' : '') + '>'

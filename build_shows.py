@@ -2998,9 +2998,13 @@ def _group_running_venue_lines(auto):
     return rest, {"venue:" + v for day in names for v in names[day] if len(names[day]) > 1}
 
 
-def update_news(shows, venues, today):
+def update_news(shows, venues, today, path=NEWS_FILE, city=None):
+    # Another city's build (Dec 31 2026, Nick: the bar must be "city specific, but not necessarily in users") keeps its
+    # own file: its new rooms and free tickets only. Festivals are Portland's list; the welcome line and the lines
+    # Nick writes are shared, and the site reads those from Portland's file.
+    first = bool(city) and not os.path.exists(path)
     try:
-        with open(NEWS_FILE) as f:
+        with open(path) as f:
             news = json.load(f)
     except Exception:
         news = {"items": []}
@@ -3024,6 +3028,8 @@ def update_news(shows, venues, today):
     # batch of each kind is on the bar (a newer one retires the older), the
     # Further Out rooms get their own line, and names are listed busiest
     # first so "and N more" hides the small rooms, not the big ones.
+    if first:                       # a city's first file: its rooms aren't news, only the next ones are
+        seen |= {"venue:" + v for v in live}
     fresh = [v for v in live if "venue:" + v not in seen and "venue:" + v not in grouped_venues]
     fresh.sort(key=lambda v: (-live[v], v))
     stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
@@ -3047,7 +3053,7 @@ def update_news(shows, venues, today):
     # festival is on the bar from 30 days before it starts until its last
     # day, then off -- rebuilt every run, not announced once.
     fest_live = set()
-    for f in load_festivals():
+    for f in ([] if city else load_festivals()):
         key = "fest:" + f["slug"]
         start, end = f.get("start") or "", f.get("end") or f.get("start") or ""
         if not start or end < today.isoformat() or start > (today + datetime.timedelta(days=30)).isoformat():
@@ -3099,7 +3105,7 @@ def update_news(shows, venues, today):
     # new joiner appears at the front and a week-old one drops off; the line
     # vanishes when nobody has joined in a week. Keyed by its window so the
     # announced-once rule never freezes it.
-    members = [m for m in fetch_new_members(datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7))
+    members = [] if city else [m for m in fetch_new_members(datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7))
                if (m.get("display_name") or "").strip()]
     members.sort(key=lambda m: m.get("joined_at") or "", reverse=True)
     for k in [k for k in auto if str(k).startswith("member")]:
@@ -3120,7 +3126,7 @@ def update_news(shows, venues, today):
     # keyed "hand:<id>" so the page shows a line once even when it reads both.
     for k in [k for k in auto if str(k).startswith("hand:")]:
         del auto[k]
-    for t in fetch_ticker_lines():
+    for t in ([] if city else fetch_ticker_lines()):
         if t.get("id") and (t.get("text") or "").strip():
             new_lines["hand:" + t["id"]] = {"text": t["text"].strip(), "until": t.get("run_until") or today.isoformat()}
 
@@ -3156,7 +3162,7 @@ def update_news(shows, venues, today):
             and not (str(i.get("key", "")).startswith("miracle:") and "at face value" in (i.get("text") or ""))]
     news["items"] = hand + sorted(kept, key=lambda i: i.get("from", ""), reverse=True)
     news["announced"] = sorted(seen | set(auto))
-    with open(NEWS_FILE, "w") as f:
+    with open(path, "w") as f:
         json.dump(news, f, indent=1, ensure_ascii=False)
     if new_lines:
         _s = [v if isinstance(v, str) else v["text"] for v in list(new_lines.values())[:3]]
