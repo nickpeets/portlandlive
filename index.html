@@ -3076,6 +3076,11 @@ function currentCity(){
   }catch(_){ return 'pdx'; }
 }
 function cityBase(){ return CITIES[currentCity()].base; }
+// The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
+// from a setting, not the address).
+function homePath(){ return document.documentElement.classList.contains('ros-city-path') ? cityBase() + '/' : '/'; }
+// Where a show's page lives (Dec 31 2026): <base>/show/<slug>/. A Portland show opened from another city is Portland's.
+function showBase(s){ return s && s._pdx ? '' : cityBase(); }
 // Links from the app out to the website (Dec 29 2026). WEB_CITIES lists the cities whose website is announced:
 // add a city's code at its launch and the app starts linking to it. Until then this returns '' (no link).
 // iPhone: a _blank link to our own address opens Safari. Android's app keeps our own address inside itself, so
@@ -3264,7 +3269,7 @@ function filtered(){
         if(ARCHIVE_ROWS){
           const seen = new Set(out.map(s => s._slug || makeSlug(s)));
           ARCHIVE_ROWS.forEach(function(s){
-            if(s.date >= dq.from && s.date <= dq.to && !seen.has(s._slug)){
+            if(!s._pdx && s.date >= dq.from && s.date <= dq.to && !seen.has(s._slug)){
               const t = s.contentType || 'music';
               if(state.audit || t === (state.comedy ? 'comedy' : 'music')) out.push(s);
             }
@@ -3672,7 +3677,7 @@ function mountPastMatches(wrap){
     const d = new Date(today + 'T12:00:00'); d.setDate(d.getDate() - 90);
     const from = d.toISOString().slice(0,10);
     const kind = state.comedy ? 'comedy' : 'music';
-    let rows = ((a && a.shows) || []).filter(function(s){
+    let rows = archHere(a).filter(function(s){
       return s.date && s.date >= from && s.date < today && (s.contentType || 'music') === kind;
     });
     rows = filterByQuery(rows, q, showSearchText)
@@ -4788,7 +4793,7 @@ function renderVenues(){
       if(pastMode) wrap.appendChild(past);
       loadArchive().then(function(a){
         if(state.selectedVenue !== vname) return;
-        const rows = ((a && a.shows) || []).filter(function(x){ return x.venue === vname && x.date && x.date < todayPacific; })
+        const rows = archHere(a).filter(function(x){ return x.venue === vname && x.date && x.date < todayPacific; })
           .sort(function(x, y){ return y.date < x.date ? -1 : y.date > x.date ? 1 : 0; });
         const n = document.querySelector('.venue-header [data-vpast-n]'); if(n) n.textContent = rows.length;
         const most = document.querySelector('.venue-header [data-vmost]');
@@ -5097,10 +5102,18 @@ function makeSlug(show){
 
 let _archivePromise = null;
 let ARCHIVE_ROWS = null;   // archive.json rows once a past-date search asks for them
+function archHere(a){ return ((a && a.shows) || []).filter(function(s){ return !s._pdx; }); }
 function loadArchive(){
   if(!_archivePromise){
-    _archivePromise = fetch('/archive.json?v=' + Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){ return r.json(); })
-      .catch(function(){ return {shows:[]}; });
+    const get = function(base){ return fetch(base + '/archive.json?v=' + Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){ return r.json(); })
+      .catch(function(){ return {shows:[]}; }); };
+    // Another city has its own past shows (Dec 31 2026), listed first. Portland's come along, marked _pdx, for band
+    // pages and stubs; the city's own search and venue pages leave them out (archHere).
+    const b = cityBase();
+    _archivePromise = !b ? get('') : Promise.all([get(b), get('')]).then(function(l){
+      const pdx = l[1].shows || []; pdx.forEach(function(s){ s._pdx = true; });
+      return { shows: (l[0].shows || []).concat(pdx) };
+    });
   }
   return _archivePromise;
 }
@@ -5113,7 +5126,9 @@ function loadArchive(){
 // a URL with none is read from its path.
 function appHash(){
   if(location.href.indexOf('#') >= 0) return location.hash || '';
-  var p = location.pathname, m;
+  var p = location.pathname, m, b = cityBase();
+  // /seattle/show/<slug>/ is a show address too (Dec 31 2026: without this every Seattle show page came up empty).
+  if(b && p.indexOf(b + '/') === 0) p = p.slice(b.length);
   if((m = /^\/show\/([^\/]+)\/?$/.exec(p))) return '#/show/' + m[1];
   if((m = /^\/venue\/([^\/]+)\/?$/.exec(p))) return '#/venue/' + m[1];
   if((m = /^\/band\/([^\/]+)\/?$/.exec(p))) return '#/band/' + m[1];
@@ -5228,16 +5243,16 @@ function enterVenueState(name){
 function syncSharePath(route){
   try{
     var want = '/';
-    if(route.type === 'show' && route.slug) want = '/show/' + encodeURIComponent(route.slug) + '/';
-    else if(route.type === 'venue' && route.slug) want = '/venue/' + encodeURIComponent(route.slug) + '/';
+    if(route.type === 'show' && route.slug) want = cityBase() + '/show/' + encodeURIComponent(route.slug) + '/';
+    else if(route.type === 'venue' && route.slug) want = cityBase() + '/venue/' + encodeURIComponent(route.slug) + '/';
     else if(route.type === 'band' && route.slug) want = '/band/' + encodeURIComponent(route.slug) + '/';
     else if(route.type === 'giveaway') want = '/giveaway/';
     else if(route.type === 'story' && route.key) want = '/og/story/' + encodeURIComponent(route.key) + '/';
     if(want !== '/'){
       // The page has its own address: show only that, no #/... tail.
       if(location.pathname !== want || location.href.indexOf('#') >= 0) history.replaceState(history.state, '', want + location.search);
-    } else if(location.pathname !== '/'){
-      history.replaceState(history.state, '', '/' + location.search + location.hash);
+    } else if(location.pathname !== homePath()){
+      history.replaceState(history.state, '', homePath() + location.search + location.hash);
     }
     // Marks this browser as one that uses the app, so a refresh of a clean
     // /show/<slug>/ address (which the server answers with the static page)
@@ -5411,8 +5426,32 @@ async function renderShowRoute(slug){
   // The hash may have changed again while archive.json was in flight (fast
   // back/forward navigation) — bail rather than render a stale route.
   if(parseRoute().slug !== slug) return;
-  if(!show){ renderShowNotFound(wrap, slug); return; }
+  if(!show){
+    renderShowNotFound(wrap, slug);
+    const k = await cityWithShow(slug);
+    if(k && parseRoute().slug === slug) goCityShow(slug, k);
+    return;
+  }
   renderShowDetail(wrap, show, kind);
+}
+// A link can name another city's show (a phone alert opened while the app is on Portland). Find the other city that
+// has a page for it, once per show, and open it there (Dec 31 2026).
+async function cityWithShow(slug){
+  const key = 'ros:cityshow:' + slug;
+  try{ if(sessionStorage.getItem(key)) return ''; sessionStorage.setItem(key, '1'); }catch(_){ return ''; }
+  for(const k in CITIES){
+    if(k === currentCity()) continue;
+    try{ if((await fetch(CITIES[k].base + '/show/' + encodeURIComponent(slug) + '/', { method: 'HEAD' })).ok) return k; }catch(_){}
+  }
+  return '';
+}
+// Open a show in another city: the app switches city and reloads, the website goes to that city's page.
+function goCityShow(slug, k){
+  if(!document.documentElement.classList.contains('ros-app')){ location.assign(CITIES[k].base + '/show/' + encodeURIComponent(slug) + '/'); return; }
+  try{ localStorage.setItem('ros:city', k); }catch(_){}
+  const u = '/' + location.search + '#/show/' + encodeURIComponent(slug);
+  if(location.pathname !== '/') location.replace(u);
+  else { history.replaceState(null, '', u); location.reload(); }   // same page, only the hash differs: reload by hand
 }
 
 function renderShowNotFound(wrap, slug){
@@ -9503,8 +9542,7 @@ async function inboxOpenThread(idx){
     // website go to that city's show page.
     if(item.kind === 'bandnew' && item.slug && (item.base || '') !== cityBase()){
       let c = 'pdx'; for(const k in CITIES){ if(CITIES[k].base === (item.base || '')) c = k; }
-      if(document.documentElement.classList.contains('ros-app')){ try{ localStorage.setItem('ros:city', c); }catch(_){} location.replace('/#/show/' + item.slug); }
-      else location.assign((item.base || '') + '/show/' + item.slug + '/');
+      goCityShow(item.slug, c);
       return;
     }
     if(item.slug) location.hash = slugHref(item.slug); return;
@@ -12173,7 +12211,7 @@ $('#followingToggle').addEventListener('click',()=>{
     // leave any profile or show page for the feed.
     state.q=''; $('#searchInput').value='';
     if(typeof window.quickMenuClose === 'function') window.quickMenuClose();
-    if(appHash() || location.pathname !== '/'){ history.replaceState(null, '', '/'); }
+    if(appHash() || location.pathname !== homePath()){ history.replaceState(null, '', homePath()); }
   }
   $('#followingToggle').classList.toggle('on',state.following);
   render();
@@ -12540,7 +12578,7 @@ function wiShowLink(show){
   var slug = show && (show._slug || show.slug || makeSlug(show));
   // The clean URL: a real page the build writes per show, so the link
   // unfurls with the show's title and poster. It opens the app at #/show.
-  if(slug) return WI_SHOW_BASE + "show/" + encodeURIComponent(slug) + "/";
+  if(slug) return WI_SHOW_BASE.replace(/\/$/, "") + showBase(show) + "/show/" + encodeURIComponent(slug) + "/";
   if(show.id != null) return WI_SHOW_BASE + "#show-" + encodeURIComponent(show.id);
   if(show.venueUrl) return show.venueUrl;
   return WI_SHOW_BASE;
@@ -12593,7 +12631,7 @@ function wiShare(){
 // then copy the link (Android's WebView has no navigator.share).
 function rosShowUrl(show){
   var sl = show._slug || show.slug || (typeof makeSlug === 'function' ? makeSlug(show) : '');
-  return 'https://rainorshows.com/show/' + sl + '/';
+  return 'https://rainorshows.com' + showBase(show) + '/show/' + sl + '/';
 }
 // Link only (Dec 19 2026, Nick: "share from the app different from website"):
 // with text too, the app sent a second bubble repeating the title under the
@@ -12713,7 +12751,7 @@ window.addEventListener("popstate", routeIfChanged);
    rewired to call this yet. */
 function goHome(){
   if(appHash() && appHash() !== '#') NAV_FRESH = true;   // the feed it lands on is new, not a Back
-  if(location.pathname !== '/'){ try{ history.pushState(null, '', '/'); }catch(_){} }
+  if(location.pathname !== homePath()){ try{ history.pushState(null, '', homePath()); }catch(_){} }
   location.hash = '';
   state.view='shows'; state.selectedVenue=null;
   state.tonight=false; state.thisWeek=false; state.picks=false; state.byHood=false;
@@ -14712,8 +14750,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
   // A show in another city: the app switches to that city, the website goes to that city's page.
   function openShow(slug, k){
     if(!k || k === currentCity()){ location.hash = '#/show/' + encodeURIComponent(slug); return; }
-    if(document.documentElement.classList.contains('ros-app')){ try{ localStorage.setItem('ros:city', k); }catch(_){} history.replaceState(null, '', '/' + location.search + '#/show/' + encodeURIComponent(slug)); location.reload(); }
-    else location.assign(CITIES[k].base + '/show/' + encodeURIComponent(slug) + '/');
+    goCityShow(slug, k);
   }
   function sb(){ return window.__plAuth || null; }
   function needIn(what){ if(state._signedIn) return true; if(typeof flashStub === 'function') flashStub('Sign in to ' + what); var b = document.getElementById('authSignInBtn'); if(b) b.click(); return false; }
@@ -17397,6 +17434,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   // Round 4: links into the app from a phone notification (/show/<slug>/, /#/u/<handle>) or an in-page
   // link to a show's share page open the show inside the app, never the static share page.
   function appGo(u){
+    var b = cityBase(); if(b && (u || '').indexOf(b + '/show/') === 0) u = u.slice(b.length);
     var m = /^\/show\/([^\/?#]+)\/?(?:[?#].*)?$/.exec(u || '');
     if(m && !/^(tonight|this-week|this-weekend)$/.test(m[1])){ try{ lightboxClose(); }catch(_){} if(SW.open) hide(); location.hash = '#/show/' + m[1]; return; }
     var h = /^\/(#\/.*)$/.exec(u || '');
@@ -17456,6 +17494,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       return r;
     };
   }
+  // The listings can arrive before this script has been read (Dec 31 2026): a page opened straight from a link was
+  // then drawn without the app's version, and a show page stayed blank. Draw it again.
+  if(state.shows && state.shows.length && /^(show|venue|band)$/.test(parseRoute().type)) setTimeout(reRenderCurrentView, 0);
   // A heart tapped anywhere keeps the show page's bar in step.
   if(typeof toggleFavKey === 'function'){
     var _tfk = toggleFavKey;
@@ -17584,7 +17625,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     // The venue page's Swipe button is gone (Nick, Dec 15 2026: "doesn't work, and we don't need it").
     Promise.resolve(typeof loadArchive === 'function' ? loadArchive() : null).then(function(a){
       var box = wrap.querySelector('[data-ap-vpast]'); if(!box || state.selectedVenue !== name) return;
-      var past = ((a && a.shows) || []).filter(function(s){ return s.venue === name && s.date && s.date < t; }).sort(function(x, y){ return x.date < y.date ? 1 : -1; }).slice(0, 12);
+      var past = archHere(a).filter(function(s){ return s.venue === name && s.date && s.date < t; }).sort(function(x, y){ return x.date < y.date ? 1 : -1; }).slice(0, 12);
       box.innerHTML = past.length ? past.map(function(s){ s._slug = s._slug || makeSlug(s); return '<a href="#/show/' + encodeURIComponent(s._slug) + '">' + e(headliner(s)) + ' · ' + e(typeof bpShortDate === 'function' ? bpShortDate(s.date) : s.date) + '</a>'; }).join(' &nbsp;·&nbsp; ') : 'No past shows on record yet.';
     }, function(){});
   }
