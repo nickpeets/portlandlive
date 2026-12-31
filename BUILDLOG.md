@@ -6,7 +6,7 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ### On This Day ticket: a line from the story fills the empty cream
 
-**2026-12-31** (Nick, on the Seattle ticket: "This looks pretty good, but there's a lot of cream space."; on six before and afters: "i like the new fuller"). ticket() in history/day_page.py now sets the band as wide as it goes in both cities, prints the entry's new `line` under it, and adds "32 YEARS AGO" and a bigger drop on the stub. The gaps are shared out evenly, so long and short names both fill the space. How to write a `line` is in history/MEDIA.md. Used from the Dec 31 stories on (Nick: "revise current one"); older pictures are left as posted.
+**2026-12-31** (Nick, on the Seattle ticket: "This looks pretty good, but there's a lot of cream space."; on six before and afters: "i like the new fuller"). ticket() in history/day_page.py now sets the band as wide as it goes in both cities, prints the entry's new `line` under it, and adds "32 YEARS AGO" and a bigger drop on the stub. The gaps are shared out evenly, so long and short names both fill the space. How to write a `line` is in history/MEDIA.md, and day_page.py stops and asks for one if a new story has none. Used from the Dec 31 stories on (Nick: "revise current one"); older pictures are left as posted.
 
 ### cd5940da — Neumos and Barboza lists asked for with Chrome's handshake
 
