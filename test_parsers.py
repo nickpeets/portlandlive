@@ -2542,13 +2542,13 @@ def seattle_whole_lists_check():
 def further_out_check():
     """Dec 31 2026 (Nick): Aurora Vineyards belongs in Further Out; the flag must not touch anything else on the show."""
     import build_shows as bs
-    rows = [{"venue": v, "address": "x", "outOfTown": True} for v in ("Aurora Vineyards", "PRAx", "Doug Fir Lounge")]
+    rows = [{"venue": v, "address": "x", "outOfTown": True} for v in ("Aurora Vineyards", "PRAx", "Wolves & People Bar", "Doug Fir Lounge", "Cascades Amphitheater", "ilani")]
     bs.mark_out_of_town(rows)
-    if [r.get("outOfTown") for r in rows] != [True, True, None] or any(r["address"] != "x" for r in rows):
+    if [r.get("outOfTown") for r in rows] != [True, True, True, None, None, None] or any(r["address"] != "x" for r in rows):
         print(f"  FAIL further out                   {rows}")
         print("GATE FAILURE")
         sys.exit(1)
-    print("  ok   further out                   Aurora Vineyards marked, address kept, Doug Fir not")
+    print("  ok   further out                   Aurora Vineyards and small Newberg rooms marked, address kept, Doug Fir and Ridgefield's big stages not")
 
 
 def vivid_retry_check():
