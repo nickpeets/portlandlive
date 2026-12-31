@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:13:19+00:00",
+  "at": "2026-12-31T22:06:58+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -202,7 +202,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 59394,
+      "bytes": 59187,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -230,7 +230,7 @@
     },
     "crocodile": {
       "url": "https://www.thecrocodile.com/",
-      "bytes": 257262,
+      "bytes": 187290,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -252,7 +252,7 @@
     },
     "tractor": {
       "url": "https://www.tractortavern.com/",
-      "bytes": 101070,
+      "bytes": 101069,
       "via": "plain",
       "hints": [
         "opendate.io",
@@ -338,7 +338,7 @@
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1111570,
+      "bytes": 1111815,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -358,7 +358,7 @@
     },
     "substation": {
       "url": "https://www.substationseattle.com/",
-      "bytes": 153585,
+      "bytes": 153584,
       "via": "plain",
       "hints": [
         "eventbrite.com"
@@ -451,7 +451,7 @@
     },
     "townhall": {
       "url": "https://townhallseattle.org/events/",
-      "bytes": 205978,
+      "bytes": 205702,
       "via": "plain",
       "hints": [
         "tribe-events",
@@ -794,7 +794,7 @@
     },
     "conorbyrne": {
       "url": "https://www.conorbyrnepub.com/",
-      "bytes": 184398,
+      "bytes": 163165,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -839,7 +839,7 @@
     },
     "timstavern": {
       "url": "https://www.timslivemusic.com/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.timslivemusic.com/"
+      "error": "ChallengeError: challenge status 403 from https://www.timslivemusic.com/"
     },
     "slims": {
       "url": "https://www.slimslastchance.com/",
@@ -871,9 +871,17 @@
     "jazzalley-2": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp?page=2",
       "bytes": 38137,
-      "via": "tls",
+      "via": "plain",
       "hints": [],
       "aeg_ids": []
+    },
+    "bluemoon-frames": {
+      "url": "https://www.thebluemoonseattle.com/calendar",
+      "error": "HeadlessUnavailable: playwright not installed"
+    },
+    "whitehorse-frames": {
+      "url": "https://www.thewhitehorseaustin.com/",
+      "error": "HeadlessUnavailable: playwright not installed"
     },
     "conorbyrne-dec": {
       "url": "https://www.conorbyrnepub.com/api/open/GetItemsByMonth?month=12-2026&collectionId=676e3ce0982ca631ce4061ca",
@@ -891,7 +899,7 @@
     },
     "darrells-cal": {
       "url": "https://darrellstavern.com/live-music-calendar/",
-      "bytes": 106165,
+      "bytes": 106088,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
