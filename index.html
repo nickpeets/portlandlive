@@ -6488,14 +6488,16 @@ async function renderHistoryRoute(date){
   try{ if(typeof trackView === 'function') trackView('/#/history' + (date ? '/' + date : '')); }catch(_){}
   const d = await histLoad();
   if(parseRoute().type !== 'history') return;
-  const all = (d.entries || []).slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+  // Dec 31 2026 (Nick opened a post's link just after midnight and got "Today's piece isn't up yet"): each piece
+  // is now written the day before, stays out of sight until its day, and until today's is in, the newest one shows.
   const today = (typeof pacificTodayISO === 'function' ? pacificTodayISO() : new Date().toISOString().slice(0, 10));
-  let e = date ? all.find(function(x){ return x.date === date; }) : (all.find(function(x){ return x.date === today; }) || all.find(function(x){ return x.mmdd === today.slice(5); }));
+  const all = (d.entries || []).filter(function(x){ return x.date <= today; }).sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+  let e = date ? all.find(function(x){ return x.date === date; }) : (all.find(function(x){ return x.date === today; }) || all[0]);
   const parts = e && histParts(e);
   let html = '<article class="sr-page sr-article hs-page hs-new" data-city="' + esc(histFile(currentCity())) + '">';
   if(parts) html += histPiece(e, parts, city);
   else if(e) html += '<h1 class="sr-title">' + esc(e.title) + '</h1><div class="sr-paper">' + String(e.body || '').split(/\n\s*\n/).map(function(b){ return '<p>' + b.split('\n').map(esc).join('<br>') + '</p>'; }).join('') + '</div>';
-  else html += '<h1 class="sr-title">On This Day in ' + esc(city) + '</h1><p class="sub-lead">Today\u2019s piece isn\u2019t up yet. Check back later today.</p>';
+  else html += '<h1 class="sr-title">On This Day in ' + esc(city) + '</h1><p class="sub-lead">' + (date ? 'There\u2019s no story for that day.' : 'The first story is on its way.') + '</p>';
   const rest = all.filter(function(x){ return !e || x.date !== e.date; }), FIRST = 18;
   if(rest.length){
     html += '<section class="hs-more"><h2>More days</h2><div class="hs-stubs">' + rest.slice(0, FIRST).map(histStub).join('') + '</div>'
