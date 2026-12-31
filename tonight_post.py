@@ -8,6 +8,7 @@ at noon Pacific and posts today's entry to the Page through the Graph API.
 """
 import datetime
 import json
+import math
 import os
 import re
 
@@ -22,6 +23,10 @@ TIERS = [
      "Aladdin", "McMenamins Grand Lodge"],
     ["Polaris Hall", "Mississippi Studios", "Doug Fir", "Alberta Rose",
      "Hawthorne Theatre", "Star Theater", "Dante", "Holocene", "Lola"],
+    # Dec 30 2026: smaller music rooms where a known band can still be the
+    # night's best show (The Motet at The Get Down lost to Beethoven).
+    ["Jack London Revue", "The Get Down", "The Goodfoot", "LaVerne's",
+     "Mission Theater", "Realm", "Laurelthirst", "Turn! Turn! Turn!"],
 ]
 
 # Not a band show: skip for the TONIGHT post.
@@ -51,6 +56,25 @@ SKIP = re.compile(r"""(?ix)\b(
 # Dec 10 2026 (Nick okayed the fix): Holiday Pops Spectacular (orchestra),
 # 45th Parallel Holiday Variety Show and The Jinkx & DeLa Holiday Show (drag
 # comedy) were all queued as TONIGHT picks; the words above keep them out.
+
+# Dec 30 2026 (Nick: "you couldn't have picked a hipper show than a classical
+# music show for New Year's Eve to promote on socials?"): "New Year's Eve with
+# Beethoven's Ninth" got through because its title never says symphony, and it
+# won only because the Schnitz is the biggest room. Classical programs, decade
+# and theme dance nights, and drinks events stay out of the posts (they are
+# still listed on the site). Checked against the title only.
+NOT_HIP = re.compile(r"""(?ix)\b(?:
+    classical|beethoven|mozart|bach|brahms|tchaikovsky|shostakovich|rachmaninoff|
+    vivaldi|handel|haydn|chopin|schubert|schumann|mahler|dvo[rř][aá]k|stravinsky|
+    debussy|ravel|sibelius|prokofiev|puccini|verdi|wagner|gershwin|
+    concerto|sonata|requiem\s+mass|chamber\s+music|string\s+quartet|recital|opera|
+    (?:19|20)?\d0'?s|y2k|emo\s+nite|emo\s+night|rave|cumbiatron|disco\s+spa|
+    dry\s+january|disney(?:['’]s)?|musical|broadway|(?:beer|brew|wine|cider)\s*fest(?:ival)?
+)\b""")
+# Only a last resort unless the act itself is known: a party or festival name
+# tells nobody which band is playing.
+VAGUE = re.compile(r"(?i)\b(fest|festival|party|dj|bash|ball|showcase)\b")
+VAGUE_PENALTY = 5
 
 # Popular acts only (Nick, Nov 28 2026, after "Music of Hans Zimmer" was the
 # IG pick): a big-room show whose act Deezer can't find (buzz under this) is
@@ -94,6 +118,58 @@ def _deezer_genres(act, fetch):
         return sorted(n for n in names if n)
     except Exception:  # noqa: BLE001 -- a lookup failure just means "not known metal"
         return []
+
+
+def _deezer_fans(act, fetch):
+    """Deezer fan count for an exact artist-name match, 0 if Deezer doesn't
+    know the act, None if the lookup failed (so a bad night isn't cached)."""
+    import urllib.parse
+    try:
+        res = json.loads(fetch("https://api.deezer.com/search/artist?limit=5&q=" + urllib.parse.quote(act)))
+        if res.get("error"):
+            return None
+        return max([int(a.get("nb_fan") or 0) for a in res.get("data", [])
+                    if a.get("name", "").strip().lower() == act.strip().lower()] or [0])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def lead_acts(show):
+    """Names to look the headliner up by: the full billing, then its first act."""
+    full = re.split(r"(?i)\s+(?:w/|with|feat\.?|featuring)\s+", headline(show.get("title")))[0].strip()
+    full = re.sub(r"(?i)\s+NYE(?:\s+\d{4})?$", "", full).strip()
+    first = (acts_of(full) or [full])[0]
+    return list(dict.fromkeys(n for n in (full, first) if n))
+
+
+def fans_of(show, fans):
+    """Best known fan count: our own lookup, else the build's buzz; None if never looked up."""
+    got = [fans[n.lower()] for n in lead_acts(show) if fans.get(n.lower()) is not None]
+    if show.get("buzz") is not None:
+        got.append(show["buzz"])
+    return max(got) if got else None
+
+
+def skip_text(show):
+    """Title + venue for SKIP. "Revue" in a venue's name is not a revue: Jack
+    London Revue's bands were all being skipped (Dec 30 2026)."""
+    return f"{show.get('title', '')} {show.get('venue', '')}".replace("Jack London Revue", "")
+
+
+def is_classical(show, genres):
+    if NOT_HIP.search(show.get("title", "")):
+        return True
+    act = headline(show.get("title")).split(" w/ ")[0]
+    return set(genres.get(act.lower(), [])) == {"Classical"}
+
+
+# Room size is one part of the score, fans the other (Dec 30 2026): before,
+# any show in the biggest room beat any band anywhere else.
+ROOM_POINTS = [2.0, 2.0, 1.4, 0.8, 0.0]
+
+
+def score(show, fans):
+    return ROOM_POINTS[_tier(show.get("venue"))] + math.log10((fans_of(show, fans) or 0) + 1)
 
 
 def is_metal(show, genres):
@@ -274,6 +350,8 @@ def headline(title):
     t = re.sub(r"\s+", " ", title or "").strip()
     # "Taylor Fest *RESCHEDULED DATE*" (Dec 14 2026): status notes aren't the act
     t = re.sub(r"\s*\*[^*]{2,40}\*\s*", " ", t).strip()
+    # "THIRSTY CITY (8pm Doors)", "(Upstairs Pub; 9pm Doors)": not the act
+    t = re.sub(r"(?i)\s*\([^)]*\bdoors\)", "", t).strip()
     openers = ""
     m = re.search(r"\((?:w/|with)\s*([^)]*)\)", t, re.I)
     if m:
@@ -294,7 +372,9 @@ def headline(title):
     return f"{t} w/ {openers}" if openers else t
 
 
-def pick(shows, day, recent_acts=(), need_image=False, genres=None, ok=None, relaxed=False):
+def pick(shows, day, recent_acts=(), need_image=False, genres=None, ok=None, relaxed=False,
+         fans=None, listed_rooms=False):
+    genres, fans = genres or {}, fans or {}
     cands = []
     for s in shows:
         if s.get("date") != day or s.get("outOfTown"):
@@ -306,11 +386,20 @@ def pick(shows, day, recent_acts=(), need_image=False, genres=None, ok=None, rel
         # Keller, Schnitz). Nick, Nov 25 2026. Music wins a tie.
         if comedy and _tier(s.get("venue")) > 0:
             continue
-        blob = f"{s.get('title', '')} {s.get('venue', '')}"
+        blob = skip_text(s)
         if SKIP.search(blob) and not comedy:
             continue
         if comedy and HARD_SKIP.search(blob):
             continue
+        if not comedy and is_classical(s, genres):
+            continue
+        if listed_rooms and _tier(s.get("venue")) >= len(TIERS):
+            continue
+        # Nobody can go to a sold-out show (The Motet, Dec 30 2026).
+        sold_out = bool(s.get("soldOut")) or bool(re.search(r"(?i)\bsold[\s-]*out\b", s.get("title", "")))
+        if sold_out and not relaxed:
+            continue
+        known = fans_of(s, fans)
         act = headline(s.get("title")).split(" w/ ")[0].lower()
         if act in recent_acts:
             continue
@@ -318,17 +407,18 @@ def pick(shows, day, recent_acts=(), need_image=False, genres=None, ok=None, rel
             continue
         if ok is not None and not ok(s):
             continue
-        if not relaxed and s.get("buzz") is not None and s["buzz"] < MIN_BUZZ:
+        if not relaxed and known is not None and known < MIN_BUZZ:
             continue
         # Outside the listed rooms, only a known act (Nick wants popular acts):
         # an unscored bar night like "Bluegrass & Brews" never gets the post.
         # relaxed (Dec 14 2026): the Facebook rule (band Page + venue Page +
         # picture) left no big-room show, and Nick never wants a missed day --
         # then any band show that passes the rule may go up.
-        if not relaxed and _tier(s.get("venue")) >= len(TIERS) and (s.get("buzz") or 0) < MIN_BUZZ:
+        if not relaxed and _tier(s.get("venue")) >= len(TIERS) and (known or 0) < MIN_BUZZ:
             continue
-        rank = _tier(s.get("venue")) + (METAL_PENALTY if is_metal(s, genres or {}) else 0)
-        cands.append((rank, comedy, -(s.get("buzz") or 0), s.get("title", ""), s))
+        rank = ((20 if sold_out else 0) + (METAL_PENALTY if is_metal(s, genres) else 0)
+                + (VAGUE_PENALTY if VAGUE.search(s.get("title", "")) and (known or 0) < MIN_BUZZ else 0))
+        cands.append((rank, comedy, -score(s, fans), s.get("title", ""), s))
     if not cands:
         return None
     cands.sort(key=lambda c: c[:4])
@@ -373,6 +463,29 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
             continue
         genres[act.lower()] = _deezer_genres(act, fetch)
         looked += 1
+    # Fan counts for every band in the listed rooms. The build's own "buzz"
+    # covers only shows with a ticket link, so most bands had none. Kept 30 days.
+    fanpath = os.path.join(here, "og", "tonight", "fans.json")
+    try:
+        fanlog = json.load(open(fanpath))
+    except Exception:  # noqa: BLE001
+        fanlog = {}
+    old = (today - datetime.timedelta(days=30)).isoformat()
+    fanlog = {k: v for k, v in fanlog.items() if v.get("d", "") >= old}
+    looked = 0
+    for x in shows:
+        if (x.get("date") not in days_iso or x.get("contentType") in ("comedy", "other")
+                or x.get("outOfTown") or _tier(x.get("venue")) >= len(TIERS)
+                or SKIP.search(skip_text(x)) or is_classical(x, genres)):
+            continue
+        for name in lead_acts(x):
+            if name.lower() in fanlog or looked >= 200:
+                continue
+            n = _deezer_fans(name, fetch)
+            looked += 1
+            if n is not None:
+                fanlog[name.lower()] = {"n": n, "d": today.isoformat()}
+    fans = {k: v["n"] for k, v in fanlog.items()}
     hpath = os.path.join(here, "og", "tonight", "handles.json")
     try:
         handles = json.load(open(hpath))
@@ -419,6 +532,7 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
     try:
         os.makedirs(os.path.dirname(gpath), exist_ok=True)
         json.dump(genres, open(gpath, "w"), indent=0, sort_keys=True)
+        json.dump(fanlog, open(fanpath, "w"), indent=0, sort_keys=True)
     except Exception as e:  # noqa: BLE001
         print(f"WARN genres cache: {e}")
 
@@ -457,9 +571,9 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
             return cards is None or make_slug(x) in cards
         s = None
         for ok in (fb_ok, venue_ok, pic_ok):
-            s = (pick(shows, day, recent[-14:] + recent_ig[-14:], genres=genres, ok=ok)
-                 or pick(shows, day, recent[-14:], genres=genres, ok=ok)
-                 or pick(shows, day, recent[-14:], genres=genres, ok=ok, relaxed=True))
+            s = (pick(shows, day, recent[-14:] + recent_ig[-14:], genres=genres, fans=fans, ok=ok)
+                 or pick(shows, day, recent[-14:], genres=genres, fans=fans, ok=ok)
+                 or pick(shows, day, recent[-14:], genres=genres, fans=fans, ok=ok, relaxed=True))
             if s:
                 break
         if s:
@@ -478,8 +592,9 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
                      "fb_skip": "no show tonight has a picture we host"}
         # Instagram features a DIFFERENT show than Facebook (Nick, Nov 26
         # 2026): the next-biggest show that night with a poster.
-        g = (pick(shows, day, recent_ig[-14:] + recent[-14:], need_image=True, genres=genres)
-             or pick(shows, day, recent_ig[-14:] + recent[-14:], genres=genres))
+        g = (pick(shows, day, recent_ig[-14:] + recent[-14:], need_image=True, genres=genres, fans=fans)
+             or pick(shows, day, recent_ig[-14:] + recent[-14:], need_image=True, genres=genres,
+                     fans=fans, relaxed=True, listed_rooms=True))
         # Dec 22 2026 (Nick: "go"): slow weeks left Instagram with no second
         # show worth posting, so it silently skipped Dec 21-24. Never miss a
         # day: with nothing else, Instagram posts Facebook's show.

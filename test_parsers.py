@@ -36,6 +36,7 @@ TODAY = datetime.date(2026, 9, 14)
 spec = importlib.util.spec_from_file_location("sv", os.path.join(HERE, "scrape_venues.py"))
 sv = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sv)
+sv.EVENT_PAGE_FILL = False   # fixtures never touch the network
 
 
 # A regression suite must never touch the network, or it is testing the
@@ -892,6 +893,20 @@ def submission_fold_check():
         print("GATE FAILURE")
         sys.exit(1)
     print("  ok   submission fold               The Starday Tavern -> Starday Tavern; same-night look-alike folded; 9:30 show kept")
+    # One show entered twice on a single-room calendar (Dec 31 2026, sorting check).
+    st = lambda t, tm="8:00 PM", d="2027-01-29", v="Starday Tavern", **k: dict(title=t, venue=v, date=d, time=tm, **k)
+    tw2 = bs.fold_double_entries([st("2ND BASE / THE BLAZING SUNS"), st("2nd Base"), st("Paul Brainard", "7:00 PM"),
+                                  st("KOKO AND KARMA", d="2027-05-07"), st("Special Guest By Flowtenders", d="2027-05-07"),
+                                  st("Wolf Truck", d="2027-01-30"), st("Normal Dog", d="2027-01-30"),
+                                  st("KR3TURE", v="WOW Hall", venueUrl="https://wowhall.org/event/kr3ture/"),
+                                  st("InSight & Ohm Present: Kr3ture", "8:30 PM", v="WOW Hall", venueUrl="https://www.ticketweb.com/x", ticketUrl="https://www.ticketweb.com/x"),
+                                  st("2nd Base", v="No Fun"), st("2nd Base / Another", v="No Fun")])
+    if not ([r["title"] for r in tw2] == ["2ND BASE / THE BLAZING SUNS", "Paul Brainard", "KOKO AND KARMA", "Wolf Truck", "Normal Dog",
+                                                          "KR3TURE", "2nd Base", "2nd Base / Another"] and tw2[5]["ticketUrl"].endswith("/x")):
+        print(f"  FAIL double entries                {[r['title'] for r in tw2]}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   double entries                one show entered twice at Starday / WOW Hall kept once; other rooms untouched")
 
 
 def tm_same_act_check():
@@ -2351,6 +2366,259 @@ def seattle_safety_net_check():
     print("  ok   seattle safety net            blocked room held 7 days, past nights drop, then expires; recovers clean")
 
 
+def city_archive_check():
+    """Dec 31 2026: a city keeps its past shows (archive.json) and their pages, like Portland; the sitemap leaves them out."""
+    import datetime as _dt
+    import tempfile
+    import build_city as bc
+    city, r = bc._city("seattle"), lambda d, t: {"venue": "Neumos", "date": d, "title": t, "time": "8:00 PM"}
+    portland, T = bc.bs.ARCHIVE, bc._today()
+    day = lambda n: (T + _dt.timedelta(days=n)).isoformat()
+    with tempfile.TemporaryDirectory() as d:
+        bc.archive_past(d, [[r(day(-1), "Old One")]], T - _dt.timedelta(days=1), city)
+        now = [r(day(0), "Tonight"), r(day(3), "Later")]
+        past = bc.archive_past(d, [now, [r(day(-1), "Old One"), r(day(0), "Pulled Early")]], T, city)
+        bc.write_pages(city, now, [], d, past)
+        pages = set(os.listdir(os.path.join(d, "show")))
+        sm = open(os.path.join(d, "sitemap.xml")).read()
+    names = sorted(s["title"] for s in past)
+    want = {f"{day(-1)}-neumos-old-one", f"{day(0)}-neumos-pulled-early", f"{day(0)}-neumos-tonight", f"{day(3)}-neumos-later"}
+    if (names != ["Old One", "Pulled Early", "Tonight"] or not want <= pages or "old-one" in sm or "neumos-tonight" not in sm
+            or bc.bs.ARCHIVE != portland):
+        print(f"  FAIL city archive                  {names}; pages missing {want - pages}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   city archive                  past shows kept once, pages stay up, sitemap upcoming only")
+
+
+def city_health_check():
+    """Dec 31 2026 (Nick: "feed health is the #1 priority"): a city's feed carries Portland's health report. A dead
+    room, an empty page, a half-read calendar, a stuck list and a room running dry are each named; its tables are its
+    own and Portland's come back; the page of a room that failed is kept."""
+    import datetime as _dt, tempfile
+    import build_city as bc
+    sv, city, T = bc.bs._sv(), bc._city("seattle"), _dt.date(2026, 12, 31)
+    r = lambda v, d, t: {"venue": v, "date": d, "title": t, "time": "8:00 PM"}
+    day = lambda n: (T + _dt.timedelta(days=n)).isoformat()
+    class C:
+        KEY, VENUES, SOURCES = "seattle", {}, [
+            {"name": "Dead (x)", "parser": lambda t, d: [], "urls": ["u/dead"]},
+            {"name": "Blank (x)", "parser": lambda t, d: [], "urls": ["u/blank"]},
+            {"name": "Dry (x)", "parser": lambda t, d: [r("Dry", day(0), "One")] if t == "ok1" else [], "urls": lambda d: ["u/ok1", "u/month2"]},
+            {"name": "Stuck (x)", "parser": lambda t, d: [r("Stuck", day(40 + i), f"S{i}") for i in range(4)], "urls": ["u/ok"]}]
+    old = {"last_good": {"Dead": day(-2), "Dry": day(-1), "Stuck": day(-1)}, "hist": {"Dead": [3], "Dry": [9, 7, 5, 3], "Stuck": [4]},
+           "last_new": {"Stuck": day(-30), "Dry": day(-3)},
+           "rows": [r("Dead", day(5), "D")] + [r("Stuck", day(40 + i), f"S{i}") for i in range(4)] + [r("Dry", day(0), "One")]}
+    keep = (sv.fetch, bc.RETRY_WAIT, bc.probe_pages, bc.HERE, sv.STALE_OK, sv.CAPTURE_DIR)
+    def fetch(u):
+        if u in ("u/dead", "u/month2"):
+            raise OSError("no answer")
+        return u[2:]
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            sv.fetch, bc.RETRY_WAIT, bc.probe_pages, bc.HERE = fetch, 0, lambda c: {}, d
+            zero, net = [], {}
+            with bc.city_tables(C):
+                read = bc.run_sources(C, T, zero, {})
+                _rows, st = bc.hold_missing(read, T, old, net)
+                h = bc.feed_health(C, read, net, st, old, zero, T)
+            pages = sorted(os.listdir(os.path.join(d, "seattle", "health")))
+    finally:
+        sv.fetch, bc.RETRY_WAIT, bc.probe_pages, bc.HERE = keep[:4]
+    got = sorted((i["venue"], i["kind"]) for i in h["items"])
+    want = [("Blank", "empty"), ("Dead", "zero"), ("Dry", "note"), ("Dry", "short"), ("Stuck", "stale")]
+    if got != want or (sv.STALE_OK, sv.CAPTURE_DIR) != keep[4:] or pages != ["blank-x.html", "index.json"] or "last_new" not in st:
+        print(f"  FAIL city health                   {got} {pages}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   city health                   dead, blank, half-read, stuck and running-dry rooms all named; Portland's tables untouched")
+
+
+def seattle_dec31_check():
+    """Dec 31 2026: the Triple Door's January was never opened, and a month grid's last cells are the next month's
+    first days; Little Red Hen's next month is cal_jan27.html; Darrell's and Egan's typed lists."""
+    import datetime as _dt
+    import city_seattle as cs
+    T = _dt.date(2026, 12, 31)
+    rd = lambda f: open(os.path.join(FIX, f), encoding="utf-8").read()
+    td = cs.parse_tripledoor(rd("seattle-tripledoor-jan.html"), T)
+    da, eg = cs.parse_darrells(rd("seattle-darrells-cal.html"), T), cs.parse_egans(rd("seattle-egans-schedule.html"), T)
+    ok = (len(td) == 24 and sum(x["title"] == "Los Lobos" for x in td) == 4 and not any("Fatlesque" in x["title"] for x in td)
+          and [x["venue"] for x in td if "Rabbit Box" in x["title"]] == ["The Rabbit Box"]
+          and cs.tripledoor_urls(T)[1].endswith("?month=1&year=2027") and cs.littleredhen_urls(T)[1].endswith("/cal_jan27.html")
+          and len(da) == 21 and da[1]["title"] == "DELUSIONARIES w/ SPIDER LOUNGE, THE SLIDING EIGHTS" and da[1]["price"] == "$10"
+          and da[-1]["date"] == "2027-02-20" and len(eg) == 13 and eg[4]["age"] == "21+" and eg[2]["title"] == "Jeff Busch Trio")
+    if not ok:
+        print(f"  FAIL seattle dec 31                tripledoor {len(td)} darrells {len(da)} egans {len(eg)}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   seattle dec 31                Triple Door's next month 24, Darrell's 21, Egan's 13")
+
+
+def seattle_whole_lists_check():
+    """Dec 31 2026: Neumos and Barboza were read from the 12 nights on the page (Load More holds the rest) and Central
+    Saloon from its home page's next 12. The Load More answer is a JSON string of the same markup; a cancelled night,
+    the neighbor room's night and a bare "with Special Guests" stay out; the old page is opened only when the new one
+    fails; a show already listed under Ticketmaster's title keeps its address."""
+    import datetime as _dt
+    import build_city as bc, build_shows as bs, city_seattle as cs
+    sv = bs._sv()
+    T = _dt.date(2026, 12, 31)
+    def item(day, title, tag="", time="7:00 PM", room="", off=False):
+        return (f'<div class="eventItem entry  clearfix"><div class="info clearfix"><h3 class="title "><a href="https://x/events/detail/{title}" '
+                f'title="More Info">{title}</a></h3>' + (f'<h4 class="tagline">\n\t\t{tag}\t</h4>' if tag else "") +
+                f'<div class="date" aria-label="{day}"></div><div class="meta"><div class="time">Doors: {time}</div>'
+                f'<div class="age">All Ages to Enter, 21 & Over to Drink</div>' + (f'<div class="location">{room}</div>' if room else "") +
+                f'</div></div><div class="buttons"><a href="https://www.axs.com/events/1" class="tickets" data-canceled="false">'
+                f'{"Cancelled" if off else "Buy Tickets"}</a></div></div>')
+    old = open(os.path.join(FIX, "seattle-neumos-events.html"), encoding="utf-8").read()
+    same = cs.parse_neumos(json.dumps(old), _dt.date(2026, 12, 14)) == cs.parse_neumos(old, _dt.date(2026, 12, 14))
+    nm = cs.parse_neumos(json.dumps(item("September  4 2027", "Osees") + item("March 15 2027", "Bo Staloch", "RYMAN")), T)
+    ba = cs.parse_barboza(json.dumps(item("December 31 2026", "NYE", room="Neumos") + item("April  2 2027", "SOAK", room="Barboza", off=True)
+         + item("January 31 2027", "Nat & Alex Wolff", "with Special Guests", room="Barboza") + item("June 17 2027", "Xana", "with Special Guests!")), T)
+    ld = lambda d, n: '<script type="application/ld+json">' + json.dumps({"@type": "Event", "startDate": d, "name": n, "eventStatus":
+         "https://schema.org/EventScheduled", "description": "7pm Doors 8pm Show $22 Adv. 21+"}) + "</script>"
+    ce = cs.parse_centralsaloon(ld("2027-02-18", "*** POSTPONED ***  JACQUELINE TABOR || Residency") + ld("2027-03-31", "Surfing For Daisy"), T)
+    pin = [dict(x) for x in nm]
+    bs.pin_renamed_slugs(pin, [{"date": "2027-03-15", "venue": "Neumos", "title": "Bo Staloch - The 'Too Big, Too Big' Tour", "time": "7:00 PM"}], "2026-12-31")
+    class C:
+        KEY, SOURCES = "seattle", [{"name": "A (x)", "parser": lambda t, d: [{"venue": "A", "date": "2027-01-02", "title": t}], "urls": ["u/new"], "fallback_urls": ["u/old"]}]
+        VENUES = {}
+    keep, asked = (sv.fetch, bc.RETRY_WAIT, bc.probe_pages, sv.fetch_tls), []
+    def fetch(bad):
+        def f(u):
+            asked.append(u)
+            if u == bad:
+                raise OSError("no answer")
+            return u
+        return f
+    doors = []
+    try:
+        bc.RETRY_WAIT, bc.probe_pages = 0, lambda c: {}
+        for bad in (None, "u/new"):
+            asked.clear(); sv.fetch = fetch(bad); zero = []
+            doors.append(([r["title"] for r in bc.run_sources(C, T, zero, {})], list(asked), [z[1][:5] for z in zero]))
+        def refuse(u):
+            raise sv.TLSHTTPError(406, u)
+        sv.fetch_tls, sv.fetch = refuse, lambda u: "plain " + u
+        other = bc._read({"name": "A (x)", "tls": True}, "u", {})
+    finally:
+        sv.fetch, bc.RETRY_WAIT, bc.probe_pages, sv.fetch_tls = keep
+    ok = (same and other == "plain u" and [(r["venue"], r["date"], r["title"], r["age"]) for r in nm] == [("Neumos", "2027-09-04", "Osees", "all-ages"), ("Neumos", "2027-03-15", "Bo Staloch (w/ RYMAN)", "all-ages")]
+          and [(r["venue"], r["title"]) for r in ba] == [("Barboza", "Nat & Alex Wolff"), ("Barboza", "Xana")]
+          and [(r["title"], r["time"], r["price"]) for r in ce] == [("Surfing For Daisy", "8:00 PM", "$22")]
+          and bs.make_slug(pin[1]) == "2027-03-15-neumos-bo-staloch-the-too-big-too-big-tour" and bs.make_slug(pin[0]) == bs.make_slug(nm[0])
+          and doors == [(["u/new"], ["u/new"], []), (["u/old"], ["u/new", "u/new", "u/old"], ["part:"])])
+    if not ok:
+        print(f"  FAIL seattle whole lists           {same} {nm} {ba} {ce} {bs.make_slug(pin[1])} {doors}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   seattle whole lists           Neumos/Barboza Load More, Central Saloon's calendar page, old page as backup, addresses kept")
+
+
+def further_out_check():
+    """Dec 31 2026 (Nick): Aurora Vineyards belongs in Further Out; the flag must not touch anything else on the show."""
+    import build_shows as bs
+    rows = [{"venue": v, "address": "x", "outOfTown": True} for v in ("Aurora Vineyards", "PRAx", "Doug Fir Lounge")]
+    bs.mark_out_of_town(rows)
+    if [r.get("outOfTown") for r in rows] != [True, True, None] or any(r["address"] != "x" for r in rows):
+        print(f"  FAIL further out                   {rows}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   further out                   Aurora Vineyards marked, address kept, Doug Fir not")
+
+
+def vivid_retry_check():
+    """Dec 31 2026: the resale list timing out once took every resale link off a city; it gets three tries."""
+    import tempfile, datetime as _dt
+    import build_shows as bs
+    keep, tries = (bs._vivid_download, bs.VIVID_WAITS, dict(bs.VIVID_UNMATCHED), dict(os.environ)), []
+    def flaky(bad):
+        def f(u, p):
+            tries.append(1)
+            if len(tries) <= bad:
+                raise TimeoutError("timed out")
+            return "feed"
+        return f
+    try:
+        os.environ.update(IMPACT_FTP_USER="u", IMPACT_FTP_PASS="p")
+        bs.VIVID_WAITS, got = (0, 0), []
+        for bad in (0, 2, 9):
+            tries.clear()
+            bs._vivid_download = flaky(bad)
+            got.append((bs.vivid_fetch_feed(), len(tries)))
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "leads.json")
+            for left in ({"Room": 3}, {}):
+                bs.VIVID_UNMATCHED.clear(); bs.VIVID_UNMATCHED.update(left)
+                bs.save_leads(f, _dt.date(2026, 12, 31))
+            kept = json.load(open(f))["vivid"]
+    finally:
+        bs._vivid_download, bs.VIVID_WAITS = keep[:2]
+        bs.VIVID_UNMATCHED.clear(); bs.VIVID_UNMATCHED.update(keep[2])
+        os.environ.clear(); os.environ.update(keep[3])
+    if got != [("feed", 1), ("feed", 3), ("", 3)] or kept != {"Room": 3}:
+        print(f"  FAIL vivid retry                   {got} {kept}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   vivid retry                   three tries, then gives up quietly; last list of unknown rooms kept")
+
+
+def vivid_keep_check():
+    """Dec 31 2026: when all three tries time out, yesterday's resale links stand in, for three days."""
+    import tempfile, datetime as _dt
+    import build_shows as bs
+    D, held, got = _dt.date, (list(bs.TM_HEALTH), dict(bs.VIVID_UNMATCHED)), []
+    old = [{"venue": "Neumos", "date": "2027-01-09", "title": "A", "resaleUrl": "u", "resaleFrom": "9"}]
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "leads.json")
+            bs.VIVID_UNMATCHED.clear(); bs.VIVID_UNMATCHED["Room"] = 1
+            bs.save_leads(f, D(2026, 12, 31))
+            bs.VIVID_UNMATCHED.clear()
+            for day in (1, 3, 4):   # each night fails and writes its own leads.json: the clock must not restart
+                rows = [{"venue": "Neumos", "date": "2027-01-09", "title": t} for t in ("A", "B")]
+                bs.TM_HEALTH.clear()
+                bs.vivid_keep(rows, old, f, D(2027, 1, day))
+                bs.save_leads(f, D(2027, 1, day))
+                got.append(([r.get("resaleUrl") for r in rows], len(bs.TM_HEALTH)))
+        hdr = "Product URL\tText1\tText3\tMoney2\n"
+        bs.vivid_index(hdr + "".join(f"x\t{v}\t1 St, {a}\t5\n" for v, a in (
+            ("Neptune", "Seattle, WA 98105"), ("Center Stage", "Portland, OR 97209"), ("Elks", "Vancouver, WA 98660"))), set())
+        leads = sorted(bs.VIVID_UNMATCHED)
+    finally:
+        bs.TM_HEALTH[:] = held[0]
+        bs.VIVID_UNMATCHED.clear(); bs.VIVID_UNMATCHED.update(held[1])
+    if got != [(["u", None], 1), (["u", None], 1), ([None, None], 0)] or leads != ["Center Stage", "Elks"]:
+        print(f"  FAIL vivid keep                    {got} {leads}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   vivid keep                    old links stand in for three days; Seattle rooms aren't Portland leads")
+
+
+def every_city_check():
+    """Dec 31 2026: the city list comes from the files, so a new city joins the sorting check, the canary and the hunt."""
+    import tempfile, datetime as _dt
+    import cities, venue_hunt as vh
+    with tempfile.TemporaryDirectory() as d:
+        for k in ("boise", "reno"):
+            open(os.path.join(d, f"city_{k}.py"), "w").write("MIN_SHOWS = 77\n" if k == "boise" else "")
+        os.makedirs(os.path.join(d, "boise"))
+        w = lambda f, x: json.dump(x, open(os.path.join(d, "boise", f), "w"))
+        w("shows.json", {"shows": [{"venue": "The Neurolux"}, {"venue": "Big Hall"}]})
+        w("venues.json", {"venues": [{"name": "The Neurolux"}, {"name": "Quiet Room"}]})
+        w("last_good.json", {"last_good": {"The Neurolux": "2026-12-31"}})
+        w("leads.json", {"vivid": {"Neurolux": 9, "New Place": 3, "Zoo": 8}, "ticketmaster": {}})
+        x = vh.leads("boise", d, {"boise": {"Zoo": {"verdict": "no", "on": "2026-12-01"}}}, _dt.date(2026, 12, 31))
+        ok = (list(cities.feeds(d)) == ["portland", "boise"] and cities.min_shows("boise", d) == 77 and cities.min_shows("portland", d) == 600
+              and x["unknown"] == [("New Place", 3)] and x["silent"] == ["Quiet Room"] and x["half"] == [("Big Hall", 1)])
+    if not ok:
+        print(f"  FAIL every city                    {x}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   every city                    a new city joins by its files; venue leads skip known and judged rooms")
+
+
 def seattle_townhall_check():
     """Town Hall Seattle (Dec 14 2026 capture): the Tribe feed is 49 events, mostly talks; the reader keeps
     the concerts (music words in the title or description, never Civics / Science)."""
@@ -2382,7 +2650,7 @@ def seattle_rooms_check():
     gl = [r for r in nc if r["title"].startswith("ROBERT GLASPER")]
     ok = (len(nc) >= 95 and {r["venue"] for r in nc} == {"Nectar Lounge", "Hidden Hall"} and gl and gl[0]["time"] == "6:00 PM"
           and len(ec) >= 50 and {r["venue"] for r in ec} == {"El Corazon", "The Funhouse"}
-          and len(nm) == 12 and not any("w/ with" in r["title"] for r in nm) and all(r["date"] >= "2026-12-14" for r in nc + ec + nm))
+          and len(nm) == 11 and not any("CRANKMA" in r["title"] for r in nm) and not any("w/ with" in r["title"] for r in nm) and all(r["date"] >= "2026-12-14" for r in nc + ec + nm))
     if not ok:
         print(f"  FAIL seattle rooms                 nectar {len(nc)} glasper {gl[:1]}; elcorazon {len(ec)}; neumos {len(nm)}")
         print("GATE FAILURE")
@@ -2635,6 +2903,37 @@ def dec21_audit_check():
     print("  ok   dec21 audit                   Beach Hut NYE band in, no-music days out; Birch NYE split; Goodfoot upstairs DJs kept")
 
 
+def dec30_event_page_times_check():
+    """Dec 30 2026: Mississippi Pizza's calendar lost its times and ages; Twilight's never had times. Both are read from
+    the event page. Another date's page, a failed fetch and a row that has a time are left alone."""
+    today = datetime.date(2026, 12, 30)
+    page = ('<div class="col-12 eventAgeRestriction px-0"> Ages 21 and up </div>'
+            '<script type="application/ld+json">{"@type":"WebSite"}</script>'
+            '<script type="application/ld+json">{"@type": "Event", "startDate": "2027-01-25T19:00:00-0800"}</script>')
+    row = lambda d, u, t="": {"title": "x", "venue": "Mississippi Pizza", "date": d, "time": t, "venueUrl": u, "age": ""}
+    base = "https://mississippipizza.com/event/"
+    rows = [row("2027-01-25", base + "a/"), row("2027-01-26", base + "a/"), row("2027-01-25", base + "down/"),
+            row("2027-01-25", base + "a/", "5:00 PM"), row("2027-01-25", "https://elsewhere.com/event/a/")]
+    asked, saved = [], (sv.fetch, sv.EVENT_PAGE_FILL)
+
+    def fake(u):
+        asked.append(u)
+        if "down" in u:
+            raise RuntimeError("down")
+        return page
+    try:
+        sv.fetch, sv.EVENT_PAGE_FILL = fake, True
+        sv._fill_from_event_pages(rows, "mississippipizza.com/event/", today)
+    finally:
+        sv.fetch, sv.EVENT_PAGE_FILL = saved
+    got = [(r["time"], r["age"]) for r in rows]
+    if got != [("7:00 PM", "21+"), ("", ""), ("", ""), ("5:00 PM", ""), ("", "")] or len(asked) != 3:
+        print(f"  FAIL dec30 event page times         {got} {asked}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   dec30 event page times         time and age read from the event page; other date, failure, timed row, other site left alone")
+
+
 def dec29_crystal_fill_check():
     # Dec 29 2026 repair: Crystal Ballroom's McMenamins-promoted nights (Mary
     # Wallopers, Trampled by Turtles...) reached neither Monqui nor Ticketmaster.
@@ -2722,6 +3021,14 @@ if __name__ == "__main__":
     eventbrite_series_check()
     seattle_city_check()
     seattle_safety_net_check()
+    city_archive_check()
+    city_health_check()
+    seattle_dec31_check()
+    seattle_whole_lists_check()
+    every_city_check()
+    vivid_retry_check()
+    vivid_keep_check()
+    further_out_check()
     seattle_townhall_check()
     seattle_rooms_check()
     seattle_rooms2_check()
@@ -2733,3 +3040,4 @@ if __name__ == "__main__":
     lyonsden_stale_upcoming_check()
     dec28_repair_check()
     dec29_crystal_fill_check()
+    dec30_event_page_times_check()

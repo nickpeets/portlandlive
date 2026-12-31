@@ -11,7 +11,7 @@ Pipeline:
 The GitHub Action runs both in order, then commits shows.json.
 """
 import sys
-import json, os, datetime
+import collections, json, os, datetime, time
 import re
 import html as _html
 
@@ -210,6 +210,24 @@ def prefer_venue_feed(shows):
         print(f"  Venue's own feed wins: {dropped} other-source row(s) dropped ({', '.join(VENUE_OWN_FEED)})")
     return out
 
+# Shows you watch from home (Dec 31 2026, Nick): no room to scrape, so they are
+# listed here. The site drops Directions / Miracles / Listen for these venues
+# (ONLINE_VENUES in index.html) and seo_pages.py marks them as online events.
+# Past dates fall out of the feed by themselves. Portland only: Rachelle
+# Cochran is a Portland comic.
+ONLINE_SHOWS = [
+    {"title": "Opening Night with Rachelle Cochran", "venue": "Tomatoes",
+     "neighborhood": "Online, watch from home", "address": "",
+     "date": "2027-01-10", "time": "7:00 PM", "venueUrl": "https://throwtomatoes.lol/",
+     "imageUrl": "https://rainorshows.com/assets/tomatoes-opening-night.jpg",
+     "age": "18+", "price": "Free", "contentType": "comedy", "ticketer": None,
+     "about": "Portland\u2019s own Rachelle Cochran, one of Willamette Week\u2019s Funniest Five of 2025, "
+              "plays the first Tomatoes show. Four comics, three rounds, one winner. You watch from your "
+              "phone or computer, and you decide who stays: laugh, or throw a tomato. Free to watch with "
+              "a free account."},
+]
+
+
 def split_fill_only(shows):
     """Pull out rows a source marked "_fill_only" (McMenamins' Crystal Ballroom
     list, Dec 29 2026). Returns (other rows, fill rows)."""
@@ -237,9 +255,61 @@ def apply_fill_only(shows, fill):
     return added
 
 
+_TWIN_STOP = {"with", "from", "night", "show", "live", "music", "band", "tribute", "presents", "present", "special", "guest", "party", "dance"}
+
+
+def _twin_words(title):
+    return {w for w in re.sub(r"['\u2019]", "", (title or "").lower()).replace("/", " ").split()
+            for w in [re.sub(r"[^a-z0-9]", "", w)] if len(w) >= 4 and w not in _TWIN_STOP}
+
+
+def fold_double_entries(shows):
+    """Two single-room calendars that enter one show twice (Dec 31 2026 sorting check). Returns the rows to keep.
+
+    Starday Tavern: the calendar carries a standing entry and a second one with the bill ("2nd Base" and "2ND BASE /
+    THE BLAZING SUNS", both 8 PM). Same start time and a shared name is one show; the fuller title stays. A "Special
+    Guest" placeholder gives way to whatever else is in its slot.
+    WOW Hall: TicketWeb words the title and the time its own way. The hall's own row stays and takes the ticket link.
+    The row that stays keeps its own title, so its address doesn't move."""
+    gone = set()
+    slots = {}
+    for i, r in enumerate(shows):
+        if r.get("venue") in ("Starday Tavern", "WOW Hall"):
+            slots.setdefault((r["venue"], r.get("date")), []).append(i)
+    squeeze = lambda i: len(re.sub(r"[^a-z0-9]", "", (shows[i].get("title") or "").lower()))
+    ticketweb = lambda i: "ticketweb.com" in (shows[i].get("venueUrl") or "")
+    guest = lambda i: bool(re.match(r"(?i)special guest\b", shows[i].get("title") or ""))
+    for (venue, _d), idx in slots.items():
+        for a in idx:
+            for b in idx:
+                if a >= b or a in gone or b in gone:
+                    continue
+                A, B = shows[a], shows[b]
+                shared = _twin_words(A.get("title")) & _twin_words(B.get("title"))
+                if venue == "Starday Tavern":
+                    if not (A.get("time") and A.get("time") == B.get("time") and (shared or guest(a) != guest(b))):
+                        continue
+                    rank = lambda i: (not guest(i), squeeze(i), -len((shows[i].get("title") or "").split()))
+                    keep, drop = (a, b) if rank(a) >= rank(b) else (b, a)
+                else:
+                    if not shared or ticketweb(a) == ticketweb(b):
+                        continue
+                    keep, drop = (b, a) if ticketweb(a) else (a, b)
+                for f in ("time", "imageUrl", "ticketUrl", "age", "price", "about"):
+                    if not (shows[keep].get(f) or "").strip() and (shows[drop].get(f) or "").strip():
+                        shows[keep][f] = shows[drop][f]
+                if shows[drop].get("soldOut"):
+                    shows[keep]["soldOut"] = True
+                gone.add(drop)
+    if gone:
+        print(f"  Double entries: {len(gone)} row(s) folded into the same show's other listing")
+    return [r for i, r in enumerate(shows) if i not in gone]
+
+
 def dedupe_shows(shows):
     """One row per (title, venue, date); extra show times go in `times`.
     Returns (deduped, time_collisions)."""
+    shows = fold_double_entries(shows)
     # dedupe on (normalized title, normalized venue, date)
     seen, deduped = {}, []
     time_collisions = []
@@ -718,7 +788,6 @@ _TITLE_MAX = 140
 # it means one extra fetch per show -- a runtime decision, not a parser bug.
 # Listed here so the 0%-time check does not keep reporting them as broken.
 _NO_LISTING_TIME = {
-    "Twilight Cafe & Bar",   # twilightcafeandbar.com/calendar_list: title, flyer, link
     "NOVA PDX",              # novapdxevents.com/event-calendar: same shape
     # musicmillennium.com/InStore, captured through the headless tier (a plain
     # fetch returns a challenge page). No time in any format. The only "Show:"
@@ -780,7 +849,7 @@ def check_shape(shows):
     # 2. Venues where NO show has a time. One missing time is normal; a venue
     #    at 0% is either a parser missing data the page carries (Dante's:
     #    the block was the name wrapper, time sat one level up) or a listing
-    #    page that never carries a time at all (Twilight, NOVA PDX: title +
+    #    page that never carries a time at all (NOVA PDX: title +
     #    flyer + link, nothing else -- the time is on each detail page). The
     #    check cannot tell those apart, so it says so rather than blaming the
     #    parser. Sources known to publish no time on the listing are named in
@@ -921,6 +990,7 @@ def _venue_key(v):
 # its real name every time it comes back.
 TITLE_RENAMES = {
     ("Starday Tavern", "James T & Friends"): "James T's Treasure Chest",   # monthly, 3rd Tuesday; James T's own name for it
+    ("Starday Tavern", "JAMES T AND FRIENDS"): "James T's Treasure Chest",   # the calendar's second entry for the same night (Dec 31 2026)
     # Oct 28 2026: one night only, so keyed by date too (a third item). The
     # venue calendar says just "Ezra Meredith"; the band's poster bills it this way.
     ("Switchback Saloon", "Ezra Meredith", "2026-11-07"):
@@ -929,6 +999,9 @@ TITLE_RENAMES = {
     # that night; Dante's/TicketWeb lineup adds Proleterror and Scontro.
     ("Dante's", "ALL OUT \u2013 ALBUM RELEASE with Not Here (Album Release),", "2027-01-22"):
         "ALL OUT & NOT HERE \u2013 Double Album Release with Proleterror & Scontro",
+    # Dec 31 2026 (sorting check): one show listed twice under two spellings.
+    ("Aladdin Theater", "Rising Appalachia", "2027-03-20"): "Rising Appalachia - Trade My Troubles Tour (Early Show)",   # the 9:30 is its own row
+    ("El Corazon", "Aesthertic Perfection - Ages 21+", "2027-04-12"): "Aesthetic Perfection",   # Ticketmaster's typo
 }
 
 
@@ -1388,6 +1461,12 @@ KIND_PINS = [
     ("tolkien birthday", "other"),        # Kennedy School's book party
     ("laser spectacular", "other"),       # lasers to records, no band
     ("karaoke bar world tour", "music"),  # Angus & Julia Stone's tour name
+    ("free! covers only", "other"),       # Mississippi Pizza: an open mic for other people's songs and poems
+    ("song sharing circle", "other"),     # Mississippi Pizza: a sit-in-a-circle song session, no one on the bill
+    ("beverage fest", "other"),           # Crystal Ballroom's alcohol-free drinks tasting
+    ("music industry gathering", "other"),   # Artichoke Music: a meetup
+    ("fatlesque fest", "other"),          # The Triple Door: burlesque festivals
+    ("boylesque festival", "other"),
 ]
 _TM_KIND_OTHER = {"film", "sports"}
 
@@ -1451,7 +1530,7 @@ _NOT_CONCERT = re.compile(r"""(?ix)
   | \bplay-?a-?thon\b | \bstories\s+by\s+urbanwork\b | \bpoetry\s+(?:and\s+arts|night|slam|reading|open\s+mic)\b
   | \b(?:academy|school|studio|company)\b.*\bdance\s+(?:concert|recital|showcase)\b | \bdance\s+company\b(?!.*\b(?:band|orchestra|live\s+music)\b)
   | \bacademy\s+of\s+(?:irish\s+)?dance\b | \bbelly\s?dancers?\b
-  | \bmarket\s+with\s+.*\bvendors\b | \bvendor\s+market\b | ^\W*(?:new\s+year'?’?s?\s+(?:day|eve)|christmas(?:\s+(?:day|eve))?|thanksgiving)\s*[-–—:]\s*closed\W*$
+  | ^\W*vinyl\s+night\W*$ | \bmarket\s+with\s+.*\bvendors\b | \bvendor\s+market\b | ^\W*(?:new\s+year'?’?s?\s+(?:day|eve)|christmas(?:\s+(?:day|eve))?|thanksgiving)\s*[-–—:]\s*closed\W*$
 """)
 _NOT_MUSIC_TALK = re.compile(r"(?i)\bin\s+conversation\b|\bconversation\s+with\b|\bbook\s+(?:launch|signing|reading|faire?)\b|"
                              r"\bsound\s+bath\b|\bdate\s+night\b|\bauthor\s+(?:talk|event|reading)\b|\bpanel\s+discussion\b")
@@ -1589,7 +1668,8 @@ def kind_context(root, city):
     city's feed and Portland's archive (rows carry their contentType), so a
     comic seen at a club in one market is comedy in all of them.
     city: a key of feeds. Missing files are skipped."""
-    feeds = {"portland": "shows.json", "seattle": "seattle/shows.json", "austin": "austin/shows.json"}
+    import cities
+    feeds = cities.feeds(root)
     files = ["archive.json"] + [f for c, f in feeds.items() if c != city]
     out = []
     for f in files:
@@ -1834,6 +1914,7 @@ OUT_OF_TOWN_VENUES = {
     "WOW Hall",                   # Eugene
     "PRAx",                       # Corvallis (Oregon State, Dec 15 2026)
     "The Pickled Fish",           # Long Beach WA
+    "Aurora Vineyards",           # Aurora (Nick, Dec 31 2026: about 20 miles, but he wants it here)
     "Hayden Homes Amphitheater",  # Bend
     "Gorge Amphitheatre",         # George WA
     "Volcanic Theatre Pub",       # Bend
@@ -2327,6 +2408,33 @@ _VIVID_DATE = re.compile(r"-(\d{1,2})-(\d{1,2})-(\d{4})(?=--|/|$)")
 _VIVID_AREA = re.compile(r", (OR|WA) \d{5}")
 
 
+VIVID_WAITS = (30, 90)   # pauses before tries 2 and 3: it timed out on 4 Seattle builds, Dec 19-31, and each time every resale
+                         # link in that city was gone until the next build (Dec 31 2026)
+
+
+def _vivid_download(user, pw):
+    """One try at the catalog. Raises on any connection trouble."""
+    import ftplib, gzip, io
+    ftp = ftplib.FTP("products.impact.com", timeout=60)
+    ftp.login(user, pw)
+    # The file lives under a brand folder that the root listing does not
+    # show (root lists as empty; found 2026-09-15 by trying the name).
+    ftp.cwd("/Vivid-Seats")
+    names = ftp.nlst()
+    cand = [n for n in names if n.endswith("_IR.txt.gz")] or [n for n in names if "Ticket-Feed" in n]
+    if not cand:
+        print(f"  WARN: Vivid: no Ticket-Feed file in /Vivid-Seats; saw {names[:8]}")
+        ftp.quit()
+        return ""
+    buf = io.BytesIO()
+    ftp.retrbinary("RETR " + cand[0], buf.write)
+    ftp.quit()
+    raw = buf.getvalue()
+    if cand[0].endswith(".gz"):
+        raw = gzip.decompress(raw)
+    return raw.decode("utf-8", "replace")
+
+
 def vivid_fetch_feed():
     """The catalog as text, or '' -- never raises."""
     user = os.environ.get("IMPACT_FTP_USER", "").strip()
@@ -2334,29 +2442,16 @@ def vivid_fetch_feed():
     if not (user and pw):
         print("  note: Vivid: IMPACT_FTP_USER/PASS not set; resale pass skipped")
         return ""
-    import ftplib, gzip, io
-    try:
-        ftp = ftplib.FTP("products.impact.com", timeout=60)
-        ftp.login(user, pw)
-        # The file lives under a brand folder that the root listing does not
-        # show (root lists as empty; found 2026-09-15 by trying the name).
-        ftp.cwd("/Vivid-Seats")
-        names = ftp.nlst()
-        cand = [n for n in names if n.endswith("_IR.txt.gz")] or [n for n in names if "Ticket-Feed" in n]
-        if not cand:
-            print(f"  WARN: Vivid: no Ticket-Feed file in /Vivid-Seats; saw {names[:8]}")
-            ftp.quit()
-            return ""
-        buf = io.BytesIO()
-        ftp.retrbinary("RETR " + cand[0], buf.write)
-        ftp.quit()
-        raw = buf.getvalue()
-        if cand[0].endswith(".gz"):
-            raw = gzip.decompress(raw)
-        return raw.decode("utf-8", "replace")
-    except Exception as e:
-        print(f"  WARN: Vivid: FTP fetch failed: {type(e).__name__}: {e}")
-        return ""
+    for i, wait in enumerate((0,) + VIVID_WAITS):
+        time.sleep(wait)
+        try:
+            text = _vivid_download(user, pw)
+            if i:
+                print(f"  note: Vivid: try {i + 1} worked")
+            return text
+        except Exception as e:
+            print(f"  {'WARN' if i == len(VIVID_WAITS) else 'note'}: Vivid: FTP fetch failed (try {i + 1} of {len(VIVID_WAITS) + 1}): {type(e).__name__}: {e}")
+    return ""
 
 
 _VIVID_CITY_TAIL = re.compile(r"\s*(?:-|,|at)?\s*(?:seattle|portland|wa|or|washington|oregon)\s*$")
@@ -2375,6 +2470,57 @@ def _vivid_norm(name, tail=None):
 
 
 VIVID_UNMATCHED = {}   # in-area catalog venues the site doesn't know, with counts (written to the build log)
+
+
+VIVID_KEEP_DAYS = 3    # how long yesterday's resale links may stand in for a catalog that won't come
+
+
+def _last_vivid(path):
+    """(rooms we don't carry, the day the catalog last came) from a city's leads.json; ({}, "") without one."""
+    try:
+        old = json.load(open(path, encoding="utf-8"))
+        return old.get("vivid") or {}, old.get("vivid_checked") or old.get("checked") or ""
+    except Exception:
+        return {}, ""
+
+
+def vivid_keep(shows, old_rows, leads_path, today):
+    """The catalog didn't come, even after three tries (Seattle, Dec 31 2026: all three timed out and 520 links were
+    gone until a rebuild): the same show keeps the resale link it had, for VIVID_KEEP_DAYS."""
+    came = _last_vivid(leads_path)[1]
+    try:
+        fresh = 0 <= (today - datetime.date.fromisoformat(came)).days <= VIVID_KEEP_DAYS
+    except ValueError:
+        fresh = False
+    key = lambda s: (s.get("venue"), s.get("date"), s.get("title"))
+    old = {key(s): s for s in old_rows if s.get("resaleUrl")} if fresh else {}
+    # A retitled show still matches when it is the room's only one that day, both times.
+    alone = lambda rows: {k for k, c in collections.Counter((s.get("venue"), s.get("date")) for s in rows).items() if c == 1}
+    solo = alone(old_rows) & alone(shows)
+    by_day = {k[:2]: s for k, s in old.items() if k[:2] in solo}
+    n = 0
+    for s in shows:
+        o = old.get(key(s)) or by_day.get((s.get("venue"), s.get("date")))
+        if o and not s.get("resaleUrl"):
+            s["resaleUrl"], s["resaleFrom"] = o["resaleUrl"], o.get("resaleFrom", "")
+            n += 1
+    if n:
+        print(f"  WARN: Vivid: catalog didn't come; {n} resale links kept from {came}")
+        TM_HEALTH.append({"venue": "Resale ticket list", "kind": "note",
+                          "text": f"Vivid's list didn't come; {n} links kept from {came}, dropped after {VIVID_KEEP_DAYS} days."})
+    return n
+
+
+def save_leads(path, today, tm_unknown=None):
+    """Rooms ticket sellers list in this city that the site doesn't carry (Dec 31 2026, Nick: "always looking for new
+    venues that we may have missed"). These counts only ever reached the build log; venue_hunt.py reads this file."""
+    vivid, came = dict(VIVID_UNMATCHED), today.isoformat()
+    if not vivid:   # the catalog didn't come tonight: keep the last list, and the day it came
+        vivid, came = _last_vivid(path)
+    top = lambda c: dict(sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[:200])
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"checked": today.isoformat(), "vivid_checked": came, "vivid": top(vivid), "ticketmaster": top(tm_unknown or {})},
+                  f, indent=1, ensure_ascii=False)
 
 
 def vivid_index(feed_text, venue_names, zips=None, places=None):
@@ -2420,6 +2566,9 @@ def vivid_index(feed_text, venue_names, zips=None, places=None):
             if len(cand) == 1:
                 venue = next(iter(cand))
             else:
+                # Portland takes links from all of OR and WA, but a Seattle or Spokane room is no lead for it.
+                if not zips and not re.search(r", (?:OR 97|WA 986)\d{2,3}\b", addr):
+                    continue
                 VIVID_UNMATCHED[cols[ix["Text1"]]] = VIVID_UNMATCHED.get(cols[ix["Text1"]], 0) + 1
                 continue
         url = cols[ix["Product URL"]]
@@ -3053,6 +3202,7 @@ def main():
     # Ticketmaster) has placed its rows; see apply_fill_only.
     shows, _fill = split_fill_only(shows)
     shows = fold_submissions(shows, fetch_approved_submissions())
+    shows += [dict(s) for s in ONLINE_SHOWS]
     festival_apply(shows)
     # Any row missing its neighborhood or address gets them from VENUE_INFO
     # when the venue is on file -- a submission for a known room, or a room
@@ -3081,6 +3231,7 @@ def main():
         _pulls += [(_area.lower() + "|music", {"latlong": _ll, "radius": _rad}),
                    (_area.lower() + "|comedy", {"classification": "comedy", "latlong": _ll, "radius": _rad})]
     _tm_events = tm_fetch_guarded(_today, _pulls)
+    _unc = {}
     if _tm_events:
         _m, _a, _unc = tm_apply(shows, _tm_events, _today)
         _u = ", ".join(f"{v} ({c})" for v, c in _unc.most_common(15))
@@ -3147,6 +3298,15 @@ def main():
         _top = sorted(VIVID_UNMATCHED.items(), key=lambda kv: -kv[1])[:25]
         if _top:
             print("  Vivid venues we don't carry (top): " + "; ".join(f"{k} {v}" for k, v in _top))
+    elif os.environ.get("IMPACT_FTP_USER"):
+        try:
+            vivid_keep(shows, json.load(open(OUT, encoding="utf-8")).get("shows", []), os.path.join(HERE, "og", "leads.json"), _today)
+        except Exception as e:
+            print(f"  Vivid keep skipped ({type(e).__name__}: {e})")
+    try:
+        save_leads(os.path.join(HERE, "og", "leads.json"), _today, _unc)
+    except Exception as e:
+        print(f"  Leads skipped ({type(e).__name__}: {e})")
 
     # drop past shows
     # Drop past shows using US Pacific time (venues' local zone), not the

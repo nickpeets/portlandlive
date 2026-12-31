@@ -32,7 +32,7 @@
   }
   ['pushState','replaceState'].forEach(function(n){ var o = history[n]; history[n] = function(st, t, u){ return o.call(history, st, t, fix(u)); }; });
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href^="/"]'); if(!a || a.target === '_blank') return;
+    var a = e.target.closest && e.target.closest('a[href^="/"]'); if(!a || a.target === '_blank' || a.closest('.foot-cities')) return;   // the footer's Cities links really do leave this city
     var h = a.getAttribute('href'), f = fix(h), k;
     if(f === h) return;
     e.preventDefault();
@@ -43,7 +43,7 @@
   document.documentElement.classList.add('ros-city-path');
 }catch(_){}})();
 </script>
-<style>html.ros-city-path .foot-pdx{display:none}</style>
+<style>html.ros-city-path .foot-pdx,html.ros-app .foot-cities{display:none}</style>
 <style>html.ros-boot{background:#3f6555 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center 45%/44px 55px no-repeat;height:100%;overflow:hidden}html.ros-boot body{visibility:hidden}</style>
 <!-- Impact.com publisher verification: proves ownership of the domain for the affiliate
      account. A passive meta tag -- no script, no tracking, no data leaves the page. -->
@@ -78,7 +78,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bevan&family=Oswald:wght@400;500;600;700&family=Bitter:ital,wght@0,400;0,500;0,600;1,400&family=Josefin+Slab:wght@300;400;600;700&family=Yeseva+One&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Permanent+Marker&family=Bevan&family=Oswald:wght@400;500;600;700&family=Bitter:ital,wght@0,400;0,500;0,600;1,400&family=Josefin+Slab:wght@300;400;600;700&family=Yeseva+One&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#4a3526;          /* warm brown text */
@@ -196,6 +196,14 @@ body{
   .masthead-word{font-size:18px}
 }
 
+/* City name after the wordmark: the website's city pull-down. */
+.mast-city{display:flex;align-items:center;gap:7px;flex:0 0 auto;min-height:44px;margin:-6px -8px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--cream);cursor:pointer}
+.mast-city[hidden],.mc-short{display:none}
+.mast-city:hover{background:rgba(255,255,255,.1)}
+.mast-city svg{opacity:.8;transition:transform .15s}
+.mast-city[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mast-city:not([hidden]) ~ .header-utility{margin-left:auto}
+@media(max-width:700px){.mc-long{display:none}.mc-short{display:block}}
 
 /* ---------- CONTROL BAR (the "water") ---------- */
 .controls{
@@ -351,6 +359,17 @@ a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:do
 .bp-hero{position:relative;height:340px;border-radius:9px;overflow:hidden;background:var(--forest) center 30%/cover no-repeat;box-shadow:0 6px 14px rgba(20,40,30,.25)}
 .bp-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(30,45,38,.94) 0%,rgba(30,45,38,.4) 45%,rgba(0,0,0,0) 72%)}
 .bp-hero.bp-noimg{height:auto;min-height:170px}
+.bp-zoom{position:absolute;inset:0;z-index:1;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.bp-zoom span{position:absolute;right:12px;top:12px;background:rgba(20,30,25,.72);color:#fff;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.bp-zoom:focus-visible{outline:3px solid #ffff00;outline-offset:-3px}
+.bph .ph-cap{display:block;padding:7px 9px 8px}
+.bph .ph-by,.bph-at{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bph .ph-open{position:relative}
+.bph-at{color:var(--rust);text-decoration:none;margin-top:2px}
+.bph-at:hover{text-decoration:underline}
+.bph-ask{margin:10px 0 0;font-family:'Bitter',Georgia,serif;font-size:14px;line-height:1.5;color:var(--cream)}
+.bph-ask a{color:inherit;font-weight:600}
+html.ros-app .bph-ask{color:#3a2a1e;font-size:15px}
 .bp-hero.bp-noimg:after{display:none}
 .bp-in{position:absolute;left:22px;right:22px;bottom:18px;z-index:1;color:var(--cream)}
 .bp-noimg .bp-in{position:relative;left:auto;right:auto;bottom:auto;padding:26px 22px 20px}
@@ -1047,6 +1066,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .resale-link{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);text-decoration:underline;text-underline-offset:3px}
   .resale-link:hover{color:var(--ink)}
   .aff-note{font-family:'Bitter',Georgia,serif;font-size:12px;color:#7c6a55;margin-top:3px}
+  .aff-venue{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
   .sub-newvenue{background:rgba(243,234,215,.08);border-radius:10px;padding:10px 12px 4px;margin:0 0 12px}
   .sub-hint{font-family:'Bitter',Georgia,serif;font-size:13px;opacity:.8;margin:0 0 8px}
   .sub-page{max-width:560px;margin:0 auto;padding:8px 0 32px}
@@ -1428,6 +1448,20 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
         <span class="masthead-logo"><img src="/logo_raindrop.svg" alt="Rain Or Shows"></span>
         <span class="masthead-word">Rain Or Shows</span>
       </div>
+      <!-- City name (Dec 30 2026, Nick): lettering that fits each city, and the pull-down that switches cities on the
+           website. Phones show the short code so it all stays on one line. The app has its own PDX / SEA pill. A new
+           city is mast/<path>.svg, mast/<path>-short.svg, a line in MAST and a button in #cityMenu. -->
+      <button type="button" class="mast-city" id="mastCity" aria-haspopup="true" aria-expanded="false" hidden></button>
+      <script>(function(){try{
+        if(document.documentElement.classList.contains('ros-app')) return;
+        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17] };   // name, then width and height of the full and short lettering
+        var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
+        if(!c) return;
+        var el = document.getElementById('mastCity');
+        el.innerHTML = '<img class="mc-long" src="/mast/' + k + '.svg" width="' + c[1] + '" height="' + c[2] + '" alt=""><img class="mc-short" src="/mast/' + k + '-short.svg" width="' + c[3] + '" height="' + c[4] + '" alt=""><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        el.setAttribute('aria-label', 'Change city, now ' + c[0]);
+        el.hidden = false;
+      }catch(_){}})();</script>
       <!-- Sep 19 2026: once the page scrolls past the real search box, a
            compact one appears here (desktop) or a magnifier (phones) that
            jumps back to it, so search is always one reach away. -->
@@ -1709,6 +1743,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   <div style="margin-top:8px;opacity:.7">Always confirm dates &amp; times with the venue before heading out.</div>
   <div class="foot-correct">Know a show we&rsquo;re missing? <a href="#/submit">Send it in</a>. Got a correction? <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know</a>.</div>
   <div class="foot-links foot-pdx">Portland shows: <a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">All venues</a></div>
+  <div class="foot-links foot-cities">Cities: <a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a></div>
   <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone app</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android app</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
   <div class="foot-links" style="opacity:.7">&copy; 2026 Scholls Development LLC</div>
 </footer>
@@ -1805,7 +1840,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
     </div>
 
 <!-- Bump ?v= whenever sampler/artist-resolver.js changes, or browsers keep the old copy (Dec 11 2026). -->
-<script src="/sampler/artist-resolver.js?v=20261229a"></script>
+<script src="/sampler/artist-resolver.js?v=20261231a"></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -2465,6 +2500,7 @@ const FORCE_MUSIC = [
   "anja huwe",
   "xmal",
    "dj shadow",
+  "stu hamm",                   // a bassist's solo tour, "Bass & Storytelling" (Dec 31 2026)
 ];
 
 // Force a show OUT of music regardless of keywords (fixes non-music tagged Music).
@@ -3024,7 +3060,7 @@ function showStalenessBanner(generatedDate){
 }
 
 // City (Dec 17 2026): the app can switch to Seattle; the website stays Portland (Seattle unlisted there).
-// Dec 30 2026 (Austin): state = the letters on an address, region = the word in a sentence, tz = the clock the
+// Dec 30 2026 (for the next city): state = the letters on an address, region = the word in a sentence, tz = the clock the
 // city's shows run on, near = "far out" towns for that pill's tip. A new city is a line here, a path in
 // CITY_PATHS at the top, a button in #cityMenu, and its own <city>/index.html.
 const CITIES = {
@@ -3044,11 +3080,16 @@ function currentCity(){
   }catch(_){ return 'pdx'; }
 }
 function cityBase(){ return CITIES[currentCity()].base; }
+// The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
+// from a setting, not the address).
+function homePath(){ return document.documentElement.classList.contains('ros-city-path') ? cityBase() + '/' : '/'; }
+// Where a show's page lives (Dec 31 2026): <base>/show/<slug>/. A Portland show opened from another city is Portland's.
+function showBase(s){ return s && s._pdx ? '' : cityBase(); }
 // Links from the app out to the website (Dec 29 2026). WEB_CITIES lists the cities whose website is announced:
 // add a city's code at its launch and the app starts linking to it. Until then this returns '' (no link).
 // iPhone: a _blank link to our own address opens Safari. Android's app keeps our own address inside itself, so
 // there the link goes through the site's GitHub Pages address, which forwards to rainorshows.com in the browser.
-const WEB_CITIES = ['pdx'];
+const WEB_CITIES = ['pdx', 'sea'];
 function appWebUrl(hash){
   const c = currentCity();
   if(WEB_CITIES.indexOf(c) < 0) return '';
@@ -3232,7 +3273,7 @@ function filtered(){
         if(ARCHIVE_ROWS){
           const seen = new Set(out.map(s => s._slug || makeSlug(s)));
           ARCHIVE_ROWS.forEach(function(s){
-            if(s.date >= dq.from && s.date <= dq.to && !seen.has(s._slug)){
+            if(!s._pdx && s.date >= dq.from && s.date <= dq.to && !seen.has(s._slug)){
               const t = s.contentType || 'music';
               if(state.audit || t === (state.comedy ? 'comedy' : 'music')) out.push(s);
             }
@@ -3640,7 +3681,7 @@ function mountPastMatches(wrap){
     const d = new Date(today + 'T12:00:00'); d.setDate(d.getDate() - 90);
     const from = d.toISOString().slice(0,10);
     const kind = state.comedy ? 'comedy' : 'music';
-    let rows = ((a && a.shows) || []).filter(function(s){
+    let rows = archHere(a).filter(function(s){
       return s.date && s.date >= from && s.date < today && (s.contentType || 'music') === kind;
     });
     rows = filterByQuery(rows, q, showSearchText)
@@ -3987,7 +4028,8 @@ function loadBandEdits(tries){
     // feed (Dec 19 2026, Nick: a show link shared on Facebook landed on the home
     // feed whenever band edits arrived after the show page had opened).
     if(Object.keys(map).length && t === 'show') router();
-    else if(Object.keys(map).length && (t === 'band' || isFeedRoute(t))) render();
+    else if(Object.keys(map).length && t === 'band') renderBandRoute(parseRoute().slug);   // render() here put the feed over a band page opened from a link (Dec 30 2026)
+    else if(Object.keys(map).length && isFeedRoute(t)) render();
   }).catch(function(){ BAND_EDITS_LOADED = true; });
 }
 function showActs(s){
@@ -4192,7 +4234,8 @@ async function renderBandRoute(slug){
 
   const head = document.createElement('div');
   head.className = 'bp';
-  let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '><div class="bp-in">'
+  let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '>'
+    + (img ? '<button type="button" class="bp-zoom" data-bpzoom aria-label="See the whole photo"><span aria-hidden="true">See photo</span></button>' : '') + '<div class="bp-in">'
     + '<div class="bp-kick">' + (ver ? '<span class="bp-ver">Verified band</span> \u00b7 ' : '')
       + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + (first ? 'On Rain Or Shows since ' + esc(bpMonthYear(first)) : 'Festival act') + '</div>'
     + '<h2 class="bp-name">' + esc(name) + (ver ? ' ' + verDrop(30) : '') + '</h2>'
@@ -4234,6 +4277,16 @@ async function renderBandRoute(slug){
   if(up.length) h += festHtml;
   head.innerHTML = h;
   wrap.appendChild(head);
+  // The picture up top is cropped to a band; a tap shows all of it (Dec 30 2026, Nick). A poster links to its show.
+  const zoom = head.querySelector('[data-bpzoom]');
+  if(zoom){
+    const from = !(ver && ver.img) && solo ? solo : null;
+    zoom.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      phLightbox(img, null, { title: name, venue: from ? from.venue : '', date: from ? from.date : '' }, from ? (from._slug || makeSlug(from)) : null);
+    });
+    const test = new Image(); test.onerror = function(){ zoom.remove(); }; test.src = img;   // a dead picture gets no button
+  }
   head.addEventListener('click', function(e){
     const f = e.target.closest('[data-bpfollow]'); if(!f) return;
     e.preventDefault(); e.stopPropagation();
@@ -4269,6 +4322,8 @@ async function renderBandRoute(slug){
       wrap.appendChild(more);
     }
   }
+  // The app draws its own band page over this one and adds the photos there.
+  if(!document.documentElement.classList.contains('ros-app')) mountBandPhotos(wrap, past);
   if(past.length){
     const ps = document.createElement('section'); ps.className = 'bp-past';
     const chips = past.slice().reverse().map(s => '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>');
@@ -4293,6 +4348,45 @@ async function renderBandRoute(slug){
   if(!ver && CLAIM_FOR === 'band:' + slug){ fx.classList.add('bp-fix-top'); wrap.prepend(fx); }
   else wrap.appendChild(fx);
   bandAdminPanel(wrap, slug, name, all);
+}
+// Fan photos on a band page (Dec 30 2026, Nick: "not a stockpile, but maybe a mention"): the newest few photos and
+// clips people added to this band's show pages, each crediting the person and linking to the show. Adding still
+// happens on the show page, with its stub rule. No photos: one line inviting whoever was at the last show.
+// Asks photos_for_show once per show, newest BPH_SHOWS shows only, so it needs no new database function.
+const BPH_SHOWS = 20, BPH_MAX = 6;
+async function mountBandPhotos(wrap, past){
+  const sb = phClient();
+  if(!sb || !past.length) return;
+  const host = document.createElement('section');
+  host.className = 'bph'; host.hidden = true;
+  wrap.appendChild(host);
+  const got = await Promise.all(past.slice(0, BPH_SHOWS).map(function(s){
+    return safeRpc(sb.rpc('photos_for_show', { p_slug: s._slug })).then(function(r){
+      return (r && !r.error && r.data || []).map(function(x){ return { x: x, s: s }; });
+    });
+  }));
+  if(!host.isConnected) return;
+  const all = [].concat.apply([], got).sort(function(a, b){ return a.x.created_at < b.x.created_at ? 1 : -1; }).slice(0, BPH_MAX);
+  const href = function(s){ return '#/show/' + encodeURIComponent(s._slug); };
+  const at = function(s){ return (bpShortVenue(s.venue) || s.venue || 'Show') + ' \u00b7 ' + bpShortDate(s.date); };
+  const last = past[0];
+  host.innerHTML = (all.length ? '<h3 class="bp-sec">Photos from their shows</h3><div class="ph-grid">' + all.map(function(o, i){
+      const x = o.x, vid = x.kind === 'video' && x.video_path;
+      PH_LIKES[x.id] = { likes: x.likes | 0, liked: !!x.liked };
+      return '<figure class="ph-item"><button type="button" class="ph-open" data-bph="' + i + '" aria-label="' + (vid ? 'Play clip' : 'Open photo') + '"><img src="' + esc(phUrl(x.path)) + '" alt="" loading="lazy">'
+        + (vid ? '<span class="ph-play" aria-hidden="true">&#9654;</span>' : '') + '</button>'
+        + '<figcaption class="ph-cap"><span class="ph-by">' + phCredit(x.display_name || 'Someone', x.handle, vid ? 'Clip' : 'Photo') + '</span>'
+        + '<a class="bph-at" href="' + href(o.s) + '">' + esc(at(o.s)) + '</a></figcaption></figure>';
+    }).join('') + '</div>' : '')
+    + '<p class="bph-ask">Were you at ' + esc(last.venue || 'their last show') + ' on ' + esc(bpShortDate(last.date)) + '? <a href="' + href(last) + '">Add your photos or clips</a></p>';
+  host.addEventListener('click', function(e){
+    const t = e.target.closest('[data-bph]'); if(!t) return;
+    e.preventDefault(); e.stopPropagation();
+    const o = all[+t.getAttribute('data-bph')], x = o.x, lk = PH_LIKES[x.id] || {};
+    phLightbox(phUrl(x.path), x.kind === 'video' && x.video_path ? vdUrl(x.video_path) : null,
+      { title: o.s.title, venue: o.s.venue, date: o.s.date, by: x.display_name, handle: x.handle, id: x.id, likes: lk.likes | 0, liked: !!lk.liked }, o.s._slug);
+  });
+  host.hidden = false;
 }
 // Claiming a band or venue page happens on the website only (Dec 29 2026, Nick). The app shows one small link
 // here (appClaimLink) ending in ?claim=1, which puts the claim box at the top of that page instead of the bottom.
@@ -4703,7 +4797,7 @@ function renderVenues(){
       if(pastMode) wrap.appendChild(past);
       loadArchive().then(function(a){
         if(state.selectedVenue !== vname) return;
-        const rows = ((a && a.shows) || []).filter(function(x){ return x.venue === vname && x.date && x.date < todayPacific; })
+        const rows = archHere(a).filter(function(x){ return x.venue === vname && x.date && x.date < todayPacific; })
           .sort(function(x, y){ return y.date < x.date ? -1 : y.date > x.date ? 1 : 0; });
         const n = document.querySelector('.venue-header [data-vpast-n]'); if(n) n.textContent = rows.length;
         const most = document.querySelector('.venue-header [data-vmost]');
@@ -4776,7 +4870,7 @@ function renderVenues(){
 // The venue goes along so a title like "Die Shiny at the Off Beat" loses the
 // room's name, and a venue's series label ("Music Mondays W/ ...") is told
 // apart from the act (Sep 21 2026).
-function smTier(t,v){try{return (typeof window!=='undefined'&&window.sampleFor)?window.sampleFor(t,v):{tier:3};}catch(e){return {tier:3};}}
+function smTier(t,v){if(isOnlineVenue(v))return {tier:3};try{return (typeof window!=='undefined'&&window.sampleFor)?window.sampleFor(t,v):{tier:3};}catch(e){return {tier:3};}}
 function listenBtn(t,v){var r=smTier(t,v);if(!r||r.tier===3)return '';return '<button class="listen" type="button" data-title="'+esc(t)+'" data-venue="'+esc(v||'')+'">\u25b6 Listen</button>';}
 function smLinks(l){if(!l)return '';var a=function(u,n){return u?'<a target="_blank" rel="noopener" href="'+esc(u)+'">'+n+' \u2197</a>':'';};return '<div class="links">'+a(l.youtube,'YouTube')+a(l.spotify,'Spotify')+a(l.apple,'Apple')+'</div>';}
 function openSample(title,venue){var r=smTier(title,venue);var h='';if(r.tier===1){h+='<span class="badge b1">Tier 1 \u00b7 best match</span>';h+='<h3>'+esc(r.artist)+'</h3>';h+='<div class="sub">'+esc(r.mediaType||'music')+'</div>';h+='<a class="playcard" target="_blank" rel="noopener" href="'+esc(r.links&&r.links.youtube)+'"><span class="ytlogo">\u25b6</span><span>Play \u201c'+esc(r.artist)+'\u201d on YouTube</span></a>';h+=smLinks(r.links);}else if(r.tier===2){h+='<span class="badge b2">Tier 2 \u00b7 search links</span>';h+='<h3>'+esc(r.artist)+'</h3>';h+='<div class="sub">'+(r.mediaType==='spoken'?'spoken-word / non-music act':'name needs a human eye')+'</div>';h+=smLinks(r.links);}else{h+='<span class="badge b3">Tier 3 \u00b7 no sample</span><h3>'+esc(title)+'</h3><div class="sub">no sample available</div>';}h+='<button class="sm-x" id="smx" type="button" aria-label="Close">\u00d7</button>';document.getElementById('smmodal').innerHTML=h;document.getElementById('smov').classList.add('on');var x=document.getElementById('smx');if(x)x.onclick=closeSample;}
@@ -5012,10 +5106,18 @@ function makeSlug(show){
 
 let _archivePromise = null;
 let ARCHIVE_ROWS = null;   // archive.json rows once a past-date search asks for them
+function archHere(a){ return ((a && a.shows) || []).filter(function(s){ return !s._pdx; }); }
 function loadArchive(){
   if(!_archivePromise){
-    _archivePromise = fetch('/archive.json?v=' + Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){ return r.json(); })
-      .catch(function(){ return {shows:[]}; });
+    const get = function(base){ return fetch(base + '/archive.json?v=' + Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){ return r.json(); })
+      .catch(function(){ return {shows:[]}; }); };
+    // Another city has its own past shows (Dec 31 2026), listed first. Portland's come along, marked _pdx, for band
+    // pages and stubs; the city's own search and venue pages leave them out (archHere).
+    const b = cityBase();
+    _archivePromise = !b ? get('') : Promise.all([get(b), get('')]).then(function(l){
+      const pdx = l[1].shows || []; pdx.forEach(function(s){ s._pdx = true; });
+      return { shows: (l[0].shows || []).concat(pdx) };
+    });
   }
   return _archivePromise;
 }
@@ -5028,7 +5130,9 @@ function loadArchive(){
 // a URL with none is read from its path.
 function appHash(){
   if(location.href.indexOf('#') >= 0) return location.hash || '';
-  var p = location.pathname, m;
+  var p = location.pathname, m, b = cityBase();
+  // /seattle/show/<slug>/ is a show address too (Dec 31 2026: without this every Seattle show page came up empty).
+  if(b && p.indexOf(b + '/') === 0) p = p.slice(b.length);
   if((m = /^\/show\/([^\/]+)\/?$/.exec(p))) return '#/show/' + m[1];
   if((m = /^\/venue\/([^\/]+)\/?$/.exec(p))) return '#/venue/' + m[1];
   if((m = /^\/band\/([^\/]+)\/?$/.exec(p))) return '#/band/' + m[1];
@@ -5143,16 +5247,16 @@ function enterVenueState(name){
 function syncSharePath(route){
   try{
     var want = '/';
-    if(route.type === 'show' && route.slug) want = '/show/' + encodeURIComponent(route.slug) + '/';
-    else if(route.type === 'venue' && route.slug) want = '/venue/' + encodeURIComponent(route.slug) + '/';
+    if(route.type === 'show' && route.slug) want = cityBase() + '/show/' + encodeURIComponent(route.slug) + '/';
+    else if(route.type === 'venue' && route.slug) want = cityBase() + '/venue/' + encodeURIComponent(route.slug) + '/';
     else if(route.type === 'band' && route.slug) want = '/band/' + encodeURIComponent(route.slug) + '/';
     else if(route.type === 'giveaway') want = '/giveaway/';
     else if(route.type === 'story' && route.key) want = '/og/story/' + encodeURIComponent(route.key) + '/';
     if(want !== '/'){
       // The page has its own address: show only that, no #/... tail.
       if(location.pathname !== want || location.href.indexOf('#') >= 0) history.replaceState(history.state, '', want + location.search);
-    } else if(location.pathname !== '/'){
-      history.replaceState(history.state, '', '/' + location.search + location.hash);
+    } else if(location.pathname !== homePath()){
+      history.replaceState(history.state, '', homePath() + location.search + location.hash);
     }
     // Marks this browser as one that uses the app, so a refresh of a clean
     // /show/<slug>/ address (which the server answers with the static page)
@@ -5326,8 +5430,32 @@ async function renderShowRoute(slug){
   // The hash may have changed again while archive.json was in flight (fast
   // back/forward navigation) — bail rather than render a stale route.
   if(parseRoute().slug !== slug) return;
-  if(!show){ renderShowNotFound(wrap, slug); return; }
+  if(!show){
+    renderShowNotFound(wrap, slug);
+    const k = await cityWithShow(slug);
+    if(k && parseRoute().slug === slug) goCityShow(slug, k);
+    return;
+  }
   renderShowDetail(wrap, show, kind);
+}
+// A link can name another city's show (a phone alert opened while the app is on Portland). Find the other city that
+// has a page for it, once per show, and open it there (Dec 31 2026).
+async function cityWithShow(slug){
+  const key = 'ros:cityshow:' + slug;
+  try{ if(sessionStorage.getItem(key)) return ''; sessionStorage.setItem(key, '1'); }catch(_){ return ''; }
+  for(const k in CITIES){
+    if(k === currentCity()) continue;
+    try{ if((await fetch(CITIES[k].base + '/show/' + encodeURIComponent(slug) + '/', { method: 'HEAD' })).ok) return k; }catch(_){}
+  }
+  return '';
+}
+// Open a show in another city: the app switches city and reloads, the website goes to that city's page.
+function goCityShow(slug, k){
+  if(!document.documentElement.classList.contains('ros-app')){ location.assign(CITIES[k].base + '/show/' + encodeURIComponent(slug) + '/'); return; }
+  try{ localStorage.setItem('ros:city', k); }catch(_){}
+  const u = '/' + location.search + '#/show/' + encodeURIComponent(slug);
+  if(location.pathname !== '/') location.replace(u);
+  else { history.replaceState(null, '', u); location.reload(); }   // same page, only the hash differs: reload by hand
 }
 
 function renderShowNotFound(wrap, slug){
@@ -5922,7 +6050,8 @@ async function mountVenuePhoto(head, vname){
 // down (search_profiles: handle prefix first, then names). Arrow keys or a
 // tap picks one; it fills in "@handle " at the cursor. Enter posts as usual
 // when the list is closed.
-function mentionAutocomplete(input, after){
+// extra(q) may offer rows of its own, listed first (the Board's @followers).
+function mentionAutocomplete(input, after, extra){
   if(!input || input.__mentionAc) return;
   input.__mentionAc = true;
   const box = document.createElement('div');
@@ -5940,7 +6069,7 @@ function mentionAutocomplete(input, after){
     if(!rows.length){ close(); return; }
     box.innerHTML = rows.map(function(u, i){
       return '<button type="button" class="mac-row' + (i === sel ? ' on' : '') + '" data-mac="' + i + '" role="option">'
-        + (typeof avImg === 'function' ? avImg(u.id, u.display_name, 'av-sm') : '')
+        + (typeof avImg === 'function' && u.id ? avImg(u.id, u.display_name, 'av-sm') : '')
         + '<span class="mac-name">' + esc(u.display_name || u.handle) + '</span><span class="mac-handle">@' + esc(u.handle) + '</span></button>';
     }).join('');
     box.hidden = false;
@@ -5969,6 +6098,7 @@ function mentionAutocomplete(input, after){
       if(!cur || cur.q.toLowerCase() !== q) return;          // typed on
       rows = ((r && !r.error && r.data) || []).filter(function(u){ return !isHiddenHandle(u.handle) && !(typeof MY_BLOCKS !== 'undefined' && MY_BLOCKS.has(u.id)); });
       rows.forEach(function(u){ if(typeof AV_CACHE !== 'undefined') AV_CACHE[u.id] = { id: u.id, display_name: u.display_name, avatar_url: u.avatar_url }; });
+      if(typeof extra === 'function') rows = extra(q).concat(rows);
       sel = 0; token = cur; draw();
     }, 160);
   });
@@ -6263,13 +6393,123 @@ async function histLoad(){
   }catch(_){ HIST_CACHE[c] = { entries: [] }; }
   return HIST_CACHE[c];
 }
-function histBody(t){
-  return String(t || '').split(/\n\s*\n/).map(function(b, i){
-    const lines = b.split('\n');
-    if(i === 0) return '<p class="hs-bill"><b>' + esc(lines[0]) + '</b>' + lines.slice(1).map(function(l){ return '<br>' + esc(l); }).join('') + '</p>';
-    if(lines.length > 1 && /:$/.test(lines[0])) return '<p><b>' + esc(lines[0]) + '</b>' + lines.slice(1).map(function(l){ return '<br>' + esc(l); }).join('') + '</p>';
-    return '<p>' + lines.map(esc).join('<br>') + '</p>';
+// Dec 30 2026 (Nick: "needs a reskin ... cut down on naming the sources"): the piece is still one block of
+// text in the JSON; histParts reads it into a ticket, story, setlist, lineup and listen link. Any part can be
+// missing. The research notes in `sources` stay in the JSON; the page shows only histCredit's short line.
+function histParts(e){
+  const bl = String(e.body || '').split(/\n\s*\n/).map(function(b){ return b.split('\n').map(function(l){ return l.trim(); }).filter(Boolean); }).filter(function(b){ return b.length; });
+  const top = bl[0] || [], dm = /^(\d{1,2})\.(\d{1,2})\.(\d{2})$/.exec(top[1] || '');
+  if(!dm) return null;
+  const yNow = +e.date.slice(0, 4), yy = +dm[3], year = (yy > yNow % 100 ? 1900 : 2000) + yy;
+  const when = new Date(year, dm[1] - 1, +dm[2], 12), art = e.artist || top[0];
+  // The rest of the bill: every act but the one the piece is about.
+  const others = top[0].split(/\s+\/\s+/).map(function(x){
+    if(x.toLowerCase().indexOf(art.toLowerCase()) !== 0) return x;
+    const r = x.slice(art.length); return r.charAt(0) === ',' ? r.slice(1).trim() : (r === '' || /^[\s(]/.test(r) ? '' : x);
+  }).filter(Boolean);
+  const vm = /^([^(,]+)(.*)$/.exec(top[2] || '') || ['', top[2] || '', ''];
+  const o = { artist: art, others: others.join(', '), when: when, year: year, ago: yNow - year, venue: vm[1].trim(),
+    venueNote: vm[2].replace(/^,\s*/, '').trim().replace(/^\(([^()]*)\)$/, '$1'), story: [], sets: [], lineup: [], listen: null };
+  bl.slice(1).forEach(function(b){
+    if(/^listen\b/i.test(b[0])){
+      const t = b.join(' '), u = /https?:\/\/\S+/.exec(t) || /\(((?:www\.)?archive\.org\/[^\s)]+)\)/.exec(t);
+      if(u) o.listen = { url: u[1] ? 'https://' + u[1] : u[0], note: ((/^listen\s*\(([^)]*)\)/i.exec(t) || [])[1] || '') };
+      else o.story.push(t);
+      return;
+    }
+    if(b.length > 1 && /:$/.test(b[0])){
+      const h = b[0].replace(/:$/, ''), set = { head: '', rows: [] };
+      if(/^(set|setlist|encore)\b/i.test(h) && h.length < 34) set.head = h.replace(/^setlist\s*(?:\(([^()]*)\))?$/i, '$1');
+      else set.rows.push({ note: h.replace(/^setlist\s*\((.*)\)$/i, function(_, x){ return x.charAt(0).toUpperCase() + x.slice(1); }) + (/^setlist/i.test(h) ? '' : ':') });
+      b.slice(1).forEach(function(l){
+        if(/^\(?(none documented|not marked on|the encore split)/i.test(l)) return;
+        if(/:$/.test(l)) set.rows.push(l.length > 30 ? { note: l } : { sub: l.slice(0, -1) });
+        else if(/^\(.*\)$/.test(l)) set.rows.push({ note: l.slice(1, -1) });
+        else { const m = /^(.*?\S)\s+(\([^()]*\))$/.exec(l); set.rows.push(m ? { song: m[1], by: m[2] } : { song: l }); }
+      });
+      if(set.rows.some(function(r){ return r.song; })) o.sets.push(set);
+      return;
+    }
+    if(b.length > 1){ o.lineup.push({ name: b[0], rows: b.slice(1).map(function(l){ const m = /^(.+?) - (.+)$/.exec(l); return m ? [m[1], m[2]] : [l, '']; }) }); return; }
+    if(/^no encore\b/i.test(b[0]) && o.sets.length) o.sets[o.sets.length - 1].rows.push({ note: b[0] });
+    else o.story.push(b[0]);
+  });
+  return o;
+}
+function histCredit(src){
+  const t = String(src || '').split(';').filter(function(x){ return !/^\s*no\b/i.test(x); }).join(';');
+  const got = [[/setlist\.fm/i, 'setlist.fm'], [/archive\.org/i, 'archive.org'], [/willamette week|wweek/i, 'Willamette Week'], [/portland mercury/i, 'Portland Mercury'],
+    [/oregonian/i, 'The Oregonian'], [/seattle times/i, 'The Seattle Times'], [/seattle weekly/i, 'Seattle Weekly'], [/the stranger/i, 'The Stranger'], [/vortex/i, 'Vortex Magazine'],
+    [/oregon encyclopedia/i, 'Oregon Encyclopedia'], [/historylink/i, 'HistoryLink'], [/concertarchives/i, 'Concert Archives'], [/jambase/i, 'JamBase'], [/wikipedia/i, 'Wikipedia']]
+    .filter(function(x){ return x[0].test(t); }).map(function(x){ return x[1]; }).slice(0, 3);
+  return got.length ? 'With thanks to ' + (got.length > 1 ? got.slice(0, -1).join(', ') + ' and ' : '') + got[got.length - 1] : '';
+}
+function histDay(d, long){ return d.toLocaleDateString('en-US', long ? { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }); }
+function histTicket(p, city){
+  return '<header class="hs-ticket"><div class="hs-tk-main"><div class="hs-tk-bar">On This Day in ' + esc(city) + '</div>'
+    + '<h1>' + esc(p.artist) + '</h1>' + (p.others ? '<p class="hs-tk-with">with ' + esc(p.others) + '</p>' : '')
+    + '<div class="hs-tk-foot"><b>' + esc(p.venue) + '</b>' + (p.venueNote ? '<i>' + esc(p.venueNote) + '</i>' : '') + '<span>' + esc(histDay(p.when, true)) + '</span></div></div>'
+    + '<div class="hs-tk-stub"><b>' + esc(histDay(p.when)) + '</b><strong>' + p.year + '</strong><img src="/logo_raindrop.svg" alt="" width="64" height="64">'
+    + '<span>' + (p.ago > 0 ? p.ago + (p.ago === 1 ? ' year ago' : ' years ago') : '') + '</span></div></header>';
+}
+// Dec 31 2026 (Nick: "posters or photos ... streams or set lists from those things ... to add a little flair").
+// Three optional lists on an entry, all found and checked by the daily tasks (history/MEDIA.md says what may go in):
+//   photos [{src, page, by, license, licenseUrl, caption}] freely licensed pictures: the first tops the story, the rest go under the setlist
+//   media [{url, label, note, act, video}]               YouTube or archive.org; their own player, loaded on a tap.
+//         An archive.org tape is drawn as a cassette unless video is true; act names it when it isn't the headliner
+//   links [{url, label}]                                 posters and galleries we may only point to
+function histPlayer(u, video){
+  let m = /^https:\/\/(?:www\.)?youtube\.com\/watch\?v=([\w-]{11})$/.exec(u);
+  if(m) return { src: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0', img: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg', where: 'YouTube' };
+  m = /^https:\/\/archive\.org\/details\/([\w.-]+)$/.exec(u);
+  return m ? { src: 'https://archive.org/embed/' + m[1] + '?autoplay=1' + (video ? '' : '&playlist=1&list_height=150'), img: video ? 'https://archive.org/services/img/' + m[1] : '', where: 'archive.org' } : null;
+}
+function histPhoto(f){
+  if(!f || !/^(https:\/\/|\/)/.test(f.src || '')) return '';
+  const link = function(u, t){ return /^https:\/\//.test(u || '') ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : esc(t); };
+  return '<figure class="hs-photo"><img src="' + esc(f.src) + '" alt="' + esc(f.caption) + '" onerror="this.parentNode.remove()"><figcaption>' + esc(f.caption)
+    + '<small>Photo: ' + link(f.page, f.by) + (f.license ? ', ' + link(f.licenseUrl, f.license) : '') + '</small></figcaption></figure>';
+}
+function histMedia(e, p){
+  const plays = (e.media || []).map(function(x){
+    const v = histPlayer(x.url || '', x.video); if(!v) return '';
+    return '<div class="hs-play"><button type="button" class="hs-play-b' + (v.img ? '' : ' hs-tape') + '" data-hs-src="' + esc(v.src) + '" aria-label="Play: ' + esc(x.label) + '">'
+      + (v.img ? '<img src="' + esc(v.img) + '" alt="" loading="lazy">'
+        : '<span class="hs-tape-l"><b>' + esc(x.act || p.artist) + '</b><i>' + esc(p.venue) + '</i></span><span class="hs-tape-w" aria-hidden="true"><i></i><i></i></span>')
+      + '<span class="hs-play-i" aria-hidden="true"></span></button>'
+      + '<p><b>' + esc(x.label) + '</b>' + (x.note ? '<span>' + esc(x.note) + '</span>' : '') + '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">On ' + v.where + '</a></p></div>';
   }).join('');
+  const links = (e.links || []).filter(function(x){ return /^https:\/\//.test(x.url || ''); }).map(function(x){
+    return '<a class="hs-link" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + '\u00a0<span aria-hidden="true">\u2197</span></a>'; }).join('');
+  return plays || links ? '<section class="hs-media">' + (plays ? '<h2>Watch and listen</h2>' + plays : '') + links + '</section>' : '';
+}
+document.addEventListener('click', function(ev){
+  const b = ev.target.closest && ev.target.closest('.hs-play-b'); if(!b) return;
+  const f = document.createElement('iframe');
+  f.src = b.getAttribute('data-hs-src'); f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+  // archive.org's sound player is only a bar and a track list, so the cassette stays up with its reels turning.
+  if(b.classList.contains('hs-tape')){ b.classList.add('hs-on'); b.disabled = true; f.className = 'hs-bar'; b.after(f); } else b.replaceWith(f);
+});
+function histPiece(e, p, city){
+  const sets = p.sets.map(function(s){
+    return '<div class="hs-set">' + (s.head ? '<h3>' + esc(s.head) + '</h3>' : '') + s.rows.map(function(r){
+      return r.note ? '<p class="hs-set-note">' + esc(r.note) + '</p>' : r.sub ? '<h3>' + esc(r.sub) + '</h3>'
+        : '<div class="hs-song">' + esc(r.song) + (r.by ? ' <small>' + esc(r.by) + '</small>' : '') + '</div>';
+    }).join('') + '</div>';
+  }).join('');
+  const credit = histCredit(e.sources), more = (e.photos || []).slice(1).map(histPhoto).join('');
+  const songs = p.sets.reduce(function(n, x){ return n + x.rows.filter(function(r){ return r.song; }).length; }, 0);
+  return histTicket(p, city) + '<div class="hs-cols' + (!sets && !more ? ' hs-one' : songs > 26 ? ' hs-long' : '') + '"><div class="hs-left"><div class="hs-story">'
+    + histPhoto((e.photos || [])[0]) + p.story.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join('')
+    + histMedia(e, p) + (p.listen && !(e.media || []).some(function(x){ return x.url === p.listen.url; }) ? '<a class="hs-listen" href="' + esc(p.listen.url) + '" target="_blank" rel="noopener"><span aria-hidden="true">\u25b6</span><b>Listen to the recording</b>' + (p.listen.note ? '<small>' + esc(p.listen.note) + '</small>' : '') + '</a>' : '') + '</div>'
+    + p.lineup.map(function(l){ return '<div class="hs-band"><h2>On stage</h2><p class="hs-band-n">' + esc(l.name) + '</p><dl>' + l.rows.map(function(r){ return r[1] ? '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>' : '<div class="hs-wide"><dd>' + esc(r[0]) + '</dd></div>'; }).join('') + '</dl></div>'; }).join('')
+    + (credit ? '<p class="hs-src">' + esc(credit) + '</p>' : '') + '</div>'
+    + (sets || more ? '<div class="hs-right">' + (sets ? '<div class="hs-paper"><h2>Setlist</h2>' + sets + '</div>' : '') + more + '</div>' : '') + '</div>';
+}
+function histStub(x){
+  const p = histParts(x), d = new Date(x.date + 'T12:00:00');
+  return '<a class="hs-stub" href="#/history/' + esc(x.date) + '"><span class="hs-stub-d"><b>' + esc(histDay(d)) + '</b>' + (p ? '<strong>' + p.year + '</strong>' : '') + '</span>'
+    + '<span class="hs-stub-t"><b>' + esc(x.artist) + '</b>' + (p ? '<i>' + esc(p.venue) + '</i>' : '') + '</span></a>';
 }
 async function renderHistoryRoute(date){
   if(document.documentElement.classList.contains('ros-app')){
@@ -6290,24 +6530,24 @@ async function renderHistoryRoute(date){
   try{ if(typeof trackView === 'function') trackView('/#/history' + (date ? '/' + date : '')); }catch(_){}
   const d = await histLoad();
   if(parseRoute().type !== 'history') return;
-  const all = (d.entries || []).slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+  // Dec 31 2026 (Nick opened a post's link just after midnight and got "Today's piece isn't up yet"): each piece
+  // is now written the day before, stays out of sight until its day, and until today's is in, the newest one shows.
   const today = (typeof pacificTodayISO === 'function' ? pacificTodayISO() : new Date().toISOString().slice(0, 10));
-  let e = date ? all.find(function(x){ return x.date === date; }) : (all.find(function(x){ return x.date === today; }) || all.find(function(x){ return x.mmdd === today.slice(5); }));
-  let html = '<article class="sr-page sr-article hs-page"><div class="sr-kicker">On This Day \u00b7 ' + esc(city) + '</div>';
-  if(e){
-    html += '<h1 class="sr-title">' + esc(e.title) + '</h1>'
-      + (e.image ? '<img class="sr-cover" src="' + esc(e.image) + '" alt="">' : '')
-      + '<div class="sr-paper">' + histBody(e.body) + (e.sources ? '<p class="hs-src">Sources: ' + esc(e.sources) + '</p>' : '') + '</div>';
-  } else {
-    html += '<h1 class="sr-title">This Day in ' + esc(city) + ' Live Music History</h1><p class="sub-lead">' + (all.length ? 'Today\u2019s piece isn\u2019t up yet. Check back later today.' : 'The first piece is on its way.') + '</p>';
-  }
-  const rest = all.filter(function(x){ return !e || x.date !== e.date; });
+  const all = (d.entries || []).filter(function(x){ return x.date <= today; }).sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+  let e = date ? all.find(function(x){ return x.date === date; }) : (all.find(function(x){ return x.date === today; }) || all[0]);
+  const parts = e && histParts(e);
+  let html = '<article class="sr-page sr-article hs-page hs-new" data-city="' + esc(histFile(currentCity())) + '">';
+  if(parts) html += histPiece(e, parts, city);
+  else if(e) html += '<h1 class="sr-title">' + esc(e.title) + '</h1><div class="sr-paper">' + String(e.body || '').split(/\n\s*\n/).map(function(b){ return '<p>' + b.split('\n').map(esc).join('<br>') + '</p>'; }).join('') + '</div>';
+  else html += '<h1 class="sr-title">On This Day in ' + esc(city) + '</h1><p class="sub-lead">' + (date ? 'There\u2019s no story for that day.' : 'The first story is on its way.') + '</p>';
+  const rest = all.filter(function(x){ return !e || x.date !== e.date; }), FIRST = 18;
   if(rest.length){
-    html += '<div class="hs-more"><div class="sr-kicker">More days</div>' + rest.map(function(x){
-      return '<a class="sr-draft" href="#/history/' + esc(x.date) + '"><b>' + esc(x.artist) + '</b><span>' + esc(new Date(x.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + '</span></a>';
-    }).join('') + '</div>';
+    html += '<section class="hs-more"><h2>More days</h2><div class="hs-stubs">' + rest.slice(0, FIRST).map(histStub).join('') + '</div>'
+      + (rest.length > FIRST ? '<button type="button" class="hs-all">Show all ' + rest.length + ' days</button>' : '') + '</section>';
   }
   wrap.innerHTML = html + '</article>';
+  const allBtn = wrap.querySelector('.hs-all');
+  if(allBtn) allBtn.addEventListener('click', function(){ wrap.querySelector('.hs-stubs').insertAdjacentHTML('beforeend', rest.slice(FIRST).map(histStub).join('')); allBtn.remove(); });
   if(e){ const art = wrap.querySelector('.hs-page'); if(art && typeof mountComments === 'function') mountComments(art, 'history-' + histFile(currentCity()) + '-' + e.date); }
 }
 async function renderStoriesRoute(){
@@ -7211,7 +7451,12 @@ async function renderProfileRoute(handle){
 // no platform branching. Prefers a real street address; falls back to
 // searching the venue name in Portland, which is what the festival venues
 // need since their listings carry no address.
+// Shows you watch from home (Dec 31 2026, Tomatoes): the "venue" is a website, so no Directions, no
+// Miracles, no Listen, and the button says "Watch free". Rows come from ONLINE_SHOWS in build_shows.py.
+const ONLINE_VENUES = ['Tomatoes'];
+function isOnlineVenue(v){ return ONLINE_VENUES.indexOf(v) >= 0; }
 function mapsHref(address, venue){
+  if(isOnlineVenue(venue)) return '';
   var q = (address && String(address).trim())
     ? String(address)
     : (venue ? String(venue) + ', ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].state : '');
@@ -7231,14 +7476,31 @@ function mapsHref(address, venue){
 // A second, smaller line under the Tickets button on the show page --
 // never the button itself, never on cards, never near Miracles -- with the
 // decided disclosure beneath it.
+// One exception, a sold-out show: see resaleIsMain below.
 // Sold out (Sep 25 2026). The build sets show.soldOut from the venue's own
 // signals. Titles that say it ("SOLD OUT: X", "X - SOLD OUT -", "X (SOLD
 // OUT)") are shown without the words -- the chip says it instead. Display
 // only: the page address and stubs still use the title as the venue wrote it.
 const _SOLD_RE = /(^\s*sold[\s-]*out\s*[:!\-\u2013\u2014|]+\s*)|(\s*[\-\u2013\u2014(\[|]\s*sold[\s-]*out\s*[\-\u2013\u2014)\]!]*\s*$)|(^\s*[(\[]\s*sold[\s-]*out\s*[)\]]\s*)/i;
 function soldStrip(t){ const out = String(t || '').replace(_SOLD_RE, '').trim(); return out || String(t || ''); }
+// A sold-out show with a tracked resale link (Dec 31 2026, Nick): the box office
+// has nothing left to sell, so resale is the main button and the venue page is
+// the small link under it. Every other show keeps its Tickets button.
+function resaleIsMain(show){
+  return !!(show && show.soldOut && /^https:\/\/vivid-seats\.pxf\.io\//.test(show.resaleUrl || ''));
+}
+function resaleBtnText(show){
+  const n = Math.round(parseFloat(show.resaleFrom));
+  return 'Resale tickets' + (n > 0 ? ' from $' + n : '');
+}
 function resaleLine(show){
   const u = (show && show.resaleUrl) || '';
+  if(resaleIsMain(show)){
+    return '<div class="resale">'
+      + '<div class="aff-note">Resale on Vivid Seats. Tickets through this link support Rain Or Shows.'
+      + (show.venueUrl ? ' <a class="aff-venue" href="' + esc(show.venueUrl) + '" target="_blank" rel="noopener">Venue page</a>' : '')
+      + '</div></div>';
+  }
   const tracked = !!(show && show.affiliateUrl);      // the Tickets button itself is a tracked link (Ticketmaster/TicketWeb via Impact, Sep 21 2026)
   if(!/^https:\/\/vivid-seats\.pxf\.io\//.test(u)){
     // No resale line, but a tracked Tickets button still gets the disclosure.
@@ -7295,8 +7557,9 @@ function renderShowDetail(wrap, show, kind){
     actions = '<div class="show-actions">'
       // A Facebook event link is where a free show's details live, not a
       // ticket sale -- label it for what it is (Wild Hare, Sep 17 2026).
-      + ((show.affiliateUrl || show.venueUrl) ? '<a class="tix" href="'+esc(show.affiliateUrl || show.venueUrl)+'" target="_blank" rel="' + (show.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">'
-          + (/(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(show.venueUrl).hostname; }catch(_){ return ''; } })()) ? 'More info' : (show.soldOut ? 'Sold out \u00b7 venue page' : 'Tickets'))
+      + (resaleIsMain(show) ? '<a class="tix" href="' + esc(show.resaleUrl) + '" target="_blank" rel="noopener sponsored">' + esc(resaleBtnText(show)) + '</a>'
+        : (show.affiliateUrl || show.venueUrl) ? '<a class="tix" href="'+esc(show.affiliateUrl || show.venueUrl)+'" target="_blank" rel="' + (show.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">'
+          + (/(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(show.venueUrl).hostname; }catch(_){ return ''; } })()) ? 'More info' : (show.soldOut ? 'Sold out \u00b7 venue page' : isOnlineVenue(show.venue) ? 'Watch free' : 'Tickets'))
           + '</a>' : '')
       // Reserve by email (Bernese Mountain Series, Oct 17 2026).
       + ((!show.affiliateUrl && !show.venueUrl && show.reserveEmail) ? '<button type="button" class="tix tix-reserve">More info</button>' : '')
@@ -7497,6 +7760,7 @@ function showHasTicketEvidence(show){
   return /etix|ticketweb|tixr|eventbrite|seetickets|dice\.fm|ticketmaster/.test(img);
 }
 function showIsTicketed(show){
+  if(show && isOnlineVenue(show.venue)) return false;
   if(!show) return true;
   // Festival sets are free and carry no ticket, so there is nothing to hand
   // off. The registry is the authority -- this stays correct for every
@@ -8718,7 +8982,7 @@ async function mountModPanel(wrap){
           + '</div>'
           + (r.target_type === 'avatar' && r.body
               ? '<p class="mod-item-body"><img class="av av-lg" src="'+esc(r.body)+'" alt="Reported photo"></p>'
-              : '<p class="mod-item-body">' + esc(r.body || '(content no longer exists)') + '</p>')
+              : '<p class="mod-item-body">' + reportBodyHtml(r.target_type, r.body) + '</p>')
           + '<div class="mod-item-acts">'
             + '<button type="button" class="mod-uphold" data-mod-uphold="'+esc(r.report_id)+'">Remove it</button>'
             + '<button type="button" class="mod-dismiss" data-mod-dismiss="'+esc(r.report_id)+'">Put it back</button>'
@@ -8876,7 +9140,7 @@ async function inboxLoad(){
             at: r.created_at,
             who: 'Reported ' + String(r.target_type || '').replace('_', ' '),
             kindLabel: r.reason,
-            snippet: r.target_type === 'avatar' ? '(photo)' : (r.body || '(already deleted)'),
+            snippet: r.target_type === 'avatar' ? '(photo)' : (r.target_type === 'board_post' ? String(r.body || '').replace(/\n\[photos\] \S[^\n]*$/, ' (with photos)') : r.body) || '(already deleted)',
             slug: '',
             otherId: null,
             // A pending report is unread by definition -- it stays lit until
@@ -8940,7 +9204,7 @@ async function inboxLoad(){
         const seenNow = txSeenMap();
         (q.data || []).forEach(function(b){
           items.push({ kind: 'board', seenKey: 'bm:' + b.mention_id, postId: b.post_id, otherId: b.author_id,
-            who: b.display_name || b.handle || 'Someone', kindLabel: 'Mentioned you on the Board',
+            who: b.display_name || b.handle || 'Someone', kindLabel: b.via === 'followers' ? 'Posted to followers on the Board' : 'Mentioned you on the Board',
             snippet: String(b.body || '').slice(0, 80), at: b.created_at, unread: !seenNow['bm:' + b.mention_id], empty: false });
         });
       }
@@ -9346,8 +9610,7 @@ async function inboxOpenThread(idx){
     // website go to that city's show page.
     if(item.kind === 'bandnew' && item.slug && (item.base || '') !== cityBase()){
       let c = 'pdx'; for(const k in CITIES){ if(CITIES[k].base === (item.base || '')) c = k; }
-      if(document.documentElement.classList.contains('ros-app')){ try{ localStorage.setItem('ros:city', c); }catch(_){} location.replace('/#/show/' + item.slug); }
-      else location.assign((item.base || '') + '/show/' + item.slug + '/');
+      goCityShow(item.slug, c);
       return;
     }
     if(item.slug) location.hash = slugHref(item.slug); return;
@@ -9653,7 +9916,7 @@ function inboxRenderReport(idx){
     + '<div class="inbox-thread-about">Reason: ' + esc(item.reason || '') + '</div>'
     + (item.targetType === 'avatar' && item.body
         ? '<div class="inbox-report-body"><img class="av av-lg" src="'+esc(item.body)+'" alt="Reported photo"></div>'
-        : '<div class="inbox-report-body">' + esc(item.body || '(content no longer exists)') + '</div>')
+        : '<div class="inbox-report-body">' + reportBodyHtml(item.targetType, item.body) + '</div>')
     + '<div class="inbox-report-acts">'
       + '<button type="button" class="mod-uphold" data-inbox-resolve="upheld">Remove it</button>'
       + '<button type="button" class="mod-dismiss" data-inbox-resolve="dismissed">Put it back</button>'
@@ -10474,6 +10737,12 @@ function phClient(){ return window.__plAuth || null; }
 function phUrl(path){
   const sb = phClient();
   try{ return sb.storage.from('photos').getPublicUrl(path).data.publicUrl; }catch(e){ return ''; }
+}
+// A reported Board post's photo paths follow its text as "[photos] a b" (report_queue); the moderator sees the pictures.
+function reportBodyHtml(type, body){
+  const m = type === 'board_post' ? /^([\s\S]*)\n\[photos\] (\S[^\n]*)$/.exec(body || '') : null;
+  if(!m) return esc(body || '(content no longer exists)');
+  return esc(m[1]) + '<br>' + m[2].split(' ').map(function(p){ return '<img src="' + esc(phUrl(p)) + '" alt="Reported photo" style="max-width:100%;max-height:260px;border-radius:8px;margin:8px 6px 0 0;display:inline-block">'; }).join('');
 }
 function phResize(file){
   return new Promise(function(resolve, reject){
@@ -11904,6 +12173,9 @@ $('#outOfTownToggle') && $('#outOfTownToggle').addEventListener('click',()=>{
     const d = await r.json();
     const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     items = (d.items || []).filter(i => i && i.text && (!i.from || i.from <= today) && (!i.until || i.until >= today));
+    // news.json is written by Portland's build: its venue, festival and Miracle lines are Portland's, so other
+    // cities show only the lines for everyone (Dec 30 2026: Seattle was advertising Portland's Folk Festival).
+    if(currentCity() !== 'pdx') items = items.filter(function(i){ return /^(hand|members):/.test(i.key || ''); });
   }catch(_){ return; }
   // Lines written from the header menu (Sep 18 2026) lead the rotation. The
   // Supabase client loads after this script, so wait for it briefly; the
@@ -12007,7 +12279,7 @@ $('#followingToggle').addEventListener('click',()=>{
     // leave any profile or show page for the feed.
     state.q=''; $('#searchInput').value='';
     if(typeof window.quickMenuClose === 'function') window.quickMenuClose();
-    if(appHash() || location.pathname !== '/'){ history.replaceState(null, '', '/'); }
+    if(appHash() || location.pathname !== homePath()){ history.replaceState(null, '', homePath()); }
   }
   $('#followingToggle').classList.toggle('on',state.following);
   render();
@@ -12189,8 +12461,10 @@ $('#browseSelect').addEventListener('change', e => {
   // The footer names the city you're in, on the website and in the app (Dec 30 2026: it said Portland everywhere).
   var fc = document.getElementById('footCity'); if(fc) fc.textContent = CITIES[cur].name + ', ' + CITIES[cur].state;
   var far = document.getElementById('outOfTownPill'); if(far && cur !== 'pdx') far.title = 'Shows a long drive from ' + CITIES[cur].name;
-  if(!document.documentElement.classList.contains('ros-app')) return;
-  sw.hidden = false;
+  // On the website the city name in the masthead opens the same list (Dec 30 2026, Nick).
+  var web = !document.documentElement.classList.contains('ros-app');
+  if(web){ pill = document.getElementById('mastCity'); if(!pill || pill.hidden) return; }
+  else sw.hidden = false;
   document.getElementById('cityCode').textContent = CITIES[cur].code;
   pill.setAttribute('aria-label', 'Change city, now ' + CITIES[cur].name);
   menu.querySelectorAll('.city-opt').forEach(function(b){ b.setAttribute('aria-checked', b.getAttribute('data-city') === cur ? 'true' : 'false'); });
@@ -12200,16 +12474,24 @@ $('#browseSelect').addEventListener('change', e => {
     menu.hidden = false; pill.setAttribute('aria-expanded','true');
     scrim = document.createElement('div'); scrim.className = 'city-scrim'; scrim.addEventListener('click', close);
     document.body.appendChild(scrim); document.body.appendChild(menu);
+    if(web){
+      var r = pill.getBoundingClientRect();
+      scrim.classList.add('is-web'); menu.style.top = (r.bottom + 4) + 'px'; menu.style.right = 'auto';
+      menu.style.left = Math.max(10, Math.min(r.left, document.documentElement.clientWidth - menu.offsetWidth - 10)) + 'px';
+      menu.querySelector('.city-opt').focus({ preventScroll: true });
+    }
   }
   pill.addEventListener('click', function(e){ e.stopPropagation(); if(menu.hidden) open(); else close(); });
   menu.addEventListener('click', function(e){
     var b = e.target.closest('.city-opt'); if(!b) return;
     var c = b.getAttribute('data-city');
     if(c === cur){ close(); return; }
+    if(web){ location.assign(CITIES[c].base + '/'); return; }
     try{ localStorage.setItem('ros:city', c); }catch(_){}
     location.replace('/' + location.search);
   });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !menu.hidden) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !menu.hidden){ close(); if(web) pill.focus(); } });
+  if(web) addEventListener('scroll', function(){ if(!menu.hidden) close(); }, { passive: true });
 })();
 
 // ===== "WE'RE AN APP" POPUP =====
@@ -12364,7 +12646,7 @@ function wiShowLink(show){
   var slug = show && (show._slug || show.slug || makeSlug(show));
   // The clean URL: a real page the build writes per show, so the link
   // unfurls with the show's title and poster. It opens the app at #/show.
-  if(slug) return WI_SHOW_BASE + "show/" + encodeURIComponent(slug) + "/";
+  if(slug) return WI_SHOW_BASE.replace(/\/$/, "") + showBase(show) + "/show/" + encodeURIComponent(slug) + "/";
   if(show.id != null) return WI_SHOW_BASE + "#show-" + encodeURIComponent(show.id);
   if(show.venueUrl) return show.venueUrl;
   return WI_SHOW_BASE;
@@ -12417,7 +12699,7 @@ function wiShare(){
 // then copy the link (Android's WebView has no navigator.share).
 function rosShowUrl(show){
   var sl = show._slug || show.slug || (typeof makeSlug === 'function' ? makeSlug(show) : '');
-  return 'https://rainorshows.com/show/' + sl + '/';
+  return 'https://rainorshows.com' + showBase(show) + '/show/' + sl + '/';
 }
 // Link only (Dec 19 2026, Nick: "share from the app different from website"):
 // with text too, the app sent a second bubble repeating the title under the
@@ -12537,7 +12819,7 @@ window.addEventListener("popstate", routeIfChanged);
    rewired to call this yet. */
 function goHome(){
   if(appHash() && appHash() !== '#') NAV_FRESH = true;   // the feed it lands on is new, not a Back
-  if(location.pathname !== '/'){ try{ history.pushState(null, '', '/'); }catch(_){} }
+  if(location.pathname !== homePath()){ try{ history.pushState(null, '', homePath()); }catch(_){} }
   location.hash = '';
   state.view='shows'; state.selectedVenue=null;
   state.tonight=false; state.thisWeek=false; state.picks=false; state.byHood=false;
@@ -12766,7 +13048,7 @@ const GHOSTS_SEA = [
     src:[['getmorestreams','https://getmorestreams.com/?p=9061']],
     alias:['madame lous','madame lou\'s','here-after','here after','hereafter'] }
 ];
-// A city with no closed rooms written up yet (Austin, Dec 30 2026) has none: nobody there finds Portland's.
+// A city with no closed rooms written up yet (Dec 30 2026) has none: nobody there finds Portland's.
 const GHOSTS = ({ pdx: GHOSTS_PDX, sea: GHOSTS_SEA })[typeof currentCity === 'function' ? currentCity() : 'pdx'] || [];
 const GHOST_BY_SLUG = {}; GHOSTS.forEach(function(g){ GHOST_BY_SLUG[g.slug] = g; });
 function ghostNorm(s){ return String(s || '').toLowerCase().replace(/[\u2018\u2019']/g, '\'').replace(/\s+/g, ' ').trim(); }
@@ -13302,7 +13584,77 @@ a.inbox-thread-who:hover{text-decoration:underline}
 @keyframes eggGlow{0%,100%{filter:none;transform:none}25%{filter:drop-shadow(0 0 10px #ffff00) brightness(1.25);transform:scale(1.12)}55%{filter:drop-shadow(0 0 16px #ffff00) brightness(1.35);transform:scale(1.06)}}
 /* ===== Stories (Sep 23 2026) ===== */
 .sr-page{max-width:680px;margin:0 auto;padding:6px 0 40px;color:var(--cream)}
-.hs-page .hs-bill{font-size:1.05em}.hs-page .hs-src{font-size:13px;opacity:.7;line-height:1.5}.hs-more{margin-top:22px;display:flex;flex-direction:column;gap:8px}
+/* On This Day reskin (Dec 30 2026): the ticket stub from the Facebook posts, a taped-up setlist, stubs for the other days. */
+.hs-new{max-width:960px;--tk:var(--rust)}
+.hs-new[data-city="seattle"]{--tk:#2f6480}
+.hs-ticket{position:relative;display:flex;color:var(--ink);background:radial-gradient(circle at calc(100% - 210px) 0,transparent 15px,var(--cream) 15.5px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 210px) 100%,transparent 15px,var(--cream) 15.5px) bottom/100% 50% no-repeat;border-radius:12px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18));margin:4px 0 28px}
+.hs-tk-main{flex:1;min-width:0;margin:12px 26px 12px 12px;border:2px solid var(--forest);border-radius:6px;text-align:center;display:flex;flex-direction:column}
+.hs-tk-bar{background:var(--forest);color:var(--cream);font:500 15px 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px}
+.hs-ticket h1{font:400 44px/1.1 'Alfa Slab One',serif;color:var(--tk);margin:auto 0 0;padding:26px 20px 0;overflow-wrap:anywhere;text-wrap:balance}
+.hs-tk-with{font:500 16px/1.45 'Bitter',Georgia,serif;margin:10px 24px 0;text-wrap:balance}
+.hs-tk-foot{margin:auto 26px 0;padding:14px 0 16px;font-family:'Bitter',Georgia,serif;display:flex;flex-direction:column;gap:2px}
+.hs-tk-foot:before{content:"";border-top:2px solid var(--forest);opacity:.6;margin:20px 0 12px}
+.hs-tk-foot b{font:400 21px/1.2 'Alfa Slab One',serif;color:var(--forest)}.hs-tk-foot i{font-size:14px}.hs-tk-foot span{font-size:16px}
+.hs-tk-stub{flex:0 0 210px;box-sizing:border-box;border-left:3px dashed var(--tk);margin:22px 0;padding:6px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.hs-tk-stub b{font:500 20px 'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+.hs-tk-stub strong{font:400 42px/1 'Alfa Slab One',serif;color:var(--tk)}
+.hs-tk-stub img{margin:12px 0 8px;border-radius:50%}
+.hs-tk-stub span{font:500 14px 'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:36px;align-items:start}.hs-one{grid-template-columns:minmax(0,680px)}
+.hs-story{font:400 18px/1.7 'Bitter',Georgia,serif}.hs-story>p{margin:0 0 18px}
+.hs-photo{position:relative;background:#fffdf6;color:#2b2420;margin:6px 8px 30px 2px;padding:12px 12px 14px;transform:rotate(-1.1deg);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.hs-photo:before{content:"";position:absolute;top:-13px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(233,205,140,.88);transform:rotate(2deg);z-index:1}
+.hs-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.hs-photo figcaption{font:400 17px/1.35 'Permanent Marker','Bitter',cursive;padding:12px 4px 0}.hs-photo small{display:block;font:400 13.5px/1.4 'Bitter',Georgia,serif;color:#5d5048;margin-top:5px}.hs-photo a{color:inherit}
+.hs-right .hs-photo{margin:40px 22px 10px;transform:rotate(-1.4deg)}.hs-right .hs-photo img{aspect-ratio:auto}.hs-media{margin:26px 0 8px}.hs-media h2{margin-bottom:12px}
+.hs-play{margin:0 0 20px}.hs-play-b,.hs-play iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:10px;overflow:hidden;background:#1d2a24;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.hs-play-b>img{width:100%;height:100%;object-fit:cover;display:block}
+.hs-play-i{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--rust);box-shadow:0 3px 12px rgba(0,0,0,.4);transition:transform .12s}.hs-play-b:hover .hs-play-i{transform:scale(1.07)}
+.hs-play-i:after{content:"";position:absolute;left:27px;top:20px;border:solid transparent;border-width:14px 0 14px 21px;border-left-color:var(--cream)}
+.hs-play p{margin:10px 0 0;font:400 15px/1.45 'Bitter',Georgia,serif}.hs-play p b{display:block;font-weight:600;font-size:16.5px}.hs-play p span:after{content:" \00b7  "}.hs-play p a{color:inherit}
+.hs-tape{background:#2b2420}.hs-tape-l{position:absolute;left:7%;right:7%;top:8%;bottom:16%;border-radius:6px;background:linear-gradient(var(--tk) 0 0) 0 100%/100% 34% no-repeat,#fffdf6;color:#2b2420;text-align:left;padding:4% 5%;box-sizing:border-box;overflow:hidden}
+.hs-tape-l b{display:block;font:400 23px/1.15 'Permanent Marker',cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hs-tape-l i{display:block;font:400 15px/1.3 'Permanent Marker',cursive;border-top:1.5px solid rgba(43,36,32,.35);padding-top:4px;margin-top:4px}
+.hs-tape-w{position:absolute;left:24%;right:24%;top:49%;height:25%;border-radius:99px;background:#2b2420;display:flex;justify-content:space-between;align-items:center;padding:0 3%;box-sizing:border-box}.hs-tape-w i{height:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2b2420 0 32%,#fffdf6 34% 60%,#8d8177 62%)}
+.hs-tape .hs-play-i{top:61.5%}.hs-on{cursor:default}.hs-on .hs-play-i{display:none}.hs-play iframe.hs-bar{aspect-ratio:auto;height:180px;margin-top:10px}
+.hs-tape-w i:after{content:"";display:block;width:22%;height:100%;margin:0 auto;background:linear-gradient(#2b2420 0 18%,transparent 18% 82%,#2b2420 82%)}.hs-on .hs-tape-w i{animation:hsReel 2.6s linear infinite}@keyframes hsReel{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.hs-on .hs-tape-w i{animation:none}}
+.hs-link{display:block;color:var(--cream);border:1.5px solid rgba(243,234,215,.6);border-radius:10px;padding:11px 16px;margin:0 0 10px;text-decoration:none;font:500 16px/1.4 'Bitter',Georgia,serif}.hs-link:hover{background:rgba(243,234,215,.12)}
+.hs-story>p:first-of-type:first-letter{font:400 58px/.8 'Alfa Slab One',serif;float:left;padding:7px 9px 0 0;color:#f0c987}
+.hs-listen{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 12px;background:var(--rust);color:var(--cream);text-decoration:none;border-radius:12px;padding:12px 18px;margin:2px 0 6px;font:500 16px/1.4 'Bitter',Georgia,serif}
+.hs-listen small{flex-basis:100%;font-size:14px}
+.hs-new h2{font:400 21px/1.2 'Alfa Slab One',serif;margin:0 0 4px}
+.hs-band{margin-top:22px;border-top:1px solid rgba(243,234,215,.3);padding-top:20px}.hs-band-n{font:500 15px/1.5 'Bitter',Georgia,serif;margin:0 0 10px}
+.hs-band dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}.hs-band dt{font:600 16px/1.35 'Bitter',Georgia,serif}.hs-band dd{margin:0;font:400 14.5px/1.4 'Bitter',Georgia,serif;opacity:.9}.hs-wide{grid-column:1/-1}
+.hs-page .hs-src{font:400 13.5px/1.5 'Bitter',Georgia,serif;opacity:.85;margin:24px 0 0}
+.hs-paper{position:relative;background:#fffdf6;color:#2b2420;padding:34px 26px 24px;transform:rotate(.7deg);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.hs-paper:before{content:"";position:absolute;top:-13px;left:50%;width:120px;height:27px;margin-left:-60px;background:rgba(233,205,140,.88);transform:rotate(-2deg)}
+.hs-paper h2{color:var(--tk);margin-bottom:12px}
+.hs-song{font:400 18px/1.32 'Permanent Marker','Bitter',cursive;padding:3px 0}.hs-song small{font:400 13.5px/1.3 'Bitter',Georgia,serif;color:#5d5048}
+.hs-set+.hs-set{border-top:2px solid #2b2420;margin-top:14px;padding-top:12px}
+.hs-set h3{font:500 14px 'Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tk);margin:8px 0 6px}
+.hs-set-note{font:italic 400 14.5px/1.5 'Bitter',Georgia,serif;margin:0 0 10px;color:#5d5048}
+.hs-more{margin-top:44px}.hs-more h2{margin-bottom:14px}
+.hs-stubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hs-stub{display:flex;min-height:84px;color:var(--ink);text-decoration:none;border-radius:8px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.16));background:radial-gradient(circle at 88px 0,transparent 7px,var(--cream) 7.5px) top/100% 51% no-repeat,radial-gradient(circle at 88px 100%,transparent 7px,var(--cream) 7.5px) bottom/100% 50% no-repeat;transition:transform .12s}
+.hs-stub:hover{transform:translateY(-2px)}
+.hs-stub-d{flex:0 0 88px;box-sizing:border-box;border-right:2px dashed var(--tk);margin:12px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.hs-stub-d b{font:500 14px 'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}.hs-stub-d strong{font:400 21px/1 'Alfa Slab One',serif;color:var(--tk)}
+.hs-stub-t{flex:1;min-width:0;padding:12px 12px 12px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.hs-stub-t b{font:600 16.5px/1.25 'Bitter',Georgia,serif;overflow-wrap:anywhere}.hs-stub-t i{font:400 13.5px/1.3 'Bitter',Georgia,serif}
+.hs-all{display:block;margin:20px auto 0;background:transparent;color:var(--cream);border:1.5px solid var(--cream);border-radius:999px;padding:10px 22px;font:500 15px 'Oswald',sans-serif;letter-spacing:.06em;cursor:pointer}
+@media(min-width:761px){
+ .hs-long{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-long .hs-left{display:contents}.hs-long .hs-band{margin:0;border:0;padding:0}
+ .hs-long .hs-right{grid-column:1/-1;order:2}.hs-long .hs-right .hs-photo{max-width:380px;margin-left:auto;margin-right:auto}.hs-long .hs-paper{transform:none;padding:34px 34px 26px}.hs-long .hs-src{grid-column:1/-1;order:3;margin:0}
+ .hs-long .hs-set{columns:3;column-gap:28px}.hs-long .hs-song{break-inside:avoid}.hs-long .hs-set-note,.hs-long .hs-set h3:first-child{column-span:all}
+}
+@media(max-width:900px){.hs-stubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .hs-cols{grid-template-columns:minmax(0,1fr);gap:30px}.hs-left{display:contents}.hs-story{order:1}.hs-right{order:2}.hs-paper{margin:0 4px}.hs-band{order:3;margin-top:0}.hs-page .hs-src{order:4;margin:0}
+ .hs-ticket{flex-direction:column;background:radial-gradient(circle at 0 calc(100% - 78px),transparent 12px,var(--cream) 12.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - 78px),transparent 12px,var(--cream) 12.5px) right/50% 100% no-repeat}
+ .hs-tk-main{margin:10px 10px 14px}.hs-ticket h1{font-size:32px;padding:22px 12px 0}.hs-tk-bar{font-size:13.5px}.hs-tk-with{font-size:15px;margin:8px 14px 0}.hs-tk-foot{margin:0 16px}.hs-tk-foot b{font-size:19px}.hs-tk-foot span{font-size:15px}
+ .hs-tk-stub{flex:0 0 78px;height:78px;flex-direction:row;border-left:0;border-top:3px dashed var(--tk);margin:0 18px;padding:0;gap:12px}.hs-tk-stub strong{font-size:27px}.hs-tk-stub b{font-size:17px}.hs-tk-stub img{display:none}
+ .hs-story{font-size:17px}
+}
+@media(max-width:600px){.hs-stubs{grid-template-columns:minmax(0,1fr);gap:11px}.hs-band dl{gap:12px 16px}}
 .sr-kicker{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 8px}
 .sr-kicker a{color:var(--cream)}
 .sr-draftflag{background:var(--rust);border-radius:999px;padding:1px 8px;letter-spacing:.06em}
@@ -13872,6 +14224,13 @@ html.ros-app .fest-set{background:#fffaf0}
   .masthead-logo{width:34px;height:34px}
   .masthead-logo img{width:34px;height:34px}
   .masthead-word{font-size:16px}
+  /* The city pull-down shares the line, so the wordmark and the sign-in button give up a little room. */
+  html:not(.ros-app) .masthead-word{font-size:14px}
+  html:not(.ros-app) .masthead-brand{gap:7px}
+  html:not(.ros-app) .masthead-inner{gap:8px}
+  html:not(.ros-app) .mast-join .mj-short{display:none}
+  html:not(.ros-app) .mast-join .mj-app{display:inline}
+  .mast-city{gap:4px;margin:-6px -7px;padding:0 7px}
   /* iOS Safari zooms the page when a text field under 16px gets focus and
      never zooms back (Sep 18 2026: the sign-in sheet left the feed zoomed
      in). At 16px it leaves the page alone. The search box included. */
@@ -13880,6 +14239,10 @@ html.ros-app .fest-set{background:#fffaf0}
 @media(max-width:380px){
   .masthead-inner{gap:8px}
   .masthead-word{font-size:14px}
+  html:not(.ros-app) .masthead-word{font-size:12.5px}
+  html:not(.ros-app) .masthead-brand{gap:6px}
+  html:not(.ros-app) .masthead-inner{gap:6px}
+  html:not(.ros-app) .header-utility{gap:4px}
   .header-utility .auth-pill{padding:0 7px;min-width:32px;min-height:32px}
 }
 
@@ -14353,6 +14716,10 @@ function ugcErrText(err){
 .bd-msg{font-size:14.5px;color:#8a2413;min-height:0}
 .bd-text a.mention,.bd-reply .bub a.mention{color:#a14a23;font-weight:600;text-decoration:none}
 .bd-compose{position:relative}
+.bd-fol{color:#a14a23;font-weight:600}
+.bd-fnote{margin-top:8px;padding:9px 12px;border-radius:12px;background:#e3ece4;color:#2f4a3e;font-size:15px;line-height:1.4}
+.bd-fnote.off{background:#efe5cf;color:#5a4636}
+.bd-fnote[hidden]{display:none}
 .bd-compose .mac-list{left:0;right:56px;top:auto;bottom:100%;margin:0 0 6px}
 html.ros-app .bd-compose .mac-list{left:14px;right:70px}
 .bd-sheet .mac-list{position:relative;left:auto;right:auto}
@@ -14370,7 +14737,55 @@ html.ros-app .bd-compose .mac-list{left:14px;right:70px}
 .bd-note{font-size:14px;line-height:1.4;color:#5a4636;margin-top:12px}
 .bd-post{width:100%;height:50px;border-radius:25px;border:0;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:17px;letter-spacing:.8px;text-transform:uppercase;margin-top:14px;cursor:pointer}
 .bd-post:disabled{opacity:.5}
+/* Photos on posts (Dec 30 2026) */
+.bd-photos{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px;border-radius:12px;overflow:hidden}
+.bd-photos button{display:block;border:0;padding:0;background:#e4d8bd;cursor:zoom-in;aspect-ratio:1/1;min-width:0;overflow:hidden}
+.bd-photos img{width:100%;height:100%;object-fit:cover;display:block}
+.bd-photos.n1{grid-template-columns:1fr}
+.bd-photos.n1 button{max-height:480px}
+.bd-photos.n3 button:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.bd-addph{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.bd-addph > button{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #b9a77f;background:#fffaf0;color:#3a2a1e;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer}
+.bd-addph > button:disabled{opacity:.5}
+.bd-thumb{position:relative;width:72px;height:72px}
+.bd-thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.bd-thumb button{position:absolute;right:-6px;top:-6px;width:30px;height:30px;border-radius:50%;border:2px solid #fbf6ea;background:#3a2a1e;color:#fff;font-size:16px;line-height:1;padding:0;cursor:pointer}
+/* The Board by city (Dec 30 2026) */
+.bd-ct{display:flex;gap:22px;margin:0 0 12px;border-bottom:1.5px solid #ddd0b2}
+.bd-ct button{border:0;background:none;min-height:40px;padding:4px 0 8px;margin-bottom:-1.5px;border-bottom:3px solid transparent;font-family:'Alfa Slab One',serif;font-size:19px;color:#7c6a55;cursor:pointer}
+.bd-ct button.on{color:#3a2a1e;border-bottom-color:var(--rust)}
+.bd-who > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-who span .cy{font-weight:600;color:#2f4a3e}
+.bd-div{margin:18px 0 12px;padding:12px 14px;border-radius:12px;background:#efe5cf;font-size:15px;line-height:1.4;color:#3a2a1e}
+.bd-div b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.8px;text-transform:uppercase;color:#2f4a3e}
 /* App: the cream page is the card. */
+/* On a computer (Dec 30 2026, Nick: "the actual board design kind of looks weird on the website"): the Board fills
+   the site's column. The filters are a drop-down beside the city tabs, not a side column (Nick: "you're giving up
+   like a third of the visible space"). Phones and the app keep the row of chips. */
+.bd-fsel{display:none}
+@media (min-width:600px){
+  html:not(.ros-app) .bd-seg,html:not(.ros-app) .bd-wrap{margin-left:auto;margin-right:auto}
+  html:not(.ros-app) .bd-photos.n1 button{width:100%;max-height:700px;background:#efe5cf}
+  html:not(.ros-app) .bd-photos.n1 img{object-fit:contain}
+}
+@media (min-width:900px){
+  html:not(.ros-app) .bd-seg,html:not(.ros-app) .bd-wrap{max-width:none}
+  html:not(.ros-app) .bd-wrap{padding:16px 24px 14px}
+  html:not(.ros-app) .bd-ct{margin-bottom:14px}
+  html:not(.ros-app) .bd-wrap > .bd-chips{display:none}
+  html:not(.ros-app) .bd-fsel{display:block;margin:0 0 8px auto;height:38px;padding:0 34px 0 14px;border-radius:19px;border:1.5px solid #b9a77f;color:#3a2a1e;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;-webkit-appearance:none;appearance:none;background:#fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%233a2a1e' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+  html:not(.ros-app) .bd-fsel.on{border-color:var(--rust);color:#a14a23}
+  html:not(.ros-app) .bd-pin.closed{display:flex;align-items:center;gap:14px;padding:8px 14px}
+  html:not(.ros-app) .bd-pin.closed .k{font-size:0;letter-spacing:0;gap:0}
+  html:not(.ros-app) .bd-pin.closed .k::before{content:'📌';font-size:15px}
+  html:not(.ros-app) .bd-pin.closed h4{font-size:16px;margin:0}
+  html:not(.ros-app) .bd-pin.closed .tog{margin-left:auto}
+  html:not(.ros-app) .bd-new{margin:0;border:1px solid #e4d8bd;border-bottom:0;border-radius:16px 16px 0 0;padding:14px}
+  html:not(.ros-app) .bd-quick{gap:0;margin:0 0 16px;padding:0 8px;background:#fffaf0;border:1px solid #e4d8bd;border-radius:0 0 16px 16px}
+  html:not(.ros-app) .bd-quick button{background:none;height:46px}
+  html:not(.ros-app) .bd-quick button:hover{background:#efe5cf}
+  html:not(.ros-app) .bd-list > .bd-card{margin-bottom:16px;padding:16px}
+}
 html.ros-app .bd-wrap{background:transparent;box-shadow:none;padding:0;margin:0;max-width:none}
 html.ros-app .bd-seg{background:#e4d8bd;max-width:none;margin:12px 0 10px}
 html.ros-app .bd-seg a{color:#5a4636}
@@ -14384,19 +14799,55 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 (function(){
   var CATS = [['rides','Rides'],['tickets','Extra tickets'],['crew','Looking for crew'],['recs','Recs'],['chat','Chat']];
   var FILTERS = [['all','All'],['tonight','Tonight'],['rides','Rides'],['tickets','Extra tickets'],['crew','Looking for crew'],['recs','Recs']];
-  var BD = { filter: 'all', rows: [], more: false };
+  // By city (Dec 30 2026, Nick approved the mock): opens on your city's posts; "All cities" is the other tab. While
+  // a city has fewer than FILL_UNDER posts in the last 30 days, the other cities' posts follow its own, labeled.
+  // The city lives on the post (supabase/schema-board-cities.sql). A new city in CITIES needs nothing here.
+  var FILL_UNDER = 10;
+  var BD = { scope: 'mine', filter: 'all', rows: [], more: false, fill: false, seq: 0 };
+  // Photos on posts (Dec 30 2026, Nick): up to 4, in the show photos' bucket under <me>/board/ (schema-board-photos.sql).
+  var MAX_PH = 4, PHS = {};
+  function photosHtml(p){
+    var a = Array.isArray(p.photos) ? p.photos : []; PHS[p.id] = a; if(!a.length) return '';
+    return '<div class="bd-photos n' + a.length + '">' + a.map(function(x, i){ var u = esc(phUrl(x.path));
+      return '<button type="button" data-bd-photo="' + u + '" aria-label="Open photo ' + (i + 1) + '"' + (a.length === 1 ? ' style="aspect-ratio:' + (x.w | 0 || 1) + '/' + (x.h | 0 || 1) + '"' : '') + '><img src="' + u + '" alt="Photo by ' + esc(p.display_name || p.handle || 'someone') + '" loading="lazy"></button>'; }).join('') + '</div>';
+  }
+  function cityKey(p){ return CITIES[p.city] ? p.city : 'pdx'; }
+  // Another city's shows, fetched only when a post tags one (this page holds only its own city's feed).
+  var CS = {}, CSP = {};
+  function cityShows(k){
+    if(k === currentCity()) return Promise.resolve(state.shows || []);
+    if(!CSP[k]) CSP[k] = fetch(CITIES[k].base + '/shows.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('shows ' + r.status); return r.json(); })
+      .then(function(d){ var a = d.shows || []; a.forEach(function(s){ s._slug = s._slug || makeSlug(s); }); return (CS[k] = a); })
+      .catch(function(e){ CSP[k] = null; console.warn('[board] shows', k, e); return []; });
+    return CSP[k];
+  }
+  // Fill in the show cards of posts from other cities once their feed is here.
+  function fillShows(posts){
+    posts.forEach(function(p){
+      var k = cityKey(p); if(!p.show_slug || k === currentCity()) return;
+      cityShows(k).then(function(){
+        var box = document.querySelector('.bd-card[data-bd-post="' + p.id + '"] .bd-xshow'), s = showBy(p.show_slug, k);
+        if(box && s && !box.firstChild) box.innerHTML = showChip(s, '', k);
+      });
+    });
+  }
+  // A show in another city: the app switches to that city, the website goes to that city's page.
+  function openShow(slug, k){
+    if(!k || k === currentCity()){ location.hash = '#/show/' + encodeURIComponent(slug); return; }
+    goCityShow(slug, k);
+  }
   function sb(){ return window.__plAuth || null; }
   function needIn(what){ if(state._signedIn) return true; if(typeof flashStub === 'function') flashStub('Sign in to ' + what); var b = document.getElementById('authSignInBtn'); if(b) b.click(); return false; }
   function safe(p){ return Promise.resolve(p).catch(function(e){ return { error: e }; }); }
   function catName(c){ for(var i = 0; i < CATS.length; i++) if(CATS[i][0] === c) return CATS[i][1]; return 'Chat'; }
   function ago(iso){ return typeof cmtRelTime === 'function' ? cmtRelTime(iso) : ''; }
-  function showBy(slug){ return slug ? (state.shows || []).find(function(s){ return s._slug === slug; }) : null; }
+  function showBy(slug, k){ return slug ? ((k && k !== currentCity() ? CS[k] : state.shows) || []).find(function(s){ return s._slug === slug; }) : null; }
   function pal(t){ var P = [['#2f3e46','#f3ead7'],['#5c2a3a','#f6d7c3'],['#e2c46b','#3d2a1c'],['#3f6555','#f3ead7'],['#d9cdb4','#4a3526'],['#8f3f1f','#f3ead7']]; var h = 0; t = String(t || ''); for(var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return P[Math.abs(h) % P.length]; }
   function inits(t){ var w = String(t || '').replace(/^the\s+/i, '').split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
-  function showChip(s, extra){
+  function showChip(s, extra, k){
     var p = pal(s.title), when = (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) + (s.time ? ' · ' + s.time : '');
     if(s.date === pacificTodayISO()) when = 'Tonight' + (s.time ? ' · ' + s.time : '');
-    return '<button type="button" class="bd-show' + (extra || '') + '" data-bd-show="' + esc(s._slug) + '"><span class="th" style="background:' + p[0] + ';color:' + p[1] + '">' + esc(inits(s.title))
+    return '<button type="button" class="bd-show' + (extra || '') + '" data-bd-show="' + esc(s._slug) + '"' + (k && k !== currentCity() ? ' data-bd-scity="' + k + '"' : '') + '><span class="th" style="background:' + p[0] + ';color:' + p[1] + '">' + esc(inits(s.title))
       + (s.imageUrl ? '<img src="' + esc(s.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>'
       + '<span class="m"><b>' + esc(soldStrip(s.title || '')) + '</b><span>' + esc(when) + '</span><em>' + esc(s.venue || '') + '</em></span></button>';
   }
@@ -14429,7 +14880,15 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     var h = RH[id] || { n: 0, on: false };
     return '<button type="button" class="bd-rheart' + (h.on ? ' on' : '') + '" data-bd-rheart="' + esc(id) + '" aria-pressed="' + h.on + '" title="' + (h.on ? 'Unlike' : 'Like') + '"><i aria-hidden="true">' + (h.on ? '\u2665' : '\u2661') + '</i>Like' + (h.n ? '<b>' + h.n + '</b>' : '') + '</button>';
   }
-  function bodyHtml(id, body){ var e = esc(body || ''); return typeof cmtLinkify === 'function' ? cmtLinkify(e, MEN[id]) : e; }
+  // @followers (Dec 30 2026, Nick): a moderator's post alerts everyone who follows them, once a day
+  // (schema-board-followers.sql decides). It lights up only on a post that really went out.
+  var FOL_RE = /(^|[^A-Za-z0-9_])@followers(?![A-Za-z0-9_])/i;
+  function bodyHtml(id, body){
+    var e = esc(body || ''), m = MEN[id]; if(typeof cmtLinkify !== 'function') return e;
+    if(!m || !m.has('followers')) return cmtLinkify(e, m);
+    var names = new Set(m); names.delete('followers');
+    return cmtLinkify(e, names).replace(new RegExp(FOL_RE.source, 'gi'), function(all, pre){ return pre + '<b class="bd-fol">' + all.slice(pre.length) + '</b>'; });
+  }
   function seed(r){ if(r.author_id) AV_CACHE[r.author_id] = { id: r.author_id, display_name: r.display_name, avatar_url: r.avatar_url }; }
   // Built like Music Friends! on Facebook (Dec 15 2026, Nick: "make sure the community board behaves like
   // MusicFriends group on FB ... want to make it obvious on how to use it"): a pinned welcome post with the
@@ -14479,7 +14938,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
   }
   function card(p, inThread){
     seed(p);
-    var s = showBy(p.show_slug);
+    var ct = cityKey(p), s = showBy(p.show_slug, ct);
     var nr = p.replies || 0, nh = p.hearts || 0;
     var foot = '<div class="bd-counts"><span class="bd-hc">' + (nh ? '♥ ' + nh : '') + '</span>'
       + (nr && !inThread ? '<button type="button" data-bd-open>' + nr + (nr === 1 ? ' comment' : ' comments') + '</button>' : '<span></span>') + '</div>'
@@ -14491,11 +14950,12 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
           + '<input type="text" maxlength="1000" enterkeyhint="send" placeholder="' + (state._signedIn ? 'Write a comment…' : 'Sign in to comment') + '"><button type="submit" aria-label="Send" hidden>→</button></form>');
     var tb = splitTitle(p.body), body = tb[1], long = !inThread && body.length > 320;
     return '<div class="bd-card' + (inThread ? '' : ' link') + '" data-bd-post="' + esc(p.id) + '" data-bd-author="' + esc(p.author_id) + '" data-bd-handle="' + esc(p.handle || '') + '"' + (p.mine ? ' data-bd-mine="1"' : '') + '>'
-      + '<div class="bd-top">' + avImg(p.author_id, p.display_name) + '<a class="bd-who" href="#/u/' + encodeURIComponent(p.handle || '') + '"><b>' + esc(p.display_name || p.handle || 'Someone') + '</b><span>' + esc(ago(p.created_at)) + (p.edited_at ? ' · edited' : '') + '</span></a>'
+      + '<div class="bd-top">' + avImg(p.author_id, p.display_name) + '<a class="bd-who" href="#/u/' + encodeURIComponent(p.handle || '') + '"><b>' + esc(p.display_name || p.handle || 'Someone') + '</b><span><span class="cy">' + esc(CITIES[ct].name) + '</span> · ' + esc(ago(p.created_at)) + (p.edited_at ? ' · edited' : '') + '</span></a>'
       + '<span class="bd-cat ' + esc(p.category) + '">' + esc(catName(p.category)) + '</span></div>'
       + (tb[0] ? '<div class="bd-title">' + bodyHtml(p.id, tb[0]) + '</div>' : '')
-      + '<p class="bd-text">' + bodyHtml(p.id, long ? body.slice(0, 280).replace(/\s+\S*$/, '') + '…' : body) + (long ? ' <button type="button" class="bd-seemore" data-bd-open>See more</button>' : '') + '</p>'
-      + (s ? showChip(s) : '') + (p.show_slug ? mirLine(p.show_slug) : '')
+      + (!body ? '' : '<p class="bd-text">' + bodyHtml(p.id, long ? body.slice(0, 280).replace(/\s+\S*$/, '') + '…' : body) + (long ? ' <button type="button" class="bd-seemore" data-bd-open>See more</button>' : '') + '</p>')
+      + photosHtml(p)
+      + (ct !== currentCity() && p.show_slug ? '<div class="bd-xshow">' + (s ? showChip(s, '', ct) : '') + '</div>' : s ? showChip(s) : '') + (p.show_slug && ct === currentCity() ? mirLine(p.show_slug) : '')
       + foot + '</div>';
   }
   // The Board | Direct switch, on both Messages screens.
@@ -14512,6 +14972,9 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       document.querySelectorAll('.bd-seg i').forEach(function(i){ i.hidden = !on; i.textContent = on ? n : ''; }); }
     new MutationObserver(sync).observe(src, { attributes: true, childList: true, characterData: true, subtree: true });
   })();
+  document.addEventListener('change', function(e){
+    var f = e.target.closest && e.target.closest('[data-bd-fsel]'); if(f){ BD.filter = f.value; renderBoard(false); }
+  });
   function remember(t){ try{ localStorage.setItem('ros_msg_tab', t); }catch(_){} }
   window.rosMsgTab = function(){ try{ return localStorage.getItem('ros_msg_tab') === 'direct' ? 'direct' : 'board'; }catch(_){ return 'board'; } };
 
@@ -14522,28 +14985,53 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     try{ dmClearPills(); }catch(_){}
     $('#resultCount').textContent = 'Board';
     if(!append){
-      wrap.innerHTML = seg('board') + '<div class="bd-wrap">' + pinCard()
+      wrap.innerHTML = seg('board') + '<div class="bd-wrap"><nav class="bd-ct" aria-label="Which city">'
+        + [['mine', CITIES[currentCity()].name], ['all', 'All cities']].map(function(x){ return '<button type="button" class="' + (BD.scope === x[0] ? 'on' : '') + '" aria-pressed="' + (BD.scope === x[0]) + '" data-bd-scope="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('')
+        + '<select class="bd-fsel' + (BD.filter === 'all' ? '' : ' on') + '" data-bd-fsel aria-label="Show posts about">' + FILTERS.map(function(f){ return '<option value="' + f[0] + '"' + (BD.filter === f[0] ? ' selected' : '') + '>' + (f[0] === 'all' ? 'All posts' : f[1]) + '</option>'; }).join('') + '</select></nav>' + pinCard()
         + '<button type="button" class="bd-new" data-bd-new>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '') + 'Write something…<b>Post</b></button>'
-        + '<div class="bd-quick"><button type="button" data-bd-quick="show">🎵 Show</button><button type="button" data-bd-quick="rides">🚗 Ride</button><button type="button" data-bd-quick="tickets">🎟️ Extra tix</button></div>'
+        + '<div class="bd-quick"><button type="button" data-bd-quick="photo">📷 Photo</button><button type="button" data-bd-quick="show">🎵 Show</button><button type="button" data-bd-quick="rides">🚗 Ride</button><button type="button" data-bd-quick="tickets">🎟️ Tix</button></div>'
         + '<div class="bd-chips">' + FILTERS.map(function(f){ return '<button type="button" class="bd-chip' + (BD.filter === f[0] ? ' on' : '') + '" data-bd-filter="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>'
         + '<div class="bd-list"><div class="bd-empty">Loading…</div></div></div>';
       BD.rows = [];
     }
     var c = sb(), list = wrap.querySelector('.bd-list');
     if(!c){ list.innerHTML = '<div class="bd-empty">The Board didn’t load. Reload to try again.</div>'; return; }
-    var before = append && BD.rows.length ? BD.rows[BD.rows.length - 1].created_at : null;
-    var r = await safe(c.rpc('board_list', { p_category: BD.filter, p_before: before, p_limit: 30 }));
-    if(parseRoute().type !== 'board') return;
-    if(r.error){ list.innerHTML = '<div class="bd-empty">Couldn’t load the Board. Reload to try again.</div>'; console.warn('[board]', r.error.message || r.error); return; }
-    var rows = r.data || [];
-    await loadMentions(rows.map(function(p){ return p.id; }));
-    if(parseRoute().type !== 'board') return;
-    BD.rows = BD.rows.concat(rows); BD.more = rows.length === 30;
-    if(!BD.rows.length){
-      list.innerHTML = '<div class="bd-empty"><b>' + (BD.filter === 'all' ? 'Be the first' : 'Nothing here yet') + '</b>' + (BD.filter === 'all' ? 'Share a show, find a ride, find your people.' : 'Be the first to post in ' + esc(FILTERS.find(function(f){ return f[0] === BD.filter; })[1]) + '.') + '</div>';
-      return;
+    var me = currentCity(), seq = ++BD.seq;
+    function stale(){ return seq !== BD.seq || parseRoute().type !== 'board'; }
+    function get(args){ return safe(c.rpc('board_list', Object.assign({ p_category: BD.filter, p_before: null, p_limit: 30 }, args))); }
+    var before = append && BD.rows.length ? BD.rows[BD.rows.length - 1].created_at : null, rows, r;
+    if(BD.scope === 'all' || append){
+      r = await get(Object.assign({ p_before: before }, BD.scope === 'all' ? {} : BD.fill ? { p_except: me } : { p_city: me }));
+      if(stale()) return;
+      rows = r.data || []; BD.more = rows.length === 30;
+    } else {
+      // Quiet is judged on the whole city, not on the filter that happens to be on.
+      var both = await Promise.all([get({ p_city: me }), BD.filter === 'all' ? null : get({ p_category: 'all', p_city: me, p_limit: FILL_UNDER })]);
+      if(stale()) return;
+      r = both[0]; rows = r.data || []; BD.more = rows.length === 30;
+      var whole = both[1] ? (both[1].error ? null : both[1].data || []) : rows;
+      BD.fill = !r.error && !!whole && whole.length < FILL_UNDER;
+      if(BD.fill){
+        var o = await get({ p_except: me });
+        if(stale()) return;
+        var others = o.data || []; rows = rows.concat(others); BD.more = others.length === 30;
+      }
     }
-    list.innerHTML = BD.rows.map(function(p){ return card(p, false); }).join('') + (BD.more ? '<button type="button" class="bd-older" data-bd-older>Older posts</button>' : '');
+    if(r.error){ list.innerHTML = '<div class="bd-empty">Couldn’t load the Board. Reload to try again.</div>'; console.warn('[board]', r.error.message || r.error); return; }
+    await loadMentions(rows.map(function(p){ return p.id; }));
+    if(stale()) return;
+    BD.rows = BD.rows.concat(rows);
+    var here = CITIES[me].name, cat = (FILTERS.find(function(f){ return f[0] === BD.filter; }) || [])[1];
+    var none = '<div class="bd-empty"><b>' + (BD.filter === 'all' ? (BD.scope === 'all' ? 'Be the first' : 'Be the first in ' + esc(here)) : 'Nothing here yet') + '</b>' + (BD.filter === 'all' ? 'Share a show, find a ride, find your people.' : 'Be the first to post in ' + esc(cat) + '.') + '</div>';
+    if(!BD.rows.length){ list.innerHTML = none; return; }
+    function cards(a){ return a.map(function(p){ return card(p, false); }).join(''); }
+    var own = BD.rows, oth = [];
+    if(BD.scope === 'mine'){ own = BD.rows.filter(function(p){ return cityKey(p) === me; }); oth = BD.rows.filter(function(p){ return cityKey(p) !== me; }); }
+    var from = oth.map(cityKey).filter(function(k, i, a){ return a.indexOf(k) === i; });
+    list.innerHTML = (own.length ? cards(own) : none)
+      + (oth.length ? '<div class="bd-div"><b>More from ' + (from.length === 1 ? esc(CITIES[from[0]].name) : 'other cities') + '</b>Shown here while ' + esc(here) + '’s Board gets going.</div>' + cards(oth) : '')
+      + (BD.more ? '<button type="button" class="bd-older" data-bd-older>Older posts</button>' : '');
+    fillShows(BD.rows);
     loadInlineComments(rows);
   }
 
@@ -14567,6 +15055,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       + '<div class="bd-replies">' + (reps.length ? reps.map(cmtHtml).join('') : '<div class="bd-empty" style="padding:10px 0">No comments yet. Be the first.</div>') + '</div>'
       + '<form class="bd-compose"><textarea rows="1" maxlength="1000" placeholder="' + (state._signedIn ? 'Write a comment…' : 'Sign in to comment') + '"></textarea><button type="submit" aria-label="Send">→</button></form>'
       + '<div class="bd-msg" role="status"></div>';
+    fillShows([p]);
     var form = box.querySelector('.bd-compose'), ta = form.querySelector('textarea'), msg = box.querySelector('.bd-msg');
     ta.addEventListener('focus', function(){ if(!state._signedIn){ ta.blur(); needIn('comment on the Board'); } });
     if(BD.focusReply){ BD.focusReply = false; if(state._signedIn) setTimeout(function(){ ta.focus(); }, 60); }
@@ -14586,6 +15075,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
   function errText(err){
     var m = String((err && (err.message || err)) || '');
     if(typeof ugcErrText === 'function' && ugcErrText(err)) return ugcErrText(err);
+    if(/photo_limit/.test(m)) return 'Up to ' + MAX_PH + ' photos in a post.';
     if(/rate_limited/.test(m)) return 'That’s a lot of posting for one day. Try again tomorrow.';
     if(/handle_required/.test(m)) return 'Pick a handle in your account menu first.';
     if(/blocked/.test(m)) return 'You can’t reply to this post.';
@@ -14593,6 +15083,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     return 'Couldn’t send that. Try again.';
   }
 
+  function dropFiles(c, a){ if(a && a.length) try{ Promise.resolve(c.storage.from('photos').remove(a.map(function(x){ return x.path; }))).catch(function(){}); }catch(_){} }
   // ---- New post sheet
   var SH = null;
   function openSheet(preset){
@@ -14602,48 +15093,115 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       SH.innerHTML = '<div class="bd-sheet" role="dialog" aria-modal="true" aria-label="New post"><div class="grab"></div>'
         + '<h3>Create post <button type="button" data-bd-cancel>Cancel</button></h3>'
         + '<textarea maxlength="2000" placeholder="Write something… (the first line is the title)\n\nA show you’re going to, a ride, a spare ticket, a rec. @handle to tag someone."></textarea>'
+        + '<div class="bd-fnote" role="status" hidden></div>'
+        + '<div class="bd-addph"><button type="button" data-bd-addph>📷 Add photos</button><input type="file" accept="image/*" multiple hidden></div>'
+        + '<div class="bd-k">Post to</div><div class="bd-chips bd-cities">' + Object.keys(CITIES).sort(function(a, b){ return (b === currentCity()) - (a === currentCity()); }).map(function(k){ return '<button type="button" class="bd-chip" data-bd-city="' + k + '">' + esc(CITIES[k].name) + '</button>'; }).join('') + '</div>'
         + '<div class="bd-k">Category</div><div class="bd-chips bd-cats">' + CATS.map(function(c){ return '<button type="button" class="bd-chip" data-bd-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>'
         + '<div class="bd-k">Tag a show <span style="text-transform:none;letter-spacing:0;font-family:Bitter,serif;color:#5a4636">(optional)</span></div>'
         + '<input type="search" placeholder="Search shows" autocomplete="off"><div class="bd-pick"></div>'
         + '<div class="bd-note">Spare tickets go on the show’s <b>Miracles</b>, free only — the Board can point to them but never sell. Posts follow the <a href="#/terms">Terms</a>: slurs are blocked, and anyone can report or block.</div>'
         + '<div class="bd-msg" role="status"></div><button type="button" class="bd-post" disabled>Post</button></div>';
       document.body.appendChild(SH);
-      var ta = SH.querySelector('textarea'), q = SH.querySelector('input'), pick = SH.querySelector('.bd-pick'), go = SH.querySelector('.bd-post'), msg = SH.querySelector('.bd-msg');
-      function close(){ SH.hidden = true; }
-      function ok(){ go.disabled = !ta.value.trim(); }
+      var ta = SH.querySelector('textarea'), q = SH.querySelector('input[type=search]'), pick = SH.querySelector('.bd-pick'), go = SH.querySelector('.bd-post'), msg = SH.querySelector('.bd-msg');
+      var phb = SH.querySelector('.bd-addph'), add = phb.querySelector('[data-bd-addph]'), fi = phb.querySelector('input'), busy = false;
+      SH._ph = [];
+      function close(){ if(!busy) SH.hidden = true; }
+      function ok(){ go.disabled = busy || !(ta.value.trim() || SH._ph.length); folNote(); }
+      // What @followers will do, before it does it. Nothing shows for anyone who can't use it.
+      var fnote = SH.querySelector('.bd-fnote');
+      function people(n){ return n === 1 ? '1 follower' : n + ' followers'; }
+      function folNote(){
+        var f = SH._fol, on = !!(f && f.allowed && FOL_RE.test(ta.value));
+        fnote.hidden = !on; if(!on) return;
+        fnote.classList.toggle('off', !!f.used || !f.people);
+        fnote.textContent = f.used ? 'You’ve used @followers today, so this post won’t alert anyone. It works again tomorrow.' : !f.people ? 'Nobody follows you yet, so this won’t alert anyone.' : 'This will alert your ' + people(f.people) + '. You can do this once a day.';
+      }
+      SH._folLoad = async function(){
+        SH._fol = null; var c = sb(), turn = SH._turn; if(!c || !(await rpIsModerator())) return;
+        var r = await safe(c.rpc('board_followers_status', {}));
+        if(turn === SH._turn && r && !r.error && r.data && r.data.allowed){ SH._fol = r.data; folNote(); }
+      };
+      function folRow(q){ return SH._fol && 'followers'.indexOf(q) === 0 ? [{ id: '', handle: 'followers', display_name: 'All your followers' }] : []; }
+      function dropPhotos(){ SH._ph.forEach(function(x){ URL.revokeObjectURL(x.url); }); SH._ph = []; }
+      function thumbs(){
+        phb.querySelectorAll('.bd-thumb').forEach(function(x){ x.remove(); });
+        SH._ph.forEach(function(x, i){ add.insertAdjacentHTML('beforebegin', '<div class="bd-thumb"><img src="' + x.url + '" alt=""><button type="button" data-bd-unph="' + i + '" aria-label="Remove photo">×</button></div>'); });
+        add.hidden = SH._ph.length >= MAX_PH; ok();
+      }
+      phb.addEventListener('click', function(e){
+        if(busy) return;
+        if(e.target.closest('[data-bd-addph]')){ e.preventDefault(); fi.click(); return; }
+        var u = e.target.closest('[data-bd-unph]'); if(u){ e.preventDefault(); var g = SH._ph.splice(+u.getAttribute('data-bd-unph'), 1)[0]; if(g) URL.revokeObjectURL(g.url); msg.textContent = ''; thumbs(); }
+      });
+      fi.addEventListener('change', async function(){
+        var all = Array.from(fi.files || []), files = all.slice(0, MAX_PH - SH._ph.length), bad = 0, turn = SH._turn; fi.value = '';
+        if(!files.length) return;
+        add.disabled = true; msg.textContent = '';
+        for(var f of files){
+          try{ var o = await phResize(f); if(turn !== SH._turn) return; if(SH._ph.length < MAX_PH) SH._ph.push({ blob: o.blob, w: o.width, h: o.height, url: URL.createObjectURL(o.blob) }); }
+          catch(e){ bad++; console.warn('[board] photo:', e); }
+        }
+        if(turn !== SH._turn) return;
+        add.disabled = false; thumbs();
+        msg.textContent = bad ? (files.length === 1 ? 'That photo didn’t open. Try a different one.' : bad + ' of those photos didn’t open. Try different ones.') : all.length > files.length ? 'Up to ' + MAX_PH + ' photos in a post.' : '';
+      });
+      // Up they go, all or none. Returns what the post stores.
+      async function sendPhotos(c){
+        var out = [];
+        for(var x of SH._ph){
+          var path = state._uid + '/board/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+          var up = await safe(c.storage.from('photos').upload(path, x.blob, { contentType: 'image/jpeg', upsert: false }));
+          if(!up || up.error){ dropFiles(c, out); throw (up && up.error) || new Error('upload failed'); }
+          out.push({ path: path, w: x.w, h: x.h });
+        }
+        return out;
+      }
       ta.addEventListener('input', ok);
-      if(typeof mentionAutocomplete === 'function') mentionAutocomplete(ta, ok);
+      if(typeof mentionAutocomplete === 'function') mentionAutocomplete(ta, ok, folRow);
       SH.addEventListener('click', function(e){ if(e.target === SH || e.target.closest('[data-bd-cancel]')) close(); });
       SH.querySelector('.bd-cats').addEventListener('click', function(e){ var b = e.target.closest('[data-bd-cat]'); if(!b) return; SH._cat = b.getAttribute('data-bd-cat'); SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.toggle('on', x === b); }); });
+      // The show search follows the city the post goes to; switching city lets go of the tagged show.
+      SH._setCity = function(k){ if(SH._city && SH._city !== k) SH._show = null; SH._city = k; SH.querySelectorAll('[data-bd-city]').forEach(function(x){ var on = x.getAttribute('data-bd-city') === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); };
+      SH.querySelector('.bd-cities').addEventListener('click', function(e){ var b = e.target.closest('[data-bd-city]'); if(!b) return; var k = b.getAttribute('data-bd-city'); SH._setCity(k); results(); cityShows(k).then(function(){ if(SH._city === k) results(); }); });
       function results(){
         var t = q.value.trim().toLowerCase(), today = pacificTodayISO();
         if(!t){ pick.innerHTML = SH._show ? showChip(SH._show, ' sel') : ''; return; }
-        var hits = (state.shows || []).filter(function(s){ return (s.date || '') >= today && ((s.title || '') + ' ' + (s.venue || '')).toLowerCase().indexOf(t) !== -1; }).slice(0, 6);
+        var hits = ((SH._city === currentCity() ? state.shows : CS[SH._city]) || []).filter(function(s){ return (s.date || '') >= today && ((s.title || '') + ' ' + (s.venue || '')).toLowerCase().indexOf(t) !== -1; }).slice(0, 6);
         pick.innerHTML = hits.length ? hits.map(function(s){ return showChip(s, SH._show && SH._show._slug === s._slug ? ' sel' : ''); }).join('') : '<div class="bd-note" style="margin:4px 0">No upcoming show matches.</div>';
       }
       q.addEventListener('input', results);
       pick.addEventListener('click', function(e){
         var b = e.target.closest('[data-bd-show]'); if(!b) return; e.preventDefault(); e.stopPropagation();
-        var s = showBy(b.getAttribute('data-bd-show'));
+        var s = showBy(b.getAttribute('data-bd-show'), SH._city);
         SH._show = (SH._show && s && SH._show._slug === s._slug) ? null : s;
         q.value = ''; results();
       }, true);
       go.addEventListener('click', async function(){
-        var body = ta.value.trim(); if(!body) return;
+        var body = ta.value.trim(); if(busy || !(body || SH._ph.length)) return;
         var c = sb(); if(!c) return;
-        go.disabled = true; msg.textContent = '';
+        busy = true; go.disabled = add.disabled = true; msg.textContent = '';
+        var photos = [];
+        if(SH._ph.length){
+          go.textContent = 'Sending photos…';
+          try{ photos = await sendPhotos(c); }
+          catch(e){ console.warn('[board] upload:', e); busy = false; add.disabled = false; go.textContent = 'Post'; ok(); msg.textContent = 'Your photos didn’t upload, so nothing was posted. Try again.'; return; }
+        }
         var s = SH._show;
-        var r = await safe(c.rpc('board_post', { p_body: body, p_category: SH._cat || 'chat', p_show_slug: s ? s._slug : null, p_show_date: s ? s.date : null }));
-        go.disabled = false;
-        if(r.error){ msg.textContent = errText(r.error); return; }
-        close(); ta.value = ''; SH._show = null; SH._cat = null;
-        BD.filter = 'all';
+        var args = { p_body: body, p_category: SH._cat || 'chat', p_show_slug: s ? s._slug : null, p_show_date: s ? s.date : null, p_city: SH._city };
+        if(photos.length) args.p_photos = photos;
+        var r = await safe(c.rpc('board_post', args));
+        busy = false; add.disabled = false; go.textContent = 'Post'; ok();
+        if(r.error){ dropFiles(c, photos); msg.textContent = errText(r.error); return; }
+        if(SH._fol && !SH._fol.used && SH._fol.people && FOL_RE.test(body) && typeof flashStub === 'function') flashStub('Posted. Alerting your ' + people(SH._fol.people) + '.');
+        close(); ta.value = ''; dropPhotos(); SH._show = null; SH._cat = null;
+        BD.filter = 'all'; if(SH._city !== currentCity()) BD.scope = 'all';
         if(parseRoute().type === 'board') renderBoard(false); else location.hash = '#/board';
       });
-      SH._reset = function(){ ta.value = ''; q.value = ''; SH._show = null; SH._cat = null; msg.textContent = ''; pick.innerHTML = ''; go.disabled = true;
+      SH._reset = function(){ SH._turn = (SH._turn || 0) + 1; dropPhotos(); add.disabled = false; thumbs(); SH._city = null; SH._setCity(currentCity()); ta.value = ''; q.value = ''; SH._show = null; SH._cat = null; msg.textContent = ''; pick.innerHTML = ''; go.disabled = true;
         SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.remove('on'); }); };
     }
-    SH._reset(); SH.hidden = false;
+    SH._reset(); SH._folLoad(); SH.hidden = false;
+    if(preset === 'photo'){ SH.querySelector('.bd-addph input').click(); return; }
     if(preset && preset !== 'show'){ var pb = SH.querySelector('[data-bd-cat="' + preset + '"]'); if(pb) pb.click(); }
     if(preset === 'show'){ var qi = SH.querySelector('input[type=search]'); if(qi) setTimeout(function(){ qi.focus(); }, 60); }
     else { var tx = SH.querySelector('textarea'); if(tx) setTimeout(function(){ tx.focus(); }, 60); }
@@ -14678,9 +15236,11 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       else if(navigator.share) navigator.share({ title: 'Rain Or Shows Board', text: tl.slice(0, 120), url: url }).catch(function(err){ if(!(err && err.name === 'AbortError')) copy(); });
       else copy();
       return; }
+    var ph = t.closest('[data-bd-photo]'); if(ph){ e.preventDefault(); phLightbox(ph.getAttribute('data-bd-photo')); return; }
+    var sp = t.closest('[data-bd-scope]'); if(sp){ BD.scope = sp.getAttribute('data-bd-scope'); renderBoard(false); return; }
     var f = t.closest('[data-bd-filter]'); if(f){ BD.filter = f.getAttribute('data-bd-filter'); renderBoard(false); return; }
     if(t.closest('[data-bd-older]')){ renderBoard(true); return; }
-    var sh = t.closest('.bd-card [data-bd-show]'); if(sh){ e.preventDefault(); e.stopPropagation(); location.hash = '#/show/' + encodeURIComponent(sh.getAttribute('data-bd-show')); return; }
+    var sh = t.closest('.bd-card [data-bd-show]'); if(sh){ e.preventDefault(); e.stopPropagation(); openShow(sh.getAttribute('data-bd-show'), sh.getAttribute('data-bd-scity')); return; }
     var c = sb();
     var rh = t.closest('[data-bd-rheart]');
     if(rh){
@@ -14723,7 +15283,8 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     if(t.closest('[data-bd-signin]')){ needIn('report or block'); return; }
     if(t.closest('[data-bd-del]')){
       var cd2 = t.closest('.bd-card'); if(!c || !confirm('Delete this post?')) return;
-      await safe(c.rpc('board_delete_own', { p_kind: 'post', p_id: cd2.getAttribute('data-bd-post') }));
+      var gone = cd2.getAttribute('data-bd-post'), dl = await safe(c.rpc('board_delete_own', { p_kind: 'post', p_id: gone }));
+      if(!dl.error) dropFiles(c, PHS[gone]);
       if(r === 'boardpost') location.hash = '#/board'; else renderBoard(false);
       return;
     }
@@ -15077,7 +15638,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-tick{visibility:hidden}.city-opt[aria-checked="true"] .city-tick{visibility:visible}
 .city-more{border-top:1px solid #e6dbc3;margin:4px 8px 0;padding:10px 4px 6px;font-family:'Bitter',serif;font-size:13px;color:#6b5444}
 .city-more a{color:#b5532a}
-.city-scrim{position:fixed;inset:0;background:rgba(36,26,18,.45);z-index:1999}   /* the right end of the header is kept for the city switch */
+.city-scrim{position:fixed;inset:0;background:rgba(36,26,18,.45);z-index:1999}.city-scrim.is-web{background:transparent}   /* the right end of the header is kept for the city switch */
 #appTabs .tab-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#b5562b;color:#fff;font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;line-height:18px;text-align:center;letter-spacing:0}
 #appTabs .tab-badge[hidden]{display:none}
 /* The feed-top folds (Latest photos, People you may know) were drawn for the green site: white-on-cream ghosts here. */
@@ -15371,6 +15932,14 @@ html.ros-app .bp-past{display:none}
 .ad-sheet .ad-hint{font-size:14px}
 .ad-sheet .resale-link{font-size:16px}
 .ad-sheet .aff-note{font-size:14px}
+/* Date line reads as one sentence; only SOLD OUT is a tag, solid so it can't be mistaken for the age (Dec 31 2026). */
+.ad-when{column-gap:0;row-gap:6px}
+.ad-fact{font-family:'Oswald',sans-serif;font-size:16px;color:#4a3526}
+.ad-fact::before{content:'\00b7';margin:0 7px;color:#a14a23}
+.ad-sold{margin-left:10px;padding:2px 8px;border-radius:4px;background:#4a3526;color:#f3ead7;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.8px;text-transform:uppercase}
+.ad-dir .go{background:transparent;border:1.5px solid rgba(243,234,215,.6);box-shadow:none}
+.ad-tix{margin-bottom:2px}
+.ad-hero.has-img .txt,.ad-hero.has-img .shade{display:none}
 .ad-bar .w{font-size:16px}
 /* Deck */
 html.ros-app .sw-venue{font-size:15px}
@@ -16823,8 +17392,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var s = show, p = palOf(s), sl = slugOf(s);
     var hd = document.createElement('div'); hd.className = 'ad';
     var dl = (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) || '';
-    var chips = chipsOf(s).map(function(c){ return '<span class="ad-chip">' + e(c) + '</span>'; }).join('')
-      + (s.soldOut && kind === 'upcoming' ? '<span class="ad-chip sold">Sold out</span>' : '');
+    var chips = chipsOf(s).map(function(c){ return '<span class="ad-fact">' + e(c) + '</span>'; }).join('')
+      + (s.soldOut && kind === 'upcoming' ? '<span class="ad-sold">Sold out</span>' : '');
     var mh = typeof mapsHref === 'function' ? mapsHref(s.address, s.venue) : '';
     var url = kind === 'upcoming' ? (s.affiliateUrl || s.venueUrl || '') : '';
     var fb = /(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(s.venueUrl).hostname; }catch(_){ return ''; } })());
@@ -16840,7 +17409,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
           + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'
           + '<div class="ad-when"><b>' + e(dl + (s.time ? ' · ' + (typeof showTimes === 'function' ? showTimes(s) : s.time) : '')) + '</b>' + chips + '</div></div>'
         // Tickets live on the page, not the bottom bar (Nick, Dec 15 2026): the bar is Listen / Heart / I'm going.
-        + (kind === 'upcoming' && url ? '<a class="ad-tix" href="' + e(url) + '" target="_blank" rel="' + (s.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">' + (fb ? 'More info' : s.soldOut ? 'Sold out · venue page' : 'Get tickets') + ' <span aria-hidden="true">↗</span></a>' : '')
+        + (kind === 'upcoming' && resaleIsMain(s) ? '<a class="ad-tix" href="' + e(s.resaleUrl) + '" target="_blank" rel="noopener sponsored">' + e(resaleBtnText(s)) + ' <span aria-hidden="true">↗</span></a>'
+          : kind === 'upcoming' && url ? '<a class="ad-tix" href="' + e(url) + '" target="_blank" rel="' + (s.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">' + (fb ? 'More info' : s.soldOut ? 'Sold out · venue page' : isOnlineVenue(s.venue) ? 'Watch free' : 'Get tickets') + ' <span aria-hidden="true">↗</span></a>' : '')
         + '<div class="ad-slot-about"></div>'
         + (mh ? '<a class="ad-dir" href="' + mh + '" target="_blank" rel="noopener">' + ICON.pin + '<span class="m"><span>' + e(s.venue || 'Directions') + '</span><span>' + e(s.address || hood(s) || 'Open in Maps') + '</span></span><span class="go">Directions</span></a>' : '')
         + '<div class="ad-slot-bill"></div>'
@@ -16855,8 +17425,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     wrap.appendChild(hd);
     // Move the page's own live sections in (they keep their handlers and re-render in place).
     var put = function(sel, slot){ var n = grid.querySelector(sel); if(n) hd.querySelector(slot).appendChild(n); return n; };
+    // On a sold-out show the resale note explains the button above it, so it comes before the band blurb.
+    if(resaleIsMain(s)) put('.resale', '.ad-slot-about');
     put('.act-about', '.ad-slot-about');
-    put('.resale', '.ad-slot-about');
+    if(!resaleIsMain(s)) put('.resale', '.ad-slot-about');
     put('.bill-acts', '.ad-slot-bill');
     var side = grid.querySelector('.show-side');
     if(side){
@@ -16958,6 +17530,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   // Round 4: links into the app from a phone notification (/show/<slug>/, /#/u/<handle>) or an in-page
   // link to a show's share page open the show inside the app, never the static share page.
   function appGo(u){
+    var b = cityBase(); if(b && (u || '').indexOf(b + '/show/') === 0) u = u.slice(b.length);
     var m = /^\/show\/([^\/?#]+)\/?(?:[?#].*)?$/.exec(u || '');
     if(m && !/^(tonight|this-week|this-weekend)$/.test(m[1])){ try{ lightboxClose(); }catch(_){} if(SW.open) hide(); location.hash = '#/show/' + m[1]; return; }
     var h = /^\/(#\/.*)$/.exec(u || '');
@@ -17017,6 +17590,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       return r;
     };
   }
+  // The listings can arrive before this script has been read (Dec 31 2026): a page opened straight from a link was
+  // then drawn without the app's version, and a show page stayed blank. Draw it again.
+  if(state.shows && state.shows.length && /^(show|venue|band)$/.test(parseRoute().type)) setTimeout(reRenderCurrentView, 0);
   // A heart tapped anywhere keeps the show page's bar in step.
   if(typeof toggleFavKey === 'function'){
     var _tfk = toggleFavKey;
@@ -17145,7 +17721,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     // The venue page's Swipe button is gone (Nick, Dec 15 2026: "doesn't work, and we don't need it").
     Promise.resolve(typeof loadArchive === 'function' ? loadArchive() : null).then(function(a){
       var box = wrap.querySelector('[data-ap-vpast]'); if(!box || state.selectedVenue !== name) return;
-      var past = ((a && a.shows) || []).filter(function(s){ return s.venue === name && s.date && s.date < t; }).sort(function(x, y){ return x.date < y.date ? 1 : -1; }).slice(0, 12);
+      var past = archHere(a).filter(function(s){ return s.venue === name && s.date && s.date < t; }).sort(function(x, y){ return x.date < y.date ? 1 : -1; }).slice(0, 12);
       box.innerHTML = past.length ? past.map(function(s){ s._slug = s._slug || makeSlug(s); return '<a href="#/show/' + encodeURIComponent(s._slug) + '">' + e(headliner(s)) + ' · ' + e(typeof bpShortDate === 'function' ? bpShortDate(s.date) : s.date) + '</a>'; }).join(' &nbsp;·&nbsp; ') : 'No past shows on record yet.';
     }, function(){});
   }
@@ -17175,12 +17751,14 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No ' + e(CITIES[currentCity()].name) + ' dates right now. Follow and we’ll tell you when they add one.</div>')
       + festBandHtml(fests, name)
+      + '<div data-ap-bphotos></div>'
       // Past shows live on the website's band page (Dec 29 2026, Nick: the list "doesn't look good on the app").
       + (past.length && appWebUrl() ? '<a class="ap-web" href="' + e(appWebUrl('#/band/' + slug)) + '" target="_blank" rel="noopener">See ' + past.length + ' past show' + (past.length === 1 ? '' : 's') + ' on rainorshows.com <span aria-hidden="true">↗</span></a>' : '')
       + (ver ? '' : appClaimLink('band', slug));
     // Keep the site's own extras (follow alerts line, moderator tools) below, hidden from view if empty.
     wrap.innerHTML = html;
     wrap.querySelector('[data-ap-bfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appBand(slug); });
+    mountBandPhotos(wrap.querySelector('[data-ap-bphotos]'), past);
     wrap.querySelector('[data-ap-blisten]').addEventListener('click', function(){ if(tier && tier.tier !== 3 && typeof openSample === 'function') openSample(name, ''); });
   }
   if(typeof renderBandRoute === 'function'){

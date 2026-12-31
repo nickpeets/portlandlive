@@ -24,7 +24,7 @@ LABEL = "Seattle"
 # state for page text, whether search engines may list it yet, and its big rooms for Nick's Picks.
 BASE = "/seattle"
 REGION = "WA"
-LISTED = False          # unlisted until the launch announcement (Nick, Dec 17 2026)
+LISTED = True           # open to search engines from the day Nick opens Seattle (was unlisted since Dec 17 2026)
 # Resale (Vivid via Impact): only catalog rows with a Seattle-area ZIP, plus the catalog's spellings of our rooms
 # where the loose match can't tell (Dec 17 2026, Nick: "make sure second market tickets ... are wired in").
 VIVID_ZIPS = ("980", "981", "982", "983", "984")
@@ -52,6 +52,13 @@ CENTER = "47.6062,-122.3321"     # downtown Seattle
 # probe (build_city.py seattle --probe) prints the counts at 15/25/35 so the
 # radius is chosen on numbers; see seattle/probe.json.
 RADIUS = 25
+MIN_SHOWS = 450         # the feed canary's floor: about half a normal night's 980
+
+# Feed health (Dec 31 2026): rooms checked on their own site and found fine, each with a dated reason of what was
+# seen there. Same meaning as Portland's lists in scrape_venues.py; the daily repair task adds to them.
+SHORT_HORIZON_OK = {}
+STALE_OK = {}
+SEASONAL_VENUES = {"Remlinger Farms", "Chateau Ste. Michelle", "Marymoor Park", "White River Amphitheatre", "Dune Peninsula"}
 
 # name -> (neighborhood, address, home page). Addresses: venue sites / listings,
 # Dec 2026. "?" in plan/seattle-venues.md marks the ones still to confirm.
@@ -88,6 +95,8 @@ VENUES = {
     "Fremont Abbey": ("Fremont", "4272 Fremont Ave N, Seattle, WA 98103", "https://fremontabbey.org/"),
     "Sea Monster Lounge": ("Wallingford", "2202 N 45th St, Seattle, WA 98103", "https://www.seamonsterlounge.com/"),
     "Little Red Hen": ("Green Lake", "7115 Woodlawn Ave NE, Seattle, WA 98115", "https://www.littleredhen.com/"),
+    "Darrell's Tavern": ("Shoreline", "18041 Aurora Ave N, Shoreline, WA 98133", "https://darrellstavern.com/"),
+    "The Rabbit Box": ("Downtown", "94 Pike St, Seattle, WA 98101", "https://www.therabbitboxseattle.com/"),
     "Egan's Ballard Jam House": ("Ballard", "1707 NW Market St, Seattle, WA 98107", "https://www.ballardjamhouse.com/"),
     "Substation": ("Ballard", "645 NW 45th St, Seattle, WA 98107", "https://www.substationseattle.com/"),
     "The Royal Room": ("Columbia City", "5000 Rainier Ave S, Seattle, WA 98118", "https://theroyalroomseattle.com/"),
@@ -321,11 +330,26 @@ def parse_elcorazon(text, today):
     return out
 
 
-# ---- Neumos (AXS; the room's own /events list, first page of the venue's list).
-def parse_neumos(text, today):
+# ---- Neumos and Barboza (one owner, one AXS-skinned site each). /events shows 12 nights and a Load More button;
+# the button's own address gives the whole list in one answer, a JSON string of the same markup (Dec 31 2026:
+# Neumos 71 nights to September where we read 12, Barboza 52 of its own where we had 2 from Ticketmaster).
+def _axs_list(host):
+    return f"https://{host}/events/events_ajax/0?category=0&venue=0&team=0&exclude=&per_page=200&came_from=event-list-page"
+
+
+def parse_barboza(text, today):
+    return parse_neumos(text, today, "Barboza")
+
+
+def parse_neumos(text, today, room="Neumos"):
     from bs4 import BeautifulSoup
-    import datetime as _dt
+    import datetime as _dt, json as _json
     out = []
+    if (text or "").lstrip().startswith('"'):
+        try:
+            text = _json.loads(text)
+        except Exception:
+            pass
     soup = BeautifulSoup(text or "", "html.parser")
     for it in soup.select(".eventItem"):
         a = it.select_one("h3.title a")
@@ -338,16 +362,22 @@ def parse_neumos(text, today):
             continue
         if d < today:
             continue
+        loc = it.select_one(".meta .location")   # Barboza's list also carries a night next door at Neumos
+        if loc and loc.get_text(strip=True) and room.lower() not in loc.get_text(" ", strip=True).lower():
+            continue
+        if any((b.get("data-canceled") or "").lower() == "true" or _re.match(r"(?i)\s*(cancell?ed|postponed)\b", b.get_text())
+               for b in it.select("a.tickets, .buttons a, .buttons span")):
+            continue
         title = a.get_text(" ", strip=True)
         tag = it.select_one("h4.tagline")
-        if tag and tag.get_text(strip=True):
+        if tag and not _re.fullmatch(r"(?i)\s*(w/|with)?\s*(very )?(special guests?( tba)?)?[!.\s]*", tag.get_text(" ", strip=True)):
             title = f"{title} (w/ {_re.sub(r'(?i)^(w/|with)\s+', '', tag.get_text(' ', strip=True))})"
         t = it.select_one(".meta .time")
         tm = _clock(t.get_text(" ", strip=True) if t else "")
         img = it.select_one(".thumb img")
         tix = it.select_one("a.tickets")
         age = it.select_one(".meta .age")
-        out.append(_row("Neumos", d.isoformat(), tm, title, a["href"], img["src"] if img else "",
+        out.append(_row(room, d.isoformat(), tm, title, a["href"], img["src"] if img else "",
                         _sv()._norm_age(age.get_text(" ", strip=True)) if age else "", "", tix["href"] if tix else ""))
     return out
 
@@ -468,7 +498,8 @@ def parse_crocodile(text, today):
 # ---- Round 3 readers (Dec 17 2026, Nick: "getting more granular on seattle venues"), written against the
 # runner's captures in seattle/captures/.
 
-# Central Saloon (Pioneer Square): the home page carries each upcoming night as a JSON-LD Event (date only);
+# Central Saloon (Pioneer Square): /music-events/ carries each upcoming night as a JSON-LD Event (date only); the
+# home page has the same blocks but only the next 12 (Dec 31 2026: 32 nights to Mar 31 against 12 to Jan 16).
 # the description gives "6:30pm Doors 7:30pm Show", "$7 Adv", "21+". The Seahawks / X-mas parties fall to the
 # shared not-a-show gate downstream.
 def parse_centralsaloon(text, today):
@@ -488,6 +519,8 @@ def parse_centralsaloon(text, today):
             continue
         title = _re.sub(r"\s+", " ", _h.unescape(_h.unescape(e.get("name") or ""))).strip()
         if not title or not (today <= d <= horizon) or (d, title.lower()) in seen:
+            continue
+        if _re.match(r"(?i)[\W_]*(postponed|cancell?ed)\b", title) or _re.search(r"(?i)cancel|postpon", e.get("eventStatus") or ""):
             continue
         seen.add((d, title.lower()))
         desc = _h.unescape(e.get("description") or "")
@@ -577,6 +610,26 @@ def parse_jazzalley(text, today):
 
 # The Triple Door (Downtown): /mainstage-calendar is a month grid (BandzoogleR); each day cell lists its shows
 # with the event name, the room ("Mainstage Theatre") and the time.
+def _months(today, n):
+    """[(year, month)] from today's month on."""
+    return [(today.year + (today.month - 1 + i) // 12, (today.month - 1 + i) % 12 + 1) for i in range(n)]
+
+
+def tripledoor_urls(today):
+    """One page a month (Dec 31 2026: the reader never opened the next month, so January's 25 nights, Los Lobos
+    among them, were missing as December ran out)."""
+    base = "https://thetripledoor.net/mainstage-calendar"
+    return [base] + [f"{base}?month={m}&year={y}" for y, m in _months(today, 7)[1:]]
+
+
+def littleredhen_urls(today):
+    """This month is cal.html; the page's own "Next month" link is cal_jan27.html (Dec 31 2026; it was read as
+    cal_next.html, which is not where they post it)."""
+    y, m = _months(today, 2)[1]
+    mon = "jan feb mar apr may jun jul aug sep oct nov dec".split()[m - 1]
+    return ["http://www.littleredhen.com/pages/cal.html", f"http://www.littleredhen.com/pages/cal_{mon}{y % 100:02d}.html"]
+
+
 def parse_tripledoor(text, today):
     from bs4 import BeautifulSoup
     import datetime as _dt
@@ -594,6 +647,8 @@ def parse_tripledoor(text, today):
             continue
         n = int(dn.get_text(strip=True))
         if n == 1:
+            if started:
+                break   # the grid ends with the first days of the next month: that month's own page has them
             started = True
         if not started:
             continue   # trailing days of the previous month
@@ -614,7 +669,8 @@ def parse_tripledoor(text, today):
             seen.add((d, tm, title.lower()))
             img = tip.select_one("img")
             src = ("https:" + img["src"]) if img and img.get("src", "").startswith("//") else (img["src"] if img else "")
-            out.append(_row("The Triple Door", d.isoformat(), tm, title, "https://thetripledoor.net" + a["href"].split("?")[0], src))
+            room = "The Rabbit Box" if _re.search(r"(?i)\bat the rabbit box\s*$", title) else "The Triple Door"
+            out.append(_row(room, d.isoformat(), tm, title, "https://thetripledoor.net" + a["href"].split("?")[0], src))
         if n >= 28 and started and td.find_next("td") is None:
             break
     return out
@@ -677,26 +733,118 @@ def parse_royalroom(text, today):
                         a["href"] if a else "https://theroyalroomseattle.com/calendar/", (b.get("data-back") if b else "") or ""))
     return out
 
+
+
+def _lines(text, sel=None):
+    """A hand-typed page as its lines: <br> and block ends break, inline tags don't."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(text or "", "html.parser")
+    for x in soup(["script", "style"]):
+        x.extract()
+    soup = (soup.select_one(sel) if sel else None) or soup
+    for x in soup.find_all(string=True):
+        x.replace_with(_re.sub(r"\s+", " ", str(x)))
+    for x in soup.find_all(["br", "p", "div", "tr", "td", "li", "h1", "h2", "h3", "h4", "h5", "h6"]):
+        x.insert_after("\n")
+        if x.name != "br":
+            x.insert_before("\n")
+    return [y for y in (_re.sub(r"\s+", " ", x).strip() for x in soup.get_text("").split("\n")) if y]
+
+
+def _near_year(month, day, today):
+    """A date typed without its year: the one from two months back to ten ahead."""
+    import datetime as _dt
+    for y in (today.year, today.year + 1, today.year - 1):
+        try:
+            d = _dt.date(y, month, day)
+        except ValueError:
+            continue
+        if -62 <= (d - today).days <= 303:
+            return d
+    return None
+
+
+# Darrell's Tavern (Shoreline): a typed list. "SAT 01.02 / 8PM SHOW / $10", then one act a line, headliner first.
+_DARRELL = _re.compile(r"(?i)^(?:sun|mon|tue|wed|thu|fri|sat)\w*\s+(\d{1,2})\.(\d{1,2})\b(.*)$")
+_DARRELL_STOP = _re.compile(r"(?i)^(?:for booking|closed\b|share this|open \d|every )")
+
+
+def parse_darrells(text, today):
+    url, nights, cur = "https://darrellstavern.com/live-music-calendar/", [], None
+    for x in _lines(text):
+        m = _DARRELL.match(x)
+        if m:
+            d = _near_year(int(m.group(1)), int(m.group(2)), today)
+            cur = {"d": d, "head": m.group(3), "acts": []} if d and d >= today else None
+            if cur:
+                nights.append(cur)
+        elif _DARRELL_STOP.match(x):
+            cur = None
+        elif cur is not None and not x.startswith("-"):
+            cur["acts"].append(x)
+    out = []
+    for n in nights:
+        acts = [a for a in n["acts"] if not _re.match(r"(?i)burlesque performances|singing!", a)]
+        if not acts:
+            continue
+        t = _re.search(r"(?i)\b(\d{1,2}(?::\d\d)?)\s*([ap]m)\b", n["head"])
+        p = _re.search(r"\$\d+", n["head"])
+        price = p.group(0) if p else "Free" if _re.search(r"(?i)\bfree\b", n["head"]) else ""
+        out.append(_row("Darrell's Tavern", n["d"].isoformat(), _clock(t.group(1) + t.group(2)) if t else "",
+                        acts[0] + (" w/ " + ", ".join(acts[1:]) if len(acts) > 1 else ""), url, price=price))
+    return out
+
+
+# Egan's Ballard Jam House: a typed schedule, "Fri Jan 8" then "7pm - Jeff Busch Trio, with Tony Foster (piano) ...".
+# The page says its 9 PM and 9:30 PM sets are 21 and over.
+def parse_egans(text, today):
+    import datetime as _dt
+    url, sets = "https://www.ballardjamhouse.com/schedule.html", []
+    flat = " ".join(_lines(text))
+    days = _re.split(r"\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\w*\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})\b(?=\s+\d{1,2}(?::\d\d)?\s*pm\s*-)", flat)
+    for mon, day, body in zip(days[1::3], days[2::3], days[3::3]):
+        d = _near_year(_dt.datetime.strptime(mon, "%b").month, int(day), today)
+        if not d or d < today:
+            continue
+        bits = _re.split(r"(?:^|\s)(\d{1,2}(?::\d\d)?\s*pm)\s*-\s+", body)
+        sets += [(d, _clock(h), b) for h, b in zip(bits[1::2], bits[2::2])]
+    out = []
+    for d, tm, body in sets:
+        cover = _re.search(r"\((\$\d+|No) cover\)", body)
+        title = _re.split(r"\s*(?:\[|\(| - |,? (?:featuring|with|hosted by|backed by) )", body)[0].strip(" ,.-").replace('"', "")
+        if not title:
+            continue
+        price = "" if not cover else "Free" if cover.group(1) == "No" else cover.group(1)
+        out.append(_row("Egan's Ballard Jam House", d.isoformat(), tm, title, url,
+                        age="21+" if tm.startswith("9:") else "", price=price))
+    return out
+
+
 SOURCES = [
     {"name": "The Crocodile (calendar)", "parser": parse_crocodile, "urls": ["https://calendar.thecrocodile.com/"]},
     {"name": "Kremwerk (Squarespace events)", "parser": lambda t, d: _sv()._sqs_json_rows(t, d, "Kremwerk", "https://www.kremwerk.com"),
      "urls": ["https://www.kremwerk.com/upcoming?format=json"]},
     {"name": "Little Red Hen (calendar)", "parser": parse_littleredhen,
-     "urls": ["http://www.littleredhen.com/pages/cal.html", "http://www.littleredhen.com/pages/cal_next.html"]},
+     "urls": littleredhen_urls, "optional_urls": lambda today: littleredhen_urls(today)[1:]},
     {"name": "Town Hall Seattle (Tribe REST)", "parser": parse_townhall,
      "urls": ["https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=100"]},
     {"name": "Nectar Lounge + Hidden Hall (calendar JSON-LD)", "parser": parse_nectar,
      "urls": ["https://www.nectarlounge.com/events/calendar/"]},
     {"name": "El Corazon + The Funhouse (calendar)", "parser": parse_elcorazon,
      "urls": ["https://www.elcorazonseattle.com/calendar"]},
-    {"name": "Neumos (events)", "parser": parse_neumos,
-     "urls": ["https://www.neumos.com/events"]},
+    {"name": "Neumos (events)", "parser": parse_neumos, "tls": True,   # 406 to plain requests
+     "urls": [_axs_list("www.neumos.com")], "fallback_urls": ["https://www.neumos.com/events/events_ajax/0?per_page=200", "https://www.neumos.com/events"]},
+    {"name": "Barboza (events)", "parser": parse_barboza, "tls": True,
+     "urls": [_axs_list("www.thebarboza.com")], "fallback_urls": ["https://www.thebarboza.com/events/events_ajax/0?per_page=200", "https://www.thebarboza.com/events"]},
     # Round 3 (Dec 17 2026)
-    {"name": "Central Saloon (JSON-LD)", "parser": parse_centralsaloon, "tls": True, "urls": ["https://www.centralsaloon.com/"]},   # plain requests get dropped from the runner
+    {"name": "Central Saloon (JSON-LD)", "parser": parse_centralsaloon, "tls": True, "urls": ["https://centralsaloon.com/music-events/"],
+     "fallback_urls": ["https://www.centralsaloon.com/"]},   # plain requests get dropped from the runner
     {"name": "The Royal Room (calendar)", "parser": parse_royalroom, "urls": ["https://theroyalroomseattle.com/calendar/"]},
     {"name": "Substation (event feed)", "parser": parse_substation, "urls": ["https://www.substationseattle.com/"]},
     {"name": "Dimitriou's Jazz Alley (calendar)", "parser": parse_jazzalley, "urls": ["https://www.jazzalley.com/www-home/calendar.jsp"]},
-    {"name": "The Triple Door (mainstage calendar)", "parser": parse_tripledoor, "urls": ["https://thetripledoor.net/mainstage-calendar"]},
+    {"name": "The Triple Door (mainstage calendar)", "parser": parse_tripledoor, "urls": tripledoor_urls},
+    {"name": "Darrell's Tavern (typed list)", "parser": parse_darrells, "urls": ["https://darrellstavern.com/live-music-calendar/"]},
+    {"name": "Egan's Ballard Jam House (typed schedule)", "parser": parse_egans, "urls": ["https://www.ballardjamhouse.com/schedule.html"]},
     {"name": "Skylark Cafe (calendar)", "parser": parse_skylark, "urls": ["https://www.skylarkcafe.com/calendar"]},
 ]
 

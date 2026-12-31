@@ -124,7 +124,16 @@ function stripVenue(s, venue){
 }
 function stripTails(s){
   var prev;
-  do { prev = s; for (var i = 0; i < TAILS.length; i++) s = s.replace(TAILS[i], ''); s = cleanup(s); } while (s !== prev);
+  do {
+    prev = s;
+    for (var i = 0; i < TAILS.length; i++) {
+      var cut = s.replace(TAILS[i], '');
+      // "Mama Sam & the Jam", "Buffalo Traffic Jam": the Jam is the band, not a jam night (Dec 30 2026, Nick).
+      if (cut !== s && /^\s*jam\b/i.test(s.slice(cut.length)) && /(?:(?:&|\band)\s+the|\btraffic)\s*$/i.test(cut)) continue;
+      s = cut;
+    }
+    s = cleanup(s);
+  } while (s !== prev);
   return s;
 }
 function none(reason){ return {artist:null,isArtist:false,confidence:null,mediaType:null,reason:reason}; }
@@ -205,7 +214,7 @@ function sampleFor(title, venue){
 // title's own words. Unlike deriveArtist it does NOT split on "&" or a bare
 // "and" ("Heather Christie & The Starlettes", "Rob & Victor" are one act);
 // it splits on + , w/ with feat. | // and a spaced " / ".
-var ACT_SPLIT = /\s+(?:with|feat[.:]?|featuring:?|ft[.:]?|plus|b2b|followed by|accompanied by|backed by|and\s+(?:special\s+)?guests?)\s+|\s+w\/\s*|\s*(?:\/\/|\+|,|;|•|·|\||\s\*\s)\s*|\s+\/\s+/i;
+var ACT_SPLIT = /\s+(?:with|feat[.:]?|featuring:?|ft[.:]?|plus|b2b|followed by|accompanied by|backed by|and\s+(?:special\s+)?guests?)\s+|\s+w\/\s*|\s*,\s+and\s+(?!(?:the|his|her|their|more|friends?|others|many|special|guests?)\b)|\s*(?:\/\/|\+|,|;|•|·|\||\s\*\s)\s*|\s+\/\s+/i;   // ", and Male Biter": the last act of a list
 // Words that make a name an event, a series or a production, not a band
 // (Dec 11 2026, Nick: "we only want bands"). Whole words, case-insensitive.
 // Dec 14 2026 (eval_kinds.py, both cities): student showcases, film and game
@@ -321,7 +330,9 @@ function ampSplit(p, support){
 var VERIFIED_ACTS = [
   'Vlad Holiday', 'Tuesday String Band', 'Earth to Eve', 'Night Talks', 'Variety Jones', 'Musical Malpractice', 'Pierre & the Night Cats',
   'Bonzai and the Blues in the Night', 'Angus & Julia Stone', 'The Violet Crown Affair', 'DJ Hot Moon Vinyl', 'Cool Style Golf', 'The Brew',
-  'Trabants', 'Six Sundays'
+  'Trabants', 'Six Sundays', "Mr. Vale's Math Class", 'Mr. Vale\u2019s Math Class', 'Carrie Clark and the Lonesome Lovers',
+  'The Saloon Ensemble', 'Kris Deelane and The Hurt',
+  'Eric Blu & The Soul Revue', "Come On, Let's Go!", 'Come On, Let\u2019s Go!'
 ];
 var VERIFIED_RE = new RegExp('(^|[^\\w])(' + VERIFIED_ACTS.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=$|[^\\w])', 'ig');
 // The parts of a title that say something about the night, not who plays.
@@ -330,8 +341,13 @@ function plainBill(t, venue){
   var at = /^(.+?)\s+@\s+(.+)$/.exec(t);
   if (at && venue && actKey(venue).indexOf(actKey(at[2])) === 0 && actKey(at[2])) t = at[1];
   return t
+    .replace(/^["\u201c][^"\u201c\u201d]{3,60}["\u201d]\s+w\/\s+(?=.*(?:\sw\/|,))/i, '')                                    // "\"St Paddy's Day Assault\" w/ Red Panda Death March w/ Archvile, Maneater"
+    .replace(/^[^:\/]{3,40}\s(?:metal|punk|hardcore|goth|ska)\s+show:\s+(?=[^:]*\s\/\s)/i, '')                              // "420 Stoner Metal Show: FarReaches / Hexecutioner"
+    .replace(/^\d{2,4}\s+\/\s+(?=\S.*\s\/\s)/, '')                                                                        // "1967 / Bowlers and Spoons / Gipfel": a name with no letters blanked the whole bill
+    .replace(/\s+a\s+celebration\s+of\s.*$/i, '')                                                                 // "... Celebrates Robert Burns A celebration of Scottish music, dance, and poetry!"
+    .replace(/([a-z]{4})\.\s*$/, '$1')                                                                             // "..., and Emma's Revolution."
     .replace(/\s+[-\u2013]\s+karaoke\s+bar\s+world\s+tour$/i, '')                                                   // Angus & Julia Stone's tour name
-    .replace(/\s*[-\u2013(]?\s*\bnight\s+(?:one|two|three|four|[1-9])\b\)?\s*$/i, '')                             // "SAXSQUATCH NIGHT ONE"
+    .replace(/\s*[-\u2013(]?\s*\b(?:night|day)\s+(?:one|two|three|four|[1-9])\b\)?\s*$/i, '')                       // "SAXSQUATCH NIGHT ONE", "WINTERFEST 2027 – DAY 1"
     .replace(/^(?:[\w'\u2019-]+\s+)?(?:organ|piano|well-being|crozier)\s+(?:recital|concert)s?:\s*/i, '')            // "Organ Recital: Susan Powell"
     .replace(/^(?:well-being|crozier)\s+concert:\s*/i, '')
     .replace(/^(?:[\w\s'\u2019]{0,24}\s)?jam\s+hosted\s+by:?\s+/i, '')                                              // "Jazz Jam hosted by: Kris Kimura"
@@ -345,7 +361,12 @@ function plainBill(t, venue){
 function billActs(rawTitle, venue){
   var held = [], t = plainBill(rawTitle, venue).replace(VERIFIED_RE, function(all, pre, name){ held.push(name); return pre + 'Qzverified' + 'abcdefghij'.charAt(held.length - 1) + ' Act'; });
   if (held.length > 10) return billFrom(rawTitle, venue);
-  var acts = billFrom(t, venue).map(function(n){
+  var bill = billFrom(t, venue), one = /Qzverified[a-j] Act/ig;
+  // A verified name is an act even when the rest of the title is the night's name ("Carrie Clark and the Lonesome Lovers
+  // Aquarian Celebration"), and two run together are two acts ("New Year's Eve Bash The Saloon Ensemble Kris Deelane and The Hurt").
+  if (held.length && !bill.length) bill = t.match(one);
+  bill = bill.reduce(function(out, n){ var v = n.match(one) || []; return out.concat(v.length > 1 ? v : [n]); }, []);
+  var acts = bill.map(function(n){
     return n.replace(/Qzverified([a-j]) Act/ig, function(_, c){ return held['abcdefghij'.indexOf(c.toLowerCase())]; });
   });
   return held.length ? applyEdits(acts) : acts;
@@ -476,13 +497,17 @@ function billFrom(rawTitle, venue){
 // actKey(name) -> the identity of an act: case, accents, a leading "The" and
 // a backing-band tail ("& The Starlettes", "and his Orchestra", "& Friends")
 // don't make a different act. slug = actKey with hyphens.
+// Keys from names the resolver once cut short. Old band addresses and follows
+// saved under them still reach the band (Dec 30 2026).
+var OLD_KEYS = {'mama sam the': 'mama sam', 'buffalo traffic': 'buffalo traffic jam'};
 function actKey(name){
   var s = (name||'').toString();
   try { s = s.normalize('NFKD').replace(/[̀-ͯ]/g, ''); } catch (_) {}
   s = s.toLowerCase().replace(/[‘’']/g, '');
   s = s.replace(/\s+(?:&|and)\s+(?:the|her|his|their)\s+.*$/, '').replace(/\s+(?:&|and)\s+friends$/, '');
   s = s.replace(/^the\s+/, '');
-  return s.replace(/[^0-9a-z]+/g, ' ').trim();
+  s = s.replace(/[^0-9a-z]+/g, ' ').trim();
+  return OLD_KEYS.hasOwnProperty(s) ? OLD_KEYS[s] : s;
 }
 function actSlug(name){ return actKey(name).replace(/\s+/g, '-'); }
 
@@ -521,6 +546,9 @@ function learnedTrim(n){
   }
   return n;
 }
+// One band billed several ways ("Mama Sam & Friends", "Mama Sam & The Jam"):
+// the name it goes by (Dec 30 2026, Nick). A moderator edit still wins.
+var FULL_NAMES = {'mama sam': 'Mama Sam & the Jam'};
 function applyEdits(names){
   var out = [], seen = {};
   for (var i = 0; i < (names || []).length; i++) {
@@ -533,6 +561,7 @@ function applyEdits(names){
       n = e.name; k = actKey(n);
     }
     if (gone) continue;
+    if (!EDITS[k] && FULL_NAMES.hasOwnProperty(k)) n = FULL_NAMES[k];
     // A name with " + " splits one billed name into separate bands
     // (Dec 11 2026: "Willy Vlautin & Wonderly" -> "Willy Vlautin + Wonderly").
     var each = /\s\+\s/.test(n) ? n.split(/\s+\+\s+/) : [n];

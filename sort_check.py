@@ -33,10 +33,11 @@ import json
 import os
 import re
 
+import cities
 import eval_kinds as ek
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FEEDS = {"portland": "shows.json", "seattle": "seattle/shows.json", "austin": "austin/shows.json"}
+FEEDS = cities.feeds(HERE)   # every city with a feed; a new one joins by itself
 REVIEWED = os.path.join(HERE, "sorting", "reviewed.json")
 PINS = os.path.join(HERE, "sorting", "pins.json")
 
@@ -63,7 +64,9 @@ def norm(t):
 
 
 def key(venue, title):
-    return venue + "|" + re.sub(r"\s+", " ", title or "").strip()
+    """Curly and straight quotes are one title: a room's site switches between them (Dec 30 2026, the Goodfoot)."""
+    t = (title or "").translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"'})
+    return venue + "|" + re.sub(r"\s+", " ", t).strip()
 
 
 def load(path, default):
@@ -175,7 +178,7 @@ def main():
     ap.add_argument("--accept")
     ap.add_argument("--verify", action="store_true")
     a = ap.parse_args()
-    reviewed = load(REVIEWED, {})
+    reviewed = {c: d if c == "rooms" else {key(*k.split("|", 1)): v for k, v in d.items()} for c, d in load(REVIEWED, {}).items()}
     if a.accept:
         n = 0
         for v in load(a.accept, []):

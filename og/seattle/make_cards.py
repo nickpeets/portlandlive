@@ -48,7 +48,7 @@ def card(W, H, path, big, sub, rooms_rows, foot_line):
     im.save(path, quality=90)
 
 card(1080, 1350, os.path.join(HERE, "announce-ig.jpg"), 190, "Every show, every night",
-     [ROOMS[0:3], ROOMS[3:6], ROOMS[6:8], ROOMS[8:10], ["and 50+ more rooms"]], "RAINORSHOWS.COM/SEATTLE  \u00b7  LINK IN BIO")
+     [ROOMS[0:3], ROOMS[3:6], ROOMS[6:8], ROOMS[8:10], ["and 40+ more rooms"]], "RAINORSHOWS.COM/SEATTLE  \u00b7  LINK IN BIO")
 # link preview: wide, fewer rows
 im = card(1200, 630, os.path.join(HERE, "og-seattle.jpg"), 120, "Every show, every night",
      [["The Crocodile", "Neumos", "Tractor", "Chop Suey", "Jazz Alley"]], "")

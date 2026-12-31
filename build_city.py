@@ -24,12 +24,14 @@ Unlike Portland, every Ticketmaster event in the radius becomes a row: the
 city has no scraped calendars yet, so there is no "covered venues" list to
 hold it to. The rooms are named in the venue directory as they appear.
 """
+import contextlib
 import datetime
 import importlib
 import json
 import os
 import re
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -139,9 +141,81 @@ def aeg_rows(text, today, ids):
     return out
 
 
-def run_sources(city, today):
+@contextlib.contextmanager
+def city_tables(city):
+    """The health code is Portland's (scrape_venues.py). For this block its tables are the city's own: the rooms
+    checked and found fine (SHORT_HORIZON_OK, STALE_OK, SEASONAL_VENUES in the city file) and the folder that keeps
+    the pages of rooms that need a look, <city>/health/."""
+    sv = bs._sv()
+    mine = {"SHORT_HORIZON_OK": getattr(city, "SHORT_HORIZON_OK", {}), "STALE_OK": getattr(city, "STALE_OK", {}),
+            "SEASONAL_VENUES": getattr(city, "SEASONAL_VENUES", set()), "LAST_NEW_SEED": {}, "SNAPSHOT_NOTES": {},
+            "FETCH_NOTES": {}, "VENUE_PAGES": {}, "_CAPTURES": {}, "CANCELED_KEYS": set(),
+            "CAPTURE_DIR": os.path.join(HERE, city.KEY, "health")}
+    saved = {k: getattr(sv, k) for k in mine}
+    for k, v in mine.items():
+        setattr(sv, k, v)
+    try:
+        yield sv
+    finally:
+        for k, v in saved.items():
+            setattr(sv, k, v)
+
+
+def _rooms_of(source):
+    """'El Corazon + The Funhouse (calendar)' -> the rooms it reads."""
+    return [x.strip() for x in re.sub(r"\s*\([^()]*\)$", "", source).split(" + ")]
+
+
+def probe_pages(city, now=None):
+    """{url: page} the probe step saved less than 90 minutes ago: a hand-started run reads them instead of asking
+    the same site twice in a minute (Jazz Alley hung up on the second request every time)."""
+    folder = os.path.join(HERE, city.KEY)
+    now = now or datetime.datetime.now().astimezone()
+    out = {}
+    try:
+        rep = json.load(open(os.path.join(folder, "probe.json")))
+        if abs((now - datetime.datetime.fromisoformat(rep["at"])).total_seconds()) > 5400:
+            return out
+        for name, c in (rep.get("captures") or {}).items():
+            if 0 < (c.get("bytes") or 0) < 600000:
+                out[c["url"]] = open(os.path.join(folder, "captures", name + ".html"), encoding="utf-8").read()
+    except Exception as e:
+        print(f"  note: probe pages not used ({type(e).__name__}: {e})")
+    return out
+
+
+RETRY_WAIT = 20
+
+
+def _read(src, url, saved):
+    """One page. A dropped connection, a timeout or a flapping refusal gets one more ordinary try after a pause;
+    a 404 or a challenge page does not."""
+    if url in saved:
+        return saved[url]
+    if src.get("browser"):   # drawn by its own script: the browser has its own waits
+        return _rendered(url, src["browser"] == "frames")
+    sv = bs._sv()
+    get = sv.fetch_tls if src.get("tls") else sv.fetch
+    try:
+        return get(url)
+    except Exception as e:
+        code = getattr(getattr(e, "response", None), "status_code", None) or getattr(e, "status", None)
+        if isinstance(e, sv.ChallengeError) or code in (401, 403, 404, 410):
+            raise
+        time.sleep(RETRY_WAIT)
+        if code == 406:   # refused for how the request looks (Neumos, Dec 31 2026): knock the other way
+            get = sv.fetch if src.get("tls") else sv.fetch_tls
+        page = get(url)
+        print(f"  note: {src['name']}: second try worked ({type(e).__name__} on the first)")
+        return page
+
+
+def run_sources(city, today, zero=None, flagged=None):
+    """Every reader's rows. zero: filled with (room, why) for a source that gave nothing. flagged: {room: why} whose
+    page is kept in <city>/health/ even when it read fine. Run inside city_tables() for either."""
     sv = bs._sv()
     rows = []
+    saved = probe_pages(city)
     srcs = list(city.SOURCES)
     ids = dict(getattr(city, "AEG_IDS", {}) or {})
     try:
@@ -152,14 +226,38 @@ def run_sources(city, today):
         srcs.append({"name": f"AEG feed {vid}", "aeg": vid,
                      "urls": [f"https://aegwebprod.blob.core.windows.net/json/events/{vid}/events.json"]})
     for src in srcs:
-        got = []
-        for url in src["urls"]:
+        got, page, err = [], None, ""
+        may_be_missing = src.get("optional_urls") or ()
+        urls = src["urls"](today) if callable(src["urls"]) else src["urls"]
+        optional = may_be_missing(today) if callable(may_be_missing) else may_be_missing
+        backup = list(src.get("fallback_urls") or ())   # the old door: opened only when the main one gave nothing
+        for url in list(urls) + backup:
+            if url in backup and got:
+                break
+            if url in backup:
+                print(f"  note: {src['name']}: nothing at its main address, trying {url}")
             try:
-                page = _rendered(url, src["browser"] == "frames") if src.get("browser") else sv.fetch_tls(url) if src.get("tls") else sv.fetch(url)
+                page = _read(src, url, saved)
                 got += aeg_rows(page, today, ids) if src.get("aeg") else (src["parser"](page, today) or [])
             except Exception as e:
-                print(f"  WARN: {src['name']}: {type(e).__name__}: {str(e)[:160]} ({url})")
+                if url in optional and "404" in str(e):
+                    print(f"  note: {src['name']}: {url.rsplit('/', 1)[-1]} not posted yet (404, expected)")
+                    continue
+                err = f"{type(e).__name__}: {str(e)[:160]}"
+                body = getattr(e, "body", "") or getattr(getattr(e, "response", None), "text", "")
+                page = page or body
+                for v in [src["name"]] + _rooms_of(src["name"]):
+                    sv.FETCH_NOTES[v] = err
+                print(f"  WARN: {src['name']}: {err} ({url})")
         print(f"  {src['name']}: {len(got)} shows")
+        if zero is not None:
+            if not got and not src.get("may_be_empty"):
+                sv._save_capture(src["name"], page, err)
+                zero += [(v, err or "fetched OK but the reader found no events") for v in _rooms_of(src["name"])]
+            elif err:   # some pages read, some not: say so, or a missing month looks like a quiet one
+                zero += [(v, "part: " + err) for v in _rooms_of(src["name"])]
+            if got and flagged:
+                sv.save_coverage_captures(flagged, got, page, src["name"])
         rows += got
     for r in rows:   # the city's own neighborhood / address for each room
         v = city.VENUES.get(r.get("venue") or "")
@@ -170,7 +268,7 @@ def run_sources(city, today):
     return rows
 
 
-def hold_missing(rows, today, state):
+def hold_missing(rows, today, state, report=None):
     """Portland's safety net (scrape_venues.safety_net) for a city: a room whose site blocks or times out
     keeps its last good nights for RETAIN_DAYS. Works on the readers' own rows, before Ticketmaster is
     merged, so TM still fills blanks and dedupes. Returns (rows, new state for <city>/last_good.json)."""
@@ -184,12 +282,58 @@ def hold_missing(rows, today, state):
         print(f"  KEPT: {v} -- scraped {now} (usually ~{avg}); added back {extra} ({age} day(s) ago)")
     for v, age in sorted(net["expired"].items()):
         print(f"  EXPIRED: {v} -- no good scrape in {age} days, its shows dropped; fix the reader")
+    if report is not None:
+        report.update(net)
     hist = {v: list(x) for v, x in hist.items()}
     for v, n in Counter(r.get("venue") or "" for r in rows).items():
         if v and v not in net["partial"]:   # a held night is not learned as normal
             hist[v] = (hist.get(v, []) + [n])[-10:]
     out = [dict(r) for r in rows] + [dict(r) for r in keep]
     return out, {"last_good": last_good, "hist": hist, "rows": [dict(r) for r in out]}
+
+
+def feed_health(city, rows, net, state, old, zero, today, prev_shows=()):
+    """The city's shows.json "health": Portland's report (scrape_venues.net_health), so the moderator menu, the
+    daily repair task and the coverage checks work the same in every city (Dec 31 2026, Nick: "feed health is the #1
+    priority in keeping this thing afloat"). rows: today's own reads, before anything was held. Run inside
+    city_tables(). Adds last_new to state."""
+    sv = bs._sv()
+    seen = dict(old.get("last_new") or {})
+    if not seen:   # first run: the newest listing date each room already carries in the feed
+        for s in prev_shows:
+            v, d = s.get("venue") or "", s.get("firstSeen") or ""
+            if v and d > seen.get(v, ""):
+                seen[v] = d
+    state["last_new"] = sv.update_last_new(seen, old.get("rows") or [], rows, today)
+    held = set(net.get("zero") or {}) | set(net.get("expired") or {})
+    read = [z for z in zero if z[1].startswith("fetched OK")]
+    h = sv.net_health(net, state["last_good"], rows, today, read, sv.FETCH_NOTES, state["last_new"], old.get("hist"))
+    h["items"] += [{"venue": v, "kind": "note", "text": f"some of its pages could not be read today ({why[6:]})" if why.startswith("part: ")
+                    else f"its page could not be read today ({why})"} for v, why in zero if v not in held and (v, why) not in read]
+    return h
+
+
+def archive_past(out_dir, feeds, today, city=None):
+    """<city>/archive.json: past shows, Portland's add-only archive (Dec 31 2026). feeds: rows lists, newest first;
+    a show goes in on its own day, from the feed just built and the one before it. Returns the archived rows."""
+    ex = getattr(city, "EXCLUDE_VENUE", None)
+    seen, past = set(), []
+    for rows in feeds:
+        for s in rows:
+            slug = bs.make_slug(s)
+            if not slug or slug in seen or not s.get("date") or s["date"] > today.isoformat():
+                continue
+            if ex is not None and ex.search(s.get("venue") or ""):
+                continue
+            seen.add(slug)
+            past.append(s)
+    path = os.path.join(out_dir, "archive.json")
+    saved, bs.ARCHIVE = bs.ARCHIVE, path
+    try:
+        bs.archive_past_shows(past, datetime.datetime.now().astimezone().isoformat(timespec="seconds"))
+    finally:
+        bs.ARCHIVE = saved
+    return json.load(open(path)).get("shows") or []
 
 
 def first_seen(shows, prev_path, today):
@@ -231,6 +375,7 @@ def finish(shows, today, city=None):
         print(f"  Ticketmaster: {n} resale-only links replaced with the venue's own page")
     bs.apply_ticketers(shows)
     shows = [s for s in shows if (s.get("date") or "") >= today.isoformat()]
+    bs.apply_title_renames(shows)
     deduped, _coll = bs.dedupe_shows(shows)
     bs.fix_dawn_times(deduped)
     try:
@@ -249,9 +394,10 @@ def public(rows):
             for s in rows]
 
 
-def write_pages(city, shows, venues, out_dir):
+def write_pages(city, shows, venues, out_dir, past=()):
     """The city's clean show/venue pages (<base>/show/<slug>/, <base>/venue/<slug>/, tonight/week/weekend hubs),
-    with Portland's builder: real link previews for shared shows and a way back into the app."""
+    with Portland's builder: real link previews for shared shows and a way back into the app.
+    past: archived rows; the last year of them keep their pages, like Portland's."""
     import shutil
     import seo_pages
     base = getattr(city, "BASE", "/" + city.KEY)
@@ -261,7 +407,8 @@ def write_pages(city, shows, venues, out_dir):
     pages = seo_pages.Pages(sdir, vdir, bs.make_slug, bs._venue_slug, bs.clean_title, base=base, city=city.LABEL,
                             region=getattr(city, "REGION", ""), noindex=not getattr(city, "LISTED", True))
     seen, n = set(), 0
-    for s in shows:
+    floor = (_today() - datetime.timedelta(days=365)).isoformat()
+    for s in list(shows) + [p for p in past if (p.get("date") or "") >= floor]:
         slug = bs.make_slug(s)
         if not slug or slug in seen:
             continue
@@ -284,6 +431,32 @@ def write_pages(city, shows, venues, out_dir):
     pages.venue_index(venues, counts)
     t, w, we = pages.hubs(shows)
     print(f"  Pages: {n} show pages, {nv} venue pages; hubs tonight {t}, week {w}, weekend {we} ({base})")
+    write_sitemap(out_dir, base, getattr(city, "LISTED", True), skip={bs.make_slug(p) for p in past} - {bs.make_slug(s) for s in shows})
+
+
+def write_sitemap(out_dir, base, listed, skip=()):
+    """<city>/sitemap.xml for search engines (named in robots.txt): the city's front page and every page just
+    written, less skip (past shows keep a page for shared links only). An unlisted city gets none, and an old one is
+    removed."""
+    path = os.path.join(out_dir, "sitemap.xml")
+    if not listed:
+        if os.path.exists(path):
+            os.remove(path)
+        return 0
+    urls = [f"{base}/"]
+    for kind in ("show", "venue"):
+        root = os.path.join(out_dir, kind)
+        if os.path.exists(os.path.join(root, "index.html")):
+            urls.append(f"{base}/{kind}/")
+        for slug in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+            if not (kind == "show" and slug in skip) and os.path.exists(os.path.join(root, slug, "index.html")):
+                urls.append(f"{base}/{kind}/{slug}/")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        f.writelines(f"  <url><loc>https://rainorshows.com{u}</loc></url>\n" for u in urls)
+        f.write("</urlset>\n")
+    print(f"  Sitemap: {len(urls)} urls")
+    return len(urls)
 
 
 def _places(city):
@@ -322,7 +495,20 @@ def build(key):
         state = json.load(open(state_path))
     except Exception:
         state = {}
-    rows, state = hold_missing(run_sources(city, today), today, state)
+    path = os.path.join(out_dir, "shows.json")
+    try:
+        prev_rows = json.load(open(path)).get("shows") or []
+    except Exception:
+        prev_rows = []
+    with city_tables(city) as sv:
+        sv._reset_captures()
+        old, zero, net = state, [], {}
+        look = sv.coverage_flagged(old.get("health"))
+        for v in sv.audit_venues(old.get("last_good") or {}, today):   # Monday's five rooms to compare by hand
+            look.setdefault(v, "audit")
+        read = run_sources(city, today, zero, look)
+        rows, state = hold_missing(read, today, old, net)
+        health = feed_health(city, read, net, state, old, zero, today, prev_rows)
     pulls = [(f"{city.KEY}|music", {"latlong": city.CENTER, "radius": city.RADIUS}),
              (f"{city.KEY}|comedy", {"classification": "comedy", "latlong": city.CENTER, "radius": city.RADIUS})]
     events = bs.tm_fetch_guarded(today, pulls, os.path.join(out_dir, "tm_cache.json"), slim=_slim)
@@ -348,11 +534,11 @@ def build(key):
         if n0 != len(shows):
             print(f"  Left out: {n0 - len(shows)} show(s) at excluded rooms")
         info = {k: v for k, v in info.items() if not ex.search(k)}
-    path = os.path.join(out_dir, "shows.json")
-    try:
-        prev_n = len(json.load(open(path)).get("shows") or [])
-    except Exception:
-        prev_n = 0
+    # A show keeps its address and saved-show key when its title changes (Portland's guard; every city Dec 31 2026).
+    kept = bs.pin_renamed_slugs(shows, prev_rows, today.isoformat())
+    if kept:
+        print(f"  Addresses kept: {kept} show(s) whose title changed since the last feed")
+    prev_n = len(prev_rows)
     # Same spirit as Portland's build guard: never replace a good feed with a
     # collapsed one (a dead key, an API outage past the cache's 7 days).
     if prev_n >= 50 and len(shows) < 0.5 * prev_n:
@@ -372,9 +558,18 @@ def build(key):
             _top = sorted(bs.VIVID_UNMATCHED.items(), key=lambda kv: -kv[1])[:30]
             if _top:
                 print("  Vivid venues we don't carry (top): " + "; ".join(f"{k} {v}" for k, v in _top))
+        elif os.environ.get("IMPACT_FTP_USER"):
+            bs.vivid_keep(shows, prev_rows, os.path.join(out_dir, "leads.json"), today)
     except Exception as e:
         print(f"  Vivid skipped ({type(e).__name__}: {e})")
-    link_check(city, shows)
+    health["items"] += bs.TM_HEALTH + [{"venue": "Affiliate links", "kind": "note", "text": w} for w in link_check(city, shows)]
+    state["health"] = health
+    for i in health["items"]:
+        print("  HEALTH: " + ", ".join(f"{k} {v}" for k, v in i.items() if v not in ("", None)))
+    try:
+        bs.save_leads(os.path.join(out_dir, "leads.json"), today)
+    except Exception as e:
+        print(f"  Leads skipped ({type(e).__name__}: {e})")
     from collections import Counter
     by_src = Counter("ticketmaster" if s.get("_tm") else "venue feed" for s in shows)
     pub = public(shows)
@@ -400,13 +595,18 @@ def build(key):
     gen = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     with open(path, "w") as f:
         json.dump({"generated": gen, "city": city.LABEL, "source": "Ticketmaster + venue feeds",
-                   "counts": dict(by_src), "shows": pub}, f, indent=2, ensure_ascii=False)
+                   "counts": dict(by_src), "health": health, "shows": pub}, f, indent=2, ensure_ascii=False)
     with open(state_path, "w") as f:
         json.dump(state, f, indent=1, ensure_ascii=False, default=str)
     with open(os.path.join(out_dir, "venues.json"), "w") as f:
         json.dump({"generated": gen, "city": city.LABEL, "venues": venues}, f, indent=2, ensure_ascii=False)
+    past = []
     try:
-        write_pages(city, pub, venues, out_dir)
+        past = archive_past(out_dir, [pub, prev_rows], today, city)
+    except Exception as e:
+        print(f"  WARN: {city.LABEL} archive not updated ({type(e).__name__}: {e})")
+    try:
+        write_pages(city, pub, venues, out_dir, past)
     except Exception as e:
         print(f"  WARN: {city.LABEL} show/venue pages not written ({type(e).__name__}: {e})")
     print(f"Wrote {len(pub)} {city.LABEL} shows across {len(rooms)} venues ({dict(by_src)}); "
