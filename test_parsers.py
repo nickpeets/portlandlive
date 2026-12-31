@@ -2420,6 +2420,12 @@ def seattle_round4_check():
         {"title": "The Jaws of Brooklyn &amp; Blackie", "startDate": ms("2027-01-08T03:00:00+00:00"), "fullUrl": "/events/jaws", "assetUrl": "https://images.squarespace-cdn.com/a.jpg"},
         {"title": "The Triple Door presents Christie Len\u00e9e", "startDate": ms("2027-01-29T03:00:00+00:00"), "fullUrl": "/events/cl"}]}), D)
     ok6 = [r["title"] for r in rb] == ["The Jaws of Brooklyn & Blackie"]   # Triple Door's own reader has its nights here
+    tm = lambda v, t: {"venue": v, "date": "2027-03-27", "title": t}
+    td = cs.tidy([tm("Neumos", "Dan & Peggy Reeder (w/ Sam Kind)"), tm("Tractor Tavern", "Tractor Presents: Dan and Peggy Reeder AT Neumos"),
+                  tm("Tractor Tavern", "Tractor Presents: Thomas Dollbaum w/ guests AT The Sunset"), tm("Tractor Tavern", "Delicate Steve"),
+                  tm("The Rabbit Box", "Cory Branan at The Rabbit Box"), tm("Tractor Tavern", "Bonnie (2-Show Pass)")])
+    ok6 = ok6 and [(r["venue"], r["title"]) for r in td] == [("Neumos", "Dan & Peggy Reeder (w/ Sam Kind)"), ("Sunset Tavern", "Thomas Dollbaum w/ guests"),
+                                                             ("Tractor Tavern", "Delicate Steve"), ("The Rabbit Box", "Cory Branan")]
     if all((ok1, ok2, ok3, ok4, ok5, ok6)):
         print("  ok   Seattle round 4: Tractor, Sunset, Vera, Add-a-Ball, Clock-Out and Rabbit Box from their own lists")
     else:
