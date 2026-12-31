@@ -492,8 +492,8 @@ class Pages:
             f"<li><a href=\"/venue/{self.venue_slug(v['name'])}/\">{esc(v['name'])}</a>"
             f" <small>{esc(v.get('neighborhood') or '')}{' · ' + str(counts.get(v['name'], 0)) + ' upcoming' if counts.get(v['name']) else ''}</small></li>"
             for v in rows if v.get("name") and self.venue_slug(v["name"]))
-        desc = (f"{len(rows)} §CITY§-area live music venues and comedy rooms, from the Crystal Ballroom to "
-                "neighborhood bars, each with its upcoming show calendar.")
+        desc = (f"{len(rows)} §CITY§-area live music venues and comedy rooms, "
+                f"{'from the Crystal Ballroom to neighborhood bars' if self.city == 'Portland' else 'big halls to neighborhood bars'}, each with its upcoming show calendar.")
         head = self.head("§CITY§ Live Music Venues \u2014 Every Room's Calendar | Rain Or Shows", desc,
                          f"{SITE}/venue/", f"{SITE}/logo_share.png")
         body = (f"{self.topbar('venues')}<main><h1>§CITY§ music venues</h1><p class=\"lede\">{esc(desc)}</p>"
