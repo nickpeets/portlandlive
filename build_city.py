@@ -42,9 +42,37 @@ def _city(key):
     return importlib.import_module("city_" + key)
 
 
+TZ = "America/Los_Angeles"      # the city's own clock; set from its file's TZ (Seattle has none: Pacific)
+
+
+def set_clock(city):
+    """Dates and UTC feeds follow the city's clock. The shared readers and the page builder keep Pacific as
+    their module default (Portland, Seattle); a city elsewhere (Austin, Central) swaps it for this run only."""
+    global TZ
+    from zoneinfo import ZoneInfo
+    import seo_pages
+    TZ = getattr(city, "TZ", "America/Los_Angeles")
+    bs._sv()._ASP_PDT = ZoneInfo(TZ)
+    seo_pages.PT = ZoneInfo(TZ)
+    seo_pages.PT_NAME = TZ
+    import fetch_headless
+    fetch_headless.TIMEZONE = TZ
+
+
+def _rendered(url, frames=False):
+    """A page whose calendar is drawn by its own script (Timely): read it in the runner's browser."""
+    import fetch_headless
+    if isinstance(frames, dict):   # the page's own settings: how long to wait, what to press for more
+        return fetch_headless.fetch_headless(url, **frames)
+    if frames:   # the embedded calendar only: the page around it is large
+        page = fetch_headless.fetch_headless(url, settle_s=12, frames=True)
+        return page[page.find("<!-- frame "):] if "<!-- frame " in page else ""
+    return fetch_headless.fetch_headless(url, settle_s=8, click_next="#timely-next-month-arrow", times=2)
+
+
 def _today():
     from zoneinfo import ZoneInfo
-    return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    return datetime.datetime.now(ZoneInfo(TZ)).date()
 
 
 _KEYS = re.compile(r"\b(?:[sp]k\.eyJ[A-Za-z0-9_\-]{20,}\.[A-Za-z0-9_\-]{10,}|AIza[0-9A-Za-z_\-]{35}|sk_live_[0-9A-Za-z]{16,}|"
@@ -166,6 +194,10 @@ def _read(src, url, saved):
     a 404 or a challenge page does not."""
     if url in saved:
         return saved[url]
+    if src.get("browser"):   # drawn by its own script: the browser has its own waits
+        return _rendered(url, src["browser"] if isinstance(src["browser"], dict) else src["browser"] == "frames")
+    if src.get("file"):   # a site that turns automatic readers away: its list as read in Chrome, kept in the city's folder
+        return open(os.path.join(HERE, src["city"], url), encoding="utf-8").read()
     sv = bs._sv()
     get = sv.fetch_tls if src.get("tls") else sv.fetch
     try:
@@ -199,6 +231,8 @@ def run_sources(city, today, zero=None, flagged=None):
                      "urls": [f"https://aegwebprod.blob.core.windows.net/json/events/{vid}/events.json"]})
     for src in srcs:
         got, page, err = [], None, ""
+        if src.get("file"):
+            src = dict(src, city=city.KEY)
         may_be_missing = src.get("optional_urls") or ()
         urls = src["urls"](today) if callable(src["urls"]) else src["urls"]
         optional = may_be_missing(today) if callable(may_be_missing) else may_be_missing
@@ -210,6 +244,8 @@ def run_sources(city, today, zero=None, flagged=None):
                 print(f"  note: {src['name']}: nothing at its main address, trying {url}")
             try:
                 page = _read(src, url, saved)
+                if src.get("file") and (today - datetime.date.fromisoformat(json.loads(page)["read"])).days >= 4:
+                    err = f"list last read in Chrome on {json.loads(page)['read']}: read it again (mothership_read.js)"
                 got += aeg_rows(page, today, ids) if src.get("aeg") else (src["parser"](page, today) or [])
             except Exception as e:
                 if url in optional and "404" in str(e):
@@ -457,6 +493,7 @@ def link_check(city, shows):
 
 def build(key):
     city = _city(key)
+    set_clock(city)
     out_dir = os.path.join(HERE, city.KEY)
     os.makedirs(out_dir, exist_ok=True)
     today = _today()
@@ -493,6 +530,10 @@ def build(key):
         finally:
             bs._sv().VENUE_INFO = saved
         print(f"  Ticketmaster: {len(events)} events -> {m} matched to venue rows, {a} added")
+    if hasattr(city, "tidy"):   # a new city's own title rules, before slugs exist
+        n0 = len(rows)
+        rows = city.tidy(rows)
+        print(f"  Tidied titles: {n0} rows -> {len(rows)}")
     shows = finish(rows, today, city)
     ex = getattr(city, "EXCLUDE_VENUE", None)
     if ex is not None:
@@ -598,6 +639,7 @@ def probe(key):
     """Radius counts, AEG venue ids and page captures -> <city>/probe.json and
     <city>/captures/. Run by the workflow; never fatal."""
     city = _city(key)
+    set_clock(city)
     out_dir = os.path.join(HERE, city.KEY)
     cap_dir = os.path.join(out_dir, "captures")
     os.makedirs(cap_dir, exist_ok=True)
@@ -622,12 +664,15 @@ def probe(key):
         print(f"  radius {rad} mi: {len(evs)} events at {len(rooms)} rooms; towns {dict(towns.most_common(12))}")
     sv = bs._sv()
     aeg, caps = set(), {}
-    for name, url in city.CAPTURE:
+    for name, url, *opt in city.CAPTURE:
         try:
             try:
-                page = sv.fetch(url)
-                how = "plain"
+                kind = opt[0] if opt else "plain"
+                page = _rendered(url, kind == "frames") if kind in ("browser", "frames") else sv.fetch(url)
+                how = kind
             except Exception:
+                if opt:   # "plain-only": a site that says no to the plain read is left alone
+                    raise
                 page = sv.fetch_tls(url)
                 how = "tls"
             page = page if isinstance(page, str) else str(page)

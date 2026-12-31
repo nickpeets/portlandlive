@@ -131,6 +131,9 @@ def _launch(p):
     )
 
 
+TIMEZONE = "America/Los_Angeles"   # build_city.set_clock swaps it for a city in another time zone
+
+
 def _new_context(browser, ua=_UA):
     # ua=None keeps the browser's own user agent (Nov 10 2026). The fixed
     # _UA says Chrome/128 while the runner installs the newest Chromium, so
@@ -141,7 +144,7 @@ def _new_context(browser, ua=_UA):
         **kw,
         viewport={"width": 1366, "height": 900},
         locale="en-US",
-        timezone_id="America/Los_Angeles",
+        timezone_id=TIMEZONE,
     )
 
 
@@ -195,7 +198,7 @@ def _wait_out_challenge(page, budget_s):
     raise err
 
 
-def fetch_headless(url, wait_s=25, settle_s=2, headed=False, ua=_UA):
+def fetch_headless(url, wait_s=25, settle_s=2, headed=False, ua=_UA, click_next="", times=0, frames=False):
     """Rendered HTML of `url` after the bot challenge clears. headed=True asks
     for a windowed browser (Sep 29 2026: Realm's fallback ran headless)."""
     try:
@@ -214,7 +217,23 @@ def fetch_headless(url, wait_s=25, settle_s=2, headed=False, ua=_UA):
             page.goto(url, wait_until="domcontentloaded", timeout=45_000)
             _wait_out_challenge(page, wait_s)
             time.sleep(settle_s)
-            return page.content()
+            out = [page.content()]
+            # A month calendar shows one month: press its own "next" button `times` times and keep each page.
+            for _ in range(times if click_next else 0):
+                try:
+                    page.click(click_next, timeout=10_000)
+                except Exception as e:
+                    print(f"  note: next-month button failed ({type(e).__name__}); kept {len(out)} month(s)")
+                    break
+                time.sleep(settle_s)
+                out.append(page.content())
+            if frames:   # an embedded calendar (White Horse) lives in its own frame, outside page.content()
+                for f in page.frames[1:]:
+                    try:
+                        out.append(f"<!-- frame {f.url[:300]} -->\n" + f.content())
+                    except Exception:
+                        pass
+            return "\n".join(out)
         finally:
             browser.close()
 

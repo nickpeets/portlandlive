@@ -1435,6 +1435,10 @@ COMEDY_ROOMS = {
     # Seattle
     "Laughs Comedy Club", "Comedy Underground", "Emerald City Comedy Club", "Here-After", "Unexpected Productions",
     "Jet City Improv", "Bremerton Comedy Club",
+    # Austin (Dec 29 2026)
+    "Cap City Comedy Club", "The Creek and the Cave", "Comedy Mothership", "The Velveeta Room", "The Hideout Theatre",
+    "East Austin Comedy Club", "Sunset Strip Comedy Club", "ColdTowne Theater", "Fallout Theater", "Esther's Follies",
+    "ComedySportz Austin", "The Green Room", "Don't Tell Comedy",
     # Portland
     "Helium Comedy Club", "Curious Comedy Theater", "Kickstand Comedy", "The Siren Theater", "Harvey's Comedy Club",
 }
@@ -1666,7 +1670,8 @@ def kind_context(root, city):
     city's feed and Portland's archive (rows carry their contentType), so a
     comic seen at a club in one market is comedy in all of them.
     city: a key of feeds. Missing files are skipped."""
-    feeds = {"portland": "shows.json", "seattle": "seattle/shows.json"}
+    import cities
+    feeds = cities.feeds(root)
     files = ["archive.json"] + [f for c, f in feeds.items() if c != city]
     out = []
     for f in files:

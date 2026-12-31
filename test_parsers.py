@@ -2619,6 +2619,36 @@ def vivid_keep_check():
     print("  ok   vivid keep                    old links stand in for three days; Seattle rooms aren't Portland leads")
 
 
+def new_city_check():
+    """Dec 31 2026: new_city.py sets up a private city from the files, once, and opens it; the ready readers are found."""
+    import contextlib, io, runpy, shutil, tempfile
+    here = os.path.dirname(os.path.abspath(__file__))
+    with tempfile.TemporaryDirectory() as d:
+        for f in ("new_city.py", "cities.py", "index.html", "404.html", "robots.txt", "austin/index.html", "history/day_page.py", ".github/workflows/austin.yml"):
+            os.makedirs(os.path.join(d, os.path.dirname(f)), exist_ok=True); shutil.copy(os.path.join(here, f), os.path.join(d, f))
+        os.makedirs(os.path.join(d, "supabase"))
+        n = runpy.run_path(os.path.join(d, "new_city.py"))
+        rd, put = n["rd"], ("boise", "Boise", "ID", "Idaho", "BOI", "America/Boise", "43.6150,-116.2023", "836,837")
+        with contextlib.redirect_stdout(io.StringIO()):
+            n["start"](*put); one = rd("index.html"); n["start"](*put)
+            twice = rd("index.html") == one
+            private = "noindex" in rd("boise/index.html") and "LISTED = False" in rd("city_boise.py") and "'boi'" not in one
+            n["open_city"]("boise"); n["open_city"]("boise")
+        s, page = rd("index.html"), rd("boise/index.html")
+        ok = (twice and private and one.count("base: '/boise'") == 1 and one.count('data-city="boi"') == 1 and "'boise'" in rd("404.html")
+              and "Austin" not in page and "noindex" not in page and 'rel="canonical" href="https://rainorshows.com/boise/"' in page
+              and "'boi']" in s and s.count('<a href="/boise/">') == 1 and rd("robots.txt").count("/boise/") == 1
+              and "austin" not in rd(".github/workflows/boise.yml") and "LISTED = True" in rd("city_boise.py"))
+        compile(rd("city_boise.py"), "city_boise.py", "exec")
+        g = n["suggest"]("Room", "https://room.com/shows/", '<iframe src="https://calendar.google.com/calendar/embed?src=abc%40group.calendar.google.com&ctz=x">') or ""
+        q = n["suggest"]("Room", "https://room.com/shows", "Static.SQUARESPACE_CONTEXT") or ""
+        h = n["suggest"]("Room", "https://room.com/", '<div class="rhpSingleEvent"><a href="https://room.com/event/a-band/the-room/reno-nevada/">') or ""
+        ok = ok and 'rhp("the-room", "the-room")' in h and "ical/abc%40group.calendar.google.com/public" in g and "shows?format=json" in q and n["suggest"]("R", "https://r.com", "plain") is None
+    if not ok:
+        print("  FAIL new city                      see new_city_check"); print("GATE FAILURE"); sys.exit(1)
+    print("  ok   new city                      one command sets it up private, another opens it; ready readers found")
+
+
 def every_city_check():
     """Dec 31 2026: the city list comes from the files, so a new city joins the sorting check, the canary and the hunt."""
     import tempfile, datetime as _dt
@@ -2815,6 +2845,57 @@ def show_kinds_check():
         print("GATE FAILURE")
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
+
+def austin_comedy_check():
+    """Dec 31 2026 (Nick, on Austin's comedy: "Everything"): the clubs that had no reader, against pages saved that day."""
+    import datetime as _dt
+    import city_austin as ca
+    T = _dt.date(2026, 12, 31)
+    rd = lambda n: open(os.path.join(FIX, "austin-" + n), encoding="utf-8").read()
+    got = {"coldtowne": ca.parse_coldtowne(rd("coldtowne.html"), T), "fallout": ca.parse_fallout(rd("fallout.html"), T),
+           "esthers": ca.parse_esthers(rd("esthers.html"), T), "gnarbar": ca.parse_gnarbar(rd("gnarbar.html"), T),
+           "donttell": ca.parse_donttell(rd("donttell.html"), T), "greenroom": ca.parse_greenroom(rd("greenroom.html"), T),
+           "eastaustin": ca.parse_eastaustin(rd("eastaustin.json"), T), "comedysportz": ca.parse_comedysportz(rd("comedysportz.json"), T)}
+    want = {"coldtowne": 26, "fallout": 8, "esthers": 25, "gnarbar": 28, "donttell": 5, "greenroom": 9, "eastaustin": 12, "comedysportz": 9}
+    short = {k: len(v) for k, v in got.items() if len(v) < want[k]}
+    box = '<div class="squadup-checkout-event-box comedy">SATURDAY, JAN 2, 2027, 8:00 PM <span class="event-name">The Spotlight: Comedy Show - Sunset Strip Comedy Club</span></div>'
+    moth = ca.parse_mothership('{"read": "2026-12-31", "titles": ["Kill Tony in the FAT MAN Room", "Mothership Open Mic And Crew Show"], "rows": ["270111,800P,F,0,1s", "270118,700P,L,1,2"]}', T)
+    seen = [(r["date"], r["time"], r["title"], bool(r.get("soldOut"))) for r in ca.parse_sunset(box, T) + moth]
+    right = [("2027-01-02", "8:00 PM", "The Spotlight: Comedy Show", False), ("2027-01-11", "8:00 PM", "Kill Tony", True),
+             ("2027-01-18", "7:00 PM", "Mothership Open Mic And Crew Show", False)]
+    eb = ca.parse_fallout('{"upcomingEvents": [{"id": "1", "name": "Mutant Night", "start_date": "2027-02-05", "start_time": "20:30:00", "url": "https://www.eventbrite.com/e/1?x=1"}]}', T)
+    if [(r["date"], r["time"], r["title"]) for r in eb] != [("2027-02-05", "8:30 PM", "Mutant Night")] or "Jason Vest" not in [r["title"] for r in got["greenroom"]]:
+        print(f"  FAIL austin comedy                 Eventbrite page {eb}; Green Room {[r['title'] for r in got['greenroom']]}")
+        sys.exit(1)
+    bad = [r for v in got.values() for r in v if not r["title"] or r["contentType"] != "comedy" or r["venue"] not in ca.VENUES]
+    saved = ca.parse_mothership(open(os.path.join(HERE, "austin", "mothership.json"), encoding="utf-8").read(), T)
+    if short or bad or seen != right or not saved or got["comedysportz"][0]["time"] != "7:30 PM":
+        print(f"  FAIL austin comedy                 short {short}; bad {bad[:2]}; {seen}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   austin comedy                 {sum(map(len, got.values()))} shows from 8 rooms, Kill Tony under its own name, open mics in, Mothership's saved list reads")
+
+
+def austin_check():
+    """Austin (Dec 30 2026): its readers against Dec 29 2026 captures, and tidy_title / tidy on titles seen that day."""
+    import datetime as _dt
+    import city_austin as ca
+    T = _dt.date(2026, 12, 29)
+    rd = lambda n: open(os.path.join(FIX, "austin-" + n + ".html")).read()
+    got = {"bangers": ca.parse_bangers(rd("bangers"), T), "abgb": ca._spothopper("The ABGB")(rd("abgb"), T),
+           "continental": ca.parse_continental(rd("continental"), T), "hotelvegas": ca.parse_hotelvegas(rd("hotelvegas"), T),
+           "chessclub": ca.parse_chessclub(rd("chessclub"), T)}
+    low = {"bangers": 30, "abgb": 15, "continental": 4, "hotelvegas": 5, "chessclub": 5}
+    short = {k: len(v) for k, v in got.items() if len(v) < low[k]}
+    bad = [(k, r) for k, v in got.items() for r in v if not r.get("title") or not r.get("date") or r["date"] < "2026-12-29"]
+    two = ca.tidy([dict(venue="Radio/East", date="2027-01-10", time="7:00 PM", title="Some Band with Openers"),
+                   dict(venue="Radio/East", date="2027-01-10", time="8:00 PM", title="Some Band", imageUrl="x"),
+                   dict(venue="Mohawk", date="2027-01-10", time="8:00 PM", title="PENDING")])
+    if short or bad or len(two) != 1 or two[0].get("imageUrl") != "x":
+        print(f"  FAIL austin                        short {short}; bad {bad[:2]}; tidy {two}")
+        sys.exit(1)
+    print("  ok   austin                        " + ", ".join(f"{k} {len(v)}" for k, v in got.items()) + "; twins joined, PENDING dropped")
+
 
 def sorting_pins_check():
     """Dec 29 2026 (Nick: sorting is ongoing "across markets"). Every title a review found sorted wrong is pinned in
@@ -3029,6 +3110,7 @@ if __name__ == "__main__":
     seattle_whole_lists_check()
     seattle_comedy_check()
     every_city_check()
+    new_city_check()
     vivid_retry_check()
     vivid_keep_check()
     further_out_check()
@@ -3037,6 +3119,8 @@ if __name__ == "__main__":
     seattle_rooms2_check()
     seattle_rooms3_check()
     show_kinds_check()
+    austin_check()
+    austin_comedy_check()
     sorting_pins_check()
     dec25_repair_check()
     lyonsden_stale_upcoming_check()

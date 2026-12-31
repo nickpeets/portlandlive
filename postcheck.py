@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 SITE = "https://rainorshows.com"
 HAND = "by hand: "   # couldn't be checked from here, so look at it in a browser before posting
 # Site pages that are empty or change under a post: link to the exact story or show instead.
-MOVING = re.compile(r"^(/seattle)?/history/?$|^(/[a-z-]+)?/?#/history/?$")
+MOVING = re.compile(r"^(/[a-z-]+)?/history/?$|^(/[a-z-]+)?/?#/history/?$")
 
 def today(): return dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
 

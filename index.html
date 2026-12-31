@@ -17,7 +17,7 @@
   // Every city but Portland lives under its own path (Dec 17 2026, Nick: "same every new city"). Add a city
   // here and in CITIES below. Show and venue pages are prebuilt per city (<base>/show/<slug>/), so clean
   // addresses stay clean; band pages and the giveaway still ride the hash.
-  var CITY_PATHS = ['seattle'];
+  var CITY_PATHS = ['seattle','austin'];
   var mc = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), cb = mc && CITY_PATHS.indexOf(mc[1]) >= 0 ? '/' + mc[1] : '';
   if(!cb) return;
   var mine = new RegExp('^' + cb + '(\\/|$|[?#])');
@@ -1461,7 +1461,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
       <button type="button" class="mast-city" id="mastCity" aria-haspopup="true" aria-expanded="false" hidden></button>
       <script>(function(){try{
         if(document.documentElement.classList.contains('ros-app')) return;
-        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17] };   // name, then width and height of the full and short lettering
+        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17], austin: ['Austin', 61, 26, 27, 21] };   // name, then width and height of the full and short lettering
         var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
         if(!c) return;
         var el = document.getElementById('mastCity');
@@ -1487,6 +1487,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
             <div class="city-menu-head">Choose your city</div>
             <button type="button" class="city-opt" role="menuitemradio" data-city="pdx" aria-checked="false"><span class="city-dot city-dot-pdx" aria-hidden="true"></span><span class="city-txt"><b>Portland</b><em>Oregon</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="#3f6555" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="city-opt" role="menuitemradio" data-city="sea" aria-checked="false"><span class="city-dot city-dot-sea" aria-hidden="true"></span><span class="city-txt"><b>Seattle</b><em>Washington</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="#3f6555" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="city-opt" role="menuitemradio" data-city="aus" aria-checked="false"><span class="city-dot city-dot-aus" aria-hidden="true"></span><span class="city-txt"><b>Austin</b><em>Texas</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="#3f6555" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <div class="city-more">More cities coming. <a href="mailto:nick@rainorshows.com?subject=Rain%20Or%20Shows%20in%20my%20city">Want yours next?</a></div>
           </div>
         </div>
@@ -1749,7 +1750,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   <div style="margin-top:8px;opacity:.7">Always confirm dates &amp; times with the venue before heading out.</div>
   <div class="foot-correct">Know a show we&rsquo;re missing? <a href="#/submit">Send it in</a>. Got a correction? <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know</a>.</div>
   <div class="foot-links foot-pdx">Portland shows: <a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">All venues</a></div>
-  <div class="foot-links foot-cities">Cities: <a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a></div>
+  <div class="foot-links foot-cities">Cities: <a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a></div>
   <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone app</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android app</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
   <div class="foot-links" style="opacity:.7">&copy; 2026 Scholls Development LLC</div>
 </footer>
@@ -3071,7 +3072,8 @@ function showStalenessBanner(generatedDate){
 // CITY_PATHS at the top, a button in #cityMenu, and its own <city>/index.html.
 const CITIES = {
   pdx: { code: 'PDX', name: 'Portland', base: '', state: 'OR', region: 'Oregon', tz: 'America/Los_Angeles' },
-  sea: { code: 'SEA', name: 'Seattle', base: '/seattle', state: 'WA', region: 'Washington', tz: 'America/Los_Angeles' }
+  sea: { code: 'SEA', name: 'Seattle', base: '/seattle', state: 'WA', region: 'Washington', tz: 'America/Los_Angeles' },
+  aus: { code: 'AUS', name: 'Austin', base: '/austin', state: 'TX', region: 'Texas', tz: 'America/Chicago' }
 };
 // The clock "tonight" is read from: the city being looked at, not the reader's phone and not always Portland's.
 function cityTZ(){ try{ return CITIES[currentCity()].tz; }catch(_){ return 'America/Los_Angeles'; } }
@@ -3094,7 +3096,7 @@ function showBase(s){ return s && s._pdx ? '' : cityBase(); }
 // add a city's code at its launch and the app starts linking to it. Until then this returns '' (no link).
 // iPhone: a _blank link to our own address opens Safari. Android's app keeps our own address inside itself, so
 // there the link goes through the site's GitHub Pages address, which forwards to rainorshows.com in the browser.
-const WEB_CITIES = ['pdx', 'sea'];
+const WEB_CITIES = ['pdx', 'sea', 'aus'];
 function appWebUrl(hash){
   const c = currentCity();
   if(WEB_CITIES.indexOf(c) < 0) return '';
@@ -13551,7 +13553,7 @@ async function renderGhostRoute(slug){
   page.innerHTML = ghostScene(g, 'h1')
     + '<div class="gv-sheet"><p class="gv-line">' + esc(g.line) + '</p>'
     + '<div class="gv-spot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500C8 16 5 13.200 5 9.500a7 7 0 0 1 14 0c0 3.700-3 6.500-7 12Z"/><circle cx="12" cy="9.500" r="2.400"/></svg><span>Where it stood<b>' + esc(spot) + '</b></span>'
-    +   (real ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(spot + (g.slug.indexOf('sea-') === 0 ? ', Seattle, WA' : ', Portland, OR')) + '" target="_blank" rel="noopener">See the spot</a>' : '') + '</div>'
+    +   (real ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(spot + ', ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].state) + '" target="_blank" rel="noopener">See the spot</a>' : '') + '</div>'
     + '<section class="gv-set"><h2>The story</h2><ol>' + g.facts.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ol>'
     +   '<div class="gv-src">From ' + g.src.map(function(s){ return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(', ') + '</div></section>'
     + '<section class="ghost-there gv-stub"><div class="ghost-there-state">Loading\u2026</div></section>' + ghostShelf(g.slug) + '</div>';
@@ -13862,6 +13864,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 /* On This Day reskin (Dec 30 2026): the ticket stub from the Facebook posts, a taped-up setlist, stubs for the other days. */
 .hs-new{max-width:960px;--tk:var(--rust)}
 .hs-new[data-city="seattle"]{--tk:#2f6480}
+.hs-new[data-city="austin"]{--tk:#6a44a0}
 .hs-ticket{position:relative;display:flex;color:var(--ink);background:radial-gradient(circle at calc(100% - 210px) 0,transparent 15px,var(--cream) 15.5px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 210px) 100%,transparent 15px,var(--cream) 15.5px) bottom/100% 50% no-repeat;border-radius:12px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18));margin:4px 0 28px}
 .hs-tk-main{flex:1;min-width:0;margin:12px 26px 12px 12px;border:2px solid var(--forest);border-radius:6px;text-align:center;display:flex;flex-direction:column}
 .hs-tk-bar{background:var(--forest);color:var(--cream);font:500 15px 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px}
@@ -15908,6 +15911,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-opt[aria-checked="true"]{background:#efe3c8}
 .city-dot{width:34px;height:34px;border-radius:50%;flex:0 0 auto;background:#3f6555 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center/12px 15px no-repeat}
 .city-dot-sea{background-color:#1a5fb4}
+.city-dot-aus{background-color:#6a44a0}
 .city-txt{flex:1 1 auto;display:flex;flex-direction:column}
 .city-txt b{font-family:'Bitter',serif;font-weight:700;font-size:17px}
 .city-txt em{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}
