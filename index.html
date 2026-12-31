@@ -1065,11 +1065,18 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .resale{margin:10px 0 2px}
   .resale-link{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);text-decoration:underline;text-underline-offset:3px}
   .resale-link:hover{color:var(--ink)}
+  .resale-btn{display:inline-block;padding:7px 14px;border:1.5px solid var(--rust);border-radius:6px;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);text-decoration:none}
+  .resale-btn:hover{background:var(--rust);color:#fff}
+  .resale-btn + .aff-note{margin-top:7px}
   .aff-note{font-family:'Bitter',Georgia,serif;font-size:12px;color:#7c6a55;margin-top:3px}
   .aff-venue{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
   .sub-newvenue{background:rgba(243,234,215,.08);border-radius:10px;padding:10px 12px 4px;margin:0 0 12px}
   .sub-hint{font-family:'Bitter',Georgia,serif;font-size:13px;opacity:.8;margin:0 0 8px}
   .sub-page{max-width:560px;margin:0 auto;padding:8px 0 32px}
+  .nl-cities{display:flex;flex-direction:column;gap:8px;margin:18px 0 10px}
+  .nl-city{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;background:#fff;border:1px solid rgba(61,87,74,.25);border-radius:10px;font-size:17px;color:var(--ink,#4a3526);cursor:pointer}
+  .nl-city input{width:20px;height:20px;accent-color:var(--rust)}
+  .nl-msg{min-height:1.4em;font-size:15px}
   .static-body{font-family:'Bitter',Georgia,serif;font-size:16px;line-height:1.6;color:var(--cream)}
   .static-body p{margin:0 0 14px}
   .static-body a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
@@ -5193,6 +5200,7 @@ function parseRoute(){
   if(m) return {type:'story', key:m[1]};
   m = /^#\/unsubscribe\/([0-9a-f-]{36})\/?$/.exec(h);
   if(m) return {type:'unsubscribe', token:m[1]};
+  if(/^#\/newsletter\/?$/.test(h)) return {type:'newsletter'};
   return {type:'feed'};
 }
 
@@ -5363,6 +5371,7 @@ async function router(){
   }
   if(route.type === 'review'){ await renderReviewRoute(route); return; }
   if(route.type === 'unsubscribe'){ await renderUnsubscribeRoute(route); return; }
+  if(route.type === 'newsletter'){ await renderNewsletterRoute(); return; }
   if(route.type === 'giveaway'){ await renderGiveawayRoute(); return; }
   if(route.type === 'requests'){
     // From the follow-request email (Sep 23 2026): land on the feed with the
@@ -5655,6 +5664,41 @@ async function renderUnsubscribeRoute(route){
     + '<p class="sub-lead">You won\u2019t get emails about new messages or follow requests. They still show under the envelope and the bell on the site. To turn emails back on, open the bookmark menu and check \u201cEmail me about messages and follow requests.\u201d</p></div>';
 }
 
+// #/newsletter (Dec 31 2026): which cities' newsletter and free-ticket emails a member gets. Linked from every
+// newsletter ("Change city") and from the account menu. Saves on each tap (supabase/schema-newsletter-cities.sql).
+async function renderNewsletterRoute(){
+  const wrap = $('#results');
+  const here = function(){ return parseRoute().type === 'newsletter'; };
+  const page = function(html){ wrap.innerHTML = '<div class="sub-page"><h1 class="sub-title">Newsletter city</h1>' + html + '</div>'; };
+  $('#resultCount').textContent = '';
+  clearTogglePills();
+  page('<p class="sub-lead">One moment\u2026</p>');
+  for(let i = 0; i < 16 && !state._signedIn; i++){ await new Promise(function(r){ setTimeout(r, 250); }); if(!here()) return; }
+  if(!state._signedIn){
+    page('<p class="sub-lead">Sign in to choose which city\u2019s shows you get by email.</p><button type="button" class="mast-join nl-signin">Sign in</button>');
+    wrap.querySelector('.nl-signin').addEventListener('click', function(){ const b = document.getElementById('authSignInBtn'); if(b) b.click(); });
+    return;
+  }
+  const res = await safeRpc(txClient().rpc('newsletter_cities_get'));
+  if(!here()) return;
+  if(res.error || !Array.isArray(res.data)){ page('<p class="sub-lead">Couldn\u2019t load your choice. Reload and try again.</p>'); return; }
+  page('<p class="sub-lead">Every Thursday, the week\u2019s music and comedy. Pick one city or more. Free-ticket alerts follow the same choice.</p>'
+    + '<div class="nl-cities">' + res.data.map(function(c){
+        return '<label class="nl-city"><input type="checkbox" value="' + esc(c.city) + '"' + (c.on ? ' checked' : '') + '><span>' + esc(c.name) + '</span></label>'; }).join('')
+    + '</div><p class="sub-lead nl-msg" role="status"></p>');
+  const boxes = Array.from(wrap.querySelectorAll('.nl-city input')), msg = wrap.querySelector('.nl-msg');
+  boxes.forEach(function(b){ b.addEventListener('change', async function(){
+    const on = boxes.filter(function(x){ return x.checked; });
+    if(!on.length){ b.checked = true; msg.textContent = 'Keep at least one city. To stop the emails, use Unsubscribe at the bottom of any newsletter.'; return; }
+    boxes.forEach(function(x){ x.disabled = true; });
+    msg.textContent = 'Saving\u2026';
+    const r = await safeRpc(txClient().rpc('newsletter_cities_set', { p_cities: on.map(function(x){ return x.value; }) }));
+    boxes.forEach(function(x){ x.disabled = false; });
+    if(r.error || r.data !== true){ b.checked = !b.checked; msg.textContent = 'Couldn\u2019t save. Try again.'; return; }
+    msg.textContent = 'Saved. You get ' + on.map(function(x){ return x.nextElementSibling.textContent; }).join(' and ') + '.';
+  }); });
+}
+
 // ===== PROFILE PAGES (Fork Stage 10, Part 2) =====
 // #/u/<handle>. Every read on this page goes through a SECURITY DEFINER
 // function in supabase/schema-profile-pages.sql: profile_by_handle for the
@@ -5937,6 +5981,18 @@ function renderPeopleSearch(q){
     wrap.innerHTML = rows.length ? '<div class="people-list">' + rows.map(function(u){ return peopleRow(u); }).join('') + '</div>'
                                  : '<div class="empty">No one matching \u201c@' + esc(term) + '\u201d yet.</div>';
   }, 220);
+}
+
+// The city a new member signed up in decides which newsletter they get (Dec 31 2026). The server only takes it for
+// an account made in the last day that hasn't chosen; asked once per account on each device.
+function reportSignupCity(){
+  try{
+    const sb = window.__plAuth, key = 'ros:nlcity:' + state._uid;
+    if(!sb || !state._signedIn || !state._uid || localStorage.getItem(key)) return;
+    Promise.resolve(sb.rpc('newsletter_city_signup', { p_city: currentCity() }))
+      .then(function(r){ if(r && !r.error){ try{ localStorage.setItem(key, '1'); }catch(_){} } })
+      .catch(function(){});
+  }catch(_){}
 }
 
 // Report the ?ref= a new member arrived with, once (Sep 22 2026). The server
@@ -6246,11 +6302,12 @@ let STORIES_VISIBLE = false, STORIES_WRITER = false;
 // Nick: another city's things were turning up on Seattle). A city with no stories shows no Liner Notes button; a link
 // straight to a story still opens it anywhere.
 let STORIES_HERE = false;
-function srHere(x){
+function srCity(x){
   const t = String((x && x.title) || '');
-  const k = Object.keys(CITIES).find(function(c){ return c !== 'pdx' && new RegExp('\\bin ' + CITIES[c].name + '\\b', 'i').test(t); }) || 'pdx';
-  return k === currentCity();
+  return Object.keys(CITIES).find(function(c){ return c !== 'pdx' && new RegExp('\\bin ' + CITIES[c].name + '\\b', 'i').test(t); }) || 'pdx';
 }
+function srCityName(x){ return CITIES[srCity(x)].name; }
+function srHere(x){ return srCity(x) === currentCity(); }
 let SR_DIRTY = function(){ return false; };   // the open editor has unsaved changes
 window.addEventListener('beforeunload', function(ev){ if(SR_DIRTY()){ ev.preventDefault(); ev.returnValue = ''; } });
 async function storiesCheck(){
@@ -6262,7 +6319,7 @@ async function storiesCheck(){
   STORIES_HERE = STORIES_VISIBLE;
   if(STORIES_VISIBLE && !STORIES_WRITER && currentCity() !== 'pdx'){
     const l = await safeRpc(sb.rpc('stories_list'));
-    STORIES_HERE = ((l && !l.error && l.data) || []).some(function(x){ return srLive(x) && srHere(x); });
+    STORIES_HERE = ((l && !l.error && l.data) || []).some(function(x){ return srLive(x) && srHere(x) && !srIsHist(x); });
   }
   storiesNav();
 }
@@ -6279,7 +6336,7 @@ async function linerNotesDot(){
   if(!STORIES_VISIBLE){ on(false); return; }
   const sb = window.__plAuth; if(!sb){ on(false); return; }
   const r = await safeRpc(sb.rpc('stories_list'));
-  const newest = ((r && !r.error && r.data) || []).filter(function(x){ return srLive(x) && srHere(x) && x.published_at; })
+  const newest = ((r && !r.error && r.data) || []).filter(function(x){ return srLive(x) && srHere(x) && !srIsHist(x) && x.published_at; })
     .map(function(x){ return Date.parse(x.published_at); }).sort(function(a, b){ return b - a; })[0] || 0;
   let seen = 0; try{ seen = +localStorage.getItem(LN_SEEN) || 0; }catch(_){}
   on(newest > seen && Date.now() - newest < 14 * 864e5);
@@ -6462,7 +6519,7 @@ function histDay(d, long){ return d.toLocaleDateString('en-US', long ? { weekday
 function histTicket(p, city){
   return '<header class="hs-ticket"><div class="hs-tk-main"><div class="hs-tk-bar">On This Day in ' + esc(city) + '</div>'
     + '<h1>' + esc(p.artist) + '</h1>' + (p.others ? '<p class="hs-tk-with">with ' + esc(p.others) + '</p>' : '')
-    + '<div class="hs-tk-foot"><b>' + esc(p.venue) + '</b>' + (p.venueNote ? '<i>' + esc(p.venueNote) + '</i>' : '') + '<span>' + esc(histDay(p.when, true)) + '</span></div></div>'
+    + '<div class="hs-tk-foot">' + (p.venue ? '<b>' + esc(p.venue) + '</b>' : '') + (p.venueNote ? '<i>' + esc(p.venueNote) + '</i>' : '') + '<span>' + esc(histDay(p.when, true)) + '</span></div></div>'
     + '<div class="hs-tk-stub"><b>' + esc(histDay(p.when)) + '</b><strong>' + p.year + '</strong><img src="/logo_raindrop.svg" alt="" width="64" height="64">'
     + '<span>' + (p.ago > 0 ? p.ago + (p.ago === 1 ? ' year ago' : ' years ago') : '') + '</span></div></header>';
 }
@@ -6498,33 +6555,173 @@ function histMedia(e, p){
   return plays || links ? '<section class="hs-media">' + (plays ? '<h2>Watch and listen</h2>' + plays : '') + links + '</section>' : '';
 }
 document.addEventListener('click', function(ev){
-  const b = ev.target.closest && ev.target.closest('.hs-play-b'); if(!b) return;
+  const b = ev.target.closest && ev.target.closest('.hs-play-b[data-hs-src]'); if(!b) return;
   const f = document.createElement('iframe');
   f.src = b.getAttribute('data-hs-src'); f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
   // archive.org's sound player is only a bar and a track list, so the cassette stays up with its reels turning.
   if(b.classList.contains('hs-tape')){ b.classList.add('hs-on'); b.disabled = true; f.className = 'hs-bar'; b.after(f); } else b.replaceWith(f);
 });
-function histPiece(e, p, city){
+function histPiece(e, p, city, x){
+  x = x || {};
   const sets = p.sets.map(function(s){
     return '<div class="hs-set">' + (s.head ? '<h3>' + esc(s.head) + '</h3>' : '') + s.rows.map(function(r){
       return r.note ? '<p class="hs-set-note">' + esc(r.note) + '</p>' : r.sub ? '<h3>' + esc(r.sub) + '</h3>'
         : '<div class="hs-song">' + esc(r.song) + (r.by ? ' <small>' + esc(r.by) + '</small>' : '') + '</div>';
     }).join('') + '</div>';
   }).join('');
-  const credit = histCredit(e.sources), more = (e.photos || []).slice(1).map(histPhoto).join('');
+  const credit = histCredit(e.sources), more = x.more || (e.photos || []).slice(1).map(histPhoto).join('');
   const songs = p.sets.reduce(function(n, x){ return n + x.rows.filter(function(r){ return r.song; }).length; }, 0);
-  return histTicket(p, city) + '<div class="hs-cols' + (!sets && !more ? ' hs-one' : songs > 26 ? ' hs-long' : '') + '"><div class="hs-left"><div class="hs-story">'
-    + histPhoto((e.photos || [])[0]) + p.story.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join('')
-    + histMedia(e, p) + (p.listen && !(e.media || []).some(function(x){ return x.url === p.listen.url; }) ? '<a class="hs-listen" href="' + esc(p.listen.url) + '" target="_blank" rel="noopener"><span aria-hidden="true">\u25b6</span><b>Listen to the recording</b>' + (p.listen.note ? '<small>' + esc(p.listen.note) + '</small>' : '') + '</a>' : '') + '</div>'
+  return histTicket(p, city) + (x.by || '') + '<div class="hs-cols' + (!sets && !more ? ' hs-one' : songs > 26 ? ' hs-long' : '') + '"><div class="hs-left"><div class="hs-story' + (x.media != null && String(p.story[0] || '').length < 160 ? ' hs-nocap' : '') + '">'
+    + (x.photo || histPhoto((e.photos || [])[0])) + (x.media != null ? p.story.map(srText).join('') : p.story.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join(''))
+    + (x.media != null ? x.media : histMedia(e, p)) + (p.listen && !(e.media || []).some(function(x){ return x.url === p.listen.url; }) ? '<a class="hs-listen" href="' + esc(p.listen.url) + '" target="_blank" rel="noopener"><span aria-hidden="true">\u25b6</span><b>Listen to the recording</b>' + (p.listen.note ? '<small>' + esc(p.listen.note) + '</small>' : '') + '</a>' : '') + '</div>'
     + p.lineup.map(function(l){ return '<div class="hs-band"><h2>On stage</h2><p class="hs-band-n">' + esc(l.name) + '</p><dl>' + l.rows.map(function(r){ return r[1] ? '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>' : '<div class="hs-wide"><dd>' + esc(r[0]) + '</dd></div>'; }).join('') + '</dl></div>'; }).join('')
     + (credit ? '<p class="hs-src">' + esc(credit) + '</p>' : '') + '</div>'
-    + (sets || more ? '<div class="hs-right">' + (sets ? '<div class="hs-paper"><h2>Setlist</h2>' + sets + '</div>' : '') + more + '</div>' : '') + '</div>';
+    + (sets || more ? '<div class="hs-right">' + (sets ? '<div class="hs-paper"><h2>' + esc(p.paper || 'Setlist') + '</h2>' + sets + '</div>' : '') + more + '</div>' : '') + '</div>';
 }
 function histStub(x){
   const p = histParts(x), d = new Date(x.date + 'T12:00:00');
   return '<a class="hs-stub" href="#/history/' + esc(x.date) + '"><span class="hs-stub-d"><b>' + esc(histDay(d)) + '</b>' + (p ? '<strong>' + p.year + '</strong>' : '') + '</span>'
     + '<span class="hs-stub-t"><b>' + esc(x.artist) + '</b>' + (p ? '<i>' + esc(p.venue) + '</i>' : '') + '</span></a>';
 }
+// The other days, under a piece: our writers' stories first, then the daily ones.
+function histMore(page, days){
+  const FIRST = 18, WFIRST = 6;
+  const section = function(title, rows, first, draw, word){
+    const el = document.createElement('section'); el.className = 'hs-more';
+    el.innerHTML = '<h2>' + title + '</h2><div class="hs-stubs"></div>' + (rows.length > first ? '<button type="button" class="hs-all">Show all ' + rows.length + ' ' + word + '</button>' : '');
+    const box = el.querySelector('.hs-stubs'), btn = el.querySelector('.hs-all');
+    draw(box, rows.slice(0, first));
+    if(btn) btn.addEventListener('click', function(){ btn.remove(); draw(box, rows.slice(first)); });
+    return el;
+  };
+  const daily = days.length ? section('More days', days, FIRST, function(box, rows){ box.insertAdjacentHTML('beforeend', rows.map(histStub).join('')); }, 'days') : null;
+  if(daily) page.appendChild(daily);
+  srHistList().then(function(list){
+    const rows = list.filter(function(x){ return x.slug !== page.getAttribute('data-story'); });
+    if(!rows.length || !page.isConnected) return;
+    const el = section('From our writers', rows, WFIRST, async function(box, some){
+      const html = await Promise.all(some.map(srHistStub));   // each one's year and venue are in its text
+      box.insertAdjacentHTML('beforeend', html.join(''));
+    }, 'stories');
+    if(daily) page.insertBefore(el, daily); else page.insertBefore(el, page.querySelector('.cmts') || null);
+  });
+}
+// ===== Our writers' On This Day stories (Dec 31 2026, Nick: Tim "has done a bunch of this day in Portland live
+// music history ... incorporate those and style them appropriately", and leave Liner Notes for essays or anything else) =====
+// A story whose title starts "Today in <city> Live Music History" lives in On This Day; every other story stays in
+// Liner Notes. Both are written at the same desk. The words stay in the database as typed: srHistParts only reads
+// them into the ticket, setlist and lineup. Its address (#/story/<slug>, /og/story/<slug>/) and comments don't change.
+function srIsHist(x){ return /^\s*(today|(on )?this day) in\b.*\bmusic history\b/i.test(String((x && x.title) || '')); }
+function srHistDate(x){ try{ return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(x.published_at)); }catch(_){ return ''; } }
+async function srHistList(){
+  let sb = window.__plAuth;
+  for(let i = 0; !sb && i < 50; i++){ await new Promise(function(r){ setTimeout(r, 200); }); sb = window.__plAuth; }
+  if(!sb) return [];
+  const r = await safeRpc(sb.rpc('stories_list'));
+  return ((r && !r.error && r.data) || []).filter(function(x){ return srLive(x) && srIsHist(x) && srHere(x); });
+}
+const SR_HIST_FULL = {};
+async function srHistStub(x){
+  if(!SR_HIST_FULL[x.slug]){
+    const r = await safeRpc(window.__plAuth.rpc('story_get', { p_key: x.slug }));
+    if(r && !r.error && r.data && r.data[0]) SR_HIST_FULL[x.slug] = r.data[0];
+  }
+  const p = SR_HIST_FULL[x.slug] && srHistParts(SR_HIST_FULL[x.slug]);
+  return '<a class="hs-stub" href="#/story/' + esc(encodeURIComponent(x.slug)) + '"><span class="hs-stub-d"><b>' + esc(p ? histDay(p.when) : histDay(new Date(srHistDate(x) + 'T12:00:00'))) + '</b>' + (p ? '<strong>' + p.year + '</strong>' : '') + '</span>'
+    + '<span class="hs-stub-t"><b>' + esc(p ? p.artist : x.title.replace(/^[^:]*:\s*/, '')) + '</b>' + (p && p.venue ? '<i>' + esc(p.venue) + '</i>' : '') + '<i>by ' + esc(x.author_name || x.author_handle || 'Rain Or Shows') + '</i></span></a>';
+}
+// The date and venue are typed a few ways ("10.9.69" on its own line, "9.28.16 at Revolution Hall", "October 3rd, 2006"
+// in a sentence). Returns null when no date can be found; the story then shows the plain way.
+function srHistParts(s){
+  const DATE = /\b(\d{1,2})\.(\d{1,2})\.(\d{2})\b/;
+  const bare = function(l){ return l.replace(/^#+\s*/, '').replace(/\*\*/g, '').trim(); };
+  const lines = (s.body || []).filter(function(b){ return b.type === 'text'; }).map(function(b){ return b.md || ''; }).join('\n\n').replace(/\r/g, '').split('\n').map(function(l){ return l.trim(); });
+  const top = lines.map(function(l, i){ return i; }).filter(function(i){ return lines[i]; }).slice(0, 4);
+  const at = top.findIndex(function(i){ return DATE.test(bare(lines[i])); });
+  const yNow = +srHistDate(s).slice(0, 4) || new Date().getFullYear();
+  const named = bare(String(s.title || '').replace(/^[^:]*:\s*/, ''));
+  const o = { artist: named, others: '', venue: '', venueNote: '', story: [], sets: [], lineup: [], listen: null };
+  let m, d, bill = '', venue = '', used = [];
+  if(at >= 0){
+    const l = bare(lines[top[at]]), dm = DATE.exec(l), after = l.slice(dm.index + dm[0].length).trim();
+    m = +dm[1]; d = +dm[2];
+    const full = function(yy){ return (yy > yNow % 100 ? 1900 : 2000) + yy; };
+    o.year = full(+dm[3]);
+    if(o.year < 1950){   // "9.23.28" for 1998: another date for the same day (the recording's caption) settles a slipped digit
+      const re = /\b(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2})\b/g, t = JSON.stringify(s.body); let x;
+      while((x = re.exec(t))) if(+x[1] === m && +x[2] === d && full(+x[3]) >= 1950){ o.year = full(+x[3]); break; }
+    }
+    used = top.slice(0, at + 1); bill = top.slice(0, at).map(function(i){ return bare(lines[i]); }).join(' / ');
+    const vm = /^at\s+(.+)$/i.exec(after), bm = /^[-\u2013\u2014]\s*(.+)\s+at\s+(?:the\s+)?(.+)$/i.exec(after);
+    if(bm){ bill = bm[1].split(/,\s+/).join(' / '); venue = bm[2]; }
+    else if(vm) venue = vm[1];
+    else {
+      const next = top.slice(at + 1);
+      if(!bill && next.length){ bill = bare(lines[next[0]]); used.push(next.shift()); }
+      if(next.length){ venue = bare(lines[next[0]]); used.push(next[0]); }
+    }
+    if(bill){ const acts = bill.split(/\s+\/\s+/); o.artist = acts[0]; o.others = acts.slice(1).join(', '); }
+  } else {
+    const lm = /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/i.exec(lines.join(' '));
+    if(!lm) return null;
+    m = new Date(lm[1] + ' 1, 2000').getMonth() + 1; d = +lm[2]; o.year = +lm[3];
+    const k = named.indexOf(' - '); if(k > 0){ o.artist = named.slice(0, k); venue = named.slice(k + 3); }
+  }
+  o.when = new Date(o.year, m - 1, d, 12); o.ago = yNow - o.year;
+  const v = /^([^(,]+)(.*)$/.exec(venue) || ['', venue, ''];
+  o.venue = v[1].trim(); o.venueNote = v[2].replace(/^,\s*/, '').trim().replace(/^\(([^()]*)\)$/, '$1');
+  const HEAD = /^(set\s*(list|\d+|[ivx]+)?|encore(\s*\d+)?|track\s*list)\s*:?$/i, LIST = /^(setlist|track\s*list)\s*:?$/i, PART = /^(.+?) - (.+)$/;
+  const row = function(l){ const x = /^(.*?\S)\s+(\([^()]*\))$/.exec(l); return x ? { song: x[1], by: x[2] } : { song: l }; };
+  const paras = lines.map(function(l, i){ return used.indexOf(i) >= 0 ? '' : l; }).join('\n').split(/\n{2,}/).map(function(b){ return b.split('\n').filter(Boolean); }).filter(function(b){ return b.length; });
+  for(let i = 0; i < paras.length; i++){
+    const b = paras[i], h = bare(b[0]), marked = /^(##|\*\*.*\*\*$)/.test(b[0]), more = b.slice(1), next = paras[i + 1];
+    if(HEAD.test(h) && (marked || /:$/.test(h) || more.length)){
+      if(/^track/i.test(h)) o.paper = 'Tracklist';
+      if(more.length) o.sets.push({ head: LIST.test(h) ? '' : h.replace(/\s*:$/, ''), rows: more.map(row) });
+    } else if(b.length === 1 && /^##/.test(b[0]) && next && next.length > 2 && !HEAD.test(bare(next[0]))){
+      o.sets.push({ head: h, rows: next.map(row) }); i++;   // one act's songs under its name
+    } else if(more.length > 2 && /:$/.test(h) && !more.some(function(l){ return /https?:/.test(l); })){
+      o.sets.push({ head: '', rows: [{ note: h }].concat(more.map(row)) });
+    } else if(more.length && more.every(function(l){ return PART.test(l); })){
+      o.lineup.push({ name: h, rows: more.map(function(l){ return PART.exec(l).slice(1); }) });
+    } else if(b.length === 1 && /^\^/.test(h) && o.sets.length){
+      o.sets[o.sets.length - 1].rows.push({ note: h });
+    } else {
+      // A web address typed out becomes a link that shows the site's name.
+      o.story.push(b.join('\n').replace(/(^|\s)\[?(https?:\/\/(?:www\.)?([^\s\/\]]+)[^\s\])]*)\]?/g, function(_, a, u, host){ return a + '[' + host + '](' + u + ')'; }));
+    }
+  }
+  return o;
+}
+function srHistHtml(s, by){
+  const p = srHistParts(s); if(!p) return '';
+  const pic = function(u, cap, first){ return '<figure class="hs-photo hs-whole' + (cap ? '' : ' hs-plain') + '"><img src="' + esc(u) + '" alt="' + esc(cap || (first ? p.artist : '')) + '" onerror="this.parentNode.remove()">' + (cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '') + '</figure>'; };
+  const photos = (s.body || []).filter(function(b){ return b.type === 'photo' && b.url; });
+  let shows = '';
+  const plays = (s.body || []).map(function(b){
+    if(b.type === 'show' && b.slug){ shows += '<div class="sr-show" data-sr-show="' + esc(srShowSlug(b.slug)) + '"></div>'; return ''; }
+    if(b.type === 'audio' && b.url) return '<div class="hs-play"><button type="button" class="hs-play-b hs-tape hs-mp3" aria-label="Play: ' + esc(b.caption || p.artist) + '">'
+      + '<span class="hs-tape-l"><b>' + esc(p.artist) + '</b><i>' + esc(p.venue) + '</i></span><span class="hs-tape-w" aria-hidden="true"><i></i><i></i></span><span class="hs-play-i" aria-hidden="true"></span></button>'
+      + '<audio controls preload="none" src="' + esc(b.url) + '"></audio>' + (b.caption ? '<p><b>' + esc(b.caption) + '</b></p>' : '') + '</div>';
+    if(b.type === 'embed' && b.url){
+      const y = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(b.url), v = y && histPlayer('https://www.youtube.com/watch?v=' + y[1]);
+      if(!v) return srEmbedHtml(b);
+      return '<div class="hs-play"><button type="button" class="hs-play-b" data-hs-src="' + esc(v.src) + '" aria-label="Play: ' + esc(b.caption || p.artist) + '"><img src="' + esc(v.img) + '" alt="" loading="lazy"><span class="hs-play-i" aria-hidden="true"></span></button>'
+        + '<p>' + (b.caption ? '<b>' + esc(b.caption) + '</b>' : '') + '<a href="' + esc(b.url) + '" target="_blank" rel="noopener">On YouTube</a></p></div>';
+    }
+    return '';
+  }).join('');
+  return histPiece({}, p, srCityName(s), { by: by, photo: s.cover_url ? pic(s.cover_url, '', true) : ' ', more: photos.filter(function(b){ return b.url !== s.cover_url; }).map(function(b){ return pic(b.url, b.caption); }).join(''),
+    media: (plays ? '<section class="hs-media"><h2>Watch and listen</h2>' + plays + '</section>' : '') + shows });
+}
+// The cassette's button works its own sound player; the reels turn while it plays.
+document.addEventListener('click', function(ev){
+  const b = ev.target.closest && ev.target.closest('.hs-mp3'); if(!b) return;
+  const a = b.parentNode.querySelector('audio'); if(a.paused) a.play().catch(function(){}); else a.pause();
+});
+['play', 'pause', 'ended'].forEach(function(t){ document.addEventListener(t, function(ev){
+  const b = ev.target.closest && ev.target.closest('.hs-play') && ev.target.parentNode.querySelector('.hs-mp3'); if(b) b.classList.toggle('hs-on', t === 'play');
+}, true); });
 async function renderHistoryRoute(date){
   if(document.documentElement.classList.contains('ros-app')){
     // An old link or a comment alert can still land here inside the app: one card that opens the website.
@@ -6549,19 +6746,18 @@ async function renderHistoryRoute(date){
   const today = (typeof pacificTodayISO === 'function' ? pacificTodayISO() : new Date().toISOString().slice(0, 10));
   const all = (d.entries || []).filter(function(x){ return x.date <= today; }).sort(function(a, b){ return a.date < b.date ? 1 : -1; });
   let e = date ? all.find(function(x){ return x.date === date; }) : (all.find(function(x){ return x.date === today; }) || all[0]);
+  if(date && !e){   // a day only one of our writers covered
+    const w = (await srHistList()).find(function(x){ return srHistDate(x) === date; });
+    if(parseRoute().type !== 'history') return;
+    if(w){ location.replace('#/story/' + encodeURIComponent(w.slug)); return; }
+  }
   const parts = e && histParts(e);
   let html = '<article class="sr-page sr-article hs-page hs-new" data-city="' + esc(histFile(currentCity())) + '">';
   if(parts) html += histPiece(e, parts, city);
   else if(e) html += '<h1 class="sr-title">' + esc(e.title) + '</h1><div class="sr-paper">' + String(e.body || '').split(/\n\s*\n/).map(function(b){ return '<p>' + b.split('\n').map(esc).join('<br>') + '</p>'; }).join('') + '</div>';
   else html += '<h1 class="sr-title">On This Day in ' + esc(city) + '</h1><p class="sub-lead">' + (date ? 'There\u2019s no story for that day.' : 'The first story is on its way.') + '</p>';
-  const rest = all.filter(function(x){ return !e || x.date !== e.date; }), FIRST = 18;
-  if(rest.length){
-    html += '<section class="hs-more"><h2>More days</h2><div class="hs-stubs">' + rest.slice(0, FIRST).map(histStub).join('') + '</div>'
-      + (rest.length > FIRST ? '<button type="button" class="hs-all">Show all ' + rest.length + ' days</button>' : '') + '</section>';
-  }
   wrap.innerHTML = html + '</article>';
-  const allBtn = wrap.querySelector('.hs-all');
-  if(allBtn) allBtn.addEventListener('click', function(){ wrap.querySelector('.hs-stubs').insertAdjacentHTML('beforeend', rest.slice(FIRST).map(histStub).join('')); allBtn.remove(); });
+  histMore(wrap.querySelector('.hs-page'), all.filter(function(x){ return !e || x.date !== e.date; }));
   if(e){ const art = wrap.querySelector('.hs-page'); if(art && typeof mountComments === 'function') mountComments(art, 'history-' + histFile(currentCity()) + '-' + e.date); }
 }
 async function renderStoriesRoute(){
@@ -6578,13 +6774,13 @@ async function renderStoriesRoute(){
   const r = await safeRpc(sb.rpc('stories_list'));
   if(parseRoute().type !== 'stories') return;
   const rows = (r && !r.error && r.data) || [];
-  const pub = rows.filter(function(x){ return srLive(x) && srHere(x); });
+  const pub = rows.filter(function(x){ return srLive(x) && srHere(x) && !srIsHist(x); });
   const sched = rows.filter(srScheduled).sort(function(a, b){ return Date.parse(a.published_at) - Date.parse(b.published_at); });
   const drafts = rows.filter(function(s){ return s.status !== 'published'; });
   let html = '<div class="sr-page"><div class="sr-kicker">Liner Notes</div>';
   if(STORIES_WRITER){
     html += '<div class="sr-desk"><a class="sr-new" href="#/stories/edit/new">+ New story</a>'
-      + '<span class="sr-desk-note">Only you and Tim see this bar.</span></div>';
+      + '<span class="sr-desk-note">Only you and Tim see this bar. Write anything here. A title that starts \u201cToday in ' + esc(CITIES[currentCity()].name) + ' Live Music History:\u201d goes to <a href="#/history">On This Day</a> by itself.</span></div>';
     if(sched.length){
       html += '<div class="sr-drafts"><div class="sr-drafts-h">Scheduled <span class="count">' + sched.length + '</span></div>'
         + sched.map(function(s){
@@ -6625,8 +6821,13 @@ async function renderStoryRoute(key){
   const s = r && !r.error && Array.isArray(r.data) ? r.data[0] : null;
   if(!s){ srNotFound(wrap); return; }
   try{ if(typeof trackView === 'function') trackView('/#/story/' + (s.slug || s.id)); }catch(_){}
-  wrap.innerHTML = '<article class="sr-page sr-article">'
-    + '<div class="sr-kicker"><a href="#/stories">Liner Notes</a>' + (s.status !== 'published' ? ' \u00b7 <span class="sr-draftflag">Draft preview</span>' : srScheduled(s) ? ' \u00b7 <span class="sr-draftflag sr-schedflag">Scheduled \u00b7 ' + esc(srWhenTime(s.published_at)) + '</span>' : '') + '</div>'
+  const hist = srIsHist(s), inApp = document.documentElement.classList.contains('ros-app');
+  const flag = s.status !== 'published' ? '<span class="sr-draftflag">Draft preview</span> \u00b7 ' : srScheduled(s) ? '<span class="sr-draftflag sr-schedflag">Scheduled \u00b7 ' + esc(srWhenTime(s.published_at)) + '</span> \u00b7 ' : '';
+  const piece = hist ? srHistHtml(s, '<div class="sr-by hs-by">' + flag + srByline(s) + (s.can_edit ? ' \u00b7 <a href="#/stories/edit/' + esc(s.id) + '">Edit</a>' : '') + '</div>') : '';
+  if(hist) $('#resultCount').textContent = 'On This Day';
+  if(piece) wrap.innerHTML = '<article class="sr-page sr-article hs-page hs-new" data-city="' + esc(histFile(srCity(s))) + '" data-story="' + esc(s.slug || '') + '">' + piece + '</article>';
+  else wrap.innerHTML = '<article class="sr-page sr-article">'
+    + '<div class="sr-kicker">' + (hist && !inApp ? '<a href="#/history">On This Day</a>' : hist ? 'On This Day' : '<a href="#/stories">Liner Notes</a>') + (s.status !== 'published' ? ' \u00b7 <span class="sr-draftflag">Draft preview</span>' : srScheduled(s) ? ' \u00b7 <span class="sr-draftflag sr-schedflag">Scheduled \u00b7 ' + esc(srWhenTime(s.published_at)) + '</span>' : '') + '</div>'
     + '<h1 class="sr-title">' + esc(s.title || 'Untitled') + '</h1>'
     + '<div class="sr-by">' + srByline(s) + (s.can_edit ? ' \u00b7 <a href="#/stories/edit/' + esc(s.id) + '">Edit</a>' : '') + '</div>'
     + (s.cover_url ? '<img class="sr-cover" src="' + esc(s.cover_url) + '" alt="">' : '')
@@ -6637,7 +6838,12 @@ async function renderStoryRoute(key){
   // a draft preview has no permanent slug and no readers yet.
   if(srLive(s) && s.slug){
     const art = wrap.querySelector('.sr-article');
-    if(art) mountComments(art, 'story-' + s.slug);
+    // On This Day is a website page (Dec 29 2026), so the app shows the story without the other days.
+    if(piece && !inApp && srHere(s)){
+      const d = await histLoad(), today = pacificTodayISO();
+      if(art && art.isConnected) histMore(art, (d.entries || []).filter(function(x){ return x.date <= today; }).sort(function(a, b){ return a.date < b.date ? 1 : -1; }));
+    }
+    if(art && art.isConnected) mountComments(art, 'story-' + s.slug);
   }
 }
 async function renderStoryEditRoute(id){
@@ -6860,7 +7066,7 @@ async function mountStoryStrip(wrap){
   if(!host.isConnected || !s || Date.now() - new Date(s.published_at).getTime() > 5 * 864e5){ host.remove(); return; }
   host.href = '#/story/' + encodeURIComponent(s.slug);
   host.innerHTML = (s.cover_url ? '<span class="sr-strip-img" style="background-image:url(\'' + esc(s.cover_url) + '\')"></span>' : '')
-    + '<span class="sr-strip-text"><span class="sr-strip-k">New in Liner Notes</span><b>' + esc(s.title) + '</b></span><span class="sr-strip-go">Read \u2192</span>';
+    + '<span class="sr-strip-text"><span class="sr-strip-k">New in ' + (srIsHist(s) ? 'On This Day' : 'Liner Notes') + '</span><b>' + esc(s.title) + '</b></span><span class="sr-strip-go">Read \u2192</span>';
   host.hidden = false;
 }
 
@@ -7526,6 +7732,11 @@ function soldStrip(t){ const out = String(t || '').replace(_SOLD_RE, '').trim();
 function resaleIsMain(show){
   return !!(show && show.soldOut && /^https:\/\/vivid-seats\.pxf\.io\//.test(show.resaleUrl || ''));
 }
+// Still on sale: the venue's button stays first, resale is an outlined second button.
+function resaleIsSecond(show){
+  return !!(show && !resaleIsMain(show)
+    && /^https:\/\/vivid-seats\.pxf\.io\//.test(show.resaleUrl || ''));
+}
 function resaleBtnText(show){
   const n = Math.round(parseFloat(show.resaleFrom));
   return 'Resale tickets' + (n > 0 ? ' from $' + n : '');
@@ -7542,6 +7753,14 @@ function resaleLine(show){
   if(!/^https:\/\/vivid-seats\.pxf\.io\//.test(u)){
     // No resale line, but a tracked Tickets button still gets the disclosure.
     return tracked ? '<div class="resale"><div class="aff-note">Tickets through this link support Rain Or Shows.</div></div>' : '';
+  }
+  if(resaleIsSecond(show)){
+    // Tickets still on sale anywhere: the venue's button stays first and resale is a clear
+    // second button under it, for people after a better ticket (Dec 31 2026).
+    return '<div class="resale">'
+      + '<a class="resale-btn" href="' + esc(u) + '" target="_blank" rel="noopener sponsored">' + esc(resaleBtnText(show)) + '</a>'
+      + '<div class="aff-note">Resale on Vivid Seats. ' + (tracked ? 'Tickets through these links support Rain Or Shows.' : 'Tickets through this link support Rain Or Shows.') + '</div>'
+      + '</div>';
   }
   const from = show.resaleFrom ? ' \u2014 from $' + esc(String(Math.round(parseFloat(show.resaleFrom)))) : '';
   return '<div class="resale">'
@@ -8157,7 +8376,8 @@ function bindExchange(host, slug){
       const { error } = await sb.from('ticket_posts')
         .insert({ show_slug: slug, price_type: priceType, quantity: qty,
                   show_title: shw.title ? String(shw.title).slice(0, 160) : null,
-                  show_venue: shw.venue ? String(shw.venue).slice(0, 80) : null });
+                  show_venue: shw.venue ? String(shw.venue).slice(0, 80) : null,
+                  city: shw._pdx ? 'pdx' : currentCity() });   // the alert goes to that city's members only
       if(error){
         msg.textContent = 'Couldn’t post that. Try again.';
         msg.hidden = false;
@@ -12579,7 +12799,7 @@ $('#browseSelect').addEventListener('change', e => {
   var tries = 0;
   function show(){
     if(inApp()) return;
-    if(/^#\/review\//.test(location.hash)) return;
+    if(/^#\/(review|newsletter)\b/.test(location.hash)) return;   // came for one thing
     if(busy()){ if(++tries < 6) setTimeout(show, 5000); return; }
     try { localStorage.setItem(KEY, '1'); } catch(e){}
     ov.classList.add('on');
@@ -13469,6 +13689,7 @@ async function eggProfileSection(page, p, isMe, withheld){
       // itself is keyed by user id so it stays valid across a sign-out.
       avRenderEditor();
       reportSignupRef();
+      reportSignupCity();
       storiesCheck().then(function(){ if(STORIES_VISIBLE && parseRoute().type === 'feed') render(); });
       await loadMyBlocks();
       await plLoadUserData();
@@ -13689,6 +13910,8 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .hs-set+.hs-set{border-top:2px solid #2b2420;margin-top:14px;padding-top:12px}
 .hs-set h3{font:500 14px 'Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tk);margin:8px 0 6px}
 .hs-set-note{font:italic 400 14.5px/1.5 'Bitter',Georgia,serif;margin:0 0 10px;color:#5d5048}
+.hs-whole img{aspect-ratio:auto}.hs-plain{padding-bottom:12px}.hs-by{text-align:center;margin:-8px 0 26px;font-size:16px}.hs-play audio{display:block;width:100%;margin-top:12px}.hs-tape.hs-on{cursor:pointer}.hs-story a{color:inherit}.hs-story .sr-h{font:400 21px/1.2 'Alfa Slab One',serif;margin:22px 0 10px}
+.hs-nocap>p:first-of-type:first-letter{font:inherit;float:none;padding:0;color:inherit}
 .hs-more{margin-top:44px}.hs-more h2{margin-bottom:14px}
 .hs-stubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .hs-stub{display:flex;min-height:84px;color:var(--ink);text-decoration:none;border-radius:8px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.16));background:radial-gradient(circle at 88px 0,transparent 7px,var(--cream) 7.5px) top/100% 51% no-repeat,radial-gradient(circle at 88px 100%,transparent 7px,var(--cream) 7.5px) bottom/100% 50% no-repeat;transition:transform .12s}
@@ -14488,7 +14711,7 @@ html.ros-app .fest-set{background:#fffaf0}
 })();
 </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-    <script src="/auth.js?v=20261217b" defer></script>
+    <script src="/auth.js?v=20261231n" defer></script>
 <script>
 // ===== DID YOU MAKE IT? from your going marks (Sep 18 2026) =====
 // The shows you marked "I'm going" whose date has passed and that have no
@@ -15808,6 +16031,7 @@ html.ros-app.ros-peek .sw-ov{display:flex;pointer-events:none}
 .ad-sheet .bill-acts .venue-most-k{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3d574a;margin-right:4px;opacity:1}
 .ad-sheet .bill-act{background:#fbf6ea;border:1.5px solid #c9b994;color:#4a3526;border-radius:16px;padding:4px 12px;font-family:'Bitter',Georgia,serif;font-size:14px;text-decoration:none;box-shadow:none}
 .ad-sheet .resale{margin:0;padding:0}
+.ad-sheet .resale-btn{display:flex;align-items:center;justify-content:center;height:46px;padding:0 14px;border:2px solid #b5562b;border-radius:23px;color:#b5562b;font-size:16px;letter-spacing:.6px}
 .ad-sheet .resale-link{color:#b5562b;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.4px;text-transform:uppercase}
 .ad-sheet .aff-note{color:#6b5444;font-size:12.5px}
 /* Who's going: label, avatar stack + "Name and N others"; the full list (with Message buttons) folds out on tap. */
@@ -16148,6 +16372,8 @@ html.ros-app .sr-title{color:#3a2a1e}
 html.ros-app .sr-by{color:#5a4636}
 html.ros-app .sr-by a{color:#a14a23}
 html.ros-app .sr-paper{background:#fffaf0;border:1px solid #e4d8bd}
+html.ros-app .hs-story>p:first-of-type:first-letter{color:#a14a23}
+html.ros-app .hs-nocap>p:first-of-type:first-letter{color:inherit}
 html.ros-app .hs-page .hs-src{color:#5a4636;opacity:1}
 html.ros-app .sr-card{background:#fffaf0;border:1px solid #e4d8bd}
 html.ros-app .sr-drafts{background:#fffaf0;border:1px solid #e4d8bd}
@@ -17483,10 +17709,11 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     wrap.appendChild(hd);
     // Move the page's own live sections in (they keep their handlers and re-render in place).
     var put = function(sel, slot){ var n = grid.querySelector(sel); if(n) hd.querySelector(slot).appendChild(n); return n; };
-    // On a sold-out show the resale note explains the button above it, so it comes before the band blurb.
-    if(resaleIsMain(s)) put('.resale', '.ad-slot-about');
+    // A resale button, or the note that explains one, stays right by the ticket button, before the band blurb.
+    var rsTop = resaleIsMain(s) || resaleIsSecond(s);
+    if(rsTop) put('.resale', '.ad-slot-about');
     put('.act-about', '.ad-slot-about');
-    if(!resaleIsMain(s)) put('.resale', '.ad-slot-about');
+    if(!rsTop) put('.resale', '.ad-slot-about');
     put('.bill-acts', '.ad-slot-bill');
     var side = grid.querySelector('.show-side');
     if(side){

@@ -7,6 +7,13 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 ### Austin's comedy: Comedy Mothership and nine more rooms (private)
 
 **2026-12-31** (Nick: "With Austin, the comedy listings are huge. Make sure the Mothership is up there. Make sure Kill Tony is up there. Everything."). New: Comedy Mothership, Sunset Strip, East Austin Comedy, ColdTowne, Fallout, Esther's Follies, ComedySportz, The Green Room, Gnar Bar, Don't Tell Comedy. Comedy open mics now stay in at every Austin comedy room, as in Portland. Mothership's site turns automatic readers away, so its list is read in Chrome (mothership_read.js) and kept in austin/mothership.json; the health report asks for a new read once it is four days old. Kill Tony tapes there on Mondays; a taping shows as "Kill Tony" once the club lists it, and none is guessed. The Hideout moved to 5555 N Lamar. Refuse our reader: Bat City Comedy, Paramount. Closed or gone: Rozco's; Moontower is off until 2028. Reading a source from a file and a page's own browser settings are new in build_city.py.
+### Tim's "Today in Portland Live Music History" stories move into On This Day
+
+**2026-12-31** (Nick: "Tim has done a bunch of this day in Portland live music history. So we want to incorporate those and style them appropriately into the other section, and then just leave liner notes as a section where Tim can do essays or whatever"). A desk story titled "Today in <city> Live Music History: ..." now lives in On This Day, under "From our writers", drawn as the ticket, taped photo, cassette and handwritten setlist, with its byline. 13 stories today, 12 by Tim. Nothing in the database changed: srHistParts in index.html reads the text as typed, so edits at the desk still show, new ones land there by themselves, and every address and comment stays. Liner Notes keeps everything else. The rule is srIsHist (index.html), is_history_story (build_shows.py) and _is_history (newsletter.py). The apps still show On This Day only on the website, but a link straight to one of these stories opens in them.
+
+### TONIGHT posts: a ticketed show wins a tie
+
+**2026-12-31.** When Deezer knew neither band, the pick went to whichever name came first in the alphabet (Bobby Short Shorts over the Mike Dillon Band on Jan 6). A show selling tickets now edges out one that isn't, and "The X" matches "X" in the fan lookup.
 
 ### Seattle's comedy clubs read their own calendars
 

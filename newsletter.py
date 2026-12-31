@@ -1,25 +1,47 @@
-"""Weekly email newsletter (Nov 19 2026 design, rebuilt Nov 25 2026).
+"""Weekly email newsletter, one per city (redesigned Dec 31 2026).
 
-Nick: a weekly email to every account holder -- the week's shows with a link
-to the site, from Rain Or Shows, and it has to look nice. Include Tim's
-"Today in Portland Live Music History" (Liner Notes) piece when one went up in
-the last week. Thursdays 9am Pacific.
+Nick (Dec 31 2026): new look with the current logo, and "somebody in Austin is
+not going to want to get shows from Portland." So every city has its own: its
+raindrop, colors and lettering up top (og/newsletter/make_headers.js), only its
+own shows and links, music and comedy.
 
-The nightly build calls build() and writes og/newsletter/latest.html (email
-HTML: tables + inline styles). Supabase (supabase/schema-newsletter.sql)
-fetches it Thursday at 9am and sends it to the Resend "Members" segment as a
-broadcast. <meta name="ros-week"> carries the build date so a stale page is
-never sent.
+Each city's nightly build calls build(). Portland writes
+og/newsletter/latest.html, any other city <city>/newsletter/latest.html (email
+HTML: tables + inline styles). Supabase (supabase/schema-newsletter.sql) sends
+it Thursday at 9am Pacific. <meta name="ros-week"> carries the build date so a
+stale page is never sent. A new city needs a header picture and a line in LOOKS.
 """
 import datetime
 import html
+import json
+import math
 import os
+import re
 
 import tonight_post
 
 SITE = "https://rainorshows.com"
-FOREST, RUST, INK, CREAM = "#3d574a", "#b5562b", "#4a3526", "#f3ead7"
 ADDRESS = "4822 SW Scholls Ferry Rd, Portland, OR 97225"
+
+# page: behind the letter. main: bars and headlines. accent: dates and buttons. soft: the comedy panel.
+LOOKS = {
+    "portland": {"page": "#f3ead7", "main": "#2f4539", "accent": "#b5562b", "soft": "#f7f1e3", "line": "#eadfc8", "date": "#f0b35e"},
+    "seattle": {"page": "#e6edf6", "main": "#0f2f5c", "accent": "#1a5fb4", "soft": "#eef4fb", "line": "#d5e1f0", "date": "#a9cdf3"},
+    "austin": {"page": "#eee8f5", "main": "#2f2148", "accent": "#a9501c", "soft": "#f5f0fa", "line": "#e0d6ec", "date": "#d3b6f2"},
+}
+INK, GREY = "#2b2b2b", "#666666"
+SANS = "Arial,Helvetica,sans-serif"
+SERIF = "Georgia,'Times New Roman',serif"
+
+# Regular nights rather than a comedian people would go out for.
+SMALL_COMEDY = re.compile(r"(?i)\b(open\s*mic|mic\b|improv\w*|showcase|roast|battle|competition|class|workshop|"
+                          r"all[\s-]?stars|showdown|hosted\s+by|night|comedy\s+show|clue|dungeon|chorale|annex|red\s+room|"
+                          r"feud|live\b|presents?\b|bubble|magic|trivia|hypno\w*|kids?|family)")
+COMEDY_ROOMS = re.compile(r"(?i)helium|emerald\s+city|cap\s+city|creek\s+and\s+the\s+cave|laughs\s+comedy")
+
+
+def _is_history(title):   # same rule as build_shows.is_history_story and srIsHist in index.html
+    return bool(re.match(r"\s*(today|(on )?this day) in\b.*\bmusic history\b", title or "", re.I))
 
 
 def _e(s):
@@ -30,24 +52,72 @@ def _today_pt():
     return (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date()
 
 
-def _night_picks(shows, day, n=3, seen=None):
-    """Up to n music shows for one night, biggest room first, one per act."""
-    comedy_acts = {tonight_post.headline(x.get("title")).split(" w/ ")[0].lower()
-                   for x in shows if x.get("contentType") == "comedy"}
+def _name(s):
+    """The billing, tidy: no SOLD OUT note, and calm: "BONE THUGS-N-HARMONY" -> "Bone Thugs-N-Harmony" (one-word
+    names such as CHVRCHES keep their capitals)."""
+    t = re.sub(r"(?i)^\s*sold\s*out!?\s*[:\-]?\s*|\s*[\(\[]\s*sold\s*out!?\s*[\)\]]", "", s.get("title") or "")
+    t = tonight_post.headline(t)
+    if t.upper() == t and len(re.findall(r"[A-Z]{4,}", t)) >= 2:
+        t = re.sub(r"[A-Z]+(?:['\u2019][A-Z]+)?", lambda m: m.group(0).capitalize(), t)
+    return t
+
+
+def _act(s):
+    """The headliner alone: 'Gary Clark Jr. (SOLO SET) w/ Monica Valli' -> 'Gary Clark Jr.'"""
+    t = _name(s).split(" w/ ")[0]
+    t = re.sub(r"(?i)^an\s+evening\s+with\s+|['\u2019]s\s+\d+(?:st|nd|rd|th)\s+annual\b.*$", "", t)
+    return re.sub(r"\s*\([^)]*\)\s*$", "", t).strip() or t
+
+
+def _look_up_fans(shows, days, rooms, fans, fetch):
+    """Fan counts (Deezer, free, no key) for the week's bands in the bigger rooms that we have none for, so a known band
+    can't be missed. Bigger rooms only: a bar band can share a famous band's name."""
+    lo, hi, n = days[0].isoformat(), days[-1].isoformat(), 0
+    for s in shows:
+        if not lo <= (s.get("date") or "") <= hi or s.get("outOfTown") or s.get("contentType") in ("comedy", "other"):
+            continue
+        act = _act(s)
+        if act.lower() in fans or n >= 200 or not _big(s, rooms):
+            continue
+        n += 1
+        got = tonight_post._deezer_fans(act, fetch)
+        if got is not None:
+            fans[act.lower()] = got
+
+
+def _big(s, rooms):
+    if rooms:
+        return s.get("venue") in rooms
+    return tonight_post._tier(s.get("venue")) <= 2
+
+
+def _score(s, rooms, fans):
+    """Fans first, then the room, like the TONIGHT posts. Classical programs, theme nights and musicals go last."""
+    n = max([s.get("buzz") or 0] + [fans.get(a.lower()) or 0 for a in [_act(s)] + tonight_post.lead_acts(s)])
+    pts = math.log10(n + 1) + (tonight_post.ROOM_POINTS[tonight_post._tier(s.get("venue"))] if not rooms
+                               else 1.6 if s.get("venue") in rooms else 0)
+    if tonight_post.NOT_HIP.search(s.get("title") or ""):
+        pts -= 4
+    if tonight_post.VAGUE.search(s.get("title") or "") or re.search(r"(?i)\btribute\b|battle\s+of|school\s+of\s+rock", s.get("title") or ""):
+        pts -= 3
+    return pts
+
+
+def _night_picks(shows, day, rooms, fans, n=3, seen=None):
+    """Up to n music shows for one night, best first, one per act."""
+    comedy_acts = {_act(x).lower() for x in shows if x.get("contentType") == "comedy"}
     cands = []
     for s in shows:
-        if tonight_post.headline(s.get("title")).split(" w/ ")[0].lower() in comedy_acts:
-            continue
         if s.get("date") != day or s.get("outOfTown") or s.get("contentType") in ("comedy", "other"):
             continue
-        if tonight_post.SKIP.search(f"{s.get('title', '')} {s.get('venue', '')}"):
+        if _act(s).lower() in comedy_acts or tonight_post.SKIP.search(tonight_post.skip_text(s)):
             continue
-        cands.append((tonight_post._tier(s.get("venue")), -(s.get("buzz") or 0), s.get("title", ""), s))
+        cands.append((-_score(s, rooms, fans), not s.get("imageUrl"), s.get("title", ""), s))
     cands.sort(key=lambda c: c[:3])
     out = []
     seen = set() if seen is None else seen  # same act once a week
     for c in cands:
-        act = tonight_post.headline(c[3].get("title")).split(" w/ ")[0].lower()
+        act = _act(c[3]).lower()
         if act in seen:
             continue
         seen.add(act)
@@ -57,101 +127,203 @@ def _night_picks(shows, day, n=3, seen=None):
     return out
 
 
-def _show_url(s, make_slug):
-    return f"{SITE}/show/{make_slug(s)}/?ref=newsletter"
+def _comedy_picks(shows, days, rooms, n=4):
+    """[(first date, last date, show)], best first: the week's comedians. A name with several nights in a comedy club or a date in
+    a big room is a touring headliner; open mics, improv and showcases stay on the site."""
+    lo, hi = days[0].isoformat(), days[-1].isoformat()
+    acts = {}
+    for s in shows:
+        if s.get("contentType") != "comedy" or s.get("outOfTown") or not lo <= (s.get("date") or "") <= hi:
+            continue
+        if SMALL_COMEDY.search(s.get("title") or ""):
+            continue
+        acts.setdefault(_act(s).lower(), []).append(s)
+    ranked = []
+    for rows in acts.values():
+        rows.sort(key=lambda s: s["date"])
+        s = rows[0]
+        club = bool(COMEDY_ROOMS.search(s.get("venue") or ""))
+        pts = 2 * _big(s, rooms) + 1.5 * club + 0.5 * min(len({r["date"] for r in rows}), 3)
+        if pts >= 1.5:
+            ranked.append((-pts, s["date"], s["title"], rows))
+    ranked.sort(key=lambda r: r[:3])
+    return [(r[3][0]["date"], r[3][-1]["date"], r[3][0]) for r in ranked[:n]]
 
 
-def build(shows, make_slug, here, stories=None, today=None):
+def _picture(s, here, folder, name, size, fetch):
+    """The show's picture cropped to one shape and saved next to the page (mail apps can't crop); its own address if
+    that fails."""
+    url = s.get("imageUrl") or ""
+    try:
+        import io
+        from PIL import Image, ImageOps
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(fetch(url)))).convert("RGB")
+        if im.width < 300:
+            return url
+        im = ImageOps.fit(im, size, Image.LANCZOS, centering=(0.5, 0.3))
+        os.makedirs(os.path.join(here, folder), exist_ok=True)
+        im.save(os.path.join(here, folder, name), "JPEG", quality=82, optimize=True)
+        return f"{SITE}/{folder}/{name}"
+    except Exception as e:  # noqa: BLE001 -- a picture never stops the letter
+        print(f"  newsletter picture kept as is ({type(e).__name__}): {url[:80]}")
+        return url
+
+
+def _get(url):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (RainOrShows newsletter)"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read()
+
+
+def _tidy_pictures(path, today):
+    """Keep today's pictures and those of letters sent (Thursdays) in the last 8 weeks."""
+    for f in os.listdir(path) if os.path.isdir(path) else []:
+        m = re.match(r"(\d{4})-(\d\d)-(\d\d)-\d\.jpg$", f)
+        d = m and datetime.date(*map(int, m.groups()))
+        if d and d != today and (d.weekday() != 3 or (today - d).days > 56):
+            os.remove(os.path.join(path, f))
+
+
+def build(shows, make_slug, here, stories=None, today=None, key="portland", label="Portland", base="", rooms=None, fetch=_get):
     today = today or _today_pt()
+    L = LOOKS.get(key) or LOOKS["portland"]
+    home = f"{SITE}{base}/"
+    folder = "og/newsletter" if key == "portland" else f"{key}/newsletter"
+    try:
+        fans = {k: v.get("n") for k, v in json.load(open(os.path.join(here, "og", "tonight", "fans.json"))).items()}
+    except Exception:  # noqa: BLE001
+        fans = {}
+
+    def link(s):
+        return f"{home}show/{make_slug(s)}/?ref=newsletter"
+
+    def when(d):
+        return datetime.date.fromisoformat(d)
+
     days = [today + datetime.timedelta(days=i) for i in range(7)]
+    _look_up_fans(shows, days, rooms, fans, fetch)
     week_seen = set()
-    nights = [(d, _night_picks(shows, d.isoformat(), seen=week_seen)) for d in days]
+    nights = [(d, _night_picks(shows, d.isoformat(), rooms, fans, seen=week_seen)) for d in days]
     nights = [(d, p) for d, p in nights if p]
+    comedy = _comedy_picks(shows, days, rooms)
+    kinds = "Music and comedy" if comedy else "Live music"
 
-    # Three photo cards: the biggest show of the week's first three big nights.
-    feat, seen = [], set()
-    for d, picks in sorted(nights, key=lambda x: (tonight_post._tier(x[1][0].get("venue")), x[0])):
-        s = picks[0]
-        if s.get("imageUrl") and s.get("title") not in seen:
-            feat.append((d, s))
-            seen.add(s.get("title"))
-        if len(feat) == 3:
-            break
-    feat.sort(key=lambda x: x[0])
+    # The week's three best with a picture: one large, two beside each other.
+    feat = sorted(((d, s) for d, p in nights for s in p if (s.get("imageUrl") or "").startswith("http")),
+                  key=lambda x: -_score(x[1], rooms, fans))[:3]
 
-    # Liner Notes published in the last 7 days.
+    # Liner Notes published in the last 7 days (Portland's stories).
     cutoff = (datetime.datetime.combine(today, datetime.time()) - datetime.timedelta(days=7)).isoformat()
     notes = [r for r in (stories or []) if r.get("status") == "published" and r.get("slug")
              and (r.get("published_at") or "") >= cutoff][:2]
 
-    rng = f"{days[0].strftime('%b %-d')} – {days[-1].strftime('%b %-d')}"
-    subject = f"Portland live music this week ({rng})"
-    if feat:
-        subject = f"This week: {tonight_post.headline(feat[0][1]['title']).split(' w/ ')[0]} and more — Portland live music"
+    rng = f"{days[0].strftime('%b %-d')} \u2013 {days[-1].strftime('%b %-d')}"
+    names = [_act(s) for _, s in feat[:2]] + [_act(s) for _, _, s in comedy[:1]]
+    subject = f"{label} this week: {', '.join(names)}" if names else f"{label} shows this week ({rng})"
+    teaser = f"{kinds} in {label}, {rng}."
+
+    def price(s):
+        """The resale line, only where it helps: a sold-out show with a resale link."""
+        if s.get("soldOut") and s.get("resaleUrl"):
+            return "Sold out \u00b7 resale tickets" + (f" from ${s['resaleFrom']}" if s.get("resaleFrom") else "")
+        return "Sold out" if s.get("soldOut") else ""
 
     P = []
     a = P.append
-    a('<!DOCTYPE html><html><head><meta charset="utf-8">'
+    label_css = f"font-family:{SANS};font-size:12px;font-weight:bold;color:{L['accent']}"
+    a('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
       '<meta name="viewport" content="width=device-width,initial-scale=1">'
-      f'<meta name="ros-week" content="{today.isoformat()}">'
+      '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">'
+      f'<meta name="ros-week" content="{today.isoformat()}"><meta name="ros-city" content="{_e(key)}">'
       f'<title>{_e(subject)}</title></head>')
-    a(f'<body style="margin:0;padding:0;background:{CREAM}">')
-    a(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{CREAM}"><tr><td align="center" style="padding:16px 8px">')
-    a('<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border-radius:14px;overflow:hidden;font-family:Georgia,\'Times New Roman\',serif;color:' + INK + '">')
-    # Header: the "torn flyer" image Nick picked Nov 25 2026 (logo + slab
-    # wordmark baked into og/newsletter/header.jpg, since email can't load
-    # web fonts), then the week strip.
-    a(f'<tr><td style="padding:0;background:#efe2c4"><a href="{SITE}/?ref=newsletter">'
-      f'<img src="{SITE}/og/newsletter/header.jpg" width="600" alt="Rain Or Shows \u2014 this week in Portland" '
-      f'style="display:block;width:100%;height:auto;border:0;color:{FOREST};font-size:28px;font-weight:bold"></a></td></tr>')
-    a(f'<tr><td style="background:{FOREST};padding:10px 24px;text-align:center;font-family:Arial,Helvetica,sans-serif;'
-      f'color:{CREAM};font-size:14px;font-weight:bold;letter-spacing:3px;text-transform:uppercase">{_e(rng)}</td></tr>')
-    # Featured cards
+    a(f'<body style="margin:0;padding:0;background:{L["page"]}">'
+      f'<div style="display:none;max-height:0;overflow:hidden">{_e(teaser)}</div>')
+    a(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{L["page"]}"><tr><td align="center" style="padding:16px 8px">')
+    a(f'<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;font-family:{SERIF};color:{INK}">')
+    a(f'<tr><td style="padding:0;background:{L["main"]}"><a href="{home}?ref=newsletter">'
+      f'<img src="{SITE}/og/newsletter/header-{key}.jpg" width="600" alt="Rain Or Shows {_e(label)}" '
+      f'style="display:block;width:100%;height:auto;border:0;color:#efe2c4;font-size:28px;font-weight:bold"></a></td></tr>')
+    a(f'<tr><td style="background:{L["main"]};padding:11px 24px 12px;text-align:center;font-family:{SANS};'
+      f'color:{L["date"]};font-size:15px;font-weight:bold">{kinds}, {_e(rng)}</td></tr>')
+
+    def card(i, d, s, big):
+        size = (1120, 630) if big else (544, 340)
+        src = _picture(s, here, folder, f"{today.isoformat()}-{i}.jpg", size, fetch)
+        full = _name(s)
+        extra = price(s)
+        out = (f'<a href="{_e(link(s))}" style="text-decoration:none;color:{INK};display:block">'
+               f'<img src="{_e(src)}" width="{560 if big else 272}" alt="{_e(_act(s))}" style="display:block;width:100%;height:auto;border-radius:8px;border:0">'
+               f'<div style="{label_css};margin-top:{12 if big else 9}px">{_e(d.strftime("%A, %b %-d" if big else "%a, %b %-d"))}</div>'
+               f'<div style="font-size:{24 if big else 17}px;font-weight:bold;color:{L["main"]};line-height:1.25;margin-top:3px">{_e(_act(s))}</div>')
+        if big and " w/ " in full:
+            out += f'<div style="font-family:{SANS};font-size:14px;color:{GREY};margin-top:3px">with {_e(full.split(" w/ ", 1)[1])}</div>'
+        out += (f'<div style="font-family:{SANS};font-size:{14 if big else 13}px;color:{GREY};margin-top:3px">{_e(s.get("venue"))}'
+                + (f' \u00b7 {_e(s["time"]).replace(" ", "&nbsp;")}' if s.get("time") else "") + "</div>")
+        if extra:
+            out += f'<div style="{label_css};margin-top:4px">{_e(extra)}</div>'
+        if big:
+            out += (f'<div style="margin-top:12px"><span style="display:inline-block;background:{L["accent"]};color:#ffffff;font-family:{SANS};'
+                    f'font-weight:bold;font-size:14px;padding:10px 20px;border-radius:999px">See tickets</span></div>')
+        return out + "</a>"
+
     if feat:
-        a('<tr><td style="padding:20px 16px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>')
-        for d, s in feat:
-            url = _show_url(s, make_slug)
-            a('<td width="33%" valign="top" style="padding:0 6px">'
-              f'<a href="{_e(url)}" style="text-decoration:none;color:{INK}">'
-              f'<img src="{_e(s["imageUrl"])}" width="176" alt="" style="display:block;width:100%;height:auto;border-radius:10px;border:0">'
-              f'<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:{RUST};font-weight:bold;text-transform:uppercase;margin-top:8px">{_e(d.strftime("%a %b %-d"))}</div>'
-              f'<div style="font-size:16px;font-weight:bold;color:{FOREST};line-height:1.2;margin-top:2px">{_e(tonight_post.headline(s["title"]).split(" w/ ")[0])}</div>'
-              f'<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#777;margin-top:2px">{_e(s.get("venue"))}</div></a></td>')
+        a(f'<tr><td style="padding:20px 20px 0">{card(1, *feat[0], True)}</td></tr>')
+    if len(feat) == 3:
+        a('<tr><td style="padding:22px 12px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>')
+        for i, (d, s) in enumerate(feat[1:], 2):
+            a(f'<td width="50%" valign="top" style="padding:0 8px">{card(i, d, s, False)}</td>')
         a('</tr></table></td></tr>')
-    # The nights: a day bar, then one show per row -- act on its own line,
-    # venue and time under it (Nick, Nov 25 2026: easy to read).
-    a('<tr><td style="padding:14px 0 0"></td></tr>')
+
+    def row(s, meta, last):
+        extra = price(s)
+        return (f'<a href="{_e(link(s))}" style="display:block;text-decoration:none;padding:10px 0;'
+                + ("" if last else f'border-bottom:1px solid {L["line"]};') + '">'
+                f'<div style="font-size:17px;line-height:1.3;font-weight:bold;color:{INK}">{_e(_name(s))}</div>'
+                f'<div style="font-family:{SANS};font-size:14px;color:{GREY};margin-top:2px">{_e(meta)}'
+                + (f' <span style="color:{L["accent"]};font-weight:bold">\u00b7 {_e(extra)}</span>' if extra else "") + '</div></a>')
+
+    def meta(s, lead=""):
+        return " \u00b7 ".join(x for x in (lead, s.get("venue"), s.get("time")) if x)
+
+    # Comedy, its own panel so it doesn't get lost among the bands.
+    if comedy:
+        a(f'<tr><td style="padding:26px 20px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{L["soft"]};border-radius:10px"><tr><td style="padding:16px 18px 8px">'
+          f'<div style="font-size:20px;font-weight:bold;color:{L["main"]};padding-bottom:4px">Comedy this week</div>')
+        for i, (d1, d2, s) in enumerate(sorted(comedy, key=lambda x: x[0])):
+            w = when(d1).strftime("%a") + (f" to {when(d2).strftime('%a')}" if d2 != d1 else "")
+            a(row(s, " \u00b7 ".join(x for x in (w, s.get("venue"), s.get("time") if d1 == d2 else "") if x), i == len(comedy) - 1))
+        a('</td></tr></table></td></tr>')
+
+    # Night by night: music, three a night.
     for d, picks in nights:
-        a(f'<tr><td style="padding:14px 20px 0">'
-          f'<div style="background:{CREAM};border-left:5px solid {RUST};padding:8px 12px;font-family:Arial,Helvetica,sans-serif;'
-          f'font-size:14px;font-weight:bold;color:{FOREST};text-transform:uppercase;letter-spacing:2px">{_e(d.strftime("%A, %b %-d"))}</div>')
+        a(f'<tr><td style="padding:24px 20px 0"><div style="border-bottom:3px solid {L["main"]};padding-bottom:6px;'
+          f'font-size:19px;font-weight:bold;color:{L["main"]}">{_e(d.strftime("%A, %b %-d"))}</div>')
         for k, s in enumerate(picks):
-            line = _e(s.get("venue")) + (f" \u00b7 {_e(s['time'])}" if s.get("time") else "")
-            border = "" if k == len(picks) - 1 else f"border-bottom:1px solid {CREAM};"
-            a(f'<a href="{_e(_show_url(s, make_slug))}" style="display:block;text-decoration:none;padding:11px 12px;{border}">'
-              f'<div style="font-size:18px;line-height:1.25;font-weight:bold;color:{INK}">{_e(tonight_post.headline(s["title"]))}</div>'
-              f'<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#6f6253;margin-top:3px">{line}</div></a>')
+            a(row(s, meta(s), k == len(picks) - 1))
         a('</td></tr>')
-    # Liner Notes
+
     for r in notes:
         url = f"{SITE}/og/story/{r['slug']}/?ref=newsletter"
-        a(f'<tr><td style="padding:22px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{CREAM};border-radius:12px"><tr>')
+        a(f'<tr><td style="padding:22px 20px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{L["soft"]};border-radius:10px"><tr>')
         if r.get("cover_url"):
             a(f'<td width="110" valign="top" style="padding:12px 0 12px 12px"><a href="{_e(url)}"><img src="{_e(r["cover_url"])}" width="98" alt="" style="display:block;border-radius:8px;border:0"></a></td>')
-        a(f'<td valign="top" style="padding:12px 14px"><div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:{RUST};text-transform:uppercase;letter-spacing:1px">From Liner Notes</div>'
-          f'<a href="{_e(url)}" style="display:block;font-size:17px;font-weight:bold;color:{FOREST};text-decoration:none;margin-top:4px;line-height:1.25">{_e(r.get("title"))}</a>'
-          f'<a href="{_e(url)}" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:{RUST}">Read it →</a></td></tr></table></td></tr>')
-    # CTA + footer
-    a(f'<tr><td align="center" style="padding:26px 24px 8px"><a href="{SITE}/?ref=newsletter" style="background:{RUST};color:#fff;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:15px;padding:12px 26px;border-radius:999px;display:inline-block">See every show on Rain Or Shows</a></td></tr>')
-    a(f'<tr><td align="center" style="padding:18px 24px 24px;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#999;line-height:1.5">'
-      'You’re getting this because you have a Rain Or Shows account. '
-      '<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#999">Unsubscribe</a><br>'
-      f'Rain Or Shows · {ADDRESS}</td></tr>')
+        a(f'<td valign="top" style="padding:12px 14px"><div style="{label_css}">From {"On This Day" if _is_history(r.get("title")) else "Liner Notes"}</div>'
+          f'<a href="{_e(url)}" style="display:block;font-size:17px;font-weight:bold;color:{L["main"]};text-decoration:none;margin-top:4px;line-height:1.25">{_e(r.get("title"))}</a>'
+          f'<a href="{_e(url)}" style="font-family:{SANS};font-size:13px;color:{L["accent"]}">Read it</a></td></tr></table></td></tr>')
+
+    a(f'<tr><td align="center" style="padding:28px 24px 8px"><a href="{home}?ref=newsletter" style="background:{L["main"]};color:#ffffff;text-decoration:none;font-family:{SANS};font-weight:bold;font-size:15px;padding:13px 26px;border-radius:999px;display:inline-block">See every {_e(label)} show</a></td></tr>')
+    a(f'<tr><td align="center" style="padding:18px 24px 24px;font-family:{SANS};font-size:12px;color:#767676;line-height:1.6">'
+      f'You get the {_e(label)} newsletter because you have a Rain Or Shows account.<br>'
+      f'<a href="{SITE}/#/newsletter" style="color:#767676">Change city</a> \u00b7 '
+      '<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#767676">Unsubscribe</a><br>'
+      f'Rain Or Shows \u00b7 {ADDRESS}</td></tr>')
     a('</table></td></tr></table></body></html>')
 
-    d = os.path.join(here, "og", "newsletter")
-    os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, "latest.html"), "w", encoding="utf-8") as f:
+    out_dir = os.path.join(here, folder)
+    os.makedirs(out_dir, exist_ok=True)
+    _tidy_pictures(out_dir, today)
+    with open(os.path.join(out_dir, "latest.html"), "w", encoding="utf-8") as f:
         f.write("".join(P))
-    print(f"Wrote og/newsletter/latest.html ({len(nights)} nights, {len(feat)} cards, {len(notes)} Liner Notes)")
+    print(f"Wrote {folder}/latest.html ({len(nights)} nights, {len(feat)} pictures, {len(comedy)} comedy, {len(notes)} Liner Notes)")
     return subject

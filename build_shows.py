@@ -3770,6 +3770,11 @@ def _story_desc(body):
     return "Liner Notes on Rain Or Shows"
 
 
+def is_history_story(title):
+    """Titled "Today in <city> Live Music History": it lives in On This Day, not Liner Notes (srIsHist in index.html)."""
+    return bool(re.match(r"\s*(today|(on )?this day) in\b.*\bmusic history\b", title or "", re.I))
+
+
 def write_story_pages(rpc=None):
     """A share page per published Liner Notes story (Sep 23 2026): og/story/<slug>/
     so a shared link previews with the story's title, opening lines and cover
@@ -3797,7 +3802,7 @@ def write_story_pages(rpc=None):
             body = (full[0].get("body") if full else []) or []
         except Exception:
             pass
-        title = f"{r.get('title') or 'Liner Notes'} \u2014 Liner Notes on Rain Or Shows"
+        title = f"{r.get('title') or 'Liner Notes'} \u2014 {'' if is_history_story(r.get('title')) else 'Liner Notes on '}Rain Or Shows"
         img = (r.get("cover_url") or "").strip()
         if not img.startswith("http"):
             img = DEFAULT_OG_IMAGE
