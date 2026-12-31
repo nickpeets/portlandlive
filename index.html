@@ -1065,6 +1065,9 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .resale{margin:10px 0 2px}
   .resale-link{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);text-decoration:underline;text-underline-offset:3px}
   .resale-link:hover{color:var(--ink)}
+  .resale-btn{display:inline-block;padding:7px 14px;border:1.5px solid var(--rust);border-radius:6px;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);text-decoration:none}
+  .resale-btn:hover{background:var(--rust);color:#fff}
+  .resale-btn + .aff-note{margin-top:7px}
   .aff-note{font-family:'Bitter',Georgia,serif;font-size:12px;color:#7c6a55;margin-top:3px}
   .aff-note + .resale-link{display:inline-block;margin-top:6px}
   .sub-newvenue{background:rgba(243,234,215,.08);border-radius:10px;padding:10px 12px 4px;margin:0 0 12px}
@@ -7487,6 +7490,11 @@ function soldStrip(t){ const out = String(t || '').replace(_SOLD_RE, '').trim();
 function resaleIsMain(show){
   return !!(show && show.soldOut && /^https:\/\/vivid-seats\.pxf\.io\//.test(show.resaleUrl || ''));
 }
+// Still on sale: the venue's button stays first, resale is an outlined second button.
+function resaleIsSecond(show){
+  return !!(show && !resaleIsMain(show)
+    && /^https:\/\/vivid-seats\.pxf\.io\//.test(show.resaleUrl || ''));
+}
 function resaleBtnText(show){
   const n = Math.round(parseFloat(show.resaleFrom));
   return 'Resale tickets' + (n > 0 ? ' from $' + n : '');
@@ -7503,6 +7511,14 @@ function resaleLine(show){
   if(!/^https:\/\/vivid-seats\.pxf\.io\//.test(u)){
     // No resale line, but a tracked Tickets button still gets the disclosure.
     return tracked ? '<div class="resale"><div class="aff-note">Tickets through this link support Rain Or Shows.</div></div>' : '';
+  }
+  if(resaleIsSecond(show)){
+    // Tickets still on sale anywhere: the venue's button stays first and resale is a clear
+    // second button under it, for people after a better ticket (Dec 31 2026).
+    return '<div class="resale">'
+      + '<a class="resale-btn" href="' + esc(u) + '" target="_blank" rel="noopener sponsored">' + esc(resaleBtnText(show)) + '</a>'
+      + '<div class="aff-note">Resale on Vivid Seats. ' + (tracked ? 'Tickets through these links support Rain Or Shows.' : 'Tickets through this link support Rain Or Shows.') + '</div>'
+      + '</div>';
   }
   const from = show.resaleFrom ? ' \u2014 from $' + esc(String(Math.round(parseFloat(show.resaleFrom)))) : '';
   return '<div class="resale">'
@@ -15748,6 +15764,7 @@ html.ros-app.ros-peek .sw-ov{display:flex;pointer-events:none}
 .ad-sheet .bill-acts .venue-most-k{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3d574a;margin-right:4px;opacity:1}
 .ad-sheet .bill-act{background:#fbf6ea;border:1.5px solid #c9b994;color:#4a3526;border-radius:16px;padding:4px 12px;font-family:'Bitter',Georgia,serif;font-size:14px;text-decoration:none;box-shadow:none}
 .ad-sheet .resale{margin:0;padding:0}
+.ad-sheet .resale-btn{display:flex;align-items:center;justify-content:center;height:46px;padding:0 14px;border:2px solid #b5562b;border-radius:23px;color:#b5562b;font-size:16px;letter-spacing:.6px}
 .ad-sheet .resale-link{color:#b5562b;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.4px;text-transform:uppercase}
 .ad-sheet .aff-note{color:#6b5444;font-size:12.5px}
 /* Who's going: label, avatar stack + "Name and N others"; the full list (with Message buttons) folds out on tap. */
@@ -17414,10 +17431,11 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     wrap.appendChild(hd);
     // Move the page's own live sections in (they keep their handlers and re-render in place).
     var put = function(sel, slot){ var n = grid.querySelector(sel); if(n) hd.querySelector(slot).appendChild(n); return n; };
-    // On a sold-out show the resale note explains the button above it, so it comes before the band blurb.
-    if(resaleIsMain(s)) put('.resale', '.ad-slot-about');
+    // A resale button, or the note that explains one, stays right by the ticket button, before the band blurb.
+    var rsTop = resaleIsMain(s) || resaleIsSecond(s);
+    if(rsTop) put('.resale', '.ad-slot-about');
     put('.act-about', '.ad-slot-about');
-    if(!resaleIsMain(s)) put('.resale', '.ad-slot-about');
+    if(!rsTop) put('.resale', '.ad-slot-about');
     put('.bill-acts', '.ad-slot-bill');
     var side = grid.querySelector('.show-side');
     if(side){
