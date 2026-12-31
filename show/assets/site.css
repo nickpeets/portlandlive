@@ -32,11 +32,12 @@ ul.shows .v a{color:var(--soft)}
 /* photo listings: one show per row, always */
 .pics{list-style:none;display:grid;gap:22px;padding:6px 0}
 .pics a{display:block;background:var(--paper);color:#5a4636;border-radius:12px;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.35);text-decoration:none;font-size:17px;line-height:1.4}
-.pics .ph{display:block;aspect-ratio:16/11;background:var(--deep) var(--drop) center/auto 86% no-repeat;overflow:hidden}
+.pics .ph{display:block;aspect-ratio:5/4;background:var(--deep) var(--drop) center/auto 86% no-repeat;overflow:hidden}
 .pics .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .pics .n{display:block;font:400 25px/1.14 'Alfa Slab One',Georgia,serif;color:var(--ink);margin:14px 16px 5px;text-wrap:balance}
 .pics a:hover .n{text-decoration:underline}
-.pics .w{display:block;margin:0 16px 17px}
+.pics .w{display:block;margin:0 16px}
+.pics .go{display:inline-flex;align-items:center;min-height:44px;margin:12px 16px 17px;padding:0 20px;border-radius:22px;background:var(--tk);color:#fff;font:600 16px Oswald,Arial,sans-serif;letter-spacing:.3px}
 /* one venue */
 .hero{position:relative;border-radius:9px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;background:linear-gradient(var(--deep),#141d18);box-shadow:0 6px 14px rgba(0,0,0,.3)}
 .hero .wall{position:absolute;inset:-14px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:5px;transform:rotate(-2deg) scale(1.04)}
@@ -64,9 +65,10 @@ footer a{color:var(--cream);line-height:2.1}
   .hero .wall{grid-template-columns:repeat(4,1fr)}.wall.n1{grid-template-columns:1fr!important}.wall.n2{grid-template-columns:1fr 1fr!important}.wall.n3{grid-template-columns:repeat(3,1fr)!important}
   .wall.n8 i:nth-child(n+7){display:block}
   .hero{min-height:330px}.hero .in{padding:130px 26px 24px}h1{font-size:38px}
-  .pics a{display:grid;grid-template-columns:300px 1fr;grid-template-rows:1fr auto auto 1fr}
+  .pics a{display:grid;grid-template-columns:300px 1fr;grid-template-rows:1fr auto auto auto 1fr}
   .pics .ph{grid-row:1/-1}
   .pics .n{grid-column:2;grid-row:2;margin:0 24px 5px}
   .pics .w{grid-column:2;grid-row:3;margin:0 24px}
+  .pics .go{grid-column:2;grid-row:4;justify-self:start;margin:12px 24px 0}
   ul.shows li{grid-template-columns:120px 1fr}
 }

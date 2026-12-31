@@ -1496,7 +1496,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 html{--px-bg:#2f4539;--px-deep:#263a2f;--px-tk:#b5562b;--px-tape:rgba(235,155,95,.9)}
 html[data-px="sea"]{--px-bg:#0f2f5c;--px-deep:#0b2447;--px-tk:#1f5fb8;--px-tape:rgba(150,186,236,.9)}
 html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:rgba(240,163,95,.9)}
-.s-tk,.soon,.look-sw{display:none}
+.s-tk,.s-go,.soon,.look-sw{display:none}
 .px .list:not(.plain) .scard{cursor:pointer}
 .px-bg body,.px-bg .foot-bar{background:var(--px-bg)}
 .px-bg .masthead{background:var(--px-deep)}
@@ -1514,7 +1514,7 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
 .px .list:not(.plain){display:flex;flex-direction:column;gap:22px;padding:6px 0 8px}
 .px .list:not(.plain) .scard{display:flex;flex-direction:column;min-height:0;background:#f8f1e0;color:var(--ink);border:0;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.35);overflow:hidden;isolation:isolate}
 .px .list:not(.plain) .scard:hover{transform:none}
-.px .list:not(.plain) .s-media{display:block;align-self:stretch;width:auto;aspect-ratio:16/11;min-height:0;background:var(--px-bg);border-radius:0}
+.px .list:not(.plain) .s-media{display:block;align-self:stretch;width:auto;aspect-ratio:5/4;min-height:0;background:var(--px-bg);border-radius:0}
 .px .list:not(.plain) .s-img{object-position:50% 28%}
 .px .list:not(.plain) .s-scrim{background:none}
 /* No picture, or it didn't load: the city's raindrop. */
@@ -1535,6 +1535,8 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
 .px .list:not(.plain) .s-sub .s-miracle{background:#e3b23c;color:#3a2a10}
 .px .list:not(.plain) .s-tk{order:2;display:block;color:#5a4636;font:400 17px/1.4 'Bitter',Georgia,serif}
 .px .s-tk-d{white-space:nowrap}
+.px .list:not(.plain) .s-go{order:5;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;margin-top:9px;padding:0 20px;border-radius:22px;background:var(--rust);color:#fff;font:600 16px 'Oswald',sans-serif;letter-spacing:.02em;text-decoration:none}
+.px .list:not(.plain) .s-go::after{content:"";width:7px;height:7px;margin-left:10px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
 .px .s-tk-v{overflow-wrap:anywhere}
 .px .list:not(.plain) .scard:hover .rtitle{text-decoration:underline;text-underline-offset:4px}
 .px .list:not(.plain) .s-tally{order:4;margin:0;color:#5a4636;opacity:1;font-size:15px}
@@ -1639,12 +1641,12 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
 .px .list:not(.plain) .scard.promo{background:#fdf0c4;overflow:visible;box-shadow:0 0 0 3px #e3b23c,0 5px 14px rgba(0,0,0,.35)}
 .px .list:not(.plain) .promo .s-media{border-radius:12px 12px 0 0;overflow:hidden}
 .px .promo-ad{color:var(--ink);font-size:14px}
-.px .promo .soon{order:1;display:block;font:600 18px/1.25 'Oswald',sans-serif;color:var(--rust-deep);letter-spacing:.02em}
+.px .promo .soon{display:none;font:600 18px/1.25 'Oswald',sans-serif;color:var(--rust-deep);letter-spacing:.02em}
 .px .promo .promo-list{order:1;align-self:stretch}
 .px .promo-r{font-size:17px;padding:9px 0}.px .promo-r span{font-size:15px}
 .px .promo-gt:not(.out){top:-28px;width:150px;height:74px;border-radius:7px;transform:rotate(8deg)}
 .px .promo-gt:not(.out)::before{inset:5px;border-bottom:2px dashed rgba(58,42,16,.45)}
-@media(max-width:600px){.px .promo-gt.out{top:36px}.px .promo-shade{bottom:auto;aspect-ratio:16/11;border-radius:12px 12px 0 0}}
+@media(max-width:600px){.px .promo-gt.out{top:36px}.px .promo-shade{bottom:auto;aspect-ratio:5/4;border-radius:12px 12px 0 0}}
 @media(min-width:601px){.px .list:not(.plain) .promo .s-media{border-radius:12px 0 0 12px}}
 @media(prefers-reduced-motion:reduce){.promo-gt,.promo-gt>*,.promo-shade{transition:none!important;animation:none!important}}
 </style>
@@ -3863,7 +3865,7 @@ async function mountPromo(wrap){
     title.insertAdjacentHTML('afterend', '<div class="soon">' + (s.date === cityToday() ? 'Tonight' : 'Coming up ' + new Date(s.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + '</div>');
   } else {
     title.innerHTML = '<a class="rtitle promo-all" href="#/venue/' + encodeURIComponent(venueSlug(p.venue)) + '" data-venue="' + esc(p.venue) + '">' + esc(p.venue) + '</a>';
-    box.querySelectorAll('.s-tk,.s-sub,.s-tally,.s-foot').forEach(function(x){ x.remove(); });
+    box.querySelectorAll('.s-tk,.s-go,.s-sub,.s-tally,.s-foot').forEach(function(x){ x.remove(); });
     title.insertAdjacentHTML('afterend', '<div class="promo-list">' + shows.slice(0, 3).map(function(x){
       return '<a class="promo-r" href="#/show/' + encodeURIComponent(x._slug) + '"><span>' + esc(promoWhen(x)) + '</span>' + esc(x.title) + '</a>'; }).join('') + '</div>');
   }
@@ -5412,6 +5414,8 @@ function listOf(items, showDate){
 
     // The dated ticket of the photo listings (Dec 31 2026): drawn on the website only, shown only when html.px is on.
     const tk = PX_CARDS ? `<div class="s-tk"><span class="s-tk-d">${esc(pxDay(s.date))}${s.time ? ', ' + esc(showTimes(s).replace(/:00/g, '')) : ''}</span><span class="s-tk-s"> \u00b7 </span><span class="s-tk-v">${esc(s.venue)}</span></div>` : '';
+    // One button that says where a tap goes (Nick, Dec 31 2026: "which one do you click on to get into the show page?").
+    const go = PX_CARDS ? `<a class="s-go" href="#/show/${encodeURIComponent(s._slug || makeSlug(s))}" tabindex="-1" aria-hidden="true">See the show</a>` : '';
 
     if(eff === 'b'){
       // VERTICAL: the big image on top; below it, the same row the main list
@@ -5425,7 +5429,7 @@ function listOf(items, showDate){
         +     `<div class="s-title">${titleHtml}${heatBit}</div>`
         +     tk
         +     `<div class="s-sub">${venueLink}${nb}${ageBit}${reasonChip}</div>`
-        +     tallyHtml(s)
+        +     tallyHtml(s) + go
         +   `</div>`
         +   `<div class="s-foot">${heartBtn(s).replace('</button>', heartCountBit(s) + '</button>')}${listenBtn(s.title, s.venue)}${planBtn(s)}</div>`
         + `</div>`;
@@ -5439,7 +5443,7 @@ function listOf(items, showDate){
         +   `<div class="s-title">${titleHtml}${heatBit}</div>`
         +   tk
         +   `<div class="s-sub">${timeBit}${sep1}${dateBit}${dateBit?'<span class="s-brk s-brk-dt"></span>':''}${(dateBit||timeBit)?`<span class="rdot rdot-v">\u00b7</span>`:''}${venueLink}${(nb||ageBit||reasonChip)?'<span class="s-brk s-brk-ch"></span>':''}${nb}${ageBit}${reasonChip}</div>`
-        +   tallyHtml(s)
+        +   tallyHtml(s) + go
         + `</div>`
         + `<div class="s-foot">${heartBtn(s).replace('</button>', heartCountBit(s) + '</button>')}${listenBtn(s.title, s.venue)}${planBtn(s)}</div>`;
     }
@@ -15228,6 +15232,8 @@ html.ros-app .fest-set{background:#fffaf0}
       // In the photo listings the photo is most of the listing, so it opens the show like the rest of it (Nick,
       // Dec 31 2026). The show page has the whole picture.
       if(media && media.closest(".px .list:not(.plain)")) return;
+      // The short list on a phone too: a tap anywhere in a listing opens the show.
+      if(media && !media.closest(".show-detail-card") && media.closest("html:not(.ros-app) .scard") && matchMedia("(max-width:600px)").matches) return;
       var zi = media ? media.querySelector('img.s-img--zoom[data-lb="1"]') : null;
       if(zi){
         var src = zi.getAttribute("src");
