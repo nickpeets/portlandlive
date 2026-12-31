@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Small Ridgefield, Newberg and Estacada rooms move to Further Out
+
+**2026-12-31** (Nick: "If it's the big amphitheater in Ridgefield, it's got to be on the main page. But like smaller venues are in the further out section."). Ridgefield Craft Brewing, Old Liberty Theater, Stoller Wine Bar Newberg, Wolves & People Bar, Chehalem Valley Brewing, Chehalem Cultural Center and The Cazadero join OUT_OF_TOWN_VENUES; Cascades Amphitheater and ilani stay on the main page.
+
 ### Tim's "Today in Portland Live Music History" stories move into On This Day
 
 **2026-12-31** (Nick: "Tim has done a bunch of this day in Portland live music history. So we want to incorporate those and style them appropriately into the other section, and then just leave liner notes as a section where Tim can do essays or whatever"). A desk story titled "Today in <city> Live Music History: ..." now lives in On This Day, under "From our writers", drawn as the ticket, taped photo, cassette and handwritten setlist, with its byline. 13 stories today, 12 by Tim. Nothing in the database changed: srHistParts in index.html reads the text as typed, so edits at the desk still show, new ones land there by themselves, and every address and comment stays. Liner Notes keeps everything else. The rule is srIsHist (index.html), is_history_story (build_shows.py) and _is_history (newsletter.py). The apps still show On This Day only on the website, but a link straight to one of these stories opens in them.
