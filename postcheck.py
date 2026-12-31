@@ -96,7 +96,10 @@ def tonight(day, city="portland"):
     e = next((x for x in d.get("posts", []) if x["date"] == day), None)
     if not e: return [f"no TONIGHT post is ready for {day}"]
     out = []
-    if e.get("message"): out.append(link(e["link"], day=day))
+    if e.get("message"):
+        out.append(link(e["link"], day=day))
+        if e.get("image"): out.append(picture(e["image"]))   # other cities: Facebook's own picture
+        elif city != "portland": out.append("Facebook: no picture")
     if e.get("ig_message"):
         out.append(picture(e["ig_image"]) if e.get("ig_image") else "Instagram: no picture")
         if e.get("ig_link"): out.append(link(e["ig_link"], day=day))

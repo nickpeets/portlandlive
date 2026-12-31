@@ -47,6 +47,7 @@ out, _ = run([show("2026-12-14", "Crystal Ballroom", "Angine de Poitrine"),
 assert out[0]["act"] == "Other Band", out[0]; ok += 1
 # slow night (Dec 22 2026): nothing else qualifies -> Instagram uses Facebook's show
 out, _ = run([show("2026-12-14", "Laurelthirst Public House", "Jackstraw")], {})
+assert out[0]["image"] is None, "Portland's Facebook post keeps the link preview"; ok += 1
 assert out[0]["act"] == "Jackstraw" and out[0]["ig_act"] == "Jackstraw" and out[0]["ig_image"], out[0]; ok += 1
 # normal night: the two platforms still get different shows
 out, _ = run([show("2026-12-14", "Crystal Ballroom", "Band One"),
@@ -102,6 +103,7 @@ out = t.build_city(City, [show("2026-12-14", "The Showbox", "Band One"), show("2
                    today=datetime.date(2026, 12, 14), days=1, fetch=lambda u: b"{}", api_fetch=lambda u: b"{}")
 assert out[0]["act"] == "Band One" and out[0]["link"].startswith("https://rainorshows.com/seattle/show/"), out[0]; ok += 1
 assert out[0]["ig_image"] == "https://rainorshows.com/seattle/tonight/2026-12-14-ig.jpg", out[0]; ok += 1
+assert out[0]["image"] == "https://rainorshows.com/seattle/tonight/2026-12-14.jpg", out[0]; ok += 1
 assert os.path.exists(os.path.join(d, "seattle", "tonight", "posts.json")) and not os.path.exists(os.path.join(d, "og")); ok += 1
 assert before == (t.TIERS, t.RUST, t.FOREST, t.FOOT_SITE, t.VENUE_FB); ok += 1
 shutil.rmtree(d)

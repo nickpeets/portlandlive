@@ -661,6 +661,14 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
                 entry["ig_image"] = f"{SITE}/{folder}/{day}-ig.jpg"
             except Exception as e:  # noqa: BLE001
                 print(f"WARN tonight ig card {day}: {e}")
+        # Seattle, Austin and later cities: Facebook gets the same redrawn picture as Instagram (Nick, Dec 31 2026:
+        # "the format is not as we had agreed upon"). Portland keeps the link preview.
+        if s and SCENE:
+            try:
+                make_card(s, entry["act"], os.path.join(here, folder, f"{day}.jpg"), fetch=fetch)
+                entry["image"] = f"{SITE}/{folder}/{day}.jpg"
+            except Exception as e:  # noqa: BLE001
+                print(f"WARN tonight fb card {day}: {e}")
         out.append(entry)
         if day == today.isoformat():
             history[day] = {"fb": (entry.get("act") or "").split(" w/ ")[0].lower() or None,
