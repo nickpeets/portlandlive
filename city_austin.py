@@ -549,8 +549,23 @@ def _caps(s):
     return " ".join(x if i and x in small and not w[i - 1].endswith(":") else _re.sub(r"[a-z\u00e0-\u00ff]", lambda m: m.group(0).upper(), x, count=1) for i, x in enumerate(w))
 
 
+def _day_iso(s):
+    import datetime as _dt
+    return _dt.date.fromisoformat(s)
+
+
+_FALLOUT_EB = "https://www.eventbrite.com/o/fallout-theater-16738257328"
+
+
 def parse_fallout(text, today):
+    """Its own page stops at the next 24 shows; its Eventbrite page has the rest."""
     items = []
+    if '"upcomingEvents"' in text:
+        sv = _sv()
+        for e in filter(None, map(sv._eb_norm, sv._eventbrite_upcoming(text) + sv._eb_more_events(text, label="Fallout Theater", org_url=_FALLOUT_EB))):
+            if not e["cancelled"] and not _CLASS.search(e["name"]):
+                items.append(("Fallout Theater", _day_iso(e["date"]), e["time"], e["name"], e["url"], e["img"], "", e["price"], e["url"]))
+        return _comedy(_rows(items, today))
     for c in _soup(text).select("article.wfea-card-list-item"):
         a, when, im = c.select_one(".eaw-title a[href]"), _txt(c.select_one("time")), c.select_one("img[data-src]")
         if a and not _CLASS.search(_txt(a)):
@@ -601,7 +616,8 @@ def parse_greenroom(text, today):
             continue
         m = _re.match(r"(.+?)\s+[A-Z][a-z]{2}, ([A-Z][a-z]{2} \d{1,2})\b", _txt(box))
         if m:
-            items.append(("The Green Room", _day(m.group(2), today), "", m.group(1), a["href"], "", "", "", ""))
+            name = _re.sub(r"(?i)^story time with ", "", m.group(1))   # a comic's own night, not children's story time
+            items.append(("The Green Room", _day(m.group(2), today), "", name, a["href"], "", "", "", ""))
     return _comedy(_rows(items, today))
 
 
@@ -1145,7 +1161,7 @@ SOURCES = [
     {"name": "East Austin Comedy Club (seat counts)", "parser": parse_eastaustin, "urls": _eac_urls()},
     {"name": "ColdTowne Theater (browser)", "parser": parse_coldtowne, "browser": {"settle_s": 6, "click_next": ".wpgb-load-more", "times": 2},
      "urls": ["https://coldtownetheater.com/live-shows/"]},
-    {"name": "Fallout Theater", "parser": parse_fallout, "tls": True, "urls": ["https://falloutcomedy.com/comedy-shows/"]},
+    {"name": "Fallout Theater", "parser": parse_fallout, "tls": True, "urls": ["https://falloutcomedy.com/comedy-shows/", _FALLOUT_EB]},
     {"name": "Esther's Follies", "parser": parse_esthers, "urls": ["https://www.esthersfollies.com/"]},
     {"name": "ComedySportz Austin", "parser": parse_comedysportz,
      "urls": ["https://3common.com/partner/events?referral_code=comedysportzaustin&filter=upcoming&sort=start&direction=asc&page=0&limit=50"]},
@@ -1195,6 +1211,10 @@ _HOME = [
 ]
 # Round 1 (_HOME, Dec 29 2026) is done: its copies are what the readers above were written on. Round 2 is the
 # rooms whose first page held no calendar.
+SHORT_HORIZON_OK = {
+    "Gnar Bar": "2026-12-31: a weekly schedule with no dates on its own page, so four weeks are listed",
+}
+
 # Every reader is written, so nothing to capture; add ("name", "url"[, "browser"]) here to look at a new site.
 # Round 6 (Nick, Dec 29 2026: "Is 52 venues really all there is?"): the rooms the first list left out.
 CAPTURE = [

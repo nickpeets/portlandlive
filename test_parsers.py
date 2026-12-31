@@ -2863,6 +2863,10 @@ def austin_comedy_check():
     seen = [(r["date"], r["time"], r["title"], bool(r.get("soldOut"))) for r in ca.parse_sunset(box, T) + moth]
     right = [("2027-01-02", "8:00 PM", "The Spotlight: Comedy Show", False), ("2027-01-11", "8:00 PM", "Kill Tony", True),
              ("2027-01-18", "7:00 PM", "Mothership Open Mic And Crew Show", False)]
+    eb = ca.parse_fallout('{"upcomingEvents": [{"id": "1", "name": "Mutant Night", "start_date": "2027-02-05", "start_time": "20:30:00", "url": "https://www.eventbrite.com/e/1?x=1"}]}', T)
+    if [(r["date"], r["time"], r["title"]) for r in eb] != [("2027-02-05", "8:30 PM", "Mutant Night")] or "Jason Vest" not in [r["title"] for r in got["greenroom"]]:
+        print(f"  FAIL austin comedy                 Eventbrite page {eb}; Green Room {[r['title'] for r in got['greenroom']]}")
+        sys.exit(1)
     bad = [r for v in got.values() for r in v if not r["title"] or r["contentType"] != "comedy" or r["venue"] not in ca.VENUES]
     saved = ca.parse_mothership(open(os.path.join(HERE, "austin", "mothership.json"), encoding="utf-8").read(), T)
     if short or bad or seen != right or not saved or got["comedysportz"][0]["time"] != "7:30 PM":
