@@ -45,12 +45,18 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
 says what is ready and what is missing. Then try it by hand on the website and in the app view (`/?app=1`): tap a show,
 reload, share link, Back, a venue page, a past show, the big ticket button, the resale link.
 
-## 5. Open it (only after Nick says yes)
+## 5. Socials first
+
+Nick, Dec 31 2026: "don't open a city unless the socials are set up." Prepare the Facebook Page and Instagram kit (name,
+handle, bio, picture, cover, first posts); Nick creates the accounts and approves the posts. The website link goes on the
+accounts, and the first post goes out, only once the city is live.
+
+## 6. Open it (only after Nick says yes)
 
 1. `python3 new_city.py open <key>` on the branch: search engines, footer, app links, sitemap line.
 2. Squash-merge the branch into main (the saved pages would bloat its history).
 3. Run supabase/schema-band-alerts-<key>.sql in Supabase.
 4. Run the city's listings job once, then repeat the hand check on the real site.
 5. On This Day: the first stories in history/<key>.json (rules: history/MEDIA.md), then a daily task like Seattle's.
-6. Socials: Nick creates the accounts; posts as in Seattle, each shown to him first.
+6. Put the city's address on both accounts, check it opens, then post.
 7. Later: closed rooms to find (`GHOSTS_<CODE>` in index.html).
