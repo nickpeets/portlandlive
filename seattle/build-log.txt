@@ -4,19 +4,20 @@ Seattle: build for 2026-12-30
   Little Red Hen (calendar): 1 shows
   Town Hall Seattle (Tribe REST): 10 shows
   Nectar Lounge + Hidden Hall (calendar JSON-LD): 107 shows
-  El Corazon + The Funhouse (calendar): 77 shows
+  El Corazon + The Funhouse (calendar): 78 shows
   Neumos (events): 12 shows
   Central Saloon (JSON-LD): 12 shows
   The Royal Room (calendar): 46 shows
   Substation (event feed): 51 shows
-  Dimitriou's Jazz Alley (calendar): 81 shows
+  WARN: Dimitriou's Jazz Alley (calendar): ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')) (https://www.jazzalley.com/www-home/calendar.jsp)
+  Dimitriou's Jazz Alley (calendar): 0 shows
   The Triple Door (mainstage calendar): 3 shows
   Skylark Cafe (calendar): 6 shows
-  note: Ticketmaster says 2026-12-30 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
-  note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
+  KEPT: Dimitriou's Jazz Alley -- scraped 0 today; showing 81 from the last good scrape (0 day(s) ago)
+  note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-30 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
-  Ticketmaster: 3 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
-  Ticketmaster: 602 events -> 66 matched to venue rows, 510 added
+  Ticketmaster: 2 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
+  Ticketmaster: 600 events -> 65 matched to venue rows, 510 added
   Not shows: 5 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
@@ -28,14 +29,16 @@ Seattle: build for 2026-12-30
   Same-act twins: 1 row(s) merged into the listing already there (one act, one room, one night)
   Multi-show nights: 1 row(s) carry more than one show time (early + late)
   Left out: 32 show(s) at excluded rooms
-  Vivid: 993 catalog nights at our rooms -> 448 resale links
-  Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 91; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 48; Tacoma Little Theatre 34; ShoWare Center 28; Q Nightclub - Seattle 26; Angel of the Winds Arena 24; Bagley Wright Theatre 21; Mount Baker Theatre 21; Tacoma Dome 19; Alaska Airlines Arena 17; Edmonds Center for the Arts 16; Seattle University Redhawk Center 15; Arctic Club Hotel 12; Baba Yaga 11; Muckleshoot Events Center 8; Nate Jacksons Super Funny Comedy Club 8; Woodland Park Zoo 8; McMenamins Elks Temple 7; Airport Tavern 7; Emerald Queen Casino 6; Bainbridge Performing Arts 6; APEX Art and Culture Center 5; Seattle Public Library 5; Seattle Repertory Theatre 5; The Museum of Flight 4; The Historic Roxy Theatre 4; Seattle Convention Center 4
+  Vivid: 990 catalog nights at our rooms -> 448 resale links
+  Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 91; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 48; ShoWare Center 28; Q Nightclub - Seattle 26; Angel of the Winds Arena 24; Mount Baker Theatre 21; Tacoma Dome 19; Edmonds Center for the Arts 17; Alaska Airlines Arena 17; Arctic Club Hotel 15; Seattle University Redhawk Center 15; Tacoma Little Theatre 14; Bagley Wright Theatre 12; Baba Yaga 11; National Nordic Museum 10; Muckleshoot Events Center 8; Nate Jacksons Super Funny Comedy Club 8; Woodland Park Zoo 8; McMenamins Elks Temple 7; Airport Tavern 7; Seattle Public Library 6; Emerald Queen Casino 6; Bainbridge Performing Arts 6; APEX Art and Culture Center 5; Seattle Repertory Theatre 5; The Museum of Flight 4; The Historic Roxy Theatre 4
   band edits: 5
   Act keys: 918 rows with acts, 3 first seen today (3 upcoming)
-  Picks: 23 candidates, 16 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,948); Brandi Carlile: Burn The Set (52,948); Brandi Carlile: Burn The Set (52,948); Brandi Carlile: Burn The Set (52,948); High On Fire (18,640)
-  Pages: 985 show pages, 66 venue pages; hubs tonight 7, week 54, weekend 26 (/seattle)
-  Sitemap: 1056 urls
-Wrote 985 Seattle shows across 53 venues ({'venue feed': 507, 'ticketmaster': 478}); 66 rooms in venues.json
+  Picks: 22 candidates, 14 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,956); Brandi Carlile: Burn The Set (52,956); Brandi Carlile: Burn The Set (52,956); Brandi Carlile: Burn The Set (52,956); High On Fire (18,640)
+Archive: +0 new past show(s), 145 total in archive.json
+  SEO page skipped (name too long): show/2026-12-18-el-corazon-rain-city-doom-fest-2026-w-yob-king-woman-earthless-c...
+  Pages: 1125 show pages, 66 venue pages; hubs tonight 6, week 52, weekend 25 (/seattle)
+  Sitemap: 1057 urls
+Wrote 986 Seattle shows across 53 venues ({'venue feed': 508, 'ticketmaster': 478}); 66 rooms in venues.json
      113  Chop Suey
       80  Dimitriou's Jazz Alley
       79  The Neptune Theatre
@@ -46,7 +49,7 @@ Wrote 985 Seattle shows across 53 venues ({'venue feed': 507, 'ticketmaster': 47
       45  The Royal Room
       44  Paramount Theatre
       43  El Corazon
-      31  The Funhouse
+      32  The Funhouse
       26  The Showbox
       25  Showbox SoDo
       24  Taper Auditorium

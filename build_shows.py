@@ -210,6 +210,24 @@ def prefer_venue_feed(shows):
         print(f"  Venue's own feed wins: {dropped} other-source row(s) dropped ({', '.join(VENUE_OWN_FEED)})")
     return out
 
+# Shows you watch from home (Dec 31 2026, Nick): no room to scrape, so they are
+# listed here. The site drops Directions / Miracles / Listen for these venues
+# (ONLINE_VENUES in index.html) and seo_pages.py marks them as online events.
+# Past dates fall out of the feed by themselves. Portland only: Rachelle
+# Cochran is a Portland comic.
+ONLINE_SHOWS = [
+    {"title": "Opening Night with Rachelle Cochran", "venue": "Tomatoes",
+     "neighborhood": "Online, watch from home", "address": "",
+     "date": "2027-01-10", "time": "7:00 PM", "venueUrl": "https://throwtomatoes.lol/",
+     "imageUrl": "https://rainorshows.com/assets/tomatoes-opening-night.jpg",
+     "age": "18+", "price": "Free", "contentType": "comedy", "ticketer": None,
+     "about": "Portland\u2019s own Rachelle Cochran, one of Willamette Week\u2019s Funniest Five of 2025, "
+              "plays the first Tomatoes show. Four comics, three rounds, one winner. You watch from your "
+              "phone or computer, and you decide who stays: laugh, or throw a tomato. Free to watch with "
+              "a free account."},
+]
+
+
 def split_fill_only(shows):
     """Pull out rows a source marked "_fill_only" (McMenamins' Crystal Ballroom
     list, Dec 29 2026). Returns (other rows, fill rows)."""
@@ -3052,6 +3070,7 @@ def main():
     # Ticketmaster) has placed its rows; see apply_fill_only.
     shows, _fill = split_fill_only(shows)
     shows = fold_submissions(shows, fetch_approved_submissions())
+    shows += [dict(s) for s in ONLINE_SHOWS]
     festival_apply(shows)
     # Any row missing its neighborhood or address gets them from VENUE_INFO
     # when the venue is on file -- a submission for a known room, or a room
