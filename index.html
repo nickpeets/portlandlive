@@ -1066,7 +1066,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .resale-link{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);text-decoration:underline;text-underline-offset:3px}
   .resale-link:hover{color:var(--ink)}
   .aff-note{font-family:'Bitter',Georgia,serif;font-size:12px;color:#7c6a55;margin-top:3px}
-  .aff-note + .resale-link{display:inline-block;margin-top:6px}
+  .aff-venue{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
   .sub-newvenue{background:rgba(243,234,215,.08);border-radius:10px;padding:10px 12px 4px;margin:0 0 12px}
   .sub-hint{font-family:'Bitter',Georgia,serif;font-size:13px;opacity:.8;margin:0 0 8px}
   .sub-page{max-width:560px;margin:0 auto;padding:8px 0 32px}
@@ -7495,9 +7495,9 @@ function resaleLine(show){
   const u = (show && show.resaleUrl) || '';
   if(resaleIsMain(show)){
     return '<div class="resale">'
-      + '<div class="aff-note">Resale on Vivid Seats. Tickets through this link support Rain Or Shows.</div>'
-      + (show.venueUrl ? '<a class="resale-link" href="' + esc(show.venueUrl) + '" target="_blank" rel="noopener">Sold out \u00b7 venue page</a>' : '')
-      + '</div>';
+      + '<div class="aff-note">Resale on Vivid Seats. Tickets through this link support Rain Or Shows.'
+      + (show.venueUrl ? ' <a class="aff-venue" href="' + esc(show.venueUrl) + '" target="_blank" rel="noopener">Venue page</a>' : '')
+      + '</div></div>';
   }
   const tracked = !!(show && show.affiliateUrl);      // the Tickets button itself is a tracked link (Ticketmaster/TicketWeb via Impact, Sep 21 2026)
   if(!/^https:\/\/vivid-seats\.pxf\.io\//.test(u)){
@@ -15929,6 +15929,14 @@ html.ros-app .bp-past{display:none}
 .ad-sheet .ad-hint{font-size:14px}
 .ad-sheet .resale-link{font-size:16px}
 .ad-sheet .aff-note{font-size:14px}
+/* Date line reads as one sentence; only SOLD OUT is a tag, solid so it can't be mistaken for the age (Dec 31 2026). */
+.ad-when{column-gap:0;row-gap:6px}
+.ad-fact{font-family:'Oswald',sans-serif;font-size:16px;color:#4a3526}
+.ad-fact::before{content:'\00b7';margin:0 7px;color:#a14a23}
+.ad-sold{margin-left:10px;padding:2px 8px;border-radius:4px;background:#4a3526;color:#f3ead7;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.8px;text-transform:uppercase}
+.ad-dir .go{background:transparent;border:1.5px solid rgba(243,234,215,.6);box-shadow:none}
+.ad-tix{margin-bottom:2px}
+.ad-hero.has-img .txt,.ad-hero.has-img .shade{display:none}
 .ad-bar .w{font-size:16px}
 /* Deck */
 html.ros-app .sw-venue{font-size:15px}
@@ -17381,8 +17389,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var s = show, p = palOf(s), sl = slugOf(s);
     var hd = document.createElement('div'); hd.className = 'ad';
     var dl = (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) || '';
-    var chips = chipsOf(s).map(function(c){ return '<span class="ad-chip">' + e(c) + '</span>'; }).join('')
-      + (s.soldOut && kind === 'upcoming' ? '<span class="ad-chip sold">Sold out</span>' : '');
+    var chips = chipsOf(s).map(function(c){ return '<span class="ad-fact">' + e(c) + '</span>'; }).join('')
+      + (s.soldOut && kind === 'upcoming' ? '<span class="ad-sold">Sold out</span>' : '');
     var mh = typeof mapsHref === 'function' ? mapsHref(s.address, s.venue) : '';
     var url = kind === 'upcoming' ? (s.affiliateUrl || s.venueUrl || '') : '';
     var fb = /(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(s.venueUrl).hostname; }catch(_){ return ''; } })());
