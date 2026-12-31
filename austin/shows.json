@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T19:12:11+00:00",
+  "generated": "2026-12-31T19:49:33+00:00",
   "city": "Austin",
   "source": "Ticketmaster + venue feeds",
   "counts": {
@@ -20,20 +20,24 @@
         "why": ""
       },
       {
-        "venue": "United Heritage Hall",
-        "kind": "partial",
-        "scraped": 2,
-        "usual": 32,
-        "added": 32,
-        "since": "2026-12-29",
-        "drops": "2027-01-06",
-        "days": 2,
-        "why": ""
+        "venue": "Kick Butt Coffee",
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 5,
+        "since": "2026-12-31",
+        "drops": "2027-01-08",
+        "days": 0,
+        "why": "ChallengeError: challenge signature 'One moment' from https://kickbuttcoffee.com/"
       },
       {
-        "venue": "Meanwhile Brewing",
-        "kind": "empty",
-        "why": "fetched OK but the reader found no events"
+        "venue": "Saxon Pub",
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 96,
+        "since": "2026-12-31",
+        "drops": "2027-01-08",
+        "days": 0,
+        "why": "ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2"
       },
       {
         "venue": "Cactus Cafe",
@@ -41,6 +45,11 @@
         "scraped": 10,
         "furthest": "2027-01-29",
         "days": 29
+      },
+      {
+        "venue": "Resale ticket list",
+        "kind": "note",
+        "text": "Vivid's list didn't come; 445 links kept from 2026-12-31, dropped after 3 days."
       }
     ]
   },
@@ -108,7 +117,7 @@
       ],
       "firstSeen": "2026-12-29",
       "pickable": true,
-      "buzz": 48524
+      "buzz": 48525
     },
     {
       "title": "Magoo",
