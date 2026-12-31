@@ -17413,8 +17413,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     wrap.appendChild(hd);
     // Move the page's own live sections in (they keep their handlers and re-render in place).
     var put = function(sel, slot){ var n = grid.querySelector(sel); if(n) hd.querySelector(slot).appendChild(n); return n; };
+    // On a sold-out show the resale note explains the button above it, so it comes before the band blurb.
+    if(resaleIsMain(s)) put('.resale', '.ad-slot-about');
     put('.act-about', '.ad-slot-about');
-    put('.resale', '.ad-slot-about');
+    if(!resaleIsMain(s)) put('.resale', '.ad-slot-about');
     put('.bill-acts', '.ad-slot-bill');
     var side = grid.querySelector('.show-side');
     if(side){
