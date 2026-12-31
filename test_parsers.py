@@ -2441,6 +2441,18 @@ def seattle_dec31_check():
     print("  ok   seattle dec 31                Triple Door's next month 24, Darrell's 21, Egan's 13")
 
 
+def further_out_check():
+    """Dec 31 2026 (Nick): Aurora Vineyards belongs in Further Out; the flag must not touch anything else on the show."""
+    import build_shows as bs
+    rows = [{"venue": v, "address": "x", "outOfTown": True} for v in ("Aurora Vineyards", "PRAx", "Doug Fir Lounge")]
+    bs.mark_out_of_town(rows)
+    if [r.get("outOfTown") for r in rows] != [True, True, None] or any(r["address"] != "x" for r in rows):
+        print(f"  FAIL further out                   {rows}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   further out                   Aurora Vineyards marked, address kept, Doug Fir not")
+
+
 def vivid_retry_check():
     """Dec 31 2026: the resale list timing out once took every resale link off a city; it gets three tries."""
     import tempfile, datetime as _dt
@@ -2886,6 +2898,7 @@ if __name__ == "__main__":
     seattle_dec31_check()
     every_city_check()
     vivid_retry_check()
+    further_out_check()
     seattle_townhall_check()
     seattle_rooms_check()
     seattle_rooms2_check()

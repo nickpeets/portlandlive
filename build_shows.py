@@ -1851,6 +1851,7 @@ OUT_OF_TOWN_VENUES = {
     "WOW Hall",                   # Eugene
     "PRAx",                       # Corvallis (Oregon State, Dec 15 2026)
     "The Pickled Fish",           # Long Beach WA
+    "Aurora Vineyards",           # Aurora (Nick, Dec 31 2026: about 20 miles, but he wants it here)
     "Hayden Homes Amphitheater",  # Bend
     "Gorge Amphitheatre",         # George WA
     "Volcanic Theatre Pub",       # Bend
