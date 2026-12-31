@@ -148,6 +148,11 @@ def is_online(s):
     return (s.get("venue") or "") in ONLINE_VENUES
 
 
+def resale_is_main(s):
+    """Sold out with a tracked resale link: resale is the main button (same rule as index.html)."""
+    return bool(s.get("soldOut")) and (s.get("resaleUrl") or "").startswith("https://vivid-seats.pxf.io/")
+
+
 def ticket_link(s):
     """(url, rel). The affiliate link only ever rides the Tickets button."""
     if (s.get("affiliateUrl") or "").startswith("http"):
@@ -365,10 +370,18 @@ class Pages:
             facts.append(f"<div>{esc(' · '.join(extra))}</div>")
         btns = ""
         url, rel = ticket_link(s)
-        if upcoming and url:
+        if upcoming and resale_is_main(s):
+            # No price here: it moves daily and would rewrite the page every build.
+            btns += f"<a class=\"cta\" href=\"{esc(s['resaleUrl'])}\" rel=\"sponsored noopener\">Resale tickets</a>"
+        elif upcoming and url:
             btns += f"<a class=\"cta\" href=\"{esc(url)}\" rel=\"{rel}\">{'Watch free' if is_online(s) else 'Tickets &amp; info'}</a>"
         btns += (f"<a class=\"cta alt\" data-app href=\"/#/show/{slug}\">"
                  + ("Who&rsquo;s going &amp; comments" if upcoming else "Photos &amp; who was there") + "</a>")
+        if upcoming and resale_is_main(s):
+            venue_url = s.get("venueUrl") or ""
+            btns += ("<p style=\"font-size:14px;margin:10px 0 0\">Resale on Vivid Seats. Tickets through this link support Rain Or Shows."
+                     + (f" <a href=\"{esc(venue_url)}\" rel=\"noopener\">Sold out &middot; venue page</a>" if venue_url.startswith("http") else "")
+                     + "</p>")
         img = (f"<img src=\"{esc(image)}\" alt=\"{esc(title)} poster\" loading=\"lazy\">"
                if image and not image.endswith("/logo_share.png") else "")
         if not upcoming:

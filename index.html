@@ -1066,6 +1066,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .resale-link{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);text-decoration:underline;text-underline-offset:3px}
   .resale-link:hover{color:var(--ink)}
   .aff-note{font-family:'Bitter',Georgia,serif;font-size:12px;color:#7c6a55;margin-top:3px}
+  .aff-note + .resale-link{display:inline-block;margin-top:6px}
   .sub-newvenue{background:rgba(243,234,215,.08);border-radius:10px;padding:10px 12px 4px;margin:0 0 12px}
   .sub-hint{font-family:'Bitter',Georgia,serif;font-size:13px;opacity:.8;margin:0 0 8px}
   .sub-page{max-width:560px;margin:0 auto;padding:8px 0 32px}
@@ -7472,14 +7473,31 @@ function mapsHref(address, venue){
 // A second, smaller line under the Tickets button on the show page --
 // never the button itself, never on cards, never near Miracles -- with the
 // decided disclosure beneath it.
+// One exception, a sold-out show: see resaleIsMain below.
 // Sold out (Sep 25 2026). The build sets show.soldOut from the venue's own
 // signals. Titles that say it ("SOLD OUT: X", "X - SOLD OUT -", "X (SOLD
 // OUT)") are shown without the words -- the chip says it instead. Display
 // only: the page address and stubs still use the title as the venue wrote it.
 const _SOLD_RE = /(^\s*sold[\s-]*out\s*[:!\-\u2013\u2014|]+\s*)|(\s*[\-\u2013\u2014(\[|]\s*sold[\s-]*out\s*[\-\u2013\u2014)\]!]*\s*$)|(^\s*[(\[]\s*sold[\s-]*out\s*[)\]]\s*)/i;
 function soldStrip(t){ const out = String(t || '').replace(_SOLD_RE, '').trim(); return out || String(t || ''); }
+// A sold-out show with a tracked resale link (Dec 31 2026, Nick): the box office
+// has nothing left to sell, so resale is the main button and the venue page is
+// the small link under it. Every other show keeps its Tickets button.
+function resaleIsMain(show){
+  return !!(show && show.soldOut && /^https:\/\/vivid-seats\.pxf\.io\//.test(show.resaleUrl || ''));
+}
+function resaleBtnText(show){
+  const n = Math.round(parseFloat(show.resaleFrom));
+  return 'Resale tickets' + (n > 0 ? ' from $' + n : '');
+}
 function resaleLine(show){
   const u = (show && show.resaleUrl) || '';
+  if(resaleIsMain(show)){
+    return '<div class="resale">'
+      + '<div class="aff-note">Resale on Vivid Seats. Tickets through this link support Rain Or Shows.</div>'
+      + (show.venueUrl ? '<a class="resale-link" href="' + esc(show.venueUrl) + '" target="_blank" rel="noopener">Sold out \u00b7 venue page</a>' : '')
+      + '</div>';
+  }
   const tracked = !!(show && show.affiliateUrl);      // the Tickets button itself is a tracked link (Ticketmaster/TicketWeb via Impact, Sep 21 2026)
   if(!/^https:\/\/vivid-seats\.pxf\.io\//.test(u)){
     // No resale line, but a tracked Tickets button still gets the disclosure.
@@ -7536,7 +7554,8 @@ function renderShowDetail(wrap, show, kind){
     actions = '<div class="show-actions">'
       // A Facebook event link is where a free show's details live, not a
       // ticket sale -- label it for what it is (Wild Hare, Sep 17 2026).
-      + ((show.affiliateUrl || show.venueUrl) ? '<a class="tix" href="'+esc(show.affiliateUrl || show.venueUrl)+'" target="_blank" rel="' + (show.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">'
+      + (resaleIsMain(show) ? '<a class="tix" href="' + esc(show.resaleUrl) + '" target="_blank" rel="noopener sponsored">' + esc(resaleBtnText(show)) + '</a>'
+        : (show.affiliateUrl || show.venueUrl) ? '<a class="tix" href="'+esc(show.affiliateUrl || show.venueUrl)+'" target="_blank" rel="' + (show.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">'
           + (/(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(show.venueUrl).hostname; }catch(_){ return ''; } })()) ? 'More info' : (show.soldOut ? 'Sold out \u00b7 venue page' : isOnlineVenue(show.venue) ? 'Watch free' : 'Tickets'))
           + '</a>' : '')
       // Reserve by email (Bernese Mountain Series, Oct 17 2026).
@@ -17378,7 +17397,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
           + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'
           + '<div class="ad-when"><b>' + e(dl + (s.time ? ' · ' + (typeof showTimes === 'function' ? showTimes(s) : s.time) : '')) + '</b>' + chips + '</div></div>'
         // Tickets live on the page, not the bottom bar (Nick, Dec 15 2026): the bar is Listen / Heart / I'm going.
-        + (kind === 'upcoming' && url ? '<a class="ad-tix" href="' + e(url) + '" target="_blank" rel="' + (s.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">' + (fb ? 'More info' : s.soldOut ? 'Sold out · venue page' : isOnlineVenue(s.venue) ? 'Watch free' : 'Get tickets') + ' <span aria-hidden="true">↗</span></a>' : '')
+        + (kind === 'upcoming' && resaleIsMain(s) ? '<a class="ad-tix" href="' + e(s.resaleUrl) + '" target="_blank" rel="noopener sponsored">' + e(resaleBtnText(s)) + ' <span aria-hidden="true">↗</span></a>'
+          : kind === 'upcoming' && url ? '<a class="ad-tix" href="' + e(url) + '" target="_blank" rel="' + (s.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">' + (fb ? 'More info' : s.soldOut ? 'Sold out · venue page' : isOnlineVenue(s.venue) ? 'Watch free' : 'Get tickets') + ' <span aria-hidden="true">↗</span></a>' : '')
         + '<div class="ad-slot-about"></div>'
         + (mh ? '<a class="ad-dir" href="' + mh + '" target="_blank" rel="noopener">' + ICON.pin + '<span class="m"><span>' + e(s.venue || 'Directions') + '</span><span>' + e(s.address || hood(s) || 'Open in Maps') + '</span></span><span class="go">Directions</span></a>' : '')
         + '<div class="ad-slot-bill"></div>'
