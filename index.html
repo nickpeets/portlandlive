@@ -43,7 +43,7 @@
   document.documentElement.classList.add('ros-city-path');
 }catch(_){}})();
 </script>
-<style>html.ros-city-path .foot-pdx,html.ros-app .foot-cities{display:none}</style>
+<style>html.ros-app .foot-cities{display:none}</style>
 <style>html.ros-boot{background:#3f6555 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center 45%/44px 55px no-repeat;height:100%;overflow:hidden}html.ros-boot body{visibility:hidden}</style>
 <!-- Impact.com publisher verification: proves ownership of the domain for the affiliate
      account. A passive meta tag -- no script, no tracking, no data leaves the page. -->
@@ -833,7 +833,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 /* The feed is scraped, so it will be wrong sometimes. Saying so plainly and
    giving people a way to report it is the honest version. Stopgap until the
    Submission API lands -- swap the mailto for the form then. */
-.foot-correct{margin-top:14px;padding-top:12px;border-top:1px solid rgba(243,234,215,.18);display:inline-block}
+.foot-correct{margin-top:6px}
 .foot-correct a{text-decoration:underline;text-underline-offset:2px}
 .foot-bar .brand{display:inline-flex;align-items:center;gap:9px;margin-bottom:8px}
 /* The logo is #3d574a, which sits almost on top of the --water-dd footer
@@ -1077,10 +1077,31 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .nl-city{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;background:#fff;border:1px solid rgba(61,87,74,.25);border-radius:10px;font-size:17px;color:var(--ink,#4a3526);cursor:pointer}
   .nl-city input{width:20px;height:20px;accent-color:var(--rust)}
   .nl-msg{min-height:1.4em;font-size:15px}
+  .nlb{--nl-bg:#2f4539;--nl-soft:#dfe5d3;--nl-dim:#b9c8b6;display:flex;background:var(--nl-bg);border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25);margin:14px 0;grid-column:1/-1}
+  .nlb[data-city="sea"]{--nl-bg:#0f2f5c;--nl-soft:#dbe6f5;--nl-dim:#abc3e2}
+  .nlb[data-city="aus"]{--nl-bg:#2f2148;--nl-soft:#e8def4;--nl-dim:#c3b3da}
+  .nlb-pic{flex:0 0 168px;position:relative}
+  .nlb-pic i{position:absolute;left:50%;top:50%;width:1200px;height:420px;margin:-202px 0 0 -236px;clip-path:path('M236 18C236 18 99 160 99 250A137.5 137 0 0 0 374 250C374 160 236 18 236 18Z');transform-origin:236px 202px;transform:scale(.38)}
+  .nlb-b{flex:1;min-width:0;padding:20px 22px}
+  .nlb h3{margin:0 0 5px;font:400 23px/1.15 'Alfa Slab One',serif;color:var(--cream);outline:0}
+  .nlb p{margin:0 0 13px;font:400 15px/1.45 'Bitter',Georgia,serif;color:var(--nl-soft)}
+  .nlb form{display:flex;gap:8px;margin:0}
+  .nlb input{flex:1;min-width:0;height:44px;border:0;border-radius:8px;padding:0 13px;font:400 16px 'Bitter',Georgia,serif;background:var(--cream);color:#4a3526}
+  .nlb input::placeholder{color:#76634f}
+  .nlb button{height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--rust);color:#fff;font:700 14px 'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+  .nlb button:disabled{opacity:.6}
+  .nlb :is(input,button):focus-visible{outline:3px solid #f3b560;outline-offset:2px}
+  .nlb small{display:block;margin-top:9px;font:400 13px/1.4 'Bitter',Georgia,serif;color:var(--nl-dim)}
+  .nlb small.err{color:#ffd0b5}
+  @media(max-width:600px){.nlb{margin:12px 0}.nlb-pic{flex-basis:86px}.nlb-pic i{transform:scale(.235);margin-left:-232px}.nlb-b{padding:15px 15px 15px 4px}.nlb h3{font-size:19px}.nlb p{font-size:14.5px;margin-bottom:11px}.nlb form{flex-direction:column}.nlb button,.nlb input{width:100%;flex:none}}
   .static-body{font-family:'Bitter',Georgia,serif;font-size:16px;line-height:1.6;color:var(--cream)}
   .static-body p{margin:0 0 14px}
   .static-body a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
-  .foot-links{margin-top:12px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+  .foot-links{margin-top:18px;font-size:14px}
+  .foot-links + .foot-links{margin-top:9px}
+  .foot-links a{white-space:nowrap}
+  .foot-bar .foot-small{margin-top:18px;font-size:12px;opacity:.85}
+  .foot-bar .foot-small + .foot-small{margin-top:5px}
   .foot-links a{color:inherit;text-decoration:none}
   .foot-links a:hover{text-decoration:underline}
   .sub-title{font-family:'Alfa Slab One',serif;font-weight:400;font-size:30px;color:var(--cream);margin:0 0 10px}
@@ -1746,13 +1767,12 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
     <span class="foot-mark" aria-hidden="true"></span>
     <span>Rain Or Shows</span>
   </div>
-  <div>Every night of live music in <span id="footCity">Portland, OR</span> · Updated every morning from the venues&rsquo; own calendars</div>
-  <div style="margin-top:8px;opacity:.7">Always confirm dates &amp; times with the venue before heading out.</div>
-  <div class="foot-correct">Know a show we&rsquo;re missing? <a href="#/submit">Send it in</a>. Got a correction? <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know</a>.</div>
-  <div class="foot-links foot-pdx">Portland shows: <a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">All venues</a></div>
-  <div class="foot-links foot-cities">Cities: <a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a></div>
-  <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone app</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android app</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
-  <div class="foot-links" style="opacity:.7">&copy; 2026 Scholls Development LLC</div>
+  <div>Updated every morning. Check with the venue before you go.</div>
+  <div class="foot-correct"><a href="#/submit">Send in a show</a> &middot; <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Report a mistake</a></div>
+  <div class="foot-links foot-when"><a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">Venues</a></div>
+  <div class="foot-links foot-cities"><a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a></div>
+  <div class="foot-links foot-small"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
+  <div class="foot-small">&copy; 2026 Scholls Development LLC</div>
 </footer>
 <!-- GoatCounter: visit counts, no cookies, no identification. The code is
      Nick's site code from goatcounter.com. -->
@@ -3846,11 +3866,13 @@ function render(){
     // music feed only, once 5+ shows qualify.
     let _heatBtn = (heatLive() && !state.comedy)
       ? `<button type="button" class="heat-btn" data-heat-on title="The next 2 weeks' shows people are hearting and going to"><span class="heat-w">Heating Up </span><span class="heat-n">\ud83d\udd25${HEAT_SET.size}</span></button>` : '';
+    let _nlBox = plainHome;
     drawDaysInPieces(wrap, days, function(date, shows){
       const g = document.createElement('div'); g.className='daygroup';
       g.innerHTML = `<div class="dayhead">${_heatBtn}${ordinalDate(date)}<span class="count">${shows.length} ${shows.length === 1 ? 'show' : 'shows'}</span></div>`;
       _heatBtn = '';
       g.appendChild(listOf(shows));
+      if(_nlBox){ _nlBox = false; mountNlBox(g); }
       return g;
     });
   } else {
@@ -3916,7 +3938,7 @@ function renderFestivals(){
 let _festivalsFull = null;
 async function loadFestivalsFull(){
   if(_festivalsFull) return _festivalsFull;
-  const r = await fetch(`/festivals.json?v=${Math.floor(Date.now()/60000)}`, {cache:'no-store'});
+  const r = await fetch(`${cityBase()}/festivals.json?v=${Math.floor(Date.now()/60000)}`, {cache:'no-store'});
   const d = await r.json();
   _festivalsFull = Array.isArray(d.festivals) ? d.festivals : [];
   return _festivalsFull;
@@ -5201,6 +5223,8 @@ function parseRoute(){
   m = /^#\/unsubscribe\/([0-9a-f-]{36})\/?$/.exec(h);
   if(m) return {type:'unsubscribe', token:m[1]};
   if(/^#\/newsletter\/?$/.test(h)) return {type:'newsletter'};
+  m = /^#\/newsletter\/confirm\/([0-9a-f-]{36})\/?$/.exec(h);
+  if(m) return {type:'newsletterconfirm', token:m[1]};
   return {type:'feed'};
 }
 
@@ -5372,6 +5396,7 @@ async function router(){
   if(route.type === 'review'){ await renderReviewRoute(route); return; }
   if(route.type === 'unsubscribe'){ await renderUnsubscribeRoute(route); return; }
   if(route.type === 'newsletter'){ await renderNewsletterRoute(); return; }
+  if(route.type === 'newsletterconfirm'){ await renderNewsletterConfirm(route.token); return; }
   if(route.type === 'giveaway'){ await renderGiveawayRoute(); return; }
   if(route.type === 'requests'){
     // From the follow-request email (Sep 23 2026): land on the feed with the
@@ -5491,7 +5516,8 @@ const STATIC_PAGES = {
   + '<p class="sub-lead" style="margin-top:18px"><a href="#/privacy">Privacy</a></p>'},
   privacy: {title: 'Privacy', html:
     '<p>Short version: we keep as little as possible, and we don\u2019t sell any of it.</p>'
-  + '<p><strong>Without an account</strong>, nothing about you is stored on our servers. Your saved shows and stubs live in your own browser. We use GoatCounter for visit counts \u2014 it sets no cookies and doesn\u2019t identify you.</p>'
+  + '<p><strong>If you sign up for the weekly email</strong>, we store your address and your city, and use them only for that email and free-ticket alerts. Every email has an unsubscribe link.</p>'
+  + '<p><strong>Without an account</strong>, and unless you sign up for the weekly email, nothing about you is stored on our servers. Your saved shows and stubs live in your own browser. We use GoatCounter for visit counts \u2014 it sets no cookies and doesn\u2019t identify you.</p>'
   + '<p><strong>With an account</strong>, we store your email address, your handle, and the things you choose to make public: shows you\u2019re going to, your stub shelf, miracles you post, comments. You can delete your account yourself at any time: <strong>Account settings \u2192 Delete account</strong>. That removes your profile and everything with it \u2014 follows, hearts, shows you\u2019re going to, stubs, comments, photos and videos, messages \u2014 right away.</p>'
   + '<p><strong>Photos.</strong> If you add photos to a show you attended, they appear on that show\u2019s page for anyone to see, with your display name. You can delete your own at any time, and anyone can report a photo; a reported photo is hidden while we look. Don\u2019t post photos of people who wouldn\u2019t want to be there.</p>'
   + '<p><strong>When you submit a show</strong>, we keep the submission and the email you gave so we can tell you whether it went up. We don\u2019t use that email for anything else.</p>'
@@ -5664,6 +5690,84 @@ async function renderUnsubscribeRoute(route){
     + '<p class="sub-lead">You won\u2019t get emails about new messages or follow requests. They still show under the envelope and the bell on the site. To turn emails back on, open the bookmark menu and check \u201cEmail me about messages and follow requests.\u201d</p></div>';
 }
 
+// The email box in the show list (Dec 31 2026, Nick picked it over a popup): the Thursday letter without an account.
+// After the third show, on the website only, for people not signed in. The address does nothing until its owner taps
+// the link we mail (supabase/schema-newsletter-signup.sql). A new city needs a line here and its header picture.
+const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin' };
+const NLB = { draft: '', sent: false };
+function nlBoxWanted(){
+  try{
+    if(state._signedIn || document.documentElement.classList.contains('ros-app') || !NL_BOX[currentCity()]) return false;
+    if(NLB.sent) return true;
+    if(localStorage.getItem('ros:nlbox')) return false;
+    // A saved sign-in that hasn't loaded yet: don't flash the box at a member.
+    for(let i = 0; i < localStorage.length; i++){ if(/^sb-.+-auth-token$/.test(localStorage.key(i))) return false; }
+    return true;
+  }catch(_){ return false; }
+}
+function mountNlBox(group){
+  if(!nlBoxWanted()) return;
+  const cards = group.querySelectorAll('.scard');
+  if(!cards.length) return;
+  const city = currentCity(), name = CITIES[city].name;
+  const box = document.createElement('section');
+  box.className = 'nlb'; box.dataset.city = city; box.setAttribute('aria-label', 'Weekly email');
+  box.innerHTML = '<div class="nlb-pic" aria-hidden="true"><i></i></div><div class="nlb-b"></div>';
+  box.querySelector('i').style.background = 'url(/og/newsletter/header-' + NL_BOX[city] + '.jpg)';
+  const body = box.querySelector('.nlb-b');
+  function done(focus){
+    body.innerHTML = '<h3 tabindex="-1">Check your email</h3><p>Tap the link we just sent, and ' + esc(name) + '\u2019s shows will arrive every Thursday morning.</p>'
+      + '<small>Nothing there after a few minutes? Look in spam.</small>';
+    if(focus) body.querySelector('h3').focus({ preventScroll: true });
+  }
+  if(NLB.sent) done(false);
+  else {
+    body.innerHTML = '<h3>' + esc(name) + '\u2019s shows, every Thursday</h3><p>The week\u2019s music and comedy, plus free-ticket alerts.</p>'
+      + '<form novalidate><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Your email" aria-label="Your email"><button type="submit">Email me</button></form>'
+      + '<small role="status">No account needed. Unsubscribe any time.</small>';
+    const f = body.querySelector('form'), inp = f.querySelector('input'), btn = f.querySelector('button'), note = body.querySelector('small');
+    const say = function(t){ note.className = 'err'; note.textContent = t; };
+    inp.value = NLB.draft;
+    inp.addEventListener('input', function(){ NLB.draft = inp.value; });
+    f.addEventListener('submit', async function(e){
+      e.preventDefault();
+      const v = inp.value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ say('That doesn\u2019t look like an email address.'); inp.focus(); return; }
+      const sb = txClient();
+      if(!sb){ say('Couldn\u2019t reach the server. Try again in a moment.'); return; }
+      btn.disabled = true;
+      const r = await safeRpc(sb.rpc('newsletter_join', { p_email: v, p_city: city }));
+      btn.disabled = false;
+      if(r && !r.error && r.data === 'ok'){
+        NLB.sent = true; NLB.draft = '';
+        try{ localStorage.setItem('ros:nlbox', '1'); }catch(_){}
+        done(true);
+      } else if(r && r.data === 'bad'){ say('That doesn\u2019t look like an email address.'); inp.focus(); }
+      else if(r && r.data === 'busy') say('Too many sign-ups right now. Please try again tomorrow.');
+      else say('That didn\u2019t work. Please try again.');
+    });
+  }
+  cards[Math.min(2, cards.length - 1)].insertAdjacentElement('afterend', box);
+}
+// The link in the email: #/newsletter/confirm/<token>.
+async function renderNewsletterConfirm(token){
+  const wrap = $('#results');
+  const page = function(t, p){ wrap.innerHTML = '<div class="sub-page"><h1 class="sub-title">' + t + '</h1><p class="sub-lead">' + p + '</p></div>'; };
+  $('#resultCount').textContent = '';
+  clearTogglePills();
+  page('One moment\u2026', '');
+  let sb = txClient();
+  for(let i = 0; !sb && i < 25; i++){ await new Promise(function(r){ setTimeout(r, 200); }); sb = txClient(); }
+  const res = sb ? await safeRpc(sb.rpc('newsletter_confirm', { p_token: token })) : { error: true };
+  if(parseRoute().type !== 'newsletterconfirm') return;
+  if(res.error){ page('Couldn\u2019t reach the server', 'Reload and try the link again.'); return; }
+  if(!res.data){ page('That link didn\u2019t work', 'It may be too old. Put your email in the box in the show list and we\u2019ll send a new one.'); return; }
+  try{ localStorage.setItem('ros:nlbox', '1'); }catch(_){}
+  let base = '';
+  for(const k in CITIES){ if(CITIES[k].name === res.data) base = CITIES[k].base; }
+  page('You\u2019re on the list', esc(res.data) + '\u2019s shows will arrive Thursday mornings. <a href="' + base + '/">See what\u2019s on tonight</a>');
+}
+
 // #/newsletter (Dec 31 2026): which cities' newsletter and free-ticket emails a member gets. Linked from every
 // newsletter ("Change city") and from the account menu. Saves on each tap (supabase/schema-newsletter-cities.sql).
 async function renderNewsletterRoute(){
@@ -5675,7 +5779,7 @@ async function renderNewsletterRoute(){
   page('<p class="sub-lead">One moment\u2026</p>');
   for(let i = 0; i < 16 && !state._signedIn; i++){ await new Promise(function(r){ setTimeout(r, 250); }); if(!here()) return; }
   if(!state._signedIn){
-    page('<p class="sub-lead">Sign in to choose which city\u2019s shows you get by email.</p><button type="button" class="mast-join nl-signin">Sign in</button>');
+    page('<p class="sub-lead">Sign in to choose which city\u2019s shows you get by email. No account? Use the email box in that city\u2019s show list. To stop the emails, use Unsubscribe at the bottom of any of them.</p><button type="button" class="mast-join nl-signin">Sign in</button>');
     wrap.querySelector('.nl-signin').addEventListener('click', function(){ const b = document.getElementById('authSignInBtn'); if(b) b.click(); });
     return;
   }
@@ -12733,7 +12837,7 @@ $('#browseSelect').addEventListener('change', e => {
   if(!sw || !pill || !menu) return;
   var cur = currentCity();
   // The footer names the city you're in, on the website and in the app (Dec 30 2026: it said Portland everywhere).
-  var fc = document.getElementById('footCity'); if(fc) fc.textContent = CITIES[cur].name + ', ' + CITIES[cur].state;
+  document.querySelectorAll('.foot-when a').forEach(function(a){ a.href = (CITIES[cur].base || '') + a.getAttribute('href').replace(/^.*(?=\/(show|venue)\/)/, ''); });
   // The app is one page for every city, so its title is set here; a city's website already has its own.
   if(cur !== 'pdx') document.title = document.title.replace(/Portland/, CITIES[cur].name);
   var far = document.getElementById('outOfTownPill'); if(far && cur !== 'pdx') far.title = 'Shows a long drive from ' + CITIES[cur].name;
@@ -13679,6 +13783,7 @@ async function eggProfileSection(page, p, isMe, withheld){
     sb.auth.onAuthStateChange(async function(_evt, session){
       state._signedIn = !!(session && session.user);
       state._uid = (session && session.user) ? session.user.id : null;   // easter eggs are per account
+      if(state._signedIn) document.querySelectorAll('.nlb').forEach(function(x){ x.remove(); });
       eggOnAuth();
       // Moderator status and "what I've reported" are per-account; clearing
       // them here stops one account's answers being reused for the next.
@@ -17146,8 +17251,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   }
   function mapGeo(){
     if(MAP.geo) return Promise.resolve(MAP.geo);
-    return fetch('/assets/venue_geo.json').then(function(r){ if(!r.ok) throw new Error('geo'); return r.json(); }).then(function(g){ MAP.geo = g; return g; });
+    var cb = typeof cityBase === 'function' ? cityBase() : '';   // Portland's spots are kept by hand; a city's build writes its own
+    return fetch(cb ? cb + '/venue_geo.json' : '/assets/venue_geo.json').then(function(r){ if(!r.ok) throw new Error('geo'); return r.json(); }).then(function(g){ MAP.geo = g; return g; });
   }
+  function mapMid(){ var p = Object.keys(MAP.by).map(llOf)[0]; return p || [-122.66, 45.525]; }   // only until mapFit() frames the pins
   function mapPads(){ return { top: 58, left: 44, right: 82, bottom: (mapCard.hidden ? 0 : mapCard.offsetHeight) + 34 }; }
   function llOf(v){ var g = MAP.geo && MAP.geo[v]; return g ? [g[1], g[0]] : null; }
   function kmBetween(a, b){ var k = Math.PI / 180, x = (b[0] - a[0]) * k * Math.cos((a[1] + b[1]) / 2 * k), y = (b[1] - a[1]) * k; return Math.sqrt(x * x + y * y) * 6371; }
@@ -17261,7 +17368,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     mapGeo().then(function(){ mapSync(); return mapLib(); }).then(function(ml){
       if(!MAP.on) return;
       if(MAP.map){ MAP.map.resize(); mapSync(); return; }
-      MAP.map = new ml.Map({ container: mapBox, style: mapStyle(), center: [-122.66, 45.525], zoom: 11, minZoom: 5, maxZoom: 18, attributionControl: false, dragRotate: false, pitchWithRotate: false });
+      MAP.map = new ml.Map({ container: mapBox, style: mapStyle(), center: mapMid(), zoom: 11, minZoom: 5, maxZoom: 18, attributionControl: false, dragRotate: false, pitchWithRotate: false });
       MAP.map.touchZoomRotate.disableRotation();
       MAP.map.addControl(new ml.AttributionControl({ compact: true }), 'top-left');
       MAP.map.once('idle', function(){ setTimeout(function(){ var a = mapBox.querySelector('.maplibregl-ctrl-attrib'); if(a){ a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }, 4000); });   // the credit folds into its (i)
@@ -17289,8 +17396,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     go = function(step){ if(MAP.on){ mapStep(step); return; } return _go.apply(this, arguments); };
     show = function(){ var r = _show.apply(this, arguments); if(MAP.on && MAP.map) setTimeout(function(){ MAP.map.resize(); }, 0); return r; };
   })();
-  // Portland only for now: Seattle's venues have no spots on file yet.
-  mapBtn.hidden = (typeof currentCity === 'function' && currentCity() !== 'pdx');
+  // Every city since Dec 31 2026: its build keeps <city>/venue_geo.json (build_city.py write_spots).
+  mapBtn.hidden = false;
 
   // The TONIGHT pill: Tonight / Tomorrow / This weekend / Everything, each with its count.
   function menuOpen(){ return menu.classList.contains('on'); }

@@ -17,7 +17,7 @@ TZ = "America/Chicago"
 BASE = "/austin"
 REGION = "TX"
 LISTED = True           # open to search engines
-VIVID_ZIPS = ("786", "787")
+VIVID_ZIPS = ("786", "787", "780", "781", "782")   # 78x: San Antonio and New Braunfels, for Further Out
 VIVID_ALIASES = {           # the catalog's spellings, from the build log's "Vivid venues we don't carry" (Dec 31 2026)
     "Austin City Limits Live at The Moody Theater": "ACL Live at the Moody Theater",
     "3TEN Austin City Limits Live": "3TEN ACL Live",
@@ -29,12 +29,24 @@ VIVID_ALIASES = {           # the catalog's spellings, from the build log's "Viv
     "Moonline ATX": "Moonline",
     "HEB Center at Cedar Park": "H-E-B Center at Cedar Park",
     "Long Center for the Performing Arts - Dell Hall": "Michael & Susan Dell Hall",
+    "State Theatre Austin": "State Theatre",
+    "Stateside at the Paramount Theatre Austin": "State Theatre",
+    "Mohawk - Indoor": "Mohawk",
 }
 PICK_ROOMS = {
     "Moody Center", "ACL Live at the Moody Theater", "Moody Amphitheater", "Stubb's", "Emo's", "Mohawk",
     "Antone's Nightclub", "Radio/East", "Scoot Inn", "Paramount Theatre", "The Far Out Lounge", "Continental Club",
     "3TEN ACL Live", "Germania Insurance Amphitheater", "United Heritage Hall",
 }
+# TONIGHT posts: rooms by size, biggest first (the picks weigh room and fans together; comedy only in the first row).
+TONIGHT_ROOMS = [
+    ["Moody Center", "Germania Insurance Amphitheater", "Moody Amphitheater", "ACL Live at the Moody Theater", "Paramount Theatre"],
+    ["Stubb's", "Emo's", "Radio/East", "Scoot Inn", "The Far Out Lounge", "United Heritage Hall"],
+    ["Mohawk", "Antone's Nightclub", "3TEN ACL Live", "Continental Club", "The Parish", "Come and Take It Live"],
+    ["C-Boy's Heart & Soul", "Saxon Pub", "Hotel Vegas", "Sagebrush", "Elephant Room", "Broken Spoke", "Cactus Cafe", "Hole in the Wall"],
+]
+TONIGHT_COLORS = ((106, 68, 160), (47, 33, 72))   # Austin's purple
+TONIGHT_ACCENT = (240, 163, 95)
 CENTER = "30.2672,-97.7431"      # downtown Austin
 MIN_SHOWS = 1200                 # the feed canary's floor: about half a normal night's 2,429
 RADIUS = 25                      # Round Rock, Cedar Park, Buda; stops short of San Marcos and New Braunfels
@@ -45,9 +57,15 @@ VENUES = {
     "ACL Live at the Moody Theater": ("Downtown", "310 Willie Nelson Blvd, Austin, TX 78701", "https://www.acllive.com/"),
     "3TEN ACL Live": ("Downtown", "310 Willie Nelson Blvd, Austin, TX 78701", "https://www.acllive.com/"),
     "Moody Amphitheater": ("Downtown", "1111 Red River St, Austin, TX 78701", "https://www.moodyamphitheater.com/"),
+    "State Theatre": ("Downtown", "719 Congress Ave, Austin, TX 78701", "https://www.austintheatre.org/"),
     "Paramount Theatre": ("Downtown", "713 Congress Ave, Austin, TX 78701", "https://www.austintheatre.org/"),
     "Stubb's": ("Red River", "801 Red River St, Austin, TX 78701", "https://www.stubbsaustin.com/"),
     "Mohawk": ("Red River", "912 Red River St, Austin, TX 78701", "https://mohawkaustin.com/"),
+    "Elysium": ("Red River", "705 Red River St, Austin, TX 78701", ""),
+    "Cheer Up Charlies": ("Red River", "900 Red River St, Austin, TX 78701", ""),
+    "Barbarella": ("Red River", "615 Red River St, Austin, TX 78701", ""),
+    "Swan Dive": ("Red River", "615 Red River St, Austin, TX 78701", ""),
+    "Radio Rosewood": ("East Austin", "1115 E 11th St, Austin, TX 78702", "https://radiocoffeeandbeer.com/"),
     "The 13th Floor": ("Red River", "711 Red River St, Austin, TX 78701", "https://www.the13thflooraustin.com/"),
     "Chess Club": ("Red River", "617 Red River St, Austin, TX 78701", "https://www.chessclubaustin.com/"),
     "Antone's Nightclub": ("Downtown", "305 E 5th St, Austin, TX 78701", "https://antonesnightclub.com/"),
@@ -59,7 +77,7 @@ VENUES = {
     "Continental Club Gallery": ("South Congress", "1315 S Congress Ave, Austin, TX 78704", "https://continentalclub.com/austin"),
     "C-Boy's Heart & Soul": ("South Congress", "2008 S Congress Ave, Austin, TX 78704", "https://www.cboys.com/"),
     "Guero's Oak Garden": ("South Congress", "1412 S Congress Ave, Austin, TX 78704", "https://www.gueros.com/"),
-    "Saxon Pub": ("South Lamar", "", "https://thesaxonpub.com/"),
+    "Saxon Pub": ("South Lamar", "1320 S Lamar Blvd, Austin, TX 78704", "https://thesaxonpub.com/"),
     "Carousel Lounge": ("Windsor Park", "1110 E 52nd St, Austin, TX 78752", "https://carousellounge.com/"),
     "Evangeline Cafe": ("South Austin", "8106 Brodie Ln, Austin, TX 78745", "https://www.evangelinecafe.com/"),
     "Pershing Hall": ("East Austin", "2415 E 5th St, Austin, TX 78702", "https://thepershing.com/"),
@@ -92,13 +110,13 @@ VENUES = {
     "Sam's Town Point": ("South Austin", "2115 Allred Dr, Austin, TX 78748", "https://www.samstownpointatx.com/"),
     "Sagebrush": ("South Austin", "5500 S Congress Ave, Austin, TX 78745", "https://sagebrushaustin.com/"),
     "The Far Out Lounge": ("South Austin", "8504 S Congress Ave, Austin, TX 78745", "https://www.thefaroutaustin.com/"),
-    "29th Street Ballroom": ("UT Campus", "", "https://www.resoundpresents.com/"),
-    "Emo's": ("Riverside", "", "https://www.emosaustin.com/"),
-    "United Heritage Hall": ("Riverside", "", "https://www.unitedheritagehall.com/"),
-    "Come and Take It Live": ("Riverside", "", "https://comeandtakeitproductions.com/"),
-    "Germania Insurance Amphitheater": ("Del Valle", "", "https://www.germaniaamp.com/"),
-    "Little Longhorn Saloon": ("North Austin", "", "https://www.thelittlelonghornsaloon.com/"),
-    "Cap City Comedy Club": ("North Austin", "", "https://www.capcitycomedy.com/"),
+    "29th Street Ballroom": ("UT Campus", "2906 Fruth St, Austin, TX 78705", "https://www.resoundpresents.com/"),
+    "Emo's": ("Riverside", "2015 E Riverside Dr, Austin, TX 78741", "https://www.emosaustin.com/"),
+    "United Heritage Hall": ("Riverside", "1900 Crossing Pl, Austin, TX 78741", "https://www.unitedheritagehall.com/"),
+    "Come and Take It Live": ("Riverside", "2015 E Riverside Dr, Austin, TX 78741", "https://comeandtakeitproductions.com/"),
+    "Germania Insurance Amphitheater": ("Del Valle", "9201 Circuit of the Americas Blvd, Del Valle, TX 78617", "https://www.germaniaamp.com/"),
+    "Little Longhorn Saloon": ("North Austin", "5434 Burnet Rd, Austin, TX 78756", "https://www.thelittlelonghornsaloon.com/"),
+    "Cap City Comedy Club": ("North Austin", "8120 Research Blvd #100, Austin, TX 78758", "https://www.capcitycomedy.com/"),
     "The Creek and the Cave": ("Downtown", "611 E 7th St, Austin, TX 78701", "https://creekandcave.com/"),
     "Comedy Mothership": ("Downtown", "320 E 6th St, Austin, TX 78701", "https://comedymothership.com/"),
     "East Austin Comedy Club": ("East Austin", "2505 E 6th St Suite D, Austin, TX 78702", "https://eastaustincomedy.com/"),
@@ -114,6 +132,7 @@ VENUES = {
 
 # Ticketmaster's spellings (and Showlist's / the promoter's) -> the names above.
 TM_ALIASES = {
+    "Majestic Theatre San Antonio": "Majestic Theatre", "Aztec Theater": "Aztec Theatre", "The Aztec Theatre": "Aztec Theatre",
     "Austin City Limits Live at The Moody Theater": "ACL Live at the Moody Theater",
     "ACL Live at The Moody Theater": "ACL Live at the Moody Theater",
     "Moody Center ATX": "Moody Center",
@@ -143,6 +162,8 @@ TM_ALIASES = {
     "Hole In The Wall": "Hole in the Wall",
     "The Saxon Pub": "Saxon Pub",
     "The Continental Club": "Continental Club",
+    "Stateside Theatre": "State Theatre", "Stateside at the Paramount": "State Theatre", "State Theatre Austin": "State Theatre",
+    "Stateside at the Paramount Theatre Austin": "State Theatre", "Stateside at the Paramount Theatre": "State Theatre",
     "Paramount Theatre Austin": "Paramount Theatre", "Paramount Theater": "Paramount Theatre",
     "Paramount Theatre-Austin": "Paramount Theatre",
     "Creek and the Cave": "The Creek and the Cave", "The Creek & The Cave": "The Creek and the Cave",
@@ -159,6 +180,19 @@ ZIP_HOODS = {
     "78735": "Southwest Austin", "78736": "Oak Hill", "78746": "West Lake Hills", "78617": "Del Valle",
 }
 EXCLUDE_VENUE = None
+
+# Further Out (Dec 31 2026, Portland's rule): towns an hour or so away read from Ticketmaster, only at the rooms named
+# here; their shows stay off the everyday feed. FAR_NEAR: smaller rooms past the suburbs that are already in the feed.
+FAR_AREAS = [
+    ("San Antonio", "29.4241,-98.4936", 15),
+    ("New Braunfels", "29.7030,-98.1245", 10),
+    ("San Marcos", "29.8833,-97.9414", 6),
+]
+FAR_ROOMS = {"Majestic Theatre", "Charline McCombs Empire Theatre", "Aztec Theatre", "Tobin Center for the Performing Arts", "Paper Tiger",
+             "Frost Bank Center", "Alamodome", "Vibes Underground", "Vibes Event Center", "Gruene Hall", "Whitewater Amphitheater", "The Marc",
+             "Sam's Burger Joint", "Boeing Center at Tech Port", "Stable Hall", "Little Carver Theatre", "Jo Long Theatre", "H-E-B Performance Hall",
+             "Freeman Coliseum", "Thirsty Horse Saloon", "The Rock Box", "The Espee", "Brauntex Performing Arts Theatre", "UFCU Stadium"}
+FAR_NEAR = {"Copper Shot Distillery", "Hudson's on Mercer"}   # Bastrop, Dripping Springs
 
 
 def clean_tm_venue(name):
@@ -501,6 +535,36 @@ def parse_mothership(text, today):
         if r["venueUrl"] in sold:
             r["soldOut"] = True
     return rows
+
+
+# ---- Paramount and State theatres (one company). Their ticket page turns automatic readers away as well, so
+# austin/paramount.json is its public list, read in Chrome with paramount_read.js. A row is "yymmdd~time~where~
+# show/night~title~picture"; where is explained in that script. Films, talks and children's podcasts stay out.
+_PARA_ROOMS = {"S": "State Theatre", "P": "Paramount Theatre", "A": "ACL Live at the Moody Theater", "B": "Bass Concert Hall",
+               "L": "Long Center for the Performing Arts"}
+_PARA_NOT = _re.compile(r"(?i)film festival|temple grandin|^cary elwes|joshua fields millburn|^brains on|david sedaris|\bscreening\b|classic film|"
+                        r"in conversation|book tour|\bcamp\b|\bgala\b|\bmajestic ball\b")
+_PARA_LAUGHS = _re.compile(r"(?i)dina martina|diamond dior")   # their write-ups never say comedy
+
+
+def parse_paramount(text, today):
+    import datetime as _dt
+    import json as _json
+    out = []
+    for row in _json.loads(text)["rows"]:
+        day, tm, where, ref, title, pic = row.split("~")
+        if where[0] not in _PARA_ROOMS or _PARA_NOT.search(title):
+            continue
+        url = "https://tickets.austintheatre.org/" + ref
+        got = _rows([(_PARA_ROOMS[where[0]], _dt.datetime.strptime(day, "%y%m%d").date(), _clock(tm), title, url,
+                      "https://paramount-theatre.s3.us-east-2.amazonaws.com/wp-content/uploads/" + pic if pic else "", "", "", url)], today)
+        for r in got:
+            if "c" in where or _PARA_LAUGHS.search(title):
+                r["contentType"] = "comedy"
+            if "!" in where:
+                r["soldOut"] = True
+        out += got
+    return out
 
 
 # ---- Sunset Strip: its events page draws SquadUP's list by script, one box a show.
@@ -1197,6 +1261,7 @@ SOURCES = [
      "urls": ["https://www.brownbearsw.com/cal/sahara?Date=" + m for m in _months(3)]},
     {"name": "Cap City Comedy Club (SeatEngine)", "parser": parse_capcity, "urls": ["https://www.capcitycomedy.com/events"]},
     {"name": "Comedy Mothership (list read in Chrome)", "parser": parse_mothership, "file": True, "urls": ["mothership.json"]},
+    {"name": "State Theatre + Paramount Theatre (list read in Chrome)", "parser": parse_paramount, "file": True, "urls": ["paramount.json"]},
     {"name": "Sunset Strip Comedy Club (browser)", "parser": parse_sunset, "browser": {"settle_s": 15}, "urls": ["https://www.sunsetstripatx.com/events"]},
     {"name": "East Austin Comedy Club (seat counts)", "parser": parse_eastaustin, "urls": _eac_urls()},
     {"name": "ColdTowne Theater (browser)", "parser": parse_coldtowne, "browser": {"settle_s": 6, "click_next": ".wpgb-load-more", "times": 2},

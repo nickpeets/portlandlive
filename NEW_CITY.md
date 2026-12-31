@@ -56,7 +56,7 @@ its rooms or its festivals, and any button that opens on nothing. Then look at t
 
 - The home page has no giveaway banner, and `/<key>/#/giveaway` lands on the giveaway's own city.
 - The orange bar at the top: this city's rooms and news only. The welcome to new members is shared by every city.
-- Liner Notes, Festivals, Further Out and Latest photos are hidden until this city has its own.
+- Liner Notes and Latest photos are hidden until this city has its own.
 - Signed in: the bookmark menu, messages, and the emails and alerts (band alerts name the right city and link to it).
 
 ## 5. Socials first
@@ -93,6 +93,32 @@ to have a presence." Every city gets one, and Nick approves it as one batch.
 2. Squash-merge the branch into main (the saved pages would bloat its history).
 3. Run supabase/schema-band-alerts-<key>.sql in Supabase.
 4. Run the city's listings job once, then repeat the hand check on the real site.
-5. On This Day: the first stories in history/<key>.json (rules: history/MEDIA.md), then a daily task like Seattle's.
+5. On This Day: the first stories in history/<key>.json (rules: history/MEDIA.md), then a daily task like Seattle's (section 7).
 6. Put the city's address on both accounts, check it opens, then start the launch campaign (5b).
 7. Later: closed rooms to find (`GHOSTS_<CODE>` in index.html).
+
+## 7. What every open city runs (Nick, Dec 31 2026: "we should have the same operating structure in any city")
+
+Set all of this up as part of opening. Don't ask Nick city by city whether to have it, but show him the first posts.
+
+| What | How often | How a new city gets it |
+|---|---|---|
+| Listings build | nightly | `.github/workflows/<key>.yml`, made by `new_city.py start` |
+| Feed health, repair, stale-site alarm | daily | by itself (cities.py finds the city) |
+| New-venue hunt | Tue and Fri, one city a run | by itself |
+| Band, comedy and event sorting check | daily | by itself |
+| Corrections and new-show emails | every 2 hours, 8 AM to 10 PM | by itself: TITLE_RENAMES and DROP_SHOWS in build_shows.py work in every city; a show added by hand goes in `<key>/hand_shows.json`; then run that city's workflow |
+| On This Day, Facebook and Instagram | daily | its own daily task, copied from Seattle's or Austin's |
+| TONIGHT post, Facebook and Instagram, with tags | daily | `TONIGHT_ROOMS` in city_<key>.py: the build writes `<key>/tonight/posts.json` and the Instagram picture. The picture needs og/<key>/drop.png (the raindrop alone) and og/<key>/tonight-bg.jpg (the background without it). A daily task posts them; add the city to it. Check with `python3 postcheck.py --tonight --city <key>` |
+| Thursday newsletter | weekly | the city's list in Resend, then its row (newsletter.py) |
+| Band alerts | as shows are added | the SQL in section 6 |
+| Board, ticker news, resale links | always | by itself |
+| Tonight map (app, Swipe) | nightly | by itself: the build writes `<key>/venue_geo.json`. The log's "Map:" line names rooms with no spot: give them an address in VENUES, or a spot in VENUE_SPOTS |
+| Festival pages | when one is announced | `<key>/festivals.json`, same fields as Portland's. Dates and names from the festival's own site only |
+| Further Out | nightly | `FAR_AREAS` (towns about an hour away) and `FAR_ROOMS` in city_<key>.py; `FAR_NEAR` for small rooms 20 miles or more out that are already read; `FAR_MAIN` for big stages that stay on the main page. The log's "rooms we don't carry" is the list to pick from |
+| Launch campaign | once | section 5b |
+
+Portland only for now: Liner Notes (they're Tim's). A ticket giveaway runs in one city at a
+time (`GIVEAWAY_CITY` in index.html).
+
+TONIGHT differs in one way: Portland's posts go out through Supabase; other cities' are scheduled in Business Suite.
