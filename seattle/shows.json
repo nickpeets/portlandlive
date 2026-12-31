@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T08:42:14+00:00",
+  "generated": "2026-12-31T08:49:29+00:00",
   "city": "Seattle",
   "source": "Ticketmaster + venue feeds",
   "counts": {
@@ -11,10 +11,13 @@
     "items": [
       {
         "venue": "Central Saloon",
-        "kind": "short",
-        "scraped": 11,
-        "furthest": "2027-01-15",
-        "days": 15
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 11,
+        "since": "2026-12-31",
+        "drops": "2027-01-08",
+        "days": 0,
+        "why": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
       },
       {
         "venue": "Neumos",
@@ -2741,7 +2744,7 @@
       ],
       "firstSeen": "2026-12-21",
       "pickable": true,
-      "buzz": 12453
+      "buzz": 12454
     },
     {
       "title": "Moondance - Van Morrison Tribute",

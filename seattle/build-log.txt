@@ -6,7 +6,8 @@ Seattle: build for 2026-12-31
   Nectar Lounge + Hidden Hall (calendar JSON-LD): 106 shows
   El Corazon + The Funhouse (calendar): 78 shows
   Neumos (events): 12 shows
-  Central Saloon (JSON-LD): 11 shows
+  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://www.centralsaloon.com/ (https://www.centralsaloon.com/)
+  Central Saloon (JSON-LD): 0 shows
   The Royal Room (calendar): 46 shows
   Substation (event feed): 51 shows
   Dimitriou's Jazz Alley (calendar): 80 shows
@@ -14,6 +15,7 @@ Seattle: build for 2026-12-31
   Darrell's Tavern (typed list): 21 shows
   Egan's Ballard Jam House (typed schedule): 13 shows
   Skylark Cafe (calendar): 6 shows
+  KEPT: Central Saloon -- scraped 0 today; showing 11 from the last good scrape (0 day(s) ago)
   note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
   Ticketmaster: 2 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
@@ -34,7 +36,7 @@ Seattle: build for 2026-12-31
   Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 91; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 48; ShoWare Center 28; Q Nightclub - Seattle 26; Angel of the Winds Arena 24; Mount Baker Theatre 21; Tacoma Dome 19; Alaska Airlines Arena 18; Edmonds Center for the Arts 17; Arctic Club Hotel 15; Seattle University Redhawk Center 15; Tacoma Little Theatre 14; Federal Way Performing Arts Center 13; Bagley Wright Theatre 12; Baba Yaga 11; National Nordic Museum 10; Muckleshoot Events Center 8; Suquamish Clearwater Casino 8; Nate Jacksons Super Funny Comedy Club 8; Woodland Park Zoo 8; McMenamins Elks Temple 7; Starfire Sports Complex 7; Seattle Public Library 6; Emerald Queen Casino 6; Airport Tavern 6; Bainbridge Performing Arts 6; APEX Art and Culture Center 5
   Affiliate links: 218 Ticketmaster, 451 Vivid resale, of 1124 shows
   Affiliate audit: 218 tracked link(s); 0 need a look
-  HEALTH: venue Central Saloon, kind short, scraped 11, furthest 2027-01-15, days 15
+  HEALTH: venue Central Saloon, kind zero, scraped 0, shown 11, since 2026-12-31, drops 2027-01-08, days 0, why ChallengeError: challenge status 202 from https://www.centralsaloon.com/
   HEALTH: venue Neumos, kind short, scraped 12, furthest 2027-01-23, days 23
   band edits: 5
   Act keys: 1035 rows with acts, 0 first seen today (0 upcoming)
