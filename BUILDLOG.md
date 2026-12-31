@@ -4,6 +4,14 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### A calmer footer
+
+**2026-12-31** (Nick: "that footer is busy.. you could cut out the CITIES: and just put the city names"). Same links, about half the words, no capitals or labels. Tonight, This week, This weekend and Venues now show in every city and open that city's pages (they were Portland only). "Submit a show" is "Send in a show".
+
+### The Thursday newsletter without an account
+
+**2026-12-31** (Nick picked a box in the show list over a popup, saw the mockup, said build it). After the third show on the website, in all three cities, signed-out visitors can type an email address; a link is mailed and nothing else is sent until it's tapped. Then the address joins that city's Resend list, so it gets the Thursday letter and the free-ticket emails, and Resend's Unsubscribe works as for members. Not in the apps, not for members, gone once used. Limits: 3 link emails a day per address, 10 an hour per connection, 40 a day in all (Resend's free plan sends 100, sign-in emails included). Someone who later makes an account keeps their cities. Privacy page updated. Run supabase/schema-newsletter-signup.sql BEFORE this goes out. New city: a line in NL_BOX (index.html).
+
 ### Eventbrite organizer pages are scrolled to the end
 
 **2026-12-31**. Fallout's page now loads 12 more each time the bottom is reached (no "Show more" button), so the reader stopped at 36 of 47 and missed shows into February (Jenny Zigrino, Madd House). It now scrolls until the list is done, Portland's Ponderosa included. Not read: the later dates of a repeating show, which are only in Eventbrite's checkout calendar, and its robots.txt bars that page. Each entry gives its next date, and Fallout's own page has the next 24 nights.
