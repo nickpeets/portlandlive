@@ -286,6 +286,30 @@ def write_pages(city, shows, venues, out_dir):
     print(f"  Pages: {n} show pages, {nv} venue pages; hubs tonight {t}, week {w}, weekend {we} ({base})")
 
 
+def _places(city):
+    """The words a ticket catalog puts after a room's name in this city: 'Neumos - Seattle', '..., WA'."""
+    return (city.LABEL, getattr(city, "REGION", ""))
+
+
+def link_check(city, shows):
+    """Every city, every build (Nick, Dec 31 2026: affiliate links must work in Seattle "and any subsequent
+    city"): count the links that pay us and warn when a kind is missing altogether. Austin's test builds had no
+    resale links at all and nothing said so."""
+    aff = sum(1 for s in shows if s.get("affiliateUrl"))
+    res = sum(1 for s in shows if s.get("resaleUrl"))
+    print(f"  Affiliate links: {aff} Ticketmaster, {res} Vivid resale, of {len(shows)} shows")
+    bs.affiliate_audit(shows)
+    warn = []
+    tm = sum(1 for s in shows if any(re.search(r"//(www\.)?ticketmaster\.com/", u) for u in bs._primary_links(s)))
+    if tm and not aff:
+        warn.append(f"{tm} shows sell on Ticketmaster and none has our link")
+    if len(shows) >= 50 and not res:
+        warn.append("no Vivid resale links (catalog not fetched, or VIVID_ZIPS / VIVID_ALIASES don't fit this city)")
+    for w in warn:
+        print(f"::warning::{city.LABEL} affiliate links: {w}")
+    return warn
+
+
 def build(key):
     city = _city(key)
     set_clock(city)
@@ -342,13 +366,15 @@ def build(key):
         _vf = bs.vivid_fetch_feed()
         if _vf:
             bs.VIVID_VENUE_MAP.update(getattr(city, "VIVID_ALIASES", {}))
-            _vi = bs.vivid_index(_vf, {r.get('venue') for r in shows}, zips=getattr(city, "VIVID_ZIPS", None))
+            _vi = bs.vivid_index(_vf, {r.get('venue') for r in shows}, zips=getattr(city, "VIVID_ZIPS", None),
+                                 places=_places(city))
             print(f"  Vivid: {len(_vi)} catalog nights at our rooms -> {bs.vivid_apply(shows, _vi)} resale links")
             _top = sorted(bs.VIVID_UNMATCHED.items(), key=lambda kv: -kv[1])[:30]
             if _top:
                 print("  Vivid venues we don't carry (top): " + "; ".join(f"{k} {v}" for k, v in _top))
     except Exception as e:
         print(f"  Vivid skipped ({type(e).__name__}: {e})")
+    link_check(city, shows)
     from collections import Counter
     by_src = Counter("ticketmaster" if s.get("_tm") else "venue feed" for s in shows)
     pub = public(shows)

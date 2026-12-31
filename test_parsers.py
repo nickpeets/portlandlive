@@ -668,6 +668,19 @@ def main():
         probs.append(f"only {len(idx)} (venue,date) entries; expected 40+ from the sample")
     if not hit or "vivid-seats.pxf.io/c/4969747/" not in hit[0]:
         probs.append("Keller 2026-09-17 (Dan and Phil) not indexed with a tracked link")
+    # Any city, any state (Dec 31 2026): its ZIPs decide what is local, and a room's name may end in the city's.
+    _hdr = feed.splitlines()[0]
+    _c = _hdr.split("\t")
+    def _frow(venue, addr):
+        v = {"Product URL": "https://vivid-seats.pxf.io/c/4969747/1/2?u=https%3A%2F%2Fwww.vividseats.com%2Fx-tickets-austin-room-3-5-2027%2Fproduction%2F1",
+             "Text1": venue, "Text3": addr, "Money2": "20"}
+        return "\t".join(v.get(h, "") for h in _c)
+    tx = "\n".join([_hdr, _frow("Emo's - Austin", "2015 E Riverside Dr, Austin, TX 78741"),
+                    _frow("Jester King Brewery", "13187 Fitzhugh Rd, Austin, TX 78736"),
+                    _frow("Paramount Theatre", "911 Pine St, Seattle, WA 98101")])
+    got = bs.vivid_index(tx, {"Emo's", "Jester King Brewery", "Paramount Theatre"}, zips=("786", "787"), places=("Austin", "TX"))
+    if set(got) != {("Emo's", "2027-03-05"), ("Jester King Brewery", "2027-03-05")}:
+        probs.append(f"a Texas city's ZIPs should give its two rooms and not Seattle's: {sorted(got)}")
     # Two shows one night: the listing follows the title, not the price.
     two = {("Helium Comedy Club", "2026-09-17"): [("u-kev", "40", "kev herrera"), ("u-kelsey", "58", "kelsey cook")]}
     rows = [{"venue": "Helium Comedy Club", "date": "2026-09-17", "title": "Kelsey Cook"},
