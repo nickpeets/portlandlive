@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### TONIGHT posts: a ticketed show wins a tie
+
+**2026-12-31.** When Deezer knew neither band, the pick went to whichever name came first in the alphabet (Bobby Short Shorts over the Mike Dillon Band on Jan 6). A show selling tickets now edges out one that isn't, and "The X" matches "X" in the fan lookup.
+
 ### Seattle's comedy clubs read their own calendars
 
 **2026-12-31** (Portland had 758 comedy shows, Seattle 69, mostly theater tours: no club had a reader, and Ticketmaster sells only a few Emerald City nights). New readers: Emerald City Comedy Club (SeatEngine), Laughs Comedy Club (its Eventbrite list), Unexpected Productions (Tribe, the next 180 days). Open mics, classes and shows in other bars stay out; Laughs' doors times are never shown as show times, so some of its nights have no time. Comedy Underground's site is suspended and clubcomedyseattle.com is a parked page; Jet City Improv and the two Tacoma clubs are not read. Test: seattle comedy.
