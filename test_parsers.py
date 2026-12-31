@@ -893,6 +893,20 @@ def submission_fold_check():
         print("GATE FAILURE")
         sys.exit(1)
     print("  ok   submission fold               The Starday Tavern -> Starday Tavern; same-night look-alike folded; 9:30 show kept")
+    # One show entered twice on a single-room calendar (Dec 31 2026, sorting check).
+    st = lambda t, tm="8:00 PM", d="2027-01-29", v="Starday Tavern", **k: dict(title=t, venue=v, date=d, time=tm, **k)
+    tw2 = bs.fold_double_entries([st("2ND BASE / THE BLAZING SUNS"), st("2nd Base"), st("Paul Brainard", "7:00 PM"),
+                                  st("KOKO AND KARMA", d="2027-05-07"), st("Special Guest By Flowtenders", d="2027-05-07"),
+                                  st("Wolf Truck", d="2027-01-30"), st("Normal Dog", d="2027-01-30"),
+                                  st("KR3TURE", v="WOW Hall", venueUrl="https://wowhall.org/event/kr3ture/"),
+                                  st("InSight & Ohm Present: Kr3ture", "8:30 PM", v="WOW Hall", venueUrl="https://www.ticketweb.com/x", ticketUrl="https://www.ticketweb.com/x"),
+                                  st("2nd Base", v="No Fun"), st("2nd Base / Another", v="No Fun")])
+    if not ([r["title"] for r in tw2] == ["2ND BASE / THE BLAZING SUNS", "Paul Brainard", "KOKO AND KARMA", "Wolf Truck", "Normal Dog",
+                                                          "KR3TURE", "2nd Base", "2nd Base / Another"] and tw2[5]["ticketUrl"].endswith("/x")):
+        print(f"  FAIL double entries                {[r['title'] for r in tw2]}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   double entries                one show entered twice at Starday / WOW Hall kept once; other rooms untouched")
 
 
 def tm_same_act_check():
@@ -2441,6 +2455,67 @@ def seattle_dec31_check():
     print("  ok   seattle dec 31                Triple Door's next month 24, Darrell's 21, Egan's 13")
 
 
+def seattle_whole_lists_check():
+    """Dec 31 2026: Neumos and Barboza were read from the 12 nights on the page (Load More holds the rest) and Central
+    Saloon from its home page's next 12. The Load More answer is a JSON string of the same markup; a cancelled night,
+    the neighbor room's night and a bare "with Special Guests" stay out; the old page is opened only when the new one
+    fails; a show already listed under Ticketmaster's title keeps its address."""
+    import datetime as _dt
+    import build_city as bc, build_shows as bs, city_seattle as cs
+    sv = bs._sv()
+    T = _dt.date(2026, 12, 31)
+    def item(day, title, tag="", time="7:00 PM", room="", off=False):
+        return (f'<div class="eventItem entry  clearfix"><div class="info clearfix"><h3 class="title "><a href="https://x/events/detail/{title}" '
+                f'title="More Info">{title}</a></h3>' + (f'<h4 class="tagline">\n\t\t{tag}\t</h4>' if tag else "") +
+                f'<div class="date" aria-label="{day}"></div><div class="meta"><div class="time">Doors: {time}</div>'
+                f'<div class="age">All Ages to Enter, 21 & Over to Drink</div>' + (f'<div class="location">{room}</div>' if room else "") +
+                f'</div></div><div class="buttons"><a href="https://www.axs.com/events/1" class="tickets" data-canceled="false">'
+                f'{"Cancelled" if off else "Buy Tickets"}</a></div></div>')
+    old = open(os.path.join(FIX, "seattle-neumos-events.html"), encoding="utf-8").read()
+    same = cs.parse_neumos(json.dumps(old), _dt.date(2026, 12, 14)) == cs.parse_neumos(old, _dt.date(2026, 12, 14))
+    nm = cs.parse_neumos(json.dumps(item("September  4 2027", "Osees") + item("March 15 2027", "Bo Staloch", "RYMAN")), T)
+    ba = cs.parse_barboza(json.dumps(item("December 31 2026", "NYE", room="Neumos") + item("April  2 2027", "SOAK", room="Barboza", off=True)
+         + item("January 31 2027", "Nat & Alex Wolff", "with Special Guests", room="Barboza") + item("June 17 2027", "Xana", "with Special Guests!")), T)
+    ld = lambda d, n: '<script type="application/ld+json">' + json.dumps({"@type": "Event", "startDate": d, "name": n, "eventStatus":
+         "https://schema.org/EventScheduled", "description": "7pm Doors 8pm Show $22 Adv. 21+"}) + "</script>"
+    ce = cs.parse_centralsaloon(ld("2027-02-18", "*** POSTPONED ***  JACQUELINE TABOR || Residency") + ld("2027-03-31", "Surfing For Daisy"), T)
+    pin = [dict(x) for x in nm]
+    bs.pin_renamed_slugs(pin, [{"date": "2027-03-15", "venue": "Neumos", "title": "Bo Staloch - The 'Too Big, Too Big' Tour", "time": "7:00 PM"}], "2026-12-31")
+    class C:
+        KEY, SOURCES = "seattle", [{"name": "A (x)", "parser": lambda t, d: [{"venue": "A", "date": "2027-01-02", "title": t}], "urls": ["u/new"], "fallback_urls": ["u/old"]}]
+        VENUES = {}
+    keep, asked = (sv.fetch, bc.RETRY_WAIT, bc.probe_pages, sv.fetch_tls), []
+    def fetch(bad):
+        def f(u):
+            asked.append(u)
+            if u == bad:
+                raise OSError("no answer")
+            return u
+        return f
+    doors = []
+    try:
+        bc.RETRY_WAIT, bc.probe_pages = 0, lambda c: {}
+        for bad in (None, "u/new"):
+            asked.clear(); sv.fetch = fetch(bad); zero = []
+            doors.append(([r["title"] for r in bc.run_sources(C, T, zero, {})], list(asked), [z[1][:5] for z in zero]))
+        def refuse(u):
+            raise sv.TLSHTTPError(406, u)
+        sv.fetch_tls, sv.fetch = refuse, lambda u: "plain " + u
+        other = bc._read({"name": "A (x)", "tls": True}, "u", {})
+    finally:
+        sv.fetch, bc.RETRY_WAIT, bc.probe_pages, sv.fetch_tls = keep
+    ok = (same and other == "plain u" and [(r["venue"], r["date"], r["title"], r["age"]) for r in nm] == [("Neumos", "2027-09-04", "Osees", "all-ages"), ("Neumos", "2027-03-15", "Bo Staloch (w/ RYMAN)", "all-ages")]
+          and [(r["venue"], r["title"]) for r in ba] == [("Barboza", "Nat & Alex Wolff"), ("Barboza", "Xana")]
+          and [(r["title"], r["time"], r["price"]) for r in ce] == [("Surfing For Daisy", "8:00 PM", "$22")]
+          and bs.make_slug(pin[1]) == "2027-03-15-neumos-bo-staloch-the-too-big-too-big-tour" and bs.make_slug(pin[0]) == bs.make_slug(nm[0])
+          and doors == [(["u/new"], ["u/new"], []), (["u/old"], ["u/new", "u/new", "u/old"], ["part:"])])
+    if not ok:
+        print(f"  FAIL seattle whole lists           {same} {nm} {ba} {ce} {bs.make_slug(pin[1])} {doors}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   seattle whole lists           Neumos/Barboza Load More, Central Saloon's calendar page, old page as backup, addresses kept")
+
+
 def further_out_check():
     """Dec 31 2026 (Nick): Aurora Vineyards belongs in Further Out; the flag must not touch anything else on the show."""
     import build_shows as bs
@@ -2543,7 +2618,7 @@ def seattle_rooms_check():
     gl = [r for r in nc if r["title"].startswith("ROBERT GLASPER")]
     ok = (len(nc) >= 95 and {r["venue"] for r in nc} == {"Nectar Lounge", "Hidden Hall"} and gl and gl[0]["time"] == "6:00 PM"
           and len(ec) >= 50 and {r["venue"] for r in ec} == {"El Corazon", "The Funhouse"}
-          and len(nm) == 12 and not any("w/ with" in r["title"] for r in nm) and all(r["date"] >= "2026-12-14" for r in nc + ec + nm))
+          and len(nm) == 11 and not any("CRANKMA" in r["title"] for r in nm) and not any("w/ with" in r["title"] for r in nm) and all(r["date"] >= "2026-12-14" for r in nc + ec + nm))
     if not ok:
         print(f"  FAIL seattle rooms                 nectar {len(nc)} glasper {gl[:1]}; elcorazon {len(ec)}; neumos {len(nm)}")
         print("GATE FAILURE")
@@ -2896,6 +2971,7 @@ if __name__ == "__main__":
     city_archive_check()
     city_health_check()
     seattle_dec31_check()
+    seattle_whole_lists_check()
     every_city_check()
     vivid_retry_check()
     further_out_check()

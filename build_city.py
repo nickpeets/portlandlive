@@ -175,6 +175,8 @@ def _read(src, url, saved):
         if isinstance(e, sv.ChallengeError) or code in (401, 403, 404, 410):
             raise
         time.sleep(RETRY_WAIT)
+        if code == 406:   # refused for how the request looks (Neumos, Dec 31 2026): knock the other way
+            get = sv.fetch if src.get("tls") else sv.fetch_tls
         page = get(url)
         print(f"  note: {src['name']}: second try worked ({type(e).__name__} on the first)")
         return page
@@ -200,7 +202,12 @@ def run_sources(city, today, zero=None, flagged=None):
         may_be_missing = src.get("optional_urls") or ()
         urls = src["urls"](today) if callable(src["urls"]) else src["urls"]
         optional = may_be_missing(today) if callable(may_be_missing) else may_be_missing
-        for url in urls:
+        backup = list(src.get("fallback_urls") or ())   # the old door: opened only when the main one gave nothing
+        for url in list(urls) + backup:
+            if url in backup and got:
+                break
+            if url in backup:
+                print(f"  note: {src['name']}: nothing at its main address, trying {url}")
             try:
                 page = _read(src, url, saved)
                 got += aeg_rows(page, today, ids) if src.get("aeg") else (src["parser"](page, today) or [])
@@ -340,6 +347,7 @@ def finish(shows, today, city=None):
         print(f"  Ticketmaster: {n} resale-only links replaced with the venue's own page")
     bs.apply_ticketers(shows)
     shows = [s for s in shows if (s.get("date") or "") >= today.isoformat()]
+    bs.apply_title_renames(shows)
     deduped, _coll = bs.dedupe_shows(shows)
     bs.fix_dawn_times(deduped)
     try:
@@ -493,6 +501,10 @@ def build(key):
         if n0 != len(shows):
             print(f"  Left out: {n0 - len(shows)} show(s) at excluded rooms")
         info = {k: v for k, v in info.items() if not ex.search(k)}
+    # A show keeps its address and saved-show key when its title changes (Portland's guard; every city Dec 31 2026).
+    kept = bs.pin_renamed_slugs(shows, prev_rows, today.isoformat())
+    if kept:
+        print(f"  Addresses kept: {kept} show(s) whose title changed since the last feed")
     prev_n = len(prev_rows)
     # Same spirit as Portland's build guard: never replace a good feed with a
     # collapsed one (a dead key, an API outage past the cache's 7 days).
