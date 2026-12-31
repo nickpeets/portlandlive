@@ -120,6 +120,11 @@ def _deezer_genres(act, fetch):
         return []
 
 
+def _plain(name):
+    """Lowercased, without a leading "The": Deezer may list either form."""
+    return re.sub(r"^the\s+", "", (name or "").strip().lower())
+
+
 def _deezer_fans(act, fetch):
     """Deezer fan count for an exact artist-name match, 0 if Deezer doesn't
     know the act, None if the lookup failed (so a bad night isn't cached)."""
@@ -129,7 +134,7 @@ def _deezer_fans(act, fetch):
         if res.get("error"):
             return None
         return max([int(a.get("nb_fan") or 0) for a in res.get("data", [])
-                    if a.get("name", "").strip().lower() == act.strip().lower()] or [0])
+                    if _plain(a.get("name")) == _plain(act)] or [0])
     except Exception:  # noqa: BLE001
         return None
 
@@ -169,7 +174,10 @@ ROOM_POINTS = [2.0, 2.0, 1.4, 0.8, 0.0]
 
 
 def score(show, fans):
-    return ROOM_POINTS[_tier(show.get("venue"))] + math.log10((fans_of(show, fans) or 0) + 1)
+    # A show selling tickets edges out a free bar night when Deezer knows
+    # neither act (Dec 31 2026: the tie went to whichever name came first).
+    ticketed = 0.3 if show.get("ticketUrl") and "free" not in str(show.get("price") or "").lower() else 0
+    return ROOM_POINTS[_tier(show.get("venue"))] + ticketed + math.log10((fans_of(show, fans) or 0) + 1)
 
 
 def is_metal(show, genres):

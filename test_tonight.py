@@ -77,6 +77,11 @@ shows = [show("2026-12-14", "Jack London Revue", "The Mike Dillon Band Feat Bria
 assert t.pick(shows, "2026-12-14", fans={"the mike dillon band": 2000}); ok += 1
 assert t.lead_acts(shows[0])[0] == "The Mike Dillon Band"; ok += 1
 assert not t.pick([show("2026-12-14", "Jack London Revue", "BURLY-Q REVUE")], "2026-12-14", relaxed=True); ok += 1
+# neither act known: the ticketed show wins, not the first name in the alphabet
+shows = [show("2026-12-14", "The Goodfoot", "Aardvark Night"),
+         show("2026-12-14", "Jack London Revue", "The Mike Dillon Band", ticketUrl="t", price="$28")]
+assert t.pick(shows, "2026-12-14", fans={"aardvark night": 0, "the mike dillon band": 0}, relaxed=True)["title"] == "The Mike Dillon Band"; ok += 1
+assert t._deezer_fans("The Mike Dillon Band", lambda u: b'{"data":[{"name":"Mike Dillon Band","nb_fan":50}]}') == 50; ok += 1
 # with the flag off, posts.json never carries a null message (old noon job)
 t.SKIPS_IN_POSTS = False
 d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "og", "tonight"))
