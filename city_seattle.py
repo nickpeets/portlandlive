@@ -330,11 +330,26 @@ def parse_elcorazon(text, today):
     return out
 
 
-# ---- Neumos (AXS; the room's own /events list, first page of the venue's list).
-def parse_neumos(text, today):
+# ---- Neumos and Barboza (one owner, one AXS-skinned site each). /events shows 12 nights and a Load More button;
+# the button's own address gives the whole list in one answer, a JSON string of the same markup (Dec 31 2026:
+# Neumos 71 nights to September where we read 12, Barboza 52 of its own where we had 2 from Ticketmaster).
+def _axs_list(host):
+    return f"https://{host}/events/events_ajax/0?category=0&venue=0&team=0&exclude=&per_page=200&came_from=event-list-page"
+
+
+def parse_barboza(text, today):
+    return parse_neumos(text, today, "Barboza")
+
+
+def parse_neumos(text, today, room="Neumos"):
     from bs4 import BeautifulSoup
-    import datetime as _dt
+    import datetime as _dt, json as _json
     out = []
+    if (text or "").lstrip().startswith('"'):
+        try:
+            text = _json.loads(text)
+        except Exception:
+            pass
     soup = BeautifulSoup(text or "", "html.parser")
     for it in soup.select(".eventItem"):
         a = it.select_one("h3.title a")
@@ -347,16 +362,22 @@ def parse_neumos(text, today):
             continue
         if d < today:
             continue
+        loc = it.select_one(".meta .location")   # Barboza's list also carries a night next door at Neumos
+        if loc and loc.get_text(strip=True) and room.lower() not in loc.get_text(" ", strip=True).lower():
+            continue
+        if any((b.get("data-canceled") or "").lower() == "true" or _re.match(r"(?i)\s*(cancell?ed|postponed)\b", b.get_text())
+               for b in it.select("a.tickets, .buttons a, .buttons span")):
+            continue
         title = a.get_text(" ", strip=True)
         tag = it.select_one("h4.tagline")
-        if tag and tag.get_text(strip=True):
+        if tag and not _re.fullmatch(r"(?i)\s*(w/|with)?\s*(very )?(special guests?( tba)?)?[!.\s]*", tag.get_text(" ", strip=True)):
             title = f"{title} (w/ {_re.sub(r'(?i)^(w/|with)\s+', '', tag.get_text(' ', strip=True))})"
         t = it.select_one(".meta .time")
         tm = _clock(t.get_text(" ", strip=True) if t else "")
         img = it.select_one(".thumb img")
         tix = it.select_one("a.tickets")
         age = it.select_one(".meta .age")
-        out.append(_row("Neumos", d.isoformat(), tm, title, a["href"], img["src"] if img else "",
+        out.append(_row(room, d.isoformat(), tm, title, a["href"], img["src"] if img else "",
                         _sv()._norm_age(age.get_text(" ", strip=True)) if age else "", "", tix["href"] if tix else ""))
     return out
 
@@ -477,7 +498,8 @@ def parse_crocodile(text, today):
 # ---- Round 3 readers (Dec 17 2026, Nick: "getting more granular on seattle venues"), written against the
 # runner's captures in seattle/captures/.
 
-# Central Saloon (Pioneer Square): the home page carries each upcoming night as a JSON-LD Event (date only);
+# Central Saloon (Pioneer Square): /music-events/ carries each upcoming night as a JSON-LD Event (date only); the
+# home page has the same blocks but only the next 12 (Dec 31 2026: 32 nights to Mar 31 against 12 to Jan 16).
 # the description gives "6:30pm Doors 7:30pm Show", "$7 Adv", "21+". The Seahawks / X-mas parties fall to the
 # shared not-a-show gate downstream.
 def parse_centralsaloon(text, today):
@@ -497,6 +519,8 @@ def parse_centralsaloon(text, today):
             continue
         title = _re.sub(r"\s+", " ", _h.unescape(_h.unescape(e.get("name") or ""))).strip()
         if not title or not (today <= d <= horizon) or (d, title.lower()) in seen:
+            continue
+        if _re.match(r"(?i)[\W_]*(postponed|cancell?ed)\b", title) or _re.search(r"(?i)cancel|postpon", e.get("eventStatus") or ""):
             continue
         seen.add((d, title.lower()))
         desc = _h.unescape(e.get("description") or "")
@@ -809,9 +833,12 @@ SOURCES = [
     {"name": "El Corazon + The Funhouse (calendar)", "parser": parse_elcorazon,
      "urls": ["https://www.elcorazonseattle.com/calendar"]},
     {"name": "Neumos (events)", "parser": parse_neumos,
-     "urls": ["https://www.neumos.com/events"]},
+     "urls": [_axs_list("www.neumos.com")], "fallback_urls": ["https://www.neumos.com/events"]},
+    {"name": "Barboza (events)", "parser": parse_barboza,
+     "urls": [_axs_list("www.thebarboza.com")], "fallback_urls": ["https://www.thebarboza.com/events"]},
     # Round 3 (Dec 17 2026)
-    {"name": "Central Saloon (JSON-LD)", "parser": parse_centralsaloon, "tls": True, "urls": ["https://www.centralsaloon.com/"]},   # plain requests get dropped from the runner
+    {"name": "Central Saloon (JSON-LD)", "parser": parse_centralsaloon, "tls": True, "urls": ["https://centralsaloon.com/music-events/"],
+     "fallback_urls": ["https://www.centralsaloon.com/"]},   # plain requests get dropped from the runner
     {"name": "The Royal Room (calendar)", "parser": parse_royalroom, "urls": ["https://theroyalroomseattle.com/calendar/"]},
     {"name": "Substation (event feed)", "parser": parse_substation, "urls": ["https://www.substationseattle.com/"]},
     {"name": "Dimitriou's Jazz Alley (calendar)", "parser": parse_jazzalley, "urls": ["https://www.jazzalley.com/www-home/calendar.jsp"]},
