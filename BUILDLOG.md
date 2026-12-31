@@ -4,9 +4,9 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
-### Promoted shows and venues, with a golden ticket hidden inside, and a FAQ
-
-**2026-12-31** (Nick: "I don't want to see an ad for a sweater on a music listings site"; "the user should get something"; "I like the Easter egg, and I like that it kind of glitches"). `/promoted.json` holds paid spots (format in the comment above `promoLoad` in index.html); it is empty, so nothing shows. One box, after the eighth show of the plain list, website only, always marked AD. An entry with no deal is ignored. `"draft":true` shows only at `?promo=<id>`, for the promoter's OK. GoatCounter counts promo/<id>/seen, found, copied and tickets, once per page load. About now has a FAQ, which is where promoters are told to write in (hidden in the apps: Apple 3.1.3(g)). The label says AD because the FTC's native ad guide rejects "Promoted".
+### 2026-12-31 -- Seattle: Sea Monster's first read forgotten
+Its first read took every weekly night through 2030 (403 rows). The trimmed read (93) then looked like a broken page and
+the safety net added the rest back. That one room's entry was cleared from seattle/last_good.json.
 
 ### Seattle and Austin: the tonight map, festival pages and Further Out
 
@@ -18,7 +18,6 @@ Tacoma Comedy Club and San Antonio's comedy club are left out. The "new venues" 
 ### TONIGHT picks, hand-added shows and fixes for every city
 
 **2026-12-31** (Nick: "we should have the same operating structure in any city."). Seattle's and Austin's builds now pick each night's TONIGHT show the way Portland's does and draw its Instagram picture in a new look (Nick: "revisit the design"): the city's rainy background and raindrop, the band's photo as a taped print, and the room, day and time on a ticket. Files: `<city>/tonight/posts.json`, rooms from `TONIGHT_ROOMS` in city_<city>.py. Nothing posts by itself; Supabase still reads only Portland's file. `postcheck.py --tonight --city <city>` checks them. DROP_SHOWS now works in every city, and a show added by hand goes in `<city>/hand_shows.json`. The picks also skip jam nights and drop "(18+)", "(2 nights!)" and "w/ Support TBA" from names, Portland included. NEW_CITY.md section 7 lists everything an open city runs.
-
 ### A calmer footer
 
 **2026-12-31** (Nick: "that footer is busy.. you could cut out the CITIES: and just put the city names"). Same links, about half the words, no capitals or labels. Tonight, This week, This weekend and Venues now show in every city and open that city's pages (they were Portland only). "Submit a show" is "Send in a show".
