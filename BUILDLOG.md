@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2026-12-31 -- Seattle: Sea Monster's first read forgotten
+Its first read took every weekly night through 2030 (403 rows). The trimmed read (93) then looked like a broken page and
+the safety net added the rest back. That one room's entry was cleared from seattle/last_good.json.
+
 ### Seattle and Austin: the tonight map, festival pages and Further Out
 
 **2026-12-31** (Nick: "we should have the same operating structure in any city."). Each city's build finds its rooms' spots
