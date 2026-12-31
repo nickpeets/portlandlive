@@ -95,6 +95,11 @@ VENUES = {
     "Chop Suey": ("Capitol Hill", "1325 E Madison St, Seattle, WA 98122", "https://chopsuey.com/"),
     "Tractor Tavern": ("Ballard", "5213 Ballard Ave NW, Seattle, WA 98107", "https://www.tractortavern.com/"),
     "Sunset Tavern": ("Ballard", "5433 Ballard Ave NW, Seattle, WA 98107", "https://sunsettavern.com/"),
+    # Nick tapped "Add all four rooms" on Dec 31 2026: Conor Byrne, Slim's, Black Lodge, Blue Moon.
+    "Conor Byrne Pub": ("Ballard", "5140 Ballard Ave NW, Seattle, WA 98107", "https://conorbyrnepub.com/"),
+    "Slim's Last Chance": ("Georgetown", "5606 1st Ave S, Seattle, WA 98108", "https://www.slimslastchance.com/"),
+    "Black Lodge": ("Eastlake", "429 Eastlake Ave E, Seattle, WA 98109", "https://theveraproject.org/blacklodge/"),
+    "Blue Moon Tavern": ("U District", "712 NE 45th St, Seattle, WA 98105", "https://www.thebluemoonseattle.com/"),
     "Clock-Out Lounge": ("Beacon Hill", "4864 Beacon Ave S, Seattle, WA 98108", "https://clockoutlounge.com/"),
     "El Corazon": ("Eastlake", "109 Eastlake Ave E, Seattle, WA 98109", "https://www.elcorazonseattle.com/"),
     "The Funhouse": ("Eastlake", "109 Eastlake Ave E, Seattle, WA 98109", "https://www.elcorazonseattle.com/"),
@@ -1111,6 +1116,17 @@ def _venuepilot(rooms, page):
     return read
 
 
+_MOON_SKIP = _re.compile(r"(?i)\bcrafts?\b|karaoke|\bbingo\b|trivia|open mic|\bDJ ?s?\b|DJs?ina|open decks?|vinyl night|private|\bclos(ed|ing)\b|\bhours\b")
+
+
+def parse_bluemoon(text, today):
+    """Blue Moon Tavern's public Google Calendar, the one its own site shows. Bands only: the craft, karaoke, bingo and
+    DJ nights are dropped; a weekly band is held to its next 45 days."""
+    page = "https://www.thebluemoonseattle.com/calendar"
+    return [_row("Blue Moon Tavern", r["date"], r.get("time") or "", _re.sub(r"\s+", " ", r["title"]).strip(), page, "", r.get("age") or "", r.get("price") or "", "")
+            for r in _sv()._gcal_venue(text, today, "Blue Moon Tavern", page, skip=_MOON_SKIP, repeat_days=45)]
+
+
 def parse_conorbyrne(text, today):
     """Conor Byrne Pub (a co-op): its calendar page holds every coming night as JSON. The Monday and Tuesday dance
     lessons and the plain open mic sign-ups are left out where they are only that; a named band's dance night stays."""
@@ -1242,6 +1258,11 @@ SOURCES = [
     {"name": "Clock-Out Lounge (TicketWeb list)", "parser": parse_clockout,
      "urls": ["https://clockoutlounge.com/", "https://clockoutlounge.com/page/2/", "https://clockoutlounge.com/page/3/", "https://clockoutlounge.com/page/4/"],
      "optional_urls": ["https://clockoutlounge.com/page/2/", "https://clockoutlounge.com/page/3/", "https://clockoutlounge.com/page/4/"]},
+    {"name": "Conor Byrne Pub (its calendar)", "parser": parse_conorbyrne, "urls": ["https://calendar.conorbyrnepub.com/calendar/"]},
+    {"name": "Slim's Last Chance (VenuePilot)", "parser": _venuepilot({"Slim's Last Chance": "Slim's Last Chance"}, "https://www.slimslastchance.com/"),
+     "venuepilot": 3482, "urls": ["https://www.venuepilot.co/graphql"]},
+    {"name": "Blue Moon Tavern (Google Calendar)", "parser": parse_bluemoon,
+     "urls": ["https://calendar.google.com/calendar/ical/k3bcrptn7frodqrcbe093i3s4o%40group.calendar.google.com/public/basic.ics"]},
     {"name": "The Rabbit Box (Squarespace)", "parser": parse_rabbitbox, "urls": ["https://www.therabbitboxseattle.com/events?format=json"]},
 ]
 
@@ -1344,9 +1365,6 @@ CAPTURE = [
     ("chapel", "https://www.thechapellounge.com/"),
     ("eganscal", "https://www.ballardjamhouse.com/schedule.html"),
     ("jazzalley-2", "https://www.jazzalley.com/www-home/calendar.jsp?page=2"),
-    # Round 5 (Dec 31 2026): two calendars drawn inside a frame; the frame's address names the calendar.
-    ("bluemoon-frames", "https://www.thebluemoonseattle.com/calendar", "frames"),
-    ("whitehorse-frames", "https://www.thewhitehorseaustin.com/", "frames"),
     # Round 4: Conor Byrne's Squarespace calendar by month; Darrell's calendar page.
     ("conorbyrne-dec", "https://www.conorbyrnepub.com/api/open/GetItemsByMonth?month=12-2026&collectionId=676e3ce0982ca631ce4061ca"),
     ("conorbyrne-jan", "https://www.conorbyrnepub.com/api/open/GetItemsByMonth?month=01-2027&collectionId=676e3ce0982ca631ce4061ca"),
