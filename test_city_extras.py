@@ -17,6 +17,13 @@ got = bc.far_events(City, None, {"4"}, ""); bs.tm_fetch_guarded = real
 assert [e["id"] for e in got] == ["1", "2"], got; ok += 1
 rows = [{"venue": "Pantages"}, {"venue": "Tacoma Dome", "outOfTown": True}, {"venue": "Ferry Room"}, {"venue": "Neumos"}]
 assert bc.mark_far(City, rows) == 2 and [bool(r.get("outOfTown")) for r in rows] == [True, False, True, False]; ok += 1
+# Bandzoogle's small pictures become the 1000 px ones; anything else is left alone
+import base64
+z = "https://images.zoogletools.com/s:bzglfiles/u/1/x/original/a.jpeg/!!/b%3A" + base64.b64encode(b'[["resize",[125,null,{"fit":"outside"}]]]').decode().replace("=", "%3D") + "/meta%3AeyJ9.jpg"
+rows = [{"imageUrl": z}, {"imageUrl": "https://a.com/b.jpg"}, {}]; bc.big_pictures(rows)
+part = rows[0]["imageUrl"].split("/b%3A")[1].split("/meta")
+assert json.loads(base64.b64decode(part[0].replace("%3D", "=")))[0][1][0] == 1000 and part[1] == "%3AeyJ9.jpg"; ok += 1
+assert rows[1:] == [{"imageUrl": "https://a.com/b.jpg"}, {}]; ok += 1
 # Map spots: a known spot is kept, then the address, then Ticketmaster; the hand list wins; suite numbers are dropped
 p = os.path.join(d, "venue_geo.json"); json.dump({"Old": [47.5, -122.3]}, open(p, "w")); asked = []
 def look(a):

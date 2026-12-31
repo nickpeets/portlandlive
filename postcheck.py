@@ -24,7 +24,7 @@ def get(url):
     """(status, content type, body) of the live address, past the site's cache."""
     p = urllib.parse.urlsplit(url)
     q = p.query + ("&" if p.query else "") + f"cb={int(time.time())}" if p.netloc.endswith("rainorshows.com") else p.query
-    u = urllib.parse.urlunsplit((p.scheme, p.netloc, urllib.parse.quote(p.path, safe="/%"), q, ""))
+    u = urllib.parse.urlunsplit((p.scheme, p.netloc, urllib.parse.quote(p.path, safe="/%:@!$&'()*+,;="), q, ""))
     req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; link check)"})
     for turn in range(2):
         try:
@@ -43,7 +43,8 @@ def meta(page, prop):
 def picture(url):
     st, kind, body = get(url)
     if st == 0 and "proxy" in kind.lower(): return HAND + f"look at this picture in a browser, this computer can't open its host: {url}"
-    return "" if st == 200 and kind.startswith("image/") and len(body) > 2000 else f"picture isn't up ({st or kind}): {url}"
+    real = kind.startswith("image/") or body[:3] == b"\xff\xd8\xff" or body[:4] in (b"\x89PNG", b"GIF8") or body[8:12] == b"WEBP"   # some hosts label pictures wrong
+    return "" if st == 200 and real and len(body) > 2000 else f"picture isn't up ({st or kind}): {url}"
 
 def feed(path):
     st, _, body = get(SITE + path)
