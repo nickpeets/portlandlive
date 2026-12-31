@@ -2455,6 +2455,29 @@ def seattle_dec31_check():
     print("  ok   seattle dec 31                Triple Door's next month 24, Darrell's 21, Egan's 13")
 
 
+def seattle_comedy_check():
+    """Dec 31 2026: Seattle's comedy clubs. Open mics, classes, a movie and shows in another bar stay out; one set
+    listed twice at two prices is one row; a doors time is never given as the show time."""
+    import datetime as _dt
+    import city_seattle as cs
+    T, read = _dt.date(2026, 12, 31), lambda f: open(os.path.join(FIX, f), encoding="utf-8").read()
+    em = cs.parse_emerald(read("seattle-emerald-dec2026.html"), T)
+    la = cs.parse_laughs(read("seattle-laughs-dec2026.json"), T)
+    up = cs.parse_unexpected(read("seattle-unexpected-dec2026.json"), T)
+    when = lambda name: [(r["date"], r["time"]) for r in la if r["title"] == name]
+    ok = (len(em) == 8 and (em[0]["title"], em[0]["date"], em[0]["time"]) == ("Chris Higgins", "2026-12-31", "7:30 PM")
+          and when("Isabel Hagen") == [("2027-04-03", "7:15 PM"), ("2027-04-03", "9:30 PM")]
+          and when("Jackie Kashian") == [("2027-02-26", ""), ("2027-02-27", "")] and when("Ruben Ramirez") == [("2027-04-08", "8:00 PM")]
+          and len(when("Wednesday Night Comedy Mix")) == 18 and not any("Gremlins" in r["title"] or "Class" in r["title"] for r in la)
+          and len(up) == 14 and not any("Workshop" in r["title"] or "Jules" in r["title"] for r in up)
+          and all(r["contentType"] == "comedy" for r in em + la + up))
+    if not ok:
+        print(f"  FAIL seattle comedy                emerald {len(em)} laughs {len(la)} unexpected {len(up)}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   seattle comedy                 Emerald City 8, Laughs, Unexpected Productions 14; mics, classes and doors times out")
+
+
 def seattle_whole_lists_check():
     """Dec 31 2026: Neumos and Barboza were read from the 12 nights on the page (Load More holds the rest) and Central
     Saloon from its home page's next 12. The Load More answer is a JSON string of the same markup; a cancelled night,
@@ -3004,6 +3027,7 @@ if __name__ == "__main__":
     city_health_check()
     seattle_dec31_check()
     seattle_whole_lists_check()
+    seattle_comedy_check()
     every_city_check()
     vivid_retry_check()
     vivid_keep_check()

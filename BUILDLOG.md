@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Seattle's comedy clubs read their own calendars
+
+**2026-12-31** (Portland had 758 comedy shows, Seattle 69, mostly theater tours: no club had a reader, and Ticketmaster sells only a few Emerald City nights). New readers: Emerald City Comedy Club (SeatEngine), Laughs Comedy Club (its Eventbrite list), Unexpected Productions (Tribe, the next 180 days). Open mics, classes and shows in other bars stay out; Laughs' doors times are never shown as show times, so some of its nights have no time. Comedy Underground's site is suspended and clubcomedyseattle.com is a parked page; Jet City Improv and the two Tacoma clubs are not read. Test: seattle comedy.
+
 ### Seattle's Instagram history card gets the ticket and handwritten setlist
 
 **2026-12-31** (Nick: "mock it", then "Yes, start tomorrow"). Same layout as Portland's new card, in Seattle's blues with the ferry raindrop. day_page.py writes history/seattle/<date>/instagram.jpg along with the ticket; the old plain card and its --instagram switch are gone. Starts with Jan 1.

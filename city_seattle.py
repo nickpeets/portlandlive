@@ -104,6 +104,8 @@ VENUES = {
     "Skylark Cafe": ("West Seattle", "3803 Delridge Way SW, Seattle, WA 98106", "https://www.skylarkcafe.com/"),
     "Central Saloon": ("Pioneer Square", "207 1st Ave S, Seattle, WA 98104", "https://www.centralsaloon.com/"),
     "Comedy Underground": ("Pioneer Square", "109 S Washington St, Seattle, WA 98104", "https://www.comedyunderground.com/"),
+    "Emerald City Comedy Club": ("Capitol Hill", "210 Broadway E, Seattle, WA 98102", "https://www.emeraldcitycomedy.com/"),
+    "Unexpected Productions": ("Downtown", "1428 Post Alley, Seattle, WA 98101", "https://www.unexpectedproductions.org/"),
     "Laughs Comedy Club": ("U District", "5220 Roosevelt Way NE, Seattle, WA 98105", "https://www.laughscomedyclub.com/"),
     "Dimitriou's Jazz Alley": ("Belltown", "2033 6th Ave, Seattle, WA 98121", "https://www.jazzalley.com/"),
     "The Triple Door": ("Downtown", "216 Union St, Seattle, WA 98101", "https://thetripledoor.net/"),
@@ -820,6 +822,107 @@ def parse_egans(text, today):
     return out
 
 
+# ---- Comedy clubs (Dec 31 2026: Seattle had 4 nights at Emerald City and none at Laughs; no club was read directly).
+_NOT_COMEDY = _re.compile(r"(?i)\bmic\b|\bclass(es)?\b|\bworkshop\b|watch party|^closed|private (party|event)")
+
+
+def _club_row(*a, **k):
+    r = _row(*a, **k)
+    r["contentType"] = "comedy"
+    return r
+
+
+def parse_emerald(text, today):
+    """SeatEngine, like Helium: the page's JSON-LD Place lists every showtime for months, in UTC."""
+    import datetime as _dt, html as _html, json as _json
+    from zoneinfo import ZoneInfo
+    out, seen = [], set()
+    for b in _re.findall(r'(?s)<script type="application/ld\+json">(.*?)</script>', text or ""):
+        try:
+            data = _json.loads(b, strict=False)
+        except ValueError:
+            continue
+        for e in (data.get("Events") or []) if isinstance(data, dict) else []:
+            name = _html.unescape(e.get("name") or "").strip()
+            title = _re.sub(r"(?i)^special event:\s*|\s*-\s*\$\d+ tickets!?$", "", name).strip()
+            try:
+                dt = _dt.datetime.fromisoformat((e.get("startDate") or "").replace("Z", "+00:00")).astimezone(ZoneInfo("America/Los_Angeles"))
+            except ValueError:
+                continue
+            key = (dt, title.lower())   # "Shane Torres" and "Shane Torres - $5 Tickets!" are one set, listed twice
+            if not title or dt.date() < today or _NOT_COMEDY.search(title) or key in seen:
+                continue
+            seen.add(key)
+            out.append(_club_row("Emerald City Comedy Club", dt.date().isoformat(), dt.strftime("%-I:%M %p"), title,
+                                 e.get("url") or "https://www.emeraldcitycomedy.com/events", e.get("image") or "", "21+"))
+    return out
+
+
+_LAUGHS_DAY = _re.compile(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b")
+# What follows the comic's name in a Laughs title: the date, "at Laughs Comedy- Seattle", an age.
+_LAUGHS_TAIL = _re.compile(r"(?i)\s*(?:[-\u2013|:,]|\bon\b|\bat\b|@|\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\bsun\.|\b\d{1,2}(?::\d\d)?\s*[ap]m\b)*\s*"
+                           r"(?:\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d.*|(?:at|@|[-\u2013])?\s*laughs comedy.*|\|.*)$")
+
+
+def parse_laughs(text, today):
+    """WordPress events synced from Eventbrite. The nights are in _eventbrite_series_dates, or for a single night in
+    the title or the write-up. Weekend nights with both usual times named are two sets; doors times are never used."""
+    import datetime as _dt, html as _html, json as _json
+    plain = lambda h: _re.sub(r"\s+", " ", _html.unescape(_re.sub(r"<[^>]+>", " ", h or ""))).strip()
+    out = []
+    for e in _json.loads(text):
+        full = plain((e.get("title") or {}).get("rendered"))
+        blurb = plain((e.get("excerpt") or {}).get("rendered")) + " " + plain((e.get("content") or {}).get("rendered"))
+        if _NOT_COMEDY.search(full) or _re.search(r"(?i)^movie\b", full):
+            continue
+        days = [_dt.date.fromisoformat(d) for d in (e.get("meta") or {}).get("_eventbrite_series_dates") or []]
+        if not days:
+            m = _LAUGHS_DAY.search(full)
+            if m:
+                days = [_near_year(_dt.datetime.strptime(m.group(1)[:3], "%b").month, int(m.group(2)), today)]
+        title = _LAUGHS_TAIL.sub("", _re.sub(r"(?i)^comedy show:?\s*(?:comedian\s+)?|^comedian\s+", "", full)).strip(" -\u2013:,")
+        title = _re.sub(r"(?i)\s+(?:on|at)$", "", title)
+        if not title:
+            continue
+        times = [_clock(x) for x in _re.findall(r"(?i)\b\d{1,2}(?::\d\d)?\s*[ap]m\b", full + " " + blurb)]
+        if "7:15 PM" in times and "9:30 PM" in times:
+            sets = ["7:15 PM", "9:30 PM"]
+        else:
+            sets = [_clock(full) or _clock("".join(_re.findall(r"(?i)\bshow (?:at |starts at )?(\d{1,2}(?::\d\d)?\s*[ap]m)\b", blurb)[:1]))]
+        for d in days:
+            if d and d >= today:
+                out += [_club_row("Laughs Comedy Club", d.isoformat(), tm, title, e.get("link") or "",
+                                  age="21+" if tm == "9:30 PM" else "18+") for tm in sets]
+    return out
+
+
+_UP = "https://www.unexpectedproductions.org/wp-json/tribe/events/v1/events?per_page=50&page="
+_UP_NOT = _re.compile(r"(?i)workshop|\btech \d+|storytelling for business|greenhouse|with rick and laura hall|jules maes|^new year.s day$")
+
+
+_UP_DAYS = 180   # the theater's calendar repeats its weekly shows two years out (536 rows); half a year is plenty
+
+
+def unexpected_urls(today):
+    return [_UP + str(n) for n in range(1, 9)]
+
+
+def parse_unexpected(text, today):
+    """Unexpected Productions, the improv theater at Pike Place (Tribe REST). Classes and shows elsewhere stay out."""
+    import datetime as _dt, html as _html, json as _json
+    last = (today + _dt.timedelta(days=_UP_DAYS)).isoformat()
+    out = []
+    for e in _json.loads(text).get("events") or []:
+        title = _re.sub(r"\s+20\d\d$", "", _html.unescape(e.get("title") or "")).strip()
+        date, _, clock = (e.get("start_date") or "").partition(" ")
+        if not title or e.get("all_day") or not today.isoformat() <= date <= last or clock < "12" or _UP_NOT.search(title) or _NOT_COMEDY.search(title):
+            continue
+        img = e.get("image")
+        out.append(_club_row("Unexpected Productions", date, _clock(clock[:5]), title, e.get("url") or "",
+                             (img or {}).get("url", "") if isinstance(img, dict) else "", price=(e.get("cost") or "").strip()))
+    return out
+
+
 SOURCES = [
     {"name": "The Crocodile (calendar)", "parser": parse_crocodile, "urls": ["https://calendar.thecrocodile.com/"]},
     {"name": "Kremwerk (Squarespace events)", "parser": lambda t, d: _sv()._sqs_json_rows(t, d, "Kremwerk", "https://www.kremwerk.com"),
@@ -846,6 +949,12 @@ SOURCES = [
     {"name": "Darrell's Tavern (typed list)", "parser": parse_darrells, "urls": ["https://darrellstavern.com/live-music-calendar/"]},
     {"name": "Egan's Ballard Jam House (typed schedule)", "parser": parse_egans, "urls": ["https://www.ballardjamhouse.com/schedule.html"]},
     {"name": "Skylark Cafe (calendar)", "parser": parse_skylark, "urls": ["https://www.skylarkcafe.com/calendar"]},
+    # Comedy (Dec 31 2026)
+    {"name": "Emerald City Comedy Club (SeatEngine)", "parser": parse_emerald, "tls": True, "urls": ["https://www.emeraldcitycomedy.com/events"]},
+    {"name": "Laughs Comedy Club (Eventbrite list)", "parser": parse_laughs,
+     "urls": ["https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100"]},
+    {"name": "Unexpected Productions (Tribe REST)", "parser": parse_unexpected,
+     "urls": unexpected_urls, "optional_urls": lambda today: unexpected_urls(today)[1:]},
 ]
 
 # Pages the Actions runner saves to seattle/captures/ (the sandbox can't reach
