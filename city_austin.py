@@ -70,7 +70,7 @@ VENUES = {
     "Jester King Brewery": ("Hill Country", "13187 Fitzhugh Rd, Austin, TX 78736", "https://jesterkingbrewery.com/"),
     "Meanwhile Brewing": ("Southeast Austin", "3901 Promontory Point Dr, Austin, TX 78744", "https://www.meanwhilebeer.com/"),
     "Kick Butt Coffee": ("Airport Blvd", "5775 Airport Blvd, Austin, TX 78752", "https://kickbuttcoffee.com/"),
-    "The Hideout Theatre": ("Downtown", "617 Congress Ave, Austin, TX 78701", "https://www.hideouttheatre.com/"),
+    "The Hideout Theatre": ("North Austin", "5555 N Lamar Blvd B103, Austin, TX 78751", "https://www.hideouttheatre.com/"),
     "Banger's": ("Rainey Street", "79 Rainey St, Austin, TX 78701", "https://www.bangersaustin.com/pages/event-calendar"),
     "The ABGB": ("South Austin", "1305 W Oltorf St, Austin, TX 78704", "https://theabgb.com/"),
     "Copper Shot Distillery": ("Bastrop", "809 Main St, Bastrop, TX 78602", "https://coppershotdistillery.com/"),
@@ -100,7 +100,16 @@ VENUES = {
     "Little Longhorn Saloon": ("North Austin", "", "https://www.thelittlelonghornsaloon.com/"),
     "Cap City Comedy Club": ("North Austin", "", "https://www.capcitycomedy.com/"),
     "The Creek and the Cave": ("Downtown", "611 E 7th St, Austin, TX 78701", "https://creekandcave.com/"),
-    "Comedy Mothership": ("Downtown", "", "https://comedymothership.com/"),
+    "Comedy Mothership": ("Downtown", "320 E 6th St, Austin, TX 78701", "https://comedymothership.com/"),
+    "East Austin Comedy Club": ("East Austin", "2505 E 6th St Suite D, Austin, TX 78702", "https://eastaustincomedy.com/"),
+    "Sunset Strip Comedy Club": ("Downtown", "214 E 6th St Unit C, Austin, TX 78701", "https://www.sunsetstripatx.com/events"),
+    "ColdTowne Theater": ("East Austin", "1700 E 2nd St, Austin, TX 78702", "https://coldtownetheater.com/live-shows/"),
+    "Fallout Theater": ("Downtown", "616 Lavaca St, Austin, TX 78701", "https://falloutcomedy.com/comedy-shows/"),
+    "Esther's Follies": ("Downtown", "525 E 6th St, Austin, TX 78701", "https://www.esthersfollies.com/"),
+    "ComedySportz Austin": ("Round Rock", "1400 E Old Settlers Blvd #116, Round Rock, TX 78664", "https://www.comedysportzaustin.com/upcoming-shows"),
+    "The Green Room": ("North Austin", "13201 Pond Springs Rd #105A, Austin, TX 78729", "https://www.thegreenroom-austin.com/tickets"),
+    "Gnar Bar": ("Downtown", "219 E 6th St, Austin, TX 78701", "https://www.gnarbaratx.com/pages/events"),
+    "Don't Tell Comedy": ("Pop-up rooms", "", "https://www.donttellcomedy.com/cities/austin/"),
 }
 
 # Ticketmaster's spellings (and Showlist's / the promoter's) -> the names above.
@@ -430,7 +439,8 @@ def _months(n):
     return out
 
 
-_MIC = _re.compile(r"(?i)\bmic\b|\bclass(es)?\b")
+# Classes stay out. Comedy open mics are in, as at Portland's comedy rooms (Nick, Dec 31 2026: "Everything").
+_CLASS = _re.compile(r"(?i)\bclass(es)?\b|\bworkshop\b|\bstudent showcase\b")
 
 
 def _comedy(rows):
@@ -460,9 +470,161 @@ def parse_capcity(text, today, room="Cap City Comedy Club", home="https://www.ca
         for e in (data.get("Events") or []) if isinstance(data, dict) else []:
             dt = _local(e.get("startDate"), tz)
             title = _re.sub(r"(?i)^special event:\s*", "", e.get("name") or "").strip()
-            if dt and not _MIC.search(title):
+            if dt and not _CLASS.search(title):
                 items.append((room, dt.date(), dt.strftime("%-I:%M %p"), title,
                               e.get("url") or home, e.get("image") or "", "18+", "", ""))
+    return _comedy(_rows(items, today))
+
+
+# ---- Comedy Mothership. Its site turns away every automatic reader ("Vercel Security Checkpoint", Dec 31 2026), and
+# so does its ticket seller, so nothing here knocks on either. austin/mothership.json is its public list as a person
+# sees it, read in Chrome with mothership_read.js: the file says when, and the health report nags once it is 4 days
+# old. A row is "yymmdd,630P,room,title number,show id", then "s" if sold out.
+# Kill Tony tapes here on Mondays in the Fat Man room. The club lists each taping as "Kill Tony in the FAT MAN Room"
+# once it is on; a Monday the club has not listed is not guessed (Jan 4 2027: another show has the room).
+def parse_mothership(text, today):
+    import datetime as _dt
+    import json as _json
+    d = _json.loads(text)
+    items, sold = [], set()
+    for row in d["rows"]:
+        day, tm, _room, n, sid = row.split(",")
+        title = _re.sub(r"(?i)^(kill tony)\b.*\broom$", "Kill Tony", d["titles"][int(n)])
+        url = "https://comedymothership.com/shows/" + sid.rstrip("s")
+        if sid.endswith("s"):
+            sold.add(url)
+        when = _dt.datetime.strptime(day, "%y%m%d").date()
+        items.append(("Comedy Mothership", when, f"{int(tm[:-3])}:{tm[-3:-1]} {tm[-1]}M", title, url, "", "21+", "", ""))
+    rows = _comedy(_rows(items, today))
+    for r in rows:
+        if r["venueUrl"] in sold:
+            r["soldOut"] = True
+    return rows
+
+
+# ---- Sunset Strip: its events page draws SquadUP's list by script, one box a show.
+def parse_sunset(text, today):
+    items = []
+    for c in _soup(text).select(".squadup-checkout-event-box"):
+        name = _re.sub(r"\s*-?\s*Sunset Strip Comedy Club\s*$", "", _txt(c.select_one(".event-name")))
+        when = _txt(c)
+        items.append(("Sunset Strip Comedy Club", _day(when, today), _clock(when), name, VENUES["Sunset Strip Comedy Club"][2], "", "", "", ""))
+    return _comedy(_rows(items, today))
+
+
+# ---- East Austin Comedy Club: its own seat counts, a weekday at a time, four weeks a page. The lineup is never
+# announced, so every night is the same show.
+def _eac_urls(today=None):
+    return ["https://eastaustincomedy.com/.netlify/functions/availability?showDay=%s&offset=%d" % (d, n)
+            for n in (0, 1) for d in "monday tuesday wednesday thursday friday saturday sunday".split()]
+
+
+def parse_eastaustin(text, today):
+    import datetime as _dt
+    import json as _json
+    items = []
+    for day, times in (_json.loads(text).get("availability") or {}).items():
+        for tm in times:
+            items.append(("East Austin Comedy Club", _dt.date.fromisoformat(day), _clock(tm), "Live Stand-Up Comedy at East Austin Comedy Club",
+                          VENUES["East Austin Comedy Club"][2], "", "18+", "", ""))
+    return _comedy(_rows(items, today))
+
+
+def parse_coldtowne(text, today):
+    items = []
+    for c in _soup(text).select(".wpgb-card"):
+        a, when, im = c.select_one(".ucb-event-post-title a[href]"), _txt(c.select_one(".event-post-date")), c.select_one("img[src^=http]")
+        kinds = " ".join(_txt(x) for x in c.select(".ucb-event-post-comedy-types .wpgb-block-term"))
+        if a and not _CLASS.search(_txt(a) + " " + kinds):
+            items.append(("ColdTowne Theater", _day(when, today), _clock(when), _caps(_txt(a)), a["href"], im["src"] if im else "", "", "", ""))
+    return _comedy(_rows(items, today))
+
+
+def _caps(s):
+    """'STOOL PIGEON: STORYTELLING & IMPROV' -> 'Stool Pigeon: Storytelling & Improv'; a mixed-case title is left alone."""
+    if s.upper() != s:
+        return s
+    small = {"a", "an", "and", "at", "for", "in", "of", "on", "or", "the", "to", "with"}
+    w = s.lower().split(" ")
+    return " ".join(x if i and x in small and not w[i - 1].endswith(":") else _re.sub(r"[a-z\u00e0-\u00ff]", lambda m: m.group(0).upper(), x, count=1) for i, x in enumerate(w))
+
+
+def parse_fallout(text, today):
+    items = []
+    for c in _soup(text).select("article.wfea-card-list-item"):
+        a, when, im = c.select_one(".eaw-title a[href]"), _txt(c.select_one("time")), c.select_one("img[data-src]")
+        if a and not _CLASS.search(_txt(a)):
+            items.append(("Fallout Theater", _day(when, today), _clock(when), _txt(a), a["href"].split("?")[0], im["data-src"] if im else "",
+                          "", _txt(c.select_one(".price")), a["href"].split("?")[0]))
+    return _comedy(_rows(items, today))
+
+
+# ---- Esther's Follies: the same revue every week. The home page gives the nights and times ("Friday ... Show Time:
+# 7:00PM"), and its box office sells five weeks of exactly those, so five weeks are listed.
+def parse_esthers(text, today):
+    import datetime as _dt
+    days, txt = "monday tuesday wednesday thursday friday saturday sunday".split(), _txt(_soup(text))
+    slots = set()
+    for m in _re.finditer(r"Show Time:\s*(\d{1,2}:\d{2}\s*[AP]M)", txt):
+        near = _re.findall(r"(?i)\b(mon|tues|wednes|thurs|fri|satur|sun)day", txt[max(0, m.start() - 600):m.start()])
+        if near:
+            slots.add((days.index(near[-1].lower() + "day"), _clock(m.group(1))))
+    items = []
+    for n in range(35):
+        d = today + _dt.timedelta(days=n)
+        items += [("Esther's Follies", d, tm, "Esther's Follies", VENUES["Esther's Follies"][2] + "tickets", "", "", "", "") for wd, tm in sorted(slots) if wd == d.weekday()]
+    return _comedy(_rows(items, today))
+
+
+def parse_comedysportz(text, today):
+    """Its ticket seller's list; times are UTC."""
+    import json as _json
+    items = []
+    for e in _json.loads(text).get("data") or []:
+        dt = _local(e.get("start"), "")
+        if dt and "comedysportz" in (e.get("name") or "").lower():
+            items.append(("ComedySportz Austin", dt.date(), dt.strftime("%-I:%M %p"), "ComedySportz", VENUES["ComedySportz Austin"][2], "", "", "", ""))
+    return _comedy(_rows(items, today))
+
+
+def parse_greenroom(text, today):
+    """The Green Room (Wix): dates only on its list; the start time is on each show's own page."""
+    items, base = [], "https://www.thegreenroom-austin.com/event-details/"
+    s = _soup(text)
+    for a in s.select('a[href^="%s"]' % base):
+        box = a
+        for _ in range(8):
+            box = box.parent
+            if box is None or _re.search(r"\b[A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2}\b", _txt(box)):
+                break
+        if box is None:
+            continue
+        m = _re.match(r"(.+?)\s+[A-Z][a-z]{2}, ([A-Z][a-z]{2} \d{1,2})\b", _txt(box))
+        if m:
+            items.append(("The Green Room", _day(m.group(2), today), "", m.group(1), a["href"], "", "", "", ""))
+    return _comedy(_rows(items, today))
+
+
+def parse_gnarbar(text, today):
+    """Gnar Bar: "Tuesday at 9pm Crashout Comedy presents The Grind , A comedy showcase". Weekly, so four weeks are listed."""
+    import datetime as _dt
+    days, items = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(), []
+    for day, tm, name in _re.findall(r"\b(%s) at (\d{1,2}(?::\d{2})?\s*[ap]m) Crashout Comedy presents (.+?)\s*," % "|".join(days), _txt(_soup(text))):
+        d = today + _dt.timedelta(days=(days.index(day) - today.weekday()) % 7)
+        items += [("Gnar Bar", d + _dt.timedelta(days=7 * n), _clock(tm), f"Crashout Comedy: {name if name != 'SHRED' else 'Shred'}",
+                   VENUES["Gnar Bar"][2], "", "", "", "") for n in range(4)]
+    return _comedy(_rows(items, today))
+
+
+def parse_donttell(text, today):
+    """Don't Tell Comedy: pop-up shows, the address sent to ticket holders; the part of town is public."""
+    items = []
+    for a in _soup(text).select('a.show-card-link[href^="/shows/austin-"]'):
+        t = _txt(a.parent)
+        m, tm = _re.match(r"[A-Z][a-z]+day, ([A-Z][a-z]+ \d{1,2}) Austin - (.+?) (?:\d\d\+|Indoor|Outdoor)", t), _re.search(r"(\d{1,2}:\d{2} [AP]M) Tickets", t)
+        if m:
+            items.append(("Don't Tell Comedy", _day(m.group(1), today), tm.group(1) if tm else "", f"Don't Tell Comedy: {m.group(2)}",
+                          "https://www.donttellcomedy.com" + a["href"], "", "21+" if "21+" in t else "", "", ""))
     return _comedy(_rows(items, today))
 
 
@@ -473,7 +635,7 @@ def parse_creek(text, today):
     for li in _soup(text).select("li.show-calendar-day__show[data-show-ends]"):
         end, a = _local(li["data-show-ends"]), li.select_one("a[href]")
         title, tm = _txt(li.select_one(".show-calendar-day__title")), _clock(_txt(li.select_one(".show-calendar-day__meta")))
-        if not end or not a or not tm or _MIC.search(title):
+        if not end or not a or not tm or _CLASS.search(title):
             continue
         start = _dt.datetime.strptime(tm, "%I:%M %p").time()
         d = end.date() if start <= end.time() else end.date() - _dt.timedelta(days=1)
@@ -640,10 +802,10 @@ def parse_cboys(text, today):
 
 # ---- Second list (Nick, Dec 29 2026: "Is 52 venues really all there is?").
 _NOT_SHOW = _re.compile(r"(?i)adjusted hours|\bhours\b|\bclos(ed|ing)\b|trivia|karaoke|bingo|open mic|watch party|\bclass\b|workshop|"
-                        r"market|bazaar|goat|\btour\b$|yoga|fundraiser for the|cocoa with|\brave\b.*baby|baby rave|\bchoir\b|"
+                        r"market|bazaar|goat|(?<!- the )\btour\b$|yoga|fundraiser for the|cocoa with|\brave\b.*baby|baby rave|\bchoir\b|"
                         r"queen of hearts|valentine's day$|st\. patrick's day$|happy hour|\(empty\)|not open|^private|brunch|"
                         r"\bjams?\b.*humanity|caf\u00e9 con letras|community event|sip and|paint")
-_LAUGHS = _re.compile(r"(?i)\bcomed(y|ian|ians)\b|kill tony|stand-?up|has no friends|really big headliner|about last night")
+_LAUGHS = _re.compile(r"(?i)\bcomed(y|ian|ians)\b|kill tony|stand-?up|has no friends|really big headliner|about last night|kev adams")
 
 
 def _laugh_rows(items, today):
@@ -978,6 +1140,18 @@ SOURCES = [
     {"name": "Sahara Lounge (month grid)", "parser": parse_sahara, "tls": True,
      "urls": ["https://www.brownbearsw.com/cal/sahara?Date=" + m for m in _months(3)]},
     {"name": "Cap City Comedy Club (SeatEngine)", "parser": parse_capcity, "urls": ["https://www.capcitycomedy.com/events"]},
+    {"name": "Comedy Mothership (list read in Chrome)", "parser": parse_mothership, "file": True, "urls": ["mothership.json"]},
+    {"name": "Sunset Strip Comedy Club (browser)", "parser": parse_sunset, "browser": {"settle_s": 15}, "urls": ["https://www.sunsetstripatx.com/events"]},
+    {"name": "East Austin Comedy Club (seat counts)", "parser": parse_eastaustin, "urls": _eac_urls()},
+    {"name": "ColdTowne Theater (browser)", "parser": parse_coldtowne, "browser": {"settle_s": 6, "click_next": ".wpgb-load-more", "times": 2},
+     "urls": ["https://coldtownetheater.com/live-shows/"]},
+    {"name": "Fallout Theater", "parser": parse_fallout, "tls": True, "urls": ["https://falloutcomedy.com/comedy-shows/"]},
+    {"name": "Esther's Follies", "parser": parse_esthers, "urls": ["https://www.esthersfollies.com/"]},
+    {"name": "ComedySportz Austin", "parser": parse_comedysportz,
+     "urls": ["https://3common.com/partner/events?referral_code=comedysportzaustin&filter=upcoming&sort=start&direction=asc&page=0&limit=50"]},
+    {"name": "The Green Room", "parser": parse_greenroom, "urls": ["https://www.thegreenroom-austin.com/tickets"]},
+    {"name": "Gnar Bar", "parser": parse_gnarbar, "tls": True, "urls": ["https://www.gnarbaratx.com/pages/events"]},
+    {"name": "Don't Tell Comedy", "parser": parse_donttell, "tls": True, "may_be_empty": True, "urls": ["https://www.donttellcomedy.com/cities/austin/"]},
     {"name": "The Creek and the Cave (calendar)", "parser": parse_creek, "urls": ["https://creekandcave.com/calendar"]},
     {"name": "Resound Presents (all rooms)", "parser": parse_resound, "urls": ["https://www.resoundpresents.com/"]},
     {"name": "Saxon Pub (Tribe REST)", "parser": _tribe("Saxon Pub", "https://thesaxonpub.com/"), "tls": True,

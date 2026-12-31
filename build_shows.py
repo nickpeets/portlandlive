@@ -1437,6 +1437,8 @@ COMEDY_ROOMS = {
     "Jet City Improv", "Bremerton Comedy Club",
     # Austin (Dec 29 2026)
     "Cap City Comedy Club", "The Creek and the Cave", "Comedy Mothership", "The Velveeta Room", "The Hideout Theatre",
+    "East Austin Comedy Club", "Sunset Strip Comedy Club", "ColdTowne Theater", "Fallout Theater", "Esther's Follies",
+    "ComedySportz Austin", "The Green Room", "Don't Tell Comedy",
     # Portland
     "Helium Comedy Club", "Curious Comedy Theater", "Kickstand Comedy", "The Siren Theater", "Harvey's Comedy Club",
 }

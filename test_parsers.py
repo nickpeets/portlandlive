@@ -2846,6 +2846,32 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def austin_comedy_check():
+    """Dec 31 2026 (Nick, on Austin's comedy: "Everything"): the clubs that had no reader, against pages saved that day."""
+    import datetime as _dt
+    import city_austin as ca
+    T = _dt.date(2026, 12, 31)
+    rd = lambda n: open(os.path.join(FIX, "austin-" + n), encoding="utf-8").read()
+    got = {"coldtowne": ca.parse_coldtowne(rd("coldtowne.html"), T), "fallout": ca.parse_fallout(rd("fallout.html"), T),
+           "esthers": ca.parse_esthers(rd("esthers.html"), T), "gnarbar": ca.parse_gnarbar(rd("gnarbar.html"), T),
+           "donttell": ca.parse_donttell(rd("donttell.html"), T), "greenroom": ca.parse_greenroom(rd("greenroom.html"), T),
+           "eastaustin": ca.parse_eastaustin(rd("eastaustin.json"), T), "comedysportz": ca.parse_comedysportz(rd("comedysportz.json"), T)}
+    want = {"coldtowne": 26, "fallout": 8, "esthers": 25, "gnarbar": 28, "donttell": 5, "greenroom": 9, "eastaustin": 12, "comedysportz": 9}
+    short = {k: len(v) for k, v in got.items() if len(v) < want[k]}
+    box = '<div class="squadup-checkout-event-box comedy">SATURDAY, JAN 2, 2027, 8:00 PM <span class="event-name">The Spotlight: Comedy Show - Sunset Strip Comedy Club</span></div>'
+    moth = ca.parse_mothership('{"read": "2026-12-31", "titles": ["Kill Tony in the FAT MAN Room", "Mothership Open Mic And Crew Show"], "rows": ["270111,800P,F,0,1s", "270118,700P,L,1,2"]}', T)
+    seen = [(r["date"], r["time"], r["title"], bool(r.get("soldOut"))) for r in ca.parse_sunset(box, T) + moth]
+    right = [("2027-01-02", "8:00 PM", "The Spotlight: Comedy Show", False), ("2027-01-11", "8:00 PM", "Kill Tony", True),
+             ("2027-01-18", "7:00 PM", "Mothership Open Mic And Crew Show", False)]
+    bad = [r for v in got.values() for r in v if not r["title"] or r["contentType"] != "comedy" or r["venue"] not in ca.VENUES]
+    saved = ca.parse_mothership(open(os.path.join(HERE, "austin", "mothership.json"), encoding="utf-8").read(), T)
+    if short or bad or seen != right or not saved or got["comedysportz"][0]["time"] != "7:30 PM":
+        print(f"  FAIL austin comedy                 short {short}; bad {bad[:2]}; {seen}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   austin comedy                 {sum(map(len, got.values()))} shows from 8 rooms, Kill Tony under its own name, open mics in, Mothership's saved list reads")
+
+
 def austin_check():
     """Austin (Dec 30 2026): its readers against Dec 29 2026 captures, and tidy_title / tidy on titles seen that day."""
     import datetime as _dt
@@ -3090,6 +3116,7 @@ if __name__ == "__main__":
     seattle_rooms3_check()
     show_kinds_check()
     austin_check()
+    austin_comedy_check()
     sorting_pins_check()
     dec25_repair_check()
     lyonsden_stale_upcoming_check()

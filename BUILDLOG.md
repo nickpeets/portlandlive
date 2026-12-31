@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Austin's comedy: Comedy Mothership and nine more rooms (private)
+
+**2026-12-31** (Nick: "With Austin, the comedy listings are huge. Make sure the Mothership is up there. Make sure Kill Tony is up there. Everything."). New: Comedy Mothership, Sunset Strip, East Austin Comedy, ColdTowne, Fallout, Esther's Follies, ComedySportz, The Green Room, Gnar Bar, Don't Tell Comedy. Comedy open mics now stay in at every Austin comedy room, as in Portland. Mothership's site turns automatic readers away, so its list is read in Chrome (mothership_read.js) and kept in austin/mothership.json; the health report asks for a new read once it is four days old. Kill Tony tapes there on Mondays; a taping shows as "Kill Tony" once the club lists it, and none is guessed. The Hideout moved to 5555 N Lamar. Refuse our reader: Bat City Comedy, Paramount. Closed or gone: Rozco's; Moontower is off until 2028. Reading a source from a file and a page's own browser settings are new in build_city.py.
+
 ### Seattle's comedy clubs read their own calendars
 
 **2026-12-31** (Portland had 758 comedy shows, Seattle 69, mostly theater tours: no club had a reader, and Ticketmaster sells only a few Emerald City nights). New readers: Emerald City Comedy Club (SeatEngine), Laughs Comedy Club (its Eventbrite list), Unexpected Productions (Tribe, the next 180 days). Open mics, classes and shows in other bars stay out; Laughs' doors times are never shown as show times, so some of its nights have no time. Comedy Underground's site is suspended and clubcomedyseattle.com is a parked page; Jet City Improv and the two Tacoma clubs are not read. Test: seattle comedy.

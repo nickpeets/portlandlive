@@ -62,6 +62,8 @@ def set_clock(city):
 def _rendered(url, frames=False):
     """A page whose calendar is drawn by its own script (Timely): read it in the runner's browser."""
     import fetch_headless
+    if isinstance(frames, dict):   # the page's own settings: how long to wait, what to press for more
+        return fetch_headless.fetch_headless(url, **frames)
     if frames:   # the embedded calendar only: the page around it is large
         page = fetch_headless.fetch_headless(url, settle_s=12, frames=True)
         return page[page.find("<!-- frame "):] if "<!-- frame " in page else ""
@@ -193,7 +195,9 @@ def _read(src, url, saved):
     if url in saved:
         return saved[url]
     if src.get("browser"):   # drawn by its own script: the browser has its own waits
-        return _rendered(url, src["browser"] == "frames")
+        return _rendered(url, src["browser"] if isinstance(src["browser"], dict) else src["browser"] == "frames")
+    if src.get("file"):   # a site that turns automatic readers away: its list as read in Chrome, kept in the city's folder
+        return open(os.path.join(HERE, src["city"], url), encoding="utf-8").read()
     sv = bs._sv()
     get = sv.fetch_tls if src.get("tls") else sv.fetch
     try:
@@ -227,6 +231,8 @@ def run_sources(city, today, zero=None, flagged=None):
                      "urls": [f"https://aegwebprod.blob.core.windows.net/json/events/{vid}/events.json"]})
     for src in srcs:
         got, page, err = [], None, ""
+        if src.get("file"):
+            src = dict(src, city=city.KEY)
         may_be_missing = src.get("optional_urls") or ()
         urls = src["urls"](today) if callable(src["urls"]) else src["urls"]
         optional = may_be_missing(today) if callable(may_be_missing) else may_be_missing
@@ -238,6 +244,8 @@ def run_sources(city, today, zero=None, flagged=None):
                 print(f"  note: {src['name']}: nothing at its main address, trying {url}")
             try:
                 page = _read(src, url, saved)
+                if src.get("file") and (today - datetime.date.fromisoformat(json.loads(page)["read"])).days >= 4:
+                    err = f"list last read in Chrome on {json.loads(page)['read']}: read it again (mothership_read.js)"
                 got += aeg_rows(page, today, ids) if src.get("aeg") else (src["parser"](page, today) or [])
             except Exception as e:
                 if url in optional and "404" in str(e):
