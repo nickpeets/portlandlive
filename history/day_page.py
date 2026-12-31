@@ -190,7 +190,7 @@ def raindrop(e, i, p):   # Portland's Instagram card (Nick, Dec 31 2026): Mt. Ho
     ls = [re.sub(r"\s*\([^)]*cover\)", "", t) for t in songs(e)]
     if ls:
         q.text((46*S, 46*S), "SETLIST", font=bar(28*S), fill=TIX, anchor="ls"); q.line((46*S, 60*S, (pw-46)*S, 60*S), fill=PEN, width=3*S)
-        rows = max(3, min(5, int((ph-84)//50))); cw = (pw-126)/2; step = (ph-84)/rows; big = min(36, int(step*.7))
+        rows = max(3, min(5, int((ph-84)//46))); cw = (pw-126)/2; step = (ph-84)/rows; big = min(36, int(step*.7))
         def split(t):   # a long title takes two rows instead of shrinking
             w = t.split()
             if len(w) < 2 or q.textlength(t, font=pen(big*.82)) <= cw*S: return [t]
