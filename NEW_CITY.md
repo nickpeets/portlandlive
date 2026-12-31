@@ -37,6 +37,9 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
   save it as og/<key>/raindrop-bg.jpg, and add the city's colors to `TICKET` and `looks` in history/day_page.py and to
   `.hs-new[data-city=...]` in index.html. The layout stays the same for every city (Nick's standing rule).
 - Swap the dot color in `.city-dot-<code>` to match.
+- Photo listings (phones and member pages): the city's dark color, ticket and tape in the `html[data-px=...]` lines of index.html,
+  its name in the city list and `theme-color` map of `rosLook` at the top of index.html, and assets/drop-<key>.png (og/<key>/drop.png,
+  248 px wide), used when a show has no picture. Without them the city gets Portland's green.
 
 ## 4. Check it
 
