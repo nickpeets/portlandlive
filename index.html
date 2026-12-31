@@ -1079,6 +1079,9 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .nl-msg{min-height:1.4em;font-size:15px}
   .static-body{font-family:'Bitter',Georgia,serif;font-size:16px;line-height:1.6;color:var(--cream)}
   .static-body p{margin:0 0 14px}
+  .static-body .faq-h{font-family:'Alfa Slab One',serif;font-weight:400;font-size:23px;margin:30px 0 14px}
+  .static-body h3{font-family:'Bitter',Georgia,serif;font-weight:700;font-size:17px;line-height:1.35;margin:20px 0 4px}
+  html.ros-app .faq-promo{display:none}
   .static-body a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
   .foot-links{margin-top:12px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
   .foot-links a{color:inherit;text-decoration:none}
@@ -1751,7 +1754,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   <div class="foot-correct">Know a show we&rsquo;re missing? <a href="#/submit">Send it in</a>. Got a correction? <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know</a>.</div>
   <div class="foot-links foot-pdx">Portland shows: <a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">All venues</a></div>
   <div class="foot-links foot-cities">Cities: <a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a></div>
-  <div class="foot-links"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone app</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android app</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
+  <div class="foot-links"><a href="#/about">About &amp; FAQ</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="#/venues">Venues</a> &middot; <a href="#/submit">Submit a show</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone app</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android app</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
   <div class="foot-links" style="opacity:.7">&copy; 2026 Scholls Development LLC</div>
 </footer>
 <!-- GoatCounter: visit counts, no cookies, no identification. The code is
@@ -5483,11 +5486,22 @@ function renderShowNotFound(wrap, slug){
 // Two short pages a real site has. Plain words, no legalese. The privacy
 // page is also what affiliate reviewers look for.
 const STATIC_PAGES = {
-  about: {title: 'About', html:
+  about: {title: 'About & FAQ', html:
     '<p>Rain Or Shows is a guide to live music in ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].region + '. Every night, every room we can find \u2014 arenas to dive bars \u2014 in one place, updated every morning from the venues\u2019 own calendars.</p>'
   + '<p>Listings are pulled from public venue calendars and Ticketmaster, then checked for duplicates, rescheduled dates and cancellations. Times, ages and prices come from the venue. Always confirm with the venue before heading out \u2014 things change.</p>'
   + '<p><strong>Miracles</strong> are spare tickets given away free, never sold. <strong>Nick\u2019s Picks</strong> are shows Nick thinks are worth your night. <strong>Stubs</strong> are your own record of where you\u2019ve been.</p>'
-  + '<p>Missing a show? <a href="#/submit">Send it in.</a> Something wrong? <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know.</a> Run a venue and want your calendar handled a certain way? Same address.</p>'
+  // FAQ (Dec 31 2026, Nick: promoted shows should be findable "wherever we have FAQs", never asked for in the listings).
+  // .faq-promo is website only: buying an ad that shows in the iPhone app from inside that app needs Apple's own payments.
+  + '<h2 class="faq-h">Questions</h2>'
+  + '<h3>A show is missing or wrong. What do I do?</h3>'
+  + '<p>Missing? <a href="#/submit">Send it in.</a> Wrong? <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know.</a></p>'
+  + '<h3>Does it cost anything to be listed?</h3>'
+  + '<p>No. Every show we can find is listed free.</p>'
+  + '<h3>I run a venue. Can you handle my calendar a certain way?</h3>'
+  + '<p>Yes. <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Venue%20calendar">Tell us how</a>.</p>'
+  + '<div class="faq-promo"><h3>I\u2019m a promoter or a venue. Can I promote a show?</h3>'
+  + '<p>Yes. A promoted show gets a bigger spot in the listings. It\u2019s always marked as an ad, and it has to be a show or venue we already list. Paying doesn\u2019t change the order of the other shows, and it can\u2019t buy a Nick\u2019s Pick.</p>'
+  + '<p><a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Promote%20a%20show&body=Show%20or%20venue%3A%0ADate%3A%0ATicket%20link%3A%0A">Email us about promoting a show</a> with the show, the date and the ticket link.</p></div>'
   + '<p class="sub-lead" style="margin-top:18px"><a href="#/privacy">Privacy</a></p>'},
   privacy: {title: 'Privacy', html:
     '<p>Short version: we keep as little as possible, and we don\u2019t sell any of it.</p>'
@@ -5496,7 +5510,7 @@ const STATIC_PAGES = {
   + '<p><strong>Photos.</strong> If you add photos to a show you attended, they appear on that show\u2019s page for anyone to see, with your display name. You can delete your own at any time, and anyone can report a photo; a reported photo is hidden while we look. Don\u2019t post photos of people who wouldn\u2019t want to be there.</p>'
   + '<p><strong>When you submit a show</strong>, we keep the submission and the email you gave so we can tell you whether it went up. We don\u2019t use that email for anything else.</p>'
   + '<p><strong>Ticket links.</strong> The Tickets button goes to the venue or its ticket seller. Where a show page offers resale tickets, that link goes through an affiliate program and the site may earn a small commission if you buy \u2014 it costs you nothing extra, and it\u2019s marked where it appears. Miracles are never affiliated.</p>'
-  + '<p><strong>Third parties.</strong> Accounts run on Supabase, the site is hosted on GitHub Pages, email is sent through Resend. Each has its own privacy policy. We don\u2019t run ads.</p>'
+  + '<p><strong>Third parties.</strong> Accounts run on Supabase, the site is hosted on GitHub Pages, email is sent through Resend. Each has its own privacy policy. We don\u2019t use ad networks.</p>'
   + '<p>Questions: <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Privacy">corrections@rainorshows.com</a>.</p>'
   + '<p>See also the <a href="#/terms">Terms of Use</a>.</p>'
   + '<p class="sub-lead" style="margin-top:18px">Last updated December 2026.</p>'},
