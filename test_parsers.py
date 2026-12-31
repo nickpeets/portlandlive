@@ -2383,7 +2383,7 @@ def seattle_safety_net_check():
     page = '"hasMoreUpcoming": true "primary_organizer_id": "77" "upcomingEventsTotal": 3'
     calls, was, was_get = [], fh.fetch_headless_capture, sv.fetch_tls
     def cap(*a, **k):
-        calls.append(1)
+        calls.append(k.get("scrolls") or 0)
         return [("https://x/api/", 200, json.dumps({"events": [ev(i) for i in ((1, 2) if len(calls) == 1 else (2, 3))]}))]
     def no(url): raise RuntimeError("403")
     fh.fetch_headless_capture, sv.fetch_tls = cap, no
@@ -2391,7 +2391,7 @@ def seattle_safety_net_check():
         got = {e["id"] for e in sv._eb_more_events(page, label="Test", org_url="https://www.eventbrite.com/o/test-77")}
     finally:
         fh.fetch_headless_capture, sv.fetch_tls = was, was_get
-    if got != {"1", "2", "3"} or len(calls) != 2:
+    if got != {"1", "2", "3"} or len(calls) != 2 or min(calls) < 6:
         print(f"  FAIL eventbrite second read        {got} {len(calls)}")
         print("GATE FAILURE")
         sys.exit(1)

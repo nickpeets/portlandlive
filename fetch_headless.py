@@ -311,7 +311,7 @@ def _json_from_page(page, resp=None):
     raise err or json.JSONDecodeError("no JSON on page", "", 0)
 
 
-def fetch_headless_capture(url, match, wait_s=25, settle_s=6, max_bodies=20, click=None, click_times=1):
+def fetch_headless_capture(url, match, wait_s=25, settle_s=6, max_bodies=20, click=None, click_times=1, scrolls=0):
     """Render `url` and return the bodies of every response whose URL contains
     `match` (a substring or a tuple of substrings), across all frames -- the
     way to read an embedded app (Wix Events, Sep 21 2026) that fetches its
@@ -350,6 +350,15 @@ def fetch_headless_capture(url, match, wait_s=25, settle_s=6, max_bodies=20, cli
             except Exception:
                 pass
             time.sleep(settle_s)
+            # scrolls (Dec 31 2026): a list that loads its next page each time the bottom is reached.
+            for _n in range(scrolls):
+                try:
+                    page.evaluate("window.scrollTo(0, 0)")
+                    time.sleep(0.4)
+                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    time.sleep(2.5)
+                except Exception:
+                    break
             # click_times (Dec 28 2026): a "Show more" list that grows a page
             # per press (Eventbrite organizer pages) is pressed until it stops.
             for _n in range(max(1, int(click_times)) if click else 0):

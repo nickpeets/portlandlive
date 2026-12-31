@@ -276,7 +276,7 @@ def run_sources(city, today, zero=None, flagged=None):
     return rows
 
 
-PATCHY_DAYS = 3   # a patchy room's skipped night is held this long after it was last read
+PATCHY_DAYS = 3   # a skipped night of a patchy room is held this long after it was last read
 
 
 def hold_missing(rows, today, state, report=None, patchy=()):
