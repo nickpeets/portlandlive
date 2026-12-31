@@ -33,6 +33,7 @@ import html as _html
 import json
 import os
 import re
+import urllib.parse
 
 try:
     from zoneinfo import ZoneInfo
@@ -43,40 +44,85 @@ PT_NAME = "America/Los_Angeles"   # build_city.set_clock swaps both for a city i
 
 SITE = "https://rainorshows.com"
 
-CSS = """:root{--ink:#4a3526;--rust:#b5562b;--rust-d:#8f3f1f;--forest:#3d574a;--water:#3f6555;--cream:#f3ead7;--card:#fbf6ea;--line:#e2d5bb;--muted:#7a6553}
+# The same look as the photo listings in index.html (html.px-bg there): the city's dark, rainy page, taped photos, dated
+# tickets. <html data-px="sea"> picks the city's colors; keep them in step with the html[data-px=...] lines in index.html.
+CSS = """:root{--bg:#2f4539;--deep:#263a2f;--tk:#b5562b;--tape:rgba(235,155,95,.9);--drop:url(/assets/drop-pdx.png);--ink:#4a3526;--rust:#b5562b;--forest:#3d574a;--cream:#f3ead7;--paper:#f8f1e0;--soft:#d9d6c4;--line:rgba(243,234,215,.22)}
+html[data-px="sea"]{--bg:#0f2f5c;--deep:#0b2447;--tk:#1f5fb8;--tape:rgba(150,186,236,.9);--drop:url(/assets/drop-sea.png)}
+html[data-px="aus"]{--bg:#2f2148;--deep:#241837;--tk:#6a44a0;--tape:rgba(240,163,95,.9);--drop:url(/assets/drop-aus.png)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--cream);color:var(--ink);font:17px/1.5 Bitter,Georgia,serif}
-a{color:var(--rust-d)}
-.top{background:var(--water);color:var(--cream);padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
-.top .mark{font:22px Bevan,Georgia,serif;color:var(--cream);text-decoration:none;letter-spacing:.5px}
-.top nav{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 14px Oswald,Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px}
-.top nav a{color:var(--cream);text-decoration:none;opacity:.85}
-.top nav a[aria-current]{opacity:1;border-bottom:2px solid var(--cream)}
-main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
-h1{font:28px/1.2 Bevan,Georgia,serif;color:var(--forest);margin:4px 0 6px}
-h2{font:600 15px Oswald,Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--rust);margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
-.lede{color:var(--muted);margin-bottom:6px}
-.stale{background:#fff3cd;border:1px solid #e0c97a;padding:8px 12px;border-radius:6px;margin:10px 0;font-size:15px}
-.cta{display:inline-block;background:var(--rust);color:#fff;text-decoration:none;font:600 15px Oswald,Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px;padding:10px 16px;border-radius:6px;margin:10px 8px 0 0}
-.cta.alt{background:var(--forest)}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23fff' stroke-opacity='.13' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M28 40l-6 21M120 96l-7 25M214 30l-5 18M330 74l-7 24M372 180l-5 19M64 214l-6 22M176 268l-7 24M288 236l-5 19M20 356l-5 18M142 402l-7 25M250 380l-6 20M352 344l-7 24M84 512l-6 21M206 540l-5 18M310 494l-7 25M380 566l-6 20'/%3E%3C/svg%3E");color:var(--cream);font:17px/1.5 Bitter,Georgia,serif;overflow-wrap:anywhere}
+a{color:var(--cream);text-underline-offset:3px}
+.top{background:var(--deep);padding:12px 16px 8px;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:center}
+.top .mark{font:22px 'Alfa Slab One',Georgia,serif;color:var(--cream);text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:44px}
+.top .mark::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%231a5fb4'/%3E%3C/svg%3E") center/13px no-repeat}
+.top .city{height:24px;width:auto;margin-left:2px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 18px;font:500 15px Oswald,Arial,sans-serif;letter-spacing:.4px}
+.top nav a{color:var(--cream);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border-bottom:3px solid transparent}
+.top nav a[aria-current],.top nav a:hover{border-bottom-color:var(--tk)}
+main{max-width:860px;margin:0 auto;padding:24px 16px 40px}
+h1{font:400 32px/1.12 'Alfa Slab One',Georgia,serif;color:var(--cream);margin:4px 0 10px;text-wrap:balance}
+h2{font:400 23px/1.2 'Alfa Slab One',Georgia,serif;color:var(--cream);margin:36px 0 12px}
+.lede{color:var(--soft);margin-bottom:6px}
+.stale{background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:6px;margin:12px 0;font-size:16px}
+.stale a{color:#8f3f1f}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--tk);color:#fff;text-decoration:none;font:600 16px/1.2 Oswald,Arial,sans-serif;letter-spacing:.4px;padding:8px 20px;border-radius:24px;margin:12px 8px 0 0}
+.cta.alt{background:var(--cream);color:var(--ink)}
+.cta.out{background:none;border:1.5px solid rgba(243,234,215,.55);color:var(--cream)}
+/* plain rows: tonight, this week, festival timetables, and the far end of a long calendar */
 ul.shows{list-style:none}
-ul.shows li{display:grid;grid-template-columns:76px 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px dashed var(--line)}
-ul.shows .t{font:600 14px Oswald,Arial,sans-serif;color:var(--rust);padding-top:3px;white-space:nowrap}
-ul.shows .n{font-weight:600;color:var(--ink);text-decoration:none}
+ul.shows li{display:grid;grid-template-columns:86px 1fr;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
+ul.shows .t{font:500 15px/1.35 Oswald,Arial,sans-serif;color:#f3c08f;padding-top:2px}
+ul.shows .n{font:400 18px/1.25 'Alfa Slab One',Georgia,serif;color:var(--cream);text-decoration:none}
 ul.shows .n:hover{text-decoration:underline}
-ul.shows .v{grid-column:2;font-size:15px;color:var(--muted)}
-ul.shows .v a{color:var(--muted)}
-.chip{display:inline-block;font:500 11px Oswald,Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin-left:6px;vertical-align:2px;color:var(--muted)}
-.show{display:grid;gap:18px}
-.show img{width:100%;max-width:420px;border-radius:8px;display:block}
-.facts{font-size:17px}
-.facts div{margin:2px 0}
-.venues{columns:2 220px;list-style:none}
-.venues li{break-inside:avoid;padding:3px 0}
-.venues small{color:var(--muted)}
-footer{max-width:760px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
-footer a{color:var(--muted)}
-@media(min-width:640px){.show{grid-template-columns:minmax(0,320px) 1fr}}
+ul.shows .v{grid-column:2;font-size:16px;color:var(--soft)}
+ul.shows .v a{color:var(--soft)}
+.chip{display:inline-block;font:500 13px/1.6 Oswald,Arial,sans-serif;letter-spacing:.3px;background:rgba(243,234,215,.14);border-radius:12px;padding:0 9px;margin-left:7px;vertical-align:2px;color:var(--cream);white-space:nowrap}
+/* photo listings: one show per row, always */
+.pics{list-style:none;display:grid;gap:44px;padding:14px 2px 6px}
+.pics li{position:relative;text-align:center}
+.pics li::before{content:"";position:absolute;z-index:2;top:-11px;left:calc(50% - 42px);width:84px;height:22px;background:var(--tape);transform:rotate(3deg)}
+.pics .ph{display:block;aspect-ratio:16/11;border:9px solid var(--paper);box-shadow:0 7px 14px rgba(0,0,0,.42);transform:rotate(-1.3deg);background:var(--deep) var(--drop) center/auto 86% no-repeat;overflow:hidden}
+.pics li:nth-child(even) .ph{transform:rotate(1.1deg)}
+.pics .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.pics .n{display:block;font:400 25px/1.14 'Alfa Slab One',Georgia,serif;color:var(--cream);text-decoration:none;margin:18px 0 10px;text-wrap:balance}
+.pics .n:hover{text-decoration:underline}
+.pics .tk{display:inline-flex;gap:10px;background:var(--tk);color:var(--paper);border-radius:7px;padding:8px 18px;font:500 17px/1.3 Oswald,Arial,sans-serif;letter-spacing:.3px}
+.pics .tk b{font-weight:600}
+.pics .c{margin-top:9px}
+.pics .chip{margin:0 3px;font-size:14px;padding:2px 11px}
+/* one venue */
+.hero{position:relative;border-radius:9px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;background:linear-gradient(var(--deep),#141d18);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.hero .wall{position:absolute;inset:-14px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:5px;transform:rotate(-2deg) scale(1.04)}
+.wall i{background:var(--deep) center 25%/cover}
+.wall.n1{grid-template-columns:1fr;inset:0;transform:none}.wall.n2,.wall.n4{grid-template-columns:1fr 1fr}
+.wall.n8 i:nth-child(n+7){display:none}
+.hero .in{position:relative;width:100%;padding:90px 20px 20px;background:linear-gradient(to top,rgba(20,26,24,.97) 0%,rgba(20,26,24,.86) 45%,rgba(20,26,24,0) 100%)}
+.kick{font:500 14px Oswald,Arial,sans-serif;letter-spacing:.8px;color:#f3c08f}
+.hero .lede{margin:0}.hero .kick,.hero .lede{text-shadow:0 1px 3px rgba(0,0,0,.8)}
+/* one show */
+.show{display:grid;gap:26px}
+.show img{width:100%;display:block;border:9px solid var(--paper);box-shadow:0 7px 14px rgba(0,0,0,.42);transform:rotate(-1.2deg)}
+.facts{font-size:18px}
+.facts div{margin:3px 0}
+.venues{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:20px}
+.venues li{background:var(--paper);border-left:5px solid var(--tk);border-radius:8px;padding:10px 14px;color:#6b5646}
+.venues a{display:block;color:var(--ink);font-weight:600;font-size:17px;text-decoration:none}
+.venues a:hover{text-decoration:underline}
+.venues small{font-size:15px}
+footer{padding:26px 16px 40px;font-size:15px;color:var(--soft);background:var(--deep)}
+footer p{max-width:828px;margin:0 auto 10px}
+footer a{color:var(--cream);line-height:2.1}
+@media(min-width:640px){
+  .show{grid-template-columns:minmax(0,360px) 1fr;gap:36px;padding-top:12px}
+  .hero .wall{grid-template-columns:repeat(4,1fr)}.wall.n1{grid-template-columns:1fr!important}.wall.n2{grid-template-columns:1fr 1fr!important}.wall.n3{grid-template-columns:repeat(3,1fr)!important}
+  .wall.n8 i:nth-child(n+7){display:block}
+  .hero{min-height:330px}.hero .in{padding:130px 26px 24px}h1{font-size:38px}
+  .pics{gap:36px}
+  .pics li{display:grid;grid-template-columns:330px 1fr;column-gap:36px;text-align:left;align-items:center}
+  .pics li::before{left:123px}
+  .pics .n{margin-top:0}.pics .c{margin-left:-3px}
+  ul.shows li{grid-template-columns:120px 1fr}
+}
 """
 
 _TIME_RE = re.compile(r"^\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m?\.?", re.I)
@@ -154,6 +200,33 @@ def resale_is_main(s):
     return bool(s.get("soldOut")) and (s.get("resaleUrl") or "").startswith("https://vivid-seats.pxf.io/")
 
 
+VENUE_OWN_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "venues")
+PX = {"/seattle": "sea", "/austin": "aus"}
+APP_LINKS = ("<a href=\"https://apps.apple.com/app/rain-or-shows/id6846834797\" rel=\"noopener\">iPhone app</a> &middot; "
+             "<a href=\"https://play.google.com/store/apps/details?id=com.rainorshows.app\" rel=\"noopener\">Android app</a>")
+_PLAIN = re.compile(r"^(theat(er|re)|hall|lounge|room|club|music|comedy|house|public|tavern|center|centre|cafe|station|live|saloon|studios?|arts?|"
+                    r"portland|seattle|austin|street|brewing|brewery|jazz|amphitheat(er|re)|ballroom|auditorium|wine|beer|garden|market|park|"
+                    r"with|from|north|south|east|west)$")
+
+
+def venue_site(name, rows):
+    """The venue's own website, or "". Same rule as venueSite() in index.html: the address most of its listings
+    link to, only when that address carries the venue's own name (never a ticket seller's or promoter's)."""
+    n = {}
+    for s in rows:
+        h = (urllib.parse.urlsplit(s.get("venueUrl") or "").hostname or "").lower()
+        if h:
+            n[h] = n.get(h, 0) + 1
+    if not n:
+        return ""
+    host = max(n, key=n.get)
+    if n[host] * 2 < len(rows) or re.match(r"(tickets?|\w*cal(endar)?|shows|events?|app)\.", host):
+        return ""
+    own = re.sub(r"[^a-z0-9]", "", (host.split(".")[-2:] or [""])[0])
+    words = re.findall(r"[a-z0-9]{4,}", re.sub(r"['\u2019]", "", (name or "").lower()))
+    return f"https://{host}/" if any(not _PLAIN.match(w) and w in own for w in words) else ""
+
+
 def ticket_link(s):
     """(url, rel). The affiliate link only ever rides the Tickets button."""
     if (s.get("affiliateUrl") or "").startswith("http"):
@@ -176,7 +249,7 @@ class Pages:
 
     # ---- shared bits -------------------------------------------------
     def head(self, title, desc, canonical, image, app_hash=None, jsonld=None, robots=None, large=False):
-        h = ["<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">",
+        h = [f"<!doctype html><html lang=\"en\" data-px=\"{PX.get(self.base, 'pdx')}\"><head><meta charset=\"utf-8\">",
              "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
              f"<title>{esc(title)}</title>",
              f"<meta name=\"description\" content=\"{esc(desc)}\">",
@@ -194,9 +267,9 @@ class Pages:
               f"<meta name=\"twitter:card\" content=\"{'summary_large_image' if large else 'summary'}\">",
               "<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favicon-32.png\">",
               "<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">",
-              "<meta name=\"theme-color\" content=\"#3f6555\">",
+              "<meta name=\"theme-color\" content=\"" + {"/seattle": "#0b2447", "/austin": "#241837"}.get(self.base, "#263a2f") + "\">",
               "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
-              "<link href=\"https://fonts.googleapis.com/css2?family=Bevan&family=Bitter:wght@400;600&family=Oswald:wght@500;600&display=swap\" rel=\"stylesheet\">",
+              "<link href=\"https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bitter:wght@400;600&family=Oswald:wght@500;600&display=swap\" rel=\"stylesheet\">",
               "<link rel=\"stylesheet\" href=\"/show/assets/site.css\">"]
         if app_hash:
             # Social visitors go straight into the app, as before. Search
@@ -224,7 +297,10 @@ class Pages:
         links = [("tonight", "/show/tonight/", "Tonight"), ("week", "/show/this-week/", "This week"),
                  ("weekend", "/show/this-weekend/", "This weekend"), ("venues", "/venue/", "Venues")]
         nav = "".join(f"<a href=\"{u}\"{' aria-current=\"page\"' if k == current else ''}>{t}</a>" for k, u, t in links)
-        return f"<header class=\"top\"><a class=\"mark\" href=\"/\">Rain Or Shows</a><nav>{nav}</nav></header>"
+        key = self.base.strip("/") or "portland"
+        sign = (f"<img class=\"city\" src=\"/mast/{key}.svg\" alt=\"{esc(self.city)}\">"
+                if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mast", key + ".svg")) else "")
+        return f"<header class=\"top\"><a class=\"mark\" href=\"/\">Rain Or Shows{sign}</a><nav>{nav}</nav></header>"
 
     def footer(self):
         return ("<footer><p>Rain Or Shows lists every night of live music in §CITY§, §REGION§ &mdash; big rooms, bars "
@@ -232,7 +308,7 @@ class Pages:
                 "the venue before heading out.</p><p style=\"margin-top:8px\"><a href=\"/\">Open the full listings</a> &middot; "
                 "<a href=\"/show/tonight/\">Tonight</a> &middot; <a href=\"/show/this-week/\">This week</a> &middot; "
                 "<a href=\"/show/this-weekend/\">This weekend</a> &middot; <a href=\"/venue/\">Venues</a> &middot; "
-                "<a href=\"/#/submit\">Submit a show</a></p>"
+                "<a href=\"/#/submit\">Submit a show</a> &middot; " + APP_LINKS + "</p>"
                 "<p style=\"margin-top:8px\">&copy; 2026 Scholls Development LLC</p></footer>"
                 # Keep ?ref=... on app links so sign-up tracking still works.
                 "<script>(function(){var q=location.search;if(!q)return;document.querySelectorAll('a[data-app]')"
@@ -269,6 +345,18 @@ class Pages:
                 v += f" &middot; {esc(s['neighborhood'])}"
         return (f"<li><span class=\"t\">{t}</span><span><a class=\"n\" href=\"/show/{slug}/\">{esc(self.title_of(s))}</a>{chips}</span>"
                 + (f"<span class=\"v\">{v}</span>" if v else "") + "</li>")
+
+    def pic(self, s):
+        """One show as a taped photo with a dated ticket, like the photo listings in the app page."""
+        slug, img = self.make_slug(s), (s.get("imageUrl") or "").strip()
+        when = "<b>" + nice_date(s.get("date"), "%a, %b %-d") + "</b>" + (f"<span>{esc(s['time'])}</span>" if s.get("time") else "")
+        chips = [("All ages" if s["age"] == "all-ages" else s["age"]) if s.get("age") else "", s.get("price") or "",
+                 "Sold out" if s.get("soldOut") else ""]
+        c = "".join(f"<span class=\"chip\">{esc(x)}</span>" for x in chips if x)
+        photo = (f"<img src=\"{esc(img)}\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\">" if img.startswith("http") else "")
+        return (f"<li><a class=\"ph\" href=\"/show/{slug}/\" tabindex=\"-1\" aria-hidden=\"true\">{photo}</a><div>"
+                f"<a class=\"n\" href=\"/show/{slug}/\">{esc(self.title_of(s))}</a><span class=\"tk\">{when}</span>"
+                + (f"<div class=\"c\">{c}</div>" if c else "") + "</div></li>")
 
     def write(self, rel, html):
         # Nov 7 2026: a Spare Room parse slip produced a 1,000-char slug and
@@ -383,7 +471,7 @@ class Pages:
             btns += ("<p style=\"font-size:14px;margin:10px 0 0\">Resale on Vivid Seats. Tickets through this link support Rain Or Shows."
                      + (f" <a href=\"{esc(venue_url)}\" rel=\"noopener\">Sold out &middot; venue page</a>" if venue_url.startswith("http") else "")
                      + "</p>")
-        img = (f"<img src=\"{esc(image)}\" alt=\"{esc(title)} poster\" loading=\"lazy\">"
+        img = (f"<img src=\"{esc(image)}\" alt=\"{esc(title)} poster\" loading=\"lazy\" onerror=\"this.remove()\">"
                if image and not image.endswith("/logo_share.png") else "")
         if not upcoming:
             facts.insert(0, "<div class=\"lede\">This show has already happened.</div>")
@@ -417,16 +505,44 @@ class Pages:
               "url": f"{SITE}/venue/{vs}/", "address": postal(addr, name)}
         if name in ONLINE_VENUES:   # a website, not a room: no address to claim
             ld = {"@context": "https://schema.org", "@type": "Organization", "name": name, "url": f"{SITE}/venue/{vs}/"}
-        head = self.head(f"{name} §CITY§ \u2014 Upcoming Shows & Calendar | Rain Or Shows", desc,
+        online = name in ONLINE_VENUES
+        head = self.head(f"{name}{'' if online else ' §CITY§'} \u2014 Upcoming Shows & Calendar | Rain Or Shows", desc,
                          f"{SITE}/venue/{vs}/", image, app_hash=f"#/venue/{vs}", jsonld=ld)
-        body = (f"{self.topbar('venues')}<main><h1>{esc(name)}</h1>"
-                f"<p class=\"lede\">{' &middot; '.join(esc(x) for x in (addr, hood) if x)}</p>"
-                f"<a class=\"cta alt\" data-app href=\"/#/venue/{vs}\">Open in Rain Or Shows</a>")
-        if upcoming:
-            body += f"<h2>Upcoming shows at {esc(name)}</h2><ul class=\"shows\">"
-            body += "".join(self.li(s, show_date=True, with_venue=False) for s in upcoming[:150]) + "</ul>"
+        own = os.path.join(VENUE_OWN_DIR, vs + ".html")
+        app = f"<a class=\"cta alt\" data-app href=\"/#/venue/{vs}\">Follow &amp; past shows</a>"
+        body = f"{self.topbar('venues')}<main>"
+        if online and os.path.exists(own):
+            # The venue brings its own top; the app pages show the same file (venueOwnTop in index.html).
+            with open(own, encoding="utf-8") as f:
+                body += re.sub(r"<h2 class=\"tm-name\">(.*?)</h2>", r"<h1 class=\"tm-name\">\1</h1>", re.sub(r"<!--.*?-->\s*", "", f.read(), flags=re.S))
         else:
-            body += "<p style=\"margin-top:16px\">Nothing on the calendar right now. Check back soon.</p>"
+            pics = list(dict.fromkeys(u for u in ((s.get("imageUrl") or "").strip() for s in upcoming) if u.startswith("http")))[:8]
+            if 4 < len(pics) < 8:
+                pics = pics[:4]
+            wall = (f"<div class=\"wall n{len(pics)}\" aria-hidden=\"true\">" + "".join(
+                "<i style=\"background-image:url('" + esc(u.replace("'", "%27")) + "')\"></i>" for u in pics) + "</div>") if pics else ""
+            q = urllib.parse.quote_plus(f"{name}, {addr}" if addr else f"{name}, {self.city}, {self.region}")
+            site = venue_site(name, upcoming)
+            body += (f"<div class=\"hero\">{wall}<div class=\"in\"><div class=\"kick\">Venue{' &middot; ' + esc(hood) if hood else ''}</div>"
+                     f"<h1>{esc(name)}</h1>" + (f"<p class=\"lede\">{esc(addr)}</p>" if addr else "") + app
+                     + f"<a class=\"cta out\" href=\"https://www.google.com/maps/search/?api=1&amp;query={esc(q)}\" rel=\"noopener\">Directions</a>"
+                     + (f"<a class=\"cta out\" href=\"{esc(site)}\" rel=\"noopener\">Website</a>" if site else "") + "</div></div>")
+        # The next dozen as photos, then plain rows, so a room with 200 shows still loads fast.
+        month = None
+        for k, s in enumerate(upcoming[:150]):
+            tag = "pics" if k < 12 else "shows"
+            m = (nice_date(s.get("date"), "%B %Y"), tag)
+            if m != month:
+                body += ("</ul>" if month else "") + (f"<h2>{m[0]}</h2>" if not month or month[0] != m[0] else "") + f"<ul class=\"{tag}\">"
+                month = m
+            body += self.pic(s) if tag == "pics" else self.li(s, show_date=True, with_venue=False)
+        if month:
+            body += "</ul>"
+        else:
+            body += "<p style=\"margin-top:20px\">Nothing on the calendar right now. Check back soon.</p>"
+        claim = "mailto:corrections@rainorshows.com?subject=" + urllib.parse.quote(f"[ROS] Claim venue page: {name}")
+        body += (f"<p style=\"margin-top:24px\">{app}</p>" if online else
+                 f"<p class=\"lede\" style=\"margin-top:40px\">Is this your venue? <a href=\"{esc(claim)}\">Claim this page</a> and help keep the calendar right.</p>")
         body += "</main>"
         self.write(f"venue/{vs}", head + body + self.footer())
 

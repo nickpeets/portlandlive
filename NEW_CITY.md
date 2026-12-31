@@ -39,7 +39,7 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
 - Swap the dot color in `.city-dot-<code>` to match.
 - Photo listings (phones and member pages): the city's dark color, ticket and tape in the `html[data-px=...]` lines of index.html,
   its name in the city list and `theme-color` map of `rosLook` at the top of index.html, and assets/drop-<key>.png (og/<key>/drop.png,
-  248 px wide), used when a show has no picture. Without them the city gets Portland's green.
+  248 px wide), used when a show has no picture. The same colors go in `CSS`, `PX` and `theme-color` in seo_pages.py (the search pages). Without them the city gets Portland's green.
 
 ## 4. Check it
 
