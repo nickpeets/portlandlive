@@ -81,7 +81,8 @@ to have a presence." Every city gets one, and Nick approves it as one batch.
    The large drop: `node og/<key>/raindrop_scene.js big.png big`, saved as og/<key>/raindrop-big.jpg.
 2. List about 24 local Instagram accounts: rooms, comedy clubs, radio, press, promoters, bands and comics, some of them
    well known. Open each one first: right place, still posting. A room's own site links to its account; don't guess.
-3. Post only once the city is live. Recheck each show, room count and app step the day before, and tap the link after.
+3. Post only once the city is live. Date a post that names rooms or neighborhoods on a day when they all have a show
+   (Seattle's neighborhood post was first set for a Tuesday when four of its five had none). Recheck each show, room count and app step the day before, and tap the link after.
 4. Follow three a day, by hand, from the day after the first post, and like two show posts from each. The city's Facebook
    Page likes the same names' Pages. Stop for two days at any warning. No bulk tools, comments, messages, ads or boosts.
 5. Day 15: count followers, visits and rooms people suggested, and keep what worked.
