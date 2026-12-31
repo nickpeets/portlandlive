@@ -9662,16 +9662,19 @@ async function inboxLoad(){
     // days and haven't answered. Opening it asks about them one at a time.
     try{
       const seenNow = txSeenMap(), cleared = notifClearedAt();
-      const dy = (await madeItPending(21)).filter(function(s){ return !cleared || s.date + 'T23:59:00' > cleared; });
+      const all = await madeItPending(21);
+      // 'mi:' marks a show the pop-up has asked about. The old bell rows were marked 'dy:', and "Clear" only tidies
+      // the bell, so neither one stops the pop-up asking once.
+      const fresh = all.filter(function(s){ return !seenNow['mi:' + s.slug]; });
+      if(fresh.length) madeItAuto(fresh);
+      const dy = all.filter(function(s){ return !cleared || s.date + 'T23:59:00' > cleared; });
       if(dy.length){
-        const fresh = dy.filter(function(s){ return !seenNow['dy:' + s.slug]; });
         items.push({
-          kind: 'didyou', seenKey: 'dy:' + dy[0].slug, slug: '', who: 'Did you make it?', handle: '', kindLabel: '',
+          kind: 'didyou', seenKey: 'mi:' + dy[0].slug, slug: '', who: 'Did you make it?', handle: '', kindLabel: '',
           snippet: dy.length === 1 ? dy[0].title + (dy[0].venue ? ' at ' + dy[0].venue : '') + '. Tap to answer.'
             : dy.length + ' past shows you hearted or said you were going to. Tap to answer.',
-          at: dy[0].date + 'T23:59:00', unread: !!fresh.length, empty: false
+          at: dy[0].date + 'T23:59:00', unread: dy.some(function(s){ return !seenNow['mi:' + s.slug]; }), empty: false
         });
-        if(fresh.length) madeItAuto(fresh);
       }
     }catch(e){ console.warn('[inbox] did-you-make-it threw:', e); }
 
@@ -14864,7 +14867,7 @@ function madeItSheet(list){
   const card = ov.firstChild;
   let i = 0, kept = 0, answered = 0;
   // Opening it is seeing it, on every device: the app will not bring these up by itself again.
-  list.forEach(function(s){ txMarkSeen('dy:' + s.slug, s.date + 'T23:59:00'); });
+  list.forEach(function(s){ txMarkSeen('mi:' + s.slug, s.date + 'T23:59:00'); });
   function shut(){
     document.removeEventListener('keydown', key); ov.remove();
     if(back && back.isConnected && back.focus) try{ back.focus({ preventScroll: true }); }catch(e){}
