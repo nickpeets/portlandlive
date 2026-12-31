@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Portland's On This Day Instagram card gets its own raindrop
+
+**2026-12-31** (Nick, on Portland's all-lettering card: "Seattle's looks a lot cooler."; on the first raindrop: "under the band name, it gets a little gobbledygooky, like texty"; then "Yes, start tomorrow"). day_page.py now also writes history/<date>/instagram.jpg for Portland: Mt. Hood, the St. Johns Bridge and firs inside a drop, the venue and date on a small ticket, and the setlist handwritten on taped paper (fewer, bigger songs; the entry's `line` when no setlist survives). New assets/PermanentMarker.ttf (Apache 2.0, the website's setlist lettering) and assets/raindrop-portland.png. Starts with Jan 1.
+
 ### Resale links outlast a dead ticket list; Portland's leads drop Seattle's rooms
 
 **2026-12-31** (all three tries timed out on Seattle's 9:49 AM build and 520 links were gone until a rebuild). When the Vivid catalog won't come, a show keeps the resale link it had (same venue, date and title, or the room's only show that day) for up to three days, and the health report says so; leads.json records the day the list last came as vivid_checked. Portland's leads now count only Oregon and southwest Washington rooms: Seattle and Spokane rooms were crowding the 200-name list. Tests: vivid keep.
