@@ -29,6 +29,7 @@ DEPENDENCY
 The CI workflow installs this. Locally, the same two commands.
 """
 import json
+import re
 import time
 
 
@@ -198,7 +199,7 @@ def _wait_out_challenge(page, budget_s):
     raise err
 
 
-def fetch_headless(url, wait_s=25, settle_s=2, headed=False, ua=_UA, click_next="", times=0, frames=False):
+def fetch_headless(url, wait_s=25, settle_s=2, headed=False, ua=_UA, click_next="", times=0, frames=False, grab=""):
     """Rendered HTML of `url` after the bot challenge clears. headed=True asks
     for a windowed browser (Sep 29 2026: Realm's fallback ran headless)."""
     try:
@@ -214,6 +215,9 @@ def fetch_headless(url, wait_s=25, settle_s=2, headed=False, ua=_UA, click_next=
         try:
             ctx = _new_context(browser, ua)
             page = ctx.new_page()
+            answers = []   # grab: keep the data answers the page itself loads from addresses matching this pattern
+            if grab:
+                page.on("response", lambda r: answers.append(r) if re.search(grab, r.url) else None)
             page.goto(url, wait_until="domcontentloaded", timeout=45_000)
             _wait_out_challenge(page, wait_s)
             time.sleep(settle_s)
@@ -233,6 +237,11 @@ def fetch_headless(url, wait_s=25, settle_s=2, headed=False, ua=_UA, click_next=
                         out.append(f"<!-- frame {f.url[:300]} -->\n" + f.content())
                     except Exception:
                         pass
+            for r in answers:
+                try:
+                    out.append('<script type="application/json" class="grabbed">' + r.text().replace("</", "<\\/") + "</script>")
+                except Exception as e:
+                    print(f"  note: headless: an answer could not be read ({type(e).__name__})")
             return "\n".join(out)
         finally:
             browser.close()

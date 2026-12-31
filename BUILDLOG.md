@@ -12,6 +12,12 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 **Calmer listings** (Nick: "it's kind of a lot", "hard to figure out what to click on"). A photo listing is one cream card: photo, name, one plain line with date, time and venue. All of it opens the show; only the heart is separate. One button, "See the show", says so (Nick: "which one do you click on to get into the show page?"), and on phones a photo in the short list opens the show too. The ticket shape, the pills, Listen and Who's in left the listing; Listen joined the show page's buttons. The gold spot and the Google pages (`pic()`) match.
 
+### 2026-12-31 -- The living raindrop
+Nick: "Is it possible to put some movement in those moments?" In the app, a show with no picture now gets its city's raindrop,
+moving (assets/live-drop.js): rain splashing off the drop, bats in Austin, swifts in Portland, the ferry in Seattle. The show page
+drops the big printed name on those, since the name is right under it. The website's photo listings pick it up too. Only what is
+on screen is drawn, and phones set to less motion get a still one.
+
 ### 2026-12-31 -- Seattle: Conor Byrne, Slim's, Black Lodge and Blue Moon
 Nick tapped "Add all four rooms". Conor Byrne's calendar page (JSON), Slim's VenuePilot list, Black Lodge from The Vera
 Project's list, and Blue Moon's public Google Calendar (crafts, karaoke, bingo and DJ nights dropped).
