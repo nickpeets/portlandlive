@@ -6448,6 +6448,44 @@ function histTicket(p, city){
     + '<div class="hs-tk-stub"><b>' + esc(histDay(p.when)) + '</b><strong>' + p.year + '</strong><img src="/logo_raindrop.svg" alt="" width="64" height="64">'
     + '<span>' + (p.ago > 0 ? p.ago + (p.ago === 1 ? ' year ago' : ' years ago') : '') + '</span></div></header>';
 }
+// Dec 31 2026 (Nick: "posters or photos ... streams or set lists from those things ... to add a little flair").
+// Three optional lists on an entry, all found and checked by the daily tasks (history/MEDIA.md says what may go in):
+//   photos [{src, page, by, license, licenseUrl, caption}] freely licensed pictures: the first tops the story, the rest go under the setlist
+//   media [{url, label, note, act, video}]               YouTube or archive.org; their own player, loaded on a tap.
+//         An archive.org tape is drawn as a cassette unless video is true; act names it when it isn't the headliner
+//   links [{url, label}]                                 posters and galleries we may only point to
+function histPlayer(u, video){
+  let m = /^https:\/\/(?:www\.)?youtube\.com\/watch\?v=([\w-]{11})$/.exec(u);
+  if(m) return { src: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0', img: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg', where: 'YouTube' };
+  m = /^https:\/\/archive\.org\/details\/([\w.-]+)$/.exec(u);
+  return m ? { src: 'https://archive.org/embed/' + m[1] + '?autoplay=1' + (video ? '' : '&playlist=1&list_height=150'), img: video ? 'https://archive.org/services/img/' + m[1] : '', where: 'archive.org' } : null;
+}
+function histPhoto(f){
+  if(!f || !/^(https:\/\/|\/)/.test(f.src || '')) return '';
+  const link = function(u, t){ return /^https:\/\//.test(u || '') ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : esc(t); };
+  return '<figure class="hs-photo"><img src="' + esc(f.src) + '" alt="' + esc(f.caption) + '" onerror="this.parentNode.remove()"><figcaption>' + esc(f.caption)
+    + '<small>Photo: ' + link(f.page, f.by) + (f.license ? ', ' + link(f.licenseUrl, f.license) : '') + '</small></figcaption></figure>';
+}
+function histMedia(e, p){
+  const plays = (e.media || []).map(function(x){
+    const v = histPlayer(x.url || '', x.video); if(!v) return '';
+    return '<div class="hs-play"><button type="button" class="hs-play-b' + (v.img ? '' : ' hs-tape') + '" data-hs-src="' + esc(v.src) + '" aria-label="Play: ' + esc(x.label) + '">'
+      + (v.img ? '<img src="' + esc(v.img) + '" alt="" loading="lazy">'
+        : '<span class="hs-tape-l"><b>' + esc(x.act || p.artist) + '</b><i>' + esc(p.venue) + '</i></span><span class="hs-tape-w" aria-hidden="true"><i></i><i></i></span>')
+      + '<span class="hs-play-i" aria-hidden="true"></span></button>'
+      + '<p><b>' + esc(x.label) + '</b>' + (x.note ? '<span>' + esc(x.note) + '</span>' : '') + '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">On ' + v.where + '</a></p></div>';
+  }).join('');
+  const links = (e.links || []).filter(function(x){ return /^https:\/\//.test(x.url || ''); }).map(function(x){
+    return '<a class="hs-link" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + '\u00a0<span aria-hidden="true">\u2197</span></a>'; }).join('');
+  return plays || links ? '<section class="hs-media">' + (plays ? '<h2>Watch and listen</h2>' + plays : '') + links + '</section>' : '';
+}
+document.addEventListener('click', function(ev){
+  const b = ev.target.closest && ev.target.closest('.hs-play-b'); if(!b) return;
+  const f = document.createElement('iframe');
+  f.src = b.getAttribute('data-hs-src'); f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+  // archive.org's sound player is only a bar and a track list, so the cassette stays up with its reels turning.
+  if(b.classList.contains('hs-tape')){ b.classList.add('hs-on'); b.disabled = true; f.className = 'hs-bar'; b.after(f); } else b.replaceWith(f);
+});
 function histPiece(e, p, city){
   const sets = p.sets.map(function(s){
     return '<div class="hs-set">' + (s.head ? '<h3>' + esc(s.head) + '</h3>' : '') + s.rows.map(function(r){
@@ -6455,14 +6493,14 @@ function histPiece(e, p, city){
         : '<div class="hs-song">' + esc(r.song) + (r.by ? ' <small>' + esc(r.by) + '</small>' : '') + '</div>';
     }).join('') + '</div>';
   }).join('');
-  const credit = histCredit(e.sources);
+  const credit = histCredit(e.sources), more = (e.photos || []).slice(1).map(histPhoto).join('');
   const songs = p.sets.reduce(function(n, x){ return n + x.rows.filter(function(r){ return r.song; }).length; }, 0);
-  return histTicket(p, city) + '<div class="hs-cols' + (!sets ? ' hs-one' : songs > 26 ? ' hs-long' : '') + '"><div class="hs-left"><div class="hs-story">'
-    + (e.image ? '<img src="' + esc(e.image) + '" alt="">' : '') + p.story.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join('')
-    + (p.listen ? '<a class="hs-listen" href="' + esc(p.listen.url) + '" target="_blank" rel="noopener"><span aria-hidden="true">\u25b6</span><b>Listen to the recording</b>' + (p.listen.note ? '<small>' + esc(p.listen.note) + '</small>' : '') + '</a>' : '') + '</div>'
+  return histTicket(p, city) + '<div class="hs-cols' + (!sets && !more ? ' hs-one' : songs > 26 ? ' hs-long' : '') + '"><div class="hs-left"><div class="hs-story">'
+    + histPhoto((e.photos || [])[0]) + p.story.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join('')
+    + histMedia(e, p) + (p.listen && !(e.media || []).some(function(x){ return x.url === p.listen.url; }) ? '<a class="hs-listen" href="' + esc(p.listen.url) + '" target="_blank" rel="noopener"><span aria-hidden="true">\u25b6</span><b>Listen to the recording</b>' + (p.listen.note ? '<small>' + esc(p.listen.note) + '</small>' : '') + '</a>' : '') + '</div>'
     + p.lineup.map(function(l){ return '<div class="hs-band"><h2>On stage</h2><p class="hs-band-n">' + esc(l.name) + '</p><dl>' + l.rows.map(function(r){ return r[1] ? '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>' : '<div class="hs-wide"><dd>' + esc(r[0]) + '</dd></div>'; }).join('') + '</dl></div>'; }).join('')
     + (credit ? '<p class="hs-src">' + esc(credit) + '</p>' : '') + '</div>'
-    + (sets ? '<div class="hs-paper"><h2>Setlist</h2>' + sets + '</div>' : '') + '</div>';
+    + (sets || more ? '<div class="hs-right">' + (sets ? '<div class="hs-paper"><h2>Setlist</h2>' + sets + '</div>' : '') + more + '</div>' : '') + '</div>';
 }
 function histStub(x){
   const p = histParts(x), d = new Date(x.date + 'T12:00:00');
@@ -13541,8 +13579,24 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .hs-tk-stub img{margin:12px 0 8px;border-radius:50%}
 .hs-tk-stub span{font:500 14px 'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .hs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:36px;align-items:start}.hs-one{grid-template-columns:minmax(0,680px)}
-.hs-story{font:400 18px/1.7 'Bitter',Georgia,serif}.hs-story p{margin:0 0 18px}.hs-story>img{width:100%;border-radius:10px;margin:0 0 18px}
-.hs-story p:first-of-type:first-letter{font:400 58px/.8 'Alfa Slab One',serif;float:left;padding:7px 9px 0 0;color:#f0c987}
+.hs-story{font:400 18px/1.7 'Bitter',Georgia,serif}.hs-story>p{margin:0 0 18px}
+.hs-photo{position:relative;background:#fffdf6;color:#2b2420;margin:6px 8px 30px 2px;padding:12px 12px 14px;transform:rotate(-1.1deg);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.hs-photo:before{content:"";position:absolute;top:-13px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(233,205,140,.88);transform:rotate(2deg);z-index:1}
+.hs-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.hs-photo figcaption{font:400 17px/1.35 'Permanent Marker','Bitter',cursive;padding:12px 4px 0}.hs-photo small{display:block;font:400 13.5px/1.4 'Bitter',Georgia,serif;color:#5d5048;margin-top:5px}.hs-photo a{color:inherit}
+.hs-right .hs-photo{margin:40px 22px 10px;transform:rotate(-1.4deg)}.hs-right .hs-photo img{aspect-ratio:auto}.hs-media{margin:26px 0 8px}.hs-media h2{margin-bottom:12px}
+.hs-play{margin:0 0 20px}.hs-play-b,.hs-play iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:10px;overflow:hidden;background:#1d2a24;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.hs-play-b>img{width:100%;height:100%;object-fit:cover;display:block}
+.hs-play-i{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--rust);box-shadow:0 3px 12px rgba(0,0,0,.4);transition:transform .12s}.hs-play-b:hover .hs-play-i{transform:scale(1.07)}
+.hs-play-i:after{content:"";position:absolute;left:27px;top:20px;border:solid transparent;border-width:14px 0 14px 21px;border-left-color:var(--cream)}
+.hs-play p{margin:10px 0 0;font:400 15px/1.45 'Bitter',Georgia,serif}.hs-play p b{display:block;font-weight:600;font-size:16.5px}.hs-play p span:after{content:" \00b7  "}.hs-play p a{color:inherit}
+.hs-tape{background:#2b2420}.hs-tape-l{position:absolute;left:7%;right:7%;top:8%;bottom:16%;border-radius:6px;background:linear-gradient(var(--tk) 0 0) 0 100%/100% 34% no-repeat,#fffdf6;color:#2b2420;text-align:left;padding:4% 5%;box-sizing:border-box;overflow:hidden}
+.hs-tape-l b{display:block;font:400 23px/1.15 'Permanent Marker',cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hs-tape-l i{display:block;font:400 15px/1.3 'Permanent Marker',cursive;border-top:1.5px solid rgba(43,36,32,.35);padding-top:4px;margin-top:4px}
+.hs-tape-w{position:absolute;left:24%;right:24%;top:49%;height:25%;border-radius:99px;background:#2b2420;display:flex;justify-content:space-between;align-items:center;padding:0 3%;box-sizing:border-box}.hs-tape-w i{height:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2b2420 0 32%,#fffdf6 34% 60%,#8d8177 62%)}
+.hs-tape .hs-play-i{top:61.5%}.hs-on{cursor:default}.hs-on .hs-play-i{display:none}.hs-play iframe.hs-bar{aspect-ratio:auto;height:180px;margin-top:10px}
+.hs-tape-w i:after{content:"";display:block;width:22%;height:100%;margin:0 auto;background:linear-gradient(#2b2420 0 18%,transparent 18% 82%,#2b2420 82%)}.hs-on .hs-tape-w i{animation:hsReel 2.6s linear infinite}@keyframes hsReel{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.hs-on .hs-tape-w i{animation:none}}
+.hs-link{display:block;color:var(--cream);border:1.5px solid rgba(243,234,215,.6);border-radius:10px;padding:11px 16px;margin:0 0 10px;text-decoration:none;font:500 16px/1.4 'Bitter',Georgia,serif}.hs-link:hover{background:rgba(243,234,215,.12)}
+.hs-story>p:first-of-type:first-letter{font:400 58px/.8 'Alfa Slab One',serif;float:left;padding:7px 9px 0 0;color:#f0c987}
 .hs-listen{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 12px;background:var(--rust);color:var(--cream);text-decoration:none;border-radius:12px;padding:12px 18px;margin:2px 0 6px;font:500 16px/1.4 'Bitter',Georgia,serif}
 .hs-listen small{flex-basis:100%;font-size:14px}
 .hs-new h2{font:400 21px/1.2 'Alfa Slab One',serif;margin:0 0 4px}
@@ -13567,12 +13621,12 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .hs-all{display:block;margin:20px auto 0;background:transparent;color:var(--cream);border:1.5px solid var(--cream);border-radius:999px;padding:10px 22px;font:500 15px 'Oswald',sans-serif;letter-spacing:.06em;cursor:pointer}
 @media(min-width:761px){
  .hs-long{grid-template-columns:repeat(2,minmax(0,1fr))}.hs-long .hs-left{display:contents}.hs-long .hs-band{margin:0;border:0;padding:0}
- .hs-long .hs-paper{grid-column:1/-1;order:2;transform:none;padding:34px 34px 26px}.hs-long .hs-src{grid-column:1/-1;order:3;margin:0}
+ .hs-long .hs-right{grid-column:1/-1;order:2}.hs-long .hs-right .hs-photo{max-width:380px;margin-left:auto;margin-right:auto}.hs-long .hs-paper{transform:none;padding:34px 34px 26px}.hs-long .hs-src{grid-column:1/-1;order:3;margin:0}
  .hs-long .hs-set{columns:3;column-gap:28px}.hs-long .hs-song{break-inside:avoid}.hs-long .hs-set-note,.hs-long .hs-set h3:first-child{column-span:all}
 }
 @media(max-width:900px){.hs-stubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
- .hs-cols{grid-template-columns:minmax(0,1fr);gap:30px}.hs-left{display:contents}.hs-story{order:1}.hs-paper{order:2;margin:0 4px}.hs-band{order:3;margin-top:0}.hs-page .hs-src{order:4;margin:0}
+ .hs-cols{grid-template-columns:minmax(0,1fr);gap:30px}.hs-left{display:contents}.hs-story{order:1}.hs-right{order:2}.hs-paper{margin:0 4px}.hs-band{order:3;margin-top:0}.hs-page .hs-src{order:4;margin:0}
  .hs-ticket{flex-direction:column;background:radial-gradient(circle at 0 calc(100% - 78px),transparent 12px,var(--cream) 12.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - 78px),transparent 12px,var(--cream) 12.5px) right/50% 100% no-repeat}
  .hs-tk-main{margin:10px 10px 14px}.hs-ticket h1{font-size:32px;padding:22px 12px 0}.hs-tk-bar{font-size:13.5px}.hs-tk-with{font-size:15px;margin:8px 14px 0}.hs-tk-foot{margin:0 16px}.hs-tk-foot b{font-size:19px}.hs-tk-foot span{font-size:15px}
  .hs-tk-stub{flex:0 0 78px;height:78px;flex-direction:row;border-left:0;border-top:3px dashed var(--tk);margin:0 18px;padding:0;gap:12px}.hs-tk-stub strong{font-size:27px}.hs-tk-stub b{font-size:17px}.hs-tk-stub img{display:none}
