@@ -7777,26 +7777,35 @@ def _eb_more_events(html, fetcher=None, label="Eventbrite", max_pages=6, org_url
         # a 403 challenge. Second door: a browser opens the organizer page and
         # presses its "Show more" button; the event lists the page loads for
         # itself are read from the responses.
-        try:
-            from fetch_headless import fetch_headless_capture
-            got = fetch_headless_capture(org_url, ("/api/", "showmore", "/organizers/"), max_bodies=60,
-                                         click='button:has-text("Show more"), a:has-text("Show more")',
-                                         click_times=max_pages)
-            bodies.append(f"<!-- browser: {len(got)} response(s) -->")
-            for u, st, t in got:
-                bodies.append(f"<!-- {u} {st} -->\n{(t or '')[:60000]}")
-                try:
-                    found = _eb_event_dicts(json.loads(t))
-                except Exception:
-                    continue
-                for e in found:   # never another organizer's "you may also like"
-                    org = e.get("organizer")
-                    oid = str(e.get("primary_organizer_id") or e.get("organizer_id")
-                              or (org.get("id") if isinstance(org, dict) else "") or "")
-                    if oid == m.group(1) or (not oid and ("/organizers/" in u or "showmore" in u)):
-                        out.append(e)
-        except Exception as ex:
-            bodies.append(f"<!-- browser: {type(ex).__name__}: {ex} -->")
+        # Dec 31 2026: a pass can lose a page of the list (Fallout, Austin: 36 shows, then 22, of 47). Short of
+        # the page's own total, it is read once more; callers drop repeats.
+        tot = re.search(r'"upcomingEventsTotal":\s*(\d+)', html)
+        held = {str(e.get("id")) for e in _eventbrite_upcoming(html)}
+        for _try in (1, 2):
+            try:
+                from fetch_headless import fetch_headless_capture
+                got = fetch_headless_capture(org_url, ("/api/", "showmore", "/organizers/"), max_bodies=60,
+                                             click='button:has-text("Show more"), a:has-text("Show more")',
+                                             click_times=max_pages)
+                bodies.append(f"<!-- browser: {len(got)} response(s) -->")
+                for u, st, t in got:
+                    bodies.append(f"<!-- {u} {st} -->\n{(t or '')[:60000]}")
+                    try:
+                        found = _eb_event_dicts(json.loads(t))
+                    except Exception:
+                        continue
+                    for e in found:   # never another organizer's "you may also like"
+                        org = e.get("organizer")
+                        oid = str(e.get("primary_organizer_id") or e.get("organizer_id")
+                                  or (org.get("id") if isinstance(org, dict) else "") or "")
+                        if oid == m.group(1) or (not oid and ("/organizers/" in u or "showmore" in u)):
+                            out.append(e)
+            except Exception as ex:
+                bodies.append(f"<!-- browser: {type(ex).__name__}: {ex} -->")
+            n = len(held | {str(e.get("id")) for e in out})
+            if not tot or n >= int(tot.group(1)):
+                break
+            print(f"  note: {label}: Eventbrite gave {n} of {tot.group(1)} shows (try {_try} of 2)")
     if not out:
         tot = re.search(r'"upcomingEventsTotal":\s*(\d+)', html)
         _save_capture(label + " (show more)", "\n".join(bodies),

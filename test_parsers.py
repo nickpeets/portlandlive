@@ -2363,6 +2363,38 @@ def seattle_safety_net_check():
         print(f"  FAIL seattle safety net            {got} {st5['last_good']} {st3['hist']}")
         print("GATE FAILURE")
         sys.exit(1)
+    # Dec 31 2026: Fallout's list skipped seven nights that were on sale. A patchy room keeps them 3 days, not a replaced slot.
+    f = [dict(r("Fallout Theater", d, t), time="7:00 PM") for d, t in (("2027-01-09", "A"), ("2027-01-16", "B"), ("2027-01-31", "C"))]
+    P, new = {"Fallout Theater"}, dict(f[1], title="Someone Else")
+    _a, s0 = bc.hold_missing(f, D(2026, 12, 31), {}, patchy=P)
+    a, s1 = bc.hold_missing([f[0], new], D(2027, 1, 1), s0, patchy=P)
+    b, s2 = bc.hold_missing([f[0], new], D(2027, 1, 3), s1, patchy=P)
+    c, _s = bc.hold_missing([f[0], new], D(2027, 1, 4), s2, patchy=P)
+    n, _s = bc.hold_missing([f[0], new], D(2027, 1, 1), s0)
+    if [[x["title"] for x in y] for y in (a, b, c, n)] != [["A", "Someone Else", "C"]] * 2 + [["A", "Someone Else"]] * 2:
+        print(f"  FAIL patchy room                   {a} {b} {c} {n}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    # and the show-more list is read again when it falls short of the page's own total
+    import fetch_headless as fh
+    import scrape_venues as sv
+    ev = lambda i: {"id": str(i), "name": f"Show {i}", "url": f"https://www.eventbrite.com/e/{i}", "start_date": "2027-01-09",
+                    "start_time": "19:00", "primary_organizer_id": "77"}
+    page = '"hasMoreUpcoming": true "primary_organizer_id": "77" "upcomingEventsTotal": 3'
+    calls, was, was_get = [], fh.fetch_headless_capture, sv.fetch_tls
+    def cap(*a, **k):
+        calls.append(1)
+        return [("https://x/api/", 200, json.dumps({"events": [ev(i) for i in ((1, 2) if len(calls) == 1 else (2, 3))]}))]
+    def no(url): raise RuntimeError("403")
+    fh.fetch_headless_capture, sv.fetch_tls = cap, no
+    try:
+        got = {e["id"] for e in sv._eb_more_events(page, label="Test", org_url="https://www.eventbrite.com/o/test-77")}
+    finally:
+        fh.fetch_headless_capture, sv.fetch_tls = was, was_get
+    if got != {"1", "2", "3"} or len(calls) != 2:
+        print(f"  FAIL eventbrite second read        {got} {len(calls)}")
+        print("GATE FAILURE")
+        sys.exit(1)
     print("  ok   seattle safety net            blocked room held 7 days, past nights drop, then expires; recovers clean")
 
 
