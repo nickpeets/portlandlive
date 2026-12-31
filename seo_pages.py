@@ -140,6 +140,14 @@ def sort_key(s):
     return (s.get("date") or "", 9999 if m is None else m, (s.get("venue") or "").lower(), s.get("title") or "")
 
 
+# Shows you watch from home; same list as ONLINE_VENUES in index.html.
+ONLINE_VENUES = {"Tomatoes"}
+
+
+def is_online(s):
+    return (s.get("venue") or "") in ONLINE_VENUES
+
+
 def ticket_link(s):
     """(url, rel). The affiliate link only ever rides the Tickets button."""
     if (s.get("affiliateUrl") or "").startswith("http"):
@@ -301,6 +309,10 @@ class Pages:
               "url": f"{SITE}/show/{slug}/",
               "description": f"{self.title_of(s)} at {s.get('venue','')} in §CITY§, §REGION§ on "
                              f"{nice_date(s.get('date'))}" + (f" at {s['time']}" if s.get("time") else "") + "."}
+        if is_online(s):
+            ev["eventAttendanceMode"] = "https://schema.org/OnlineEventAttendanceMode"
+            ev["location"] = {"@type": "VirtualLocation", "url": s.get("venueUrl") or SITE}
+            ev["description"] = ev["description"].replace(f" at {s.get('venue','')} in §CITY§, §REGION§ on ", f" at {s.get('venue','')}, online, on ")
         if image and not image.endswith("/logo_share.png"):
             ev["image"] = [image]
         url, _ = ticket_link(s)
@@ -323,7 +335,8 @@ class Pages:
         venue = s.get("venue") or ""
         upcoming = (s.get("date") or "") >= self.today.isoformat()
         when = nice_date(s.get("date"), "%A, %B %-d, %Y")
-        desc = f"{title} at {venue}, §CITY§, §REGION§ \u2014 {when}" + (f", {s['time']}" if s.get("time") else "")
+        place = "online" if is_online(s) else "§CITY§, §REGION§"
+        desc = f"{title} at {venue}, {place} \u2014 {when}" + (f", {s['time']}" if s.get("time") else "")
         if s.get("price"):
             desc += f". {s['price']}"
         if s.get("age"):
@@ -353,7 +366,7 @@ class Pages:
         btns = ""
         url, rel = ticket_link(s)
         if upcoming and url:
-            btns += f"<a class=\"cta\" href=\"{esc(url)}\" rel=\"{rel}\">Tickets &amp; info</a>"
+            btns += f"<a class=\"cta\" href=\"{esc(url)}\" rel=\"{rel}\">{'Watch free' if is_online(s) else 'Tickets &amp; info'}</a>"
         btns += (f"<a class=\"cta alt\" data-app href=\"/#/show/{slug}\">"
                  + ("Who&rsquo;s going &amp; comments" if upcoming else "Photos &amp; who was there") + "</a>")
         img = (f"<img src=\"{esc(image)}\" alt=\"{esc(title)} poster\" loading=\"lazy\">"
@@ -388,10 +401,12 @@ class Pages:
         desc += ". Dates, times, ages and tickets, updated every morning."
         ld = {"@context": "https://schema.org", "@type": "MusicVenue", "name": name,
               "url": f"{SITE}/venue/{vs}/", "address": postal(addr, name)}
+        if name in ONLINE_VENUES:   # a website, not a room: no address to claim
+            ld = {"@context": "https://schema.org", "@type": "Organization", "name": name, "url": f"{SITE}/venue/{vs}/"}
         head = self.head(f"{name} §CITY§ \u2014 Upcoming Shows & Calendar | Rain Or Shows", desc,
                          f"{SITE}/venue/{vs}/", image, app_hash=f"#/venue/{vs}", jsonld=ld)
         body = (f"{self.topbar('venues')}<main><h1>{esc(name)}</h1>"
-                f"<p class=\"lede\">{esc(addr)}{' &middot; ' + esc(hood) if hood else ''}</p>"
+                f"<p class=\"lede\">{' &middot; '.join(esc(x) for x in (addr, hood) if x)}</p>"
                 f"<a class=\"cta alt\" data-app href=\"/#/venue/{vs}\">Open in Rain Or Shows</a>")
         if upcoming:
             body += f"<h2>Upcoming shows at {esc(name)}</h2><ul class=\"shows\">"
