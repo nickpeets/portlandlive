@@ -276,7 +276,10 @@ def run_sources(city, today, zero=None, flagged=None):
     return rows
 
 
-def hold_missing(rows, today, state, report=None):
+PATCHY_DAYS = 3   # a patchy room's skipped night is held this long after it was last read
+
+
+def hold_missing(rows, today, state, report=None, patchy=()):
     """Portland's safety net (scrape_venues.safety_net) for a city: a room whose site blocks or times out
     keeps its last good nights for RETAIN_DAYS. Works on the readers' own rows, before Ticketmaster is
     merged, so TM still fills blanks and dedupes. Returns (rows, new state for <city>/last_good.json)."""
@@ -290,6 +293,19 @@ def hold_missing(rows, today, state, report=None):
         print(f"  KEPT: {v} -- scraped {now} (usually ~{avg}); added back {extra} ({age} day(s) ago)")
     for v, age in sorted(net["expired"].items()):
         print(f"  EXPIRED: {v} -- no good scrape in {age} days, its shows dropped; fix the reader")
+    # patchy: rooms whose list comes back with holes on some days ("patchy": True on the source). A night read in
+    # the last PATCHY_DAYS and skipped today stays, unless something else is now listed in its slot.
+    slot = lambda r: "|".join([r.get("venue") or "", (r.get("date") or "")[:10], r.get("time") or ""])
+    today_s, slots = today.isoformat(), {slot(r) for r in rows}
+    seen = {k: d for k, d in (state.get("seen") or {}).items() if k.split("|")[1] >= today_s}
+    seen.update({slot(r): today_s for r in rows if r.get("venue") in patchy})
+    read = {r.get("venue") for r in rows}
+    skipped = [r for r in state.get("rows") or [] if r.get("venue") in patchy and r.get("venue") in read
+               and r["venue"] not in net["partial"] and (r.get("date") or "") >= today_s and slot(r) not in slots
+               and (today - datetime.date.fromisoformat(seen.setdefault(slot(r), today_s))).days <= PATCHY_DAYS]
+    for v, n in sorted(Counter(r["venue"] for r in skipped).items()):
+        print(f"  KEPT: {v} -- {n} night(s) its list skipped today, held up to {PATCHY_DAYS} days")
+    keep = list(keep) + skipped
     if report is not None:
         report.update(net)
     hist = {v: list(x) for v, x in hist.items()}
@@ -297,7 +313,7 @@ def hold_missing(rows, today, state, report=None):
         if v and v not in net["partial"]:   # a held night is not learned as normal
             hist[v] = (hist.get(v, []) + [n])[-10:]
     out = [dict(r) for r in rows] + [dict(r) for r in keep]
-    return out, {"last_good": last_good, "hist": hist, "rows": [dict(r) for r in out]}
+    return out, {"last_good": last_good, "hist": hist, "seen": seen, "rows": [dict(r) for r in out]}
 
 
 def feed_health(city, rows, net, state, old, zero, today, prev_shows=()):
@@ -515,7 +531,7 @@ def build(key):
         for v in sv.audit_venues(old.get("last_good") or {}, today):   # Monday's five rooms to compare by hand
             look.setdefault(v, "audit")
         read = run_sources(city, today, zero, look)
-        rows, state = hold_missing(read, today, old, net)
+        rows, state = hold_missing(read, today, old, net, {v for s in city.SOURCES if s.get("patchy") for v in _rooms_of(s["name"])})
         health = feed_health(city, read, net, state, old, zero, today, prev_rows)
     pulls = [(f"{city.KEY}|music", {"latlong": city.CENTER, "radius": city.RADIUS}),
              (f"{city.KEY}|comedy", {"classification": "comedy", "latlong": city.CENTER, "radius": city.RADIUS})]
