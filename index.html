@@ -1881,7 +1881,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 
 <!-- Bump ?v= whenever sampler/artist-resolver.js changes, or browsers keep the old copy (Dec 11 2026). -->
 <script src="/sampler/artist-resolver.js?v=20261231a"></script>
-<script src="/assets/live-drop.js?v=20261231a" defer></script>
+<script src="/assets/live-drop.js?v=20261231c" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -3123,8 +3123,8 @@ function currentCity(){
 function cityBase(){ return CITIES[currentCity()].base; }
 // A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
 // with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
-const DROP_BG = { pdx: '#2f4539', sea: '#0f2f5c', aus: '#2f2148' };
-function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
+const DROP_BG = { pdx: '#2f4539', sea: '#33206b', aus: '#8f3f05' };
+function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png?v=2) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
 // The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
 // from a setting, not the address).
 function homePath(){ return document.documentElement.classList.contains('ros-city-path') ? cityBase() + '/' : '/'; }
