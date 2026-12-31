@@ -6877,8 +6877,14 @@ async function mountStoryStrip(wrap){
 // and the second draw used to get "nothing yet" while the first request was
 // still out, then the first draw's banner was gone with the old page. Every
 // caller now waits on the same request, and a failed one is tried again.
+// Giveaways are Portland's (Dec 31 2026, Nick: the Dogs In A Pile page turned up on Seattle's site with no picture,
+// date or venue, because the show isn't in Seattle's listings). No other city shows the banner or the page; a
+// giveaway address opened there goes to Portland's. For a giveaway in another city, change this to its code.
+const GIVEAWAY_CITY = 'pdx';
+function giveawayHere(){ return currentCity() === GIVEAWAY_CITY; }
 let GIVEAWAY_P = null;
 function giveawayLoad(){
+  if(!giveawayHere()) return Promise.resolve(null);
   if(GIVEAWAY_P) return GIVEAWAY_P;
   GIVEAWAY_P = (async function(){
     let sb = window.__plAuth;
@@ -6916,10 +6922,27 @@ async function mountGiveawayBadge(card, slug){
   a.innerHTML = '<span class="gw-ticket">&#127903;&#65039;</span><span class="gw-text"><b>We\u2019re giving away a pair to this show.</b></span><span class="gw-go">Enter &rarr;</span>';
   cardTail(card).insertAdjacentElement('afterend', a);
 }
+// The giveaway opened from another city. Website: straight to the right city's page, keeping any ?ref= invite tag.
+// App: its city is a setting, so ask before switching it.
+function giveawayElsewhere(wrap){
+  const home = CITIES[GIVEAWAY_CITY];
+  if(!document.documentElement.classList.contains('ros-app') || cityBase() && location.pathname.indexOf(cityBase() + '/') === 0){
+    location.replace(home.base + '/' + location.search + '#/giveaway'); return;
+  }
+  wrap.innerHTML = '<div class="sub-page gw-page"><h1 class="sub-title">This giveaway is in ' + esc(home.name) + '</h1>'
+    + '<p class="sub-lead">You\u2019re looking at ' + esc(CITIES[currentCity()].name) + ' shows. Switch to ' + esc(home.name) + ' to see it and enter.</p>'
+    + '<p><a class="gw-showlink" href="#/giveaway" data-gw-switch>Switch to ' + esc(home.name) + ' &rarr;</a></p></div>';
+  wrap.querySelector('[data-gw-switch]').addEventListener('click', function(ev){
+    ev.preventDefault();
+    try{ localStorage.setItem('ros:city', GIVEAWAY_CITY); }catch(_){}
+    location.reload();
+  });
+}
 async function renderGiveawayRoute(){
   const wrap = $('#results');
   $('#resultCount').textContent = 'Giveaway';
   clearTogglePills();
+  if(!giveawayHere()){ giveawayElsewhere(wrap); return; }
   wrap.innerHTML = '<div class="sub-page"><p class="sub-lead">One moment\u2026</p></div>';
   try{ if(typeof trackView === 'function') trackView('/#/giveaway'); }catch(_){}
   GIVEAWAY_P = null;   // the giveaway page always asks fresh
@@ -16528,7 +16551,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   }
   async function gwInit(){
     if(GW.g){ gwTicket(); return; }
-    if(currentCity() !== 'pdx' || Date.now() - GW.tried < 5000) return;   // giveaways are Portland shows
+    if(!giveawayHere() || Date.now() - GW.tried < 5000) return;
     GW.tried = Date.now();
     try{
       var g = await giveawayLoad(); if(!giveawayOpen(g)) return;
