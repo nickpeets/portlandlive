@@ -10,6 +10,8 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 **Phone website next to the app** (Nick: "I need to see what it looks like on a mobile website versus the app"). Recording every page both ways turned up five things, now fixed: Back from a show lands on the row you tapped on venue, band, festival and member pages (`pageRestore`; it used to go to the top); a venue link no longer opens the home page when sign-in finishes before the listings load (`reRenderCurrentView` waits); the app's venue page has the same picture as the website's (`venueWall`, `mountVenuePhoto`); a show's page on a phone has thumb-sized buttons; Tomatoes' next-show time fits on one line. Known difference: the app's venue page counts comedy at music rooms, the website's doesn't.
 
+**Calmer listings** (Nick: "it's kind of a lot", "hard to figure out what to click on"). A photo listing is one cream card: photo, name, one plain line with date, time and venue. All of it opens the show; only the heart is separate. The ticket shape, the pills, Listen and Who's in left the listing; Listen joined the show page's buttons. The gold spot and the Google pages (`pic()`) match.
+
 ### 2026-12-31 -- Seattle: Conor Byrne, Slim's, Black Lodge and Blue Moon
 Nick tapped "Add all four rooms". Conor Byrne's calendar page (JSON), Slim's VenuePilot list, Black Lodge from The Vera
 Project's list, and Blue Moon's public Google Calendar (crafts, karaoke, bingo and DJ nights dropped).

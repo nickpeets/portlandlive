@@ -1491,7 +1491,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 }
 </style>
 <style>
-/* ===== PHOTO LISTINGS (Dec 31 2026, Nick) ===== html.px = big taped photos; html.px-bg = the city's dark, rainy page.
+/* ===== PHOTO LISTINGS (Dec 31 2026, Nick) ===== html.px = one cream card per show, photo on top (Nick, same day: the taped photo with a ticket and pills was "kind of a lot" and "hard to figure out what to click on"; now the whole card opens the show, only the heart is separate); html.px-bg = the city's dark, rainy page.
    rosLook() at the top of the file turns them on. One listing per row, always (Nick). */
 html{--px-bg:#2f4539;--px-deep:#263a2f;--px-tk:#b5562b;--px-tape:rgba(235,155,95,.9)}
 html[data-px="sea"]{--px-bg:#0f2f5c;--px-deep:#0b2447;--px-tk:#1f5fb8;--px-tape:rgba(150,186,236,.9)}
@@ -1511,13 +1511,10 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
   .look-sw button:last-child{border-radius:0 20px 20px 0;border-left:0}
   .look-sw button[aria-pressed="true"]{background:var(--cream);color:var(--ink);font-weight:600}
 }
-.px .list:not(.plain){display:flex;flex-direction:column;gap:46px;padding:16px 2px 8px}
-.px .list:not(.plain) .scard{display:flex;flex-direction:column;align-items:center;min-height:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;isolation:isolate}
+.px .list:not(.plain){display:flex;flex-direction:column;gap:22px;padding:6px 0 8px}
+.px .list:not(.plain) .scard{display:flex;flex-direction:column;min-height:0;background:#f8f1e0;color:var(--ink);border:0;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.35);overflow:hidden;isolation:isolate}
 .px .list:not(.plain) .scard:hover{transform:none}
-.px .list:not(.plain) .scard::before{content:"";position:absolute;z-index:3;top:-11px;left:calc(50% - 42px);width:84px;height:22px;background:var(--px-tape);transform:rotate(3deg);pointer-events:none}
-.px .list:not(.plain) .s-media{display:block;align-self:stretch;width:auto;aspect-ratio:16/11;min-height:0;box-sizing:border-box;background:var(--px-bg);border:9px solid #f8f1e0;box-shadow:0 7px 14px rgba(0,0,0,.42);transform:rotate(-1.3deg);z-index:2}
-.px .list:not(.plain) .scard:nth-child(even) .s-media{transform:rotate(1.1deg)}
-.px .list:not(.plain) .scard:nth-child(3n)::before{transform:rotate(-4deg)}
+.px .list:not(.plain) .s-media{display:block;align-self:stretch;width:auto;aspect-ratio:16/11;min-height:0;background:var(--px-bg);border-radius:0}
 .px .list:not(.plain) .s-img{object-position:50% 28%}
 .px .list:not(.plain) .s-scrim{background:none}
 /* No picture, or it didn't load: the city's raindrop. */
@@ -1526,41 +1523,38 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
 .px[data-px="aus"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-aus.png)!important}
 .px .list:not(.plain) .s-tile-t{display:none}
 .px .list:not(.plain) .s-under{display:contents}
-.px .list:not(.plain) .s-body{align-self:stretch;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:16px 0 0;text-align:center}
+.px .list:not(.plain) .s-body{align-self:stretch;flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:14px 16px 17px;text-align:left}
 .px .list:not(.plain) .s-title{margin:0;font-size:26px;line-height:1.12;text-wrap:balance}
-.px .list:not(.plain) .s-title a.rtitle,.px .list:not(.plain) .s-title .rtitle{color:var(--cream)}
+.px .list:not(.plain) .s-title .rtitle{color:var(--ink)}
 .px .list:not(.plain) .s-when,.px .list:not(.plain) .s-sub>:is(.s-time,.s-date,.s-venue,.rdot,.s-brk){display:none}
-.px .list:not(.plain) .s-sub{order:3;justify-content:center;gap:6px 8px}
-.px .list:not(.plain) .s-sub:not(:has(.s-nb,.s-age,.follow-reason)){display:none}
-.px .list:not(.plain) .s-sub .s-nb,.px .list:not(.plain) .s-sub .s-age,.px .list:not(.plain) .s-sub .follow-reason{background:rgba(243,234,215,.13);color:var(--cream);font-size:12.5px;padding:4px 10px;letter-spacing:.04em}
-.px .list:not(.plain) .s-sub .s-sold{background:var(--cream);color:var(--ink)}
+.px .list:not(.plain) .s-sub{order:3;justify-content:flex-start;gap:6px 8px}
+.px .list:not(.plain) .s-sub :is(.s-nb,.s-age:not(.s-sold,.s-miracle)){display:none}
+.px .list:not(.plain) .s-sub:not(:has(.s-sold,.s-miracle,.follow-reason)){display:none}
+.px .list:not(.plain) .s-sub .follow-reason{color:#5a4636;background:none;padding:0;font-size:14px}
+.px .list:not(.plain) .s-sub .s-sold{background:var(--ink);color:var(--cream);font-size:13px;padding:4px 10px}
 .px .list:not(.plain) .s-sub .s-miracle{background:#e3b23c;color:#3a2a10}
-.px .list:not(.plain) .s-tk{order:2;display:flex;align-items:stretch;max-width:100%;background:var(--px-tk);color:#f8f1e0;border-radius:7px}
-.px .s-tk-v{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:9px 16px;color:inherit;text-decoration:none;font:400 17px/1.15 'Alfa Slab One',serif;overflow-wrap:anywhere}
-.px .s-tk-d{position:relative;display:flex;flex-direction:column;justify-content:center;padding:7px 15px;border-left:2px dashed var(--px-bg);white-space:nowrap;text-transform:uppercase;font:500 15px/1.22 'Oswald',sans-serif}
-.px .s-tk-d b{font-weight:600;font-size:17px}
-.px .s-tk-d::before,.px .s-tk-d::after{content:"";position:absolute;left:-6px;width:10px;height:10px;border-radius:50%;background:var(--px-bg)}
-.px .s-tk-d::before{top:-5px}.px .s-tk-d::after{bottom:-5px}
-.px .list:not(.plain) .s-tally{order:4;margin:0;color:var(--cream);opacity:1;font-size:15px}
-.px .list:not(.plain) .s-tally .t-you{color:var(--cream)}
+.px .list:not(.plain) .s-tk{order:2;display:block;color:#5a4636;font:400 17px/1.4 'Bitter',Georgia,serif}
+.px .s-tk-d{white-space:nowrap}
+.px .s-tk-v{overflow-wrap:anywhere}
+.px .list:not(.plain) .scard:hover .rtitle{text-decoration:underline;text-underline-offset:4px}
+.px .list:not(.plain) .s-tally{order:4;margin:0;color:#5a4636;opacity:1;font-size:15px}
+.px .list:not(.plain) .s-tally .t-you{color:var(--rust-deep)}
 .px .list:not(.plain) .s-tally .av{vertical-align:middle}
-.px .list:not(.plain) .s-foot{align-self:stretch;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:13px 0 0}
+.px .list:not(.plain) .s-foot{align-self:stretch;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;padding:0}
+.px .list:not(.plain) .s-foot:has(.promo-x){padding:0 16px 17px}
 .px .list:not(.plain) .s-foot :is(.listen,.plan-btn,.promo-x){order:0;align-self:center;min-height:38px;box-sizing:border-box;padding:0 16px;font-size:12.5px;display:inline-flex;align-items:center}
-.px .list:not(.plain) .s-foot .listen{background:var(--cream);color:var(--ink)}
-.px .list:not(.plain) .s-foot .plan-btn{background:none;color:var(--cream);border-color:rgba(243,234,215,.55)}
+.px .list:not(.plain) .s-foot :is(.listen,.plan-btn){display:none}
 .px .list:not(.plain) .s-foot .heart{position:absolute;z-index:4;top:14px;right:14px;order:0;margin:0;min-width:44px;height:44px;box-sizing:border-box;padding:0 10px;justify-content:center;border-radius:22px;background:rgba(248,241,224,.95);color:var(--ink);opacity:1}
 .px .list:not(.plain) .s-foot .heart.on{color:var(--rust)}
 .px .list:not(.plain) .pick-mod-feed{left:14px;top:14px;bottom:auto;padding:0;z-index:4}
 /* A computer: a member's page, still one show per row, photo beside the words. */
 @media(min-width:601px){
-  .px .list:not(.plain){gap:38px}
-  .px .list:not(.plain) .scard{display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:36px}
-  .px .list:not(.plain) .scard::before{left:123px}
-  .px .list:not(.plain) .s-media{grid-column:1;grid-row:1/-1;align-self:start}
-  .px .list:not(.plain) .s-body{grid-column:2;grid-row:2;align-items:flex-start;text-align:left;padding:0}
-  .px .list:not(.plain) .s-sub{justify-content:flex-start}
-  .px .list:not(.plain) .s-foot{grid-column:2;grid-row:3;justify-content:flex-start}
-  .px .list:not(.plain) .s-foot .heart{right:auto;left:272px}
+  .px .list:not(.plain) .scard{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr}
+  .px .list:not(.plain) .s-media{grid-column:1;grid-row:1/-1}
+  .px .list:not(.plain) .s-body{grid-column:2;grid-row:2;padding:0 24px}
+  .px .list:not(.plain) .s-foot{grid-column:2;grid-row:3}
+  .px .list:not(.plain) .s-foot:has(.promo-x){padding:12px 24px 0}
+  .px .list:not(.plain) .s-foot .heart{right:auto;left:242px}
 }
 /* The member's page itself */
 .px-bg .pf-head{position:relative;background:#f8f1e0;border-radius:6px;padding:20px 18px;margin:24px 0 36px;color:var(--ink);box-shadow:0 7px 14px rgba(0,0,0,.35)}
@@ -1591,10 +1585,7 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
 .vp .venue-tabs{margin:20px 0 4px}
 .vp .venue-tab{min-height:44px;padding:6px 18px;font-size:14px}
 .vp-list .bp-sec{font-size:23px;margin:30px 0 12px}
-.vp-list :is(.s-nb,.s-venue,.s-tk-v){display:none!important}
-.vp-list .s-tk-d{border-left:0!important;flex-direction:row!important;align-items:center;gap:10px;min-height:40px;box-sizing:border-box}
-.vp-list .s-tk-d::before,.vp-list .s-tk-d::after{top:calc(50% - 5px)!important;bottom:auto!important}
-.vp-list .s-tk-d::after{left:auto!important;right:-6px}
+.vp-list :is(.s-nb,.s-venue,.s-tk-v,.s-tk-s){display:none!important}
 .bp-seeall{min-height:44px}
 .vp-dir{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px!important}
 .vp-dir .venue-chip-wrap,.vp-dir .venue-chip{display:flex!important;width:100%}
@@ -1606,10 +1597,11 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
 /* A show's page on a phone (Dec 31 2026): the photo, then one full-width ticket button and three even ones, sized for a thumb. */
 @media(max-width:600px){
   .px-bg .show-detail-card{display:block;border-top:0;overflow:hidden}
-  .px-bg .show-detail-card .show-actions{display:grid;grid-template-columns:52px 1fr 1fr;gap:10px}
-  .px-bg .show-detail-card .show-actions>*{min-height:46px;box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:23px}
+  .px-bg .show-detail-card .show-actions{display:grid;grid-template-columns:46px repeat(3,auto);gap:8px}
+  .px-bg .show-detail-card .show-actions>*{min-height:46px;box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:center;font-size:14px;padding:0 6px;border-radius:23px}
   .px-bg .show-detail-card .show-actions>:is(.tix,.iwt-btn){grid-column:1/-1;min-height:50px;font-size:17px;border-radius:25px}
-  .px-bg .show-detail-card .show-actions .heart{width:52px;border:1.5px solid rgba(181,86,43,.45)}
+  .px-bg .show-detail-card .show-actions .listen{background:none;color:var(--rust);border:1.5px solid var(--rust)}
+  .px-bg .show-detail-card .show-actions .heart{width:46px;border:1.5px solid rgba(181,86,43,.45)}
   .px-bg .show-detail-card .resale-btn{display:flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;border-radius:23px;font-size:15px}
 }
 
@@ -1644,18 +1636,16 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
 @keyframes promoIn{from{opacity:0}to{opacity:1}}
 .promo-gt:focus-visible,.promo a:focus-visible{outline:3px solid #f3b560;outline-offset:2px}
 .px .list:not(.plain) .scard.promo{margin-top:12px}
-.px .promo .s-media{border-radius:0}
-.px .list:not(.plain) .promo .s-media{border-color:#e9bd4b}
-.px .list:not(.plain) .promo::before{background:rgba(248,241,224,.94)}
-.px .list:not(.plain) .promo .s-title a.rtitle{color:#f6d77e}
-.px .promo-ad{color:var(--cream);font-size:14px}
-.px .promo .soon{order:1;display:block;font:600 18px/1.25 'Oswald',sans-serif;color:#f6d77e;letter-spacing:.02em}
-.px .list:not(.plain) .promo .s-tk{background:linear-gradient(100deg,#dba632,#f6dc8a 48%,#e3b23c);color:#3a2a10}
+.px .list:not(.plain) .scard.promo{background:#fdf0c4;overflow:visible;box-shadow:0 0 0 3px #e3b23c,0 5px 14px rgba(0,0,0,.35)}
+.px .list:not(.plain) .promo .s-media{border-radius:12px 12px 0 0;overflow:hidden}
+.px .promo-ad{color:var(--ink);font-size:14px}
+.px .promo .soon{order:1;display:block;font:600 18px/1.25 'Oswald',sans-serif;color:var(--rust-deep);letter-spacing:.02em}
 .px .promo .promo-list{order:1;align-self:stretch}
-.px .promo-r{color:var(--cream);font-size:17px;padding:9px 0}.px .promo-r span{color:#f6d77e;font-size:15px}
+.px .promo-r{font-size:17px;padding:9px 0}.px .promo-r span{font-size:15px}
 .px .promo-gt:not(.out){top:-28px;width:150px;height:74px;border-radius:7px;transform:rotate(8deg)}
 .px .promo-gt:not(.out)::before{inset:5px;border-bottom:2px dashed rgba(58,42,16,.45)}
-@media(max-width:600px){.px .promo-gt.out{top:36px}.px .promo-shade{bottom:auto;aspect-ratio:16/11;border-radius:0;transform:rotate(-1.3deg)}.px .promo:nth-child(even) .promo-shade{transform:rotate(1.1deg)}}
+@media(max-width:600px){.px .promo-gt.out{top:36px}.px .promo-shade{bottom:auto;aspect-ratio:16/11;border-radius:12px 12px 0 0}}
+@media(min-width:601px){.px .list:not(.plain) .promo .s-media{border-radius:12px 0 0 12px}}
 @media(prefers-reduced-motion:reduce){.promo-gt,.promo-gt>*,.promo-shade{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -5421,7 +5411,7 @@ function listOf(items, showDate){
     const heatBit = (heatLive() && HEAT_SET.has(s._slug) && !state.heating) ? ` <button type="button" class="s-heat" data-heat-on title="Heating up \u2014 see what's hot in the next 2 weeks">\ud83d\udd25</button>` : '';
 
     // The dated ticket of the photo listings (Dec 31 2026): drawn on the website only, shown only when html.px is on.
-    const tk = PX_CARDS ? `<div class="s-tk"><a class="s-tk-v" href="#" data-venue="${esc(s.venue)}">${esc(s.venue)}</a><span class="s-tk-d"><b>${esc(pxDay(s.date))}</b>${s.time ? esc(showTimes(s).replace(/:00/g, '')) : ''}</span></div>` : '';
+    const tk = PX_CARDS ? `<div class="s-tk"><span class="s-tk-d">${esc(pxDay(s.date))}${s.time ? ', ' + esc(showTimes(s).replace(/:00/g, '')) : ''}</span><span class="s-tk-s"> \u00b7 </span><span class="s-tk-v">${esc(s.venue)}</span></div>` : '';
 
     if(eff === 'b'){
       // VERTICAL: the big image on top; below it, the same row the main list
@@ -8356,6 +8346,7 @@ function renderShowDetail(wrap, show, kind){
       // Reserve by email (Bernese Mountain Series, Oct 17 2026).
       + ((!show.affiliateUrl && !show.venueUrl && show.reserveEmail) ? '<button type="button" class="tix tix-reserve">More info</button>' : '')
       + heartBtn(show)
+      + listenBtn(show.title, show.venue)
       + planBtn(show)
       + '<button type="button" class="share-btn" data-share-show aria-label="Share this show">Share</button>'
       + '</div>'

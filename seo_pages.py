@@ -78,18 +78,13 @@ ul.shows .v{grid-column:2;font-size:16px;color:var(--soft)}
 ul.shows .v a{color:var(--soft)}
 .chip{display:inline-block;font:500 13px/1.6 Oswald,Arial,sans-serif;letter-spacing:.3px;background:rgba(243,234,215,.14);border-radius:12px;padding:0 9px;margin-left:7px;vertical-align:2px;color:var(--cream);white-space:nowrap}
 /* photo listings: one show per row, always */
-.pics{list-style:none;display:grid;gap:44px;padding:14px 2px 6px}
-.pics li{position:relative;text-align:center}
-.pics li::before{content:"";position:absolute;z-index:2;top:-11px;left:calc(50% - 42px);width:84px;height:22px;background:var(--tape);transform:rotate(3deg)}
-.pics .ph{display:block;aspect-ratio:16/11;border:9px solid var(--paper);box-shadow:0 7px 14px rgba(0,0,0,.42);transform:rotate(-1.3deg);background:var(--deep) var(--drop) center/auto 86% no-repeat;overflow:hidden}
-.pics li:nth-child(even) .ph{transform:rotate(1.1deg)}
+.pics{list-style:none;display:grid;gap:22px;padding:6px 0}
+.pics a{display:block;background:var(--paper);color:#5a4636;border-radius:12px;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.35);text-decoration:none;font-size:17px;line-height:1.4}
+.pics .ph{display:block;aspect-ratio:16/11;background:var(--deep) var(--drop) center/auto 86% no-repeat;overflow:hidden}
 .pics .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
-.pics .n{display:block;font:400 25px/1.14 'Alfa Slab One',Georgia,serif;color:var(--cream);text-decoration:none;margin:18px 0 10px;text-wrap:balance}
-.pics .n:hover{text-decoration:underline}
-.pics .tk{display:inline-flex;gap:10px;background:var(--tk);color:var(--paper);border-radius:7px;padding:8px 18px;font:500 17px/1.3 Oswald,Arial,sans-serif;letter-spacing:.3px}
-.pics .tk b{font-weight:600}
-.pics .c{margin-top:9px}
-.pics .chip{margin:0 3px;font-size:14px;padding:2px 11px}
+.pics .n{display:block;font:400 25px/1.14 'Alfa Slab One',Georgia,serif;color:var(--ink);margin:14px 16px 5px;text-wrap:balance}
+.pics a:hover .n{text-decoration:underline}
+.pics .w{display:block;margin:0 16px 17px}
 /* one venue */
 .hero{position:relative;border-radius:9px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;background:linear-gradient(var(--deep),#141d18);box-shadow:0 6px 14px rgba(0,0,0,.3)}
 .hero .wall{position:absolute;inset:-14px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:5px;transform:rotate(-2deg) scale(1.04)}
@@ -117,10 +112,10 @@ footer a{color:var(--cream);line-height:2.1}
   .hero .wall{grid-template-columns:repeat(4,1fr)}.wall.n1{grid-template-columns:1fr!important}.wall.n2{grid-template-columns:1fr 1fr!important}.wall.n3{grid-template-columns:repeat(3,1fr)!important}
   .wall.n8 i:nth-child(n+7){display:block}
   .hero{min-height:330px}.hero .in{padding:130px 26px 24px}h1{font-size:38px}
-  .pics{gap:36px}
-  .pics li{display:grid;grid-template-columns:330px 1fr;column-gap:36px;text-align:left;align-items:center}
-  .pics li::before{left:123px}
-  .pics .n{margin-top:0}.pics .c{margin-left:-3px}
+  .pics a{display:grid;grid-template-columns:300px 1fr;grid-template-rows:1fr auto auto 1fr}
+  .pics .ph{grid-row:1/-1}
+  .pics .n{grid-column:2;grid-row:2;margin:0 24px 5px}
+  .pics .w{grid-column:2;grid-row:3;margin:0 24px}
   ul.shows li{grid-template-columns:120px 1fr}
 }
 """
@@ -347,16 +342,12 @@ class Pages:
                 + (f"<span class=\"v\">{v}</span>" if v else "") + "</li>")
 
     def pic(self, s):
-        """One show as a taped photo with a dated ticket, like the photo listings in the app page."""
+        """One show as one card, like the photo listings in the app page: photo, name, one plain line. All of it is the link."""
         slug, img = self.make_slug(s), (s.get("imageUrl") or "").strip()
-        when = "<b>" + nice_date(s.get("date"), "%a, %b %-d") + "</b>" + (f"<span>{esc(s['time'])}</span>" if s.get("time") else "")
-        chips = [("All ages" if s["age"] == "all-ages" else s["age"]) if s.get("age") else "", s.get("price") or "",
-                 "Sold out" if s.get("soldOut") else ""]
-        c = "".join(f"<span class=\"chip\">{esc(x)}</span>" for x in chips if x)
+        when = ("Sold out \u00b7 " if s.get("soldOut") else "") + nice_date(s.get("date"), "%a, %b %-d") + (f", {esc(s['time'].replace(':00', ''))}" if s.get("time") else "")
         photo = (f"<img src=\"{esc(img)}\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\">" if img.startswith("http") else "")
-        return (f"<li><a class=\"ph\" href=\"/show/{slug}/\" tabindex=\"-1\" aria-hidden=\"true\">{photo}</a><div>"
-                f"<a class=\"n\" href=\"/show/{slug}/\">{esc(self.title_of(s))}</a><span class=\"tk\">{when}</span>"
-                + (f"<div class=\"c\">{c}</div>" if c else "") + "</div></li>")
+        return (f"<li><a href=\"/show/{slug}/\"><span class=\"ph\">{photo}</span><span class=\"n\">{esc(self.title_of(s))}</span>"
+                f"<span class=\"w\">{when}</span></a></li>")
 
     def write(self, rel, html):
         # Nov 7 2026: a Spare Room parse slip produced a 1,000-char slug and
