@@ -54,9 +54,10 @@
   h.setAttribute('data-px', city);
   window.rosLook = function(set, box){
     if(set) try{ localStorage.setItem('ros:look', set); }catch(_){}
-    var rows = false, me = /#\/u\//.test(location.hash);
+    // A page about one member, venue or band lists its shows as photos on a computer too; the pages around them share the dark page.
+    var rows = false, me = /^#\/(u|venue|band)\//.test(location.hash), page = me || /^#\/(venues|show|festivals?)(\/|\?|$)/.test(location.hash);
     try{ rows = localStorage.getItem('ros:look') === 'rows'; }catch(_){}
-    h.classList.toggle('px-bg', mq.matches || me);
+    h.classList.toggle('px-bg', mq.matches || page);
     h.classList.toggle('px', mq.matches ? !rows : me);
     var t = document.querySelector('meta[name="theme-color"]');
     if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#0b2447', aus: '#241837' }[city] : '#3f6555';
@@ -1574,6 +1575,25 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
 .px-bg .pf-prize,.px-bg .pf-stub-how{font-size:15px;opacity:.95}
 .px-bg .pf-stubs{background:none;padding:0}
 @media(min-width:601px){.px-bg .pf-head{padding:24px 28px}.px-bg .pf-name{font-size:32px}.px-bg .pf-section-head{font-size:25px}}
+
+/* A venue's page (Dec 31 2026): band-page top, then its calendar by month. The room's name and neighborhood are said once, up top. */
+.vp-addr{font-size:15px;margin:-6px 0 12px;opacity:.92}
+.vp .bp-b{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+.vp .bp-nt{line-height:1.2;margin:2px 0}
+.vp .venue-tabs{margin:20px 0 4px}
+.vp .venue-tab{min-height:44px;padding:6px 18px;font-size:14px}
+.vp-list .bp-sec{font-size:23px;margin:30px 0 12px}
+.vp-list :is(.s-nb,.s-venue,.s-tk-v){display:none!important}
+.vp-list .s-tk-d{border-left:0!important;flex-direction:row!important;align-items:center;gap:10px;min-height:40px;box-sizing:border-box}
+.vp-list .s-tk-d::before,.vp-list .s-tk-d::after{top:calc(50% - 5px)!important;bottom:auto!important}
+.vp-list .s-tk-d::after{left:auto!important;right:-6px}
+.bp-seeall{min-height:44px}
+.venue-chips{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px!important}
+.venue-chip-wrap,.venue-chip-wrap .venue-chip{display:flex!important;width:100%}
+.venue-chip-wrap .venue-chip{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px!important;min-height:62px;align-items:center;box-sizing:border-box}
+.venue-chip-wrap .vc-name{font-size:16px!important;line-height:1.25}
+.venue-chip-wrap .vc-hood{grid-row:2;font-size:12.5px!important}
+.venue-chip-wrap .vc-count{grid-column:2;grid-row:1/3}
 
 /* ===== PROMOTED SHOW OR VENUE (Dec 31 2026, Nick) ===== A normal listing in a gold skin, a small Ad line by the name, and
    the golden ticket tucked behind the photo. */
@@ -4999,6 +5019,51 @@ function timeKey(t){
   return `${String(h).padStart(2,'0')}:${m[2]||'00'}`;
 }
 
+// A venue's own website: the address its listings link to, only when that address carries the venue's own name, so a
+// promoter's or ticket seller's site is never called the venue's. Same rule as venue_site() in seo_pages.py.
+function venueSite(name, rows){
+  const n = {};
+  (rows || []).forEach(function(s){ try{ const h = new URL(s.venueUrl).hostname.toLowerCase(); n[h] = (n[h] || 0) + 1; }catch(_){} });
+  const host = Object.keys(n).sort(function(a, b){ return n[b] - n[a]; })[0];
+  if(!host || n[host] * 2 < rows.length) return '';
+  const own = (host.split('.').slice(-2)[0] || '').replace(/[^a-z0-9]/g, '');
+  const words = String(name || '').toLowerCase().replace(/['\u2019]/g, '').match(/[a-z0-9]{4,}/g) || [];
+  const plain = /^(theat(er|re)|hall|lounge|room|club|music|comedy|house|public|tavern|center|centre|cafe|station|live|saloon|studios?|arts?|portland|seattle|austin|street|brewing|brewery|jazz|amphitheat(er|re)|ballroom|auditorium|wine|beer|garden|market|park|with|from|north|south|east|west)$/;
+  return words.some(function(w){ return !plain.test(w) && own.indexOf(w) >= 0; }) ? 'https://' + host + '/' : '';
+}
+// Some venues bring their own top (Tomatoes: a show you watch at home). It lives in /assets/venues/<slug>.html, and the
+// search-engine page (seo_pages.py) and the app show the same file.
+const VENUE_OWN = {};
+function venueOwnTop(name){
+  const k = venueSlug(name);
+  if(!VENUE_OWN[k]) VENUE_OWN[k] = fetch('/assets/venues/' + k + '.html').then(function(r){ return r.ok ? r.text() : ''; }).catch(function(){ delete VENUE_OWN[k]; return ''; });
+  return VENUE_OWN[k];
+}
+// A venue's shows by month, 30 at a time: some rooms have 200 on the books.
+function venueCalendar(host, rows){
+  const box = document.createElement('div'); box.className = 'vp-list'; host.appendChild(box);
+  const more = document.createElement('button'); more.type = 'button'; more.className = 'bp-seeall';
+  let shown = 0, month = '', list = null;
+  function batch(){
+    const chunk = rows.slice(shown, shown + 30); shown += chunk.length;
+    for(let i = 0; i < chunk.length;){
+      const m = chunk[i].date.slice(0, 7); let j = i;
+      while(j < chunk.length && chunk[j].date.slice(0, 7) === m) j++;
+      const part = listOf(chunk.slice(i, j), true);
+      if(m === month && list) while(part.firstChild) list.appendChild(part.firstChild);
+      else {
+        const h = document.createElement('h3'); h.className = 'bp-sec';
+        h.textContent = new Date(m + '-15T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        box.appendChild(h); box.appendChild(part); list = part; month = m;
+      }
+      i = j;
+    }
+    more.textContent = 'Show more (' + (rows.length - shown) + ')';
+    if(shown >= rows.length) more.remove();
+  }
+  batch();
+  if(shown < rows.length){ more.addEventListener('click', batch); host.appendChild(more); }
+}
 function renderVenues(){
   const wrap = $('#results');
   wrap.innerHTML = "";
@@ -5040,21 +5105,50 @@ function renderVenues(){
     const first = vshows[0] || { neighborhood: vinfo.neighborhood || '', address: vinfo.address || '' };
     $('#resultCount').textContent = vshows.length ? `${vshows.length} show${vshows.length>1?'s':''} found` : "No upcoming shows";
     const head = document.createElement('div');
-    head.className = 'venue-header';
-    head.innerHTML = `<h2 class="venue-name">${esc(state.selectedVenue)}${heartFav(venueFavKey(state.selectedVenue), state.selectedVenue, 'venue')}</h2>`
-      + `<div class="venue-info">${esc(first.neighborhood||'')}</div>`
-      + (mapsHref(first.address, state.selectedVenue)
-          ? `<div class="venue-info venue-addr">${first.address ? esc(first.address)+' ' : ''}<a class="venue-dir" href="${mapsHref(first.address, state.selectedVenue)}" target="_blank" rel="noopener">Directions</a></div>`
-          : '');
+    head.className = 'venue-header bp vp';
+    // The top of a venue page (Dec 31 2026, Nick: "let's style out venue pages"): the same shape as a band page. The
+    // picture is the venue photo a moderator set, else the next show that has one.
+    const vfk = venueFavKey(state.selectedVenue), vdir = mapsHref(first.address, state.selectedVenue);
+    const vweb = venueSite(state.selectedVenue, state.shows.filter(s => s.venue === state.selectedVenue));
+    const vpic = (vshows.find(s => s.imageUrl) || {}).imageUrl || '';
+    const vfol = () => '<button type="button" class="bp-b bp-fol' + (state.favorites.has(vfk) ? ' on' : '') + '" data-vfollow>' + (state.favorites.has(vfk) ? 'Following' : 'Follow') + '</button>';
+    head.innerHTML = '<div class="vp-top"><div class="bp-hero' + (vpic ? '' : ' bp-noimg') + '"' + (vpic ? ' style="background-image:url(\'' + esc(vpic).replace(/'/g, '%27') + '\')"' : '') + '><div class="bp-in">'
+      + '<div class="bp-kick">Venue' + (first.neighborhood ? ' \u00b7 ' + esc(first.neighborhood) : '') + '</div>'
+      + '<h2 class="bp-name">' + esc(state.selectedVenue) + '</h2>'
+      + (first.address ? '<div class="vp-addr">' + esc(first.address) + '</div>' : '')
+      + '<div class="bp-btns">' + vfol()
+      + (vdir ? '<a class="bp-b bp-web" href="' + vdir + '" target="_blank" rel="noopener">Directions</a>' : '')
+      + (vweb ? '<a class="bp-b bp-web" href="' + esc(vweb) + '" target="_blank" rel="noopener">Website</a>' : '')
+      + '</div></div></div></div>';
+    head.addEventListener('click', function(e){
+      const f = e.target.closest('[data-vfollow]'); if(!f) return;
+      e.preventDefault(); e.stopPropagation();
+      if(!state._signedIn){ const b = document.getElementById('authSignInBtn'); if(b) b.click(); return; }
+      toggleFavKey(vfk);
+      f.outerHTML = vfol();
+    });
+    if(isOnlineVenue(state.selectedVenue)) venueOwnTop(state.selectedVenue).then(function(h){
+      if(!h || !head.isConnected) return;
+      const top = head.querySelector('.vp-top'); top.innerHTML = h;
+      const slot = top.querySelector('[data-follow]'); if(slot) slot.innerHTML = vfol();
+    });
+    if(vshows.length && !q && state.venuePast !== state.selectedVenue){
+      const n = vshows[0];
+      head.insertAdjacentHTML('beforeend', '<a class="bp-next" href="#/show/' + encodeURIComponent(n._slug || makeSlug(n)) + '">'
+        + '<div><div class="bp-lab">Next show \u00b7 ' + esc(n.date === todayPacific ? 'Tonight' : fmtShort(n.date)) + (n.time ? ' \u00b7 ' + esc(showTimes(n)) : '') + '</div>'
+        + '<div class="bp-nt">' + esc(n.title) + '</div>'
+        + '<div class="bp-ns">' + [n.age === 'all-ages' ? 'All Ages' : n.age, n.price, n.soldOut ? 'Sold out' : ''].filter(Boolean).map(esc).join(' \u00b7 ') + '</div></div>'
+        + '<span class="bp-go">Details \u2192</span></a>');
+    }
     // Upcoming | Past tabs (Sep 24 2026, Nick: "gotta be easier to see past
     // shows from a venue page" -- they sat below every upcoming show, 145
     // cards down at Helium). The Past tab swaps the list in place.
     const vname = state.selectedVenue;
     const pastMode = !q && state.venuePast === vname;
     if(!q){
-      head.innerHTML += '<div class="venue-tabs" role="tablist">'
+      head.insertAdjacentHTML('beforeend', '<div class="venue-tabs" role="tablist">'
         + '<button type="button" role="tab" class="venue-tab' + (pastMode ? '' : ' on') + '" data-vtab="up">Upcoming <span>' + vshows.length + '</span></button>'
-        + '<button type="button" role="tab" class="venue-tab' + (pastMode ? ' on' : '') + '" data-vtab="past">Past shows <span data-vpast-n></span></button></div>';
+        + '<button type="button" role="tab" class="venue-tab' + (pastMode ? ' on' : '') + '" data-vtab="past">Past shows <span data-vpast-n></span></button></div>');
       head.addEventListener('click', function(e){
         const t = e.target.closest('[data-vtab]'); if(!t) return;
         const want = t.getAttribute('data-vtab') === 'past' ? vname : null;
@@ -5066,10 +5160,11 @@ function renderVenues(){
     }
     if(!q) head.insertAdjacentHTML('beforeend', '<div class="venue-most" data-vmost hidden></div>');
     wrap.appendChild(head);
-    mountVenuePhoto(head, vname);
+    if(!isOnlineVenue(vname)) mountVenuePhoto(head, vname);
+    if(PX_CARDS) wrap.appendChild(lookSwitch());
     if(!pastMode){
       if(vshows.length){
-        wrap.appendChild(listOf(vshows, true));
+        venueCalendar(wrap, vshows);
       } else {
         const em=document.createElement('div'); em.className='empty';
         em.innerHTML='<h2>Nothing on the calendar right now.</h2><p>Know a show here we\u2019re missing? <a href="#/submit">Send it in</a>.</p>';
@@ -5094,17 +5189,8 @@ function renderVenues(){
         if(most){ const t = venueMostPlayed(rows.concat(vshows)); if(t){ most.innerHTML = t; most.hidden = false; } }
         if(!pastMode || !past.isConnected) return;
         if(!rows.length){ past.innerHTML += '<div class="pf-empty">No past shows on record yet.</div>'; return; }
-        let shown = 0;
-        const list = document.createElement('div'); past.appendChild(list);
-        const more = document.createElement('button'); more.type = 'button'; more.className = 'inbox-more'; more.textContent = 'Show more';
-        function batch(){
-          const chunk = rows.slice(shown, shown + 30); shown += chunk.length;
-          chunk.forEach(function(x){ x._slug = x._slug || makeSlug(x); });
-          list.appendChild(listOf(chunk, true));
-          if(shown >= rows.length) more.remove();
-        }
-        batch();
-        if(shown < rows.length){ more.addEventListener('click', batch); past.appendChild(more); }
+        rows.forEach(function(x){ x._slug = x._slug || makeSlug(x); });
+        venueCalendar(past, rows);
       }).catch(function(){ past.innerHTML += '<div class="pf-empty">Past shows unavailable right now.</div>'; });
       // Claim this venue (Dec 29 2026): website only; the app's venue page has its own link here.
       if(!document.documentElement.classList.contains('ros-app')){
@@ -6448,8 +6534,10 @@ async function mountVenuePhoto(head, vname){
   }
   if(!head.isConnected) return;
   function paint(){
+    const hero = head.querySelector('.bp-hero');
     let ph = head.querySelector('.venue-photo');
-    if(url){
+    if(hero){ if(url){ hero.classList.remove('bp-noimg'); hero.style.backgroundImage = "url('" + url.replace(/'/g, '%27') + "')"; } }
+    else if(url){
       if(!ph){ ph = document.createElement('div'); ph.className = 'venue-photo'; head.insertBefore(ph, head.firstChild); }
       ph.style.backgroundImage = "url('" + url.replace(/'/g, '%27') + "')";
     } else if(ph){ ph.remove(); }
@@ -18391,17 +18479,25 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     var mh = typeof mapsHref === 'function' ? mapsHref(addr, name) : '';
     var ages = {}; up.forEach(function(s){ if(s.age) ages[/all/i.test(s.age) ? 'All ages' : s.age] = 1; });
     var meta = [String(addr).replace(new RegExp(',\\s*' + CITIES[currentCity()].name + ',?\\s*' + CITIES[currentCity()].state + '\\b.*$', 'i'), '')].concat(Object.keys(ages).length === 1 ? Object.keys(ages) : []).filter(Boolean).join(' · ');
-    var html = '<div class="ap-band"><div class="ap-kick">Venue' + (hd ? ' · ' + e(hd) : '') + '</div><h2>' + e(name) + '</h2>'
+    var web = venueSite(name, up);
+    var html = '<div data-ap-vtop><div class="ap-band"><div class="ap-kick">Venue' + (hd ? ' · ' + e(hd) : '') + '</div><h2>' + e(name) + '</h2>'
       + (meta ? '<div class="ap-sub">' + e(meta) + '</div>' : '')
       + '<div class="ap-btns"><button type="button" class="ap-btn' + (on ? ' solid' : '') + '" data-ap-vfav>' + (on ? ICON.smHeart + ' Following' : 'Follow') + '</button>'
       + (mh ? '<a class="ap-btn" href="' + mh + '" target="_blank" rel="noopener">Directions</a>' : '')
-      + '</div></div>'
+      + (web ? '<a class="ap-btn" href="' + e(web) + '" target="_blank" rel="noopener">Website</a>' : '')
+      + '</div></div></div>'
       + '<div class="ap-k">Coming up · ' + up.length + (up.length === 1 ? ' show' : ' shows') + '</div>'
       + (up.length ? up.slice(0, 200).map(function(s){ return appRow(s, { noVenue: true, extra: chipsOf(s).join(' · ') }); }).join('') : '<div class="ap-empty">Nothing on the calendar right now. Know a show here we’re missing? <a href="#/submit">Send it in</a>.</div>')
       + '<div class="ap-k">Past shows</div><div class="ap-past" data-ap-vpast>Loading…</div>'
       + appClaimLink('venue', venueSlug(name));
     wrap.innerHTML = html;
-    wrap.querySelector('[data-ap-vfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appVenue(); });
+    var vfav = function(){ wrap.querySelector('[data-ap-vfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appVenue(); }); };
+    vfav();
+    if(isOnlineVenue(name)) venueOwnTop(name).then(function(h){
+      var top = wrap.querySelector('[data-ap-vtop]'); if(!h || !top || state.selectedVenue !== name) return;
+      var btn = top.querySelector('[data-ap-vfav]'); top.innerHTML = h;
+      var slot = top.querySelector('[data-follow]'); if(slot) slot.appendChild(btn);
+    });
     // The venue page's Swipe button is gone (Nick, Dec 15 2026: "doesn't work, and we don't need it").
     Promise.resolve(typeof loadArchive === 'function' ? loadArchive() : null).then(function(a){
       var box = wrap.querySelector('[data-ap-vpast]'); if(!box || state.selectedVenue !== name) return;
