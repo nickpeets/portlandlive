@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Tim's "Today in Portland Live Music History" stories move into On This Day
+
+**2026-12-31** (Nick: "Tim has done a bunch of this day in Portland live music history. So we want to incorporate those and style them appropriately into the other section, and then just leave liner notes as a section where Tim can do essays or whatever"). A desk story titled "Today in <city> Live Music History: ..." now lives in On This Day, under "From our writers", drawn as the ticket, taped photo, cassette and handwritten setlist, with its byline. 13 stories today, 12 by Tim. Nothing in the database changed: srHistParts in index.html reads the text as typed, so edits at the desk still show, new ones land there by themselves, and every address and comment stays. Liner Notes keeps everything else. The rule is srIsHist (index.html), is_history_story (build_shows.py) and _is_history (newsletter.py). The apps still show On This Day only on the website, but a link straight to one of these stories opens in them.
+
 ### Seattle's comedy clubs read their own calendars
 
 **2026-12-31** (Portland had 758 comedy shows, Seattle 69, mostly theater tours: no club had a reader, and Ticketmaster sells only a few Emerald City nights). New readers: Emerald City Comedy Club (SeatEngine), Laughs Comedy Club (its Eventbrite list), Unexpected Productions (Tribe, the next 180 days). Open mics, classes and shows in other bars stay out; Laughs' doors times are never shown as show times, so some of its nights have no time. Comedy Underground's site is suspended and clubcomedyseattle.com is a parked page; Jet City Improv and the two Tacoma clubs are not read. Test: seattle comedy.

@@ -40,6 +40,10 @@ SMALL_COMEDY = re.compile(r"(?i)\b(open\s*mic|mic\b|improv\w*|showcase|roast|bat
 COMEDY_ROOMS = re.compile(r"(?i)helium|emerald\s+city|cap\s+city|creek\s+and\s+the\s+cave|laughs\s+comedy")
 
 
+def _is_history(title):   # same rule as build_shows.is_history_story and srIsHist in index.html
+    return bool(re.match(r"\s*(today|(on )?this day) in\b.*\bmusic history\b", title or "", re.I))
+
+
 def _e(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -304,7 +308,7 @@ def build(shows, make_slug, here, stories=None, today=None, key="portland", labe
         a(f'<tr><td style="padding:22px 20px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{L["soft"]};border-radius:10px"><tr>')
         if r.get("cover_url"):
             a(f'<td width="110" valign="top" style="padding:12px 0 12px 12px"><a href="{_e(url)}"><img src="{_e(r["cover_url"])}" width="98" alt="" style="display:block;border-radius:8px;border:0"></a></td>')
-        a(f'<td valign="top" style="padding:12px 14px"><div style="{label_css}">From Liner Notes</div>'
+        a(f'<td valign="top" style="padding:12px 14px"><div style="{label_css}">From {"On This Day" if _is_history(r.get("title")) else "Liner Notes"}</div>'
           f'<a href="{_e(url)}" style="display:block;font-size:17px;font-weight:bold;color:{L["main"]};text-decoration:none;margin-top:4px;line-height:1.25">{_e(r.get("title"))}</a>'
           f'<a href="{_e(url)}" style="font-family:{SANS};font-size:13px;color:{L["accent"]}">Read it</a></td></tr></table></td></tr>')
 
