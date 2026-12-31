@@ -43,6 +43,7 @@ TONIGHT_ROOMS = [
     ["C-Boy's Heart & Soul", "Saxon Pub", "Hotel Vegas", "Sagebrush", "Elephant Room", "Broken Spoke", "Cactus Cafe", "Hole in the Wall"],
 ]
 TONIGHT_COLORS = ((106, 68, 160), (47, 33, 72))   # Austin's purple
+TONIGHT_ACCENT = (240, 163, 95)
 CENTER = "30.2672,-97.7431"      # downtown Austin
 MIN_SHOWS = 1200                 # the feed canary's floor: about half a normal night's 2,429
 RADIUS = 25                      # Round Rock, Cedar Park, Buda; stops short of San Marcos and New Braunfels

@@ -55,6 +55,7 @@ TONIGHT_ROOMS = [
     ["Barboza", "The Funhouse", "Chop Suey", "High Dive", "Sunset Tavern", "Central Saloon", "The Royal Room", "Substation"],
 ]
 TONIGHT_COLORS = ((26, 95, 180), (15, 47, 92))   # Seattle's blue
+TONIGHT_ACCENT = (156, 192, 236)
 CENTER = "47.6062,-122.3321"     # downtown Seattle
 # 25 miles reaches Bellevue/Redmond/Kirkland/Woodinville, Renton and Lynnwood,
 # and stops short of Tacoma (32 mi) and Everett (25-27 mi: the edge). The
