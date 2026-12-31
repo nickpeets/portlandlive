@@ -37,6 +37,10 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
   save it as og/<key>/raindrop-bg.jpg, and add the city's colors to `TICKET` and `looks` in history/day_page.py and to
   `.hs-new[data-city=...]` in index.html. The layout stays the same for every city (Nick's standing rule).
 - Swap the dot color in `.city-dot-<code>` to match.
+- The whole site and app wear the city's color (Nick, Dec 31 2026: the best-known university's color; Seattle purple, Austin burnt orange). Add the code to
+  the color script and an `html[data-city="<code>"]` line at the top of index.html, a tinted `water_bg-<key>.png`, a line in `CSS` and `THEME` in seo_pages.py,
+  and the bar color in <key>/index.html. Never write a fixed green or orange in new CSS: use --forest, --water-dd, --rust and the rest. If the color is close to
+  orange, change --rust too, so ticket buttons still stand out (Austin's are teal). Show Nick pictures first.
 
 ## 4. Check it
 

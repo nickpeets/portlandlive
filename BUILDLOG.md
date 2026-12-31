@@ -14,6 +14,8 @@ the safety net added the rest back. That one room's entry was cleared from seatt
 
 ### Seattle and Austin: the tonight map, festival pages and Further Out
 
+**2026-12-31 (city colors).** Nick picked, from mockups, each city's best-known university color: Seattle purple with gold, Austin burnt orange with teal buttons, Portland stays green. Until now every city's site and app were green. html[data-city] at the top of index.html sets the colors by address (or by the app's chosen city); fixed greens and oranges in the CSS became variables, so Portland is unchanged. Also redrawn: seo_pages site.css, mastheads, TONIGHT and On This Day art, link previews, newsletter colors and headers, campaign pictures.
+
 **2026-12-31** (Nick: "we should have the same operating structure in any city."). Each city's build finds its rooms' spots
 for the map, reads the towns an hour out from Ticketmaster (only rooms named in city_<key>.py) and builds festival pages from
 `<key>/festivals.json`. Austin opens with Free Week, Jan 7-9: every room and night, read off the district's own posters.

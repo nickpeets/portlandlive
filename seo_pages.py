@@ -43,7 +43,11 @@ PT_NAME = "America/Los_Angeles"   # build_city.set_clock swaps both for a city i
 
 SITE = "https://rainorshows.com"
 
+THEME = {"/seattle": "#4b2e83", "/austin": "#994400"}   # the phone browser's bar
 CSS = """:root{--ink:#4a3526;--rust:#b5562b;--rust-d:#8f3f1f;--forest:#3d574a;--water:#3f6555;--cream:#f3ead7;--card:#fbf6ea;--line:#e2d5bb;--muted:#7a6553}
+/* Each city's color, the same as html[data-city] in index.html (Dec 31 2026). Pages under /seattle and /austin carry data-city. */
+[data-city="seattle"]{--forest:#3d2670;--water:#4b2e83}
+[data-city="austin"]{--forest:#5a2503;--water:#994400;--rust:#17606d;--rust-d:#0f4750}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--ink);font:17px/1.5 Bitter,Georgia,serif}
 a{color:var(--rust-d)}
@@ -174,9 +178,12 @@ class Pages:
         self.make_slug, self.venue_slug, self.clean_title = make_slug, venue_slug, clean_title
         self.today = today_pt()
 
+    def city_attr(self):   # "/seattle" -> data-city="seattle", which gives the page its city's color
+        return f' data-city="{self.base[1:]}"' if self.base else ""
+
     # ---- shared bits -------------------------------------------------
     def head(self, title, desc, canonical, image, app_hash=None, jsonld=None, robots=None, large=False):
-        h = ["<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">",
+        h = [f"<!doctype html><html lang=\"en\"{self.city_attr()}><head><meta charset=\"utf-8\">",
              "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
              f"<title>{esc(title)}</title>",
              f"<meta name=\"description\" content=\"{esc(desc)}\">",
@@ -194,7 +201,7 @@ class Pages:
               f"<meta name=\"twitter:card\" content=\"{'summary_large_image' if large else 'summary'}\">",
               "<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favicon-32.png\">",
               "<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">",
-              "<meta name=\"theme-color\" content=\"#3f6555\">",
+              f"<meta name=\"theme-color\" content=\"{THEME.get(self.base, '#3f6555')}\">",
               "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
               "<link href=\"https://fonts.googleapis.com/css2?family=Bevan&family=Bitter:wght@400;600&family=Oswald:wght@500;600&display=swap\" rel=\"stylesheet\">",
               "<link rel=\"stylesheet\" href=\"/show/assets/site.css\">"]

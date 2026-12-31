@@ -1,5 +1,5 @@
 // Austin's launch campaign (Dec 31 2026). Recheck every show and count here the day before its post.
-module.exports={key:'austin',name:'Austin',bg:'#2f2148',accent:'#f0a35f',drop:'og/austin/raindrop-bg.jpg',bigDrop:'og/austin/raindrop-big.jpg',posts:[
+module.exports={key:'austin',name:'Austin',bg:'#8f3f05',accent:'#ffcf8f',scene:{'#8c3f2b':'#1f5a66','#6f2f20':'#15424c'},drop:'og/austin/raindrop-bg.jpg',bigDrop:'og/austin/raindrop-big.jpg',posts:[
  {file:'1-now-in-austin',big:1,title:'Now in Austin',size:74,sub:'Live music and comedy, every night',text:"Antone's &nbsp;·&nbsp; Mohawk &nbsp;·&nbsp; Continental Club &nbsp;·&nbsp; Stubb's<br>Broken Spoke &nbsp;·&nbsp; Comedy Mothership &nbsp;·&nbsp; Cap City<br>and 70+ more rooms",tsize:36},
  {file:'2-comedy',foot:'GO SEE COMEDY!',scene:'comedy',title:'Austin comedy,|all in one place',size:64,text:"Comedy Mothership<br>The Creek and the Cave<br>Cap City Comedy Club<br>Sunset Strip Comedy Club<br>The Velveeta Room<br>Esther's Follies<br>ColdTowne &nbsp;·&nbsp; Fallout &nbsp;·&nbsp; East Austin Comedy",tsize:42},
  {file:'3-pick-austin-in-the-app',screen:'og/campaign/app-menu.png',title:'Pick Austin in the app',size:62,sub:'Tap PDX at the top, then Austin',text:'Free on iPhone and Android',tsize:40},
