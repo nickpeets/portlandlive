@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-31T08:47:58+00:00",
+  "at": "2026-12-31T16:45:55+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
-      "events": 569,
+      "events": 570,
       "rooms": 33,
       "towns": {
-        "Seattle": 534,
+        "Seattle": 535,
         "Suquamish": 25,
         "Bremerton": 6,
         "Vashon": 2,
@@ -14,7 +14,7 @@
         "Woodinville": 1
       },
       "top_rooms": {
-        "Chop Suey": 113,
+        "Chop Suey": 114,
         "The Neptune Theatre": 91,
         "Paramount Theatre": 48,
         "The Moore Theatre": 27,
@@ -50,10 +50,10 @@
       }
     },
     "25": {
-      "events": 598,
+      "events": 599,
       "rooms": 43,
       "towns": {
-        "Seattle": 534,
+        "Seattle": 535,
         "Suquamish": 25,
         "Tacoma": 14,
         "Auburn": 7,
@@ -67,7 +67,7 @@
         "Woodinville": 1
       },
       "top_rooms": {
-        "Chop Suey": 113,
+        "Chop Suey": 114,
         "The Neptune Theatre": 91,
         "Paramount Theatre": 48,
         "The Moore Theatre": 27,
@@ -113,10 +113,10 @@
       }
     },
     "35": {
-      "events": 670,
+      "events": 671,
       "rooms": 54,
       "towns": {
-        "Seattle": 534,
+        "Seattle": 535,
         "Tacoma": 69,
         "Suquamish": 25,
         "Auburn": 11,
@@ -131,7 +131,7 @@
         "Woodinville": 1
       },
       "top_rooms": {
-        "Chop Suey": 113,
+        "Chop Suey": 114,
         "The Neptune Theatre": 91,
         "Paramount Theatre": 48,
         "Nate Jackson's Super Funny Comedy Club": 29,
@@ -202,7 +202,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 59187,
+      "bytes": 59394,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -221,7 +221,7 @@
     },
     "barboza": {
       "url": "https://www.thebarboza.com/",
-      "bytes": 46517,
+      "bytes": 46611,
       "via": "plain",
       "hints": [
         "axs.com"
@@ -242,7 +242,7 @@
     },
     "chopsuey": {
       "url": "https://chopsuey.com/",
-      "bytes": 185942,
+      "bytes": 185943,
       "via": "plain",
       "hints": [
         "ticketmaster.com",
@@ -252,7 +252,7 @@
     },
     "tractor": {
       "url": "https://www.tractortavern.com/",
-      "bytes": 101070,
+      "bytes": 101069,
       "via": "plain",
       "hints": [
         "opendate.io",
@@ -338,7 +338,7 @@
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1111298,
+      "bytes": 1108637,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -358,7 +358,7 @@
     },
     "substation": {
       "url": "https://www.substationseattle.com/",
-      "bytes": 153585,
+      "bytes": 153584,
       "via": "plain",
       "hints": [
         "eventbrite.com"
@@ -388,7 +388,10 @@
     },
     "centralsaloon": {
       "url": "https://www.centralsaloon.com/",
-      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
+      "bytes": 286667,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
     },
     "comedyunderground": {
       "url": "https://www.comedyunderground.com/",
@@ -448,7 +451,7 @@
     },
     "townhall": {
       "url": "https://townhallseattle.org/events/",
-      "bytes": 205698,
+      "bytes": 205704,
       "via": "plain",
       "hints": [
         "tribe-events",
@@ -458,7 +461,12 @@
     },
     "stg": {
       "url": "https://www.stgpresents.org/events",
-      "error": "ChallengeError: challenge status 202 from https://www.stgpresents.org/events"
+      "bytes": 459673,
+      "via": "tls",
+      "hints": [
+        "ticketmaster.com"
+      ],
+      "aeg_ids": []
     },
     "tractor-wpjson": {
       "url": "https://www.tractortavern.com/wp-json/",
@@ -497,7 +505,10 @@
     },
     "centralsaloon-wpjson": {
       "url": "https://www.centralsaloon.com/wp-json/",
-      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/wp-json/"
+      "bytes": 758224,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
     },
     "laughs-wpjson": {
       "url": "https://www.laughscomedyclub.com/wp-json/",
@@ -594,7 +605,7 @@
     "neumos-events": {
       "url": "https://www.neumos.com/events",
       "bytes": 35688,
-      "via": "tls",
+      "via": "plain",
       "hints": [
         "axs.com"
       ],
@@ -812,7 +823,7 @@
     },
     "bluemoon": {
       "url": "https://www.thebluemoonseattle.com/",
-      "bytes": 715743,
+      "bytes": 715898,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -821,18 +832,18 @@
     },
     "darrells": {
       "url": "https://www.darrellstavern.com/",
-      "bytes": 142747,
+      "bytes": 142873,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
     "timstavern": {
       "url": "https://www.timslivemusic.com/",
-      "error": "ChallengeError: challenge status 403 from https://www.timslivemusic.com/"
+      "error": "TLSHTTPError: HTTP 404 from https://www.timslivemusic.com/"
     },
     "slims": {
       "url": "https://www.slimslastchance.com/",
-      "bytes": 675782,
+      "bytes": 675803,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -880,7 +891,7 @@
     },
     "darrells-cal": {
       "url": "https://darrellstavern.com/live-music-calendar/",
-      "bytes": 106091,
+      "bytes": 106088,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
