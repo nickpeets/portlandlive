@@ -1,4 +1,7 @@
 :root{--ink:#4a3526;--rust:#b5562b;--rust-d:#8f3f1f;--forest:#3d574a;--water:#3f6555;--cream:#f3ead7;--card:#fbf6ea;--line:#e2d5bb;--muted:#7a6553}
+/* Each city's color, the same as html[data-city] in index.html (Dec 31 2026). Pages under /seattle and /austin carry data-city. */
+[data-city="seattle"]{--forest:#3d2670;--water:#4b2e83}
+[data-city="austin"]{--forest:#5a2503;--water:#994400;--rust:#17606d;--rust-d:#0f4750}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--ink);font:17px/1.5 Bitter,Georgia,serif}
 a{color:var(--rust-d)}
