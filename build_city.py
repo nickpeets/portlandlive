@@ -67,7 +67,8 @@ def _rendered(url, frames=False):
     if frames:   # the embedded calendar only: the page around it is large
         page = fetch_headless.fetch_headless(url, settle_s=12, frames=True)
         return page[page.find("<!-- frame "):] if "<!-- frame " in page else ""
-    return fetch_headless.fetch_headless(url, settle_s=8, click_next="#timely-next-month-arrow", times=2)
+    return fetch_headless.fetch_headless(url, settle_s=8, click_next="#timely-next-month-arrow", times=2,
+                                         grab=r"timely\.fun/api/calendars/\d+/events\?")   # the posters are only in its data
 
 
 def _today():
@@ -769,6 +770,14 @@ def build(key):
     except Exception as e:
         print(f"  Act keys skipped ({type(e).__name__}: {e}); firstSeen by slug")
         first_seen(pub, path, today)
+    try:   # shows whose calendar gave no picture: their own page, the band's site... (posters.py)
+        import posters
+        ov = bs.fetch_show_overrides()   # a poster a moderator set on a show's page wins, as in Portland
+        for r in pub if ov else ():
+            r["imageUrl"] = ov.get(bs.make_slug(r)) or r.get("imageUrl") or ""
+        posters.fill(pub, os.path.join(out_dir, "posters.json"), today)
+    except Exception as e:
+        print(f"  WARN: posters skipped ({type(e).__name__}: {e})")
     if getattr(city, "PICK_ROOMS", None):
         try:
             bs.mark_pick_candidates(pub, today, rooms=city.PICK_ROOMS)

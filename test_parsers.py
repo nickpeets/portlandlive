@@ -3028,6 +3028,82 @@ def austin_comedy_check():
     print(f"  ok   austin comedy                 {sum(map(len, got.values()))} shows from 8 rooms, Kill Tony under its own name, open mics in, Mothership's saved list reads")
 
 
+def posters_check():
+    """Dec 31 2026 (Nick: "You're missing a lot on Austin ... We want total coverage"): posters.py finds a show's own
+    picture and never lends it a logo, the room's picture, another show's or Ticketmaster's stock one."""
+    import datetime as _dt, tempfile
+    import city_austin as ca
+    import posters as p
+    T = _dt.date(2026, 12, 31)
+    pages = {
+        "https://a.com/robots.txt": "User-agent: *\nDisallow: /private/",
+        "https://a.com/shows/one": '<meta property="og:image" content="https://a.com/room-logo.png"><script type="application/ld+json">'
+                                   '[{"@type":"ComedyClub","image":"https://a.com/bar.jpg"},{"@type":"ComedyEvent","image":["https://a.com/one.jpg"]}]</script>',
+        "https://a.com/shows/two": '<meta property="og:image" content="/two.webp">',
+        "https://a.com/private/x": '<meta property="og:image" content="https://a.com/x.jpg">',
+        **{f"https://b.com/e/{n}": '<meta property="og:image" content="https://b.com/front-door.jpg">' for n in range(5)},
+        "https://frankkohl.com/": '<meta property="og:image" content="https://frankkohl.com/frank.jpg">',
+        "https://www.ballardjamhouse.com/schedule.html": '<p>Fri Jan 8 7pm - Frank Kohl Trio, with John Stowell (guitar) <a href="https://frankkohl.com/">Website</a>'
+                                                         ' 9pm - Chip Parker sings <a href="https://chipparkersings.com/">Website</a></p>',
+        "https://www.funhouselounge.com/": '<img src="/wp/roast.jpg" alt="Roast Battle Portland"><img src="/wp/header.png" alt="Funhouse Lounge">'
+                                           '<img src="/wp/couch.jpg" alt="Couch Change: A Comedy Show">',
+        "http://www.littleredhen.com/pages/cal.html": '<table><tr><td>2 Santa Poco $5 cover <a href="poster/1.jpg">poster</a></td><td>3 Jukebox $5 cover</td></tr></table>',
+    }
+
+    def get(url):
+        if url not in pages:
+            raise RuntimeError("404 " + url)
+        return pages[url]
+    row = lambda venue, title, url="", **k: dict({"venue": venue, "title": title, "venueUrl": url, "date": "2027-01-08", "imageUrl": ""}, **k)
+    shows = [row("A", "One", "https://a.com/shows/one"), row("A", "Two", "https://a.com/shows/two"), row("A", "X", "https://a.com/private/x"),
+             *[row("B", f"Band {n}{n}", f"https://b.com/e/{n}") for n in range(5)],
+             row("Egan's Ballard Jam House", "Frank Kohl Trio"), row("Egan's Ballard Jam House", "Chip Parker sings"),
+             row("Funhouse Lounge", "Couch Change Comedy"), row("Funhouse Lounge", "Clue, the Improvised Mystery"),
+             row("Little Red Hen", "Santa Poco"), row("Little Red Hen", "Jukebox"), row("Esther's Follies", "Esther's Follies"),
+             row("C", "Dale Watson", ak=["dale watson"], imageUrl="https://static.spotapps.co/spots/1/full"),
+             row("D", "Dale Watson & His Lone Stars", ak=["dale watson"]), row("D", "Mike", ak=["mike"]),
+             row("C", "Mike", ak=["mike"], imageUrl="https://static.spotapps.co/spots/2/full"),
+             row("C", "Old Band", ak=["old band"], imageUrl="https://c.com/old-band-dec-12-flyer.jpg"), row("D", "Old Band", ak=["old band"]),
+             row("C", "Ann Bee", ak=["ann bee"], imageUrl="https://static.spotapps.co/spots/3/full"), row("C", "Cee Dee", ak=["cee dee"], imageUrl="https://static.spotapps.co/spots/3/full"),
+             row("D", "Ann Bee", ak=["ann bee"]),
+             row("E", "Stocky", imageUrl="https://s1.ticketm.net/dam/c/1/x.jpg")]
+    with tempfile.TemporaryDirectory() as tmp:
+        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0)
+        before = dict(pages)
+        pages.clear()   # the second build opens nothing it already knows
+        again = [dict(s, imageUrl="") for s in shows[:2]]
+        p.fill(again, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0)
+        pages.update(before)
+    want = ["https://a.com/one.jpg", "https://a.com/two.webp", "", "", "", "", "", "", "https://frankkohl.com/frank.jpg", "",
+            "https://www.funhouselounge.com/wp/couch.jpg", "", "http://www.littleredhen.com/pages/poster/1.jpg", "", p.SERIES["Esther's Follies"],
+            "https://static.spotapps.co/spots/1/full", "https://static.spotapps.co/spots/1/full", "", "https://static.spotapps.co/spots/2/full",
+            "https://c.com/old-band-dec-12-flyer.jpg", "", "https://static.spotapps.co/spots/3/full", "https://static.spotapps.co/spots/3/full", "", "https://s1.ticketm.net/dam/c/1/x.jpg"]
+    have = [s["imageUrl"] for s in shows]
+    # Pictures the Austin readers used to walk past.
+    strip = ca.parse_sunset('<button class="squadup-checkout-event-box"><img src="https://cdn.filepicker.io/api/file/R"><div>Thursday, Dec 31, 2026, 8:00 PM</div>'
+                            '<div class="event-name">NYE - Sunset Strip Comedy Club</div></button>', T)
+    far = ca.parse_farout('<div><div data-list-poster><img src="https://f.com/p.png"></div><div data-list-details><div data-list-date>Thu Dec 31 2026</div>'
+                          '<div data-list-title>NYE w/ Ewe</div></div></div>', T)
+    hide = ca.parse_hideout('<a href="/shows/N?event_id=1"><img src="hideouttheatre.com/n.jpg" srcset="https://hideouttheatre.com/n.jpg?ver=1 1920w">'
+                            '<span class="event_name">Nite</span><span class="event_date">Dec 31 7:00 pm</span></a>', T)
+    cards = "".join(f'<div><img src="https://files.elfsightcdn.com/{n}.jpg"><div><span>Jan</span><span>{n}</span></div><div><span>LIVE MUSIC</span><span>Act {n}</span>'
+                    f'<span>8:00 PM</span></div></div>' for n in (2, 3))
+    bang = ca.parse_bangers("<div>" + cards + "</div>", T)
+    data = {"data": {"items": {"2027-01-01": [{"title": "Dale Watson @10pm", "start_datetime": "2027-01-01 22:00:00", "images": [{"medium": {"url": "https://t.ly/dale.jpg"}}]}]}}}
+    cont = ca.parse_continental('<div class="timely-event" aria-label="Friday, 10:00pm - 11:59pm, Dale Watson @10pm, no location, 1 January 2027"></div>'
+                                '<script type="application/json" class="grabbed">' + json.dumps(data) + "</script>", T)
+    imgs = [[r["imageUrl"] for r in x] for x in (strip, far, hide, bang, cont)]
+    right = [["https://cdn.filepicker.io/api/file/R"], ["https://f.com/p.png"], ["https://hideouttheatre.com/n.jpg"],
+             ["https://files.elfsightcdn.com/2.jpg", "https://files.elfsightcdn.com/3.jpg"], ["https://t.ly/dale.jpg"]]
+    ca._TIMELY_ART.clear()
+    if have != want or [s["imageUrl"] for s in again] != want[:2] or imgs != right:
+        print("  FAIL posters                       " + "; ".join(f"{s['title']}: {h!r} not {w!r}" for s, h, w in zip(shows, have, want) if h != w)
+              + f"; cached {[s['imageUrl'] for s in again]}; readers {imgs}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   posters                       own page, room page, band's own site, act's own photo; no logos, stock, shared or dated pictures")
+
+
 def austin_check():
     """Austin (Dec 30 2026): its readers against Dec 29 2026 captures, and tidy_title / tidy on titles seen that day."""
     import datetime as _dt
@@ -3276,6 +3352,7 @@ if __name__ == "__main__":
     show_kinds_check()
     austin_check()
     austin_comedy_check()
+    posters_check()
     sorting_pins_check()
     dec25_repair_check()
     lyonsden_stale_upcoming_check()
