@@ -46,9 +46,10 @@ SITE = "https://rainorshows.com"
 
 # The same look as the photo listings in index.html (html.px-bg there): the city's dark, rainy page, taped photos, dated
 # tickets. <html data-px="sea"> picks the city's colors; keep them in step with the html[data-px=...] lines in index.html.
+THEME = {"/seattle": "#2f1c58", "/austin": "#461c02"}   # the phone browser's bar
 CSS = """:root{--bg:#2f4539;--deep:#263a2f;--tk:#b5562b;--tape:rgba(235,155,95,.9);--drop:url(/assets/drop-pdx.png);--ink:#4a3526;--rust:#b5562b;--forest:#3d574a;--cream:#f3ead7;--paper:#f8f1e0;--soft:#d9d6c4;--line:rgba(243,234,215,.22)}
-html[data-px="sea"]{--bg:#0f2f5c;--deep:#0b2447;--tk:#1f5fb8;--tape:rgba(150,186,236,.9);--drop:url(/assets/drop-sea.png)}
-html[data-px="aus"]{--bg:#2f2148;--deep:#241837;--tk:#6a44a0;--tape:rgba(240,163,95,.9);--drop:url(/assets/drop-aus.png)}
+html[data-px="sea"]{--bg:#3d2670;--deep:#2f1c58;--tk:#7a5bc4;--tape:rgba(196,178,236,.9);--drop:url(/assets/drop-sea.png)}
+html[data-px="aus"]{--bg:#5a2503;--deep:#461c02;--tk:#17606d;--tape:rgba(240,163,95,.9);--drop:url(/assets/drop-aus.png)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23fff' stroke-opacity='.13' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M28 40l-6 21M120 96l-7 25M214 30l-5 18M330 74l-7 24M372 180l-5 19M64 214l-6 22M176 268l-7 24M288 236l-5 19M20 356l-5 18M142 402l-7 25M250 380l-6 20M352 344l-7 24M84 512l-6 21M206 540l-5 18M310 494l-7 25M380 566l-6 20'/%3E%3C/svg%3E");color:var(--cream);font:17px/1.5 Bitter,Georgia,serif;overflow-wrap:anywhere}
 a{color:var(--cream);text-underline-offset:3px}
@@ -244,9 +245,12 @@ class Pages:
         self.make_slug, self.venue_slug, self.clean_title = make_slug, venue_slug, clean_title
         self.today = today_pt()
 
+    def city_attr(self):   # "/seattle" -> data-city="seattle", which gives the page its city's color
+        return f' data-city="{self.base[1:]}"' if self.base else ""
+
     # ---- shared bits -------------------------------------------------
     def head(self, title, desc, canonical, image, app_hash=None, jsonld=None, robots=None, large=False):
-        h = [f"<!doctype html><html lang=\"en\" data-px=\"{PX.get(self.base, 'pdx')}\"><head><meta charset=\"utf-8\">",
+        h = [f"<!doctype html><html lang=\"en\" data-px=\"{PX.get(self.base, 'pdx')}\"{self.city_attr()}><head><meta charset=\"utf-8\">",
              "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
              f"<title>{esc(title)}</title>",
              f"<meta name=\"description\" content=\"{esc(desc)}\">",
@@ -264,7 +268,7 @@ class Pages:
               f"<meta name=\"twitter:card\" content=\"{'summary_large_image' if large else 'summary'}\">",
               "<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favicon-32.png\">",
               "<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">",
-              "<meta name=\"theme-color\" content=\"" + {"/seattle": "#0b2447", "/austin": "#241837"}.get(self.base, "#263a2f") + "\">",
+              "<meta name=\"theme-color\" content=\"" + THEME.get(self.base, "#263a2f") + "\">",
               "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
               "<link href=\"https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bitter:wght@400;600&family=Oswald:wght@500;600&display=swap\" rel=\"stylesheet\">",
               "<link rel=\"stylesheet\" href=\"/show/assets/site.css\">"]
