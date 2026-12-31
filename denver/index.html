@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Denver (Dec 30 2026): this address runs the full Rain Or Shows site on Denver's
+     feed (denver/shows.json, written nightly by the Denver workflow). It loads the site's own page, so it
+     never falls behind Portland's. Unlisted until it is announced: nothing links here and search engines are told
+     to stay out. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Rain Or Shows · Denver</title>
+<meta name="description" content="Every live music show in Denver, every night.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rainorshows.com/denver/">
+<meta property="og:title" content="Rain Or Shows · Denver live music, every night">
+<meta property="og:description" content="Every live music show in Denver, every night. GO SEE LIVE MUSIC!">
+<meta property="og:image" content="https://rainorshows.com/og/denver/og-denver.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3f6555">
+<style>html,body{margin:0;background:#3f6555}</style>
+</head>
+<body>
+<script>
+fetch('/index.html?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+  .then(function (r) { return r.text(); })
+  .then(function (t) {
+    t = t.replace(/<title>[^<]*<\/title>/, '<title>Rain Or Shows · Denver Live Music Tonight &amp; Every Night</title>')
+         .replace('<head>', '<head><meta name="robots" content="noindex, nofollow">');
+    document.open(); document.write(t); document.close();
+  })
+  .catch(function () { document.body.innerHTML = '<p style="color:#f3ead7;font-family:Georgia,serif;padding:24px">Can\u2019t load Rain Or Shows right now. <a style="color:#f3ead7" href="/denver/">Try again</a>.</p>'; });
+</script>
+</body>
+</html>
