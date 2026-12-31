@@ -2700,7 +2700,8 @@ def _festival_row(f, l):
             "address": l.get("address") or "", "date": l["date"], "time": l.get("time") or "",
             "venueUrl": l.get("url") or f.get("url") or "",
             "imageUrl": l.get("imageUrl") or f.get("imageUrl") or "",
-            "age": l.get("age") or f.get("age") or "", "festival": f["slug"], "_hand": True}
+            "age": l.get("age") or f.get("age") or "", "festival": f["slug"], "_hand": True,
+            **({"price": l["price"]} if l.get("price") else {})}
 
 
 def festival_apply(shows):
