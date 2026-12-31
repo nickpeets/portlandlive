@@ -2441,6 +2441,42 @@ def seattle_dec31_check():
     print("  ok   seattle dec 31                Triple Door's next month 24, Darrell's 21, Egan's 13")
 
 
+def vivid_retry_check():
+    """Dec 31 2026: the resale list timing out once took every resale link off a city; it gets three tries."""
+    import tempfile, datetime as _dt
+    import build_shows as bs
+    keep, tries = (bs._vivid_download, bs.VIVID_WAITS, dict(bs.VIVID_UNMATCHED), dict(os.environ)), []
+    def flaky(bad):
+        def f(u, p):
+            tries.append(1)
+            if len(tries) <= bad:
+                raise TimeoutError("timed out")
+            return "feed"
+        return f
+    try:
+        os.environ.update(IMPACT_FTP_USER="u", IMPACT_FTP_PASS="p")
+        bs.VIVID_WAITS, got = (0, 0), []
+        for bad in (0, 2, 9):
+            tries.clear()
+            bs._vivid_download = flaky(bad)
+            got.append((bs.vivid_fetch_feed(), len(tries)))
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "leads.json")
+            for left in ({"Room": 3}, {}):
+                bs.VIVID_UNMATCHED.clear(); bs.VIVID_UNMATCHED.update(left)
+                bs.save_leads(f, _dt.date(2026, 12, 31))
+            kept = json.load(open(f))["vivid"]
+    finally:
+        bs._vivid_download, bs.VIVID_WAITS = keep[:2]
+        bs.VIVID_UNMATCHED.clear(); bs.VIVID_UNMATCHED.update(keep[2])
+        os.environ.clear(); os.environ.update(keep[3])
+    if got != [("feed", 1), ("feed", 3), ("", 3)] or kept != {"Room": 3}:
+        print(f"  FAIL vivid retry                   {got} {kept}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   vivid retry                   three tries, then gives up quietly; last list of unknown rooms kept")
+
+
 def every_city_check():
     """Dec 31 2026: the city list comes from the files, so a new city joins the sorting check, the canary and the hunt."""
     import tempfile, datetime as _dt
@@ -2849,6 +2885,7 @@ if __name__ == "__main__":
     city_health_check()
     seattle_dec31_check()
     every_city_check()
+    vivid_retry_check()
     seattle_townhall_check()
     seattle_rooms_check()
     seattle_rooms2_check()

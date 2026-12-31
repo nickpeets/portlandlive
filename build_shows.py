@@ -11,7 +11,7 @@ Pipeline:
 The GitHub Action runs both in order, then commits shows.json.
 """
 import sys
-import json, os, datetime
+import json, os, datetime, time
 import re
 import html as _html
 
@@ -2344,6 +2344,33 @@ _VIVID_DATE = re.compile(r"-(\d{1,2})-(\d{1,2})-(\d{4})(?=--|/|$)")
 _VIVID_AREA = re.compile(r", (OR|WA) \d{5}")
 
 
+VIVID_WAITS = (30, 90)   # pauses before tries 2 and 3: it timed out on 4 Seattle builds, Dec 19-31, and each time every resale
+                         # link in that city was gone until the next build (Dec 31 2026)
+
+
+def _vivid_download(user, pw):
+    """One try at the catalog. Raises on any connection trouble."""
+    import ftplib, gzip, io
+    ftp = ftplib.FTP("products.impact.com", timeout=60)
+    ftp.login(user, pw)
+    # The file lives under a brand folder that the root listing does not
+    # show (root lists as empty; found 2026-09-15 by trying the name).
+    ftp.cwd("/Vivid-Seats")
+    names = ftp.nlst()
+    cand = [n for n in names if n.endswith("_IR.txt.gz")] or [n for n in names if "Ticket-Feed" in n]
+    if not cand:
+        print(f"  WARN: Vivid: no Ticket-Feed file in /Vivid-Seats; saw {names[:8]}")
+        ftp.quit()
+        return ""
+    buf = io.BytesIO()
+    ftp.retrbinary("RETR " + cand[0], buf.write)
+    ftp.quit()
+    raw = buf.getvalue()
+    if cand[0].endswith(".gz"):
+        raw = gzip.decompress(raw)
+    return raw.decode("utf-8", "replace")
+
+
 def vivid_fetch_feed():
     """The catalog as text, or '' -- never raises."""
     user = os.environ.get("IMPACT_FTP_USER", "").strip()
@@ -2351,29 +2378,16 @@ def vivid_fetch_feed():
     if not (user and pw):
         print("  note: Vivid: IMPACT_FTP_USER/PASS not set; resale pass skipped")
         return ""
-    import ftplib, gzip, io
-    try:
-        ftp = ftplib.FTP("products.impact.com", timeout=60)
-        ftp.login(user, pw)
-        # The file lives under a brand folder that the root listing does not
-        # show (root lists as empty; found 2026-09-15 by trying the name).
-        ftp.cwd("/Vivid-Seats")
-        names = ftp.nlst()
-        cand = [n for n in names if n.endswith("_IR.txt.gz")] or [n for n in names if "Ticket-Feed" in n]
-        if not cand:
-            print(f"  WARN: Vivid: no Ticket-Feed file in /Vivid-Seats; saw {names[:8]}")
-            ftp.quit()
-            return ""
-        buf = io.BytesIO()
-        ftp.retrbinary("RETR " + cand[0], buf.write)
-        ftp.quit()
-        raw = buf.getvalue()
-        if cand[0].endswith(".gz"):
-            raw = gzip.decompress(raw)
-        return raw.decode("utf-8", "replace")
-    except Exception as e:
-        print(f"  WARN: Vivid: FTP fetch failed: {type(e).__name__}: {e}")
-        return ""
+    for i, wait in enumerate((0,) + VIVID_WAITS):
+        time.sleep(wait)
+        try:
+            text = _vivid_download(user, pw)
+            if i:
+                print(f"  note: Vivid: try {i + 1} worked")
+            return text
+        except Exception as e:
+            print(f"  {'WARN' if i == len(VIVID_WAITS) else 'note'}: Vivid: FTP fetch failed (try {i + 1} of {len(VIVID_WAITS) + 1}): {type(e).__name__}: {e}")
+    return ""
 
 
 _VIVID_CITY_TAIL = re.compile(r"\s*(?:-|,|at)?\s*(?:seattle|portland|wa|or|washington|oregon)\s*$")
@@ -2397,9 +2411,15 @@ VIVID_UNMATCHED = {}   # in-area catalog venues the site doesn't know, with coun
 def save_leads(path, today, tm_unknown=None):
     """Rooms ticket sellers list in this city that the site doesn't carry (Dec 31 2026, Nick: "always looking for new
     venues that we may have missed"). These counts only ever reached the build log; venue_hunt.py reads this file."""
+    vivid = dict(VIVID_UNMATCHED)
+    if not vivid:   # the catalog didn't come tonight: keep the last list
+        try:
+            vivid = json.load(open(path, encoding="utf-8")).get("vivid") or {}
+        except Exception:
+            pass
     top = lambda c: dict(sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[:200])
     with open(path, "w", encoding="utf-8") as f:
-        json.dump({"checked": today.isoformat(), "vivid": top(VIVID_UNMATCHED), "ticketmaster": top(tm_unknown or {})},
+        json.dump({"checked": today.isoformat(), "vivid": top(vivid), "ticketmaster": top(tm_unknown or {})},
                   f, indent=1, ensure_ascii=False)
 
 
