@@ -1,0 +1,55 @@
+# Opening a new city
+
+Copied from what Seattle and Austin needed (Dec 31 2026). The site, app, nightly build, sorting check, feed alarm, venue
+hunt, resale links and On This Day page already work for any city; this is what a city adds. Everything stays private until
+the last part. Work on a branch named `<key>-private`: `main` is the live site, and the repo is public, so a branch is
+unlisted, not secret.
+
+## 1. Start it (minutes)
+
+    python3 new_city.py start denver "Denver" CO Colorado DEN America/Denver 39.7392,-104.9903 800,801,802
+
+Key, name, state, state name, three-letter app code, clock, downtown, and the first three digits of its ZIP codes (for
+resale links). Commit and push the branch. The first build runs by itself and brings in every Ticketmaster show within 25
+miles, with show pages, venue pages and paid links. `<key>/probe.json` lists the busiest rooms.
+
+## 2. The rooms (most of the work)
+
+1. List the city's rooms: probe.json, the local alt-weekly, the city's own subreddits. Don't copy a rival's guide; use it
+   only to learn that a room exists. Check each address on the room's own site.
+2. Put each in `VENUES` (neighborhood, address, home page) and the big ones in `PICK_ROOMS`.
+3. Put each room's calendar page in `CAPTURE` and push. The build saves a copy of each page.
+4. `python3 new_city.py readers <key>` writes the `SOURCES` line for each room on a common system (Squarespace, Google
+   Calendar, Tribe, SpotHopper, RHP, SeatEngine, Prekindle, Turntable, Bandzoogle). The rest need a reader of their own.
+   A site that refuses our reader is left alone.
+5. In the build log: fix names under "Vivid venues we don't carry" (`VIVID_ALIASES`) and doubled rooms (`TM_ALIASES`).
+   A room stuck at exactly 10 to 12 shows usually has a Load More button or a separate calendar page.
+6. `python3 sort_check.py --city <key>`: judge the odd titles. Comedy, bands and other events must be sorted right.
+7. Add a saved page and a test for every new reader (test_parsers.py). Set `MIN_SHOWS` to about half a normal night.
+
+## 3. Its look
+
+- Masthead: `python3 new_city.py lettering <key> font.ttf "#color"`. Tall, thin, a different style per city, never script
+  or western. Show Nick before it goes live.
+- Link picture: `python3 new_city.py cards <key>`, then put the best-known rooms in og/<key>/make_cards.py and run it again.
+- Raindrop scene for On This Day: copy og/austin/raindrop_scene.js, draw the city's own scene (no trademarked landmarks),
+  save it as og/<key>/raindrop-bg.jpg, and add the city's colors to `TICKET` and `looks` in history/day_page.py and to
+  `.hs-new[data-city=...]` in index.html. The layout stays the same for every city (Nick's standing rule).
+- Swap the dot color in `.city-dot-<code>` to match.
+
+## 4. Check it
+
+    python3 new_city.py check <key>
+
+says what is ready and what is missing. Then try it by hand on the website and in the app view (`/?app=1`): tap a show,
+reload, share link, Back, a venue page, a past show, the big ticket button, the resale link.
+
+## 5. Open it (only after Nick says yes)
+
+1. `python3 new_city.py open <key>` on the branch: search engines, footer, app links, sitemap line.
+2. Squash-merge the branch into main (the saved pages would bloat its history).
+3. Run supabase/schema-band-alerts-<key>.sql in Supabase.
+4. Run the city's listings job once, then repeat the hand check on the real site.
+5. On This Day: the first stories in history/<key>.json (rules: history/MEDIA.md), then a daily task like Seattle's.
+6. Socials: Nick creates the accounts; posts as in Seattle, each shown to him first.
+7. Later: closed rooms to find (`GHOSTS_<CODE>` in index.html).

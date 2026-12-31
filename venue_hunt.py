@@ -39,9 +39,12 @@ def load(path, default):
         return default
 
 
+_TOWNS = "|".join(re.escape(k.replace("_", " ")) for k in cities.feeds())   # a room's name often ends in its city
+
+
 def norm(v):
     v = re.sub(r"[^a-z0-9]+", " ", (v or "").lower().replace("&", " and ").replace("theatre", "theater"))
-    return re.sub(r"\s+", " ", re.sub(r"\b(?:the|seattle|portland|austin)\b", " ", v)).strip()
+    return re.sub(r"\s+", " ", re.sub(r"\b(?:the|" + _TOWNS + r")\b", " ", v)).strip()
 
 
 def settled(log, city, today):

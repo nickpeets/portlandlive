@@ -2596,6 +2596,35 @@ def vivid_keep_check():
     print("  ok   vivid keep                    old links stand in for three days; Seattle rooms aren't Portland leads")
 
 
+def new_city_check():
+    """Dec 31 2026: new_city.py sets up a private city from the files, once, and opens it; the ready readers are found."""
+    import contextlib, io, runpy, shutil, tempfile
+    here = os.path.dirname(os.path.abspath(__file__))
+    with tempfile.TemporaryDirectory() as d:
+        for f in ("new_city.py", "cities.py", "index.html", "404.html", "robots.txt", "austin/index.html", "history/day_page.py", ".github/workflows/austin.yml"):
+            os.makedirs(os.path.join(d, os.path.dirname(f)), exist_ok=True); shutil.copy(os.path.join(here, f), os.path.join(d, f))
+        os.makedirs(os.path.join(d, "supabase"))
+        n = runpy.run_path(os.path.join(d, "new_city.py"))
+        rd, put = n["rd"], ("boise", "Boise", "ID", "Idaho", "BOI", "America/Boise", "43.6150,-116.2023", "836,837")
+        with contextlib.redirect_stdout(io.StringIO()):
+            n["start"](*put); one = rd("index.html"); n["start"](*put)
+            twice = rd("index.html") == one
+            private = "noindex" in rd("boise/index.html") and "LISTED = False" in rd("city_boise.py") and "'boi'" not in one
+            n["open_city"]("boise"); n["open_city"]("boise")
+        s, page = rd("index.html"), rd("boise/index.html")
+        ok = (twice and private and one.count("base: '/boise'") == 1 and one.count('data-city="boi"') == 1 and "'boise'" in rd("404.html")
+              and "Austin" not in page and "noindex" not in page and 'rel="canonical" href="https://rainorshows.com/boise/"' in page
+              and "'boi']" in s and s.count('<a href="/boise/">') == 1 and rd("robots.txt").count("/boise/") == 1
+              and "austin" not in rd(".github/workflows/boise.yml") and "LISTED = True" in rd("city_boise.py"))
+        compile(rd("city_boise.py"), "city_boise.py", "exec")
+        g = n["suggest"]("Room", "https://room.com/shows/", '<iframe src="https://calendar.google.com/calendar/embed?src=abc%40group.calendar.google.com&ctz=x">') or ""
+        q = n["suggest"]("Room", "https://room.com/shows", "Static.SQUARESPACE_CONTEXT") or ""
+        ok = ok and "ical/abc%40group.calendar.google.com/public" in g and "shows?format=json" in q and n["suggest"]("R", "https://r.com", "plain") is None
+    if not ok:
+        print("  FAIL new city                      see new_city_check"); print("GATE FAILURE"); sys.exit(1)
+    print("  ok   new city                      one command sets it up private, another opens it; ready readers found")
+
+
 def every_city_check():
     """Dec 31 2026: the city list comes from the files, so a new city joins the sorting check, the canary and the hunt."""
     import tempfile, datetime as _dt
@@ -3026,6 +3055,7 @@ if __name__ == "__main__":
     seattle_dec31_check()
     seattle_whole_lists_check()
     every_city_check()
+    new_city_check()
     vivid_retry_check()
     vivid_keep_check()
     further_out_check()

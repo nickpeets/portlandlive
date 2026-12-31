@@ -24,7 +24,8 @@ FOREST, RUST, CREAM, INK = tp.FOREST, tp.RUST, tp.CREAM, tp.INK
 AMBER, DARK = (233, 160, 102), (32, 49, 40)
 NAVY, BLUE, SKY = (15, 47, 92), (26, 95, 180), (156, 192, 236)
 # ticket colors: around the ticket, its shadow, frame and venue, artist, year
-TICKET = {"PORTLAND": (RUST, (120, 50, 22), FOREST, RUST, RUST), "SEATTLE": (NAVY, (8, 28, 58), BLUE, NAVY, RUST)}
+TICKET = {"PORTLAND": (RUST, (120, 50, 22), FOREST, RUST, RUST), "SEATTLE": (NAVY, (8, 28, 58), BLUE, NAVY, RUST),
+          "AUSTIN": ((47, 33, 72), (28, 18, 46), (106, 68, 160), (47, 33, 72), RUST)}
 F = lambda n: tp._font(int(n * S)); B = lambda n: tp._sans(int(n * S))
 BAR = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), int(n * S))
 
@@ -133,12 +134,13 @@ def songs(e):   # only when the entry has this exact show's own setlist; never a
     if re.search(r"no setlist|here's what they played", e["body"], re.I) or any(l.endswith(":") for l in ls): return []
     return ls
 
-def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and the St. Johns Bridge in Portland's drop, the ferry in Seattle's,
+def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and the St. Johns Bridge in Portland's drop, the ferry in Seattle's, the bats in Austin's,
     # the venue and date on a ticket, the setlist handwritten on taped paper. Plain centered text looked "gobbledygooky" to him
     from PIL import ImageFilter
     PAPER, PEN = (248, 241, 224), (43, 36, 32)
     looks = {"PORTLAND": ("assets/raindrop-portland.png", (233, 160, 102), RUST, (47, 69, 57)),   # picture, accent, ticket, background
-                         "SEATTLE": ("og/seattle/raindrop-bg.jpg", SKY, BLUE, NAVY)}
+                         "SEATTLE": ("og/seattle/raindrop-bg.jpg", SKY, BLUE, NAVY),
+                         "AUSTIN": ("og/austin/raindrop-bg.jpg", (240, 163, 95), (106, 68, 160), (47, 33, 72))}   # the bats and the Congress Avenue bridge
     if i["city"] not in looks: raise SystemExit(f"{i['city'].title()} needs its own raindrop first: a 1080x1350 picture with a local scene in the drop, and its colors, in raindrop(). See history/MEDIA.md")
     art, AMB, TIX, BG = looks[i["city"]]
     im = Image.open(os.path.join(REPO, art)).convert("RGB"); d = ImageDraw.Draw(im)

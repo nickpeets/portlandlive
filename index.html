@@ -1454,7 +1454,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
       <button type="button" class="mast-city" id="mastCity" aria-haspopup="true" aria-expanded="false" hidden></button>
       <script>(function(){try{
         if(document.documentElement.classList.contains('ros-app')) return;
-        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17] };   // name, then width and height of the full and short lettering
+        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17], austin: ['Austin', 61, 26, 27, 21] };   // name, then width and height of the full and short lettering
         var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
         if(!c) return;
         var el = document.getElementById('mastCity');
@@ -13277,7 +13277,7 @@ async function renderGhostRoute(slug){
   page.innerHTML = ghostScene(g, 'h1')
     + '<div class="gv-sheet"><p class="gv-line">' + esc(g.line) + '</p>'
     + '<div class="gv-spot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500C8 16 5 13.200 5 9.500a7 7 0 0 1 14 0c0 3.700-3 6.500-7 12Z"/><circle cx="12" cy="9.500" r="2.400"/></svg><span>Where it stood<b>' + esc(spot) + '</b></span>'
-    +   (real ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(spot + (g.slug.indexOf('sea-') === 0 ? ', Seattle, WA' : ', Portland, OR')) + '" target="_blank" rel="noopener">See the spot</a>' : '') + '</div>'
+    +   (real ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(spot + ', ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].state) + '" target="_blank" rel="noopener">See the spot</a>' : '') + '</div>'
     + '<section class="gv-set"><h2>The story</h2><ol>' + g.facts.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ol>'
     +   '<div class="gv-src">From ' + g.src.map(function(s){ return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(', ') + '</div></section>'
     + '<section class="ghost-there gv-stub"><div class="ghost-there-state">Loading\u2026</div></section>' + ghostShelf(g.slug) + '</div>';
@@ -13587,6 +13587,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 /* On This Day reskin (Dec 30 2026): the ticket stub from the Facebook posts, a taped-up setlist, stubs for the other days. */
 .hs-new{max-width:960px;--tk:var(--rust)}
 .hs-new[data-city="seattle"]{--tk:#2f6480}
+.hs-new[data-city="austin"]{--tk:#6a44a0}
 .hs-ticket{position:relative;display:flex;color:var(--ink);background:radial-gradient(circle at calc(100% - 210px) 0,transparent 15px,var(--cream) 15.5px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 210px) 100%,transparent 15px,var(--cream) 15.5px) bottom/100% 50% no-repeat;border-radius:12px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18));margin:4px 0 28px}
 .hs-tk-main{flex:1;min-width:0;margin:12px 26px 12px 12px;border:2px solid var(--forest);border-radius:6px;text-align:center;display:flex;flex-direction:column}
 .hs-tk-bar{background:var(--forest);color:var(--cream);font:500 15px 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px}
@@ -15631,7 +15632,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-opt[aria-checked="true"]{background:#efe3c8}
 .city-dot{width:34px;height:34px;border-radius:50%;flex:0 0 auto;background:#3f6555 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center/12px 15px no-repeat}
 .city-dot-sea{background-color:#1a5fb4}
-.city-dot-aus{background-color:#b8501f}
+.city-dot-aus{background-color:#6a44a0}
 .city-txt{flex:1 1 auto;display:flex;flex-direction:column}
 .city-txt b{font-family:'Bitter',serif;font-weight:700;font-size:17px}
 .city-txt em{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}

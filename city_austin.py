@@ -36,6 +36,7 @@ PICK_ROOMS = {
     "3TEN ACL Live", "Germania Insurance Amphitheater", "United Heritage Hall",
 }
 CENTER = "30.2672,-97.7431"      # downtown Austin
+MIN_SHOWS = 1200                 # the feed canary's floor: about half a normal night's 2,429
 RADIUS = 25                      # Round Rock, Cedar Park, Buda; stops short of San Marcos and New Braunfels
 
 # name -> (neighborhood, address, home page)
@@ -309,7 +310,8 @@ def _rhp(text, today, venue, slug):
     for r in _sv()._wonder_rhp_rows(s, today):
         if _RHP_SKIP.search(r["title"]):
             continue
-        r.update({"venue": venue, "neighborhood": VENUES[venue][0], "address": VENUES[venue][1]})
+        hood, addr = (VENUES.get(venue) or ("", ""))[:2]   # another city's room: the build fills these from its own file
+        r.update({"venue": venue, "neighborhood": hood, "address": addr})
         out.append(r)
     return out
 
@@ -437,17 +439,17 @@ def _comedy(rows):
     return rows
 
 
-def _local(iso):
+def _local(iso, tz=""):
     import datetime as _dt
     from zoneinfo import ZoneInfo
     try:
-        return _dt.datetime.fromisoformat((iso or "").replace("Z", "+00:00")).astimezone(ZoneInfo(TZ))
+        return _dt.datetime.fromisoformat((iso or "").replace("Z", "+00:00")).astimezone(ZoneInfo(tz or TZ))
     except ValueError:
         return None
 
 
 # ---- Cap City Comedy Club (SeatEngine, like Helium): the page's JSON-LD Place lists every showtime, in UTC.
-def parse_capcity(text, today, room="Cap City Comedy Club", home="https://www.capcitycomedy.com/events"):
+def parse_capcity(text, today, room="Cap City Comedy Club", home="https://www.capcitycomedy.com/events", tz=""):
     import json as _json
     items = []
     for b in _soup(text).select('script[type="application/ld+json"]'):
@@ -456,7 +458,7 @@ def parse_capcity(text, today, room="Cap City Comedy Club", home="https://www.ca
         except Exception:
             continue
         for e in (data.get("Events") or []) if isinstance(data, dict) else []:
-            dt = _local(e.get("startDate"))
+            dt = _local(e.get("startDate"), tz)
             title = _re.sub(r"(?i)^special event:\s*", "", e.get("name") or "").strip()
             if dt and not _MIC.search(title):
                 items.append((room, dt.date(), dt.strftime("%-I:%M %p"), title,
@@ -806,7 +808,7 @@ def _iso(x):
         return None
 
 
-def _spothopper(venue):
+def _spothopper(venue, home=""):
     def parse(text, today):
         import json as _json
         try:
@@ -822,7 +824,7 @@ def _spothopper(venue):
             img = next((pics[i] for i in (e.get("links") or {}).get("images") or [] if pics.get(i)), "")
             h, _, m = (e.get("start_time") or "").partition(":")
             tm = f"{int(h) % 12 or 12}:{m[:2]} {'PM' if int(h) >= 12 else 'AM'}" if h.isdigit() and m else ""
-            items.append((venue, _iso(e.get("event_date")), tm, name, VENUES[venue][2],
+            items.append((venue, _iso(e.get("event_date")), tm, name, home or VENUES[venue][2],
                           "https:" + img if img.startswith("//") else img, "", "", ""))
         return _laugh_rows(items, today)
     return parse
