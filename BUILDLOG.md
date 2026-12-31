@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Aurora Vineyards moves to Further Out
+
+**2026-12-31** (Nick, with a link to its New Year's Eve show: "This should be in the further out portion"). Added to OUT_OF_TOWN_VENUES, and its shows in today's shows.json carry the flag already so it doesn't wait for the next refresh. Addresses and ids unchanged. Newberg and Ridgefield, about as far, still sit in the main list by his Sep 21 rule.
+
 ### On This Day gets photos, video, tapes and real set lists
 
 **2026-12-31** (Nick: "if you can get posters or photos from, or streams or set lists from those things, from the on this day posts, to add a little flair, that would be great."). 32 of the 46 stories so far have something real: a photo from the night or the same tour taped to the page, a player for the video or tape, a photo of the set list, or a link to the flyer or gallery. New optional fields on an entry: `photos`, `media`, `links` (histPhoto, histMedia in index.html). Players load only on a tap. The rules for what may be shown and what may only be linked are in history/MEDIA.md, for the daily history tasks. `image` is no longer read.
