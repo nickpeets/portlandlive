@@ -27,75 +27,80 @@ jobs:
   canary:
     runs-on: ubuntu-latest
     steps:
-      - name: Check the live feed
+      # Only to learn which cities there are (cities.py, standard library): a new city is watched from its first day.
+      - uses: actions/checkout@v5
+      - name: Check the live feeds, every city
         env:
           SIMULATE: ${{ github.event.inputs.simulate }}
         run: |
           python3 - <<'PY'
           import datetime, json, os, sys, urllib.request
+          sys.path.insert(0, ".")
+          import cities
 
-          FEED_URL = "https://rainorshows.com/shows.json"
+          SITE = "https://rainorshows.com/"
           MAX_AGE_HOURS = 48
-          MIN_SHOWS = 600
 
           simulate = (os.environ.get("SIMULATE") or "").strip().lower()
           problems = []
 
-          if simulate == "fetchfail":
-              problems.append("SIMULATED: feed could not be fetched")
-              data = None
-          else:
-              try:
-                  req = urllib.request.Request(
-                      FEED_URL, headers={"User-Agent": "portlandlive-canary/1.0"})
-                  with urllib.request.urlopen(req, timeout=30) as r:
-                      data = json.loads(r.read().decode("utf-8"))
-              except Exception as e:
-                  problems.append(f"feed could not be fetched from {FEED_URL}: {type(e).__name__}: {e}")
+          for city, path in cities.feeds(".").items():
+              url, floor = SITE + path, cities.min_shows(city, ".")
+              if simulate == "fetchfail":
+                  problems.append(f"{city}: SIMULATED: feed could not be fetched")
                   data = None
-
-          if data is not None:
-              shows = data.get("shows") or []
-              total = len(shows)
-              stamp = data.get("generated") or ""
-
-              if simulate == "low":
-                  total = 0
-                  print("SIMULATED: pretending the feed is empty")
-              if simulate == "stale":
-                  stamp = (datetime.datetime.now(datetime.timezone.utc)
-                           - datetime.timedelta(days=9)).isoformat()
-                  print("SIMULATED: pretending the feed is 9 days old")
-
-              print(f"live feed: {total} shows, generated {stamp!r}")
-
-              if total < MIN_SHOWS:
-                  problems.append(f"live feed has {total} shows, below the floor of {MIN_SHOWS}")
-
-              if not stamp:
-                  problems.append("live feed has no 'generated' timestamp")
               else:
                   try:
-                      gen = datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-                      if gen.tzinfo is None:
-                          gen = gen.replace(tzinfo=datetime.timezone.utc)
-                      age_h = (datetime.datetime.now(datetime.timezone.utc) - gen).total_seconds() / 3600.0
-                      print(f"feed age: {age_h:.1f} hours (limit {MAX_AGE_HOURS})")
-                      if age_h > MAX_AGE_HOURS:
-                          problems.append(
-                              f"live feed is {age_h/24:.1f} days old (generated {stamp}); "
-                              f"the daily refresh has not published in over {MAX_AGE_HOURS}h")
+                      req = urllib.request.Request(
+                          url, headers={"User-Agent": "portlandlive-canary/1.0"})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          data = json.loads(r.read().decode("utf-8"))
                   except Exception as e:
-                      problems.append(f"could not parse 'generated' ({stamp!r}): {e}")
+                      problems.append(f"{city}: feed could not be fetched from {url}: {type(e).__name__}: {e}")
+                      data = None
+
+              if data is not None:
+                  shows = data.get("shows") or []
+                  total = len(shows)
+                  stamp = data.get("generated") or ""
+
+                  if simulate == "low":
+                      total = 0
+                      print("SIMULATED: pretending the feed is empty")
+                  if simulate == "stale":
+                      stamp = (datetime.datetime.now(datetime.timezone.utc)
+                               - datetime.timedelta(days=9)).isoformat()
+                      print("SIMULATED: pretending the feed is 9 days old")
+
+                  print(f"{city}: live feed: {total} shows, generated {stamp!r}")
+
+                  if total < floor:
+                      problems.append(f"{city}: live feed has {total} shows, below the floor of {floor}")
+
+                  if not stamp:
+                      problems.append(f"{city}: live feed has no 'generated' timestamp")
+                  else:
+                      try:
+                          gen = datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                          if gen.tzinfo is None:
+                              gen = gen.replace(tzinfo=datetime.timezone.utc)
+                          age_h = (datetime.datetime.now(datetime.timezone.utc) - gen).total_seconds() / 3600.0
+                          print(f"{city}: feed age: {age_h:.1f} hours (limit {MAX_AGE_HOURS})")
+                          if age_h > MAX_AGE_HOURS:
+                              problems.append(
+                                  f"{city}: live feed is {age_h/24:.1f} days old (generated {stamp}); "
+                                  f"the daily refresh has not published in over {MAX_AGE_HOURS}h")
+                      except Exception as e:
+                          problems.append(f"{city}: could not parse 'generated' ({stamp!r}): {e}")
 
           if problems:
               print("::error::FEED CANARY FAILED - the live listings feed is unhealthy")
               for p in problems:
                   print(f"  PROBLEM: {p}")
               print("")
-              print("The daily 'Refresh listings' workflow is not publishing. Check its most")
+              print("That city's daily listings workflow is not publishing. Check its most")
               print("recent runs, and whether a commit actually landed on main.")
               sys.exit(1)
 
-          print("CANARY OK: live feed is fresh and populated.")
+          print("CANARY OK: every live feed is fresh and populated.")
           PY
