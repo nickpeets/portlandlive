@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### On This Day gets photos, video, tapes and real set lists
+
+**2026-12-31** (Nick: "if you can get posters or photos from, or streams or set lists from those things, from the on this day posts, to add a little flair, that would be great."). 32 of the 46 stories so far have something real: a photo from the night or the same tour taped to the page, a player for the video or tape, a photo of the set list, or a link to the flyer or gallery. New optional fields on an entry: `photos`, `media`, `links` (histPhoto, histMedia in index.html). Players load only on a tap. The rules for what may be shown and what may only be linked are in history/MEDIA.md, for the daily history tasks. `image` is no longer read.
+
 ### Posts only promote what is live, and On This Day is never empty
 
 **2026-12-31** (Nick opened On This Day at 12:56 AM and got "Today's piece isn't up yet": "if we are posting something, the thing we're posting about has to be up and going. That needs to be something you check, not me."). The Dec 30 Facebook history post links to the bare /history/ page, which went blank at midnight. The page now shows the newest story until today's is in, and a story dated ahead stays hidden until its day, so the daily tasks can write tomorrow's a day early (day_page.py leaves the /history/ picture alone for a future date). New `postcheck.py` reads the live site before a post goes out: the story, show or page loads, is the right one, isn't past, and its picture loads. It refuses links to the bare /history/ page.
