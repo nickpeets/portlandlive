@@ -15,10 +15,13 @@ Seattle: build for 2026-12-31
   Darrell's Tavern (typed list): 21 shows
   Egan's Ballard Jam House (typed schedule): 23 shows
   Skylark Cafe (calendar): 6 shows
+  Emerald City Comedy Club (SeatEngine): 123 shows
+  Laughs Comedy Club (Eventbrite list): 92 shows
+  Unexpected Productions (Tribe REST): 177 shows
   note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
   Ticketmaster: 2 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
-  Ticketmaster: 600 events -> 75 matched to venue rows, 500 added
+  Ticketmaster: 600 events -> 82 matched to venue rows, 496 added
   Not shows: 6 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
@@ -30,34 +33,38 @@ Seattle: build for 2026-12-31
   Ticketmaster: 61 resale-only links replaced with the venue's own page
   Title renames: 1 row(s) renamed from TITLE_RENAMES
   Same-act twins: 1 row(s) merged into the listing already there (one act, one room, one night)
-  Multi-show nights: 14 row(s) carry more than one show time (early + late)
+  Multi-show nights: 67 row(s) carry more than one show time (early + late)
   dawn time: '3l3d3p' @ Barboza 2027-02-13 6:30 AM -> 6:30 PM
   Left out: 32 show(s) at excluded rooms
   Address kept: 2027-02-16-neumos-gutta-child-tour-w-tiger-lewis -> 2027-02-16-neumos-gutta-child-tour
   Address kept: 2027-03-15-neumos-bo-staloch-w-ryman -> 2027-03-15-neumos-bo-staloch-the-too-big-too-big-tour
   Address kept: 2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quintet -> 2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quartet
+  Address kept: 2027-03-20-emerald-city-comedy-club-nicole-byer -> 2027-03-20-emerald-city-comedy-club-nicole-byer-ages-21
   Address kept: 2027-03-28-neumos-charlotte-adig-ry-bolis-pupul -> 2027-03-28-neumos-charlotte-adigery-w-bolis-pupul
   Address kept: 2027-03-31-neumos-butcher-brown -> 2027-03-31-neumos-butcher-brown-21-and-over
   Address kept: 2027-04-08-neumos-gus-dapperton-w-booyah-kids -> 2027-04-08-neumos-gus-dapperton
   Address kept: 2027-04-13-neumos-destroy-boys-w-illuminati-hotties-the-rat-utopia-experiment -> 2027-04-13-neumos-destroy-boys
   Address kept: 2027-01-09-el-corazon-for-the-love-invitational-w-con-crete-dyspherix-forced-to-watch-hillside-77-hell-awaits-the-slayer-tribute-lilith-re-buried-karaoke -> 2027-01-09-el-corazon-for-the-love-invitational-w-con-crete-dyspherix-forced-to-watch-hillside-77-hell-awaits-the-slayer-tribute-lilith-karaoke
-  Addresses kept: 8 show(s) whose title changed since the last feed
-  Vivid: 1019 catalog nights at our rooms -> 521 resale links
+  Addresses kept: 9 show(s) whose title changed since the last feed
+  Vivid: 1019 catalog nights at our rooms -> 569 resale links
   Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 90; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 48; ShoWare Center 28; Q Nightclub - Seattle 25; Angel of the Winds Arena 24; Mount Baker Theatre 21; Tacoma Dome 19; Alaska Airlines Arena 18; Edmonds Center for the Arts 17; Arctic Club Hotel 16; Seattle University Redhawk Center 15; Tacoma Little Theatre 14; Federal Way Performing Arts Center 13; Bagley Wright Theatre 12; Baba Yaga 11; National Nordic Museum 10; Muckleshoot Events Center 8; Nate Jacksons Super Funny Comedy Club 8; Woodland Park Zoo 8; Suquamish Clearwater Casino 7; Starfire Sports Complex 7; McMenamins Elks Temple 6; Seattle Public Library 6; Emerald Queen Casino 6; Airport Tavern 6; Bainbridge Performing Arts 6; APEX Art and Culture Center 5
-  Affiliate links: 218 Ticketmaster, 521 Vivid resale, of 1254 shows
+  Affiliate links: 218 Ticketmaster, 569 Vivid resale, of 1589 shows
   Affiliate audit: 218 tracked link(s); 0 need a look
   band edits: 5
-  Act keys: 1163 rows with acts, 0 first seen today (0 upcoming)
+  Act keys: 1374 rows with acts, 211 first seen today (211 upcoming)
   Picks: 22 candidates, 16 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,961); Brandi Carlile: Burn The Set (52,961); Brandi Carlile: Burn The Set (52,961); Brandi Carlile: Burn The Set (52,961); High On Fire (18,645)
-Archive: +0 new past show(s), 160 total in archive.json
+Archive: +3 new past show(s), 163 total in archive.json
   SEO page skipped (name too long): show/2026-12-18-el-corazon-rain-city-doom-fest-2026-w-yob-king-woman-earthless-c...
-  Pages: 1399 show pages, 67 venue pages; hubs tonight 15, week 62, weekend 32 (/seattle)
-  Sitemap: 1326 urls
-Wrote 1254 Seattle shows across 55 venues ({'venue feed': 787, 'ticketmaster': 467}); 67 rooms in venues.json
+  Pages: 1734 show pages, 68 venue pages; hubs tonight 18, week 76, weekend 41 (/seattle)
+  Sitemap: 1662 urls
+Wrote 1589 Seattle shows across 57 venues ({'venue feed': 1126, 'ticketmaster': 463}); 68 rooms in venues.json
+     177  Unexpected Productions
      114  Chop Suey
+      89  Emerald City Comedy Club
       84  The Triple Door
       79  Dimitriou's Jazz Alley
       78  The Neptune Theatre
+      73  Laughs Comedy Club
       71  Neumos
       59  Hidden Hall
       59  The Crocodile
@@ -89,8 +96,5 @@ Wrote 1254 Seattle shows across 55 venues ({'venue feed': 787, 'ticketmaster': 4
        6  Skylark Cafe
        6  The Rabbit Box
        6  Admiral Theatre
-       4  Emerald City Comedy Club
        4  Remlinger Farms
        3  Rialto Theater
-       3  T-Mobile Park
-       2  The Shop
