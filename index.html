@@ -196,6 +196,10 @@ body{
   .masthead-word{font-size:18px}
 }
 
+/* City name after the wordmark, computers and tablets only. */
+.mast-city{display:flex;align-items:center;flex:0 0 auto;margin-left:4px}
+.mast-city[hidden]{display:none}
+@media(max-width:700px){.mast-city{display:none}}
 
 /* ---------- CONTROL BAR (the "water") ---------- */
 .controls{
@@ -1438,6 +1442,18 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
       <div class="masthead-brand">
         <span class="masthead-logo"><img src="/logo_raindrop.svg" alt="Rain Or Shows"></span>
         <span class="masthead-word">Rain Or Shows</span>
+        <!-- City name (Dec 30 2026, Nick): lettering that fits each city, on computers only. The app has its PDX / SEA
+             drop-down and phones have no room. A new city is mast/<path>.svg and a line in MAST. -->
+        <span class="mast-city" id="mastCity" hidden></span>
+        <script>(function(){try{
+          if(document.documentElement.classList.contains('ros-app')) return;
+          var MAST = { portland: ['Portland', 86, 26], seattle: ['Seattle', 88, 22] };   // name, width and height of its lettering
+          var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
+          if(!c) return;
+          var el = document.getElementById('mastCity');
+          el.innerHTML = '<img src="/mast/' + k + '.svg" width="' + c[1] + '" height="' + c[2] + '" alt="' + c[0] + '">';
+          el.hidden = false;
+        }catch(_){}})();</script>
       </div>
       <!-- Sep 19 2026: once the page scrolls past the real search box, a
            compact one appears here (desktop) or a magnifier (phones) that
