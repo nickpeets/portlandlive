@@ -3477,6 +3477,13 @@ def main():
             stamp_acts_first_seen(out["shows"], OUT)
         except Exception as e:
             print(f"  Act keys skipped ({type(e).__name__}: {e})")
+        try:   # shows whose calendar gave no picture: their own page, the room's page... (posters.py)
+            import posters
+            from zoneinfo import ZoneInfo as _ZP
+            posters.fill(out["shows"], os.path.join(HERE, "og", "posters.json"),
+                         datetime.datetime.now(_ZP("America/Los_Angeles")).date())
+        except Exception as e:
+            print(f"  WARN: posters skipped ({type(e).__name__}: {e})")
         out["festivals"] = festival_summaries(out["shows"])
         try:
             from zoneinfo import ZoneInfo as _ZI
