@@ -5,7 +5,8 @@ one, and tries in order:
   1. the room's one standing show (SERIES): the club's own picture of it
   2. the show's own page: its JSON-LD or og:image (Creek and the Cave, The Green Room, Vulcan, Laughs, Eventbrite...)
   3. the room's page (ROOM_PAGES): a poster beside the show's name, or the band's own site when the room links it
-  4. the same act's own picture from another listing in this city (never a dated poster from another night)
+  4. band_photos.json: regulars at rooms that post none, looked at by hand
+  5. the same act's own picture from another listing in this city (never a dated poster from another night)
 A picture is only used when it belongs to that show or act: logos, site-wide pictures and one picture shared by many
 different pages are thrown out. No picture is better than a wrong one: the site draws the name instead.
 Pages are remembered in the cache file, so a build only opens new ones. Any failure leaves the row blank.
@@ -14,6 +15,7 @@ import collections
 import datetime
 import html as _html
 import json
+import os
 import re
 import time
 import urllib.parse as up
@@ -41,6 +43,7 @@ SOCIAL = re.compile(r"(?i)(^|\.)(facebook|fb|instagram|twitter|x|tiktok|youtube|
                     r"wordpress|statcounter|ticketmaster|goo|bit)\.(com|be|me|net|ee|gl|ly|gle)$")
 _STOP = set("a an and at by feat featuring for from in live of on presents show the to tonight w with 2026 2027 2028".split())
 CLOSED = {"comedymothership.com"}   # turns automatic readers away: its pictures come with the hand-read list (mothership_read.js)
+_SIZE = frozenset("band duo trio quartet friends".split())   # one act in several sizes
 _VAGUE = frozenset("music band bands dj djs night party tba tbd private event special guest guests".split())   # not a show's name
 
 RULES = 2                           # raise it when the rules above change: every page is read afresh
@@ -122,7 +125,12 @@ def room_pictures(text, url):
         x.extract()
     for i in s.select("img[alt]"):
         u = up.urljoin(url, i.get("src") or "")
-        if words(i["alt"]) and usable(u):
+        file = words(re.sub(r"[-_.]", " ", up.unquote(u.rsplit("/", 1)[-1])))
+        if len(words(i["alt"]) & file) >= 2 and re.search(r"(?i)logo", u):   # "uss-improvise-logo-4.jpg" is that show's art, not the room's
+            u2 = re.sub(r"(?i)logo", "", u)
+        else:
+            u2 = u
+        if words(i["alt"]) and usable(u2):
             out.append((words(i["alt"]), "poster", u))
     for a in s.select("a[href]"):
         u = up.urljoin(url, a["href"])
@@ -147,6 +155,17 @@ def room_pictures(text, url):
             elif words(name):
                 out.append((words(name), "site", u))
     return out
+
+
+def band_photos(city):
+    """{act's words: picture} from band_photos.json: regulars at rooms that post no pictures, each photo taken from the
+    band's own site and looked at by hand. Add one only when the site names the band's city, its rooms or its members."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "band_photos.json")) as f:
+            return {words(n) - _SIZE: u for n, u in json.load(f).get(city, {}).items()}
+    except (OSError, ValueError) as e:
+        print(f"  note: posters: band_photos.json not read ({e})")
+        return {}
 
 
 def lead(show):
@@ -285,11 +304,12 @@ def own_page(show, titles):
             yield u
 
 
-def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive):
+def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, city=""):
     """Give pictures to the shows that have none. Returns {how: count}."""
     blank = [s for s in shows if not (s.get("imageUrl") or "").startswith("http") or STOCK.search(s["imageUrl"])]
     before, done = sum(1 for s in shows if not s.get("imageUrl")), collections.Counter()
     was = {}
+    city = city or os.path.basename(os.path.dirname(os.path.abspath(cache_path)))   # austin/, seattle/, og/ (Portland)
 
     def give(s, u, how):
         was.setdefault(id(s), (s.get("imageUrl") or "", how))
@@ -347,7 +367,17 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive):
         else:
             left.append(s)
 
-    # 4. the same act's own picture elsewhere in this city, and the same show on another night in the same room
+    # 4. a regular's photo from its own site, by hand
+    byhand, rest = band_photos({"og": "portland"}.get(city, city)), []
+    for s in left:
+        img = byhand.get(lead(s) - _SIZE) or byhand.get(words((s.get("ak") or [""])[0]) - _SIZE)
+        if img:
+            give(s, img, "a band photo picked by hand")
+        else:
+            rest.append(s)
+    left = rest
+
+    # 5. the same act's own picture elsewhere in this city, and the same show on another night in the same room
     acts, nights, shown = {}, {}, collections.defaultdict(set)
     for s in shows:
         shown[s.get("imageUrl") or ""].add(words(s.get("title")))
