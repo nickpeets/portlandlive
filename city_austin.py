@@ -43,6 +43,7 @@ TONIGHT_ROOMS = [
     ["C-Boy's Heart & Soul", "Saxon Pub", "Hotel Vegas", "Sagebrush", "Elephant Room", "Broken Spoke", "Cactus Cafe", "Hole in the Wall"],
 ]
 TONIGHT_COLORS = ((106, 68, 160), (47, 33, 72))   # Austin's purple
+TONIGHT_ACCENT = (240, 163, 95)
 CENTER = "30.2672,-97.7431"      # downtown Austin
 MIN_SHOWS = 1200                 # the feed canary's floor: about half a normal night's 2,429
 RADIUS = 25                      # Round Rock, Cedar Park, Buda; stops short of San Marcos and New Braunfels
@@ -56,6 +57,7 @@ VENUES = {
     "Paramount Theatre": ("Downtown", "713 Congress Ave, Austin, TX 78701", "https://www.austintheatre.org/"),
     "Stubb's": ("Red River", "801 Red River St, Austin, TX 78701", "https://www.stubbsaustin.com/"),
     "Mohawk": ("Red River", "912 Red River St, Austin, TX 78701", "https://mohawkaustin.com/"),
+    "Radio Rosewood": ("East Austin", "1115 E 11th St, Austin, TX 78702", "https://radiocoffeeandbeer.com/"),
     "The 13th Floor": ("Red River", "711 Red River St, Austin, TX 78701", "https://www.the13thflooraustin.com/"),
     "Chess Club": ("Red River", "617 Red River St, Austin, TX 78701", "https://www.chessclubaustin.com/"),
     "Antone's Nightclub": ("Downtown", "305 E 5th St, Austin, TX 78701", "https://antonesnightclub.com/"),
@@ -122,6 +124,7 @@ VENUES = {
 
 # Ticketmaster's spellings (and Showlist's / the promoter's) -> the names above.
 TM_ALIASES = {
+    "Majestic Theatre San Antonio": "Majestic Theatre", "Aztec Theater": "Aztec Theatre", "The Aztec Theatre": "Aztec Theatre",
     "Austin City Limits Live at The Moody Theater": "ACL Live at the Moody Theater",
     "ACL Live at The Moody Theater": "ACL Live at the Moody Theater",
     "Moody Center ATX": "Moody Center",
@@ -175,8 +178,10 @@ FAR_AREAS = [
     ("New Braunfels", "29.7030,-98.1245", 10),
     ("San Marcos", "29.8833,-97.9414", 6),
 ]
-FAR_ROOMS = {"Majestic Theatre", "Charline McCombs Empire Theatre", "Aztec Theatre", "The Aztec Theatre", "Tobin Center for the Performing Arts", "Paper Tiger",
-             "Frost Bank Center", "Alamodome", "Vibes Underground", "Vibes Event Center", "Gruene Hall", "Whitewater Amphitheater", "The Marc"}
+FAR_ROOMS = {"Majestic Theatre", "Charline McCombs Empire Theatre", "Aztec Theatre", "Tobin Center for the Performing Arts", "Paper Tiger",
+             "Frost Bank Center", "Alamodome", "Vibes Underground", "Vibes Event Center", "Gruene Hall", "Whitewater Amphitheater", "The Marc",
+             "Sam's Burger Joint", "Boeing Center at Tech Port", "Stable Hall", "Little Carver Theatre", "Jo Long Theatre", "H-E-B Performance Hall",
+             "Freeman Coliseum", "Thirsty Horse Saloon", "The Rock Box", "The Espee", "Brauntex Performing Arts Theatre", "UFCU Stadium"}
 FAR_NEAR = {"Copper Shot Distillery", "Hudson's on Mercer"}   # Bastrop, Dripping Springs
 
 

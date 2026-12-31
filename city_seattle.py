@@ -55,6 +55,7 @@ TONIGHT_ROOMS = [
     ["Barboza", "The Funhouse", "Chop Suey", "High Dive", "Sunset Tavern", "Central Saloon", "The Royal Room", "Substation"],
 ]
 TONIGHT_COLORS = ((26, 95, 180), (15, 47, 92))   # Seattle's blue
+TONIGHT_ACCENT = (156, 192, 236)
 CENTER = "47.6062,-122.3321"     # downtown Seattle
 # 25 miles reaches Bellevue/Redmond/Kirkland/Woodinville, Renton and Lynnwood,
 # and stops short of Tacoma (32 mi) and Everett (25-27 mi: the edge). The
@@ -135,6 +136,7 @@ VENUES = {
 # Ticketmaster's spellings -> the canonical names above. Anything not listed
 # keeps Ticketmaster's name (cleaned by clean_tm_venue below).
 TM_ALIASES = {
+    "Angel Of The Winds Arena": "Angel of the Winds Arena", "McMenamins Elks Temple": "Spanish Ballroom",
     "Bottlerocket Social Hall Seattle": "Bottlerocket Social Hall",
     "Showbox at the Market": "The Showbox",
     "The Showbox at the Market": "The Showbox",
@@ -202,7 +204,8 @@ FAR_AREAS = [
 ]
 FAR_MAIN = {"Tacoma Dome", "Angel of the Winds Arena"}
 FAR_ROOMS = {"Gorge Amphitheatre", "Mount Baker Theatre", "Wild Buffalo", "Historic Everett Theatre", "Washington Center for the Performing Arts", "Capitol Theater",
-             "Pantages Theater", "Rialto Theater", "Temple Theatre", "Dune Peninsula", "Spanish Ballroom"}
+             "Pantages Theater", "Rialto Theater", "Temple Theatre", "Dune Peninsula", "Spanish Ballroom",
+             "APEX Everett", "Emerald Queen Casino", "Airport Tavern"}
 FAR_NEAR = {"Admiral Theatre", "Vashon Center for the Arts", "New Life Church", "Federal Way PAEC"}
 
 

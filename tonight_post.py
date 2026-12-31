@@ -456,7 +456,8 @@ def _as_city(place):
     """Portland's rooms, tags and colors are the module's own; another city's stand in for the length of its build."""
     g = globals()
     new = dict(TIERS=place["rooms"], VENUE_IG=place.get("ig") or {}, VENUE_FB=list(place.get("fb") or []),
-               RUST=tuple(place["color"]), FOREST=tuple(place["back"]), FOOT_SITE=("rainorshows.com" + place["base"]).upper())
+               RUST=tuple(place["color"]), FOREST=tuple(place["back"]), FOOT_SITE=("rainorshows.com" + place["base"]).upper(),
+               SCENE=place.get("scene"))
     old = {k: g[k] for k in new}
     g.update(new)
     try:
@@ -472,6 +473,8 @@ def build_city(city, shows, make_slug, here, **k):
     color, back = getattr(city, "TONIGHT_COLORS", ((181, 86, 43), (47, 69, 57)))
     place = dict(rooms=city.TONIGHT_ROOMS, ig=getattr(city, "VENUE_IG", {}), fb=getattr(city, "VENUE_FB", []),
                  color=color, back=back, base=base)
+    if os.path.exists(os.path.join(REPO, "og", city.KEY, "tonight-bg.jpg")):   # its background and raindrop are drawn
+        place["scene"] = (city.KEY, city.LABEL, getattr(city, "TONIGHT_ACCENT", (233, 160, 102)))
     with _as_city(place):
         return build(shows, make_slug, here, cards={make_slug(s) for s in shows if s.get("imageUrl")},
                      folder=os.path.join(city.KEY, "tonight"), base=base, **k)
@@ -697,6 +700,8 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
 # ---------------------------------------------------------------------------
 FOREST, RUST, CREAM, INK = (47, 69, 57), (181, 86, 43), (239, 226, 196), (74, 53, 38)
 FOOT_SITE = "RAINORSHOWS.COM"
+REPO = os.path.dirname(os.path.abspath(__file__))
+SCENE = None   # another city: (key, label, accent), and its pictures use city_card()
 
 
 def _font(size):
@@ -756,7 +761,103 @@ def _raindrop(size):
     return im.resize((size, size), Image.LANCZOS)
 
 
+def city_card(show, act, path, fetch=None):
+    """1080x1350 for Seattle, Austin and later cities (Nick, Dec 31 2026: "revisit the design on that"): the On This Day
+    family instead of Portland's poster. The city's rainy background, the band's photo as a taped print, the city's
+    raindrop, a calm "Tonight in <city>", the name, and the room, day and time on a ticket."""
+    from io import BytesIO
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+    key, label, accent = SCENE
+    W, S = 1080, 2
+    im = Image.open(os.path.join(REPO, "og", key, "tonight-bg.jpg")).convert("RGB")
+    d = ImageDraw.Draw(im)
+    drop = Image.open(os.path.join(REPO, "og", key, "drop.png")).convert("RGBA")
+    bar = lambda n: ImageFont.truetype(os.path.join(REPO, "assets", "BarlowCondensed-SemiBold.ttf"), int(n))
+    photo = None
+    if fetch and show.get("imageUrl"):
+        try:
+            photo = ImageOps.exif_transpose(Image.open(BytesIO(fetch(show["imageUrl"])))).convert("RGB")
+        except Exception:
+            photo = None
+    head, _, opens = act.partition(" w/ ")
+    n = 92
+    while n > 56 and len(_wrap(d, head, _font(n), 940, 9)) > (1 if n > 72 else 2):
+        n -= 4
+    names = _wrap(d, head, _font(n), 940, 2)
+    opens = _wrap(d, "with " + opens, bar(40), 900, 1) if opens else []
+    text_h = 62 + len(names) * int(n * 1.12) + (58 if opens else 0) + 28 + 74
+    top, bottom = 172, 1196   # between the logo and the footer
+    room = bottom - top - text_h - 44
+    y = top
+    if photo:
+        pw, ph = 880, int(photo.height * 880 / photo.width)
+        if ph > room - 32:
+            ph = room - 32
+            pw = int(photo.width * ph / photo.height)
+        elif ph < 560:   # a wide picture: trim the sides a little, never more than a sixth
+            ph = min(room - 32, 560, int(ph * 1.2))
+        photo = ImageOps.fit(photo, (pw * S, ph * S), Image.LANCZOS, centering=(0.5, 0.35))
+        y += max(0, (room - ph - 32) // 2)
+        paper = Image.new("RGBA", ((pw + 32) * S, (ph + 32) * S), (248, 241, 224, 255))
+        paper.paste(photo, (16 * S, 16 * S))
+        sheet = Image.new("RGBA", ((pw + 112) * S, (ph + 112) * S), (0, 0, 0, 0))
+        sheet.paste(paper, (40 * S, 40 * S))
+        sheet = sheet.rotate(-1.2, Image.BICUBIC)
+        shade = Image.new("RGBA", sheet.size, (0, 0, 0, 0))
+        shade.putalpha(sheet.split()[3].point(lambda v: int(v * .4)))
+        shade = shade.filter(ImageFilter.GaussianBlur(10 * S))
+        for layer, dy in ((shade, 10), (sheet, 0)):
+            layer = layer.resize((pw + 112, ph + 112), Image.LANCZOS)
+            im.paste(layer, ((W - layer.width) // 2, y - 40 + dy), layer)
+        tape = Image.new("RGBA", (150 * S, 38 * S), accent + (215,)).rotate(3, Image.BICUBIC, expand=True)
+        tape = tape.resize((tape.width // S, tape.height // S), Image.LANCZOS)
+        im.paste(tape, ((W - tape.width) // 2, y - 22), tape)
+        g = drop.resize((132, int(drop.height * 132 / drop.width)), Image.LANCZOS)   # the city's drop on the print's corner
+        im.paste(g, ((W + pw) // 2 - 92, y + ph + 32 - g.height + 38), g)
+        y += ph + 32 + 44
+    else:   # no picture on file: the city's own scene is the picture
+        dh = min(620, room)
+        g = drop.resize((int(drop.width * dh / drop.height), dh), Image.LANCZOS)
+        y += (room - dh) // 2
+        im.paste(g, ((W - g.width) // 2, y), g)
+        y += dh + 44
+    d.text((W / 2, y + 36), f"Tonight in {label}", font=bar(50), fill=accent, anchor="ms")
+    y += 62
+    for ln in names:
+        d.text((W / 2, y + n * .84), ln, font=_font(n), fill=CREAM, anchor="ms")
+        y += int(n * 1.12)
+    for ln in opens:
+        d.text((W / 2, y + 38), ln, font=bar(40), fill=CREAM, anchor="ms")
+        y += 58
+    y += 28
+    try:
+        day = datetime.date.fromisoformat(show.get("date", "")).strftime("%a, %b %-d").upper()
+    except ValueError:
+        day = ""
+    day = "  \u00b7  ".join(x for x in (day, (show.get("time") or "").replace(":00", "")) if x)
+    venue, h, m = show.get("venue", ""), 74, 36
+    while m > 20 and d.textlength(venue, font=_font(m)) + d.textlength(day, font=bar(m + 6)) > 800:
+        m -= 1
+    a = d.textlength(venue, font=_font(m))
+    w = a + d.textlength(day, font=bar(m + 6)) + 124
+    x, cut = (W - w) / 2, (W - w) / 2 + a + 62
+    d.rounded_rectangle((x, y, x + w, y + h), 10, fill=RUST)
+    for v in (y, y + h):
+        d.ellipse((cut - 11, v - 11, cut + 11, v + 11), fill=im.getpixel((20, 700)))
+    for v in range(int(y) + 18, int(y + h) - 14, 10):
+        d.rectangle((cut - 1.5, v, cut + 1.5, v + 5), fill=im.getpixel((20, 700)))
+    d.text((x + 31, y + h / 2), venue, font=_font(m), fill=CREAM, anchor="lm")
+    d.text((cut + 31, y + h / 2), day, font=bar(m + 6), fill=CREAM, anchor="lm")
+    im.save(path, quality=90)
+
+
 def make_card(show, act, path, fetch=None):
+    if SCENE:
+        return city_card(show, act, path, fetch)
+    return _poster_card(show, act, path, fetch)
+
+
+def _poster_card(show, act, path, fetch=None):
     """1080x1350 Instagram picture, v3 (Nick, Nov 27 2026: too much empty
     space, odd torn border, no logo). Blurred poster fills the background;
     logo + name and the date up top, TONIGHT, the poster as big as the space

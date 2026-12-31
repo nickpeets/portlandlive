@@ -114,4 +114,19 @@ assert [r["title"] for r in bc.hand_rows(d)] == ["A"]; ok += 1
 open(os.path.join(d, "hand_shows.json"), "w").write("[oops"); assert bc.hand_rows(d) == []; ok += 1
 shutil.rmtree(d)
 
+# the city picture: drawn with and without a photo, for every city that has a scene, and Portland's keeps its own
+from PIL import Image
+import io
+buf = io.BytesIO(); Image.new("RGB", (800, 450), (90, 90, 90)).save(buf, "JPEG")
+d = tempfile.mkdtemp()
+for c in ("seattle", "austin"):
+    m = __import__("city_" + c)
+    with t._as_city(dict(rooms=[], color=m.TONIGHT_COLORS[0], back=m.TONIGHT_COLORS[1], base="/" + c, scene=(c, m.LABEL, m.TONIGHT_ACCENT))):
+        for k, act in (("photo", "Band"), ("", "A Very Long Name That Runs On And On w/ Someone Else & Another Band Entirely")):
+            f = os.path.join(d, c + k + ".jpg")
+            t.city_card({"venue": "A Room With A Rather Long Name Indeed", "date": "2027-01-05", "time": "7:30 PM", "imageUrl": k}, act, f, fetch=lambda u: buf.getvalue())
+            assert Image.open(f).size == (1080, 1350); ok += 1
+assert t.SCENE is None; ok += 1
+shutil.rmtree(d)
+
 print(f"test_tonight: {ok} ok, ALL PASS")
