@@ -169,7 +169,7 @@ def neighborhood(name, address="", city="", postal=""):
     return c
 
 
-AEG_IDS = {}                 # the probe finds United Heritage Hall's (413) on its own site
+AEG_IDS = {"413": "United Heritage Hall"}   # named here: a later probe that saves no pages forgets it, and the room lost 30 of its 32 shows (Dec 31 2026)
 
 
 def _sv():
@@ -952,7 +952,7 @@ SOURCES = [
     {"name": "Still Austin Whiskey", "parser": parse_stillaustin, "urls": ["https://www.stillaustin.com/live-music"]},
     {"name": "Jester King Brewery", "parser": parse_jesterking, "urls": ["https://jesterkingbrewery.com/events-calendar"]},
     {"name": "The Far Out Lounge (browser)", "parser": parse_farout, "browser": True, "urls": ["https://www.thefaroutaustin.com/events.html"]},
-    {"name": "Meanwhile Brewing", "parser": parse_meanwhile, "urls": ["https://www.meanwhilebeer.com/events"]},
+    {"name": "Meanwhile Brewing", "parser": parse_meanwhile, "may_be_empty": True, "urls": ["https://www.meanwhilebeer.com/events"]},
     {"name": "Kick Butt Coffee", "parser": parse_kickbutt, "urls": ["https://kickbuttcoffee.com/"]},
     {"name": "The Hideout Theatre", "parser": parse_hideout,
      "urls": ["https://www.hideouttheatre.com/calendar"] + ["https://www.hideouttheatre.com/calendar/?mo=%d&yr=%s" % (int(m[5:7]), m[:4]) for m in _months(2)[1:]]},
