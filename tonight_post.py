@@ -6,6 +6,7 @@ miss a day. The nightly build calls build() and writes og/tonight/posts.json
 (the next 8 nights). Supabase (supabase/schema-fb-tonight.sql) reads that file
 at noon Pacific and posts today's entry to the Page through the Graph API.
 """
+import contextlib
 import datetime
 import json
 import math
@@ -69,7 +70,7 @@ NOT_HIP = re.compile(r"""(?ix)\b(?:
     debussy|ravel|sibelius|prokofiev|puccini|verdi|wagner|gershwin|
     concerto|sonata|requiem\s+mass|chamber\s+music|string\s+quartet|recital|opera|
     (?:19|20)?\d0'?s|y2k|emo\s+nite|emo\s+night|rave|cumbiatron|disco\s+spa|
-    dry\s+january|disney(?:['’]s)?|musical|broadway|(?:beer|brew|wine|cider)\s*fest(?:ival)?
+    (?:jazz|open|blues|bluegrass|jam)\s+(?:jam|mondays)|new\s+music\s+mondays|dry\s+january|disney(?:['’]s)?|musical|broadway|(?:beer|brew|wine|cider)\s*fest(?:ival)?
 )\b""")
 # Only a last resort unless the act itself is known: a party or festival name
 # tells nobody which band is playing.
@@ -360,6 +361,8 @@ def headline(title):
     t = re.sub(r"\s*\*[^*]{2,40}\*\s*", " ", t).strip()
     # "THIRSTY CITY (8pm Doors)", "(Upstairs Pub; 9pm Doors)": not the act
     t = re.sub(r"(?i)\s*\([^)]*\bdoors\)", "", t).strip()
+    # "Fisher (18+)", "Andy Coe Band (2 nights!)", "Gary Clark Jr. w/ Support TBA" (Dec 31 2026): nor are these
+    t = re.sub(r"(?i)\s*\((?:all ages|\d\d\+|\d+ nights?!?)\)|\s+(?:w/|with)\s+(?:special guests?|support|guests?)(?:\s+tba)?$", "", t).strip()
     openers = ""
     m = re.search(r"\((?:w/|with)\s*([^)]*)\)", t, re.I)
     if m:
@@ -448,10 +451,37 @@ def _api_get(url):
     return r.content
 
 
-def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch=_api_get, cards=None):
+@contextlib.contextmanager
+def _as_city(place):
+    """Portland's rooms, tags and colors are the module's own; another city's stand in for the length of its build."""
+    g = globals()
+    new = dict(TIERS=place["rooms"], VENUE_IG=place.get("ig") or {}, VENUE_FB=list(place.get("fb") or []),
+               RUST=tuple(place["color"]), FOREST=tuple(place["back"]), FOOT_SITE=("rainorshows.com" + place["base"]).upper())
+    old = {k: g[k] for k in new}
+    g.update(new)
+    try:
+        yield
+    finally:
+        g.update(old)
+
+
+def build_city(city, shows, make_slug, here, **k):
+    """Another city's TONIGHT picks (Dec 31 2026, Nick: "we should have the same operating structure in any city"):
+    <city>/tonight/posts.json and its Instagram pictures. Nothing posts by itself: Supabase only reads Portland's file."""
+    base = getattr(city, "BASE", "/" + city.KEY)
+    color, back = getattr(city, "TONIGHT_COLORS", ((181, 86, 43), (47, 69, 57)))
+    place = dict(rooms=city.TONIGHT_ROOMS, ig=getattr(city, "VENUE_IG", {}), fb=getattr(city, "VENUE_FB", []),
+                 color=color, back=back, base=base)
+    with _as_city(place):
+        return build(shows, make_slug, here, cards={make_slug(s) for s in shows if s.get("imageUrl")},
+                     folder=os.path.join(city.KEY, "tonight"), base=base, **k)
+
+
+def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch=_api_get, cards=None,
+          folder=os.path.join("og", "tonight"), base=""):
     today = today or (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date()
     out, recent, recent_ig = [], [], []
-    gpath = os.path.join(here, "og", "tonight", "genres.json")
+    gpath = os.path.join(here, folder, "genres.json")
     try:
         genres = json.load(open(gpath))
     except Exception:  # noqa: BLE001
@@ -473,7 +503,7 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
         looked += 1
     # Fan counts for every band in the listed rooms. The build's own "buzz"
     # covers only shows with a ticket link, so most bands had none. Kept 30 days.
-    fanpath = os.path.join(here, "og", "tonight", "fans.json")
+    fanpath = os.path.join(here, folder, "fans.json")
     try:
         fanlog = json.load(open(fanpath))
     except Exception:  # noqa: BLE001
@@ -494,12 +524,12 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
             if n is not None:
                 fanlog[name.lower()] = {"n": n, "d": today.isoformat()}
     fans = {k: v["n"] for k, v in fanlog.items()}
-    hpath = os.path.join(here, "og", "tonight", "handles.json")
+    hpath = os.path.join(here, folder, "handles.json")
     try:
         handles = json.load(open(hpath))
     except Exception:  # noqa: BLE001
         handles = {}
-    fpath = os.path.join(here, "og", "tonight", "fb_pages.json")
+    fpath = os.path.join(here, folder, "fb_pages.json")
     try:
         fbpages = json.load(open(fpath))
     except Exception:  # noqa: BLE001
@@ -507,7 +537,7 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
     # When each act's Page lookup last came back empty. A miss used to be
     # cached forever (Almost Monday, a band with a Page, stayed "none"); now
     # it's looked up again after 14 days.
-    cpath = os.path.join(here, "og", "tonight", "fb_checked.json")
+    cpath = os.path.join(here, folder, "fb_checked.json")
     try:
         fbchecked = json.load(open(cpath))
     except Exception:  # noqa: BLE001
@@ -517,13 +547,13 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
         del fbpages[k]
     _EXTRA_VENUES[:] = []
     try:
-        _EXTRA_VENUES.extend(json.load(open(os.path.join(here, "og", "tonight", "fb_venues.json"))))
+        _EXTRA_VENUES.extend(json.load(open(os.path.join(here, folder, "fb_venues.json"))))
     except Exception:  # noqa: BLE001
         pass
     # Acts already posted (Dec 10 and 11 2026 both went out as Angine de
     # Poitrine: each build started with an empty "recent" list, so yesterday's
     # post was forgotten). history.json keeps what each day featured.
-    hist_path = os.path.join(here, "og", "tonight", "history.json")
+    hist_path = os.path.join(here, folder, "history.json")
     try:
         history = json.load(open(hist_path))
     except Exception:  # noqa: BLE001
@@ -590,7 +620,7 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
             recent.append(fb_key)
             fb_tags = ig_mentions(s, handles, api_fetch, hbudget)  # kept for when FB tagging is approved
             entry = {"date": day, "act": act, "venue": s.get("venue", ""), "tags": fb_tags,
-                     "link": f"{SITE}/show/{make_slug(s)}/", "message": msg(s, act), "image": None}
+                     "link": f"{SITE}{base}/show/{make_slug(s)}/", "message": msg(s, act), "image": None}
         else:
             # No show passed the Facebook rule. Facebook skips the night (the
             # noon job reads message = null as "skip" and emails Nick why), but
@@ -614,25 +644,25 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
         # the Instagram show's card. Never share one between the two.
         # Facebook gets NO card (Nick, Dec 1 2026): it posts the show link and
         # the preview shows the show's own picture. Only Instagram gets a card.
-        os.makedirs(os.path.join(here, "og", "tonight"), exist_ok=True)
+        os.makedirs(os.path.join(here, folder), exist_ok=True)
         if g:
             ig_act = headline(g["title"])
             recent_ig.append(ig_act.split(" w/ ")[0].lower())
             tags = ig_mentions(g, handles, api_fetch, hbudget)
             entry.update(ig_act=ig_act, ig_venue=g.get("venue", ""),
-                         ig_link=f"{SITE}/show/{make_slug(g)}/",
+                         ig_link=f"{SITE}{base}/show/{make_slug(g)}/",
                          ig_message=msg(g, ig_act) + (f"\n\n{tags}" if tags else ""),
                          ig_tags=tags, ig_image=None)
             try:
-                make_card(g, ig_act, os.path.join(here, "og", "tonight", f"{day}-ig.jpg"), fetch=fetch)
-                entry["ig_image"] = f"{SITE}/og/tonight/{day}-ig.jpg"
+                make_card(g, ig_act, os.path.join(here, folder, f"{day}-ig.jpg"), fetch=fetch)
+                entry["ig_image"] = f"{SITE}/{folder}/{day}-ig.jpg"
             except Exception as e:  # noqa: BLE001
                 print(f"WARN tonight ig card {day}: {e}")
         out.append(entry)
         if day == today.isoformat():
             history[day] = {"fb": (entry.get("act") or "").split(" w/ ")[0].lower() or None,
                             "ig": (entry.get("ig_act") or "").split(" w/ ")[0].lower() or None}
-    d = os.path.join(here, "og", "tonight")
+    d = os.path.join(here, folder)
     os.makedirs(d, exist_ok=True)
     keep = {f"{p['date']}{suf}.jpg" for p in out for suf in ("", "-ig")}
     for fn in os.listdir(d):  # old nights' pictures
@@ -656,7 +686,7 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
         posts = out if SKIPS_IN_POSTS else [e for e in out if e.get("message")]
         json.dump({"generated": today.isoformat(), "posts": posts,
                    "skipped": [e for e in out if not e.get("message")]}, f, indent=1, ensure_ascii=False)
-    print(f"Wrote og/tonight/posts.json ({len(out)} nights)")
+    print(f"Wrote {folder}/posts.json ({len(out)} nights)")
     return out
 
 
@@ -666,6 +696,7 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
 # venue, "link in bio". Written to og/tonight/<date>.jpg.
 # ---------------------------------------------------------------------------
 FOREST, RUST, CREAM, INK = (47, 69, 57), (181, 86, 43), (239, 226, 196), (74, 53, 38)
+FOOT_SITE = "RAINORSHOWS.COM"
 
 
 def _font(size):
@@ -745,7 +776,7 @@ def make_card(show, act, path, fetch=None):
         im = ImageEnhance.Brightness(bg).enhance(0.38)
     else:
         im = Image.new("RGB", (W, H), FOREST)
-        big = _logo(620, (62, 88, 74))  # no poster: big faint logo fills the middle
+        big = _logo(620, tuple(c + n for c, n in zip(FOREST, (15, 19, 17))))  # no poster: big faint logo fills the middle
         im.paste(big, ((W - big.width) // 2, (H - big.height) // 2 - 20), big)
     d = ImageDraw.Draw(im)
     AMBER = (233, 160, 102)
@@ -827,10 +858,10 @@ def make_card(show, act, path, fetch=None):
     fg = _font(52)
     g = "GO SEE LIVE MUSIC!"
     gw = d.textlength(g, font=fg)
-    d.text(((W - gw) / 2 + 3, H - FOOT + 14 + 3), g, font=fg, fill=(120, 50, 22))
+    d.text(((W - gw) / 2 + 3, H - FOOT + 14 + 3), g, font=fg, fill=tuple(int(c * .6) for c in RUST))
     d.text(((W - gw) / 2, H - FOOT + 14), g, font=fg, fill=CREAM)
     fb = _sans(24)
-    t = "RAINORSHOWS.COM  \u00b7  LINK IN BIO"
+    t = FOOT_SITE + "  \u00b7  LINK IN BIO"
     bw = d.textlength(t, font=fb)
     d.text(((W - bw) / 2, H - FOOT + 78), t, font=fb, fill=(250, 226, 205))
 

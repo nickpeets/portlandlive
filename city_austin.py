@@ -35,6 +35,14 @@ PICK_ROOMS = {
     "Antone's Nightclub", "Radio/East", "Scoot Inn", "Paramount Theatre", "The Far Out Lounge", "Continental Club",
     "3TEN ACL Live", "Germania Insurance Amphitheater", "United Heritage Hall",
 }
+# TONIGHT posts: rooms by size, biggest first (the picks weigh room and fans together; comedy only in the first row).
+TONIGHT_ROOMS = [
+    ["Moody Center", "Germania Insurance Amphitheater", "Moody Amphitheater", "ACL Live at the Moody Theater", "Paramount Theatre"],
+    ["Stubb's", "Emo's", "Radio/East", "Scoot Inn", "The Far Out Lounge", "United Heritage Hall"],
+    ["Mohawk", "Antone's Nightclub", "3TEN ACL Live", "Continental Club", "The Parish", "Come and Take It Live"],
+    ["C-Boy's Heart & Soul", "Saxon Pub", "Hotel Vegas", "Sagebrush", "Elephant Room", "Broken Spoke", "Cactus Cafe", "Hole in the Wall"],
+]
+TONIGHT_COLORS = ((106, 68, 160), (47, 33, 72))   # Austin's purple
 CENTER = "30.2672,-97.7431"      # downtown Austin
 MIN_SHOWS = 1200                 # the feed canary's floor: about half a normal night's 2,429
 RADIUS = 25                      # Round Rock, Cedar Park, Buda; stops short of San Marcos and New Braunfels

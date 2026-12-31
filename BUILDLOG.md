@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### TONIGHT picks, hand-added shows and fixes for every city
+
+**2026-12-31** (Nick: "we should have the same operating structure in any city."). Seattle's and Austin's builds now pick each night's TONIGHT show the way Portland's does and draw its Instagram picture in the city's own color: `<city>/tonight/posts.json`, rooms from `TONIGHT_ROOMS` in city_<city>.py. Nothing posts by itself; Supabase still reads only Portland's file. `postcheck.py --tonight --city <city>` checks them. DROP_SHOWS now works in every city, and a show added by hand goes in `<city>/hand_shows.json`. The picks also skip jam nights and drop "(18+)", "(2 nights!)" and "w/ Support TBA" from names, Portland included. NEW_CITY.md section 7 lists everything an open city runs.
+
 ### Eventbrite organizer pages are scrolled to the end
 
 **2026-12-31**. Fallout's page now loads 12 more each time the bottom is reached (no "Show more" button), so the reader stopped at 36 of 47 and missed shows into February (Jenny Zigrino, Madd House). It now scrolls until the list is done, Portland's Ponderosa included. Not read: the later dates of a repeating show, which are only in Eventbrite's checkout calendar, and its robots.txt bars that page. Each entry gives its next date, and Fallout's own page has the next 24 nights.

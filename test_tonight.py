@@ -90,4 +90,28 @@ t.build([show("2026-12-14", "Polaris Hall", "No Page Band")], slug, d, today=dat
 pj = json.load(open(os.path.join(d, "og", "tonight", "posts.json")))
 assert all(e.get("message") for e in pj["posts"]) and pj["skipped"], pj; ok += 1
 shutil.rmtree(d)
+assert t.headline("Gary Clark Jr. w/ Support TBA") == "Gary Clark Jr." and t.headline("Insomniac Presents: Fisher (18+)") == "Fisher"; ok += 1
+assert t.NOT_HIP.search("Jazz Jam hosted by") and t.NOT_HIP.search("Mo' Jam Mondays") and not t.NOT_HIP.search("Pearl Jam"); ok += 1
+# another city (Dec 31 2026): its own rooms, addresses and folder; Portland's settings are back afterward
+class City:
+    KEY, LABEL, BASE = "seattle", "Seattle", "/seattle"
+    TONIGHT_ROOMS = [["Climate Pledge Arena"], ["The Showbox"], [], []]
+    TONIGHT_COLORS = ((26, 95, 180), (15, 47, 92))
+d = tempfile.mkdtemp(); before = (t.TIERS, t.RUST, t.FOREST, t.FOOT_SITE, t.VENUE_FB)
+out = t.build_city(City, [show("2026-12-14", "The Showbox", "Band One"), show("2026-12-14", "Little Bar", "Band Two")], slug, d,
+                   today=datetime.date(2026, 12, 14), days=1, fetch=lambda u: b"{}", api_fetch=lambda u: b"{}")
+assert out[0]["act"] == "Band One" and out[0]["link"].startswith("https://rainorshows.com/seattle/show/"), out[0]; ok += 1
+assert out[0]["ig_image"] == "https://rainorshows.com/seattle/tonight/2026-12-14-ig.jpg", out[0]; ok += 1
+assert os.path.exists(os.path.join(d, "seattle", "tonight", "posts.json")) and not os.path.exists(os.path.join(d, "og")); ok += 1
+assert before == (t.TIERS, t.RUST, t.FOREST, t.FOOT_SITE, t.VENUE_FB); ok += 1
+shutil.rmtree(d)
+
+# corrections for another city: rows added by hand; a missing or broken file never stops a build
+import build_city as bc
+d = tempfile.mkdtemp(); assert bc.hand_rows(d) == []; ok += 1
+open(os.path.join(d, "hand_shows.json"), "w").write('[{"title": "A", "venue": "B", "date": "2027-01-02"}, {"title": "no date"}]')
+assert [r["title"] for r in bc.hand_rows(d)] == ["A"]; ok += 1
+open(os.path.join(d, "hand_shows.json"), "w").write("[oops"); assert bc.hand_rows(d) == []; ok += 1
+shutil.rmtree(d)
+
 print(f"test_tonight: {ok} ok, ALL PASS")

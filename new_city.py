@@ -62,6 +62,7 @@ LISTED = False              # new_city.py open turns this on
 VIVID_ZIPS = {zips}   # resale links: ticket catalog rows in these ZIP areas
 VIVID_ALIASES = {{}}          # the catalog's spelling -> ours, from the build log's "Vivid venues we don't carry"
 PICK_ROOMS = set()          # the big rooms, for Nick's Picks
+TONIGHT_ROOMS = []          # the daily TONIGHT post: four lists of rooms, biggest first (see city_austin.py)
 CENTER = "{center}"
 RADIUS = 25
 MIN_SHOWS = 100             # the feed alarm's floor: raise to about half a normal night once the rooms are in
@@ -350,6 +351,7 @@ def state_of(key):
     add(d.count(L) >= 2 and has("og", key, "raindrop-bg.jpg"), True, "On This Day colors and raindrop scene")
     e = json.load(open(P("history", key + ".json"), encoding="utf-8"))["entries"] if has("history", key + ".json") else []
     add(e, False, f"On This Day stories: {len(e)}")
+    add(re.search(r"TONIGHT_ROOMS\s*=\s*\[\s*\[", rd(f"city_{key}.py")), True, "rooms for the daily TONIGHT post (TONIGHT_ROOMS)")
     add(re.search(rf"GHOSTS_{code.upper()}\b", s), False, "closed rooms to find (ghost venues)")
     if listed:
         add("noindex" not in page and f"'{code}'" in re.search(r"WEB_CITIES = \[(.*?)\]", s).group(1) and f'href="/{key}/"' in s
@@ -357,7 +359,7 @@ def state_of(key):
     return listed, out
 
 
-def check(key):
+def check(key):   # what each open city runs every day: NEW_CITY.md, section 7
     listed, rows = state_of(key)
     print(f"{const(key, 'LABEL')} ({'public' if listed else 'private'})")
     for ok, need, what in rows:

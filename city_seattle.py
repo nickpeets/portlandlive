@@ -46,6 +46,15 @@ PICK_ROOMS = {
     "El Corazon", "Nectar Lounge", "Hidden Hall", "Dimitriou's Jazz Alley", "The Triple Door",
     "Marymoor Park", "Chateau Ste. Michelle", "White River Amphitheatre", "Lumen Field", "T-Mobile Park",
 }
+# TONIGHT posts: rooms by size, biggest first (the picks weigh room and fans together; comedy only in the first row).
+TONIGHT_ROOMS = [
+    ["Climate Pledge Arena", "Lumen Field", "T-Mobile Park", "WaMu Theater", "Paramount Theatre", "White River Amphitheatre",
+     "Marymoor Park", "Chateau Ste. Michelle", "Benaroya Hall"],
+    ["The Moore Theatre", "The Neptune Theatre", "Showbox SoDo", "The Showbox", "The Crocodile"],
+    ["Neumos", "Tractor Tavern", "El Corazon", "Nectar Lounge", "Hidden Hall", "The Triple Door", "Dimitriou's Jazz Alley"],
+    ["Barboza", "The Funhouse", "Chop Suey", "High Dive", "Sunset Tavern", "Central Saloon", "The Royal Room", "Substation"],
+]
+TONIGHT_COLORS = ((26, 95, 180), (15, 47, 92))   # Seattle's blue
 CENTER = "47.6062,-122.3321"     # downtown Seattle
 # 25 miles reaches Bellevue/Redmond/Kirkland/Woodinville, Renton and Lynnwood,
 # and stops short of Tacoma (32 mi) and Everett (25-27 mi: the edge). The
