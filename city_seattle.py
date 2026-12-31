@@ -1017,7 +1017,8 @@ def parse_seamonster(text, today):
     return rows
 
 
-_VERA_ROOMS = {"main stage": "The Vera Project", "gallery": "The Vera Project", "black lodge": _known("Black Lodge")}
+_VERA_ROOMS = {"main stage": "The Vera Project", "gallery": "The Vera Project", "black lodge": _known("Black Lodge"),
+               "washington hall": "Washington Hall", "": "The Vera Project"}   # it books the odd night elsewhere: only rooms we carry
 
 
 def parse_vera(text, today):
@@ -1032,7 +1033,7 @@ def parse_vera(text, today):
         if not m or not meta:
             continue
         when, _, room = meta.get_text(" ", strip=True).partition("\u00b7")
-        room = _VERA_ROOMS.get(room.strip().lower(), "The Vera Project")
+        room = _VERA_ROOMS.get(room.strip().lower(), "")
         try:
             d = _dt.datetime.strptime(" ".join(m.groups()), "%B %d %Y").date()
         except ValueError:

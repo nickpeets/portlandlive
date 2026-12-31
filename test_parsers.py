@@ -2400,7 +2400,7 @@ def seattle_round4_check():
         f'<article class="card" data-kind="{kind}"><a class="row-art"><img src="https://s3.amazonaws.com/{slug}.jpg"></a><p class="meta">Sat, Jan 9, 6:00 PM \u00b7 {room}</p>'
         f'<h2><a href="https://opendatecal.theveraproject.org/events/{slug}-january-09-2027-802869/">{title}</a></h2><a class="cta">Buy Tickets</a></article>')
     ve = cs.parse_vera(v("shows", "Main Stage", "fear-of-horses", "Fear of Horses") + v("classes", "Gallery", "sound-101", "Sound 101")
-                       + v("shows", "Black Lodge", "dear-nora", "Dear Nora"), D)
+                       + v("shows", "Black Lodge", "dear-nora", "Dear Nora") + v("shows", "Quality Flea Center", "haywire", "Haywire"), D)
     want = [("The Vera Project", "2027-01-09", "6:00 PM", "Fear of Horses", "all-ages")] + (
         [("Black Lodge", "2027-01-09", "6:00 PM", "Dear Nora", "")] if "Black Lodge" in cs.VENUES else [])
     ok3 = [(r["venue"], r["date"], r["time"], r["title"], r["age"]) for r in ve] == want
