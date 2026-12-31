@@ -508,6 +508,45 @@ button.tix{border:0;cursor:pointer}
 }
 .scard:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(20,40,30,.26)}
 
+/* Promoted show or venue in the list, with the golden ticket hidden in it (Dec 31 2026). Always marked AD. */
+.promo{grid-column:1/-1;background:#fffaf0;border-radius:9px;overflow:hidden;box-shadow:0 6px 14px rgba(20,40,30,.18);color:var(--ink);font-family:'Bitter',Georgia,serif}
+.promo-ad{display:flex;align-items:center;gap:8px;padding:11px 16px;background:#e9dcc0;font:600 13px/1.3 'Oswald',sans-serif;letter-spacing:.04em}
+.promo-ad b{flex:none;background:var(--ink);color:var(--cream);padding:4px 7px 5px;border-radius:4px;line-height:1;letter-spacing:.08em}
+.promo a{color:inherit;text-decoration:none}
+.promo a:hover{text-decoration:underline;text-underline-offset:3px}
+.promo .promo-t{font:400 27px/1.1 'Alfa Slab One',serif;color:var(--forest);overflow-wrap:anywhere}
+.promo-w{font:600 16px/1.3 'Oswald',sans-serif;color:var(--rust-deep)}
+.promo-m{display:flex}
+.promo-hide{position:relative;overflow:hidden}
+.promo-pic{flex:0 0 46%;min-height:270px;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:var(--forest);color:var(--cream);text-align:center;font:400 24px/1.15 'Alfa Slab One',serif}
+.promo-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo-b{flex:1;min-width:0;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;font-size:16px}
+.promo a.promo-x{margin-top:5px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 20px;border-radius:8px;background:var(--rust);color:#fff;font:600 15px 'Oswald',sans-serif}
+.promo-v{padding:16px 20px 64px;min-height:270px;box-sizing:border-box}
+.promo-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}
+.promo .promo-all{padding:10px 0;font:600 15px 'Oswald',sans-serif;color:var(--rust-deep);text-decoration:underline}
+.promo-r{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid #e6dcc4;font-weight:600;font-size:16px;line-height:1.25;color:var(--forest)}
+.promo-r img,.promo-r i{flex:0 0 62px;width:62px;height:62px;border-radius:6px;object-fit:cover;background:var(--forest)}
+.promo-r span{display:block;margin-bottom:3px;font-size:14px}
+.promo-shade{position:absolute;inset:0;background:rgba(20,14,10,.6);opacity:0;transition:opacity .35s;pointer-events:none}
+.promo-gt{position:absolute;width:280px;max-width:calc(100% - 24px);height:158px;padding:0;border:0;border-radius:9px;overflow:hidden;cursor:pointer;text-align:center;color:#3a2a10;background:linear-gradient(100deg,#d9a02a,#f6dc8a 45%,#e3b23c 75%,#c98f1f);box-shadow:0 5px 18px rgba(0,0,0,.5);
+  left:calc(100% - 107px);top:calc(100% - 98px);transform:rotate(-26deg);transition:left .7s cubic-bezier(.2,.9,.3,1.1),top .7s cubic-bezier(.2,.9,.3,1.1),transform .7s cubic-bezier(.2,.9,.3,1.1)}
+.promo-gt::before{content:'';position:absolute;inset:7px;border:2px dashed rgba(58,42,16,.45);border-radius:5px}
+.promo-gt::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-110%)}
+.promo-gt>*{opacity:0;transition:opacity .3s .25s}
+.promo-gt strong{display:block;margin:20px 16px 0;font:400 23px/1.15 'Alfa Slab One',serif}
+.promo-gt span{display:block;margin:5px 16px 10px;font:500 15px/1.35 'Bitter',Georgia,serif}
+.promo-gt em{position:relative;z-index:1;display:inline-block;padding:13px 20px;border-radius:7px;background:#3a2a10;color:#f6dc8a;font:600 16px/1 'Oswald',sans-serif}
+/* The twitch that catches the eye (Nick, Dec 31 2026: "I like that it kind of glitches"). */
+.promo-gt:not(.out){animation:promoPeek 5s 1.5s infinite}
+@keyframes promoPeek{0%,88%,100%{translate:0 0}91%{translate:-9px -6px}94%{translate:0 0}97%{translate:-6px -4px}}
+.promo-gt.out{left:calc(50% - min(140px,50% - 12px));top:calc(50% - 79px);transform:rotate(-3deg)}
+.promo-gt.out>*{opacity:1}
+.promo-gt.out::after{transform:translateX(110%);transition:transform 1s .5s}
+.promo-shade.on{opacity:1;pointer-events:auto}
+.promo-gt:focus-visible,.promo a:focus-visible{outline:3px solid #f3b560;outline-offset:-3px}
+@media(max-width:600px){.promo-m{display:block}.promo-pic{min-height:0;aspect-ratio:4/3}.promo-b{padding:15px 16px 18px}.promo .promo-t{font-size:23px}.promo-v{padding:14px 16px 64px}}
+@media(prefers-reduced-motion:reduce){.promo-gt,.promo-gt::after,.promo-gt>*,.promo-shade{transition:none!important;animation:none!important}}
 /* text colors inside the cream card */
 .scard .s-when{font-family:'Oswald';font-weight:600;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--rust-deep)}
 .scard .s-title{font-family:'Alfa Slab One',serif;line-height:1.08;color:var(--forest)}
@@ -3594,6 +3633,91 @@ function drawDaysInPieces(wrap, days, drawDay){
   };
 }
 
+// ===== PROMOTED SHOWS AND VENUES (Dec 31 2026, Nick) =====
+// One paid spot in the plain list, after the eighth show, read from /promoted.json. Nick's rules: only shows and
+// venues we already list, always marked AD, and every one brings the fan a deal. The deal is a golden ticket hidden
+// in the box: a gold corner twitches, a tap slides it out. Everyone who finds it gets the same code, so nothing is
+// won by chance. Website only: the apps need a way to report an ad first (Apple 2.5.18).
+// An entry: {"id","city":"pdx","show":"<slug>" or "venue":"<name>","paidBy","deal":"$5 off","how":"Use code RAIN at
+// checkout","code":"RAIN","tickets":"<where the code works>","from":"2027-01-20","to":"2027-01-28","draft":true}.
+// A draft shows only at ?promo=<id>, so the promoter can approve it. No deal, a past or sold-out show: no box.
+const PROMO_AFTER = 8, PROMO_FOUND = new Set(), PROMO_COUNTED = new Set();
+let PROMO_P = null;
+function promoLoad(){
+  if(!PROMO_P) PROMO_P = fetch('/promoted.json?v=' + Math.floor(Date.now() / 600000)).then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(a){ return Array.isArray(a) ? a : []; }).catch(function(){ return []; });
+  return PROMO_P;
+}
+function promoCount(id, what){
+  const path = 'promo/' + id + '/' + what;
+  if(PROMO_COUNTED.has(path)) return;
+  PROMO_COUNTED.add(path);
+  try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: 'Promoted: ' + what, event: true }); }catch(_){}
+}
+function promoShows(p){
+  const today = cityToday();
+  return state.shows.filter(function(s){ return s.date >= today && !s.soldOut && (p.show ? s._slug === p.show : s.venue === p.venue); })
+    .sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+}
+function promoPick(list){
+  const today = cityToday(), city = currentCity(), want = new URLSearchParams(location.search).get('promo');
+  const ok = list.filter(function(p){
+    return p && p.id && p.city === city && p.paidBy && p.deal && p.how && p.code && (!!p.show !== !!p.venue)
+      && (want ? p.id === want : !p.draft && p.from <= today && today <= p.to) && promoShows(p).length;
+  });
+  return ok[0] || null;
+}
+function promoWhen(s){
+  return new Date(s.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + (s.time ? ' \u00b7 ' + showTimes(s) : '');
+}
+async function mountPromo(wrap){
+  if(document.documentElement.classList.contains('ros-app')) return;
+  const first = wrap.querySelector('.scard');
+  const p = promoPick(await promoLoad());
+  if(!p || !first || !first.isConnected || wrap.querySelector('.promo')) return;
+  const cards = wrap.querySelectorAll('.scard'), at = cards[Math.min(PROMO_AFTER, cards.length) - 1];
+  const shows = promoShows(p), s = shows[0], out = PROMO_FOUND.has(p.id);
+  const web = function(u){ return /^https:\/\//.test(u || '') ? u : ''; };
+  const img = function(x){ return web(x.imageUrl) ? '<img src="' + esc(x.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : ''; };
+  const href = function(x){ return '#/show/' + encodeURIComponent(x._slug); };
+  const ticket = '<div class="promo-shade' + (out ? ' on' : '') + '"></div><button type="button" class="promo-gt' + (out ? ' out' : '') + '" aria-label="' + (out ? 'Copy code ' + esc(p.code) : 'Golden ticket') + '">'
+    + '<strong>You found it: ' + esc(p.deal) + '</strong><span>' + esc(p.how) + '</span><em>Copy code</em></button>';
+  const box = document.createElement('section');
+  box.className = 'promo'; box.setAttribute('aria-label', 'Ad');
+  const tix = web(p.tickets) || web(s.venueUrl);
+  box.innerHTML = '<div class="promo-ad"><b>AD</b><span>Paid for by ' + esc(p.paidBy) + '</span></div>' + (p.show
+    ? '<div class="promo-m"><div class="promo-pic promo-hide"><span>' + esc(s.title) + '</span>' + img(s) + ticket + '</div><div class="promo-b">'
+      + '<a class="promo-t" href="' + href(s) + '">' + esc(s.title) + '</a><div class="promo-w">' + esc(promoWhen(s)) + '</div>'
+      + '<a href="#/venue/' + encodeURIComponent(venueSlug(s.venue)) + '" data-venue="' + esc(s.venue) + '">' + esc(s.venue) + '</a>'
+      + (tix ? '<a class="promo-x" href="' + esc(tix) + '" target="_blank" rel="noopener sponsored">Tickets</a>' : '') + '</div></div>'
+    : '<div class="promo-v promo-hide"><div class="promo-h"><div class="promo-t">' + esc(p.venue) + '</div>'
+      + '<a class="promo-all" href="#/venue/' + encodeURIComponent(venueSlug(p.venue)) + '" data-venue="' + esc(p.venue) + '">See all their shows</a></div>'
+      + shows.slice(0, 3).map(function(x){ return '<a class="promo-r" href="' + href(x) + '">' + (img(x) || '<i></i>') + '<div><span class="promo-w">' + esc(promoWhen(x)) + '</span>' + esc(x.title) + '</div></a>'; }).join('')
+      + ticket + '</div>');
+  const gt = box.querySelector('.promo-gt'), em = gt.querySelector('em');
+  gt.addEventListener('click', async function(){
+    if(!gt.classList.contains('out')){
+      gt.classList.add('out'); shade.classList.add('on');
+      gt.setAttribute('aria-label', 'You found it: ' + p.deal + '. ' + p.how + '. Copy code ' + p.code);
+      PROMO_FOUND.add(p.id); promoCount(p.id, 'found'); return;
+    }
+    promoCount(p.id, 'copied');
+    try{ await navigator.clipboard.writeText(p.code); em.textContent = 'Copied'; }catch(_){ em.textContent = 'Code: ' + p.code; }
+  });
+  // A tap beside the ticket tucks it back, so the photo or the venue's shows can be seen again.
+  const shade = box.querySelector('.promo-shade');
+  shade.addEventListener('click', function(){
+    gt.classList.remove('out'); shade.classList.remove('on'); em.textContent = 'Copy code';
+    gt.setAttribute('aria-label', 'Golden ticket'); PROMO_FOUND.delete(p.id);
+  });
+  const x = box.querySelector('.promo-x'); if(x) x.addEventListener('click', function(){ promoCount(p.id, 'tickets'); });
+  at.insertAdjacentElement('afterend', box);
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); promoCount(p.id, 'seen'); } }, { threshold: .5 });
+    io.observe(box);
+  }
+}
+
 function syncFollowingPill(){
   const p = document.getElementById('followingPill'); if(!p) return;
   p.hidden = !state._signedIn;
@@ -3856,6 +3980,7 @@ function render(){
       g.appendChild(listOf(shows));
       return g;
     });
+    if(plainHome) mountPromo(wrap);
   } else {
     wrap.appendChild(listOf(list, true));
   }

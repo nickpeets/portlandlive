@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Promoted shows and venues, with a golden ticket hidden inside, and a FAQ
+
+**2026-12-31** (Nick: "I don't want to see an ad for a sweater on a music listings site"; "the user should get something"; "I like the Easter egg, and I like that it kind of glitches"). `/promoted.json` holds paid spots (format in the comment above `promoLoad` in index.html); it is empty, so nothing shows. One box, after the eighth show of the plain list, website only, always marked AD. An entry with no deal is ignored. `"draft":true` shows only at `?promo=<id>`, for the promoter's OK. GoatCounter counts promo/<id>/seen, found, copied and tickets, once per page load. About now has a FAQ, which is where promoters are told to write in (hidden in the apps: Apple 3.1.3(g)). The label says AD because the FTC's native ad guide rejects "Promoted".
+
 ### Eventbrite organizer pages are scrolled to the end
 
 **2026-12-31**. Fallout's page now loads 12 more each time the bottom is reached (no "Show more" button), so the reader stopped at 36 of 47 and missed shows into February (Jenny Zigrino, Madd House). It now scrolls until the list is done, Portland's Ponderosa included. Not read: the later dates of a repeating show, which are only in Eventbrite's checkout calendar, and its robots.txt bars that page. Each entry gives its next date, and Fallout's own page has the next 24 nights.
