@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Resale links outlast a dead ticket list; Portland's leads drop Seattle's rooms
+
+**2026-12-31** (all three tries timed out on Seattle's 9:49 AM build and 520 links were gone until a rebuild). When the Vivid catalog won't come, a show keeps the resale link it had (same venue, date and title, or the room's only show that day) for up to three days, and the health report says so; leads.json records the day the list last came as vivid_checked. Portland's leads now count only Oregon and southwest Washington rooms: Seattle and Spokane rooms were crowding the 200-name list. Tests: vivid keep.
+
 ### On This Day ticket: a line from the story fills the empty cream
 
 **2026-12-31** (Nick, on the Seattle ticket: "This looks pretty good, but there's a lot of cream space."; on six before and afters: "i like the new fuller"). ticket() in history/day_page.py now sets the band as wide as it goes in both cities, prints the entry's new `line` under it, and adds "32 YEARS AGO" and a bigger drop on the stub. The gaps are shared out evenly, so long and short names both fill the space. How to write a `line` is in history/MEDIA.md, and day_page.py stops and asks for one if a new story has none. Used from the Dec 31 stories on (Nick: "revise current one"); older pictures are left as posted.
