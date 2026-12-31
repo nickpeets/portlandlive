@@ -18,7 +18,18 @@ BASE = "/austin"
 REGION = "TX"
 LISTED = False
 VIVID_ZIPS = ("786", "787")
-VIVID_ALIASES = {}          # filled from the build log's "Vivid venues we don't carry"
+VIVID_ALIASES = {           # the catalog's spellings, from the build log's "Vivid venues we don't carry" (Dec 31 2026)
+    "Austin City Limits Live at The Moody Theater": "ACL Live at the Moody Theater",
+    "3TEN Austin City Limits Live": "3TEN ACL Live",
+    "Moody Center ATX": "Moody Center",
+    "Antone's - Austin": "Antone's Nightclub",
+    "Creek and Cave": "The Creek and the Cave",
+    "Stubbs BarBQ": "Stubb's",
+    "Mohawk - Outdoor": "Mohawk",
+    "Moonline ATX": "Moonline",
+    "HEB Center at Cedar Park": "H-E-B Center at Cedar Park",
+    "Long Center for the Performing Arts - Dell Hall": "Michael & Susan Dell Hall",
+}
 PICK_ROOMS = {
     "Moody Center", "ACL Live at the Moody Theater", "Moody Amphitheater", "Stubb's", "Emo's", "Mohawk",
     "Antone's Nightclub", "Radio/East", "Scoot Inn", "Paramount Theatre", "The Far Out Lounge", "Continental Club",
