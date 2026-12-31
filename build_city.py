@@ -166,6 +166,29 @@ def hold_missing(rows, today, state):
     return out, {"last_good": last_good, "hist": hist, "rows": [dict(r) for r in out]}
 
 
+def archive_past(out_dir, feeds, today, city=None):
+    """<city>/archive.json: past shows, Portland's add-only archive (Dec 31 2026). feeds: rows lists, newest first;
+    a show goes in on its own day, from the feed just built and the one before it. Returns the archived rows."""
+    ex = getattr(city, "EXCLUDE_VENUE", None)
+    seen, past = set(), []
+    for rows in feeds:
+        for s in rows:
+            slug = bs.make_slug(s)
+            if not slug or slug in seen or not s.get("date") or s["date"] > today.isoformat():
+                continue
+            if ex is not None and ex.search(s.get("venue") or ""):
+                continue
+            seen.add(slug)
+            past.append(s)
+    path = os.path.join(out_dir, "archive.json")
+    saved, bs.ARCHIVE = bs.ARCHIVE, path
+    try:
+        bs.archive_past_shows(past, datetime.datetime.now().astimezone().isoformat(timespec="seconds"))
+    finally:
+        bs.ARCHIVE = saved
+    return json.load(open(path)).get("shows") or []
+
+
 def first_seen(shows, prev_path, today):
     """firstSeen by slug from the last good feed; new slugs get today."""
     prev = {}
@@ -223,9 +246,10 @@ def public(rows):
             for s in rows]
 
 
-def write_pages(city, shows, venues, out_dir):
+def write_pages(city, shows, venues, out_dir, past=()):
     """The city's clean show/venue pages (<base>/show/<slug>/, <base>/venue/<slug>/, tonight/week/weekend hubs),
-    with Portland's builder: real link previews for shared shows and a way back into the app."""
+    with Portland's builder: real link previews for shared shows and a way back into the app.
+    past: archived rows; the last year of them keep their pages, like Portland's."""
     import shutil
     import seo_pages
     base = getattr(city, "BASE", "/" + city.KEY)
@@ -235,7 +259,8 @@ def write_pages(city, shows, venues, out_dir):
     pages = seo_pages.Pages(sdir, vdir, bs.make_slug, bs._venue_slug, bs.clean_title, base=base, city=city.LABEL,
                             region=getattr(city, "REGION", ""), noindex=not getattr(city, "LISTED", True))
     seen, n = set(), 0
-    for s in shows:
+    floor = (_today() - datetime.timedelta(days=365)).isoformat()
+    for s in list(shows) + [p for p in past if (p.get("date") or "") >= floor]:
         slug = bs.make_slug(s)
         if not slug or slug in seen:
             continue
@@ -258,12 +283,13 @@ def write_pages(city, shows, venues, out_dir):
     pages.venue_index(venues, counts)
     t, w, we = pages.hubs(shows)
     print(f"  Pages: {n} show pages, {nv} venue pages; hubs tonight {t}, week {w}, weekend {we} ({base})")
-    write_sitemap(out_dir, base, getattr(city, "LISTED", True))
+    write_sitemap(out_dir, base, getattr(city, "LISTED", True), skip={bs.make_slug(p) for p in past} - {bs.make_slug(s) for s in shows})
 
 
-def write_sitemap(out_dir, base, listed):
+def write_sitemap(out_dir, base, listed, skip=()):
     """<city>/sitemap.xml for search engines (named in robots.txt): the city's front page and every page just
-    written. An unlisted city gets none, and an old one is removed."""
+    written, less skip (past shows keep a page for shared links only). An unlisted city gets none, and an old one is
+    removed."""
     path = os.path.join(out_dir, "sitemap.xml")
     if not listed:
         if os.path.exists(path):
@@ -275,7 +301,7 @@ def write_sitemap(out_dir, base, listed):
         if os.path.exists(os.path.join(root, "index.html")):
             urls.append(f"{base}/{kind}/")
         for slug in sorted(os.listdir(root)) if os.path.isdir(root) else []:
-            if os.path.exists(os.path.join(root, slug, "index.html")):
+            if not (kind == "show" and slug in skip) and os.path.exists(os.path.join(root, slug, "index.html")):
                 urls.append(f"{base}/{kind}/{slug}/")
     with open(path, "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
@@ -320,9 +346,10 @@ def build(key):
         info = {k: v for k, v in info.items() if not ex.search(k)}
     path = os.path.join(out_dir, "shows.json")
     try:
-        prev_n = len(json.load(open(path)).get("shows") or [])
+        prev_rows = json.load(open(path)).get("shows") or []
     except Exception:
-        prev_n = 0
+        prev_rows = []
+    prev_n = len(prev_rows)
     # Same spirit as Portland's build guard: never replace a good feed with a
     # collapsed one (a dead key, an API outage past the cache's 7 days).
     if prev_n >= 50 and len(shows) < 0.5 * prev_n:
@@ -373,8 +400,13 @@ def build(key):
         json.dump(state, f, indent=1, ensure_ascii=False, default=str)
     with open(os.path.join(out_dir, "venues.json"), "w") as f:
         json.dump({"generated": gen, "city": city.LABEL, "venues": venues}, f, indent=2, ensure_ascii=False)
+    past = []
     try:
-        write_pages(city, pub, venues, out_dir)
+        past = archive_past(out_dir, [pub, prev_rows], today, city)
+    except Exception as e:
+        print(f"  WARN: {city.LABEL} archive not updated ({type(e).__name__}: {e})")
+    try:
+        write_pages(city, pub, venues, out_dir, past)
     except Exception as e:
         print(f"  WARN: {city.LABEL} show/venue pages not written ({type(e).__name__}: {e})")
     print(f"Wrote {len(pub)} {city.LABEL} shows across {len(rooms)} venues ({dict(by_src)}); "

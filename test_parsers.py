@@ -2339,6 +2339,31 @@ def seattle_safety_net_check():
     print("  ok   seattle safety net            blocked room held 7 days, past nights drop, then expires; recovers clean")
 
 
+def city_archive_check():
+    """Dec 31 2026: a city keeps its past shows (archive.json) and their pages, like Portland; the sitemap leaves them out."""
+    import datetime as _dt
+    import tempfile
+    import build_city as bc
+    city, r = bc._city("seattle"), lambda d, t: {"venue": "Neumos", "date": d, "title": t, "time": "8:00 PM"}
+    portland, T = bc.bs.ARCHIVE, bc._today()
+    day = lambda n: (T + _dt.timedelta(days=n)).isoformat()
+    with tempfile.TemporaryDirectory() as d:
+        bc.archive_past(d, [[r(day(-1), "Old One")]], T - _dt.timedelta(days=1), city)
+        now = [r(day(0), "Tonight"), r(day(3), "Later")]
+        past = bc.archive_past(d, [now, [r(day(-1), "Old One"), r(day(0), "Pulled Early")]], T, city)
+        bc.write_pages(city, now, [], d, past)
+        pages = set(os.listdir(os.path.join(d, "show")))
+        sm = open(os.path.join(d, "sitemap.xml")).read()
+    names = sorted(s["title"] for s in past)
+    want = {f"{day(-1)}-neumos-old-one", f"{day(0)}-neumos-pulled-early", f"{day(0)}-neumos-tonight", f"{day(3)}-neumos-later"}
+    if (names != ["Old One", "Pulled Early", "Tonight"] or not want <= pages or "old-one" in sm or "neumos-tonight" not in sm
+            or bc.bs.ARCHIVE != portland):
+        print(f"  FAIL city archive                  {names}; pages missing {want - pages}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   city archive                  past shows kept once, pages stay up, sitemap upcoming only")
+
+
 def seattle_townhall_check():
     """Town Hall Seattle (Dec 14 2026 capture): the Tribe feed is 49 events, mostly talks; the reader keeps
     the concerts (music words in the title or description, never Civics / Science)."""
@@ -2720,6 +2745,7 @@ if __name__ == "__main__":
     eventbrite_series_check()
     seattle_city_check()
     seattle_safety_net_check()
+    city_archive_check()
     seattle_townhall_check()
     seattle_rooms_check()
     seattle_rooms2_check()
