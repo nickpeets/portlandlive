@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2026-12-31 -- Seattle: Conor Byrne, Slim's, Black Lodge and Blue Moon
+Nick tapped "Add all four rooms". Conor Byrne's calendar page (JSON), Slim's VenuePilot list, Black Lodge from The Vera
+Project's list, and Blue Moon's public Google Calendar (crafts, karaoke, bingo and DJ nights dropped).
+
 ### 2026-12-31 -- Seattle: Sea Monster's first read forgotten
 Its first read took every weekly night through 2030 (403 rows). The trimmed read (93) then looked like a broken page and
 the safety net added the rest back. That one room's entry was cleared from seattle/last_good.json.

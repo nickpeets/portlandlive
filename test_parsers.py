@@ -2370,6 +2370,29 @@ def portland_dec31_check():
     print("  ok   Portland Dec 31: The Old Church's own calendar, Tomorrow Theater comedy, Montavilla Station")
 
 
+def seattle_bluemoon_check():
+    """Dec 31 2026: Blue Moon Tavern's calendar keeps its bands and drops crafts, karaoke, bingo and DJ nights."""
+    import datetime as _dt
+    import city_seattle as cs
+    ev = lambda n, day, title, extra="": (f"BEGIN:VEVENT\r\nUID:{n}\r\nDTSTART;TZID=America/Los_Angeles:{day}T190000\r\n"
+                                          f"DTEND;TZID=America/Los_Angeles:{day}T233000\r\n{extra}SUMMARY:{title}\r\nEND:VEVENT\r\n")
+    ics = ("BEGIN:VCALENDAR\r\nX-WR-TIMEZONE:America/Los_Angeles\r\n" + ev(1, "20270102", " Brivele\\, Fruit Dove")
+           + ev(2, "20270103", "Art & Crafts Night with Rosa! Come draw with us!") + ev(3, "20270103", "Karaoke With Rio!")
+           + ev(4, "20270105", "DJsinaDiveBar! Bonus Tuesday! Open Decks all night long!") + ev(5, "20270112", "DJs in a Dive Bar: Vinyl Night")
+           + ev(6, "20270119", "Bingo and Beats") + ev(7, "20270204", "Dad Band Karaoke")
+           + ev(8, "20270104", "Andy Coe Band", "RRULE:FREQ=WEEKLY;BYDAY=MO\r\n") + "END:VCALENDAR\r\n")
+    rows = cs.parse_bluemoon(ics, _dt.date(2026, 12, 31))
+    band = [r["date"] for r in rows if r["title"] == "Andy Coe Band"]
+    ok = [(r["date"], r["time"], r["title"], r["venue"]) for r in rows if r["title"] != "Andy Coe Band"] == [
+        ("2027-01-02", "7:00 PM", "Brivele, Fruit Dove", "Blue Moon Tavern")] and band[:1] == ["2027-01-04"] and len(band) == 6
+    if ok:
+        print("  ok   Blue Moon Tavern: bands kept, crafts, karaoke, bingo and DJ nights dropped, a weekly band held to 45 days")
+    else:
+        print(f"  FAIL Blue Moon Tavern: {rows}")
+        print("GATE FAILURE")
+        sys.exit(1)
+
+
 def seattle_round4_check():
     """Dec 31 2026: seven Seattle rooms read from their own lists (Tractor had 15 of its 82 nights, Sunset none)."""
     import datetime as _dt
@@ -3234,6 +3257,7 @@ if __name__ == "__main__":
     seattle_city_check()
     seattle_safety_net_check()
     seattle_round4_check()
+    seattle_bluemoon_check()
     portland_dec31_check()
     city_archive_check()
     city_health_check()
