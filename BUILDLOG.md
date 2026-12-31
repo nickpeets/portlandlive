@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Resale links outlast a dead ticket list; Portland's leads drop Seattle's rooms
+
+**2026-12-31** (all three tries timed out on Seattle's 9:49 AM build and 520 links were gone until a rebuild). When the Vivid catalog won't come, a show keeps the resale link it had (same venue, date and title, or the room's only show that day) for up to three days, and the health report says so; leads.json records the day the list last came as vivid_checked. Portland's leads now count only Oregon and southwest Washington rooms: Seattle and Spokane rooms were crowding the 200-name list. Tests: vivid keep.
+
 ### cd5940da — Neumos and Barboza lists asked for with Chrome's handshake
 
 **2026-12-31** (daily auto-repair, second pass). The build on a57c252f (fd195d78) read Central Saloon in full (31 to Mar 31, was 12 to Jan 16), but both Load More lists answered the runner's plain request with 406, so Neumos stayed at its page's 12 and Barboza read 11 from its page. A 406 never reached the browser-headers retry in fetch(). Both sources are now on the TLS tier with the bare list address as a second door, and _read() retries any 406 on the other tier. Test: seattle whole lists. Proven on the next build (c422280f): Neumos 71 to Sep 21, Barboza 51 to Jun 18, all with poster, time, age and ticket link; six shows kept their old address; none lost; Seattle 1,125 -> 1,254. Egan's added ten February nights by itself.
