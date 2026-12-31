@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:15:15+00:00",
+  "at": "2026-12-31T22:29:23+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -45,7 +45,7 @@
         "Cannonball Arts": 1,
         "Substation": 1,
         "Meydenbauer Center": 1,
-        "Bottlerocket Social Hall Seattle": 1,
+        "Bottlerocket Social Hall": 1,
         "Chateau Ste. Michelle": 1
       }
     },
@@ -106,7 +106,7 @@
         "Substation": 1,
         "Meydenbauer Center": 1,
         "New Life Church": 1,
-        "Bottlerocket Social Hall Seattle": 1,
+        "Bottlerocket Social Hall": 1,
         "accesso ShoWare Center": 1,
         "Chateau Ste. Michelle": 1,
         "Dune Peninsula": 1
@@ -168,7 +168,7 @@
         "Rialto Theater": 3,
         "Barboza": 2,
         "The Shop": 2,
-        "Angel Of The Winds Arena": 2,
+        "Angel of the Winds Arena": 2,
         "Federal Way PAEC": 2,
         "Temple Theatre": 2,
         "Vashon Center for the Arts": 2,
@@ -178,10 +178,10 @@
         "Galaxy at Muckleshoot Casino Resort": 1,
         "Cannonball Arts": 1,
         "Substation": 1,
-        "McMenamins Elks Temple": 1,
+        "Spanish Ballroom": 1,
         "Meydenbauer Center": 1,
         "New Life Church": 1,
-        "Bottlerocket Social Hall Seattle": 1,
+        "Bottlerocket Social Hall": 1,
         "accesso ShoWare Center": 1,
         "Chateau Ste. Michelle": 1,
         "Dune Peninsula": 1
@@ -230,7 +230,7 @@
     },
     "crocodile": {
       "url": "https://www.thecrocodile.com/",
-      "bytes": 257262,
+      "bytes": 187290,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -328,7 +328,7 @@
     },
     "fremontabbey": {
       "url": "https://fremontabbey.org/events/",
-      "bytes": 253612,
+      "bytes": 253613,
       "via": "plain",
       "hints": [
         "eventbrite.com",
@@ -338,7 +338,7 @@
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1111714,
+      "bytes": 1111492,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -358,7 +358,7 @@
     },
     "substation": {
       "url": "https://www.substationseattle.com/",
-      "bytes": 153584,
+      "bytes": 153585,
       "via": "plain",
       "hints": [
         "eventbrite.com"
@@ -388,7 +388,10 @@
     },
     "centralsaloon": {
       "url": "https://www.centralsaloon.com/",
-      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
+      "bytes": 286667,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
     },
     "comedyunderground": {
       "url": "https://www.comedyunderground.com/",
@@ -458,7 +461,12 @@
     },
     "stg": {
       "url": "https://www.stgpresents.org/events",
-      "error": "ChallengeError: challenge status 202 from https://www.stgpresents.org/events"
+      "bytes": 459673,
+      "via": "tls",
+      "hints": [
+        "ticketmaster.com"
+      ],
+      "aeg_ids": []
     },
     "tractor-wpjson": {
       "url": "https://www.tractortavern.com/wp-json/",
@@ -497,7 +505,10 @@
     },
     "centralsaloon-wpjson": {
       "url": "https://www.centralsaloon.com/wp-json/",
-      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/wp-json/"
+      "bytes": 758224,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
     },
     "laughs-wpjson": {
       "url": "https://www.laughscomedyclub.com/wp-json/",
@@ -766,7 +777,7 @@
     },
     "fremontabbey-events": {
       "url": "https://fremontabbey.org/events/?format=json",
-      "bytes": 253612,
+      "bytes": 253613,
       "via": "plain",
       "hints": [
         "eventbrite.com",
@@ -783,7 +794,7 @@
     },
     "conorbyrne": {
       "url": "https://www.conorbyrnepub.com/",
-      "bytes": 184398,
+      "bytes": 163165,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -812,7 +823,7 @@
     },
     "bluemoon": {
       "url": "https://www.thebluemoonseattle.com/",
-      "bytes": 715743,
+      "bytes": 715898,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -821,7 +832,7 @@
     },
     "darrells": {
       "url": "https://www.darrellstavern.com/",
-      "bytes": 142742,
+      "bytes": 142869,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
@@ -832,7 +843,7 @@
     },
     "slims": {
       "url": "https://www.slimslastchance.com/",
-      "bytes": 675782,
+      "bytes": 675803,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -860,13 +871,13 @@
     "jazzalley-2": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp?page=2",
       "bytes": 38137,
-      "via": "plain",
+      "via": "tls",
       "hints": [],
       "aeg_ids": []
     },
     "bluemoon-frames": {
       "url": "https://www.thebluemoonseattle.com/calendar",
-      "bytes": 217094,
+      "bytes": 217170,
       "via": "frames",
       "hints": [
         "google.com/calendar"
@@ -875,7 +886,7 @@
     },
     "whitehorse-frames": {
       "url": "https://www.thewhitehorseaustin.com/",
-      "bytes": 71557,
+      "bytes": 71561,
       "via": "frames",
       "hints": [],
       "aeg_ids": []

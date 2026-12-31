@@ -13,6 +13,9 @@ asked once per show, only about shows marked going, and could ask before your st
 show at a time, says whether you hearted it or said you were going, and takes I was there / Didn't make it / Ask me later. The
 app opens it by itself once per show (last 21 days); the bell has one row for it, and your page has a card at the top (app
 and website). "Didn't make it" takes back the heart and the going mark, as before.
+### 2026-12-31 -- Seattle: Sea Monster's first read forgotten
+Its first read took every weekly night through 2030 (403 rows). The trimmed read (93) then looked like a broken page and
+the safety net added the rest back. That one room's entry was cleared from seattle/last_good.json.
 
 ### Seattle and Austin: the tonight map, festival pages and Further Out
 
