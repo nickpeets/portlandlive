@@ -63,6 +63,9 @@ VIVID_ZIPS = {zips}   # resale links: ticket catalog rows in these ZIP areas
 VIVID_ALIASES = {{}}          # the catalog's spelling -> ours, from the build log's "Vivid venues we don't carry"
 PICK_ROOMS = set()          # the big rooms, for Nick's Picks
 TONIGHT_ROOMS = []          # the daily TONIGHT post: four lists of rooms, biggest first (see city_austin.py)
+FAR_AREAS = []              # Further Out: (town, "lat,lon", miles) for towns about an hour away (see city_austin.py)
+FAR_ROOMS = set()          # ...and the rooms there; the build log lists the ones we don't carry
+FAR_NEAR = set()           # small rooms 20+ miles out that are already in the feed
 CENTER = "{center}"
 RADIUS = 25
 MIN_SHOWS = 100             # the feed alarm's floor: raise to about half a normal night once the rooms are in
@@ -352,6 +355,8 @@ def state_of(key):
     e = json.load(open(P("history", key + ".json"), encoding="utf-8"))["entries"] if has("history", key + ".json") else []
     add(e, False, f"On This Day stories: {len(e)}")
     add(re.search(r"TONIGHT_ROOMS\s*=\s*\[\s*\[", rd(f"city_{key}.py")), True, "rooms for the daily TONIGHT post (TONIGHT_ROOMS)")
+    add(re.search(r"FAR_ROOMS\s*=\s*\{", rd(f"city_{key}.py")), False, "Further Out rooms (FAR_AREAS, FAR_ROOMS)")
+    add(has(key, "festivals.json"), False, "festivals (<key>/festivals.json)")
     add(re.search(rf"GHOSTS_{code.upper()}\b", s), False, "closed rooms to find (ghost venues)")
     if listed:
         add("noindex" not in page and f"'{code}'" in re.search(r"WEB_CITIES = \[(.*?)\]", s).group(1) and f'href="/{key}/"' in s

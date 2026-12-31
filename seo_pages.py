@@ -292,8 +292,8 @@ class Pages:
         b = self.base
         if not b:
             return html
-        for a in ('href="/show/', 'href="/venue/', 'href="/#/', f'{SITE}/show/', f'{SITE}/venue/'):
-            html = html.replace(a, a.replace("/show/", b + "/show/").replace("/venue/", b + "/venue/").replace('"/#/', '"' + b + "/#/"))
+        for a in ('href="/show/', 'href="/venue/', 'href="/#/', f'{SITE}/show/', f'{SITE}/venue/', f'{SITE}/festival/'):
+            html = html.replace(a, a.replace("/show/", b + "/show/").replace("/venue/", b + "/venue/").replace("/festival/", b + "/festival/").replace('"/#/', '"' + b + "/#/"))
         html = html.replace('href="/"', f'href="{b}/"').replace(json.dumps(SITE + "/"), json.dumps(SITE + b + "/"))
         return html.replace(f'href="{b}/show/assets/', 'href="/show/assets/')   # one shared stylesheet
 

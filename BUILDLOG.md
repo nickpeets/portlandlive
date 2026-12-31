@@ -8,6 +8,13 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 **2026-12-31** (Nick: "I don't want to see an ad for a sweater on a music listings site"; "the user should get something"; "I like the Easter egg, and I like that it kind of glitches"). `/promoted.json` holds paid spots (format in the comment above `promoLoad` in index.html); it is empty, so nothing shows. One box, after the eighth show of the plain list, website only, always marked AD. An entry with no deal is ignored. `"draft":true` shows only at `?promo=<id>`, for the promoter's OK. GoatCounter counts promo/<id>/seen, found, copied and tickets, once per page load. About now has a FAQ, which is where promoters are told to write in (hidden in the apps: Apple 3.1.3(g)). The label says AD because the FTC's native ad guide rejects "Promoted".
 
+### Seattle and Austin: the tonight map, festival pages and Further Out
+
+**2026-12-31** (Nick: "we should have the same operating structure in any city."). Each city's build finds its rooms' spots
+for the map, reads the towns an hour out from Ticketmaster (only rooms named in city_<key>.py) and builds festival pages from
+`<key>/festivals.json`. Austin opens with Free Week, Jan 7-9: every room and night, read off the district's own posters.
+Tacoma Comedy Club and San Antonio's comedy club are left out. The "new venues" line now knows each city's faraway rooms.
+
 ### TONIGHT picks, hand-added shows and fixes for every city
 
 **2026-12-31** (Nick: "we should have the same operating structure in any city."). Seattle's and Austin's builds now pick each night's TONIGHT show the way Portland's does and draw its Instagram picture in a new look (Nick: "revisit the design"): the city's rainy background and raindrop, the band's photo as a taped print, and the room, day and time on a ticket. Files: `<city>/tonight/posts.json`, rooms from `TONIGHT_ROOMS` in city_<city>.py. Nothing posts by itself; Supabase still reads only Portland's file. `postcheck.py --tonight --city <city>` checks them. DROP_SHOWS now works in every city, and a show added by hand goes in `<city>/hand_shows.json`. The picks also skip jam nights and drop "(18+)", "(2 nights!)" and "w/ Support TBA" from names, Portland included. NEW_CITY.md section 7 lists everything an open city runs.

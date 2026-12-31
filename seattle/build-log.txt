@@ -7,7 +7,10 @@ Seattle: build for 2026-12-31
   El Corazon + The Funhouse (calendar): 78 shows
   Neumos (events): 71 shows
   Barboza (events): 51 shows
-  Central Saloon (JSON-LD): 31 shows
+  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://centralsaloon.com/music-events/ (https://centralsaloon.com/music-events/)
+  note: Central Saloon (JSON-LD): nothing at its main address, trying https://www.centralsaloon.com/
+  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://www.centralsaloon.com/ (https://www.centralsaloon.com/)
+  Central Saloon (JSON-LD): 0 shows
   The Royal Room (calendar): 46 shows
   Substation (event feed): 51 shows
   Dimitriou's Jazz Alley (calendar): 80 shows
@@ -19,19 +22,23 @@ Seattle: build for 2026-12-31
   Laughs Comedy Club (Eventbrite list): 92 shows
   Unexpected Productions (Tribe REST): 177 shows
   Tractor Tavern (Opendate list): 71 shows
-  Sunset Tavern (its Shows page): 0 shows
+  note: next-month button failed (TimeoutError); kept 2 month(s)
+  Sunset Tavern (its Shows page): 56 shows
   note: Wix https://www.seamonsterlounge.com: warmup 18 event(s), hasMore=True
   note: Wix https://www.seamonsterlounge.com: API 403 of total 403; most: [('Tarik & Friends', 42), ('Bigtooth', 42), ('Dub Lounge International', 42), ('Hurricane Dreamz', 42), ('Hot Rod', 42)]
   note: Wix https://www.seamonsterlounge.com: 408 canceled event(s); most: [('JAMMAH', 47), ('Sea Monster Salsa Saturday', 25), ('Black Dogs', 23), ('Emerald City Ragtime Band', 22), ('Paige Sandusky Band', 16), ('CELESTIAL NAVIGATION', 16)]
-  Sea Monster Lounge (Wix Events): 403 shows
+  Sea Monster Lounge (Wix Events): 93 shows
   The Vera Project (its calendar): 25 shows
   Add-a-Ball (VenuePilot): 26 shows
   Clock-Out Lounge (TicketWeb list): 24 shows
   The Rabbit Box (Squarespace): 24 shows
+  KEPT: Central Saloon -- scraped 0 today; showing 31 from the last good scrape (0 day(s) ago)
+  KEPT: Sea Monster Lounge -- scraped 93 (usually ~403); added back 310 (0 day(s) ago)
   note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2026-12-31 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
   Ticketmaster: 2 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
   Ticketmaster: 600 events -> 108 matched to venue rows, 470 added
+  Tidied titles: 2299 rows -> 2294
   Not shows: 6 row(s) dropped
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
@@ -39,50 +46,60 @@ Seattle: build for 2026-12-31
       - The Funhouse: KARAOKE
       - The Royal Room: The Bushwick Book Club Seattle: Homer’s The Odyssey
       - Darrell's Tavern: DARRELL’S NYE KARAOKE COUNTDOWN
-  Show kinds: {'other': 51, 'comedy': 9}
+  Show kinds: {'other': 51, 'comedy': 10}
   Ticketmaster: 59 resale-only links replaced with the venue's own page
   Title renames: 1 row(s) renamed from TITLE_RENAMES
-  Same-act twins: 2 row(s) merged into the listing already there (one act, one room, one night)
+  Same-act twins: 1 row(s) merged into the listing already there (one act, one room, one night)
   Multi-show nights: 67 row(s) carry more than one show time (early + late)
   dawn time: '3l3d3p' @ Barboza 2027-02-13 6:30 AM -> 6:30 PM
   Left out: 32 show(s) at excluded rooms
   Address kept: 2027-01-09-el-corazon-for-the-love-invitational-w-con-crete-dyspherix-forced-to-watch-hillside-77-hell-awaits-the-slayer-tribute-lilith-re-buried-karaoke -> 2027-01-09-el-corazon-for-the-love-invitational-w-con-crete-dyspherix-forced-to-watch-hillside-77-hell-awaits-the-slayer-tribute-lilith-karaoke
-  Address kept: 2027-02-16-neumos-gutta-child-tour-w-tiger-lewis -> 2027-02-16-neumos-gutta-child-tour
-  Address kept: 2027-03-11-tractor-tavern-graham-barham-club-country-tour-w-hunt-pipkin -> 2027-03-11-tractor-tavern-graham-barham-club-country-tour
-  Address kept: 2027-03-15-neumos-bo-staloch-w-ryman -> 2027-03-15-neumos-bo-staloch-the-too-big-too-big-tour
-  Address kept: 2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quintet -> 2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quartet
-  Address kept: 2027-03-20-emerald-city-comedy-club-nicole-byer -> 2027-03-20-emerald-city-comedy-club-nicole-byer-ages-21
-  Address kept: 2027-03-28-neumos-charlotte-adig-ry-bolis-pupul -> 2027-03-28-neumos-charlotte-adigery-w-bolis-pupul
-  Address kept: 2027-03-31-neumos-butcher-brown -> 2027-03-31-neumos-butcher-brown-21-and-over
-  Address kept: 2027-04-08-neumos-gus-dapperton-w-booyah-kids -> 2027-04-08-neumos-gus-dapperton
-  Address kept: 2027-04-13-neumos-destroy-boys-w-illuminati-hotties-the-rat-utopia-experiment -> 2027-04-13-neumos-destroy-boys
+  Address kept: 2027-01-28-the-rabbit-box-christie-len-e -> 2027-01-28-the-rabbit-box-christie-len-e-at-the-rabbit-box
   Address kept: 2027-01-28-tractor-tavern-kbcs-presents-an-evening-with-steve-poltz-partially-seated-winter-tour-2027 -> 2027-01-28-tractor-tavern-an-evening-with-steve-poltz-partially-seated-winter-tour-2027
   Address kept: 2027-01-30-clock-out-lounge-the-drowns-w-vic-bondi-and-his-issues-the-chloroforms -> 2027-01-30-clock-out-lounge-clock-out-lounge-presents-the-drowns-w-vic-bondi-and-his-issues-the-chloroforms
+  Address kept: 2027-02-04-the-rabbit-box-peter-bradley-adams-w-hillary-fretland -> 2027-02-04-the-rabbit-box-peter-bradley-adams-w-hillary-fretland-at-the-rabbit-box
   Address kept: 2027-02-05-clock-out-lounge-the-briefs-record-release-w-the-darts-the-neins-dj-thirst-n-howl -> 2027-02-05-clock-out-lounge-clock-out-lounge-presents-the-briefs-record-release-w-the-darts-the-neins-dj-thirst-n-howl
   Address kept: 2027-02-06-clock-out-lounge-the-mummies-w-the-hi-line-lanes-suprrr-powrrr -> 2027-02-06-clock-out-lounge-sold-out-clock-out-lounge-presents-the-mummies-w-the-hi-line-lanes-suprrr-powrrr
   Address kept: 2027-02-07-clock-out-lounge-2nd-show-added-the-mummies-w-special-guests-tba -> 2027-02-07-clock-out-lounge-clock-out-lounge-presents-2nd-show-added-the-mummies-w-special-guests-tba
   Address kept: 2027-02-09-clock-out-lounge-el-corazon-presents-the-sea-tac-tour-reverend-horton-heat-presents-the-sub-pop-years-plus-guests -> 2027-02-09-clock-out-lounge-sold-out-el-corazon-presents-the-sea-tac-tour-reverend-horton-heat-presents-the-sub-pop-years-plus-guests
   Address kept: 2027-02-13-tractor-tavern-jess-williamson-w-andrew-sa-night-two -> 2027-02-13-tractor-tavern-jess-williamson-w-guests-night-two
+  Address kept: 2027-02-16-neumos-gutta-child-tour-w-tiger-lewis -> 2027-02-16-neumos-gutta-child-tour
   Address kept: 2027-02-20-tractor-tavern-eddie-9v-w-jesse-roper -> 2027-02-20-tractor-tavern-eddie-9v-w-guests
+  Address kept: 2027-03-04-the-rabbit-box-maia-sharp -> 2027-03-04-the-rabbit-box-maia-sharp-at-the-rabbit-box
   Address kept: 2027-03-05-clock-out-lounge-knoll-w-undulation-smearing -> 2027-03-05-clock-out-lounge-clock-out-lounge-presents-knoll-w-undulation-smearing
+  Address kept: 2027-03-11-tractor-tavern-graham-barham-club-country-tour-w-hunt-pipkin -> 2027-03-11-tractor-tavern-graham-barham-club-country-tour
+  Address kept: 2027-03-15-neumos-bo-staloch-w-ryman -> 2027-03-15-neumos-bo-staloch-the-too-big-too-big-tour
+  Address kept: 2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quintet -> 2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quartet
+  Address kept: 2027-03-20-emerald-city-comedy-club-nicole-byer -> 2027-03-20-emerald-city-comedy-club-nicole-byer-ages-21
+  Address kept: 2027-03-27-the-rabbit-box-cory-branan -> 2027-03-27-the-rabbit-box-cory-branan-at-the-rabbit-box
+  Address kept: 2027-03-28-neumos-charlotte-adig-ry-bolis-pupul -> 2027-03-28-neumos-charlotte-adigery-w-bolis-pupul
+  Address kept: 2027-03-31-neumos-butcher-brown -> 2027-03-31-neumos-butcher-brown-21-and-over
+  Address kept: 2027-04-08-neumos-gus-dapperton-w-booyah-kids -> 2027-04-08-neumos-gus-dapperton
+  Address kept: 2027-04-13-neumos-destroy-boys-w-illuminati-hotties-the-rat-utopia-experiment -> 2027-04-13-neumos-destroy-boys
+  Address kept: 2027-04-15-the-rabbit-box-alberto-lombardi -> 2027-04-15-the-rabbit-box-alberto-lombardi-at-the-rabbit-box
   Address kept: 2027-05-06-clock-out-lounge-sex-mex-w-wimps-killbuzz -> 2027-05-06-clock-out-lounge-clock-out-lounge-presents-sex-mex-w-wimps-killbuzz
-  Addresses kept: 20 show(s) whose title changed since the last feed
-  Vivid: 1020 catalog nights at our rooms -> 572 resale links
-  Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 88; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 48; ShoWare Center 28; Q Nightclub - Seattle 25; Angel of the Winds Arena 24; Mount Baker Theatre 21; Tacoma Dome 19; Alaska Airlines Arena 18; Edmonds Center for the Arts 17; Arctic Club Hotel 16; Seattle University Redhawk Center 15; Tacoma Little Theatre 14; Federal Way Performing Arts Center 13; Bagley Wright Theatre 12; Baba Yaga 11; National Nordic Museum 10; Muckleshoot Events Center 8; Nate Jacksons Super Funny Comedy Club 8; Woodland Park Zoo 8; Suquamish Clearwater Casino 7; Starfire Sports Complex 7; McMenamins Elks Temple 6; Seattle Public Library 6; Emerald Queen Casino 6; Airport Tavern 6; Bainbridge Performing Arts 6; APEX Art and Culture Center 5
-  Affiliate links: 218 Ticketmaster, 572 Vivid resale, of 2135 shows
+  Address kept: 2027-01-23-tractor-tavern-city-of-the-sun -> 2027-01-23-tractor-tavern-the-crocodile-presents-city-of-the-sun
+  Address kept: 2027-02-12-tractor-tavern-jess-williamson-w-andrew-sa-night-one -> 2027-02-12-tractor-tavern-jess-williamson-w-andrew-sa-2-show-pass
+  Addresses kept: 27 show(s) whose title changed since the last feed
+  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
+  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
+  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
+  WARN: Vivid: catalog didn't come; 572 resale links kept from 2026-12-31
+  Affiliate links: 218 Ticketmaster, 572 Vivid resale, of 2186 shows
   Affiliate audit: 218 tracked link(s); 0 need a look
-  HEALTH: venue Sunset Tavern, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue Central Saloon, kind zero, scraped 0, shown 31, since 2026-12-31, drops 2027-01-08, days 0, why ChallengeError: challenge status 202 from https://www.centralsaloon.com/
+  HEALTH: venue Sea Monster Lounge, kind partial, scraped 93, usual 403, added 310, since 2026-12-31, drops 2027-01-08, days 0
+  HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 572 links kept from 2026-12-31, dropped after 3 days.
   band edits: 5
-  Act keys: 1898 rows with acts, 528 first seen today (528 upcoming)
+  Act keys: 1950 rows with acts, 56 first seen today (56 upcoming)
   Picks: 22 candidates, 16 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,966); Brandi Carlile: Burn The Set (52,966); Brandi Carlile: Burn The Set (52,966); Brandi Carlile: Burn The Set (52,966); High On Fire (18,646)
-  News: 1 new line(s): 3 new venues on the calendar: Sea Monster Lounge, Add-a-Ball and The Vera Project.
-Archive: +5 new past show(s), 168 total in archive.json
+  News: 1 new line(s): New venue: Sunset Tavern — 56 shows on the calendar.
+Archive: +1 new past show(s), 169 total in archive.json
   SEO page skipped (name too long): show/2026-12-18-el-corazon-rain-city-doom-fest-2026-w-yob-king-woman-earthless-c...
-  Pages: 2280 show pages, 68 venue pages; hubs tonight 23, week 100, weekend 52 (/seattle)
-  Sitemap: 2208 urls
-  newsletter picture kept as is (URLError): https://www.jazzalley.com/www-home/gallery/kgb2023_3.jpg
+  Pages: 2331 show pages, 68 venue pages; hubs tonight 24, week 104, weekend 54 (/seattle)
+  Sitemap: 2259 urls
 Wrote seattle/newsletter/latest.html (7 nights, 3 pictures, 4 comedy, 0 Liner Notes)
-Wrote 2135 Seattle shows across 60 venues ({'venue feed': 1698, 'ticketmaster': 437}); 68 rooms in venues.json
+Wrote 2186 Seattle shows across 61 venues ({'venue feed': 1752, 'ticketmaster': 434}); 68 rooms in venues.json
      403  Sea Monster Lounge
      177  Unexpected Productions
      114  Chop Suey
@@ -91,10 +108,11 @@ Wrote 2135 Seattle shows across 60 venues ({'venue feed': 1698, 'ticketmaster': 
       79  Dimitriou's Jazz Alley
       78  The Neptune Theatre
       73  Laughs Comedy Club
-      73  Tractor Tavern
       71  Neumos
+      69  Tractor Tavern
       59  Hidden Hall
       59  The Crocodile
+      56  Sunset Tavern
       52  Substation
       51  Barboza
       47  Nectar Lounge
@@ -103,7 +121,7 @@ Wrote 2135 Seattle shows across 60 venues ({'venue feed': 1698, 'ticketmaster': 
       42  El Corazon
       32  The Funhouse
       31  Central Saloon
-      30  The Rabbit Box
+      29  The Rabbit Box
       26  Add-a-Ball
       26  The Showbox
       25  Showbox SoDo
@@ -122,4 +140,3 @@ Wrote 2135 Seattle shows across 60 venues ({'venue feed': 1698, 'ticketmaster': 
       10  Town Hall Seattle
        7  Pantages Theater
        7  Benaroya Hall
-       6  Skylark Cafe
