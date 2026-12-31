@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Eventbrite organizer pages are scrolled to the end
+
+**2026-12-31**. Fallout's page now loads 12 more each time the bottom is reached (no "Show more" button), so the reader stopped at 36 of 47 and missed shows into February (Jenny Zigrino, Madd House). It now scrolls until the list is done, Portland's Ponderosa included. Not read: the later dates of a repeating show, which are only in Eventbrite's checkout calendar, and its robots.txt bars that page. Each entry gives its next date, and Fallout's own page has the next 24 nights.
+
 ### Austin: Fallout's list came back with holes; skipped nights are held
 
 **2026-12-31**. Fallout Theater's Eventbrite page says 47 shows, but one build read 36 and the next 22, so seven shows on sale (The Blade, Midnight Church and others) left the feed with no warning. The show-more list is now read a second time when it falls short of the page's own total (Portland's Ponderosa too), the log says how many of how many, and a source marked "patchy" (Fallout, The Green Room) keeps a skipped night 3 days after it was last read. The seven are put back.

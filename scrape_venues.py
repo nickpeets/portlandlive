@@ -7786,7 +7786,7 @@ def _eb_more_events(html, fetcher=None, label="Eventbrite", max_pages=6, org_url
                 from fetch_headless import fetch_headless_capture
                 got = fetch_headless_capture(org_url, ("/api/", "showmore", "/organizers/"), max_bodies=60,
                                              click='button:has-text("Show more"), a:has-text("Show more")',
-                                             click_times=max_pages)
+                                             click_times=max_pages, scrolls=max_pages + 2)
                 bodies.append(f"<!-- browser: {len(got)} response(s) -->")
                 for u, st, t in got:
                     bodies.append(f"<!-- {u} {st} -->\n{(t or '')[:60000]}")
