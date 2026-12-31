@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T19:56:20+00:00",
+  "generated": "2026-12-31T20:20:50+00:00",
   "city": "Seattle",
   "source": "Ticketmaster + venue feeds",
   "counts": {
@@ -8,7 +8,33 @@
   },
   "health": {
     "checked": "2026-12-31",
-    "items": []
+    "items": [
+      {
+        "venue": "Central Saloon",
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 31,
+        "since": "2026-12-31",
+        "drops": "2027-01-08",
+        "days": 0,
+        "why": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
+      },
+      {
+        "venue": "Laughs Comedy Club",
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 92,
+        "since": "2026-12-31",
+        "drops": "2027-01-08",
+        "days": 0,
+        "why": "ChallengeError: challenge signature 'One moment' from https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100"
+      },
+      {
+        "venue": "Resale ticket list",
+        "kind": "note",
+        "text": "Vivid's list didn't come; 569 links kept from 2026-12-31, dropped after 3 days."
+      }
+    ]
   },
   "shows": [
     {
