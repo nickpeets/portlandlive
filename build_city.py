@@ -67,7 +67,8 @@ def _rendered(url, frames=False):
     if frames:   # the embedded calendar only: the page around it is large
         page = fetch_headless.fetch_headless(url, settle_s=12, frames=True)
         return page[page.find("<!-- frame "):] if "<!-- frame " in page else ""
-    return fetch_headless.fetch_headless(url, settle_s=8, click_next="#timely-next-month-arrow", times=2)
+    return fetch_headless.fetch_headless(url, settle_s=8, click_next="#timely-next-month-arrow", times=2,
+                                         grab=r"timely\.fun/api/calendars/\d+/events\?")   # the posters are only in its data
 
 
 def _today():
@@ -563,6 +564,16 @@ def far_events(city, today, have, cache):
     return out
 
 
+_BZ_SMALL = re.compile(r"(images\.zoogletools\.com/.*?/b%3A)[^/]+")
+
+
+def big_pictures(shows):
+    """Bandzoogle calendars link a 125-200 px copy of each picture; ask its image server for the 1000 px one."""
+    for s in shows:
+        if "zoogletools" in (s.get("imageUrl") or ""):   # [["resize",[1000,null,{"withoutEnlargement":true,"fit":"outside"}]]]
+            s["imageUrl"] = _BZ_SMALL.sub(r"\g<1>W1sicmVzaXplIixbMTAwMCxudWxsLHsid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlLCJmaXQiOiJvdXRzaWRlIn1dXV0%3D", s["imageUrl"])
+
+
 def mark_far(city, shows):
     """outOfTown on the shows at the city's faraway rooms: off the everyday feed, under Further Out (Portland's rule,
     Nick, Sep 21 and Dec 31 2026: an hour or more away, and smaller rooms about 20 miles out; big stages stay)."""
@@ -762,6 +773,7 @@ def build(key):
         print(f"  Leads skipped ({type(e).__name__}: {e})")
     from collections import Counter
     by_src = Counter("ticketmaster" if s.get("_tm") else "venue feed" for s in shows)
+    big_pictures(shows)
     pub = public(shows)
     # Act-level firstSeen + <city>/new-acts.json for band alerts (Portland's pass); the slug pass is the fallback.
     try:
@@ -769,6 +781,14 @@ def build(key):
     except Exception as e:
         print(f"  Act keys skipped ({type(e).__name__}: {e}); firstSeen by slug")
         first_seen(pub, path, today)
+    try:   # shows whose calendar gave no picture: their own page, the band's site... (posters.py)
+        import posters
+        ov = bs.fetch_show_overrides()   # a poster a moderator set on a show's page wins, as in Portland
+        for r in pub if ov else ():
+            r["imageUrl"] = ov.get(bs.make_slug(r)) or r.get("imageUrl") or ""
+        posters.fill(pub, os.path.join(out_dir, "posters.json"), today)
+    except Exception as e:
+        print(f"  WARN: posters skipped ({type(e).__name__}: {e})")
     if getattr(city, "PICK_ROOMS", None):
         try:
             bs.mark_pick_candidates(pub, today, rooms=city.PICK_ROOMS)

@@ -45,8 +45,8 @@ TONIGHT_ROOMS = [
     ["Mohawk", "Antone's Nightclub", "3TEN ACL Live", "Continental Club", "The Parish", "Come and Take It Live"],
     ["C-Boy's Heart & Soul", "Saxon Pub", "Hotel Vegas", "Sagebrush", "Elephant Room", "Broken Spoke", "Cactus Cafe", "Hole in the Wall"],
 ]
-TONIGHT_COLORS = ((106, 68, 160), (47, 33, 72))   # Austin's purple
-TONIGHT_ACCENT = (240, 163, 95)
+TONIGHT_COLORS = ((90, 37, 3), (143, 63, 5))   # Austin's burnt orange
+TONIGHT_ACCENT = (255, 207, 143)
 CENTER = "30.2672,-97.7431"      # downtown Austin
 MIN_SHOWS = 1200                 # the feed canary's floor: about half a normal night's 2,429
 RADIUS = 25                      # Round Rock, Cedar Park, Buda; stops short of San Marcos and New Braunfels
@@ -521,6 +521,7 @@ def parse_mothership(text, today):
     import json as _json
     d = _json.loads(text)
     items, sold = [], set()
+    art = {str(i): "https://cdn.filepicker.io/api/file/" + x for i, x in enumerate(d.get("art") or []) if x}   # one per title
     for row in d["rows"]:
         day, tm, _room, n, sid = row.split(",")
         title = _re.sub(r"(?i)^(kill tony)\b.*\broom$", "Kill Tony", d["titles"][int(n)])
@@ -528,7 +529,7 @@ def parse_mothership(text, today):
         if sid.endswith("s"):
             sold.add(url)
         when = _dt.datetime.strptime(day, "%y%m%d").date()
-        items.append(("Comedy Mothership", when, f"{int(tm[:-3])}:{tm[-3:-1]} {tm[-1]}M", title, url, "", "21+", "", ""))
+        items.append(("Comedy Mothership", when, f"{int(tm[:-3])}:{tm[-3:-1]} {tm[-1]}M", title, url, art.get(n, ""), "21+", "", ""))
     rows = _comedy(_rows(items, today))
     for r in rows:
         if r["venueUrl"] in sold:
@@ -572,7 +573,8 @@ def parse_sunset(text, today):
     for c in _soup(text).select(".squadup-checkout-event-box"):
         name = _re.sub(r"\s*-?\s*Sunset Strip Comedy Club\s*$", "", _txt(c.select_one(".event-name")))
         when = _txt(c)
-        items.append(("Sunset Strip Comedy Club", _day(when, today), _clock(when), name, VENUES["Sunset Strip Comedy Club"][2], "", "", "", ""))
+        im = c.select_one("img[src^=http]")
+        items.append(("Sunset Strip Comedy Club", _day(when, today), _clock(when), name, VENUES["Sunset Strip Comedy Club"][2], im["src"] if im else "", "", "", ""))
     return _comedy(_rows(items, today))
 
 
@@ -841,11 +843,41 @@ _TIMELY_SKIP = _re.compile(r"(?i)\bclosed\b|private (party|event)")
 _CONTINENTAL = set()   # nights on the main room's calendar; the shared calendar minus these is the Gallery
 
 
+_TIMELY_ART = {}   # (night, title) -> the picture the calendar holds for it; it shows only when a night is opened
+
+
+def _timely_name(t):
+    t = _re.sub(r"\s*@\s*\d{1,2}(:\d{2})?\s*[ap]m\b", "", t, flags=_re.I)
+    return _re.sub(r"(?i)^in the jade room:\s*", "", _re.sub(r"\s+", " ", t)).strip(" ,-")
+
+
+def _timely_art(soup):
+    import datetime as _dt
+    import html as _html
+    import json as _json
+    for b in soup.select("script.grabbed"):
+        try:
+            days = _json.loads(b.string or "")["data"]["items"]
+        except (ValueError, KeyError, TypeError):
+            continue
+        for evs in days.values() if isinstance(days, dict) else [days]:
+            for e in evs if isinstance(evs, list) else []:
+                im = (e.get("images") or [{}])[0] or {}
+                big = (im.get("medium") or {}).get("url") or ((im.get("sizes") or {}).get("medium") or {}).get("url") or (im.get("small") or {}).get("url") or ""
+                try:
+                    d = _dt.date.fromisoformat((e.get("start_datetime") or "")[:10])
+                except ValueError:
+                    continue
+                if big.startswith("http"):
+                    _TIMELY_ART[(d, _timely_name(_html.unescape(e.get("title") or "")))] = big
+
+
 def _timely(text):
     import datetime as _dt
     from bs4 import BeautifulSoup
-    out = []
-    for e in BeautifulSoup(text or "", "html.parser").select(".timely-event[aria-label]"):
+    out, soup = [], BeautifulSoup(text or "", "html.parser")
+    _timely_art(soup)
+    for e in soup.select(".timely-event[aria-label]"):
         m = _TIMELY.match(e["aria-label"].strip())
         if not m or _TIMELY_SKIP.search(m.group(2)):
             continue
@@ -853,14 +885,12 @@ def _timely(text):
             d = _dt.datetime.strptime(m.group(3), "%d %B %Y").date()
         except ValueError:
             continue
-        title = _re.sub(r"\s*@\s*\d{1,2}(:\d{2})?\s*[ap]m\b", "", m.group(2), flags=_re.I)
-        title = _re.sub(r"(?i)^in the jade room:\s*", "", _re.sub(r"\s+", " ", title)).strip(" ,-")
-        out.append((d, _clock(m.group(1)), title))
+        out.append((d, _clock(m.group(1)), _timely_name(m.group(2))))
     return out
 
 
 def _timely_rows(room, nights, today):
-    return _rows([(room, d, t, title, VENUES[room][2], "", "", "", "") for d, t, title in nights], today)
+    return _rows([(room, d, t, title, VENUES[room][2], _TIMELY_ART.get((d, title), ""), "", "", "") for d, t, title in nights], today)
 
 
 def parse_continental(text, today):
@@ -975,9 +1005,10 @@ def parse_farout(text, today):
     for c in _soup(text).select("[data-list-details]"):
         name, tix = _txt(c.select_one("[data-list-title]")), c.select_one("a.primary[href^=http]")
         name = _re.sub(r"(?i)^kutx presents:\s*", "", name).strip()
+        im = c.parent.select_one("[data-list-poster] img[src^=http]") if c.parent else None
         if name:
             items.append(("The Far Out Lounge", _day(_re.sub(r"(\d{1,2}) (\d{4})", r"\1, \2", _txt(c.select_one("[data-list-date]"))), today), "", name,
-                          "https://www.thefaroutaustin.com/events.html", "", "", "", tix["href"] if tix else ""))
+                          "https://www.thefaroutaustin.com/events.html", im["src"] if im else "", "", "", tix["href"] if tix else ""))
     return _laugh_rows(items, today)
 
 
@@ -1008,8 +1039,10 @@ def parse_hideout(text, today):
     for a in _soup(text).select('a[href^="/shows/"][href*="event_id"]'):
         name, when = _txt(a.select_one(".event_name")), _txt(a.select_one(".event_date"))
         p = _re.search(r"\$\d+(?:\s*\u2013\s*\$\d+)?", when)
+        im = a.select_one("img")
+        pic = _re.search(r"https?://\S+?\.(?:jpe?g|png|webp)", f'{im.get("srcset") or ""} {im.get("src") or ""}') if im else None
         if name and not _re.search(r"(?i)student showcase|class", name):
-            items.append(("The Hideout Theatre", _day(when, today), _clock(when), name, base + a["href"], "", "", p.group(0) if p else "", ""))
+            items.append(("The Hideout Theatre", _day(when, today), _clock(when), name, base + a["href"], pic.group(0) if pic else "", "", p.group(0) if p else "", ""))
     return _comedy(_rows(items, today))
 
 
@@ -1030,11 +1063,18 @@ _BANG = _re.compile(r"\|([A-Z][a-z]{2})\|(\d{1,2})\|LIVE MUSIC\|([^|]+)\|(?:\w+d
 def parse_bangers(text, today):
     """Banger's (drawn by an Elfsight widget): the visible cards. The hidden JSON-LD is in UTC, so its evening shows
     are a day late; the cards are right."""
-    s = _soup(text)
+    s, art = _soup(text), {}
     for x in s(["script", "style"]):
         x.extract()
+    for im in s.select("img[src*=elfsightcdn]"):   # the band's picture: climb from it to the one card it sits in
+        for box in list(im.parents)[:8]:
+            names = {m.group(3).strip() for m in _BANG.finditer("|" + box.get_text("|", strip=True))}
+            if names:
+                if len(names) == 1:
+                    art.setdefault(names.pop(), im["src"])
+                break
     return _laugh_rows([("Banger's", _day(f"{m.group(1)} {m.group(2)}", today), _clock(m.group(4)), m.group(3).strip(),
-                         VENUES["Banger's"][2], "", "", "", "") for m in _BANG.finditer("|" + s.get_text("|", strip=True))], today)
+                         VENUES["Banger's"][2], art.get(m.group(3).strip(), ""), "", "", "") for m in _BANG.finditer("|" + s.get_text("|", strip=True))], today)
 
 
 # Rooms whose own site runs on SpotHopper: a public JSON list, one event per night, mixed in with bar holidays.
