@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Every city gets Portland's feed health, and a venue hunt
+
+**2026-12-31** (Nick: "Do we also have automated checking like we have in Portland for other cities?" and "feed health is the #1 priority in keeping this thing afloat"). Seattle had the 7-day safety net but no health report, so nothing told the daily repair task or the moderator menu about it. build_city.py now writes `health` into `<city>/shows.json` with Portland's own code (`city_tables()` swaps in the city's SHORT_HORIZON_OK / STALE_OK / SEASONAL_VENUES), keeps the pages of rooms that need a look in `<city>/health/`, audits five rooms each Monday, retries a dropped connection once, and on hand-started runs reads the pages the probe just saved (Jazz Alley hung up on the second request). New check in both cities, `ran_dry()`: a room down to 40% of its usual nights with nothing two weeks out. It is written from a real miss: the Triple Door's reader never opened the next month, so 24 January nights were missing (Los Lobos x4, Elvin Bishop); fixed, as is Little Red Hen's next month (cal_jan27.html). A month grid's last cells no longer land in the wrong month. New readers: Darrell's Tavern (21 nights) and Egan's Ballard Jam House (13). `cities.py` lists cities from the files: the sorting check, the feed canary (now every city, not just Portland) and `venue_hunt.py` all use it, so a new city joins by itself. Builds save the rooms ticket sellers know and we don't (og/leads.json, `<city>/leads.json`); venue_hunt.py turns that into leads, with verdicts in sorting/venues.json. Tests: city health, seattle dec 31, every city.
+
 ### TONIGHT posts: Jack London Revue's bands count again
 
 **2026-12-30.** The skip word "revue" also matched the venue name, so no band at Jack London Revue could ever be picked. The venue name no longer counts. "Feat" is cut from the act name before the fan lookup. history.json's Dec 30 Instagram entry is Jerry Joseph, which is what was posted.

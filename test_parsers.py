@@ -2377,6 +2377,93 @@ def city_archive_check():
     print("  ok   city archive                  past shows kept once, pages stay up, sitemap upcoming only")
 
 
+def city_health_check():
+    """Dec 31 2026 (Nick: "feed health is the #1 priority"): a city's feed carries Portland's health report. A dead
+    room, an empty page, a half-read calendar, a stuck list and a room running dry are each named; its tables are its
+    own and Portland's come back; the page of a room that failed is kept."""
+    import datetime as _dt, tempfile
+    import build_city as bc
+    sv, city, T = bc.bs._sv(), bc._city("seattle"), _dt.date(2026, 12, 31)
+    r = lambda v, d, t: {"venue": v, "date": d, "title": t, "time": "8:00 PM"}
+    day = lambda n: (T + _dt.timedelta(days=n)).isoformat()
+    class C:
+        KEY, VENUES, SOURCES = "seattle", {}, [
+            {"name": "Dead (x)", "parser": lambda t, d: [], "urls": ["u/dead"]},
+            {"name": "Blank (x)", "parser": lambda t, d: [], "urls": ["u/blank"]},
+            {"name": "Dry (x)", "parser": lambda t, d: [r("Dry", day(0), "One")] if t == "ok1" else [], "urls": lambda d: ["u/ok1", "u/month2"]},
+            {"name": "Stuck (x)", "parser": lambda t, d: [r("Stuck", day(40 + i), f"S{i}") for i in range(4)], "urls": ["u/ok"]}]
+    old = {"last_good": {"Dead": day(-2), "Dry": day(-1), "Stuck": day(-1)}, "hist": {"Dead": [3], "Dry": [9, 7, 5, 3], "Stuck": [4]},
+           "last_new": {"Stuck": day(-30), "Dry": day(-3)},
+           "rows": [r("Dead", day(5), "D")] + [r("Stuck", day(40 + i), f"S{i}") for i in range(4)] + [r("Dry", day(0), "One")]}
+    keep = (sv.fetch, bc.RETRY_WAIT, bc.probe_pages, bc.HERE, sv.STALE_OK, sv.CAPTURE_DIR)
+    def fetch(u):
+        if u in ("u/dead", "u/month2"):
+            raise OSError("no answer")
+        return u[2:]
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            sv.fetch, bc.RETRY_WAIT, bc.probe_pages, bc.HERE = fetch, 0, lambda c: {}, d
+            zero, net = [], {}
+            with bc.city_tables(C):
+                read = bc.run_sources(C, T, zero, {})
+                _rows, st = bc.hold_missing(read, T, old, net)
+                h = bc.feed_health(C, read, net, st, old, zero, T)
+            pages = sorted(os.listdir(os.path.join(d, "seattle", "health")))
+    finally:
+        sv.fetch, bc.RETRY_WAIT, bc.probe_pages, bc.HERE = keep[:4]
+    got = sorted((i["venue"], i["kind"]) for i in h["items"])
+    want = [("Blank", "empty"), ("Dead", "zero"), ("Dry", "note"), ("Dry", "short"), ("Stuck", "stale")]
+    if got != want or (sv.STALE_OK, sv.CAPTURE_DIR) != keep[4:] or pages != ["blank-x.html", "index.json"] or "last_new" not in st:
+        print(f"  FAIL city health                   {got} {pages}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   city health                   dead, blank, half-read, stuck and running-dry rooms all named; Portland's tables untouched")
+
+
+def seattle_dec31_check():
+    """Dec 31 2026: the Triple Door's January was never opened, and a month grid's last cells are the next month's
+    first days; Little Red Hen's next month is cal_jan27.html; Darrell's and Egan's typed lists."""
+    import datetime as _dt
+    import city_seattle as cs
+    T = _dt.date(2026, 12, 31)
+    rd = lambda f: open(os.path.join(FIX, f), encoding="utf-8").read()
+    td = cs.parse_tripledoor(rd("seattle-tripledoor-jan.html"), T)
+    da, eg = cs.parse_darrells(rd("seattle-darrells-cal.html"), T), cs.parse_egans(rd("seattle-egans-schedule.html"), T)
+    ok = (len(td) == 24 and sum(x["title"] == "Los Lobos" for x in td) == 4 and not any("Fatlesque" in x["title"] for x in td)
+          and [x["venue"] for x in td if "Rabbit Box" in x["title"]] == ["The Rabbit Box"]
+          and cs.tripledoor_urls(T)[1].endswith("?month=1&year=2027") and cs.littleredhen_urls(T)[1].endswith("/cal_jan27.html")
+          and len(da) == 21 and da[1]["title"] == "DELUSIONARIES w/ SPIDER LOUNGE, THE SLIDING EIGHTS" and da[1]["price"] == "$10"
+          and da[-1]["date"] == "2027-02-20" and len(eg) == 13 and eg[4]["age"] == "21+" and eg[2]["title"] == "Jeff Busch Trio")
+    if not ok:
+        print(f"  FAIL seattle dec 31                tripledoor {len(td)} darrells {len(da)} egans {len(eg)}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   seattle dec 31                Triple Door's next month 24, Darrell's 21, Egan's 13")
+
+
+def every_city_check():
+    """Dec 31 2026: the city list comes from the files, so a new city joins the sorting check, the canary and the hunt."""
+    import tempfile, datetime as _dt
+    import cities, venue_hunt as vh
+    with tempfile.TemporaryDirectory() as d:
+        for k in ("boise", "reno"):
+            open(os.path.join(d, f"city_{k}.py"), "w").write("MIN_SHOWS = 77\n" if k == "boise" else "")
+        os.makedirs(os.path.join(d, "boise"))
+        w = lambda f, x: json.dump(x, open(os.path.join(d, "boise", f), "w"))
+        w("shows.json", {"shows": [{"venue": "The Neurolux"}, {"venue": "Big Hall"}]})
+        w("venues.json", {"venues": [{"name": "The Neurolux"}, {"name": "Quiet Room"}]})
+        w("last_good.json", {"last_good": {"The Neurolux": "2026-12-31"}})
+        w("leads.json", {"vivid": {"Neurolux": 9, "New Place": 3, "Zoo": 8}, "ticketmaster": {}})
+        x = vh.leads("boise", d, {"boise": {"Zoo": {"verdict": "no", "on": "2026-12-01"}}}, _dt.date(2026, 12, 31))
+        ok = (list(cities.feeds(d)) == ["portland", "boise"] and cities.min_shows("boise", d) == 77 and cities.min_shows("portland", d) == 600
+              and x["unknown"] == [("New Place", 3)] and x["silent"] == ["Quiet Room"] and x["half"] == [("Big Hall", 1)])
+    if not ok:
+        print(f"  FAIL every city                    {x}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   every city                    a new city joins by its files; venue leads skip known and judged rooms")
+
+
 def seattle_townhall_check():
     """Town Hall Seattle (Dec 14 2026 capture): the Tribe feed is 49 events, mostly talks; the reader keeps
     the concerts (music words in the title or description, never Civics / Science)."""
@@ -2759,6 +2846,9 @@ if __name__ == "__main__":
     seattle_city_check()
     seattle_safety_net_check()
     city_archive_check()
+    city_health_check()
+    seattle_dec31_check()
+    every_city_check()
     seattle_townhall_check()
     seattle_rooms_check()
     seattle_rooms2_check()

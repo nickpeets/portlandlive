@@ -2394,6 +2394,15 @@ def _vivid_norm(name, tail=None):
 VIVID_UNMATCHED = {}   # in-area catalog venues the site doesn't know, with counts (written to the build log)
 
 
+def save_leads(path, today, tm_unknown=None):
+    """Rooms ticket sellers list in this city that the site doesn't carry (Dec 31 2026, Nick: "always looking for new
+    venues that we may have missed"). These counts only ever reached the build log; venue_hunt.py reads this file."""
+    top = lambda c: dict(sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[:200])
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"checked": today.isoformat(), "vivid": top(VIVID_UNMATCHED), "ticketmaster": top(tm_unknown or {})},
+                  f, indent=1, ensure_ascii=False)
+
+
 def vivid_index(feed_text, venue_names, zips=None, places=None):
     """{(venue, date): (tracked_url, lowest_price)} for rows at venues the
     site knows. Pure; used by the suite against a saved sample.
@@ -3099,6 +3108,7 @@ def main():
         _pulls += [(_area.lower() + "|music", {"latlong": _ll, "radius": _rad}),
                    (_area.lower() + "|comedy", {"classification": "comedy", "latlong": _ll, "radius": _rad})]
     _tm_events = tm_fetch_guarded(_today, _pulls)
+    _unc = {}
     if _tm_events:
         _m, _a, _unc = tm_apply(shows, _tm_events, _today)
         _u = ", ".join(f"{v} ({c})" for v, c in _unc.most_common(15))
@@ -3165,6 +3175,10 @@ def main():
         _top = sorted(VIVID_UNMATCHED.items(), key=lambda kv: -kv[1])[:25]
         if _top:
             print("  Vivid venues we don't carry (top): " + "; ".join(f"{k} {v}" for k, v in _top))
+    try:
+        save_leads(os.path.join(HERE, "og", "leads.json"), _today, _unc)
+    except Exception as e:
+        print(f"  Leads skipped ({type(e).__name__}: {e})")
 
     # drop past shows
     # Drop past shows using US Pacific time (venues' local zone), not the
