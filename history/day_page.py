@@ -108,7 +108,7 @@ def ticket(i, p):   # the band as wide as it goes and a line from the story, so 
     # name, openers and story line, each as big as fits, with equal gaps between them
     o = withline(c, i["others"], B(20), mw); on = c.fit(o, B, mw, 28) if o else 0
     names, n = c.name(i["artist"], mw, room*(.5 if i["line"] else .8) - on*(.3 if i["line"] else 1.2), 240)
-    nh = len(names)*n*1.02 - n*(.16 if re.search("[gjpqy]", names[-1]) else .28)   # tails need room
+    nh = len(names)*n*1.02 - n*(.16 if re.search("[gjpqyçýÿ]", names[-1]) else .28)   # tails need room
     ls, ln = [], 0
     if i["line"]:
         for ln in range(44, 21, -1):
@@ -176,7 +176,7 @@ def raindrop(e, i, p):   # Portland's Instagram card (Nick, Dec 31 2026): Mt. Ho
         k = min(range(1, len(ws)), key=lambda k: max(d.textlength(" ".join(q), font=tp._font(60)) for q in (ws[:k], ws[k:])))
         line(" ".join(ws[:k]), 636, tp._font, 64, CREAM); line(" ".join(ws[k:]), 704, tp._font, 64, CREAM); y = 704
     else: line(i["artist"], 662, tp._font, 96, CREAM); y = 662
-    if i["others"]: y += 64 if re.search("[gjpqy]", ws[-1] if y > 700 else i["artist"]) else 48; line("with " + ", ".join(i["others"][:4]), y, bar, 34, CREAM)
+    if i["others"]: y += 64 if re.search("[gjpqyçýÿ]", ws[-1] if y > 700 else i["artist"]) else 48; line("with " + ", ".join(i["others"][:4]), y, bar, 34, CREAM)
     # the ticket
     y += 30; h = 66; n = 32; day = f"{i['date']:%b} {i['date'].day}, {i['date'].year}".upper()
     while d.textlength(i["venue"], font=tp._font(n)) + d.textlength(day, font=bar(n+6)) > 780: n -= 1
