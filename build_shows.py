@@ -2660,6 +2660,8 @@ FESTIVALS_FILE = os.path.join(HERE, "festivals.json")
 
 
 def load_festivals():
+    if not os.path.exists(FESTIVALS_FILE):   # a city with none on file yet
+        return []
     try:
         with open(FESTIVALS_FILE) as f:
             return [x for x in (json.load(f).get("festivals") or []) if x.get("slug") and x.get("name")]
@@ -3068,7 +3070,7 @@ def update_news(shows, venues, today, path=NEWS_FILE, city=None):
     # festival is on the bar from 30 days before it starts until its last
     # day, then off -- rebuilt every run, not announced once.
     fest_live = set()
-    for f in ([] if city else load_festivals()):
+    for f in load_festivals():   # a city's build points FESTIVALS_FILE at its own list
         key = "fest:" + f["slug"]
         start, end = f.get("start") or "", f.get("end") or f.get("start") or ""
         if not start or end < today.isoformat() or start > (today + datetime.timedelta(days=30)).isoformat():

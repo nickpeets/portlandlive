@@ -3916,7 +3916,7 @@ function renderFestivals(){
 let _festivalsFull = null;
 async function loadFestivalsFull(){
   if(_festivalsFull) return _festivalsFull;
-  const r = await fetch(`/festivals.json?v=${Math.floor(Date.now()/60000)}`, {cache:'no-store'});
+  const r = await fetch(`${cityBase()}/festivals.json?v=${Math.floor(Date.now()/60000)}`, {cache:'no-store'});
   const d = await r.json();
   _festivalsFull = Array.isArray(d.festivals) ? d.festivals : [];
   return _festivalsFull;
@@ -17146,8 +17146,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
   }
   function mapGeo(){
     if(MAP.geo) return Promise.resolve(MAP.geo);
-    return fetch('/assets/venue_geo.json').then(function(r){ if(!r.ok) throw new Error('geo'); return r.json(); }).then(function(g){ MAP.geo = g; return g; });
+    var cb = typeof cityBase === 'function' ? cityBase() : '';   // Portland's spots are kept by hand; a city's build writes its own
+    return fetch(cb ? cb + '/venue_geo.json' : '/assets/venue_geo.json').then(function(r){ if(!r.ok) throw new Error('geo'); return r.json(); }).then(function(g){ MAP.geo = g; return g; });
   }
+  function mapMid(){ var p = Object.keys(MAP.by).map(llOf)[0]; return p || [-122.66, 45.525]; }   // only until mapFit() frames the pins
   function mapPads(){ return { top: 58, left: 44, right: 82, bottom: (mapCard.hidden ? 0 : mapCard.offsetHeight) + 34 }; }
   function llOf(v){ var g = MAP.geo && MAP.geo[v]; return g ? [g[1], g[0]] : null; }
   function kmBetween(a, b){ var k = Math.PI / 180, x = (b[0] - a[0]) * k * Math.cos((a[1] + b[1]) / 2 * k), y = (b[1] - a[1]) * k; return Math.sqrt(x * x + y * y) * 6371; }
@@ -17261,7 +17263,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     mapGeo().then(function(){ mapSync(); return mapLib(); }).then(function(ml){
       if(!MAP.on) return;
       if(MAP.map){ MAP.map.resize(); mapSync(); return; }
-      MAP.map = new ml.Map({ container: mapBox, style: mapStyle(), center: [-122.66, 45.525], zoom: 11, minZoom: 5, maxZoom: 18, attributionControl: false, dragRotate: false, pitchWithRotate: false });
+      MAP.map = new ml.Map({ container: mapBox, style: mapStyle(), center: mapMid(), zoom: 11, minZoom: 5, maxZoom: 18, attributionControl: false, dragRotate: false, pitchWithRotate: false });
       MAP.map.touchZoomRotate.disableRotation();
       MAP.map.addControl(new ml.AttributionControl({ compact: true }), 'top-left');
       MAP.map.once('idle', function(){ setTimeout(function(){ var a = mapBox.querySelector('.maplibregl-ctrl-attrib'); if(a){ a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }, 4000); });   // the credit folds into its (i)
@@ -17289,8 +17291,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:#3f6555;border-color:#3f6555;c
     go = function(step){ if(MAP.on){ mapStep(step); return; } return _go.apply(this, arguments); };
     show = function(){ var r = _show.apply(this, arguments); if(MAP.on && MAP.map) setTimeout(function(){ MAP.map.resize(); }, 0); return r; };
   })();
-  // Portland only for now: Seattle's venues have no spots on file yet.
-  mapBtn.hidden = (typeof currentCity === 'function' && currentCity() !== 'pdx');
+  // Every city since Dec 31 2026: its build keeps <city>/venue_geo.json (build_city.py write_spots).
+  mapBtn.hidden = false;
 
   // The TONIGHT pill: Tonight / Tomorrow / This weekend / Everything, each with its count.
   function menuOpen(){ return menu.classList.contains('on'); }
