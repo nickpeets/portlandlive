@@ -525,6 +525,8 @@ def build(key):
             _top = sorted(bs.VIVID_UNMATCHED.items(), key=lambda kv: -kv[1])[:30]
             if _top:
                 print("  Vivid venues we don't carry (top): " + "; ".join(f"{k} {v}" for k, v in _top))
+        elif os.environ.get("IMPACT_FTP_USER"):
+            bs.vivid_keep(shows, prev_rows, os.path.join(out_dir, "leads.json"), today)
     except Exception as e:
         print(f"  Vivid skipped ({type(e).__name__}: {e})")
     health["items"] += bs.TM_HEALTH + [{"venue": "Affiliate links", "kind": "note", "text": w} for w in link_check(city, shows)]

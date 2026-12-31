@@ -2564,6 +2564,38 @@ def vivid_retry_check():
     print("  ok   vivid retry                   three tries, then gives up quietly; last list of unknown rooms kept")
 
 
+def vivid_keep_check():
+    """Dec 31 2026: when all three tries time out, yesterday's resale links stand in, for three days."""
+    import tempfile, datetime as _dt
+    import build_shows as bs
+    D, held, got = _dt.date, (list(bs.TM_HEALTH), dict(bs.VIVID_UNMATCHED)), []
+    old = [{"venue": "Neumos", "date": "2027-01-09", "title": "A", "resaleUrl": "u", "resaleFrom": "9"}]
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "leads.json")
+            bs.VIVID_UNMATCHED.clear(); bs.VIVID_UNMATCHED["Room"] = 1
+            bs.save_leads(f, D(2026, 12, 31))
+            bs.VIVID_UNMATCHED.clear()
+            for day in (1, 3, 4):   # each night fails and writes its own leads.json: the clock must not restart
+                rows = [{"venue": "Neumos", "date": "2027-01-09", "title": t} for t in ("A", "B")]
+                bs.TM_HEALTH.clear()
+                bs.vivid_keep(rows, old, f, D(2027, 1, day))
+                bs.save_leads(f, D(2027, 1, day))
+                got.append(([r.get("resaleUrl") for r in rows], len(bs.TM_HEALTH)))
+        hdr = "Product URL\tText1\tText3\tMoney2\n"
+        bs.vivid_index(hdr + "".join(f"x\t{v}\t1 St, {a}\t5\n" for v, a in (
+            ("Neptune", "Seattle, WA 98105"), ("Center Stage", "Portland, OR 97209"), ("Elks", "Vancouver, WA 98660"))), set())
+        leads = sorted(bs.VIVID_UNMATCHED)
+    finally:
+        bs.TM_HEALTH[:] = held[0]
+        bs.VIVID_UNMATCHED.clear(); bs.VIVID_UNMATCHED.update(held[1])
+    if got != [(["u", None], 1), (["u", None], 1), ([None, None], 0)] or leads != ["Center Stage", "Elks"]:
+        print(f"  FAIL vivid keep                    {got} {leads}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   vivid keep                    old links stand in for three days; Seattle rooms aren't Portland leads")
+
+
 def every_city_check():
     """Dec 31 2026: the city list comes from the files, so a new city joins the sorting check, the canary and the hunt."""
     import tempfile, datetime as _dt
@@ -2974,6 +3006,7 @@ if __name__ == "__main__":
     seattle_whole_lists_check()
     every_city_check()
     vivid_retry_check()
+    vivid_keep_check()
     further_out_check()
     seattle_townhall_check()
     seattle_rooms_check()

@@ -11,7 +11,7 @@ Pipeline:
 The GitHub Action runs both in order, then commits shows.json.
 """
 import sys
-import json, os, datetime, time
+import collections, json, os, datetime, time
 import re
 import html as _html
 
@@ -2469,18 +2469,54 @@ def _vivid_norm(name, tail=None):
 VIVID_UNMATCHED = {}   # in-area catalog venues the site doesn't know, with counts (written to the build log)
 
 
+VIVID_KEEP_DAYS = 3    # how long yesterday's resale links may stand in for a catalog that won't come
+
+
+def _last_vivid(path):
+    """(rooms we don't carry, the day the catalog last came) from a city's leads.json; ({}, "") without one."""
+    try:
+        old = json.load(open(path, encoding="utf-8"))
+        return old.get("vivid") or {}, old.get("vivid_checked") or old.get("checked") or ""
+    except Exception:
+        return {}, ""
+
+
+def vivid_keep(shows, old_rows, leads_path, today):
+    """The catalog didn't come, even after three tries (Seattle, Dec 31 2026: all three timed out and 520 links were
+    gone until a rebuild): the same show keeps the resale link it had, for VIVID_KEEP_DAYS."""
+    came = _last_vivid(leads_path)[1]
+    try:
+        fresh = 0 <= (today - datetime.date.fromisoformat(came)).days <= VIVID_KEEP_DAYS
+    except ValueError:
+        fresh = False
+    key = lambda s: (s.get("venue"), s.get("date"), s.get("title"))
+    old = {key(s): s for s in old_rows if s.get("resaleUrl")} if fresh else {}
+    # A retitled show still matches when it is the room's only one that day, both times.
+    alone = lambda rows: {k for k, c in collections.Counter((s.get("venue"), s.get("date")) for s in rows).items() if c == 1}
+    solo = alone(old_rows) & alone(shows)
+    by_day = {k[:2]: s for k, s in old.items() if k[:2] in solo}
+    n = 0
+    for s in shows:
+        o = old.get(key(s)) or by_day.get((s.get("venue"), s.get("date")))
+        if o and not s.get("resaleUrl"):
+            s["resaleUrl"], s["resaleFrom"] = o["resaleUrl"], o.get("resaleFrom", "")
+            n += 1
+    if n:
+        print(f"  WARN: Vivid: catalog didn't come; {n} resale links kept from {came}")
+        TM_HEALTH.append({"venue": "Resale ticket list", "kind": "note",
+                          "text": f"Vivid's list didn't come; {n} links kept from {came}, dropped after {VIVID_KEEP_DAYS} days."})
+    return n
+
+
 def save_leads(path, today, tm_unknown=None):
     """Rooms ticket sellers list in this city that the site doesn't carry (Dec 31 2026, Nick: "always looking for new
     venues that we may have missed"). These counts only ever reached the build log; venue_hunt.py reads this file."""
-    vivid = dict(VIVID_UNMATCHED)
-    if not vivid:   # the catalog didn't come tonight: keep the last list
-        try:
-            vivid = json.load(open(path, encoding="utf-8")).get("vivid") or {}
-        except Exception:
-            pass
+    vivid, came = dict(VIVID_UNMATCHED), today.isoformat()
+    if not vivid:   # the catalog didn't come tonight: keep the last list, and the day it came
+        vivid, came = _last_vivid(path)
     top = lambda c: dict(sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[:200])
     with open(path, "w", encoding="utf-8") as f:
-        json.dump({"checked": today.isoformat(), "vivid": top(vivid), "ticketmaster": top(tm_unknown or {})},
+        json.dump({"checked": today.isoformat(), "vivid_checked": came, "vivid": top(vivid), "ticketmaster": top(tm_unknown or {})},
                   f, indent=1, ensure_ascii=False)
 
 
@@ -2527,6 +2563,9 @@ def vivid_index(feed_text, venue_names, zips=None, places=None):
             if len(cand) == 1:
                 venue = next(iter(cand))
             else:
+                # Portland takes links from all of OR and WA, but a Seattle or Spokane room is no lead for it.
+                if not zips and not re.search(r", (?:OR 97|WA 986)\d{2,3}\b", addr):
+                    continue
                 VIVID_UNMATCHED[cols[ix["Text1"]]] = VIVID_UNMATCHED.get(cols[ix["Text1"]], 0) + 1
                 continue
         url = cols[ix["Product URL"]]
@@ -3256,6 +3295,11 @@ def main():
         _top = sorted(VIVID_UNMATCHED.items(), key=lambda kv: -kv[1])[:25]
         if _top:
             print("  Vivid venues we don't carry (top): " + "; ".join(f"{k} {v}" for k, v in _top))
+    elif os.environ.get("IMPACT_FTP_USER"):
+        try:
+            vivid_keep(shows, json.load(open(OUT, encoding="utf-8")).get("shows", []), os.path.join(HERE, "og", "leads.json"), _today)
+        except Exception as e:
+            print(f"  Vivid keep skipped ({type(e).__name__}: {e})")
     try:
         save_leads(os.path.join(HERE, "og", "leads.json"), _today, _unc)
     except Exception as e:

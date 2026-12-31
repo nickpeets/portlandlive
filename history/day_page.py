@@ -5,6 +5,7 @@ per address:
     history/<date>/          Portland   -> /#/history/<date>
     history/seattle/<date>/  Seattle    -> /seattle/#/history/<date>
 each with index.html (link preview tags, then opens the story) and card.jpg (1200x630, no photos).
+Portland also gets instagram.jpg (1080x1350, the raindrop card), ready to post.
 Portland's newest day also becomes the picture on /history/ itself.
 
 Run after adding the day's entry:  python3 history/day_page.py portland 2026-12-31
@@ -157,6 +158,73 @@ def instagram(e, i, p):   # Seattle's raindrop card; headline sizes stay calm
     if len(ls) > len(show): line(f"and {len(ls) - len(show)} more", y, bar, 34, SKY)
     im.save(p, quality=93)
 
+def raindrop(e, i, p):   # Portland's Instagram card (Nick, Dec 31 2026): Mt. Hood and the St. Johns Bridge in the drop,
+    # the venue and date on a ticket, the setlist handwritten on taped paper. Plain centered text looked "gobbledygooky" to him
+    from PIL import ImageFilter
+    AMB, PAPER, PEN, BG = (233, 160, 102), (248, 241, 224), (43, 36, 32), (47, 69, 57)
+    im = Image.open(os.path.join(REPO, "assets/raindrop-portland.png")).convert("RGB"); d = ImageDraw.Draw(im)
+    bar = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), n)
+    pen = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/PermanentMarker.ttf"), int(n*S))
+    def line(t, y, mk, n, fill, mw=920):
+        while n > 20 and d.textlength(t, font=mk(n)) > mw: n -= 1
+        d.text((540, y), t, font=mk(n), fill=fill, anchor="ms")
+    line("On this day in Portland", 564, bar, 42, AMB)
+    ws = i["artist"].split()
+    if d.textlength(i["artist"], font=tp._font(64)) > 936 and len(ws) > 1:
+        k = min(range(1, len(ws)), key=lambda k: max(d.textlength(" ".join(q), font=tp._font(60)) for q in (ws[:k], ws[k:])))
+        line(" ".join(ws[:k]), 636, tp._font, 64, CREAM); line(" ".join(ws[k:]), 704, tp._font, 64, CREAM); y = 704
+    else: line(i["artist"], 662, tp._font, 96, CREAM); y = 662
+    if i["others"]: y += 48; line("with " + ", ".join(i["others"][:4]), y, bar, 34, CREAM)
+    # the ticket
+    y += 30; h = 66; n = 32; day = f"{i['date']:%b} {i['date'].day}, {i['date'].year}".upper()
+    while d.textlength(i["venue"], font=tp._font(n)) + d.textlength(day, font=bar(n+6)) > 780: n -= 1
+    a = d.textlength(i["venue"], font=tp._font(n)); w = a + d.textlength(day, font=bar(n+6)) + 124; x = (1080-w)/2; px = x+a+62
+    d.rounded_rectangle((x, y, x+w, y+h), 10, fill=RUST)
+    for v in (y, y+h): d.ellipse((px-11, v-11, px+11, v+11), fill=BG)
+    for v in range(int(y)+17, int(y+h)-14, 10): d.rectangle((px-1.5, v, px+1.5, v+5), fill=BG)
+    d.text((x+31, y+h/2), i["venue"], font=tp._font(n), fill=CREAM, anchor="lm"); d.text((px+31, y+h/2), day, font=bar(n+6), fill=CREAM, anchor="lm")
+    # the paper: this show's songs, or the entry's line when no setlist survives
+    y = int(y+h+34); pw, ph = 860, 1186-y; paper = Image.new("RGBA", (pw*S, ph*S), PAPER+(255,)); q = ImageDraw.Draw(paper)
+    ls = [re.sub(r"\s*\([^)]*cover\)", "", t) for t in songs(e)]
+    if ls:
+        q.text((46*S, 46*S), "SETLIST", font=bar(28*S), fill=RUST, anchor="ls"); q.line((46*S, 60*S, (pw-46)*S, 60*S), fill=PEN, width=3*S)
+        rows = max(3, min(5, int((ph-84)//50))); cw = (pw-126)/2; step = (ph-84)/rows; big = min(36, int(step*.7))
+        def split(t):   # a long title takes two rows instead of shrinking
+            w = t.split()
+            if len(w) < 2 or q.textlength(t, font=pen(big*.82)) <= cw*S: return [t]
+            cuts = [k for k in range(1, len(w)) if w[k-1] == ">"] or range(1, len(w))   # songs that run together break after the arrow
+            k = min(cuts, key=lambda k: max(len(" ".join(w[:k])), len(" ".join(w[k:]))))
+            return [" ".join(w[:k]), "   " + " ".join(w[k:])]
+        def flow(n):   # the first n songs in two columns, or None when they don't fit
+            its = [(split(t), PEN) for t in ls[:n]] + ([([f"+ {len(ls)-n} more"], RUST)] if n < len(ls) else [])
+            half = -(-sum(len(t) for t, _ in its)//2); out = []; c = r = 0
+            for t, col in its:
+                if c == 0 and r and r + len(t) > half: c, r = 1, 0
+                if r + len(t) > rows: return None
+                for l in t: out.append((l, c, r, col)); r += 1
+            return out
+        got = next(f for f in map(flow, range(len(ls), -1, -1)) if f); off = (rows - 1 - max(g[2] for g in got))*step/2
+        for t, c, r, col in got:
+            n = big
+            while n > 17 and q.textlength(t, font=pen(n)) > cw*S: n -= 1
+            q.text(((46 + c*(cw+34))*S, (70 + off + step*(r+.72))*S), t, font=pen(n), fill=col, anchor="ls")
+    else:
+        t = i["line"] or "The full story is on Rain Or Shows"; n = 54
+        def lay(n):
+            out = [""]
+            for x in t.split():
+                j = (out[-1] + " " + x).strip()
+                if q.textlength(j, font=pen(n)) <= (pw-120)*S: out[-1] = j
+                else: out.append(x)
+            return out
+        while len(lay(n))*n*1.35 > ph-70: n -= 1
+        for k, l in enumerate(lay(n)): q.text((pw/2*S, (ph/2 + 10 + (k - (len(lay(n))-1)/2)*n*1.35)*S), l, font=pen(n), fill=PEN, anchor="mm")
+    page = Image.new("RGBA", ((pw+80)*S, (ph+80)*S), (0, 0, 0, 0)); page.paste(paper, (40*S, 40*S)); page = page.rotate(1.1, Image.BICUBIC)
+    shade = Image.new("RGBA", page.size, (0, 0, 0, 0)); shade.putalpha(page.split()[3].point(lambda v: v*.38)); shade = shade.filter(ImageFilter.GaussianBlur(9*S))
+    for l, dy in ((shade, 8), (page, 0)): l = l.resize((pw+80, ph+80), Image.LANCZOS); im.paste(l, (70, y-40+dy), l)
+    tape = Image.new("RGBA", (150*S, 38*S), AMB+(215,)).rotate(-3, Image.BICUBIC, expand=True); tape = tape.resize((tape.width//S, tape.height//S), Image.LANCZOS)
+    im.paste(tape, (540-tape.width//2, y-24), tape); im.save(p, quality=93)
+
 def year(i, p):
     c = C(FOREST); L = 420; c.d.rectangle((0, 0, L*S, H*S), fill=RUST); y = str(i["date"].year)
     c.t(L/2, 120, f"{i['date']:%b} {i['date'].day}".upper(), F(72), CREAM, None, 0, "c")
@@ -203,10 +271,12 @@ def make(city, date, root=REPO):
     e = next((x for x in json.load(open(os.path.join(HERE, city + ".json")))["entries"] if x["date"] == date), None)
     if not e: raise SystemExit(f"no {city} entry dated {date}")
     i = info(e, city)
-    if not i["line"]: print(f'note: no "line" in the {date} entry, so the ticket has no story line', file=sys.stderr)
+    if not i["line"] and date > "2026-12-31":   # every new story needs one, or the ticket is half empty again
+        raise SystemExit(f'the {date} entry has no "line". Add one (40-65 characters, one true thing from the story; see history/MEDIA.md), then run this again')
     rel = f"history/{date}/" if city == "portland" else f"history/{city}/{date}/"
     out = os.path.join(root, rel); os.makedirs(out, exist_ok=True)
     DESIGNS[DESIGN](i, os.path.join(out, "card.jpg"))
+    if city == "portland": raindrop(e, i, os.path.join(out, "instagram.jpg"))   # committed, so Chrome can load it from the site for posting
     esc = lambda s: html.escape(s, quote=True); d = i["date"]
     page = SHELL.format(t=esc(f"On This Day in {city.title()}: {i['artist']}, {i['venue']}, {d.year}"),
         d=esc(f"{d:%B} {d.day}, {d.year}. The show, the setlist and the story. GO SEE LIVE MUSIC!"),
