@@ -32,7 +32,7 @@
   }
   ['pushState','replaceState'].forEach(function(n){ var o = history[n]; history[n] = function(st, t, u){ return o.call(history, st, t, fix(u)); }; });
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href^="/"]'); if(!a || a.target === '_blank') return;
+    var a = e.target.closest && e.target.closest('a[href^="/"]'); if(!a || a.target === '_blank' || a.closest('.foot-cities')) return;   // the footer's Cities links really do leave this city
     var h = a.getAttribute('href'), f = fix(h), k;
     if(f === h) return;
     e.preventDefault();
@@ -196,10 +196,14 @@ body{
   .masthead-word{font-size:18px}
 }
 
-/* City name after the wordmark, computers and tablets only. */
-.mast-city{display:flex;align-items:center;flex:0 0 auto;margin-left:4px}
-.mast-city[hidden]{display:none}
-@media(max-width:700px){.mast-city{display:none}}
+/* City name after the wordmark: the website's city pull-down. */
+.mast-city{display:flex;align-items:center;gap:7px;flex:0 0 auto;min-height:44px;margin:-6px -8px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--cream);cursor:pointer}
+.mast-city[hidden],.mc-short{display:none}
+.mast-city:hover{background:rgba(255,255,255,.1)}
+.mast-city svg{opacity:.8;transition:transform .15s}
+.mast-city[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mast-city:not([hidden]) ~ .header-utility{margin-left:auto}
+@media(max-width:700px){.mc-long{display:none}.mc-short{display:block}}
 
 /* ---------- CONTROL BAR (the "water") ---------- */
 .controls{
@@ -1442,19 +1446,21 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
       <div class="masthead-brand">
         <span class="masthead-logo"><img src="/logo_raindrop.svg" alt="Rain Or Shows"></span>
         <span class="masthead-word">Rain Or Shows</span>
-        <!-- City name (Dec 30 2026, Nick): lettering that fits each city, on computers only. The app has its PDX / SEA
-             drop-down and phones have no room. A new city is mast/<path>.svg and a line in MAST. -->
-        <span class="mast-city" id="mastCity" hidden></span>
-        <script>(function(){try{
-          if(document.documentElement.classList.contains('ros-app')) return;
-          var MAST = { portland: ['Portland', 86, 26], seattle: ['Seattle', 88, 22] };   // name, width and height of its lettering
-          var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
-          if(!c) return;
-          var el = document.getElementById('mastCity');
-          el.innerHTML = '<img src="/mast/' + k + '.svg" width="' + c[1] + '" height="' + c[2] + '" alt="' + c[0] + '">';
-          el.hidden = false;
-        }catch(_){}})();</script>
       </div>
+      <!-- City name (Dec 30 2026, Nick): lettering that fits each city, and the pull-down that switches cities on the
+           website. Phones show the short code so it all stays on one line. The app has its own PDX / SEA pill. A new
+           city is mast/<path>.svg, mast/<path>-short.svg, a line in MAST and a button in #cityMenu. -->
+      <button type="button" class="mast-city" id="mastCity" aria-haspopup="true" aria-expanded="false" hidden></button>
+      <script>(function(){try{
+        if(document.documentElement.classList.contains('ros-app')) return;
+        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17] };   // name, then width and height of the full and short lettering
+        var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
+        if(!c) return;
+        var el = document.getElementById('mastCity');
+        el.innerHTML = '<img class="mc-long" src="/mast/' + k + '.svg" width="' + c[1] + '" height="' + c[2] + '" alt=""><img class="mc-short" src="/mast/' + k + '-short.svg" width="' + c[3] + '" height="' + c[4] + '" alt=""><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        el.setAttribute('aria-label', 'Change city, now ' + c[0]);
+        el.hidden = false;
+      }catch(_){}})();</script>
       <!-- Sep 19 2026: once the page scrolls past the real search box, a
            compact one appears here (desktop) or a magnifier (phones) that
            jumps back to it, so search is always one reach away. -->
@@ -12349,8 +12355,10 @@ $('#browseSelect').addEventListener('change', e => {
   // The footer names the city you're in, on the website and in the app (Dec 30 2026: it said Portland everywhere).
   var fc = document.getElementById('footCity'); if(fc) fc.textContent = CITIES[cur].name + ', ' + CITIES[cur].state;
   var far = document.getElementById('outOfTownPill'); if(far && cur !== 'pdx') far.title = 'Shows a long drive from ' + CITIES[cur].name;
-  if(!document.documentElement.classList.contains('ros-app')) return;
-  sw.hidden = false;
+  // On the website the city name in the masthead opens the same list (Dec 30 2026, Nick).
+  var web = !document.documentElement.classList.contains('ros-app');
+  if(web){ pill = document.getElementById('mastCity'); if(!pill || pill.hidden) return; }
+  else sw.hidden = false;
   document.getElementById('cityCode').textContent = CITIES[cur].code;
   pill.setAttribute('aria-label', 'Change city, now ' + CITIES[cur].name);
   menu.querySelectorAll('.city-opt').forEach(function(b){ b.setAttribute('aria-checked', b.getAttribute('data-city') === cur ? 'true' : 'false'); });
@@ -12360,16 +12368,24 @@ $('#browseSelect').addEventListener('change', e => {
     menu.hidden = false; pill.setAttribute('aria-expanded','true');
     scrim = document.createElement('div'); scrim.className = 'city-scrim'; scrim.addEventListener('click', close);
     document.body.appendChild(scrim); document.body.appendChild(menu);
+    if(web){
+      var r = pill.getBoundingClientRect();
+      scrim.classList.add('is-web'); menu.style.top = (r.bottom + 4) + 'px'; menu.style.right = 'auto';
+      menu.style.left = Math.max(10, Math.min(r.left, document.documentElement.clientWidth - menu.offsetWidth - 10)) + 'px';
+      menu.querySelector('.city-opt').focus({ preventScroll: true });
+    }
   }
   pill.addEventListener('click', function(e){ e.stopPropagation(); if(menu.hidden) open(); else close(); });
   menu.addEventListener('click', function(e){
     var b = e.target.closest('.city-opt'); if(!b) return;
     var c = b.getAttribute('data-city');
     if(c === cur){ close(); return; }
+    if(web){ location.assign(CITIES[c].base + '/'); return; }
     try{ localStorage.setItem('ros:city', c); }catch(_){}
     location.replace('/' + location.search);
   });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !menu.hidden) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !menu.hidden){ close(); if(web) pill.focus(); } });
+  if(web) addEventListener('scroll', function(){ if(!menu.hidden) close(); }, { passive: true });
 })();
 
 // ===== "WE'RE AN APP" POPUP =====
@@ -14086,6 +14102,13 @@ html.ros-app .fest-set{background:#fffaf0}
   .masthead-logo{width:34px;height:34px}
   .masthead-logo img{width:34px;height:34px}
   .masthead-word{font-size:16px}
+  /* The city pull-down shares the line, so the wordmark and the sign-in button give up a little room. */
+  html:not(.ros-app) .masthead-word{font-size:14px}
+  html:not(.ros-app) .masthead-brand{gap:7px}
+  html:not(.ros-app) .masthead-inner{gap:8px}
+  html:not(.ros-app) .mast-join .mj-short{display:none}
+  html:not(.ros-app) .mast-join .mj-app{display:inline}
+  .mast-city{gap:4px;margin:-6px -7px;padding:0 7px}
   /* iOS Safari zooms the page when a text field under 16px gets focus and
      never zooms back (Sep 18 2026: the sign-in sheet left the feed zoomed
      in). At 16px it leaves the page alone. The search box included. */
@@ -14094,6 +14117,10 @@ html.ros-app .fest-set{background:#fffaf0}
 @media(max-width:380px){
   .masthead-inner{gap:8px}
   .masthead-word{font-size:14px}
+  html:not(.ros-app) .masthead-word{font-size:12.5px}
+  html:not(.ros-app) .masthead-brand{gap:6px}
+  html:not(.ros-app) .masthead-inner{gap:6px}
+  html:not(.ros-app) .header-utility{gap:4px}
   .header-utility .auth-pill{padding:0 7px;min-width:32px;min-height:32px}
 }
 
@@ -15489,7 +15516,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-tick{visibility:hidden}.city-opt[aria-checked="true"] .city-tick{visibility:visible}
 .city-more{border-top:1px solid #e6dbc3;margin:4px 8px 0;padding:10px 4px 6px;font-family:'Bitter',serif;font-size:13px;color:#6b5444}
 .city-more a{color:#b5532a}
-.city-scrim{position:fixed;inset:0;background:rgba(36,26,18,.45);z-index:1999}   /* the right end of the header is kept for the city switch */
+.city-scrim{position:fixed;inset:0;background:rgba(36,26,18,.45);z-index:1999}.city-scrim.is-web{background:transparent}   /* the right end of the header is kept for the city switch */
 #appTabs .tab-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#b5562b;color:#fff;font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;line-height:18px;text-align:center;letter-spacing:0}
 #appTabs .tab-badge[hidden]{display:none}
 /* The feed-top folds (Latest photos, People you may know) were drawn for the green site: white-on-cream ghosts here. */
