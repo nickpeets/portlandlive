@@ -772,11 +772,13 @@ def main():
          "description": "<p>Explore highlights.</p>", "venue": {"venue": "Portland Art Museum"}}]
     _d["next_rest_url"] = None
     seeded = sv.parse_pam(_json.dumps(_d), TODAY)
-    if not live and len(seeded) == 1 and seeded[0]["venue"] == "Tomorrow Theater":
-        print("  ok   pam-tribe.json                 0 rows  -- watcher: nothing on the real calendar; a seeded concert is caught, a film and a tour are not")
+    # Dec 31 2026: Nick lists comedy too, so the capture's one stand-up night (Amy Miller) counts.
+    seeded = [r for r in seeded if r.get("contentType") != "comedy"]
+    if [(r["title"], r.get("contentType")) for r in live] == [("Amy Miller Stand Up", "comedy")] and len(seeded) == 1 and seeded[0]["venue"] == "Tomorrow Theater":
+        print("  ok   pam-tribe.json                 1 row   -- watcher: the real calendar's stand-up night; a seeded concert is caught, a film and a tour are not")
     else:
         fails += 1
-        print(f"  FAIL pam-tribe.json               live {len(live)} (want 0), seeded {[r['title'] for r in seeded]} (want the concert only)")
+        print(f"  FAIL pam-tribe.json               live {len(live)} (want 1, comedy), seeded {[r['title'] for r in seeded]} (want the concert only)")
     print()
     if fails:
         print(f"{fails} FAILURE(S)")
@@ -2344,6 +2346,30 @@ def seattle_city_check():
     print(f"  ok   seattle city                  TM sample -> {len(shows)} rows (parking + past out, comedy tagged, Z -> venue site); AEG split {len(aeg)} rows")
 
 
+def portland_dec31_check():
+    """Dec 31 2026: The Old Church from its own calendar, comedy at Tomorrow Theater, Montavilla without TBD nights."""
+    import datetime as _dt
+    import json as _json
+    D = _dt.date(2026, 12, 31)
+    ev = lambda t, ms, **kw: {"eid": {"uid": "9", "tid": ms}, "when": {"start": {"millis": ms}, "allDay": False}, "content": dict({"summary": {"text": t},
+         "description": {"text": "All ages."}, "customButtonLink": "https://aftontickets.com/x", "imageSets": [{"ownerId": "o", "id": "i"}]}, **kw)}
+    oc = sv.parse_oldchurch(_json.dumps({"events": [ev("SOLD OUT! Candlelight: Tribute to Metallica", 1800844200000), ev("The Moth StorySLAM: Signs", 1799121600000),
+         ev("FREE Lunchtime Concerts | Ellis-Bergman Duo", 1799265600000)]}), D)
+    ok1 = [(r["date"], r["time"], r["title"], bool(r.get("soldOut")), r.get("price")) for r in oc] == [
+        ("2027-01-24", "6:30 PM", "Candlelight: Tribute to Metallica", True, None), ("2027-01-06", "12:00 PM", "FREE Lunchtime Concerts | Ellis-Bergman Duo", False, "Free")] \
+        and oc[0]["imageUrl"].endswith("/o/i/scaled_640.jpg")
+    pe = lambda t: {"title": t, "start_date": "2027-01-15 19:00:00", "venue": {"venue": "PAM CUT&#8217;s Tomorrow Theater"}, "description": "", "url": "https://x.org/e"}
+    pam = sv.parse_pam(_json.dumps({"events": [pe("Jenny Yang Stand Up"), pe("Last Laugh (1924)"), pe("Teen Wolf")]}), D)
+    ok2 = [(r["venue"], r["title"], r.get("contentType")) for r in pam] == [("Tomorrow Theater", "Jenny Yang Stand Up", "comedy")]
+    mo = sv.parse_montavilla("<p>January 1/1 Dave &amp; the Ghosts 1/30 TBD February 2/27 Black Slaxx WANNA PLAY AT</p>", D)
+    ok3 = [r["title"] for r in mo] == ["Dave & the Ghosts", "Black Slaxx"]
+    if not (ok1 and ok2 and ok3):
+        print(f"  FAIL Portland Dec 31: {ok1} {ok2} {ok3}\n  {oc}\n  {pam}\n  {mo}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   Portland Dec 31: The Old Church's own calendar, Tomorrow Theater comedy, Montavilla Station")
+
+
 def seattle_round4_check():
     """Dec 31 2026: seven Seattle rooms read from their own lists (Tractor had 15 of its 82 nights, Sunset none)."""
     import datetime as _dt
@@ -3202,6 +3228,7 @@ if __name__ == "__main__":
     seattle_city_check()
     seattle_safety_net_check()
     seattle_round4_check()
+    portland_dec31_check()
     city_archive_check()
     city_health_check()
     seattle_dec31_check()
