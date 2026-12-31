@@ -196,6 +196,10 @@ body{
   .masthead-word{font-size:18px}
 }
 
+/* City name after the wordmark, in the city's own colour, always on the same line. */
+.mast-city{color:var(--city);white-space:nowrap;text-transform:uppercase;line-height:1;font-family:'Oswald',sans-serif;font-weight:500;font-size:23px;letter-spacing:.08em}
+.mast-city[hidden],.mc-short{display:none}
+@media(max-width:600px){.mast-city{font-size:15px;letter-spacing:.05em}}
 
 /* ---------- CONTROL BAR (the "water") ---------- */
 .controls{
@@ -1438,6 +1442,19 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
       <div class="masthead-brand">
         <span class="masthead-logo"><img src="/logo_raindrop.svg" alt="Rain Or Shows"></span>
         <span class="masthead-word">Rain Or Shows</span>
+        <!-- City name (Dec 30 2026, Nick: the masthead should say the city, name only, never wrapping). Website only;
+             the app has its PDX / SEA pill, and phones use the same short code. A new city is a line in MAST. -->
+        <span class="mast-city" id="mastCity" hidden></span>
+        <script>(function(){try{
+          if(document.documentElement.classList.contains('ros-app')) return;
+          var MAST = { portland: ['Portland', 'PDX', '#f0b35e'], seattle: ['Seattle', 'SEA', '#a9cdf3'] };   // name, short code, colour
+          var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
+          if(!c) return;
+          var el = document.getElementById('mastCity');
+          el.innerHTML = '<span class="mc-long">' + c[0] + '</span><span class="mc-short">' + c[1] + '</span>';
+          el.style.setProperty('--city', c[2]);
+          el.hidden = false;
+        }catch(_){}})();</script>
       </div>
       <!-- Sep 19 2026: once the page scrolls past the real search box, a
            compact one appears here (desktop) or a magnifier (phones) that
@@ -14070,6 +14087,14 @@ html.ros-app .fest-set{background:#fffaf0}
   .masthead-logo{width:34px;height:34px}
   .masthead-logo img{width:34px;height:34px}
   .masthead-word{font-size:16px}
+  /* The city's short code shares the line, so the wordmark and the sign-in button give up a little room. */
+  html:not(.ros-app) .masthead-word{font-size:14px}
+  html:not(.ros-app) .masthead-brand{gap:7px}
+  html:not(.ros-app) .masthead-inner{gap:8px}
+  .mc-long{display:none}
+  .mc-short{display:inline}
+  html:not(.ros-app) .mast-join .mj-short{display:none}
+  html:not(.ros-app) .mast-join .mj-app{display:inline}
   /* iOS Safari zooms the page when a text field under 16px gets focus and
      never zooms back (Sep 18 2026: the sign-in sheet left the feed zoomed
      in). At 16px it leaves the page alone. The search box included. */
@@ -14078,6 +14103,8 @@ html.ros-app .fest-set{background:#fffaf0}
 @media(max-width:380px){
   .masthead-inner{gap:8px}
   .masthead-word{font-size:14px}
+  html:not(.ros-app) .masthead-word{font-size:13px}
+  html:not(.ros-app) .masthead-brand{gap:6px}
   .header-utility .auth-pill{padding:0 7px;min-width:32px;min-height:32px}
 }
 
