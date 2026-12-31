@@ -18,8 +18,9 @@ others.forEach(k => shows(k).forEach(s => { if (s.venue && s.venue.length > 7 &&
 const fests = ((read('festivals.json') || {}).festivals || []).filter(f => (f.city || 'portland') !== key).map(f => f.name);
 const words = others.flatMap(k => [CITY[k].name, CITY[k].region, CITY[k].code]).filter(w => w !== C.region);
 const RX = new RegExp('(^|[^\\w])(' + [...words, ...fests, ...rooms].map(esc).join('|') + ')(?![\\w])', 'g');
-// Allowed: Board posts shown under the heading "More from <city>" while a new city's Board is quiet (Nick's design), the list of cities itself, the company's home state in the terms, a band's own name or home town on a bill.
-const OK = /^More from |Scholls Development LLC, Oregon/;
+// Allowed: Board posts shown under the heading "More from <city>" while a new city's Board is quiet, each tagged with its
+// city (the Board's own design); the page that sends a giveaway's visitors to its city; the list of cities itself, the company's home state in the terms, a band's own name or home town on a bill.
+const OK = /^More from |^This giveaway is in |Switch to .* to see it and enter|^Switch to |Scholls Development LLC, Oregon/;
 const SKIP = '.city-menu,.foot-cities,script,style,noscript,.show-card,.card,[data-show-slug]';
 
 const ROUTES = ['', '#/venues', '#/festivals', '#/stories', '#/history', '#/board', '#/about', '#/submit', '#/giveaway', '#/privacy', '#/terms', '#/messages', '#/requests'];
@@ -56,7 +57,7 @@ const PILLS = ['picksToggle', 'comedyToggle', 'festivalsToggle', 'allAgesToggle'
         return { txt, link, title: document.title };
       }, { SKIP, base: C.base });
       got.txt.push(got.title);
-      for (const t of got.txt.filter(t => !OK.test(t.replace(/\s+/g, ' ')) )) for (const m of t.matchAll(RX)) say(mode, where, m[2], t.replace(/\s+/g, ' ').slice(Math.max(0, m.index - 50), m.index + 90));
+      for (const t of got.txt.filter(t => !OK.test(t.replace(/\s+/g, ' ')) && !(where === '#/board' && others.some(k => t === CITY[k].name)))) for (const m of t.matchAll(RX)) say(mode, where, m[2], t.replace(/\s+/g, ' ').slice(Math.max(0, m.index - 50), m.index + 90));
       got.link.forEach(l => say(mode, where, 'link', l));
       if (out) { fs.mkdirSync(out, { recursive: true }); await p.screenshot({ path: path.join(out, `${mode}-${where.replace(/\W+/g, '-')}.png`) }); }
     };
@@ -64,7 +65,7 @@ const PILLS = ['picksToggle', 'comedyToggle', 'festivalsToggle', 'allAgesToggle'
     await p.waitForTimeout(3500); await look('popups');          // anything that slides up by itself
     if (await p.evaluate(() => typeof window.supabase === 'undefined')) say(mode, 'Board, stories', 'not loaded', 'the accounts library was blocked, so this walk is not complete');
     await p.keyboard.press('Escape'); await p.evaluate(() => { [...document.querySelectorAll('button')].filter(b => /maybe later|not now/i.test(b.textContent) && b.getClientRects().length).forEach(b => b.click()); });
-    for (const r of ROUTES) { await p.evaluate(h => { location.hash = h || '#/'; }, r); await p.waitForTimeout(1300); await look(r || 'home');
+    for (const r of ROUTES) { await p.evaluate(h => { location.hash = h || '#/'; }, r); await p.waitForTimeout(1300); if (r === '#/giveaway' && !p.url().startsWith(home.split('?')[0])) console.log(`${mode}: the giveaway address leaves for ${p.url()}, as it should`); else await look(r || 'home');
       // A giveaway belongs to one city: anywhere else its address goes to that city (or, in the app, offers to switch).
       if (r === '#/giveaway') { await p.goto(home, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(1500); } }
     await p.goto(home, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(2200);
