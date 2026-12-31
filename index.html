@@ -55,7 +55,8 @@
   window.rosLook = function(set, box){
     if(set) try{ localStorage.setItem('ros:look', set); }catch(_){}
     // A page about one member, venue or band lists its shows as photos on a computer too; the pages around them share the dark page.
-    var rows = false, me = /^#\/(u|venue|band)\//.test(location.hash), page = me || /^#\/(venues|show|festivals?)(\/|\?|$)/.test(location.hash);
+    var rows = false, at = /^#\//.test(location.hash) ? location.hash.slice(1) : location.pathname.replace(/^\/(seattle|austin)(?=\/)/, ''),
+      me = /^\/(u|venue|band)\/./.test(at), page = me || /^\/(venues|show|festivals?)(\/|\?|$)/.test(at);
     try{ rows = localStorage.getItem('ros:look') === 'rows'; }catch(_){}
     h.classList.toggle('px-bg', mq.matches || page);
     h.classList.toggle('px', mq.matches ? !rows : me);
@@ -1580,6 +1581,11 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
 .vp-addr{font-size:15px;margin:-6px 0 12px;opacity:.92}
 .vp .bp-b{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
 .vp .bp-nt{line-height:1.2;margin:2px 0}
+.vp .bp-hero:after{background:linear-gradient(to top,rgba(22,33,27,.97) 0%,rgba(22,33,27,.86) 38%,rgba(22,33,27,.25) 78%,rgba(22,33,27,.1) 100%)}
+.vp-wall{position:absolute;inset:-14px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:5px;transform:rotate(-2deg) scale(1.04)}
+.vp-wall i{background:var(--forest) center 25%/cover}
+.vp-wall.n1{grid-template-columns:1fr;inset:0;transform:none}.vp-wall.n2{grid-template-columns:1fr 1fr}.vp-wall.n3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:600px){.vp-wall.n4{grid-template-columns:1fr 1fr}.vp-wall.n8{grid-template-columns:repeat(3,1fr)}.vp-wall.n8 i:nth-child(n+7){display:none}}
 .vp .venue-tabs{margin:20px 0 4px}
 .vp .venue-tab{min-height:44px;padding:6px 18px;font-size:14px}
 .vp-list .bp-sec{font-size:23px;margin:30px 0 12px}
@@ -1588,12 +1594,12 @@ html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:
 .vp-list .s-tk-d::before,.vp-list .s-tk-d::after{top:calc(50% - 5px)!important;bottom:auto!important}
 .vp-list .s-tk-d::after{left:auto!important;right:-6px}
 .bp-seeall{min-height:44px}
-.venue-chips{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px!important}
-.venue-chip-wrap,.venue-chip-wrap .venue-chip{display:flex!important;width:100%}
-.venue-chip-wrap .venue-chip{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px!important;min-height:62px;align-items:center;box-sizing:border-box}
-.venue-chip-wrap .vc-name{font-size:16px!important;line-height:1.25}
-.venue-chip-wrap .vc-hood{grid-row:2;font-size:12.5px!important}
-.venue-chip-wrap .vc-count{grid-column:2;grid-row:1/3}
+.vp-dir{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px!important}
+.vp-dir .venue-chip-wrap,.vp-dir .venue-chip{display:flex!important;width:100%}
+.vp-dir .venue-chip{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px!important;min-height:62px;align-items:center;box-sizing:border-box}
+.vp-dir .vc-name{font-size:16px!important;line-height:1.25}
+.vp-dir .vc-hood{grid-row:2;font-size:12.5px!important}
+.vp-dir .vc-count{grid-column:2;grid-row:1/3}
 
 /* ===== PROMOTED SHOW OR VENUE (Dec 31 2026, Nick) ===== A normal listing in a gold skin, a small Ad line by the name, and
    the golden ticket tucked behind the photo. */
@@ -5036,7 +5042,11 @@ function venueSite(name, rows){
 const VENUE_OWN = {};
 function venueOwnTop(name){
   const k = venueSlug(name);
-  if(!VENUE_OWN[k]) VENUE_OWN[k] = fetch('/assets/venues/' + k + '.html').then(function(r){ return r.ok ? r.text() : ''; }).catch(function(){ delete VENUE_OWN[k]; return ''; });
+  if(!VENUE_OWN[k]) VENUE_OWN[k] = fetch('/assets/venues/' + k + '.html').then(function(r){ return r.ok ? r.text() : ''; })
+    .then(function(h){   // no App Store button on an Android phone
+      if(!/Android/i.test(navigator.userAgent)) return h;
+      const d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll('.tm-app').forEach(function(x){ x.remove(); }); return d.innerHTML;
+    }).catch(function(){ delete VENUE_OWN[k]; return ''; });
   return VENUE_OWN[k];
 }
 // A venue's shows by month, 30 at a time: some rooms have 200 on the books.
@@ -5107,12 +5117,15 @@ function renderVenues(){
     const head = document.createElement('div');
     head.className = 'venue-header bp vp';
     // The top of a venue page (Dec 31 2026, Nick: "let's style out venue pages"): the same shape as a band page. The
-    // picture is the venue photo a moderator set, else the next show that has one.
+    // picture is the venue photo a moderator set, else a wall of its next posters.
     const vfk = venueFavKey(state.selectedVenue), vdir = mapsHref(first.address, state.selectedVenue);
     const vweb = venueSite(state.selectedVenue, state.shows.filter(s => s.venue === state.selectedVenue));
-    const vpic = (vshows.find(s => s.imageUrl) || {}).imageUrl || '';
+    let vpics = [...new Set(vshows.map(s => s.imageUrl).filter(u => /^https?:/.test(u || '')))].slice(0, 8);
+    if(vpics.length < 8 && vpics.length > 4) vpics.length = 4;
     const vfol = () => '<button type="button" class="bp-b bp-fol' + (state.favorites.has(vfk) ? ' on' : '') + '" data-vfollow>' + (state.favorites.has(vfk) ? 'Following' : 'Follow') + '</button>';
-    head.innerHTML = '<div class="vp-top"><div class="bp-hero' + (vpic ? '' : ' bp-noimg') + '"' + (vpic ? ' style="background-image:url(\'' + esc(vpic).replace(/'/g, '%27') + '\')"' : '') + '><div class="bp-in">'
+    head.innerHTML = '<div class="vp-top"><div class="bp-hero' + (vpics.length ? '' : ' bp-noimg') + '">'
+      + (vpics.length ? '<div class="vp-wall n' + vpics.length + '" aria-hidden="true">' + vpics.map(u => '<i style="background-image:url(\'' + esc(u).replace(/'/g, '%27') + '\')"></i>').join('') + '</div>' : '')
+      + '<div class="bp-in">'
       + '<div class="bp-kick">Venue' + (first.neighborhood ? ' \u00b7 ' + esc(first.neighborhood) : '') + '</div>'
       + '<h2 class="bp-name">' + esc(state.selectedVenue) + '</h2>'
       + (first.address ? '<div class="vp-addr">' + esc(first.address) + '</div>' : '')
@@ -5131,15 +5144,11 @@ function renderVenues(){
       if(!h || !head.isConnected) return;
       const top = head.querySelector('.vp-top'); top.innerHTML = h;
       const slot = top.querySelector('[data-follow]'); if(slot) slot.innerHTML = vfol();
-    });
-    if(vshows.length && !q && state.venuePast !== state.selectedVenue){
-      const n = vshows[0];
-      head.insertAdjacentHTML('beforeend', '<a class="bp-next" href="#/show/' + encodeURIComponent(n._slug || makeSlug(n)) + '">'
+      const nx = top.querySelector('[data-next]'), n = vshows[0];
+      if(nx && n) nx.innerHTML = '<a class="bp-next" href="#/show/' + encodeURIComponent(n._slug || makeSlug(n)) + '">'
         + '<div><div class="bp-lab">Next show \u00b7 ' + esc(n.date === todayPacific ? 'Tonight' : fmtShort(n.date)) + (n.time ? ' \u00b7 ' + esc(showTimes(n)) : '') + '</div>'
-        + '<div class="bp-nt">' + esc(n.title) + '</div>'
-        + '<div class="bp-ns">' + [n.age === 'all-ages' ? 'All Ages' : n.age, n.price, n.soldOut ? 'Sold out' : ''].filter(Boolean).map(esc).join(' \u00b7 ') + '</div></div>'
-        + '<span class="bp-go">Details \u2192</span></a>');
-    }
+        + '<div class="bp-nt">' + esc(n.title) + '</div></div><span class="bp-go">Details \u2192</span></a>';
+    });
     // Upcoming | Past tabs (Sep 24 2026, Nick: "gotta be easier to see past
     // shows from a venue page" -- they sat below every upcoming show, 145
     // cards down at Helium). The Past tab swaps the list in place.
@@ -5228,7 +5237,7 @@ function renderVenues(){
     dhead.innerHTML = `<h2 class=\"venue-name\">All Venues</h2><div class=\"venue-info\">${dlist.length} venue${dlist.length>1?"s":""} \u00b7 ${withShows} with upcoming shows \u00b7 tap a venue to view its page</div>`;
     wrap.appendChild(dhead);
     if(dlist.length){
-      const box=document.createElement("div"); box.className="venue-chips";
+      const box=document.createElement("div"); box.className="venue-chips vp-dir";
       box.innerHTML = dlist.map(v=>`<span class=\"venue-chip-wrap\"><button type=\"button\" class=\"venue-chip\" data-venue=\"${esc(v.name)}\" title=\"View ${esc(v.name)} venue page\"><span class=\"vc-name\">${esc(v.name)}</span>${v.neighborhood?`<span class=\"vc-hood\">${esc(v.neighborhood)}</span>`:""}<span class=\"vc-count${v.count?'':' vc-quiet'}\">${v.count ? v.count+' show'+(v.count>1?'s':'') : 'no upcoming shows'}</span></button></span>`).join("");
       wrap.appendChild(box);
     } else {
@@ -6536,7 +6545,7 @@ async function mountVenuePhoto(head, vname){
   function paint(){
     const hero = head.querySelector('.bp-hero');
     let ph = head.querySelector('.venue-photo');
-    if(hero){ if(url){ hero.classList.remove('bp-noimg'); hero.style.backgroundImage = "url('" + url.replace(/'/g, '%27') + "')"; } }
+    if(hero){ const wall = hero.querySelector('.vp-wall'); if(url){ if(wall) wall.remove(); hero.classList.remove('bp-noimg'); hero.style.backgroundImage = "url('" + url.replace(/'/g, '%27') + "')"; } }
     else if(url){
       if(!ph){ ph = document.createElement('div'); ph.className = 'venue-photo'; head.insertBefore(ph, head.firstChild); }
       ph.style.backgroundImage = "url('" + url.replace(/'/g, '%27') + "')";
