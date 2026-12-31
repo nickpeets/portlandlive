@@ -37,7 +37,7 @@ Austin: build for 2026-12-31
   Comedy Mothership (list read in Chrome): 339 shows
   Sunset Strip Comedy Club (browser): 184 shows
   East Austin Comedy Club (seat counts): 96 shows
-  ColdTowne Theater (browser): 41 shows
+  ColdTowne Theater (browser): 42 shows
   note: headless click on button:has-text("Show more"), a:has-text("Show more"): TimeoutError
   Fallout Theater: 69 shows
   Esther's Follies: 25 shows
@@ -58,10 +58,11 @@ Austin: build for 2026-12-31
   Little Longhorn Saloon (Google Calendar): 133 shows
   AEG feed 413: 32 shows
   KEPT: Donn's Depot -- scraped 0 today; showing 6 from the last good scrape (2 day(s) ago)
+  Further Out: 84 Ticketmaster events; rooms we don't carry: Laugh Out Loud Comedy Club (San Antonio) 203; The Rock at La Cantera (San Antonio) 29; Sam's Burger Joint (San Antonio) 28; Majestic Theatre San Antonio (San Antonio) 23; Boeing Center at Tech Port (San Antonio) 16; Stable Hall (San Antonio) 8; Little Carver Theatre (San Antonio) 6; Jo Long Theatre (San Antonio) 6; H-E-B Performance Hall (San Antonio) 6; Freeman Coliseum (San Antonio) 4; Thirsty Horse Saloon (San Antonio) 3; The Rock Box (San Antonio) 3; San Antonio Stock Show & Rodeo on the Salado (San Antonio) 2; Hard Rock Cafe - San Antonio (San Antonio) 1; Aztec Theater (San Antonio) 1; The Espee (San Antonio) 1; Stable Hall (San Antonio ) 1; CityChurch (San Antonio) 1; Brauntex Performing Arts Theatre (New Braunfels) 1; UFCU Stadium (San Marcos) 1
   note: Ticketmaster says 2027-10-03 but United Heritage Hall lists 2027-10-02 -- 'Roger Waters Presents LEGACY - A Pink Fl'; keeping the venue's date
-  Ticketmaster: 1 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
-  Ticketmaster: 345 events -> 84 matched to venue rows, 256 added
-  Tidied titles: 3518 rows -> 3352
+  Ticketmaster: 1 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
+  Ticketmaster: 429 events -> 87 matched to venue rows, 334 added
+  Tidied titles: 3597 rows -> 3431
   Not shows: 6 row(s) dropped
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo! w/ Christopher Seymore & The Slow Hands
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo with Guitar Grady
@@ -69,27 +70,31 @@ Austin: build for 2026-12-31
       - C-Boy's Heart & Soul: Funky Chicken $#!+ Bingo! w/ Blue Tongue
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo! w/ Lindsay Beaver
       - Elephant Room: Labor Day
-  Show kinds: {'other': 27, 'music': 12, 'comedy': 3}
+  Show kinds: {'other': 28, 'music': 12, 'comedy': 3}
   Ticketmaster: 46 resale-only links replaced with the venue's own page
   Same-act twins: 2 row(s) merged into the listing already there (one act, one room, one night)
   Multi-show nights: 215 row(s) carry more than one show time (early + late)
+  Further Out: 108 show(s) at 9 rooms
   Address kept: 2027-01-01-sagebrush-the-mellows -> 2027-01-01-sagebrush-the-mellows-10pm-hayden-butler-late-night-chasen-wayne-htm-15-cash
   Addresses kept: 1 show(s) whose title changed since the last feed
-  Vivid: 677 catalog nights at our rooms -> 448 resale links
-  Vivid venues we don't carry (top): Dell Diamond 80; Bastrop Opera House 40; UFCU Disch-Falk Field 35; Rockbox Theater 19; Red and Charline McCombs Field 18; State Theatre Austin 17; Rodeo Austin - Luedecke Arena 16; Circuit of The Americas 15; Austin VFW Post 8787 15; Pinballz Kingdom 15; Barton Creek Square 13; Westwood Country Club 12; Trinity Street Playhouse 11; Q2 Stadium 10; Zilker Park 8; Darrell K Royal - Texas Memorial Stadium 8; Paramount Theatre Austin 8; Austin Scottish Rite Theater 7; UFCU Stadium - TX 6; Coupland Dance Hall 5; The Boot - Cattle Country Music Festival Grounds 4; Travis County Expo Center 4; Mohawk - Indoor 4; St. David's Episcopal Church 4; San Gabriel Park 3; Strahan Arena at the University Events Center 3; Cheatham Street Warehouse 3; East View High School - Auditorium 2; The Marc 2; Devils Backbone Tavern 2
-  Affiliate links: 145 Ticketmaster, 448 Vivid resale, of 3129 shows
-  Affiliate audit: 145 tracked link(s); 0 need a look
+  Vivid: 818 catalog nights at our rooms -> 492 resale links
+  Vivid venues we don't carry (top): Laugh Out Loud Comedy Club 130; Majestic Theatre San Antonio 97; Dell Diamond 80; Nelson W. Wolff Municipal Stadium 73; Bastrop Opera House 40; San Pedro Playhouse 40; UFCU Disch-Falk Field 35; Aztec Theatre - San Antonio 26; Sams Burger Joint 24; Brauntex Performing Arts Theatre 19; Rockbox Theater 19; Red and Charline McCombs Field 18; State Theatre Austin 17; Stable Hall 17; Rodeo Austin - Luedecke Arena 16; Circuit of The Americas 15; Boeing Center at Tech Port 15; Pinballz Kingdom 15; Austin VFW Post 8787 15; Traders Village San Antonio 14; UTSA Convocation Center 13; Barton Creek Square 13; Westwood Country Club 12; Trinity Street Playhouse 11; Q2 Stadium 10; Sames Auto Arena 10; Cailloux Theater 9; Zilker Park 8; Jo Long Theatre 8; Darrell K Royal - Texas Memorial Stadium 8
+  Affiliate links: 201 Ticketmaster, 492 Vivid resale, of 3208 shows
+  Affiliate audit: 201 tracked link(s); 0 need a look
   HEALTH: venue Donn's Depot, kind zero, scraped 0, shown 6, since 2026-12-29, drops 2027-01-06, days 2
   HEALTH: venue Cactus Cafe, kind short, scraped 10, furthest 2027-01-29, days 29
   band edits: 5
-  Act keys: 2616 rows with acts, 11 first seen today (11 upcoming)
+  Act keys: 2691 rows with acts, 75 first seen today (75 upcoming)
   Picks: 10 candidates, 7 with a Deezer match; top buzz: Gary Clark Jr. w/ Support TB (105,434); Gary Clark Jr. (SOLO SET) w/ (105,434); Gary Clark Jr. (BLUES DUO SE (105,434); Spoon (48,526); Big D and the Kids Table (w/ (4,990)
-Archive: +0 new past show(s), 58 total in archive.json
+  Map: 93 of 95 rooms have a spot; none for: Don't Tell Comedy, Radio Rosewood
+  News: 2 new line(s): 7 new venues on the calendar: Frost Bank Center, Aztec Theatre, Gruene Hall and 4 more.; Coming up: Free Week Jan 7-9. Full lineup on the site.
+Archive: +1 new past show(s), 59 total in archive.json
   SEO page skipped (name too long): show/2026-12-31-sahara-lounge-le-freak-c-est-chic-2027-nye-boogie-with-austin-bo...
-  Pages: 3129 show pages, 88 venue pages; hubs tonight 58, week 314, weekend 169 (/austin)
-  Sitemap: 3221 urls
+  Pages: 3208 show pages, 95 venue pages; 6 festival pages; hubs tonight 57, week 311, weekend 167 (/austin)
+  Sitemap: 3313 urls
 Wrote austin/newsletter/latest.html (7 nights, 3 pictures, 4 comedy, 0 Liner Notes)
-Wrote 3129 Austin shows across 84 venues ({'ticketmaster': 255, 'venue feed': 2874}); 88 rooms in venues.json
+Wrote austin/tonight/posts.json (8 nights)
+Wrote 3208 Austin shows across 91 venues ({'ticketmaster': 333, 'venue feed': 2875}); 95 rooms in venues.json
      249  The Creek and the Cave
      235  Sam's Town Point
      211  Comedy Mothership
@@ -109,7 +114,7 @@ Wrote 3129 Austin shows across 84 venues ({'ticketmaster': 255, 'venue feed': 28
       48  Fallout Theater
       44  Continental Club Gallery
       43  ACL Live at the Moody Theater
-      41  ColdTowne Theater
+      42  ColdTowne Theater
       38  Radio/East
       37  Banger's
       36  Broken Spoke
@@ -120,6 +125,8 @@ Wrote 3129 Austin shows across 84 venues ({'ticketmaster': 255, 'venue feed': 28
       28  Gnar Bar
       28  Jester King Brewery
       28  Copper Shot Distillery
+      28  Frost Bank Center
+      26  Aztec Theatre
       25  Batch
       25  29th Street Ballroom
       24  Moody Center
@@ -128,5 +135,3 @@ Wrote 3129 Austin shows across 84 venues ({'ticketmaster': 255, 'venue feed': 28
       22  The Hideout Theatre
       21  3TEN ACL Live
       19  Stubb's
-      18  The Far Out Lounge
-      18  The ABGB
