@@ -9,6 +9,7 @@ Portland's newest day also becomes the picture on /history/ itself.
 
 Run after adding the day's entry:  python3 history/day_page.py portland 2026-12-31
 Prints the address to post. Needs Pillow.
+The entry's "line" (about 40-65 characters, one true thing from the story) goes on the ticket under the band.
 Seattle has its own colors and Instagram card (Nick picked "Raindrop", Dec 30 2026):
     python3 history/day_page.py seattle 2026-12-31 --instagram /tmp/ig.jpg   (1080x1350, not committed)"""
 import datetime as dt, html, json, math, os, re, sys
@@ -25,6 +26,7 @@ NAVY, BLUE, SKY = (15, 47, 92), (26, 95, 180), (156, 192, 236)
 # ticket colors: around the ticket, its shadow, frame and venue, artist, year
 TICKET = {"PORTLAND": (RUST, (120, 50, 22), FOREST, RUST, RUST), "SEATTLE": (NAVY, (8, 28, 58), BLUE, NAVY, RUST)}
 F = lambda n: tp._font(int(n * S)); B = lambda n: tp._sans(int(n * S))
+BAR = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), int(n * S))
 
 def info(e, city):
     ls = e["body"].split("\n"); m, d, y = map(int, ls[1].split("."))
@@ -32,7 +34,7 @@ def info(e, city):
     acts = [a.strip() for a in re.split(r"\s*/\s*|,\s+", ls[0])]
     art = re.sub(r"\s*\(.*?\)", "", e["artist"])
     others = [a for a in acts if a.lower() not in e["artist"].lower()] if any(a.lower() in e["artist"].lower() for a in acts) else []
-    return dict(city=city.upper(), artist=art, others=others, venue=re.split(r"\s*\(|,", ls[2])[0].strip(), date=dt.date(y, m, d), ago=ty - y)
+    return dict(line=(e.get("line") or "").strip(), city=city.upper(), artist=art, others=others, venue=re.split(r"\s*\(|,", ls[2])[0].strip(), date=dt.date(y, m, d), ago=ty - y)
 
 class C:
     def __init__(s, bg): s.im = Image.new("RGB", (W*S, H*S), bg); s.d = ImageDraw.Draw(s.im)
@@ -81,26 +83,49 @@ def poster(i, p):
     c.t(134, 577, "RAIN OR SHOWS", F(36), CREAM)
     c.t(1090, 577, "SETLIST + STORY", F(30), CREAM, None, 0, "r"); c.save(p)
 
-def ticket(i, p):   # Portland: big lettering, which Nick likes on the ticket (Dec 30 2026; his "a little forward" was about the app posts)
-    big = i["city"] != "SEATTLE"; z = lambda a, b: a if big else b
+def wrap(c, t, f, mw):   # as few lines as fit, evened out so no single word dangles
+    def lay(w):
+        out = [""]
+        for x in t.split():
+            j = (out[-1] + " " + x).strip()
+            if not out[-1] or c.w(j, f) <= w: out[-1] = j
+            else: out.append(x)
+        return out
+    best = lay(mw); w = mw - 8
+    while len(best) > 1 and w > mw * .4 and len(lay(w)) == len(best) and max(c.w(l, f) for l in lay(w)) <= mw: best = lay(w); w -= 8
+    return best
+
+def ticket(i, p):   # the band as wide as it goes and a line from the story, so no empty cream (Nick, Dec 31 2026). Big lettering is fine here
     bg, shade, frame, name, yr = TICKET.get(i["city"], TICKET["PORTLAND"])
-    c = C(bg); x0, y0, x1, y1, px = 50, 45, 1150, 585, 872
+    c = C(bg); x0, y0, x1, y1, px = 50, 45, 1150, 585, 872; L, R = x0+18, px-40; mx = (L+R)/2; mw = R-L-52
     c.rr((x0+9, y0+10, x1+9, y1+10), 18, fill=shade); c.rr((x0, y0, x1, y1), 18, fill=CREAM)
     for y in (y0, y1): c.d.ellipse([v*S for v in (px-26, y-26, px+26, y+26)], fill=bg)
     for y in range(y0+44, y1-36, 24): c.rr((px-2.5, y, px+2.5, y+12), 2, fill=bg)
-    c.rr((x0+18, y0+18, px-40, y1-18), 8, outline=frame, width=4*S)
-    mx = (x0+18+px-40)/2; mw = px-40-x0-18-60
-    t = f"ON THIS DAY IN {i['city']}"; c.d.rectangle([v*S for v in (x0+18, y0+18, px-40, y0+92)], fill=frame)
-    c.t(mx, y0+55, t, F(c.fit(t, F, mw, z(42, 32))), CREAM, None, 0, "c")
-    o = withline(c, i["others"], B(20), mw); fo = B(c.fit(o, B, mw, z(32, 27)))   # shrink before leaving an opener out
-    c.put(i["artist"], mx, z(262, 268) if o else z(280, 290), z(mw, mw - 70), z(230, 175), z(200, 92), name, None, "c")
-    if o: c.t(mx, 408, o, fo, INK, None, 0, "c")
-    c.d.line([v*S for v in (x0+48, 446, px-70, 446)], fill=frame, width=3*S)
-    c.t(mx, 484, i["venue"], F(c.fit(i["venue"], F, mw, z(42, 36))), frame, None, 0, "c")
-    c.t(mx, 534, f"{i['date']:%A, %B} {i['date'].day}, {i['date'].year}", B(27), INK, None, 0, "c")
-    sx = (px+x1)/2+4; c.t(sx, z(112, 110), f"{i['date']:%b} {i['date'].day}".upper(), F(z(54, 42)), frame, None, 0, "c")
-    c.t(sx, z(200, 178), str(i["date"].year), F(z(88, 64)), yr, None, 0, "c"); c.drop(sx-70, 275, 140)
-    c.t(sx, 462, "RAIN OR", F(z(38, 30)), frame, None, 0, "c"); c.t(sx, z(506, 500), "SHOWS", F(z(38, 30)), frame, None, 0, "c"); c.save(p)
+    top, rule = y0+80, 462; room = rule - top
+    c.d.rectangle([v*S for v in (L, y0+18, R, top)], fill=frame); c.rr((L, y0+18, R, y1-18), 8, outline=frame, width=4*S)
+    t = f"ON THIS DAY IN {i['city']}"; c.t(mx, y0+50, t, F(c.fit(t, F, mw, 38)), CREAM, None, 0, "c")
+    # name, openers and story line, each as big as fits, with equal gaps between them
+    o = withline(c, i["others"], B(20), mw); on = c.fit(o, B, mw, 28) if o else 0
+    names, n = c.name(i["artist"], mw, room*(.5 if i["line"] else .8) - on*(.3 if i["line"] else 1.2), 240)
+    nh = len(names)*n*1.02 - n*(.16 if re.search("[gjpqy]", names[-1]) else .28)   # tails need room
+    ls, ln = [], 0
+    if i["line"]:
+        for ln in range(44, 21, -1):
+            ls = wrap(c, i["line"], BAR(ln), mw)
+            if len(ls) <= 3 and nh + on + len(ls)*ln*1.12 <= room - (100 if o else 75): break
+    lh = len(ls)*ln*1.12 - ln*.3 if ls else 0
+    gap = (room - nh - on*.75 - lh)/(2 + bool(o) + bool(ls)); y = top + gap
+    for k, l in enumerate(names): c.t(mx, y + n*.36 + k*n*1.02, l, F(n), name, None, 0, "c")
+    y += nh + gap
+    if o: c.t(mx, y + on*.36, o, B(on), INK, None, 0, "c"); y += on*.75 + gap
+    for k, l in enumerate(ls): c.t(mx, y + ln*.36 + k*ln*1.12, l, BAR(ln), frame, None, 0, "c")
+    c.d.line([v*S for v in (L+26, rule, R-26, rule)], fill=frame, width=3*S)
+    c.t(mx, 496, i["venue"], F(c.fit(i["venue"], F, mw, 40)), frame, None, 0, "c")
+    c.t(mx, 540, f"{i['date']:%A, %B} {i['date'].day}, {i['date'].year}", B(25), INK, None, 0, "c")
+    sx = (px+x1)/2+4; c.t(sx, 104, f"{i['date']:%b} {i['date'].day}".upper(), F(58), frame, None, 0, "c")
+    c.t(sx, 186, str(i["date"].year), F(92), yr, None, 0, "c")
+    if i["ago"] > 0: c.t(sx, 256, f"{i['ago']} YEARS AGO" if i["ago"] > 1 else "ONE YEAR AGO", F(26), INK, None, 0, "c")
+    c.drop(sx-80, 288, 160); c.t(sx, 488, "RAIN OR", F(42), frame, None, 0, "c"); c.t(sx, 536, "SHOWS", F(42), frame, None, 0, "c"); c.save(p)
 
 def songs(e):   # only when the entry has this exact show's own setlist; never another night's songs
     m = re.search(r"Setlist[^\n]*:\n(.+?)(?:\n\n|$)", e["body"], re.S)
@@ -178,6 +203,7 @@ def make(city, date, root=REPO):
     e = next((x for x in json.load(open(os.path.join(HERE, city + ".json")))["entries"] if x["date"] == date), None)
     if not e: raise SystemExit(f"no {city} entry dated {date}")
     i = info(e, city)
+    if not i["line"]: print(f'note: no "line" in the {date} entry, so the ticket has no story line', file=sys.stderr)
     rel = f"history/{date}/" if city == "portland" else f"history/{city}/{date}/"
     out = os.path.join(root, rel); os.makedirs(out, exist_ok=True)
     DESIGNS[DESIGN](i, os.path.join(out, "card.jpg"))
