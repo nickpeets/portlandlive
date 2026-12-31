@@ -46,6 +46,8 @@ jobs:
           IMPACT_FTP_PASS: ${{ secrets.IMPACT_FTP_PASS }}
         run: mkdir -p seattle && python3 build_city.py seattle 2>&1 | tee seattle/build-log.txt
       - name: Commit if changed
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "portlandlive-bot"
           git config user.email "bot@portlandlive.local"
@@ -54,7 +56,7 @@ jobs:
           git commit -m "Seattle listings $(date -u +%F)"
           pushed=0
           for i in 1 2 3; do
-            if git pull --rebase -X theirs origin main && git push; then pushed=1; break; fi
+            if git pull --rebase -X theirs origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then pushed=1; break; fi
             git rebase --abort 2>/dev/null || true
             echo "push attempt $i failed, retrying"; sleep 5
           done

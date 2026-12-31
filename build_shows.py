@@ -2660,6 +2660,8 @@ FESTIVALS_FILE = os.path.join(HERE, "festivals.json")
 
 
 def load_festivals():
+    if not os.path.exists(FESTIVALS_FILE):   # a city with none on file yet
+        return []
     try:
         with open(FESTIVALS_FILE) as f:
             return [x for x in (json.load(f).get("festivals") or []) if x.get("slug") and x.get("name")]
@@ -2698,7 +2700,8 @@ def _festival_row(f, l):
             "address": l.get("address") or "", "date": l["date"], "time": l.get("time") or "",
             "venueUrl": l.get("url") or f.get("url") or "",
             "imageUrl": l.get("imageUrl") or f.get("imageUrl") or "",
-            "age": l.get("age") or f.get("age") or "", "festival": f["slug"], "_hand": True}
+            "age": l.get("age") or f.get("age") or "", "festival": f["slug"], "_hand": True,
+            **({"price": l["price"]} if l.get("price") else {})}
 
 
 def festival_apply(shows):
@@ -3013,7 +3016,8 @@ def _group_running_venue_lines(auto):
     return rest, {"venue:" + v for day in names for v in names[day] if len(names[day]) > 1}
 
 
-def update_news(shows, venues, today, path=NEWS_FILE, city=None):
+def update_news(shows, venues, today, path=NEWS_FILE, city=None, far=None):
+    far = OUT_OF_TOWN_VENUES if far is None else far   # a city's build names its own faraway rooms
     # Another city's build (Dec 31 2026, Nick: the bar must be "city specific, but not necessarily in users") keeps its
     # own file: its new rooms and free tickets only. Festivals are Portland's list; the welcome line and the lines
     # Nick writes are shared, and the site reads those from Portland's file.
@@ -3049,8 +3053,8 @@ def update_news(shows, venues, today, path=NEWS_FILE, city=None):
     fresh.sort(key=lambda v: (-live[v], v))
     stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     v_until = (today + datetime.timedelta(days=VENUE_RUN_DAYS)).isoformat()
-    for kind, names in (("venues", [v for v in fresh if v not in OUT_OF_TOWN_VENUES]),
-                        ("far", [v for v in fresh if v in OUT_OF_TOWN_VENUES])):
+    for kind, names in (("venues", [v for v in fresh if v not in far]),
+                        ("far", [v for v in fresh if v in far])):
         if not names:
             continue
         if kind == "far":
@@ -3068,7 +3072,7 @@ def update_news(shows, venues, today, path=NEWS_FILE, city=None):
     # festival is on the bar from 30 days before it starts until its last
     # day, then off -- rebuilt every run, not announced once.
     fest_live = set()
-    for f in ([] if city else load_festivals()):
+    for f in load_festivals():   # a city's build points FESTIVALS_FILE at its own list
         key = "fest:" + f["slug"]
         start, end = f.get("start") or "", f.get("end") or f.get("start") or ""
         if not start or end < today.isoformat() or start > (today + datetime.timedelta(days=30)).isoformat():

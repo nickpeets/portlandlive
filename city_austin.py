@@ -17,7 +17,7 @@ TZ = "America/Chicago"
 BASE = "/austin"
 REGION = "TX"
 LISTED = True           # open to search engines
-VIVID_ZIPS = ("786", "787")
+VIVID_ZIPS = ("786", "787", "780", "781", "782")   # 78x: San Antonio and New Braunfels, for Further Out
 VIVID_ALIASES = {           # the catalog's spellings, from the build log's "Vivid venues we don't carry" (Dec 31 2026)
     "Austin City Limits Live at The Moody Theater": "ACL Live at the Moody Theater",
     "3TEN Austin City Limits Live": "3TEN ACL Live",
@@ -61,6 +61,11 @@ VENUES = {
     "Paramount Theatre": ("Downtown", "713 Congress Ave, Austin, TX 78701", "https://www.austintheatre.org/"),
     "Stubb's": ("Red River", "801 Red River St, Austin, TX 78701", "https://www.stubbsaustin.com/"),
     "Mohawk": ("Red River", "912 Red River St, Austin, TX 78701", "https://mohawkaustin.com/"),
+    "Elysium": ("Red River", "705 Red River St, Austin, TX 78701", ""),
+    "Cheer Up Charlies": ("Red River", "900 Red River St, Austin, TX 78701", ""),
+    "Barbarella": ("Red River", "615 Red River St, Austin, TX 78701", ""),
+    "Swan Dive": ("Red River", "615 Red River St, Austin, TX 78701", ""),
+    "Radio Rosewood": ("East Austin", "1115 E 11th St, Austin, TX 78702", "https://radiocoffeeandbeer.com/"),
     "The 13th Floor": ("Red River", "711 Red River St, Austin, TX 78701", "https://www.the13thflooraustin.com/"),
     "Chess Club": ("Red River", "617 Red River St, Austin, TX 78701", "https://www.chessclubaustin.com/"),
     "Antone's Nightclub": ("Downtown", "305 E 5th St, Austin, TX 78701", "https://antonesnightclub.com/"),
@@ -72,7 +77,7 @@ VENUES = {
     "Continental Club Gallery": ("South Congress", "1315 S Congress Ave, Austin, TX 78704", "https://continentalclub.com/austin"),
     "C-Boy's Heart & Soul": ("South Congress", "2008 S Congress Ave, Austin, TX 78704", "https://www.cboys.com/"),
     "Guero's Oak Garden": ("South Congress", "1412 S Congress Ave, Austin, TX 78704", "https://www.gueros.com/"),
-    "Saxon Pub": ("South Lamar", "", "https://thesaxonpub.com/"),
+    "Saxon Pub": ("South Lamar", "1320 S Lamar Blvd, Austin, TX 78704", "https://thesaxonpub.com/"),
     "Carousel Lounge": ("Windsor Park", "1110 E 52nd St, Austin, TX 78752", "https://carousellounge.com/"),
     "Evangeline Cafe": ("South Austin", "8106 Brodie Ln, Austin, TX 78745", "https://www.evangelinecafe.com/"),
     "Pershing Hall": ("East Austin", "2415 E 5th St, Austin, TX 78702", "https://thepershing.com/"),
@@ -105,13 +110,13 @@ VENUES = {
     "Sam's Town Point": ("South Austin", "2115 Allred Dr, Austin, TX 78748", "https://www.samstownpointatx.com/"),
     "Sagebrush": ("South Austin", "5500 S Congress Ave, Austin, TX 78745", "https://sagebrushaustin.com/"),
     "The Far Out Lounge": ("South Austin", "8504 S Congress Ave, Austin, TX 78745", "https://www.thefaroutaustin.com/"),
-    "29th Street Ballroom": ("UT Campus", "", "https://www.resoundpresents.com/"),
-    "Emo's": ("Riverside", "", "https://www.emosaustin.com/"),
-    "United Heritage Hall": ("Riverside", "", "https://www.unitedheritagehall.com/"),
-    "Come and Take It Live": ("Riverside", "", "https://comeandtakeitproductions.com/"),
-    "Germania Insurance Amphitheater": ("Del Valle", "", "https://www.germaniaamp.com/"),
-    "Little Longhorn Saloon": ("North Austin", "", "https://www.thelittlelonghornsaloon.com/"),
-    "Cap City Comedy Club": ("North Austin", "", "https://www.capcitycomedy.com/"),
+    "29th Street Ballroom": ("UT Campus", "2906 Fruth St, Austin, TX 78705", "https://www.resoundpresents.com/"),
+    "Emo's": ("Riverside", "2015 E Riverside Dr, Austin, TX 78741", "https://www.emosaustin.com/"),
+    "United Heritage Hall": ("Riverside", "1900 Crossing Pl, Austin, TX 78741", "https://www.unitedheritagehall.com/"),
+    "Come and Take It Live": ("Riverside", "2015 E Riverside Dr, Austin, TX 78741", "https://comeandtakeitproductions.com/"),
+    "Germania Insurance Amphitheater": ("Del Valle", "9201 Circuit of the Americas Blvd, Del Valle, TX 78617", "https://www.germaniaamp.com/"),
+    "Little Longhorn Saloon": ("North Austin", "5434 Burnet Rd, Austin, TX 78756", "https://www.thelittlelonghornsaloon.com/"),
+    "Cap City Comedy Club": ("North Austin", "8120 Research Blvd #100, Austin, TX 78758", "https://www.capcitycomedy.com/"),
     "The Creek and the Cave": ("Downtown", "611 E 7th St, Austin, TX 78701", "https://creekandcave.com/"),
     "Comedy Mothership": ("Downtown", "320 E 6th St, Austin, TX 78701", "https://comedymothership.com/"),
     "East Austin Comedy Club": ("East Austin", "2505 E 6th St Suite D, Austin, TX 78702", "https://eastaustincomedy.com/"),
@@ -127,6 +132,7 @@ VENUES = {
 
 # Ticketmaster's spellings (and Showlist's / the promoter's) -> the names above.
 TM_ALIASES = {
+    "Majestic Theatre San Antonio": "Majestic Theatre", "Aztec Theater": "Aztec Theatre", "The Aztec Theatre": "Aztec Theatre",
     "Austin City Limits Live at The Moody Theater": "ACL Live at the Moody Theater",
     "ACL Live at The Moody Theater": "ACL Live at the Moody Theater",
     "Moody Center ATX": "Moody Center",
@@ -174,6 +180,19 @@ ZIP_HOODS = {
     "78735": "Southwest Austin", "78736": "Oak Hill", "78746": "West Lake Hills", "78617": "Del Valle",
 }
 EXCLUDE_VENUE = None
+
+# Further Out (Dec 31 2026, Portland's rule): towns an hour or so away read from Ticketmaster, only at the rooms named
+# here; their shows stay off the everyday feed. FAR_NEAR: smaller rooms past the suburbs that are already in the feed.
+FAR_AREAS = [
+    ("San Antonio", "29.4241,-98.4936", 15),
+    ("New Braunfels", "29.7030,-98.1245", 10),
+    ("San Marcos", "29.8833,-97.9414", 6),
+]
+FAR_ROOMS = {"Majestic Theatre", "Charline McCombs Empire Theatre", "Aztec Theatre", "Tobin Center for the Performing Arts", "Paper Tiger",
+             "Frost Bank Center", "Alamodome", "Vibes Underground", "Vibes Event Center", "Gruene Hall", "Whitewater Amphitheater", "The Marc",
+             "Sam's Burger Joint", "Boeing Center at Tech Port", "Stable Hall", "Little Carver Theatre", "Jo Long Theatre", "H-E-B Performance Hall",
+             "Freeman Coliseum", "Thirsty Horse Saloon", "The Rock Box", "The Espee", "Brauntex Performing Arts Theatre", "UFCU Stadium"}
+FAR_NEAR = {"Copper Shot Distillery", "Hudson's on Mercer"}   # Bastrop, Dripping Springs
 
 
 def clean_tm_venue(name):

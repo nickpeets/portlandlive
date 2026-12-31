@@ -56,7 +56,7 @@ its rooms or its festivals, and any button that opens on nothing. Then look at t
 
 - The home page has no giveaway banner, and `/<key>/#/giveaway` lands on the giveaway's own city.
 - The orange bar at the top: this city's rooms and news only. The welcome to new members is shared by every city.
-- Liner Notes, Festivals, Further Out and Latest photos are hidden until this city has its own.
+- Liner Notes and Latest photos are hidden until this city has its own.
 - Signed in: the bookmark menu, messages, and the emails and alerts (band alerts name the right city and link to it).
 
 ## 5. Socials first
@@ -113,9 +113,12 @@ Set all of this up as part of opening. Don't ask Nick city by city whether to ha
 | Thursday newsletter | weekly | the city's list in Resend, then its row (newsletter.py) |
 | Band alerts | as shows are added | the SQL in section 6 |
 | Board, ticker news, resale links | always | by itself |
+| Tonight map (app, Swipe) | nightly | by itself: the build writes `<key>/venue_geo.json`. The log's "Map:" line names rooms with no spot: give them an address in VENUES, or a spot in VENUE_SPOTS |
+| Festival pages | when one is announced | `<key>/festivals.json`, same fields as Portland's. Dates and names from the festival's own site only |
+| Further Out | nightly | `FAR_AREAS` (towns about an hour away) and `FAR_ROOMS` in city_<key>.py; `FAR_NEAR` for small rooms 20 miles or more out that are already read; `FAR_MAIN` for big stages that stay on the main page. The log's "rooms we don't carry" is the list to pick from |
 | Launch campaign | once | section 5b |
 
-Portland only for now: the tonight map, festival pages, Further Out, Liner Notes. A ticket giveaway runs in one city at a
+Portland only for now: Liner Notes (they're Tim's). A ticket giveaway runs in one city at a
 time (`GIVEAWAY_CITY` in index.html).
 
 TONIGHT differs in one way: Portland's posts go out through Supabase; other cities' are scheduled in Business Suite.

@@ -27,7 +27,7 @@ REGION = "WA"
 LISTED = True           # open to search engines from the day Nick opens Seattle (was unlisted since Dec 17 2026)
 # Resale (Vivid via Impact): only catalog rows with a Seattle-area ZIP, plus the catalog's spellings of our rooms
 # where the loose match can't tell (Dec 17 2026, Nick: "make sure second market tickets ... are wired in").
-VIVID_ZIPS = ("980", "981", "982", "983", "984")
+VIVID_ZIPS = ("980", "981", "982", "983", "984", "985", "988")
 VIVID_ALIASES = {
     "Showbox at the Market": "The Showbox",
     "The Showbox at the Market": "The Showbox",
@@ -124,9 +124,9 @@ VENUES = {
     "Kremwerk": ("Downtown", "1809 Minor Ave, Seattle, WA 98101", "https://www.kremwerk.com/"),
     "Washington Hall": ("Central District", "153 14th Ave, Seattle, WA 98122", "https://washingtonhall.org/"),
     # The Crocodile building (2505 1st Ave): the hotel and the basement room that replaced Madame Lou's / Here-After.
-    "Bottlerocket Social Hall Seattle": ("Belltown", "2505 1st Ave, Seattle, WA 98121", "https://calendar.thecrocodile.com/"),
+    "Bottlerocket Social Hall": ("Belltown", "2505 1st Ave, Seattle, WA 98121", "https://calendar.thecrocodile.com/"),
     "Hotel Crocodile": ("Belltown", "2505 1st Ave, Seattle, WA 98121", "https://www.thehotelcrocodile.com/"),
-    "Belltown Yacht Club": ("Belltown", "", "https://calendar.thecrocodile.com/"),   # address to confirm
+    "Belltown Yacht Club": ("Belltown", "2320 1st Ave, Seattle, WA 98121", "https://calendar.thecrocodile.com/"),
     # --- outside the city, inside the radius
     "Marymoor Park": ("Redmond", "6046 W Lake Sammamish Pkwy NE, Redmond, WA 98052", "https://www.marymoorlive.com/"),
     "Chateau Ste. Michelle": ("Woodinville", "14111 NE 145th St, Woodinville, WA 98072", "https://www.ste-michelle.com/"),
@@ -136,6 +136,8 @@ VENUES = {
 # Ticketmaster's spellings -> the canonical names above. Anything not listed
 # keeps Ticketmaster's name (cleaned by clean_tm_venue below).
 TM_ALIASES = {
+    "Angel Of The Winds Arena": "Angel of the Winds Arena", "McMenamins Elks Temple": "Spanish Ballroom",
+    "Bottlerocket Social Hall Seattle": "Bottlerocket Social Hall",
     "Showbox at the Market": "The Showbox",
     "The Showbox at the Market": "The Showbox",
     "Showbox": "The Showbox",
@@ -188,6 +190,23 @@ ZIP_HOODS = {
 
 # Rooms left out for now (Dec 14 2026: the casino rooms across the water and south of the city).
 EXCLUDE_VENUE = __import__("re").compile(r"(?i)\b(casino|suquamish|muckleshoot|tulalip|emerald queen)\b")
+
+
+# Further Out (Dec 31 2026, Portland's rule): towns an hour or so away read from Ticketmaster, only at the rooms named
+# here; their shows stay off the everyday feed. FAR_MAIN: big stages there that stay on the main page (Nick on
+# Ridgefield's amphitheater). FAR_NEAR: smaller rooms past the suburbs, or a ferry away, already in the feed.
+FAR_AREAS = [
+    ("Tacoma", "47.2529,-122.4443", 8),
+    ("Everett", "47.9790,-122.2021", 6),
+    ("Bellingham", "48.7519,-122.4787", 8),
+    ("Olympia", "47.0379,-122.9007", 8),
+    ("George WA", "47.0959,-119.9827", 5),            # Gorge Amphitheatre
+]
+FAR_MAIN = {"Tacoma Dome", "Angel of the Winds Arena"}
+FAR_ROOMS = {"Gorge Amphitheatre", "Mount Baker Theatre", "Wild Buffalo", "Historic Everett Theatre", "Washington Center for the Performing Arts", "Capitol Theater",
+             "Pantages Theater", "Rialto Theater", "Temple Theatre", "Dune Peninsula", "Spanish Ballroom",
+             "APEX Everett", "Emerald Queen Casino", "Airport Tavern"}
+FAR_NEAR = {"Admiral Theatre", "Vashon Center for the Arts", "New Life Church", "Federal Way PAEC"}
 
 
 def clean_tm_venue(name):

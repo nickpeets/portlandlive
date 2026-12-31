@@ -473,12 +473,19 @@ def write_pages(city, shows, venues, out_dir, past=()):
         img = next((s.get("imageUrl") for s in upcoming if (s.get("imageUrl") or "").startswith("http")), bs.DEFAULT_OG_IMAGE)
         pages.venue_page(v, sorted(upcoming, key=seo_pages.sort_key), img)
         nv += 1
+    fdir = os.path.join(out_dir, "festival")
+    shutil.rmtree(fdir, ignore_errors=True)
+    with city_festivals(out_dir):
+        fests, series = bs.load_festivals(), bs.load_festival_past()
+    for f in fests:
+        img = (f.get("imageUrl") or "").strip()
+        pages.festival_page(f, series.get(f.get("series") or ""), img if img.startswith("http") else bs.DEFAULT_OG_IMAGE)
     counts = {}
     for s in shows:
         counts[s.get("venue")] = counts.get(s.get("venue"), 0) + 1
     pages.venue_index(venues, counts)
     t, w, we = pages.hubs(shows)
-    print(f"  Pages: {n} show pages, {nv} venue pages; hubs tonight {t}, week {w}, weekend {we} ({base})")
+    print(f"  Pages: {n} show pages, {nv} venue pages; {len(fests)} festival pages; hubs tonight {t}, week {w}, weekend {we} ({base})")
     write_sitemap(out_dir, base, getattr(city, "LISTED", True), skip={bs.make_slug(p) for p in past} - {bs.make_slug(s) for s in shows})
 
 
@@ -492,7 +499,7 @@ def write_sitemap(out_dir, base, listed, skip=()):
             os.remove(path)
         return 0
     urls = [f"{base}/"]
-    for kind in ("show", "venue"):
+    for kind in ("show", "venue", "festival"):
         root = os.path.join(out_dir, kind)
         if os.path.exists(os.path.join(root, "index.html")):
             urls.append(f"{base}/{kind}/")
@@ -529,6 +536,117 @@ def link_check(city, shows):
     for w in warn:
         print(f"::warning::{city.LABEL} affiliate links: {w}")
     return warn
+
+
+def far_events(city, today, have, cache):
+    """Ticketmaster in the towns past the city's radius (FAR_AREAS), only at the rooms its file names (FAR_ROOMS,
+    FAR_MAIN); the rest are printed, which is the list to pick the next rooms from. have: event ids already read."""
+    areas = getattr(city, "FAR_AREAS", [])
+    pulls = [(f"{city.KEY}|far|{town}|{c}", {"classification": c, "latlong": at, "radius": miles})
+             for town, at, miles in areas for c in ("music", "comedy")]
+    if not pulls:
+        return []
+    from collections import Counter
+    keep, out, left = set(getattr(city, "FAR_ROOMS", ())) | set(getattr(city, "FAR_MAIN", ())), [], Counter()
+    for ev in bs.tm_fetch_guarded(today, pulls, cache, slim=_slim):
+        v = ((((ev.get("_embedded") or {}).get("venues")) or [{}])[0])
+        name = city.clean_tm_venue(v.get("name") or "")
+        if ev.get("id") in have:
+            continue
+        have.add(ev.get("id"))
+        if name in keep:
+            out.append(ev)
+        else:
+            left[f"{name} ({_vfield(v, 'city')})"] += 1
+    print(f"  Further Out: {len(out)} Ticketmaster events; rooms we don't carry: "
+          + "; ".join(f"{k} {n}" for k, n in left.most_common(40)))
+    return out
+
+
+def mark_far(city, shows):
+    """outOfTown on the shows at the city's faraway rooms: off the everyday feed, under Further Out (Portland's rule,
+    Nick, Sep 21 and Dec 31 2026: an hour or more away, and smaller rooms about 20 miles out; big stages stay)."""
+    far, n = set(getattr(city, "FAR_ROOMS", ())) | set(getattr(city, "FAR_NEAR", ())), 0
+    for s in shows:
+        if s.get("venue") in far:
+            s["outOfTown"] = True
+            n += 1
+        else:
+            s.pop("outOfTown", None)
+    return n
+
+
+@contextlib.contextmanager
+def city_festivals(out_dir):
+    """Portland's festival code reading this city's own list (<city>/festivals.json) instead of Portland's."""
+    saved, path = bs.FESTIVALS_FILE, os.path.join(out_dir, "festivals.json")
+    bs.FESTIVALS_FILE = path
+    try:
+        yield
+    finally:
+        bs.FESTIVALS_FILE = saved
+
+
+def _miles(a, b):
+    import math
+    x = (b[1] - a[1]) * math.cos(math.radians((a[0] + b[0]) / 2))
+    return math.hypot(x, b[0] - a[0]) * 69.1
+
+
+def census_spot(address):
+    """[lat, lon] of a street address from the US Census geocoder (free, no key), or None."""
+    import urllib.parse
+    import urllib.request
+    q = urllib.parse.urlencode({"address": address, "benchmark": "Public_AR_Current", "format": "json"})
+    with urllib.request.urlopen("https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?" + q, timeout=15) as r:
+        m = ((json.load(r).get("result") or {}).get("addressMatches") or [])
+    return [round(m[0]["coordinates"]["y"], 5), round(m[0]["coordinates"]["x"], 5)] if m else None
+
+
+def write_spots(city, venues, events, path, look=census_spot, limit=200):
+    """<city>/venue_geo.json {room: [lat, lon]} for the app's map (Portland's is assets/venue_geo.json, by hand). A room
+    keeps the spot it has; a new one is looked up by its street address, then placed where Ticketmaster has it.
+    VENUE_SPOTS in the city's file wins over both, for a room neither gets right."""
+    try:
+        geo = json.load(open(path))
+    except Exception:
+        geo = {}
+    hand = getattr(city, "VENUE_SPOTS", {})
+    mid, tm = [float(x) for x in city.CENTER.split(",")], {}
+    for ev in events:
+        v = (((ev.get("_embedded") or {}).get("venues")) or [{}])[0]
+        loc = v.get("location") or {}
+        try:
+            at = [round(float(loc["latitude"]), 5), round(float(loc["longitude"]), 5)]
+        except (KeyError, TypeError, ValueError):
+            continue
+        tm.setdefault(city.clean_tm_venue(v.get("name") or ""), at)
+    missing, asked = [], 0
+    for v in venues:
+        name, addr = v.get("name") or "", v.get("address") or ""
+        if name in hand:
+            geo[name] = list(hand[name])
+        if name in geo:
+            continue
+        spot = None
+        if re.match(r"\d", addr) and asked < limit:
+            asked += 1
+            for a in dict.fromkeys((addr, re.sub(r"(?i),?\s*(?:#|suite|ste\.?|unit|building|bldg\.?)\s*[\w-]+(?=,|$)", "", addr))):
+                try:
+                    spot = spot or look(a)
+                except Exception as e:   # noqa: BLE001
+                    print(f"  Map: {name}: address lookup failed ({type(e).__name__})")
+        if spot and _miles(mid, spot) > 250:
+            spot = None
+        spot = spot or (tm.get(name) if name in tm and _miles(mid, tm[name]) <= 250 and tm[name] != [0, 0] else None)
+        if spot:
+            geo[name] = spot
+        else:
+            missing.append(name)
+    with open(path, "w") as f:
+        json.dump(dict(sorted(geo.items())), f, indent=0, ensure_ascii=False)
+    print(f"  Map: {sum(v['name'] in geo for v in venues)} of {len(venues)} rooms have a spot" + (f"; none for: {', '.join(missing)}" if missing else ""))
+    return missing
 
 
 def hand_rows(out_dir):
@@ -577,6 +695,7 @@ def build(key):
     pulls = [(f"{city.KEY}|music", {"latlong": city.CENTER, "radius": city.RADIUS}),
              (f"{city.KEY}|comedy", {"classification": "comedy", "latlong": city.CENTER, "radius": city.RADIUS})]
     events = bs.tm_fetch_guarded(today, pulls, os.path.join(out_dir, "tm_cache.json"), slim=_slim)
+    events = events + far_events(city, today, {e.get("id") for e in events}, os.path.join(out_dir, "tm_cache_far.json"))
     info = {n: (v[0], v[1]) for n, v in city.VENUES.items()}
     if events:
         info = tm_venue_info(city, events)
@@ -600,6 +719,11 @@ def build(key):
         if n0 != len(shows):
             print(f"  Left out: {n0 - len(shows)} show(s) at excluded rooms")
         info = {k: v for k, v in info.items() if not ex.search(k)}
+    with city_festivals(out_dir):   # <city>/festivals.json: each set becomes a show, like Portland's
+        bs.festival_apply(shows)
+    n = mark_far(city, shows)
+    if n:
+        print(f"  Further Out: {n} show(s) at {len({s['venue'] for s in shows if s.get('outOfTown')})} rooms")
     # A show keeps its address and saved-show key when its title changes (Portland's guard; every city Dec 31 2026).
     kept = bs.pin_renamed_slugs(shows, prev_rows, today.isoformat())
     if kept:
@@ -658,12 +782,19 @@ def build(key):
             r = next((s for s in pub if s.get("venue") == name), {})
             nb, addr = nb or r.get("neighborhood", ""), addr or r.get("address", "")
         venues.append({"name": name, "neighborhood": nb, "address": addr, "shows": rooms.get(name, 0)})
+    try:   # the app's tonight map: one pin per room
+        write_spots(city, venues, events, os.path.join(out_dir, "venue_geo.json"))
+    except Exception as e:   # noqa: BLE001
+        print(f"  WARN: map spots not updated ({type(e).__name__}: {e})")
+    with city_festivals(out_dir):
+        fests = bs.festival_summaries(pub)
     gen = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     with open(path, "w") as f:
         json.dump({"generated": gen, "city": city.LABEL, "source": "Ticketmaster + venue feeds",
-                   "counts": dict(by_src), "health": health, "shows": pub}, f, indent=2, ensure_ascii=False)
+                   "counts": dict(by_src), "health": health, "festivals": fests, "shows": pub}, f, indent=2, ensure_ascii=False)
     try:   # the bar at the top of the site: this city's own news
-        bs.update_news(pub, venues, today, path=os.path.join(out_dir, "news.json"), city=city.LABEL)
+        with city_festivals(out_dir):
+            bs.update_news(pub, venues, today, path=os.path.join(out_dir, "news.json"), city=city.LABEL, far={s["venue"] for s in shows if s.get("outOfTown")})
     except Exception as e:
         print(f"  News skipped ({type(e).__name__}: {e})")
     with open(state_path, "w") as f:
