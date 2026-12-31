@@ -45,6 +45,20 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
 says what is ready and what is missing. Then try it by hand on the website and in the app view (`/?app=1`): tap a show,
 reload, share link, Back, a venue page, a past show, the big ticket button, the resale link.
 
+**The walk-through** (Nick, Dec 31 2026, after Portland's ticket giveaway turned up on Seattle: "these are the kind of
+things that need to get worked out when we're opening a new city"). `check` ends with it and `open` refuses without it:
+
+    node city_walk.js <key> /tmp/walk        the files here, with a picture of every screen
+    node city_walk.js <key> /tmp/walk --live after it opens
+
+It opens every section, menu, popup and page on the website and in the app and lists anything that names another city,
+its rooms or its festivals, and any button that opens on nothing. Then look at the pictures yourself, and check by hand:
+
+- The home page has no giveaway banner, and `/<key>/#/giveaway` lands on the giveaway's own city.
+- The orange bar at the top: this city's rooms and news only. The welcome to new members is shared by every city.
+- Liner Notes, Festivals, Further Out and Latest photos are hidden until this city has its own.
+- Signed in: the bookmark menu, messages, and the emails and alerts (band alerts name the right city and link to it).
+
 ## 5. Socials first
 
 Nick, Dec 31 2026: "don't open a city unless the socials are set up." Prepare the Facebook Page and Instagram kit (name,

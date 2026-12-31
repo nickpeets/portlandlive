@@ -12208,13 +12208,15 @@ $('#outOfTownToggle') && $('#outOfTownToggle').addEventListener('click',()=>{
   if(!bar || !el) return;
   let items = [];
   try{
-    const r = await fetch(`/news.json?v=${Math.floor(Date.now()/60000)}`, {cache:'no-store'});
-    const d = await r.json();
+    const get = function(u){ return fetch(`${u}?v=${Math.floor(Date.now()/60000)}`, {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }); };
+    const [d, own] = await Promise.all([get('/news.json'), currentCity() === 'pdx' ? {} : get(cityBase() + '/news.json')]);
     const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     items = (d.items || []).filter(i => i && i.text && (!i.from || i.from <= today) && (!i.until || i.until >= today));
     // news.json is written by Portland's build: its venue, festival and Miracle lines are Portland's, so other
-    // cities show only the lines for everyone (Dec 30 2026: Seattle was advertising Portland's Folk Festival).
-    if(currentCity() !== 'pdx') items = items.filter(function(i){ return /^(hand|members):/.test(i.key || ''); });
+    // cities take only the welcome line and Nick's own lines from it (Dec 30 2026: Seattle was advertising Portland's
+    // Folk Festival), and add their own new rooms and Miracles from <city>/news.json (Dec 31 2026).
+    if(currentCity() !== 'pdx') items = (own.items || []).filter(i => i && i.text && (!i.from || i.from <= today) && (!i.until || i.until >= today))
+      .concat(items.filter(function(i){ return /^(hand|members):/.test(i.key || ''); }));
   }catch(_){ return; }
   // Lines written from the header menu (Sep 18 2026) lead the rotation. The
   // Supabase client loads after this script, so wait for it briefly; the
@@ -12231,6 +12233,16 @@ $('#outOfTownToggle') && $('#outOfTownToggle').addEventListener('click',()=>{
       items = fresh.concat(items);
     }
   }catch(_){}
+  // A line of Nick's for one city is saved as "[Seattle] the line" (the menu's city box). One with no tag runs everywhere,
+  // unless it names another city and not this one. Welcome lines are never touched: new members are for everyone.
+  const names = Object.keys(CITIES).map(function(c){ return CITIES[c].name; }), here = CITIES[currentCity()].name;
+  items = items.map(function(i){ return Object.assign({}, i); }).filter(function(i){
+    if(!/^hand:/.test(i.key || '')) return true;
+    const m = String(i.text).match(/^\[([^\]]+)\]\s*/);
+    if(m && names.indexOf(m[1]) >= 0){ i.text = i.text.slice(m[0].length); return m[1] === here; }
+    const said = names.filter(function(n){ return new RegExp('\\b' + n + '\\b').test(i.text); });
+    return !said.length || said.indexOf(here) >= 0;
+  });
   if(!items.length) return;
   let k = 0;
   const phone = window.matchMedia ? window.matchMedia('(max-width:600px)') : { matches: false };
@@ -13977,7 +13989,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .handle-edit-row input{flex:1;min-width:0;font-family:'Bitter',Georgia,serif;font-size:13px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:8px;padding:6px 8px}
 .handle-edit-row input:focus{outline:2px solid var(--water-d);outline-offset:1px}
 .handle-edit-msg{font-family:'Bitter',Georgia,serif;font-size:10.5px;color:#7c6a55;min-height:1.1em;margin-top:4px}
-.ticker-edit input[type="text"],.ticker-edit input[type="date"]{width:100%;box-sizing:border-box;font-family:'Bitter',Georgia,serif;font-size:13px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:8px;padding:6px 8px;margin-top:4px}
+.ticker-edit input[type="text"],.ticker-edit input[type="date"],.ticker-edit select{width:100%;box-sizing:border-box;font-family:'Bitter',Georgia,serif;font-size:13px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:8px;padding:6px 8px;margin-top:4px}
 .ticker-edit-row{display:flex;align-items:center;gap:6px;margin-top:4px}
 .ticker-head{display:flex;justify-content:space-between;align-items:center}
 .ticker-caret{opacity:.7}

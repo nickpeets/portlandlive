@@ -16,6 +16,7 @@ main is the live site. Running a command twice changes nothing the second time.
 import json
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -168,8 +169,16 @@ def private_page():
     return s
 
 
+def walk(key):
+    """city_walk.js: every section, menu, popup and page, website and app, for anything that belongs to another city."""
+    print("Walking through every page of the site and the app (about a minute)...")
+    return subprocess.run(["node", P("city_walk.js"), key]).returncode
+
+
 def open_city(key):
     """Private -> public. Prints what still has to be done by a person."""
+    if walk(key):
+        raise SystemExit("Not opened: fix what the walk-through found first (Nick, Dec 31 2026).")
     label = const(key, "LABEL")
     s = rd(f"city_{key}.py")
     wr(re.sub(r"(?m)^LISTED = False.*$", "LISTED = True           # open to search engines", s), f"city_{key}.py")
@@ -355,7 +364,8 @@ def check(key):
     print(f"{const(key, 'LABEL')} ({'public' if listed else 'private'})")
     for ok, need, what in rows:
         print(("  ready    " if ok else "  MISSING  " if need else "  later    ") + what)
-    return 1 if any(need and not ok for ok, need, _ in rows) else 0
+    bad = walk(key)
+    return 1 if bad or any(need and not ok for ok, need, _ in rows) else 0
 
 
 if __name__ == "__main__":
