@@ -314,7 +314,7 @@ def build(shows, make_slug, here, stories=None, today=None, key="portland", labe
 
     a(f'<tr><td align="center" style="padding:28px 24px 8px"><a href="{home}?ref=newsletter" style="background:{L["main"]};color:#ffffff;text-decoration:none;font-family:{SANS};font-weight:bold;font-size:15px;padding:13px 26px;border-radius:999px;display:inline-block">See every {_e(label)} show</a></td></tr>')
     a(f'<tr><td align="center" style="padding:18px 24px 24px;font-family:{SANS};font-size:12px;color:#767676;line-height:1.6">'
-      f'You get the {_e(label)} newsletter because you have a Rain Or Shows account.<br>'
+      f'You get the {_e(label)} newsletter because you signed up on Rain Or Shows.<br>'
       f'<a href="{SITE}/#/newsletter" style="color:#767676">Change city</a> \u00b7 '
       '<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#767676">Unsubscribe</a><br>'
       f'Rain Or Shows \u00b7 {ADDRESS}</td></tr>')

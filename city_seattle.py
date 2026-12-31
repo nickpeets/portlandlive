@@ -952,6 +952,197 @@ def parse_unexpected(text, today):
     return out
 
 
+# ---- Round 4 (Dec 31 2026, Nick: "redouble your efforts on Portland and Seattle to make sure you're catching
+# everything. We want total coverage"). Rooms we listed but read only through Ticketmaster, or not at all.
+# Every reader here keeps the poster, the time, the price and the age when the room's own page has them.
+_NIGHT_OFF = _re.compile(r"(?i)\btrivia\b|\bbingo\b|karaoke|\bmovie night\b|\bprivate event\b|\b(we are|we will be|we're) clos|^closed\b|"
+                         r"\bmario kart\b|\bdance lessons?\b|\bvinyl (listening|night)\b|\bmeet-?up\b|\bwatch party\b|\bmarket\b")
+
+
+def _known(room):
+    """The readers below also meet rooms we don't carry; only a room in VENUES becomes a show."""
+    return room if room in VENUES else ""
+
+
+def parse_opendate(text, today, room_of=None):
+    """Opendate's own list page (app.opendate.io/c/<room>): one .confirm-card a show, with the room it is in."""
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out = []
+    for c in BeautifulSoup(text or "", "html.parser").select(".confirm-card"):
+        a = c.select_one("a[href*='/e/']")
+        lines = [x.get_text(" ", strip=True) for x in c.select(".public-listing-date")]
+        where = next((x["title"] for x in c.select("[title]") if "\u2022" in x["title"]), "").split("\u2022")[0].strip()
+        room = (room_of or {}).get(where, "")
+        if not a or not lines or not room:
+            continue
+        try:
+            d = _dt.datetime.strptime(lines[0], "%B %d, %Y").date()
+        except ValueError:
+            continue
+        title = _re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if d < today or not title or _NIGHT_OFF.search(title):
+            continue
+        clock = lines[1] if len(lines) > 1 else ""
+        m = _re.search(r"(?i)show:\s*([\d:]+\s*[ap]m)", clock)
+        img, url = c.select_one("img"), a["href"].split("?")[0]
+        if url.startswith("/"):
+            url = "https://app.opendate.io" + url
+        r = _row(room, d.isoformat(), _clock(m.group(1) if m else clock), title, url, img["src"] if img else "",
+                 _sv()._norm_age(c.get_text(" ", strip=True)), "", url)
+        if any(x.get_text(strip=True).upper() == "SOLD OUT" for x in c.select("strong")):
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
+
+# The Tractor's list also carries nights it puts on at the Sunset, Conor Byrne and Neumos (Neumos lists its own).
+_TRACTOR_ROOMS = {"Tractor Tavern": "Tractor Tavern", "Sunset Tavern": "Sunset Tavern", "The Sunset Tavern": "Sunset Tavern"}
+
+
+def parse_tractor(text, today):
+    rows = parse_opendate(text, today, _TRACTOR_ROOMS)
+    for r in rows:   # "Tractor Presents: X AT The Sunset"
+        r["title"] = _re.sub(r"(?i)^tractor (?:tavern )?presents:?\s*(?=\w)|\s+at (?:the )?(?:sunset|tractor)(?: tavern)?$", "", r["title"]).strip()
+    return rows
+
+
+def parse_sunset(text, today):
+    """The Sunset's own Shows page draws DICE's list: one <article> a show with schema.org facts inside. The pages
+    our browser keeps after each "Load more" repeat the earlier shows, so each is kept once."""
+    from bs4 import BeautifulSoup
+    import datetime as _dt, json as _json
+    from zoneinfo import ZoneInfo
+    out, seen = [], set()
+    for c in BeautifulSoup(text or "", "html.parser").select("article"):
+        s = c.select_one("script[type='application/ld+json']")
+        try:
+            e = _json.loads(s.string)
+            e = e[0] if isinstance(e, list) else e
+            when = _dt.datetime.fromisoformat(e["startDate"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/Los_Angeles"))
+        except Exception:
+            continue
+        title, url = _re.sub(r"\s+", " ", e.get("name") or "").strip(), e.get("url") or ""
+        if url in seen or not title or when.date() < today or "cancel" in (e.get("eventStatus") or "").lower() or _NIGHT_OFF.search(title):
+            continue
+        seen.add(url)
+        price, img, act = c.select_one(".dice_price"), e.get("image"), c.select_one(".dice_book-now")
+        r = _row("Sunset Tavern", when.date().isoformat(), _clock(when.strftime("%H:%M")), title, url,
+                 (img[0] if isinstance(img, list) and img else img) or "", _sv()._norm_age((e.get("description") or "")[:900]),
+                 price.get_text(strip=True) if price else "", url)
+        if act and _re.search(r"(?i)waiting list|sold out", act.get_text(" ", strip=True)):
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
+
+def parse_seamonster(text, today):
+    """Sea Monster Lounge: Wix Events on its home page, two acts most nights."""
+    home = "https://www.seamonsterlounge.com"
+    sv = _sv()
+    rows = [r for r in sv._wix_rows(sv._wix_all_events(home + "/", text), "Sea Monster Lounge", home, today) if not _NIGHT_OFF.search(r["title"])]
+    for r in rows:   # this site's event pages are under /event-info/
+        r["venueUrl"] = r["venueUrl"].replace("/event-details/", "/event-info/")
+    return rows
+
+
+_VERA_ROOMS = {"main stage": "The Vera Project", "gallery": "The Vera Project", "black lodge": _known("Black Lodge"),
+               "washington hall": "Washington Hall", "": "The Vera Project"}   # it books the odd night elsewhere: only rooms we carry
+
+
+def parse_vera(text, today):
+    """The Vera Project's list (its site shows vera-project-calendar.pages.dev in a frame). Vera is all ages, always.
+    Black Lodge's nights are on the same list; they join when that room does. Classes are marked as such."""
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out = []
+    for c in BeautifulSoup(text or "", "html.parser").select("article[data-kind='shows']"):
+        a, meta = c.select_one("h2 a"), c.select_one(".meta")
+        m = _re.search(r"-([a-z]+)-(\d{1,2})-(\d{4})-\d+/?$", a["href"] if a else "")
+        if not m or not meta:
+            continue
+        when, _, room = meta.get_text(" ", strip=True).partition("\u00b7")
+        room = _VERA_ROOMS.get(room.strip().lower(), "")
+        try:
+            d = _dt.datetime.strptime(" ".join(m.groups()), "%B %d %Y").date()
+        except ValueError:
+            continue
+        title = a.get_text(" ", strip=True)
+        if not room or d < today or _NIGHT_OFF.search(title):
+            continue
+        img, cta = c.select_one("img"), c.select_one(".cta")
+        r = _row(room, d.isoformat(), _clock(when), title, a["href"], img["src"] if img else "", "all-ages" if room == "The Vera Project" or "all ages" in c.get_text(" ").lower() else "", "", a["href"])
+        if cta and "sold out" in cta.get_text(" ", strip=True).lower():
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
+
+def _venuepilot(rooms, page):
+    """VenuePilot's public list, the one the room's own page draws. rooms: {their name for a room: ours}."""
+    def read(text, today):
+        import json as _json
+        out = []
+        for e in _json.loads(text)["data"]["paginatedEvents"]["collection"]:
+            room, title = rooms.get(((e.get("venue") or {}).get("name") or "").strip(), ""), _re.sub(r"\s+", " ", e.get("name") or "").strip()
+            if not room or not title or (e.get("date") or "") < today.isoformat() or _NIGHT_OFF.search(title) \
+                    or _re.search(r"(?i)cancel|postpone", e.get("status") or ""):
+                continue
+            pics = sorted(e.get("announceImages") or [], key=lambda i: not i.get("highlighted"))
+            img = (((pics[0].get("versions") or {}).get("cover") or {}).get("src") if pics else "") or ""
+            age = e.get("minimumAge")
+            sup = _re.sub(r"\s+", " ", e.get("support") or "").strip()
+            if sup and sup.lower() not in title.lower():
+                title = f"{title} (w/ {sup})"
+            free = (e.get("status") or "").lower() == "free"
+            r = _row(room, e["date"], _clock((e.get("startTime") or e.get("doorTime") or "")[:5]), title, page, img,
+                     "21+" if age == 21 else "18+" if age == 18 else "all-ages" if age == 0 else "", "Free" if free else "", e.get("ticketsUrl") or "")
+            if "sold out" in (e.get("status") or "").lower():
+                r["soldOut"] = True
+            out.append(r)
+        return out
+    return read
+
+
+def parse_clockout(text, today):
+    """Clock-Out Lounge's home page: its TicketWeb list, 20 a page. Trivia, movies, video games and closures stay out."""
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out = []
+    for nm in BeautifulSoup(text or "", "html.parser").select(".tw-name"):
+        c = nm.find_parent("div", class_="row")
+        a, day = nm.select_one("a"), c.select_one(".tw-event-date") if c else None
+        if not a or not day:
+            continue
+        try:
+            d = _dt.datetime.strptime(day.get_text(" ", strip=True), "%B %d, %Y").date()
+        except ValueError:
+            continue
+        raw = _re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if d < today or _NIGHT_OFF.search(raw) or _re.search(r"(?i)^raised by tv|sunday funday|closing early", raw):
+            continue
+        title = _re.sub(r"(?i)^\*?sold out!?\*?\s*", "", raw)
+        title = _re.sub(r"(?i)^clock-?out lounge presents:?\s*", "", title)
+        img, tix, tm = c.select_one("img.event-img"), c.select_one("a[href*='ticketweb.com/event']"), c.select_one(".tw-event-time, .tw-event-time-complete")
+        price = c.select_one(".tw-price")
+        r = _row("Clock-Out Lounge", d.isoformat(), _clock(tm.get_text(" ", strip=True)) if tm else "", title, a["href"],
+                 img["src"] if img else "", _sv()._norm_age(raw), price.get_text(" ", strip=True) if price else "", tix["href"].split("?")[0] if tix else "")
+        if raw != title and _re.search(r"(?i)sold out", raw) or _re.search(r"(?i)sold out", (c.select_one(".tw-info-price-buy-tix") or nm).get_text(" ")):
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
+
+def parse_rabbitbox(text, today):
+    """The Rabbit Box: Squarespace events. The Triple Door's nights there come from the Triple Door's own calendar."""
+    rows = _sv()._sqs_json_rows(text, today, "The Rabbit Box", "https://www.therabbitboxseattle.com",
+                                skip=_re.compile(_NIGHT_OFF.pattern + r"|^\s*the triple door presents\b"),
+                                comedy=_re.compile(r"(?i)\bcomed(y|ian|ians)\b|stand-?up"))
+    for r in rows:
+        r["title"] = _re.sub(r"\s+", " ", r["title"]).strip()
+    return rows
+
+
 SOURCES = [
     {"name": "The Crocodile (calendar)", "parser": parse_crocodile, "urls": ["https://calendar.thecrocodile.com/"]},
     {"name": "Kremwerk (Squarespace events)", "parser": lambda t, d: _sv()._sqs_json_rows(t, d, "Kremwerk", "https://www.kremwerk.com"),
@@ -984,6 +1175,19 @@ SOURCES = [
      "urls": ["https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100"]},
     {"name": "Unexpected Productions (Tribe REST)", "parser": parse_unexpected,
      "urls": unexpected_urls, "optional_urls": lambda today: unexpected_urls(today)[1:]},
+    # Round 4 (Dec 31 2026): rooms we read only through Ticketmaster, or not at all
+    {"name": "Tractor Tavern (Opendate list)", "parser": parse_tractor,
+     "urls": ["https://app.opendate.io/c/tractor-tavern-13?page=%d" % n for n in (1, 2, 3)]},
+    {"name": "Sunset Tavern (its Shows page)", "parser": parse_sunset, "browser": {"settle_s": 6, "click_next": ".dice_load-more", "times": 4},
+     "urls": ["https://sunsettavern.com/shows/"]},
+    {"name": "Sea Monster Lounge (Wix Events)", "parser": parse_seamonster, "urls": ["https://www.seamonsterlounge.com/"]},
+    {"name": "The Vera Project (its calendar)", "parser": parse_vera, "urls": ["https://vera-project-calendar.pages.dev/list-rows/"]},
+    {"name": "Add-a-Ball (VenuePilot)", "parser": _venuepilot({"Add-a-Ball Amusements": "Add-a-Ball"}, "https://add-a-ball.com/"),
+     "venuepilot": 3390, "urls": ["https://www.venuepilot.co/graphql"]},
+    {"name": "Clock-Out Lounge (TicketWeb list)", "parser": parse_clockout,
+     "urls": ["https://clockoutlounge.com/", "https://clockoutlounge.com/page/2/", "https://clockoutlounge.com/page/3/", "https://clockoutlounge.com/page/4/"],
+     "optional_urls": ["https://clockoutlounge.com/page/2/", "https://clockoutlounge.com/page/3/", "https://clockoutlounge.com/page/4/"]},
+    {"name": "The Rabbit Box (Squarespace)", "parser": parse_rabbitbox, "urls": ["https://www.therabbitboxseattle.com/events?format=json"]},
 ]
 
 # Pages the Actions runner saves to seattle/captures/ (the sandbox can't reach
@@ -1085,6 +1289,9 @@ CAPTURE = [
     ("chapel", "https://www.thechapellounge.com/"),
     ("eganscal", "https://www.ballardjamhouse.com/schedule.html"),
     ("jazzalley-2", "https://www.jazzalley.com/www-home/calendar.jsp?page=2"),
+    # Round 5 (Dec 31 2026): two calendars drawn inside a frame; the frame's address names the calendar.
+    ("bluemoon-frames", "https://www.thebluemoonseattle.com/calendar", "frames"),
+    ("whitehorse-frames", "https://www.thewhitehorseaustin.com/", "frames"),
     # Round 4: Conor Byrne's Squarespace calendar by month; Darrell's calendar page.
     ("conorbyrne-dec", "https://www.conorbyrnepub.com/api/open/GetItemsByMonth?month=12-2026&collectionId=676e3ce0982ca631ce4061ca"),
     ("conorbyrne-jan", "https://www.conorbyrnepub.com/api/open/GetItemsByMonth?month=01-2027&collectionId=676e3ce0982ca631ce4061ca"),

@@ -5366,6 +5366,9 @@ _PAM_NOT_MUSIC = re.compile(r"\b(film|screening|movie|documentary|book|reading|l
                             r"workshop|class|tour of|highlights tour|dinner|tasting|bingo|stand.?up)\b", re.I)
 
 
+_PAM_LAUGHS = re.compile(r"(?i)\bstand[- ]?up$|\bstand[- ]?up comedy\b|\bimprov\b|\btinder live\b|\blive comedy\b|\bcomedy (show|night|hour)\b")
+
+
 def parse_pam(html, today):
     """Portland Art Museum + PAM CUT's Tomorrow Theater -- a watcher.
     Their Events Calendar API carries 80-odd events, almost all films,
@@ -5402,9 +5405,10 @@ def parse_pam(html, today):
             # event whose title does not announce a film, lecture or tour.
             # "The Mummy (4K Restoration)" mentions a live score in its
             # description; the title is what settles it.
-            if not title or _PAM_NOT_MUSIC.search(title):
+            laughs = bool(_PAM_LAUGHS.search(title))   # Tomorrow Theater books comics too (Jenny Yang, Dec 31 2026)
+            if not title or (_PAM_NOT_MUSIC.search(title) and not laughs):
                 continue
-            if not (_PAM_MUSIC.search(title) or (_PAM_MUSIC.search(desc) and not _PAM_NOT_MUSIC.search(desc[:200]))):
+            if not laughs and not (_PAM_MUSIC.search(title) or (_PAM_MUSIC.search(desc) and not _PAM_NOT_MUSIC.search(desc[:200]))):
                 continue
             sd = (e.get("start_date") or "")[:16]
             if len(sd) < 16:
@@ -5432,6 +5436,8 @@ def parse_pam(html, today):
                         "venueUrl": e.get("url") or "https://portlandartmuseum.org/calendar/",
                         "imageUrl": img if str(img).startswith("http") else "",
                         "age": _age_in_text(blob)})
+            if laughs:
+                out[-1]["contentType"] = "comedy"
     if out:
         print(f"  note: PAM watcher found {len(out)} music event(s)")
     return out
@@ -6280,6 +6286,42 @@ def parse_cityspark(_html, today):
                       "venueUrl": url if isinstance(url, str) else "",
                       "imageUrl": img if isinstance(img, str) else ""})
     return shows
+
+# ---- The Old Church / TOC (1422 SW 11th). Dec 31 2026: CitySpark had stopped carrying it, so only two festival nights
+# were listed; its own All Events page embeds a Tockify calendar with 35 coming events. The festival's nights are read
+# from the festival. The free organ and chamber concerts at noon are concerts and stay.
+_TOC_API = "https://tockify.com/api/ngevent?max=200&calname=theoldchurch&startms=%d"
+_TOC_SKIP = re.compile(r"(?i)storyslam|dance party|exhibition|biamp portland jazz festival|\btour\b.*\bbuilding\b|private|\bclosed\b|lecture|\btalk\b")
+
+
+def parse_oldchurch(text, today):
+    from zoneinfo import ZoneInfo
+    nb, addr = VENUE_INFO.get("The Old Church", ("", ""))
+    horizon, out = today + datetime.timedelta(days=HORIZON_DAYS), []
+    for e in json.loads(text).get("events") or []:
+        c, when = e.get("content") or {}, e.get("when") or {}
+        ms = (when.get("start") or {}).get("millis")
+        raw = clean(((c.get("summary") or {}).get("text")) or "")
+        if not ms or when.get("allDay") or not raw or _TOC_SKIP.search(raw):
+            continue
+        dt = datetime.datetime.fromtimestamp(ms / 1000, tz=ZoneInfo("America/Los_Angeles"))
+        if not (today <= dt.date() <= horizon):
+            continue
+        title = re.sub(r"(?i)^sold out!?\s*[-:|]?\s*|^toc presents:?\s+", "", raw).strip()
+        uid = e.get("eid") or {}
+        url = f"https://tockify.com/theoldchurch/detail/{uid.get('uid')}/{uid.get('tid')}" if uid.get("uid") else "https://www.tocportland.org/all-events"
+        pic = (c.get("imageSets") or [{}])[0]
+        img = f"https://d3flpus5evl89n.cloudfront.net/{pic['ownerId']}/{pic['id']}/scaled_640.jpg" if pic.get("id") and pic.get("ownerId") else ""
+        r = _batch_row("The Old Church", dt.date().isoformat(), _pt_clock(dt), title, url, img,
+                       _norm_age(((c.get("description") or {}).get("text") or "")[:1500]), price="Free" if raw.upper().startswith("FREE") else "")
+        link = c.get("customButtonLink") or ""
+        if link.startswith("http"):
+            r["ticketUrl"] = link
+        if raw != title and re.match(r"(?i)sold out", raw):
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
 
 # ===========================================================================
 # Batch of Sep 17 2026: twelve venues from the browser agent's sweep, all
@@ -8934,6 +8976,8 @@ _MONTAVILLA_LINE = re.compile(r"\b(\d{1,2})/(\d{1,2})\s+(.+?)(?=\s+\d{1,2}/\d{1,
 
 
 def parse_montavilla(html, today):
+    """Dec 31 2026: the site hangs up on the runner's plain requests and "may_be_empty" hid it, so two months of band
+    nights were missing: now read with a browser's handshake. "TBD" nights and karaoke are not shows."""
     from bs4 import BeautifulSoup
     text = re.sub(r"\s+", " ", BeautifulSoup(html or "", "html.parser").get_text(" "))
     i = text.find("WANNA PLAY")
@@ -8944,7 +8988,7 @@ def parse_montavilla(html, today):
     for m in _MONTAVILLA_LINE.finditer(segment):
         d = _next_date(today, int(m.group(1)), int(m.group(2)))
         title = m.group(3).strip(" .")
-        if not d or not title or len(title) > 80 or not (today <= d <= horizon):
+        if not d or not title or len(title) > 80 or not (today <= d <= horizon) or re.search(r"(?i)^tb[ad]$|karaoke", title):
             continue
         out.append(_batch_row("Montavilla Station", d.isoformat(), "", title, "https://montavillastation.com/", "", ""))
     return out
@@ -9192,8 +9236,9 @@ SOURCES = [
     # CitySpark JSON API (single feed -> 2 venues). The parser ignores the
     # GET body below and drives the POST API itself; the URL is only a cheap
     # liveness fetch so per-source isolation in scrape() behaves normally.
-    {"name": "CitySpark (Ponderosa + Old Church)", "parser": parse_cityspark, "may_be_empty": True,
-     "urls": ["https://portal.cityspark.com/PortalScripts/WillametteWeek"]},
+    # Dec 31 2026: CitySpark carried nothing for its last room, The Old Church; the room's own calendar replaces it.
+    {"name": "The Old Church (Tockify)", "parser": parse_oldchurch,
+     "urls": [_TOC_API % int(datetime.datetime.now().timestamp() * 1000)]},
     {"name": "Havalina (havalinapdx.com)", "parser": parse_havalina, "urls": ["https://havalinapdx.com/events?format=json"]},
     {"name": "Process (processpdx.club)", "parser": parse_process, "urls": ["https://www.processpdx.club/"]},
     {"name": "Realm (realmpdx.com)", "parser": parse_realm, "tls": True, "urls": ["https://realmpdx.com/events/"]},
@@ -9329,7 +9374,7 @@ SOURCES = [
      "urls": ["https://www.birchstreetuptownlounge.com/music-at-birch-street"]},
     # Oct 28 2026: the homepage lineup still stops at 9/19 -- the bar hasn't
     # posted October/November yet. Quiet until it does.
-    {"name": "Montavilla Station (homepage lineup)", "parser": parse_montavilla, "may_be_empty": True,
+    {"name": "Montavilla Station (homepage lineup)", "parser": parse_montavilla, "tls": True, "may_be_empty": True,
      "urls": ["https://montavillastation.com/"]},
     # Dec 20 2026 (auto-repair): the runner's events.ics (og/health capture)
     # holds only Grange meetings and a networking mingle through Dec 2027 --
@@ -9827,6 +9872,10 @@ def scrape():
             _save_capture(src["name"], last_page, FETCH_NOTES.get(src["name"], ""))
         if flagged and got:
             save_coverage_captures(flagged, got, last_page, src["name"])
+        # "May be empty" is about a page that was read. One that would not open is a fault and gets named (Montavilla
+        # Station's site hung up on us for weeks and nothing said so, Dec 31 2026).
+        if not got and not fetched_ok and src.get("may_be_empty") and "404" not in FETCH_NOTES.get(src["name"], ""):
+            zero_reports.append((src["name"], "could not be read: " + (FETCH_NOTES.get(src["name"]) or "no answer")[:140]))
         if not got and fetched_ok and not src.get("may_be_empty"):
             if raw_count and all(s["date"] < lower for s in raw):
                 # Every listing is in the past: the venue hasn't posted the
