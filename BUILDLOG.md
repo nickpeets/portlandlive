@@ -11,6 +11,21 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 ### The Thursday newsletter without an account
 
 **2026-12-31** (Nick picked a box in the show list over a popup, saw the mockup, said build it). After the third show on the website, in all three cities, signed-out visitors can type an email address; a link is mailed and nothing else is sent until it's tapped. Then the address joins that city's Resend list, so it gets the Thursday letter and the free-ticket emails, and Resend's Unsubscribe works as for members. Not in the apps, not for members, gone once used. Limits: 3 link emails a day per address, 10 an hour per connection, 40 a day in all (Resend's free plan sends 100, sign-in emails included). Someone who later makes an account keeps their cities. Privacy page updated. Run supabase/schema-newsletter-signup.sql BEFORE this goes out. New city: a line in NL_BOX (index.html).
+### 2026-12-31 -- Portland: Montavilla Station, The Old Church, Tomorrow Theater comedy
+Montavilla Station's site hangs up on plain requests; "may_be_empty" hid that and two months of bands were missing. It
+is read with a browser's handshake now, and a "may be empty" page that would not open is named in the health report.
+The Old Church had 2 shows because CitySpark dropped it; its own Tockify calendar has about 30. Tomorrow Theater's
+reader threw comedy away.
+
+### 2026-12-31 -- Seattle and Austin: rooms we only half read
+Nick: "redouble your efforts on Portland and Seattle to make sure you're catching everything. We want total coverage."
+Every listed room was compared with its own list. Tractor Tavern had 15 of 82 nights (Ticketmaster only), The Rabbit Box
+6 of 29, Sunset Tavern, Sea Monster Lounge, The Vera Project and Add-a-Ball none. New readers for those six and
+Clock-Out Lounge (city_seattle.py "Round 4"). VenuePilot is a source option ("venuepilot": account number).
+Austin: Paramount and State theatres' ticket page refuses automatic readers, so austin/paramount.json is read in Chrome
+(paramount_read.js), like Mothership; refresh both when 3+ days old. State Theatre is a new room row, same company.
+Bat City Comedy's site is down (certificate error in every browser), Hole in the Wall blocks us.
+Black Lodge's nights are on Vera's list; they join once "Black Lodge" is in VENUES (needs Nick's yes).
 
 ### Eventbrite organizer pages are scrolled to the end
 
