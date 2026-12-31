@@ -214,7 +214,7 @@ def _venuepilot(url, account):
 def _read(src, url, saved):
     """One page. A dropped connection, a timeout or a flapping refusal gets one more ordinary try after a pause;
     a 404 or a challenge page does not."""
-    if url in saved:
+    if url in saved and not src.get("browser"):   # the probe's copy is the plain page, before its script has drawn the list
         return saved[url]
     if src.get("browser"):   # drawn by its own script: the browser has its own waits
         return _rendered(url, src["browser"] if isinstance(src["browser"], dict) else src["browser"] == "frames")
