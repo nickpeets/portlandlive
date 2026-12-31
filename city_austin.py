@@ -29,6 +29,9 @@ VIVID_ALIASES = {           # the catalog's spellings, from the build log's "Viv
     "Moonline ATX": "Moonline",
     "HEB Center at Cedar Park": "H-E-B Center at Cedar Park",
     "Long Center for the Performing Arts - Dell Hall": "Michael & Susan Dell Hall",
+    "State Theatre Austin": "State Theatre",
+    "Stateside at the Paramount Theatre Austin": "State Theatre",
+    "Mohawk - Indoor": "Mohawk",
 }
 PICK_ROOMS = {
     "Moody Center", "ACL Live at the Moody Theater", "Moody Amphitheater", "Stubb's", "Emo's", "Mohawk",
@@ -54,6 +57,7 @@ VENUES = {
     "ACL Live at the Moody Theater": ("Downtown", "310 Willie Nelson Blvd, Austin, TX 78701", "https://www.acllive.com/"),
     "3TEN ACL Live": ("Downtown", "310 Willie Nelson Blvd, Austin, TX 78701", "https://www.acllive.com/"),
     "Moody Amphitheater": ("Downtown", "1111 Red River St, Austin, TX 78701", "https://www.moodyamphitheater.com/"),
+    "State Theatre": ("Downtown", "719 Congress Ave, Austin, TX 78701", "https://www.austintheatre.org/"),
     "Paramount Theatre": ("Downtown", "713 Congress Ave, Austin, TX 78701", "https://www.austintheatre.org/"),
     "Stubb's": ("Red River", "801 Red River St, Austin, TX 78701", "https://www.stubbsaustin.com/"),
     "Mohawk": ("Red River", "912 Red River St, Austin, TX 78701", "https://mohawkaustin.com/"),
@@ -152,6 +156,8 @@ TM_ALIASES = {
     "Hole In The Wall": "Hole in the Wall",
     "The Saxon Pub": "Saxon Pub",
     "The Continental Club": "Continental Club",
+    "Stateside Theatre": "State Theatre", "Stateside at the Paramount": "State Theatre", "State Theatre Austin": "State Theatre",
+    "Stateside at the Paramount Theatre Austin": "State Theatre", "Stateside at the Paramount Theatre": "State Theatre",
     "Paramount Theatre Austin": "Paramount Theatre", "Paramount Theater": "Paramount Theatre",
     "Paramount Theatre-Austin": "Paramount Theatre",
     "Creek and the Cave": "The Creek and the Cave", "The Creek & The Cave": "The Creek and the Cave",
@@ -509,6 +515,36 @@ def parse_mothership(text, today):
         if r["venueUrl"] in sold:
             r["soldOut"] = True
     return rows
+
+
+# ---- Paramount and State theatres (one company). Their ticket page turns automatic readers away as well, so
+# austin/paramount.json is its public list, read in Chrome with paramount_read.js. A row is "yymmdd~time~where~
+# show/night~title~picture"; where is explained in that script. Films, talks and children's podcasts stay out.
+_PARA_ROOMS = {"S": "State Theatre", "P": "Paramount Theatre", "A": "ACL Live at the Moody Theater", "B": "Bass Concert Hall",
+               "L": "Long Center for the Performing Arts"}
+_PARA_NOT = _re.compile(r"(?i)film festival|temple grandin|^cary elwes|joshua fields millburn|^brains on|david sedaris|\bscreening\b|classic film|"
+                        r"in conversation|book tour|\bcamp\b|\bgala\b|\bmajestic ball\b")
+_PARA_LAUGHS = _re.compile(r"(?i)dina martina|diamond dior")   # their write-ups never say comedy
+
+
+def parse_paramount(text, today):
+    import datetime as _dt
+    import json as _json
+    out = []
+    for row in _json.loads(text)["rows"]:
+        day, tm, where, ref, title, pic = row.split("~")
+        if where[0] not in _PARA_ROOMS or _PARA_NOT.search(title):
+            continue
+        url = "https://tickets.austintheatre.org/" + ref
+        got = _rows([(_PARA_ROOMS[where[0]], _dt.datetime.strptime(day, "%y%m%d").date(), _clock(tm), title, url,
+                      "https://paramount-theatre.s3.us-east-2.amazonaws.com/wp-content/uploads/" + pic if pic else "", "", "", url)], today)
+        for r in got:
+            if "c" in where or _PARA_LAUGHS.search(title):
+                r["contentType"] = "comedy"
+            if "!" in where:
+                r["soldOut"] = True
+        out += got
+    return out
 
 
 # ---- Sunset Strip: its events page draws SquadUP's list by script, one box a show.
@@ -1166,6 +1202,7 @@ SOURCES = [
      "urls": ["https://www.brownbearsw.com/cal/sahara?Date=" + m for m in _months(3)]},
     {"name": "Cap City Comedy Club (SeatEngine)", "parser": parse_capcity, "urls": ["https://www.capcitycomedy.com/events"]},
     {"name": "Comedy Mothership (list read in Chrome)", "parser": parse_mothership, "file": True, "urls": ["mothership.json"]},
+    {"name": "State Theatre + Paramount Theatre (list read in Chrome)", "parser": parse_paramount, "file": True, "urls": ["paramount.json"]},
     {"name": "Sunset Strip Comedy Club (browser)", "parser": parse_sunset, "browser": {"settle_s": 15}, "urls": ["https://www.sunsetstripatx.com/events"]},
     {"name": "East Austin Comedy Club (seat counts)", "parser": parse_eastaustin, "urls": _eac_urls()},
     {"name": "ColdTowne Theater (browser)", "parser": parse_coldtowne, "browser": {"settle_s": 6, "click_next": ".wpgb-load-more", "times": 2},
