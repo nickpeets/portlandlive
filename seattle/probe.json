@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:10:43+00:00",
+  "at": "2026-12-31T23:31:29+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -202,7 +202,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 59187,
+      "bytes": 59394,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -358,7 +358,7 @@
     },
     "substation": {
       "url": "https://www.substationseattle.com/",
-      "bytes": 153583,
+      "bytes": 153584,
       "via": "plain",
       "hints": [
         "eventbrite.com"
@@ -388,7 +388,10 @@
     },
     "centralsaloon": {
       "url": "https://www.centralsaloon.com/",
-      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
+      "bytes": 286667,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
     },
     "comedyunderground": {
       "url": "https://www.comedyunderground.com/",
@@ -448,7 +451,7 @@
     },
     "townhall": {
       "url": "https://townhallseattle.org/events/",
-      "bytes": 204944,
+      "bytes": 206115,
       "via": "plain",
       "hints": [
         "tribe-events",
@@ -458,7 +461,12 @@
     },
     "stg": {
       "url": "https://www.stgpresents.org/events",
-      "error": "ChallengeError: challenge status 202 from https://www.stgpresents.org/events"
+      "bytes": 459673,
+      "via": "tls",
+      "hints": [
+        "ticketmaster.com"
+      ],
+      "aeg_ids": []
     },
     "tractor-wpjson": {
       "url": "https://www.tractortavern.com/wp-json/",
@@ -497,7 +505,10 @@
     },
     "centralsaloon-wpjson": {
       "url": "https://www.centralsaloon.com/wp-json/",
-      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/wp-json/"
+      "bytes": 758224,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
     },
     "laughs-wpjson": {
       "url": "https://www.laughscomedyclub.com/wp-json/",
@@ -630,7 +641,7 @@
     },
     "crocodile-page": {
       "url": "https://www.thecrocodile.com/the-crocodile",
-      "bytes": 207218,
+      "bytes": 207090,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -828,7 +839,7 @@
     },
     "timstavern": {
       "url": "https://www.timslivemusic.com/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.timslivemusic.com/"
+      "error": "ChallengeError: challenge status 403 from https://www.timslivemusic.com/"
     },
     "slims": {
       "url": "https://www.slimslastchance.com/",
@@ -880,7 +891,7 @@
     },
     "darrells-cal": {
       "url": "https://darrellstavern.com/live-music-calendar/",
-      "bytes": 106165,
+      "bytes": 106088,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
