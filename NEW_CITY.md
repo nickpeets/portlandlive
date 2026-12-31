@@ -62,7 +62,10 @@ its rooms or its festivals, and any button that opens on nothing. Then look at t
 ## 5. Socials first
 
 Nick, Dec 31 2026: "don't open a city unless the socials are set up." Prepare the Facebook Page and Instagram kit (name,
-handle, bio, picture, cover, first posts); Nick creates the accounts and approves the posts. The website link goes on the
+handle, bio, picture, cover, first posts); Nick creates the accounts and approves the posts. Say **live music
+and comedy** in the cover, both bios and the first post (Nick, Dec 31 2026: Austin's cover "doesn't say anything about
+comedy"). Leave the website link and the app line off until the city is open. Bio wording: "Live music & comedy in
+<City>, every night / <room> to <room>, N+ rooms / GO SEE LIVE MUSIC!" The website link goes on the
 accounts, and the first post goes out, only once the city is live.
 
 ## 6. Open it (only after Nick says yes)

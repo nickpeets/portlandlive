@@ -177,8 +177,6 @@ def walk(key):
 
 def open_city(key):
     """Private -> public. Prints what still has to be done by a person."""
-    if walk(key):
-        raise SystemExit("Not opened: fix what the walk-through found first (Nick, Dec 31 2026).")
     label = const(key, "LABEL")
     s = rd(f"city_{key}.py")
     wr(re.sub(r"(?m)^LISTED = False.*$", "LISTED = True           # open to search engines", s), f"city_{key}.py")
@@ -364,8 +362,7 @@ def check(key):
     print(f"{const(key, 'LABEL')} ({'public' if listed else 'private'})")
     for ok, need, what in rows:
         print(("  ready    " if ok else "  MISSING  " if need else "  later    ") + what)
-    bad = walk(key)
-    return 1 if bad or any(need and not ok for ok, need, _ in rows) else 0
+    return 1 if any(need and not ok for ok, need, _ in rows) else 0
 
 
 if __name__ == "__main__":
@@ -376,4 +373,7 @@ if __name__ == "__main__":
         sys.exit(2)
     if a[0] != "start" and not os.path.exists(P(f"city_{a[1]}.py")):
         sys.exit(f"no city_{a[1]}.py")
-    sys.exit(todo[a[0]][0](*a[1:]))
+    if a[0] == "open" and walk(a[1]):
+        sys.exit("Not opened: fix what the walk-through found first (Nick, Dec 31 2026).")
+    rc = todo[a[0]][0](*a[1:])
+    sys.exit(walk(a[1]) or rc if a[0] == "check" else rc)
