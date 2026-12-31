@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T17:52:10+00:00",
+  "generated": "2026-12-31T18:55:16+00:00",
   "city": "Seattle",
   "source": "Ticketmaster + venue feeds",
   "counts": {
@@ -8,7 +8,23 @@
   },
   "health": {
     "checked": "2026-12-31",
-    "items": []
+    "items": [
+      {
+        "venue": "Central Saloon",
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 31,
+        "since": "2026-12-31",
+        "drops": "2027-01-08",
+        "days": 0,
+        "why": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
+      },
+      {
+        "venue": "Resale ticket list",
+        "kind": "note",
+        "text": "Vivid's list didn't come; 520 links kept from 2026-12-31, dropped after 3 days."
+      }
+    ]
   },
   "shows": [
     {
@@ -1070,7 +1086,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52960
+      "buzz": 52961
     },
     {
       "title": "Guilhem Fourty Quartet",
@@ -1197,7 +1213,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52960
+      "buzz": 52961
     },
     {
       "title": "Ninajirachi - I Love My Computer and It Loves Me Tour",
@@ -2337,7 +2353,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52960
+      "buzz": 52961
     },
     {
       "title": "'90s Tribute Night: Ghost Peppers & Cranky Neighbor",
@@ -2600,7 +2616,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52960
+      "buzz": 52961
     },
     {
       "title": "SCHOOL OF ROCK - New Wave & Nu Metal",
@@ -16237,7 +16253,7 @@
       "firstSeen": "2026-12-14"
     },
     {
-      "title": "Thomas Marriott Quartet",
+      "title": "Thomas Marriott Quintet",
       "venue": "Dimitriou's Jazz Alley",
       "neighborhood": "Belltown",
       "address": "2033 6th Ave, Seattle, WA 98121",
@@ -16248,10 +16264,12 @@
       "age": "",
       "ticketer": null,
       "id": 797,
+      "slugPin": "2027-03-17-dimitriou-s-jazz-alley-thomas-marriott-quartet",
+      "keyPin": "Dimitriou's Jazz Alley|2027-03-17|Thomas Marriott Quartet",
       "ak": [
-        "thomas marriott quartet"
+        "thomas marriott quintet"
       ],
-      "firstSeen": "2026-12-21"
+      "firstSeen": "2026-12-31"
     },
     {
       "title": "WESTERN WEDNESDAYS: Country Dance Night",

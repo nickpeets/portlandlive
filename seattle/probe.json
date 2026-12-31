@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:50:35+00:00",
+  "at": "2026-12-31T18:49:08+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -262,16 +262,11 @@
     },
     "sunset": {
       "url": "https://sunsettavern.com/",
-      "bytes": 63849,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://sunsettavern.com/"
     },
     "clockout": {
       "url": "https://clockoutlounge.com/",
-      "bytes": 187920,
+      "bytes": 187860,
       "via": "plain",
       "hints": [
         "ticketmaster.com",
@@ -319,12 +314,7 @@
     },
     "addaball": {
       "url": "https://www.addaball.com/",
-      "bytes": 32419,
-      "via": "plain",
-      "hints": [
-        "venuepilot"
-      ],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.addaball.com/"
     },
     "fremontabbey": {
       "url": "https://fremontabbey.org/events/",
@@ -338,7 +328,7 @@
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1111799,
+      "bytes": 1111736,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -358,7 +348,7 @@
     },
     "substation": {
       "url": "https://www.substationseattle.com/",
-      "bytes": 153585,
+      "bytes": 153584,
       "via": "plain",
       "hints": [
         "eventbrite.com"
@@ -388,10 +378,7 @@
     },
     "centralsaloon": {
       "url": "https://www.centralsaloon.com/",
-      "bytes": 286667,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
     },
     "comedyunderground": {
       "url": "https://www.comedyunderground.com/",
@@ -399,10 +386,7 @@
     },
     "laughs": {
       "url": "https://www.laughscomedyclub.com/",
-      "bytes": 260942,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.laughscomedyclub.com/"
     },
     "jazzalley": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp",
@@ -451,7 +435,7 @@
     },
     "townhall": {
       "url": "https://townhallseattle.org/events/",
-      "bytes": 205424,
+      "bytes": 205698,
       "via": "plain",
       "hints": [
         "tribe-events",
@@ -461,12 +445,7 @@
     },
     "stg": {
       "url": "https://www.stgpresents.org/events",
-      "bytes": 459673,
-      "via": "tls",
-      "hints": [
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge status 202 from https://www.stgpresents.org/events"
     },
     "tractor-wpjson": {
       "url": "https://www.tractortavern.com/wp-json/",
@@ -505,17 +484,11 @@
     },
     "centralsaloon-wpjson": {
       "url": "https://www.centralsaloon.com/wp-json/",
-      "bytes": 758224,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/wp-json/"
     },
     "laughs-wpjson": {
       "url": "https://www.laughscomedyclub.com/wp-json/",
-      "bytes": 481978,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.laughscomedyclub.com/wp-json/"
     },
     "townhall-tribe": {
       "url": "https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=50",
@@ -623,21 +596,11 @@
     },
     "sunset-2": {
       "url": "https://www.sunsettavern.com/",
-      "bytes": 63849,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.sunsettavern.com/"
     },
     "sunset-shows": {
       "url": "https://sunsettavern.com/shows/",
-      "bytes": 50363,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://sunsettavern.com/shows/"
     },
     "crocodile-page": {
       "url": "https://www.thecrocodile.com/the-crocodile",
@@ -737,10 +700,7 @@
     },
     "laughs-eb": {
       "url": "https://www.laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100",
-      "bytes": 314326,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100"
     },
     "tractor-shows": {
       "url": "https://www.tractortavern.com/shows/",
@@ -832,7 +792,7 @@
     },
     "darrells": {
       "url": "https://www.darrellstavern.com/",
-      "bytes": 142738,
+      "bytes": 142742,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
@@ -871,7 +831,7 @@
     "jazzalley-2": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp?page=2",
       "bytes": 38137,
-      "via": "tls",
+      "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
@@ -891,7 +851,7 @@
     },
     "darrells-cal": {
       "url": "https://darrellstavern.com/live-music-calendar/",
-      "bytes": 106088,
+      "bytes": 106084,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
