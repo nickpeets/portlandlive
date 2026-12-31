@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Seattle's Instagram history card gets the ticket and handwritten setlist
+
+**2026-12-31** (Nick: "mock it", then "Yes, start tomorrow"). Same layout as Portland's new card, in Seattle's blues with the ferry raindrop. day_page.py writes history/seattle/<date>/instagram.jpg along with the ticket; the old plain card and its --instagram switch are gone. Starts with Jan 1.
+
 ### Portland's On This Day Instagram card gets its own raindrop
 
 **2026-12-31** (Nick, on Portland's all-lettering card: "Seattle's looks a lot cooler."; on the first raindrop: "under the band name, it gets a little gobbledygooky, like texty"; then "Yes, start tomorrow"). day_page.py now also writes history/<date>/instagram.jpg for Portland: Mt. Hood, the St. Johns Bridge and firs inside a drop, the venue and date on a small ticket, and the setlist handwritten on taped paper (fewer, bigger songs; the entry's `line` when no setlist survives). New assets/PermanentMarker.ttf (Apache 2.0, the website's setlist lettering) and assets/raindrop-portland.png. Starts with Jan 1.
