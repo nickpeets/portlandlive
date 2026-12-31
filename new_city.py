@@ -192,7 +192,7 @@ def open_city(key):
     m = re.search(r"const WEB_CITIES = \[(.*?)\];", rd("index.html"))
     if f"'{code}'" not in m.group(1):
         insert("index.html", "\0", m.group(0), f"const WEB_CITIES = [{m.group(1)}, '{code}'];")
-    m = re.search(r'<div class="foot-links foot-cities">Cities:.*?</div>', rd("index.html"))
+    m = re.search(r'<div class="foot-links foot-cities">.*?</div>', rd("index.html"))
     if f'href="/{key}/"' not in m.group(0):
         insert("index.html", "\0", m.group(0), m.group(0)[:-6] + f' &middot; <a href="/{key}/">{label}</a></div>')
     line = f"Sitemap: https://rainorshows.com/{key}/sitemap.xml"
