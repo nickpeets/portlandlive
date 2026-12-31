@@ -770,7 +770,7 @@ def build(key):
                    "counts": dict(by_src), "health": health, "festivals": fests, "shows": pub}, f, indent=2, ensure_ascii=False)
     try:   # the bar at the top of the site: this city's own news
         with city_festivals(out_dir):
-            bs.update_news(pub, venues, today, path=os.path.join(out_dir, "news.json"), city=city.LABEL)
+            bs.update_news(pub, venues, today, path=os.path.join(out_dir, "news.json"), city=city.LABEL, far={s["venue"] for s in shows if s.get("outOfTown")})
     except Exception as e:
         print(f"  News skipped ({type(e).__name__}: {e})")
     with open(state_path, "w") as f:

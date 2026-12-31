@@ -3016,7 +3016,8 @@ def _group_running_venue_lines(auto):
     return rest, {"venue:" + v for day in names for v in names[day] if len(names[day]) > 1}
 
 
-def update_news(shows, venues, today, path=NEWS_FILE, city=None):
+def update_news(shows, venues, today, path=NEWS_FILE, city=None, far=None):
+    far = OUT_OF_TOWN_VENUES if far is None else far   # a city's build names its own faraway rooms
     # Another city's build (Dec 31 2026, Nick: the bar must be "city specific, but not necessarily in users") keeps its
     # own file: its new rooms and free tickets only. Festivals are Portland's list; the welcome line and the lines
     # Nick writes are shared, and the site reads those from Portland's file.
@@ -3052,8 +3053,8 @@ def update_news(shows, venues, today, path=NEWS_FILE, city=None):
     fresh.sort(key=lambda v: (-live[v], v))
     stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     v_until = (today + datetime.timedelta(days=VENUE_RUN_DAYS)).isoformat()
-    for kind, names in (("venues", [v for v in fresh if v not in OUT_OF_TOWN_VENUES]),
-                        ("far", [v for v in fresh if v in OUT_OF_TOWN_VENUES])):
+    for kind, names in (("venues", [v for v in fresh if v not in far]),
+                        ("far", [v for v in fresh if v in far])):
         if not names:
             continue
         if kind == "far":
