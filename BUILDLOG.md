@@ -8,6 +8,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 **2026-12-31** (Nick: "I don't want to see an ad for a sweater on a music listings site"; "the user should get something"; "I like the Easter egg, and I like that it kind of glitches"). `/promoted.json` holds paid spots (format in the comment above `promoLoad` in index.html); it is empty, so nothing shows. One box, after the eighth show of the plain list, website only, always marked AD. An entry with no deal is ignored. `"draft":true` shows only at `?promo=<id>`, for the promoter's OK. GoatCounter counts promo/<id>/seen, found, copied and tickets, once per page load. About now has a FAQ, which is where promoters are told to write in (hidden in the apps: Apple 3.1.3(g)). The label says AD because the FTC's native ad guide rejects "Promoted".
 
+### TONIGHT picks, hand-added shows and fixes for every city
+
+**2026-12-31** (Nick: "we should have the same operating structure in any city."). Seattle's and Austin's builds now pick each night's TONIGHT show the way Portland's does and draw its Instagram picture in a new look (Nick: "revisit the design"): the city's rainy background and raindrop, the band's photo as a taped print, and the room, day and time on a ticket. Files: `<city>/tonight/posts.json`, rooms from `TONIGHT_ROOMS` in city_<city>.py. Nothing posts by itself; Supabase still reads only Portland's file. `postcheck.py --tonight --city <city>` checks them. DROP_SHOWS now works in every city, and a show added by hand goes in `<city>/hand_shows.json`. The picks also skip jam nights and drop "(18+)", "(2 nights!)" and "w/ Support TBA" from names, Portland included. NEW_CITY.md section 7 lists everything an open city runs.
+
 ### A calmer footer
 
 **2026-12-31** (Nick: "that footer is busy.. you could cut out the CITIES: and just put the city names"). Same links, about half the words, no capitals or labels. Tonight, This week, This weekend and Venues now show in every city and open that city's pages (they were Portland only). "Submit a show" is "Send in a show".
@@ -15,6 +19,21 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 ### The Thursday newsletter without an account
 
 **2026-12-31** (Nick picked a box in the show list over a popup, saw the mockup, said build it). After the third show on the website, in all three cities, signed-out visitors can type an email address; a link is mailed and nothing else is sent until it's tapped. Then the address joins that city's Resend list, so it gets the Thursday letter and the free-ticket emails, and Resend's Unsubscribe works as for members. Not in the apps, not for members, gone once used. Limits: 3 link emails a day per address, 10 an hour per connection, 40 a day in all (Resend's free plan sends 100, sign-in emails included). Someone who later makes an account keeps their cities. Privacy page updated. Run supabase/schema-newsletter-signup.sql BEFORE this goes out. New city: a line in NL_BOX (index.html).
+### 2026-12-31 -- Portland: Montavilla Station, The Old Church, Tomorrow Theater comedy
+Montavilla Station's site hangs up on plain requests; "may_be_empty" hid that and two months of bands were missing. It
+is read with a browser's handshake now, and a "may be empty" page that would not open is named in the health report.
+The Old Church had 2 shows because CitySpark dropped it; its own Tockify calendar has about 30. Tomorrow Theater's
+reader threw comedy away.
+
+### 2026-12-31 -- Seattle and Austin: rooms we only half read
+Nick: "redouble your efforts on Portland and Seattle to make sure you're catching everything. We want total coverage."
+Every listed room was compared with its own list. Tractor Tavern had 15 of 82 nights (Ticketmaster only), The Rabbit Box
+6 of 29, Sunset Tavern, Sea Monster Lounge, The Vera Project and Add-a-Ball none. New readers for those six and
+Clock-Out Lounge (city_seattle.py "Round 4"). VenuePilot is a source option ("venuepilot": account number).
+Austin: Paramount and State theatres' ticket page refuses automatic readers, so austin/paramount.json is read in Chrome
+(paramount_read.js), like Mothership; refresh both when 3+ days old. State Theatre is a new room row, same company.
+Bat City Comedy's site is down (certificate error in every browser), Hole in the Wall blocks us.
+Black Lodge's nights are on Vera's list; they join once "Black Lodge" is in VENUES (needs Nick's yes).
 
 ### Eventbrite organizer pages are scrolled to the end
 

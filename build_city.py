@@ -189,16 +189,40 @@ def probe_pages(city, now=None):
 RETRY_WAIT = 20
 
 
+def _venuepilot(url, account):
+    """Every coming event of one VenuePilot account, as one JSON answer (Add-a-Ball, Dec 31 2026)."""
+    import requests
+    q = ("query($ids:[Int!]!,$from:String!,$page:Int){paginatedEvents(arguments:{accountIds:$ids,startDate:$from,limit:50,page:$page}){"
+         "collection{id name date doorTime startTime minimumAge support status ticketsUrl venue{name} "
+         "announceImages{highlighted versions{cover{src}}}} metadata{totalPages}}}")
+    out, page = None, 1
+    while True:
+        r = requests.post(url, json={"query": q, "variables": {"ids": [account], "from": _today().isoformat(), "page": page}}, timeout=30)
+        r.raise_for_status()
+        got = r.json()
+        if not (got.get("data") or {}).get("paginatedEvents"):
+            raise RuntimeError(f"VenuePilot answered without a list: {str(got)[:120]}")
+        if out is None:
+            out = got
+        else:
+            out["data"]["paginatedEvents"]["collection"] += got["data"]["paginatedEvents"]["collection"]
+        page += 1
+        if page > min(got["data"]["paginatedEvents"]["metadata"].get("totalPages") or 1, 10):
+            return json.dumps(out)
+
+
 def _read(src, url, saved):
     """One page. A dropped connection, a timeout or a flapping refusal gets one more ordinary try after a pause;
     a 404 or a challenge page does not."""
-    if url in saved:
+    if url in saved and not src.get("browser"):   # the probe's copy is the plain page, before its script has drawn the list
         return saved[url]
     if src.get("browser"):   # drawn by its own script: the browser has its own waits
         return _rendered(url, src["browser"] if isinstance(src["browser"], dict) else src["browser"] == "frames")
     if src.get("file"):   # a site that turns automatic readers away: its list as read in Chrome, kept in the city's folder
         return open(os.path.join(HERE, src["city"], url), encoding="utf-8").read()
     sv = bs._sv()
+    if src.get("venuepilot"):   # the list VenuePilot's widget draws on a room's own page, asked for the way the page asks
+        return _venuepilot(url, src["venuepilot"])
     get = sv.fetch_tls if src.get("tls") else sv.fetch
     try:
         return get(url)
@@ -245,7 +269,7 @@ def run_sources(city, today, zero=None, flagged=None):
             try:
                 page = _read(src, url, saved)
                 if src.get("file") and (today - datetime.date.fromisoformat(json.loads(page)["read"])).days >= 4:
-                    err = f"list last read in Chrome on {json.loads(page)['read']}: read it again (mothership_read.js)"
+                    err = f"list last read in Chrome on {json.loads(page)['read']}: read it again ({url.replace('.json', '')}_read.js)"
                 got += aeg_rows(page, today, ids) if src.get("aeg") else (src["parser"](page, today) or [])
             except Exception as e:
                 if url in optional and "404" in str(e):
@@ -507,6 +531,23 @@ def link_check(city, shows):
     return warn
 
 
+def hand_rows(out_dir):
+    """Shows added by hand, from corrections and new-show emails: <city>/hand_shows.json, a list of rows written
+    like the city's shows.json. finish() drops them once they are past; delete a row when the venue lists it."""
+    try:
+        with open(os.path.join(out_dir, "hand_shows.json")) as fh:
+            rows = json.load(fh)
+        rows = [dict(r) for r in rows if r.get("title") and r.get("venue") and r.get("date")]
+    except FileNotFoundError:
+        return []
+    except Exception as e:   # noqa: BLE001  (a typo there must never stop the listings)
+        print(f"::warning::hand_shows.json not read ({type(e).__name__}: {e})")
+        return []
+    if rows:
+        print(f"  Hand-added shows: {len(rows)}")
+    return rows
+
+
 def build(key):
     city = _city(key)
     set_clock(city)
@@ -546,6 +587,7 @@ def build(key):
         finally:
             bs._sv().VENUE_INFO = saved
         print(f"  Ticketmaster: {len(events)} events -> {m} matched to venue rows, {a} added")
+    rows = bs.drop_wrong_rows(rows) + hand_rows(out_dir)
     if hasattr(city, "tidy"):   # a new city's own title rules, before slugs exist
         n0 = len(rows)
         rows = city.tidy(rows)
@@ -644,6 +686,12 @@ def build(key):
                              rooms=getattr(city, "PICK_ROOMS", None))
         except Exception as e:
             print(f"  WARN: {city.LABEL} newsletter not written ({type(e).__name__}: {e})")
+        if getattr(city, "TONIGHT_ROOMS", None):   # tonight's picks and their Instagram pictures (<city>/tonight/)
+            try:
+                import tonight_post
+                tonight_post.build_city(city, pub, bs.make_slug, HERE)
+            except Exception as e:   # noqa: BLE001
+                print(f"  WARN: {city.LABEL} TONIGHT picks not written ({type(e).__name__}: {e})")
     print(f"Wrote {len(pub)} {city.LABEL} shows across {len(rooms)} venues ({dict(by_src)}); "
           f"{len(venues)} rooms in venues.json")
     for v, c in rooms.most_common(40):
