@@ -1495,6 +1495,7 @@ html{--px-bg:#2f4539;--px-deep:#263a2f;--px-tk:#b5562b;--px-tape:rgba(235,155,95
 html[data-px="sea"]{--px-bg:#0f2f5c;--px-deep:#0b2447;--px-tk:#1f5fb8;--px-tape:rgba(150,186,236,.9)}
 html[data-px="aus"]{--px-bg:#2f2148;--px-deep:#241837;--px-tk:#6a44a0;--px-tape:rgba(240,163,95,.9)}
 .s-tk,.soon,.look-sw{display:none}
+.px .list:not(.plain) .scard{cursor:pointer}
 .px-bg body,.px-bg .foot-bar{background:var(--px-bg)}
 .px-bg .masthead{background:var(--px-deep)}
 .px-bg .results-wrap .venue-most-k{color:var(--cream);opacity:.85}
@@ -3845,7 +3846,8 @@ async function mountPromo(wrap){
     + '<strong>You found it: ' + esc(p.deal) + '</strong><span>' + esc(p.how) + '</span><em>Copy code</em></button>');
   const gt = box.querySelector('.promo-gt'), em = gt.querySelector('em'), shade = box.querySelector('.promo-shade');
   box.addEventListener('click', function(e){
-    if(p.show && !e.target.closest('a,button,.promo-shade,.s-img--zoom,.s-media:has(> .s-img--zoom) .s-scrim')) location.hash = '#/show/' + encodeURIComponent(s._slug);
+    if(e.target.closest('a,button,.promo-shade')) return;
+    if(p.show) location.hash = '#/show/' + encodeURIComponent(s._slug); else openVenue(p.venue);   // a short row's photo opens the picture and never gets here
   });
   gt.addEventListener('click', async function(){
     if(!gt.classList.contains('out')){
@@ -15094,6 +15096,9 @@ html.ros-app .fest-set{background:#fffaf0}
       // The gradient .s-scrim sits above the img, so clicks land on it, not the img.
       // Resolve to the enclosing .s-media and use its artwork img (if any).
       var media = e.target && e.target.closest ? e.target.closest(".s-media") : null;
+      // In the photo listings the photo is most of the listing, so it opens the show like the rest of it (Nick,
+      // Dec 31 2026). The show page has the whole picture.
+      if(media && media.closest(".px .list:not(.plain)")) return;
       var zi = media ? media.querySelector('img.s-img--zoom[data-lb="1"]') : null;
       if(zi){
         var src = zi.getAttribute("src");
