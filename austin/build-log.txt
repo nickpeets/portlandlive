@@ -40,8 +40,9 @@ Austin: build for 2026-12-31
   Sunset Strip Comedy Club (browser): 184 shows
   East Austin Comedy Club (seat counts): 96 shows
   ColdTowne Theater (browser): 42 shows
+  WARN: Fallout Theater: ChallengeError: challenge status 202 from https://falloutcomedy.com/comedy-shows/ (https://falloutcomedy.com/comedy-shows/)
   note: headless click on button:has-text("Show more"), a:has-text("Show more"): TimeoutError
-  Fallout Theater: 69 shows
+  Fallout Theater: 47 shows
   Esther's Follies: 25 shows
   ComedySportz Austin: 9 shows
   The Green Room: 9 shows
@@ -49,7 +50,9 @@ Austin: build for 2026-12-31
   Don't Tell Comedy: 5 shows
   The Creek and the Cave (calendar): 249 shows
   Resound Presents (all rooms): 101 shows
-  Saxon Pub (Tribe REST): 96 shows
+  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=1 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=1)
+  WARN: Saxon Pub (Tribe REST): ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2 (https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2)
+  Saxon Pub (Tribe REST): 0 shows
   Flamingo Cantina (Tribe REST): 11 shows
   Elephant Room (Bandzoogle): 142 shows
   Sam's Town Point (Bandzoogle): 231 shows
@@ -61,11 +64,13 @@ Austin: build for 2026-12-31
   AEG feed 413: 32 shows
   KEPT: Donn's Depot -- scraped 0 today; showing 6 from the last good scrape (2 day(s) ago)
   KEPT: Kick Butt Coffee -- scraped 0 today; showing 5 from the last good scrape (0 day(s) ago)
+  KEPT: Saxon Pub -- scraped 0 today; showing 96 from the last good scrape (0 day(s) ago)
+  KEPT: Fallout Theater -- 1 night(s) its list skipped today, held up to 3 days
   Further Out: 192 Ticketmaster events; rooms we don't carry: Laugh Out Loud Comedy Club (San Antonio) 203; The Rock at La Cantera (San Antonio) 28; San Antonio Stock Show & Rodeo on the Salado (San Antonio) 2; Hard Rock Cafe - San Antonio (San Antonio) 1; CityChurch (San Antonio) 1
   note: Ticketmaster says 2027-10-03 but United Heritage Hall lists 2027-10-02 -- 'Roger Waters Presents LEGACY - A Pink Fl'; keeping the venue's date
   Ticketmaster: 1 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
   Ticketmaster: 537 events -> 102 matched to venue rows, 425 added
-  Tidied titles: 3734 rows -> 3566
+  Tidied titles: 3713 rows -> 3566
   Not shows: 7 row(s) dropped
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo! w/ Christopher Seymore & The Slow Hands
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo with Guitar Grady
@@ -90,12 +95,16 @@ Austin: build for 2026-12-31
   Affiliate audit: 219 tracked link(s); 0 need a look
   HEALTH: venue Donn's Depot, kind zero, scraped 0, shown 6, since 2026-12-29, drops 2027-01-06, days 2
   HEALTH: venue Kick Butt Coffee, kind zero, scraped 0, shown 5, since 2026-12-31, drops 2027-01-08, days 0, why ChallengeError: challenge signature 'One moment' from https://kickbuttcoffee.com/
+  HEALTH: venue Saxon Pub, kind zero, scraped 0, shown 96, since 2026-12-31, drops 2027-01-08, days 0, why ChallengeError: challenge status 202 from https://thesaxonpub.com/wp-json/tribe/events/v1/events?per_page=50&page=2
   HEALTH: venue Cactus Cafe, kind short, scraped 10, furthest 2027-01-29, days 29
+  HEALTH: venue Fallout Theater, kind note, text some of its pages could not be read today (ChallengeError: challenge status 202 from https://falloutcomedy.com/comedy-shows/)
   band edits: 5
-  Act keys: 2848 rows with acts, 1 first seen today (1 upcoming)
-  note: posters: posh.vip: ChallengeError: challenge status 403 from https://posh.vip/e/xo-afterdark-austin
-  Posters: 1170 show(s) had none, 762 still do; 16 page(s) opened; {"the club's own picture": 80, "the show's own page": 269, "the act's own photo": 63}
-  Posters still missing: Sam's Town Point 175, San Jac Saloon 138, Little Longhorn Saloon 124, Carousel Lounge 115, Comedy Mothership 57, Broken Spoke 35, Sahara Lounge 29, Gnar Bar 28, Vulcan Gas Company 8, Mohawk 8, C-Boy's Heart & Soul 6, The ABGB 5, Saxon Pub 4, Chess Club 4, Elysium 4, Stubb's 4, Swan Dive 4, The 13th Floor 4, Kingdom 3, Cheer Up Charlies 2, Evangeline Cafe 1, Sagebrush 1, Fallout Theater 1, Barbarella 1, Flamingo Cantina 1
+  Act keys: 2848 rows with acts, 0 first seen today (0 upcoming)
+  note: posters: posh.vip: ChallengeError: challenge status 403 from https://posh.vip/e/new-years-eve-party-77
+  note: posters: thesaxonpub.com: ChallengeError: challenge status 202 from https://thesaxonpub.com/event/al-staehely-chris-maresh
+  note: posters: 6 show(s) left blank, the picture doesn't open: ['https://jpmccabemusic.com/img/JP.JPG']
+  Posters: 1170 show(s) had none, 622 still do; 112 page(s) opened; {"the club's own picture": 80, "the show's own page": 274, 'a band photo picked by hand': 135, "the act's own photo": 63}
+  Posters still missing: Sam's Town Point 149, San Jac Saloon 104, Carousel Lounge 96, Little Longhorn Saloon 82, Comedy Mothership 57, Sahara Lounge 29, Gnar Bar 28, Broken Spoke 22, Mohawk 8, C-Boy's Heart & Soul 6, Vulcan Gas Company 4, Saxon Pub 4, The ABGB 4, Chess Club 4, Elysium 4, Stubb's 4, Swan Dive 4, The 13th Floor 4, Kingdom 3, Cheer Up Charlies 2, Evangeline Cafe 1, Sagebrush 1, Barbarella 1, Flamingo Cantina 1
   Picks: 10 candidates, 7 with a Deezer match; top buzz: Gary Clark Jr. w/ Support TB (105,436); Gary Clark Jr. (SOLO SET) w/ (105,436); Gary Clark Jr. (BLUES DUO SE (105,436); Spoon (48,528); Big D and the Kids Table (w/ (4,991)
   Map: 110 of 111 rooms have a spot; none for: Don't Tell Comedy
   News: 1 new line(s): Coming up: Free Week Jan 7-9. Full lineup on the site.
