@@ -170,6 +170,10 @@ SHELL = """<!DOCTYPE html>
 </html>
 """
 
+def pacific_today():
+    from zoneinfo import ZoneInfo
+    return dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+
 def make(city, date, root=REPO):
     e = next((x for x in json.load(open(os.path.join(HERE, city + ".json")))["entries"] if x["date"] == date), None)
     if not e: raise SystemExit(f"no {city} entry dated {date}")
@@ -182,7 +186,8 @@ def make(city, date, root=REPO):
         d=esc(f"{d:%B} {d.day}, {d.year}. The show, the setlist and the story. GO SEE LIVE MUSIC!"),
         u=f"{SITE}/{rel}", go=("/" if city == "portland" else f"/{city}/") + f"#/history/{date}")
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
-    if city == "portland" and date == max(x["date"] for x in json.load(open(os.path.join(HERE, "portland.json")))["entries"]):
+    today = pacific_today()   # a piece written a day ahead must not become the picture on /history/ yet
+    if city == "portland" and date == max((x["date"] for x in json.load(open(os.path.join(HERE, "portland.json")))["entries"] if x["date"] <= today), default=None):
         p = os.path.join(root, "history/index.html")
         if os.path.exists(p):
             s = open(p, encoding="utf-8").read()

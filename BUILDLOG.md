@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### Posts only promote what is live, and On This Day is never empty
+
+**2026-12-31** (Nick opened On This Day at 12:56 AM and got "Today's piece isn't up yet": "if we are posting something, the thing we're posting about has to be up and going. That needs to be something you check, not me."). The Dec 30 Facebook history post links to the bare /history/ page, which went blank at midnight. The page now shows the newest story until today's is in, and a story dated ahead stays hidden until its day, so the daily tasks can write tomorrow's a day early (day_page.py leaves the /history/ picture alone for a future date). New `postcheck.py` reads the live site before a post goes out: the story, show or page loads, is the right one, isn't past, and its picture loads. It refuses links to the bare /history/ page.
+
 ### The resale ticket list gets three tries, every city
 
 **2026-12-31** (Nick was offered it after Seattle's first feed health build lost all 451 resale links to a timeout). vivid_fetch_feed() tries again after 30 and 90 seconds; Portland and every city share it. When all three fail, the list of rooms we don't carry keeps its last copy instead of going blank. Test: vivid retry.
