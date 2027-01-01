@@ -5,11 +5,11 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 ## Changelog
 
 ### 2027-01-01 -- The Bay Area on the Newsletter city page, without a fourth mailing list
-Nick: "Bay Area not showing on the newsletter setting" and "I'm not going to pay $40" (Resend's free plan has three lists, all used). A city can now be
-`direct`: its Thursday letter and free-ticket emails go to each person as single emails, with our own Unsubscribe link (#/newsletter/stop/<token>), up to
-60 a day across all such cities; Nick gets an email at 40 people. Works for the next cities too. Portland, Seattle and Austin keep their lists. Run
-supabase/schema-newsletter-direct.sql BEFORE this goes out. Also: the letter skips swear words and a club's own nightly show, knows the Bay's
-comedy clubs, and the © year in the footers keeps itself current.
+Nick: "Bay Area not showing on the newsletter setting", "I'm not going to pay $40" and "I don't want any throttling" (Resend's free plan has three
+lists, all used; sending one by one would have been held to a daily limit). Austin's list now also holds every later city, split by Resend Topic: a letter
+with a city's Topic reaches only people opted in to it. Letters are unlimited and Unsubscribe is still Resend's; the free limit is 1,000 people over all
+cities. Portland and Seattle are untouched. A new city is one line of SQL. Run supabase/schema-newsletter-topics.sql BEFORE this goes out. Also: the
+letter skips swear words and a club's own nightly show, knows the Bay's comedy clubs, and the (c) year in the footers keeps itself current.
 
 ### 2027-01-01 -- Website: a real top bar when you're signed in, and a better profile page
 Nick asked for a better profile page, notifications and messaging at the very top. Signed in on the website (`html.tb-on`), the bar says Messages,
