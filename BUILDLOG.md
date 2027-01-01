@@ -5,7 +5,7 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 ## Changelog
 
 ### fd9c6e33a2 — Last December's shows came back as next December; four rooms read past page one
-**2027-01-01** (daily auto-repair, Friday). On New Year's Day, 31 nights in Portland and 3 in Austin that had just happened (New Year's Eve at LaVerne's,
+**2027-01-01** (daily auto-repair, Friday). On New Year's Day, 32 nights in Portland and 3 in Austin that had just happened (New Year's Eve at LaVerne's,
 Mohawk, Vulcan, all of Beach Hut's and Spare Room's December) were listed again for December 2027: those pages type no year, and "December" in January was
 read as the next one. A date with no year that lands ten or more months ahead is now last year's, and the saved copies were cleared so the
 safety net can't put them back. Seattle's Little Red Hen read zero because its "this month" page was still December on the 1st; its January
