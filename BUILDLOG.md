@@ -4,6 +4,14 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- A show with a poster never shows the no-poster card first
+Nick, swiping in the app: "sometimes you'll see the blank show poster card before the other one lands", in every city. The no-poster
+picture sat under every poster, and each swipe made the card's <img> again, so the raindrop showed until the poster arrived. Now the
+raindrop goes on a card only when the show has no poster or its poster fails. Each poster is one <img> that moves from card to card
+already decoded, and the next seven are fetched ahead (`picImg`, `fillPics`, `warmPics`). Until a slow poster lands the card is plain
+dark with the show's name, and the poster fades in. Same rule on the app's show page and the website's phone listings. Checked in
+WebKit (Safari's engine, WebKitGTK) with posters slowed to 2.5 seconds, old against new.
+
 ### 2027-01-01 -- Phone listings: one flick, one show, one look
 Nick, on an iPhone: "The scrolling was weird ... It should probably just be a flick up to go to the next show", and "I'm kind of
 hung up on the date display and the toggle ... we've just got to prescribe how it's going to look." On the phone website a flick, hard

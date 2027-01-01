@@ -1520,6 +1520,8 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 .px[data-px="sea"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-sea.png?v=2)!important}
 .px[data-px="aus"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-aus.png?v=2)!important}
 .px .list:not(.plain) .s-tile-t{display:none}
+/* A show that has a poster never shows its no-poster picture while the poster loads, only if the poster fails (Jan 1 2027). */
+.px .list:not(.plain) .s-media:not(.s-wide):has(>.s-img:not(.s-img--broken))>.s-tile{background:none!important}
 .px .list:not(.plain) .s-under{display:contents}
 .px .list:not(.plain) .s-body{align-self:stretch;flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:14px 16px 17px;text-align:left}
 .px .list:not(.plain) .s-title{margin:0;font-size:26px;line-height:1.12;text-wrap:balance}
@@ -16289,7 +16291,8 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 /* The poster IS the card (Dec 13 2026, Nick: "like profiles on Tinder, and the phone is built for poster-sized display"):
    full-bleed, object-fit cover; the show's info sits on a dark scrim over the bottom of it. */
 .sw-pic{position:absolute;inset:0;overflow:hidden;background:#2f3e46}
-.sw-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.sw-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;transition:opacity .18s}
+.sw-pic img.wait{opacity:0}
 .sw-art{position:absolute;inset:0;overflow:hidden}
 .sw-art .sun{position:absolute;width:250px;height:250px;border-radius:50%;right:-60px}
 .sw-art .band{position:absolute;left:0;right:0;bottom:32%;height:64px;opacity:.18}
@@ -17231,9 +17234,46 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
       + (small ? '<span class="s">' + e(small) + '</span>' : '') + '</div></div>';
   }
   function pic(s){
-    var h = art(s);
-    if(s.imageUrl) h += '<img src="' + e(s.imageUrl) + '" alt="" loading="eager" onerror="this.remove()">';
-    return '<div class="sw-pic">' + h + '<div class="sw-tag l">← BACK</div><div class="sw-tag r">NEXT →</div></div>';
+    return '<div class="sw-pic"' + (s.imageUrl ? ' data-pic="' + e(s.imageUrl) + '">' : '>' + art(s)) + '<div class="sw-tag l">← BACK</div><div class="sw-tag r">NEXT →</div></div>';
+  }
+  // Jan 1 2027 (Nick, swiping in Austin: "sometimes you'll see the blank show poster card before the other one lands"). The stand-in
+  // used to sit under every poster, and each swipe made every <img> again, so it showed until the poster was fetched or decoded.
+  // Now a show that has a poster never gets the stand-in unless the poster really fails, each poster is one <img> that moves from
+  // card to card already decoded, and the next seven are fetched ahead.
+  var PICS = new Map(), PIC_KEEP = 14, warmRun = 0, warmed = false;
+  function picImg(u){
+    var im = PICS.get(u);
+    if(im && im._bad && Date.now() - im._bad > 60000) im = null;   // it failed a while ago: try again
+    if(im && !im._bad && deck.contains(im)) return im.cloneNode();  // two shows on the deck share a poster
+    if(!im){
+      im = new Image(); im.alt = ''; im.decoding = 'sync';
+      im._done = new Promise(function(ok){ im.onload = function(){ (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); }; im.onerror = function(){ im._bad = Date.now(); ok(); }; });
+      im.src = u;
+    }
+    PICS.delete(u); PICS.set(u, im);
+    PICS.forEach(function(x, k){ if(PICS.size > PIC_KEEP && !deck.contains(x) && x !== im) PICS.delete(k); });
+    return im;
+  }
+  function fillPics(el, shows){   // shows[i] is the show on the i-th card in el
+    el.querySelectorAll('.sw-pic').forEach(function(box, i){
+      var u = box.getAttribute('data-pic'), s = shows[i]; if(!u) return;
+      var im = picImg(u), fail = function(){ im.remove(); if(!box.querySelector('.sw-art')) box.insertAdjacentHTML('afterbegin', art(s)); };
+      if(im._bad){ fail(); return; }
+      box.insertBefore(im, box.firstChild); im.classList.remove('wait');
+      if(im.complete && im.naturalWidth) return;
+      im.classList.add('wait');
+      im.addEventListener('error', function(){ im.classList.remove('wait'); if(im.parentNode === box) fail(); }, { once: true });
+      im.addEventListener('load', function(){ im.classList.remove('wait'); }, { once: true });
+    });
+  }
+  // The top poster gets the line to itself the first time; after that the next seven are always on their way.
+  function warmPics(){
+    var run = ++warmRun, n = SW.list.length, s = SW.list[SW.idx], rest = function(){
+      if(run !== warmRun) return; warmed = true;
+      for(var k = 1; k <= 7 && k < n; k++){ var x = SW.list[(SW.idx + k) % n]; if(x && x.imageUrl && !PICS.has(x.imageUrl)) picImg(x.imageUrl); }
+    };
+    if(warmed || !s || !s.imageUrl){ rest(); return; }
+    (PICS.get(s.imageUrl) || picImg(s.imageUrl))._done.then(rest); setTimeout(rest, 1000);
   }
   // Real counts from the site's own tallies (show_tallies RPC): hearts by favKey, "I'm going" by slug.
   function tallyTxt(s){
@@ -17341,10 +17381,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     }
     SW.drawnSig = dsig;
     // Three cards deep, drawn back to front so the top card is last in the DOM.
-    var html = '', depth = Math.min(3, n);
-    for(var i = depth - 1; i >= 0; i--) html += card(SW.list[(SW.idx + i) % n], i);
+    var html = '', depth = Math.min(3, n), on = [];
+    for(var i = depth - 1; i >= 0; i--){ var si = SW.list[(SW.idx + i) % n]; on.push(si); html += card(si, i); }
     deck.innerHTML = html;
-    for(var j = 1; j <= 2; j++){ var nx = SW.list[(SW.idx + j) % n]; if(nx && nx.imageUrl){ var im = new Image(); im.src = nx.imageUrl; } }
+    fillPics(deck, on); warmPics();
     var top = deck.querySelector('.sw-card.is-top');
     coach(top);
     if(top){
@@ -17390,7 +17430,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
   function backCard(c){
     var n = SW.list.length; if(n < 2) return null;
     var b = deck.querySelector('.sw-card.sw-prev');
-    if(!b){ var t = document.createElement('div'); t.innerHTML = card(SW.list[(SW.idx - 1 + n) % n], 1); b = t.firstChild; b.classList.add('sw-prev'); c.parentNode.insertBefore(b, c); }
+    if(!b){ var t = document.createElement('div'); var ps = SW.list[(SW.idx - 1 + n) % n]; t.innerHTML = card(ps, 1); fillPics(t, [ps]); b = t.firstChild; b.classList.add('sw-prev'); c.parentNode.insertBefore(b, c); }
     return b;
   }
   function under(c, back){
@@ -18314,8 +18354,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     var fb = /(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(s.venueUrl).hostname; }catch(_){ return ''; } })());
     var tier = (typeof smTier === 'function') ? smTier(s.title, s.venue) : null;
     hd.innerHTML = '<div class="ad-hero' + (s.imageUrl ? ' has-img' : '') + '" style="background:' + (drop ? drop.split(' ')[0] : p[0]) + '">'
-        + (drop ? '<div class="ad-drop" style="background:' + drop + '"></div>' : '<div class="sun" style="background:' + p[2] + '"></div>')
-        + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" onerror="this.parentNode.classList.remove(\'has-img\');this.nextSibling.remove();this.remove()"><div class="shade"></div>' : '')
+        + (drop ? (s.imageUrl ? '' : '<div class="ad-drop" style="background:' + drop + '"></div>') : '<div class="sun" style="background:' + p[2] + '"></div>')
+        + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" decoding="sync"><div class="shade"></div>' : '')
         + '<button type="button" class="ad-back" aria-label="Back">' + ICON.down + '</button>'
         + '<button type="button" class="ad-share" aria-label="Share this show"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>'
         + (drop ? '' : '<div class="txt"' + ' style="--hink:' + p[1] + '"' + '><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div>') + '</div>'
@@ -18373,6 +18413,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     hd.querySelector('.ad-back').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); leave(hd, sl); });
     hd.querySelector('.ad-share').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); rosShareShow(s); });
     var hero = hd.querySelector('.ad-hero');
+    { var him = hero.querySelector('img'), gone = function(){ if(!him.isConnected && him.parentNode !== hero) return; hero.classList.remove('has-img'); him.nextSibling.remove(); him.remove();
+        if(drop) hero.insertAdjacentHTML('afterbegin', '<div class="ad-drop" style="background:' + drop + '"></div>'); };   // the raindrop only when the poster really fails
+      if(him){ him.addEventListener('error', gone, { once: true }); if(him.complete && !him.naturalWidth) setTimeout(function(){ if(him.parentNode && him.complete && !him.naturalWidth) gone(); }, 0); } }
     hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back') || ev.target.closest('.ad-share')) return; if(s.imageUrl) lightbox(s); });
     hd.querySelector('[data-ad-listen]').addEventListener('click', function(ev){ ev.stopPropagation(); if(this.classList.contains('off')) return; if(typeof openSample === 'function') openSample(s.title, s.venue || ''); });
     hd.querySelector('[data-ad-heart]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(favKey(s)); paintBar(); paintActs(); });
