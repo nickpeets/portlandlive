@@ -110,7 +110,7 @@ var CITY = {
     g.save(); g.translate(540 + x, 728 + y); g.rotate(sin(t * 1.05) * .008); g.translate(-540, -728); L(2); g.restore();
     g.fillStyle = '#e4dcf3'; for(var i = 0; i < 4; i++){ g.globalAlpha = .9 - i * .2; pill(g, 540 + x + 132 + i * 46 + mod(t * 22, 46), 723 + i * 1.5, 30 - i * 4, 5); } g.globalAlpha = 1;
     water(g, t, '#b9a5e0', [[392 + x * .12,741,296],[400,752,50],[640,756,60],[470,786,120]]); } },
-  aus: { bg: '#8f3f05', rain: '#c97a45', out: '#5a2503', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
+  aus: { bg: '#4a2c1a', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
     L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } }
 };
 

@@ -1,7 +1,7 @@
 // Austin raindrop background: the Congress Avenue bridge at dusk with the bats coming out, Lady Bird Lake under it
 const {chromium}=require('playwright');const fs=require('fs');const R=require('path').join(__dirname,'../../');const OUT=process.argv[2];
 const b64=f=>fs.readFileSync(R+f).toString('base64');
-const CR='#efe2c4',BG='#8f3f05',RAIN='#b8622a',D="M540 176C598 300 784 412 784 590A244 244 0 0 1 296 590C296 412 482 300 540 176Z";
+const CR='#efe2c4',BG='#4a2c1a',RAIN='#7d4a2a',D="M540 176C598 300 784 412 784 590A244 244 0 0 1 296 590C296 412 482 300 540 176Z";
 let rain='',sd=23;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 for(let i=0;i<60;i++){const x=rnd()*1180,y=rnd()*1160,l=30+rnd()*40;if(x>20&&x<1060&&y>520)if(x>110&&x<985)continue;if(y<170&&x<500)continue;rain+=`<line x1="${x}" y1="${y}" x2="${x-l*.28}" y2="${y+l}" stroke="${RAIN}" stroke-width="5" stroke-linecap="round" opacity=".85"/>`}
 const W=700,DECK=618,PUR='#7a3300',MID='#bf5700',LIL='#a9cfd2',LAKE='#2f7480',STONE='#efe2c4',SH='#cdb48c';
