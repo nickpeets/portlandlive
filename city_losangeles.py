@@ -3,6 +3,7 @@
 Ticketmaster's shows within RADIUS miles come in by themselves. Rooms with their own calendar need a line in
 SOURCES; readers.py has a ready reader for the common systems. See city_austin.py for a finished city.
 """
+import html as _html
 import re as _re
 import readers
 
@@ -14,21 +15,127 @@ REGION = "CA"
 LISTED = False              # new_city.py open turns this on
 VIVID_ZIPS = ('900', '902', '903', '904', '905', '906', '907', '908', '910', '911', '912', '913', '914', '915', '916', '917', '918')   # resale links: ticket catalog rows in these ZIP areas
 VIVID_ALIASES = {}          # the catalog's spelling -> ours, from the build log's "Vivid venues we don't carry"
-PICK_ROOMS = set()          # the big rooms, for Nick's Picks
-TONIGHT_ROOMS = []          # the daily TONIGHT post: four lists of rooms, biggest first (see city_austin.py)
-FAR_AREAS = []              # Further Out: (town, "lat,lon", miles), its own suburbs and nearby spots, never another big city (see city_seattle.py)
-FAR_ROOMS = set()          # ...and the rooms there; the build log lists the ones we don't carry
+PICK_ROOMS = {"Hollywood Bowl", "Greek Theatre Los Angeles", "Kia Forum", "Crypto.com Arena", "Intuit Dome", "SoFi Stadium", "Rose Bowl", "YouTube Theater", "The Wiltern",
+              "Hollywood Palladium", "The Fonda Theatre", "Troubadour", "The Belasco", "El Rey Theatre", "The Bellwether", "Shrine Auditorium", "Orpheum Theatre Los Angeles",
+              "The Novo", "Roxy Theatre", "Walt Disney Concert Hall", "The Comedy Store", "Hollywood Improv", "Blue Note Los Angeles", "Dolby Theatre"}          # the big rooms, for Nick's Picks
+# The daily TONIGHT post, biggest first.
+TONIGHT_ROOMS = [
+    ["Hollywood Bowl", "Kia Forum", "Crypto.com Arena", "Intuit Dome", "SoFi Stadium", "Rose Bowl", "Greek Theatre Los Angeles", "BMO Stadium", "YouTube Theater"],
+    ["The Wiltern", "Hollywood Palladium", "Shrine Auditorium", "Shrine Expo Hall", "The Novo", "Orpheum Theatre Los Angeles", "The Belasco", "The Fonda Theatre", "Dolby Theatre", "The United Theater on Broadway"],
+    ["Troubadour", "El Rey Theatre", "The Bellwether", "The Regent Theater", "Roxy Theatre", "Teragram Ballroom", "Echoplex", "Lodge Room", "The Comedy Store", "Hollywood Improv", "Blue Note Los Angeles", "Sid The Cat Auditorium"],
+    ["The Echo", "The Moroccan Lounge", "Zebulon", "Whisky A Go Go", "Catch One", "1720", "Gold-Diggers", "The Mint", "McCabe's Guitar Shop", "Permanent Records Roadhouse", "Dynasty Typewriter", "Laugh Factory", "The Ice House"],
+]
+FAR_AREAS = [("Long Beach", "33.7701,-118.1937", 7)]              # Further Out: (town, "lat,lon", miles), its own suburbs and nearby spots, never another big city (see city_seattle.py)
+FAR_ROOMS = {"Gaslamp Long Beach", "Terrace Theater", "Long Beach Arena", "The Queen Mary", "F&M Bank Amphitheater"}          # ...and the rooms there; the build log lists the ones we don't carry
 FAR_NEAR = set()           # small rooms 20+ miles out that are already in the feed
 CENTER = "34.0522,-118.2437"
-RADIUS = 25
+RADIUS = 17                 # Santa Monica, Inglewood, Pasadena, Burbank, North Hollywood; never Orange County
 MIN_SHOWS = 100             # the feed alarm's floor: raise to about half a normal night once the rooms are in
 
 # name -> (neighborhood, address, home page)
 VENUES = {
+    "1720": ("Downtown", "1720 E 16th St, Los Angeles, CA 90021", "https://1720.la/"),
+    "Academy LA": ("Hollywood", "6021 Hollywood Blvd, Los Angeles, CA 90028", "https://academy.la/"),
+    "Ace Mission Studios": ("Boyle Heights", "516 S Mission Rd, Los Angeles, CA 90033", ""),
+    "Alex Theatre": ("Glendale", "216 N Brand Blvd, Glendale, CA 91203", ""),
+    "Avalon Hollywood": ("Hollywood", "1735 Vine St, Los Angeles, CA 90028", "https://avalonhollywood.com/"),
+    "B-Side at Blue Note Los Angeles": ("Hollywood", "6374-B Sunset Blvd, Los Angeles, CA 90028", "https://www.bluenotejazz.com/la/"),
+    "The Belasco": ("Downtown", "1050 S Hill St, Los Angeles, CA 90015", "https://www.thebelasco.com/"),
+    "The Bellwether": ("Westlake", "333 S Boylston St, Los Angeles, CA 90017", "https://thebellwetherla.com/"),
+    "Blue Note Los Angeles": ("Hollywood", "6372 Sunset Blvd, Los Angeles, CA 90028", "https://www.bluenotejazz.com/la/"),
+    "BMO Stadium": ("Exposition Park", "3939 S Figueroa St, Los Angeles, CA 90037", "https://www.bmostadium.com/"),
+    "The Broad Stage": ("Santa Monica", "1310 11th St, Santa Monica, CA 90401", "https://broadstage.org/"),
+    "Camille's at The Bellwether": ("Westlake", "333 S Boylston St, Los Angeles, CA 90017", "https://thebellwetherla.com/"),
+    "Catalina Jazz Club": ("Hollywood", "6725 Sunset Blvd, Los Angeles, CA 90028", "https://www.catalinajazzclub.com/"),
+    "Catch One": ("Arlington Heights", "4067 W Pico Blvd, Los Angeles, CA 90019", "https://catch.one/"),
+    "The Comedy Chateau": ("North Hollywood", "4615 Lankershim Blvd, North Hollywood, CA 91602", "https://www.thecomedychateau.com/"),
+    "The Comedy Store": ("West Hollywood", "8433 Sunset Blvd, West Hollywood, CA 90069", "https://thecomedystore.com/"),
+    "The Crow": ("Santa Monica", "2525 Michigan Ave, Unit F4, Santa Monica, CA 90404", "https://www.crowcomedy.com/"),
+    "Crypto.com Arena": ("Downtown", "1111 S Figueroa St, Los Angeles, CA 90015", "https://www.cryptoarena.com/"),
+    "Dolby Theatre": ("Hollywood", "6801 Hollywood Blvd, Los Angeles, CA 90028", "https://dolbytheatre.com/"),
+    "Dynasty Typewriter": ("Westlake", "2511 Wilshire Blvd, Los Angeles, CA 90057", "https://www.dynastytypewriter.com/"),
+    "The Echo": ("Echo Park", "1822 W Sunset Blvd, Los Angeles, CA 90026", "https://www.theecho.com/"),
+    "Echoplex": ("Echo Park", "1154 Glendale Blvd, Los Angeles, CA 90026", "https://www.theecho.com/"),
+    "El Rey Theatre": ("Miracle Mile", "5515 Wilshire Blvd, Los Angeles, CA 90036", "https://www.theelrey.com/"),
+    "The Elysian": ("Frogtown", "1944 Riverside Dr, Los Angeles, CA 90039", "https://www.elysiantheater.com/"),
+    "Exchange LA": ("Downtown", "618 S Spring St, Los Angeles, CA 90014", "https://exchangela.com/"),
+    "Flappers Comedy Club": ("Burbank", "102 E Magnolia Blvd, Burbank, CA 91502", "https://www.flapperscomedy.com/"),
+    "The Fonda Theatre": ("Hollywood", "6126 Hollywood Blvd, Los Angeles, CA 90028", "https://www.fondatheatre.com/"),
+    "Gold-Diggers": ("East Hollywood", "5632 Santa Monica Blvd, Los Angeles, CA 90038", "https://gold-diggers.com/"),
+    "The Goldfish": ("Highland Park", "5043 York Blvd, Los Angeles, CA 90042", "https://www.thegoldfishla.com/"),
+    "Greek Theatre Los Angeles": ("Griffith Park", "2700 N Vermont Ave, Los Angeles, CA 90027", "https://www.lagreektheatre.com/"),
+    "The Groundlings": ("Melrose", "7307 Melrose Ave, Los Angeles, CA 90046", "https://groundlings.com/"),
+    "HaHa Comedy Club": ("North Hollywood", "4712 Lankershim Blvd, North Hollywood, CA 91602", "https://hahacomedyclub.com/"),
+    "Hamburger Mary's West Hollywood": ("West Hollywood", "8288 Santa Monica Blvd, West Hollywood, CA 90046", ""),
+    "Hollywood Bowl": ("Hollywood Hills", "2301 N Highland Ave, Los Angeles, CA 90068", "https://www.hollywoodbowl.com/"),
+    "Hollywood Forever": ("Hollywood", "6000 Santa Monica Blvd, Los Angeles, CA 90038", "https://hollywoodforever.com/"),
+    "Hollywood Improv": ("Melrose", "8162 Melrose Ave, Los Angeles, CA 90046", "https://improv.com/hollywood/"),
+    "Hollywood Improv (The Lab)": ("Melrose", "8162 Melrose Ave, Los Angeles, CA 90046", "https://improv.com/hollywood/"),
+    "Hollywood Palladium": ("Hollywood", "6215 Sunset Blvd, Los Angeles, CA 90028", "https://www.hollywoodpalladium.com/"),
+    "The Ice House": ("Pasadena", "24 N Mentor Ave, Pasadena, CA 91106", "https://icehousecomedy.com/"),
+    "Intuit Dome": ("Inglewood", "3930 W Century Blvd, Inglewood, CA 90303", "https://www.intuitdome.com/"),
+    "Kia Forum": ("Inglewood", "3900 W Manchester Blvd, Inglewood, CA 90305", "https://www.thekiaforum.com/"),
+    "LA State Historic Park": ("Chinatown", "1245 N Spring St, Los Angeles, CA 90012", ""),
+    "Largo at the Coronet": ("Beverly Grove", "366 N La Cienega Blvd, Los Angeles, CA 90048", "https://largo-la.com/"),
+    "Laugh Factory": ("West Hollywood", "8001 Sunset Blvd, Los Angeles, CA 90046", "https://www.laughfactory.com/hollywood"),
+    "Lodge Room": ("Highland Park", "104 N Ave 56, Los Angeles, CA 90042", "https://www.lodgeroomhlp.com/"),
+    "Masonic Lodge at Hollywood Forever": ("Hollywood", "5970 Santa Monica Blvd, Los Angeles, CA 90038", "https://hollywoodforever.com/"),
+    "McCabe's Guitar Shop": ("Santa Monica", "3101 Pico Blvd, Santa Monica, CA 90405", "https://www.mccabes.com/"),
+    "The Mint": ("Mid-City", "6010 W Pico Blvd, Los Angeles, CA 90035", "https://themintla.com/"),
+    "The Miracle Theater": ("Inglewood", "226 S Market St, Inglewood, CA 90301", ""),
+    "The Moroccan Lounge": ("Arts District", "901 E 1st St, Los Angeles, CA 90012", "https://www.themoroccan.com/"),
+    "The Novo": ("Downtown", "800 W Olympic Blvd, Los Angeles, CA 90015", "https://www.thenovodtla.com/"),
+    "Orpheum Theatre Los Angeles": ("Downtown", "842 S Broadway, Los Angeles, CA 90014", "https://www.laorpheum.com/"),
+    "Pacific Electric": ("Chinatown", "1729 Naud St, Los Angeles, CA 90012", ""),
+    "The Paramount Boyle Heights": ("Boyle Heights", "2708 E Cesar E Chavez Ave, Los Angeles, CA 90033", "https://www.paramountla.com/"),
+    "The Peppermint Club": ("West Hollywood", "8713 Beverly Blvd, West Hollywood, CA 90048", "https://peppermintclub.com/"),
+    "Permanent Records Roadhouse": ("Cypress Park", "1906 Cypress Ave, Los Angeles, CA 90065", "http://roadhouse.permanentrecordsla.com/"),
+    "Rainbow Bar & Grill": ("West Hollywood", "9015 Sunset Blvd, West Hollywood, CA 90069", "https://www.rainbowbarandgrill.com/"),
+    "Redwood Bar": ("Downtown", "316 W 2nd St, Los Angeles, CA 90012", "https://www.theredwoodbar.com/"),
+    "The Regent Theater": ("Downtown", "448 S Main St, Los Angeles, CA 90013", "https://www.regenttheaterla.com/"),
+    "Rose Bowl": ("Pasadena", "1001 Rose Bowl Dr, Pasadena, CA 91103", "https://www.rosebowlstadium.com/"),
+    "Roxy Theatre": ("West Hollywood", "9009 Sunset Blvd, West Hollywood, CA 90069", "https://www.theroxy.com/"),
+    "Saban Theatre": ("Beverly Hills", "8440 Wilshire Blvd, Beverly Hills, CA 90211", "https://www.sabantheatre.org/"),
+    "Sam First": ("Westchester", "6171 W Century Blvd, Los Angeles, CA 90045", "https://www.samfirstbar.com/"),
+    "Shrine Auditorium": ("University Park", "665 W Jefferson Blvd, Los Angeles, CA 90007", "https://www.shrineauditorium.com/"),
+    "Shrine Expo Hall": ("University Park", "665 W Jefferson Blvd, Los Angeles, CA 90007", "https://www.shrineauditorium.com/"),
+    "Sid The Cat Auditorium": ("South Pasadena", "1022 El Centro St, South Pasadena, CA 91030", "https://sidthecat.com/"),
+    "SoFi Stadium": ("Inglewood", "1001 S Stadium Dr, Inglewood, CA 90301", "https://www.sofistadium.com/"),
+    "Teragram Ballroom": ("Westlake", "1234 W 7th St, Los Angeles, CA 90017", "https://www.teragramballroom.com/"),
+    "Troubadour": ("West Hollywood", "9081 Santa Monica Blvd, West Hollywood, CA 90069", "https://www.troubadour.com/"),
+    "UCB Theatre": ("Franklin Village", "5919 Franklin Ave, Los Angeles, CA 90028", "https://ucbcomedy.com/"),
+    "UNIQLO Field at Dodger Stadium": ("Elysian Park", "1000 Vin Scully Ave, Los Angeles, CA 90012", "https://www.mlb.com/dodgers/ballpark"),
+    "The United Theater on Broadway": ("Downtown", "929 S Broadway, Los Angeles, CA 90015", ""),
+    "Vermont Hollywood": ("East Hollywood", "1020 N Vermont Ave, Los Angeles, CA 90029", "https://www.vermonthollywood.com/"),
+    "Vibrato Grill Jazz": ("Bel Air", "2930 N Beverly Glen Cir, Los Angeles, CA 90077", "https://www.vibratogrilljazz.com/"),
+    "The Viper Room": ("West Hollywood", "8852 Sunset Blvd, West Hollywood, CA 90069", "https://www.viperroom.com/"),
+    "Walt Disney Concert Hall": ("Downtown", "111 S Grand Ave, Los Angeles, CA 90012", "https://www.laphil.com/"),
+    "Westside Comedy Theater": ("Santa Monica", "1323-A 3rd St, Santa Monica, CA 90401", "https://westsidecomedy.com/"),
+    "Whisky A Go Go": ("West Hollywood", "8901 Sunset Blvd, West Hollywood, CA 90069", "https://whiskyagogo.com/"),
+    "Wilshire Ebell Theatre": ("Mid-Wilshire", "4401 W 8th St, Los Angeles, CA 90005", "https://www.ebellofla.org/"),
+    "The Wiltern": ("Koreatown", "3790 Wilshire Blvd, Los Angeles, CA 90010", "https://www.thewiltern.com/"),
+    "The World Stage": ("Leimert Park", "4321 Degnan Blvd, Los Angeles, CA 90008", "https://www.theworldstage.org/"),
+    "YouTube Theater": ("Inglewood", "1011 S Stadium Dr, Inglewood, CA 90301", "https://www.youtubetheater.com/"),
+    "Zebulon": ("Frogtown", "2478 Fletcher Dr, Los Angeles, CA 90039", "https://zebulon.la/"),
+    # Further Out
+    "Gaslamp Long Beach": ("Long Beach", "6251 E Pacific Coast Hwy, Long Beach, CA 90803", ""),
+    "F&M Bank Amphitheater": ("Long Beach", "1051 Queens Hwy, Long Beach, CA 90802", ""),
+    "Long Beach Arena": ("Long Beach", "300 E Ocean Blvd, Long Beach, CA 90802", "https://www.longbeachcc.com/"),
+    "The Queen Mary": ("Long Beach", "1126 Queens Hwy, Long Beach, CA 90802", "https://queenmary.com/"),
+    "Terrace Theater": ("Long Beach", "300 E Ocean Blvd, Long Beach, CA 90802", "https://www.longbeachcc.com/"),
 }
-TM_ALIASES = {}             # Ticketmaster's spelling -> the name above
-ZIP_HOODS = {}              # ZIP -> neighborhood, for rooms not in VENUES
-EXCLUDE_VENUE = None        # a regex of rooms to leave out (casinos out of town, say)
+TM_ALIASES = {              # Ticketmaster's spelling -> the name above
+    "Academy Nightclub": "Academy LA", "Whisky A Go GO": "Whisky A Go Go", "Whisky a Go Go": "Whisky A Go Go", "Comedy Store": "The Comedy Store",
+    "Hollywood Forever Cemetary": "Hollywood Forever", "Hollywood Forever Cemetery": "Hollywood Forever", "The Masonic Lodge at Hollywood Forever": "Masonic Lodge at Hollywood Forever",
+    "Ace * Mission Studios": "Ace Mission Studios", "Queen Mary": "The Queen Mary", "Hollywood Improv (The Main Room)": "Hollywood Improv", "Greek Theatre": "Greek Theatre Los Angeles",
+    "Orpheum Theatre": "Orpheum Theatre Los Angeles", "The Novo by Microsoft": "The Novo", "Hamburger Mary's - West Hollywood": "Hamburger Mary's West Hollywood",
+    "F&M Bank Amphitheater of Long Beach": "F&M Bank Amphitheater", "Long Beach Arena-Long Beach Convention and Entertainment Center": "Long Beach Arena",
+    "Terrace Theater - Long Beach Convention and Entertainment Center": "Terrace Theater", "The Paramount": "The Paramount Boyle Heights",
+}
+ZIP_HOODS = {"90012": "Chinatown", "90013": "Downtown", "90014": "Downtown", "90015": "Downtown", "90021": "Downtown", "90017": "Westlake", "90026": "Echo Park", "90027": "Los Feliz",
+             "90028": "Hollywood", "90038": "Hollywood", "90039": "Silver Lake", "90042": "Highland Park", "90033": "Boyle Heights", "90036": "Miracle Mile", "90046": "Hollywood",
+             "90068": "Hollywood Hills", "90069": "West Hollywood", "90024": "Westwood", "90291": "Venice", "90007": "University Park", "90037": "Exposition Park"}   # for rooms not in VENUES
+EXCLUDE_VENUE = _re.compile(r"(?i)^brea improv|anaheim|^gil cates theater|^dirt dog compound")   # Orange County is its own place; the Geffen Playhouse is plays
 AEG_IDS = {}
 
 
@@ -245,7 +352,7 @@ def parse_haha(text, today):
             continue
         if isinstance(e, dict) and e.get("@type") == "Event":
             url = (e.get("offers") or {}).get("url") or ""
-            items.append(("HaHa Comedy Club", a._day(e.get("startDate") or "", today), a._clock(hours.get(url, "")), " ".join((e.get("name") or "").split()),
+            items.append(("HaHa Comedy Club", a._day(e.get("startDate") or "", today), a._clock(hours.get(url, "")), " ".join(_html.unescape(e.get("name") or "").split()),
                           url or "https://hahacomedyclub.com/calendar", e.get("image") or "", "", "", url))
     return _out(items, today, True)
 
@@ -344,11 +451,14 @@ def dice(room, names):
                     continue
                 if not _re.search(names, (e.get("location") or {}).get("name") or "", _re.I) or "ancel" in (e.get("eventStatus") or ""):
                     continue
+                name = " ".join(_html.unescape(e.get("name") or "").split())
+                if _re.search(r"(?i)meet (?:&|and|n) greet", name):
+                    continue
                 t = _dt.datetime.fromisoformat(e["startDate"].replace("Z", "+00:00")).astimezone(ZoneInfo(TZ))
                 offers = e.get("offers") or []
                 low = min((o.get("price") or 0 for o in offers if isinstance(o, dict)), default=0) if isinstance(offers, list) else 0
                 img = e.get("image") or ""
-                items.append((room, t.date(), a._clock(t.strftime("%I:%M %p")), " ".join((e.get("name") or "").split()), e["url"], img if isinstance(img, str) else (img or [""])[0],
+                items.append((room, t.date(), a._clock(t.strftime("%I:%M %p")) if t.hour or t.minute else "", name, e["url"], img if isinstance(img, str) else (img or [""])[0],
                               a._sv()._norm_age((e.get("description") or "")[-300:]), f"${low:.2f}" if low else "", e["url"]))
         return _out(items, today)
     return read
