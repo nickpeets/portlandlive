@@ -4739,9 +4739,7 @@ async function renderBandRoute(slug){
   if(!document.documentElement.classList.contains('ros-app')) mountBandPhotos(wrap, past);
   if(past.length){
     const ps = document.createElement('section'); ps.className = 'bp-past';
-    const more0 = (prof && prof.past || []).map(x => ({date: x[0], t: '<span class="bp-tk" title="' + esc(x[1] + ', ' + x[2]) + '"><b>' + esc(bpShortDate(x[0])) + '</b>' + esc(x[1]) + '</span>'}));
-    const chips = past.map(s => ({date: s.date, t: '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>'}))
-      .concat(more0).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).map(x => x.t);
+    const chips = past.slice().reverse().map(s => '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>');
     const keep = 14, hidden = Math.max(0, chips.length - keep);
     ps.innerHTML = '<h3 class="bp-sec">The run so far <small>' + chips.length + ' past show' + (chips.length === 1 ? '' : 's') + '</small></h3>'
       + '<div class="bp-tl">' + (hidden ? '<button type="button" class="bp-tk bp-more"><b>+' + hidden + '</b>earlier</button>' : '') + chips.slice(hidden).join('') + '</div>';

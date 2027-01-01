@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Jester Brown's July 10 date opens a show page
+Nick clicked Jul 10 on the band page and nothing opened: that date was a label without a link. The show is now in archive.json with its
+poster and its own page, like every other past show, and band_profiles.json no longer takes shows.
+
 ### 2027-01-01 -- Elephant Room's next December back; Donn's Depot waits for its calendar
 Second pass on PR 94, after its builds. The year rule took nine real nights off Austin's Elephant Room (Nov 1 to Dec 14, 2027): its calendar types no
 year but lists only what is ahead, a year out, so those dates are always the next ones (`_day(..., ahead=True)`). Donn's Depot still read January only:
