@@ -17188,8 +17188,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
 .ad-dym-go{flex:1 1 100%;height:48px;border-radius:24px;border:0;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
 /* ===== RAIN PAGES (Jan 1 2027, Nick: "following, board and you sections need work", next to the raindrops, tickets and taped photos) =====
    The app's Following, Board, Messages list and profile pages. htmlhtml.ros-app.ros-rp is on only while one of them is showing (rainPage() in the
-   app script): the city's dark color with rain behind, its moving raindrop at the top, shows as tickets, bands as taped photos,
-   Board posts as taped notes. Colors come from --px-* (one line per city, by PHOTO LISTINGS above). */
+   app script): the city's dark color with rain behind, its moving raindrop at the top, shows as tickets, bands as photos, Board posts as
+   paper notes. Tape is used once a screen at most (Nick, Jan 1 2027: "cool, but it's being used a lot"): the Board's "Write something" and your own picture. Colors come from --px-* (one line per city, by PHOTO LISTINGS above). */
 html{--rp-tk:#a84d25}html[data-city="sea"]{--rp-tk:#6a4bb8}html[data-city="aus"]{--rp-tk:#17606d}
 html.ros-app.ros-rp,html.ros-app.ros-rp.raining{background:var(--px-bg)}
 html.ros-app.ros-rp :is(body,.controls,.results-wrap){background:none}
@@ -17206,12 +17206,10 @@ html.ros-app.ros-rp #results .ap-guest .rp-drop{width:190px;height:236px;margin:
 html.ros-app.ros-rp #results .ap-chip{border-color:rgba(246,236,214,.5);color:#f6ecd6}
 html.ros-app.ros-rp #results .ap-chip.on{background:#f6ecd6;border-color:#f6ecd6;color:#2b2420}
 html.ros-app.ros-rp #results .ap-face b,html.ros-app.ros-rp #results .ap-face span{color:#f6ecd6}html.ros-app.ros-rp #results .ap-face .ring.out{border-color:var(--px-tape)}
-/* bands: taped photos */
-html.ros-app.ros-rp #results .ap-faces.ph{gap:16px;padding:14px 4px 12px;margin:0 -16px;padding-left:16px;padding-right:16px}
+/* bands: photos */
+html.ros-app.ros-rp #results .ap-faces.ph{gap:16px;padding:6px 4px 12px;margin:0 -16px;padding-left:16px;padding-right:16px}
 html.ros-app.ros-rp #results .ap-face.band{flex:0 0 118px;width:118px;min-width:0;box-sizing:border-box;position:relative;gap:2px;padding:7px 7px 9px;background:#fffdf6;box-shadow:0 5px 14px rgba(0,0,0,.3);transform:rotate(-1.6deg);align-items:stretch}
 html.ros-app.ros-rp #results .ap-face.band:nth-child(even){transform:rotate(1.3deg)}
-html.ros-app.ros-rp #results .ap-face.band::before{content:"";position:absolute;z-index:1;top:-9px;left:50%;width:52px;height:18px;margin-left:-26px;background:var(--px-tape);transform:rotate(-3deg)}
-html.ros-app.ros-rp #results .ap-face.band:nth-child(3n)::before{transform:rotate(4deg);margin-left:-34px}
 html.ros-app.ros-rp #results .ap-face.band .ring{width:100%;max-width:none;height:104px;border:0;border-radius:0;padding:0;overflow:hidden}
 html.ros-app.ros-rp #results .ap-face.band .ring .ini{border-radius:0;max-width:none;font-family:'Alfa Slab One',serif;font-size:30px}
 html.ros-app.ros-rp #results .ap-face.band b{max-width:none;margin-top:5px;font:400 15.5px/1.15 'Permanent Marker','Bitter',cursive;color:#2b2420}
@@ -17234,7 +17232,7 @@ html.ros-app.ros-rp #results .ar.tonight{box-shadow:none}
 html.ros-app.ros-rp #results .ar.tonight .ar-stub{background:#f3b65c;color:#2b2420;border-left-color:rgba(43,36,32,.45)}
 html.ros-app.ros-rp #results .ar .heart{position:absolute;z-index:1;right:0;bottom:0;width:var(--stub);height:44px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;color:#fff7e6}
 html.ros-app.ros-rp #results .ar.tonight .heart{color:#2b2420}
-/* the Board: notes taped to the wall */
+/* the Board: paper notes */
 html.ros-app.ros-rp #results .bd-seg{background:rgba(0,0,0,.24);margin:10px 0 0;padding:3px;max-width:232px}
 html.ros-app.ros-rp #results .bd-seg a{color:#f6ecd6;height:38px}html.ros-app.ros-rp #results .bd-seg a.on{color:#2b2420}
 html.ros-app.ros-rp #results .bd-ct{border-bottom-color:rgba(246,236,214,.25);margin:10px 0 24px;gap:18px;align-items:center}
@@ -17243,10 +17241,9 @@ html.ros-app.ros-rp #results .bd-fsel{display:block;margin:0 0 6px auto;height:3
 html.ros-app.ros-rp #results .bd-fsel.on{background:#f6ecd6;color:#2b2420}
 html.ros-app.ros-rp #results .bd-wrap>.bd-chips{display:none}
 html.ros-app.ros-rp #results :is(.bd-card,.bd-write,.bd-pin:not(.closed),.ap-alerts,.egg-panel,.dm-card){position:relative;background:#fffdf6;border:0;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-html.ros-app.ros-rp #results :is(.bd-card,.bd-write,.bd-pin:not(.closed),.ap-alerts)::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:22px;margin-left:-46px;background:var(--px-tape);transform:rotate(-2deg);pointer-events:none}
-html.ros-app.ros-rp #results .bd-card{margin:0 0 26px;padding:20px 16px 12px}
-html.ros-app.ros-rp #results .bd-card:nth-child(even)::before{left:26%;transform:rotate(-5deg)}html.ros-app.ros-rp #results .bd-card:nth-child(3n)::before{left:72%;transform:rotate(4deg)}
-html.ros-app.ros-rp #results .bd-write{margin:0 0 30px;padding:18px 14px 12px}
+html.ros-app.ros-rp #results .bd-write::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:22px;margin-left:-46px;background:var(--px-tape);transform:rotate(-2deg);pointer-events:none}
+html.ros-app.ros-rp #results .bd-card{margin:0 0 14px;padding:16px 16px 12px}
+html.ros-app.ros-rp #results .bd-write{margin:0 0 16px;padding:18px 14px 12px}
 html.ros-app.ros-rp #results .bd-new{margin:0;padding:0 0 10px;border:0;border-radius:0;background:none;font:400 19px 'Permanent Marker','Bitter',cursive;color:#5a4636;border-bottom:1.5px solid #d9cdb4}
 html.ros-app.ros-rp #results .bd-quick{margin:8px 0 0}html.ros-app.ros-rp #results .bd-quick button{background:none;height:38px}
 html.ros-app.ros-rp #results .bd-title{font:400 21px/1.22 'Permanent Marker','Bitter',cursive;color:#2b2420;margin-top:12px}
