@@ -124,7 +124,7 @@ Set all of this up as part of opening. Don't ask Nick city by city whether to ha
 | Corrections and new-show emails | every 2 hours, 8 AM to 10 PM | by itself: TITLE_RENAMES and DROP_SHOWS in build_shows.py work in every city; a show added by hand goes in `<key>/hand_shows.json`; then run that city's workflow |
 | On This Day, Facebook and Instagram | daily | its own daily task, copied from Seattle's or Austin's |
 | TONIGHT post, Facebook and Instagram, with tags | daily | `TONIGHT_ROOMS` in city_<key>.py: the build writes `<key>/tonight/posts.json` and both pictures (`<date>.jpg` for Facebook, `<date>-ig.jpg` for Instagram; attach them, the same look on both). They need og/<key>/drop.png (the raindrop alone) and og/<key>/tonight-bg.jpg (the background without it). A daily task posts them; add the city to it. Check with `python3 postcheck.py --tonight --city <key>` |
-| Thursday newsletter | weekly | the city's list in Resend, then its row (newsletter.py) |
+| Thursday newsletter | weekly | a line in LOOKS (newsletter.py), a header picture, a line in NL_BOX (index.html), then one line of SQL: `select public.newsletter_city_add('den', 'Denver', '/denver', 'denver', 5);` (supabase/schema-newsletter-topics.sql: new cities share Austin's Resend list, each with its own Topic; free, no limit on letters, 1,000 people over all cities. Nick won't pay $40 a month, Jan 1 2027) |
 | Band alerts | as shows are added | the SQL in section 6 |
 | Board, ticker news, resale links | always | by itself |
 | Tonight map (app, Swipe) | nightly | by itself: the build writes `<key>/venue_geo.json`. The log's "Map:" line names rooms with no spot: give them an address in VENUES, or a spot in VENUE_SPOTS |
