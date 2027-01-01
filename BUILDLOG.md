@@ -4,6 +4,16 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Venue hunt, Portland: four rooms we were missing, and the free music at Edgefield and Grand Lodge
+First run of the twice-a-week hunt. New rooms: **Rose City Book Pub** (Sabin; free music most nights, a Squarespace calendar read month by month, only
+titles that read as music kept), **McMenamins Rock Creek Tavern** (Hillsboro; McMenamins location 46), **High Limit Room** (Central Eastside; all-ages
+hardcore and indie, from the Afton list its own shows page embeds) and **High Water Mark** (Woodlawn; punk and metal, home page plus each night's TreeTix
+page). TreeTix asks for 30 seconds between requests, so a build opens four new night pages at most and remembers the rest from shows.json: times,
+prices and posters fill in over the first few builds. Edgefield and Grand Lodge had only their big summer concerts; their winery, ballroom and weekend
+bands now fill dates no other source has (fill-only, like the Crystal). Also fixed: "6pm doors, 7-9pm show" read as a 9 PM show; it is 7 PM now, at every
+room. The live tags inside High Water Mark's links were not seen, so its reader goes by text and the test tries three layouts. Everything else looked at,
+and why it was left out, is in sorting/venues.json. Next best: Portland Comedy Theater (ComedySportz), once its Eventbrite series dates can be read.
+
 ### 2027-01-01 -- Website: a real top bar when you're signed in, and a better profile page
 Nick asked for a better profile page, notifications and messaging at the very top. Signed in on the website (`html.tb-on`), the bar says Messages,
 Notifications and you, with your picture; the panels' words are bigger; the account menu is four or five short rows with the forms behind Settings. A
