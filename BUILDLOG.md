@@ -4,6 +4,12 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Austin: Batch, Mayfair and Little Longhorn were two hours early
+Python loads scrape_venues twice: build_shows keeps a private copy, the city files use the plain import. `set_clock()` gave Austin's zone only to the
+first, so readers the Austin file borrows turned UTC stamps into Pacific time. Batch, Mayfair (Squarespace) and Little Longhorn Saloon (Google Calendar)
+were all two hours early; San Jac Saloon's calendar types its own zone and was right. Both copies get the zone now. Dates and show addresses do
+not change. Seattle and the Bay Area are Pacific, which was already the default. Test: `city_clock_check`.
+
 ### 2027-01-01 -- Venue hunt, Portland: four rooms we were missing, and the free music at Edgefield and Grand Lodge
 First run of the twice-a-week hunt. New rooms: **Rose City Book Pub** (Sabin; free music most nights, a Squarespace calendar read month by month, only
 titles that read as music kept), **McMenamins Rock Creek Tavern** (Hillsboro; McMenamins location 46), **High Limit Room** (Central Eastside; all-ages

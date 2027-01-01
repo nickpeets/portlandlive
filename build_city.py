@@ -53,7 +53,10 @@ def set_clock(city):
     from zoneinfo import ZoneInfo
     import seo_pages
     TZ = getattr(city, "TZ", "America/Los_Angeles")
-    bs._sv()._ASP_PDT = ZoneInfo(TZ)
+    import scrape_venues
+    # Two copies are loaded: build_shows keeps its own, the city files use the plain import. Both need the zone.
+    for sv in (bs._sv(), scrape_venues):
+        sv._ASP_PDT = ZoneInfo(TZ)
     seo_pages.PT = ZoneInfo(TZ)
     seo_pages.PT_NAME = TZ
     import fetch_headless
