@@ -27,7 +27,7 @@ ADDRESS = "4822 SW Scholls Ferry Rd, Portland, OR 97225"
 LOOKS = {
     "portland": {"page": "#f3ead7", "main": "#2f4539", "accent": "#b5562b", "soft": "#f7f1e3", "line": "#eadfc8", "date": "#f0b35e"},
     "seattle": {"page": "#ece7f6", "main": "#33206b", "accent": "#4b2e83", "soft": "#f4f0fb", "line": "#ddd4ef", "date": "#e6cf9a"},
-    "bayarea": {"page": "#e6eef5", "main": "#003262", "accent": "#b93f24", "soft": "#f1f6fa", "line": "#cfdfeb", "date": "#ffd36b"},
+    "bayarea": {"page": "#e6eef5", "main": "#0a2c4f", "accent": "#b93f24", "soft": "#f1f6fa", "line": "#cfdfeb", "date": "#ffd36b"},
     "denver": {"page": "#f3ece6", "main": "#2b2629", "accent": "#8b1f33", "soft": "#faf5f0", "line": "#e4d8d0", "date": "#f0cf86"},
     "austin": {"page": "#f8ebdd", "main": "#4a2c1a", "accent": "#17606d", "soft": "#fdf4ea", "line": "#ecd8c2", "date": "#ffcf8f"},
 }
@@ -39,7 +39,9 @@ SERIF = "Georgia,'Times New Roman',serif"
 SMALL_COMEDY = re.compile(r"(?i)\b(open\s*mic|mic\b|improv\w*|showcase|roast|battle|competition|class|workshop|"
                           r"all[\s-]?stars|showdown|hosted\s+by|night|comedy\s+show|clue|dungeon|chorale|annex|red\s+room|"
                           r"feud|live\b|presents?\b|bubble|magic|trivia|hypno\w*|kids?|family)")
-COMEDY_ROOMS = re.compile(r"(?i)helium|emerald\s+city|cap\s+city|creek\s+and\s+the\s+cave|laughs\s+comedy")
+COMEDY_ROOMS = re.compile(r"(?i)helium|emerald\s+city|cap\s+city|creek\s+and\s+the\s+cave|laughs\s+comedy|cobb\W?s|punch\s*line|"
+                          r"tommy\s+t\W?s|alameda\s+comedy")
+SWEARS = re.compile(r"(?i)fuck|shit\b|cunt")
 
 
 def _is_history(title):   # same rule as build_shows.is_history_story and srIsHist in index.html
@@ -112,7 +114,7 @@ def _night_picks(shows, day, rooms, fans, n=3, seen=None):
     for s in shows:
         if s.get("date") != day or s.get("outOfTown") or s.get("contentType") in ("comedy", "other"):
             continue
-        if _act(s).lower() in comedy_acts or tonight_post.SKIP.search(tonight_post.skip_text(s)):
+        if _act(s).lower() in comedy_acts or tonight_post.SKIP.search(tonight_post.skip_text(s)) or SWEARS.search(s.get("title") or ""):
             continue
         cands.append((-_score(s, rooms, fans), not s.get("imageUrl"), s.get("title", ""), s))
     cands.sort(key=lambda c: c[:3])
@@ -137,7 +139,8 @@ def _comedy_picks(shows, days, rooms, n=4):
     for s in shows:
         if s.get("contentType") != "comedy" or s.get("outOfTown") or not lo <= (s.get("date") or "") <= hi:
             continue
-        if SMALL_COMEDY.search(s.get("title") or ""):
+        if (SMALL_COMEDY.search(s.get("title") or "") or SWEARS.search(s.get("title") or "")
+                or _act(s).lower() == (s.get("venue") or "").lower()):   # a club's own nightly show
             continue
         acts.setdefault(_act(s).lower(), []).append(s)
     ranked = []

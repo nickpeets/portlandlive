@@ -315,7 +315,7 @@ class Pages:
                 "<a href=\"/show/tonight/\">Tonight</a> &middot; <a href=\"/show/this-week/\">This week</a> &middot; "
                 "<a href=\"/show/this-weekend/\">This weekend</a> &middot; <a href=\"/venue/\">Venues</a> &middot; "
                 "<a href=\"/#/submit\">Submit a show</a> &middot; " + APP_LINKS + "</p>"
-                "<p style=\"margin-top:8px\">&copy; 2026 Scholls Development LLC</p></footer>"
+                "<p style=\"margin-top:8px\">&copy; " + str(datetime.date.today().year) + " Scholls Development LLC</p></footer>"
                 # Keep ?ref=... on app links so sign-up tracking still works.
                 "<script>(function(){var q=location.search;if(!q)return;document.querySelectorAll('a[data-app]')"
                 ".forEach(function(a){var h=a.getAttribute('href'),i=h.indexOf('#');a.setAttribute('href',h.slice(0,i<0?h.length:i)+q+(i<0?'':h.slice(i)));});})();</script>"

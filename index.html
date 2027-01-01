@@ -462,13 +462,14 @@ html.ros-app .bph-ask{color:#3a2a1e;font-size:15px}
 .bp-claim:hover{background:#fff}
 button.bp-claim{border:0;cursor:pointer}button.bp-claim:disabled{opacity:.6}
 .cl-form{max-width:460px;margin:0 auto;display:grid;gap:12px}
-.cl-form input{width:100%;box-sizing:border-box;padding:14px 16px;border:2px solid transparent;border-radius:12px;background:#fff;color:var(--ink);font:400 17px 'Bitter',Georgia,serif}
-.cl-form input::placeholder{color:#6d5b4b}.cl-form input:focus-visible{outline:3px solid #ffff00;outline-offset:1px}
-.cl-h{font-family:'Alfa Slab One',serif;font-size:20px;margin-top:10px}
+.cl-form input{width:100%;box-sizing:border-box;padding:13px 16px;border:2px solid #cbbb9c;border-radius:12px;background:#fff;color:#3a2a1e;font:400 17px 'Bitter',Georgia,serif}
+.cl-form input::placeholder{color:#6d5b4b}.cl-form input:focus-visible{outline:3px solid #1a5fb4;outline-offset:1px}
+.cl-h{font-family:'Alfa Slab One',serif;font-size:20px;margin-top:8px}
 .cl-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cl-pick{min-height:52px;border:2px solid currentColor;border-radius:12px;background:none;color:inherit;font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;cursor:pointer}
-.cl-pick[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--forest)}
-.cl-form .bp-claim{justify-content:center;margin-top:8px;padding:15px 24px;font-size:18px}
+.mi-card .cl-pick{height:52px;border-radius:12px;font-size:18px;text-transform:none;letter-spacing:0;color:#4a3526}
+.mi-card .cl-pick[aria-pressed=true]{background:#2f453a;border-color:#2f453a;color:#f3ead7}
+.sub-page .cl-form .bp-claim{justify-content:center;margin-top:8px;padding:15px 24px;font-size:18px}
 .cl-msg{font-size:16px;min-height:1.3em}
 .mw-card .mw-sizes{display:flex;gap:8px;margin:18px 0}
 .mi-card.mw-card .mw-sizes button{flex:1;height:56px;border:2px solid #4a3526;border-radius:12px;background:none;color:#4a3526;font-size:20px;padding:0}
@@ -1147,6 +1148,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .nlb{--nl-bg:#2f4539;--nl-soft:#dfe5d3;--nl-dim:#b9c8b6;display:flex;background:var(--nl-bg);border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25);margin:14px 0;grid-column:1/-1}
   .nlb[data-city="sea"]{--nl-bg:#33206b;--nl-soft:#e4dcf3;--nl-dim:#c3b3e2}
   .nlb[data-city="bay"]{--nl-bg:#003262;--nl-soft:#dfeaf3;--nl-dim:#a9c6de}
+  .nlb[data-city="den"]{--nl-bg:#8b1f33;--nl-soft:#f6e3da;--nl-dim:#e9b9b4}
   .nlb[data-city="aus"]{--nl-bg:#8f3f05;--nl-soft:#fbe6d0;--nl-dim:#f0c79c}
   .nlb-pic{flex:0 0 168px;position:relative}
   .nlb-pic i{position:absolute;left:50%;top:50%;width:1200px;height:420px;margin:-202px 0 0 -236px;clip-path:path('M236 18C236 18 99 160 99 250A137.5 137 0 0 0 374 250C374 160 236 18 236 18Z');transform-origin:236px 202px;transform:scale(.38)}
@@ -2140,7 +2142,7 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
   <div class="foot-links foot-when"><a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">Venues</a></div>
   <div class="foot-links foot-cities"><a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a> &middot; <a href="/bayarea/">Bay Area</a></div>
   <div class="foot-links foot-small"><a href="#/about">About &amp; FAQ</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
-  <div class="foot-small">&copy; 2026 Scholls Development LLC</div>
+  <div class="foot-small">&copy; <span id="footYear">2027</span> Scholls Development LLC<script>document.getElementById("footYear").textContent = Math.max(2027, new Date().getFullYear());</script></div>
 </footer>
 <!-- GoatCounter: visit counts, no cookies, no identification. The code is
      Nick's site code from goatcounter.com. -->
@@ -4819,11 +4821,15 @@ async function renderBandRoute(slug){
   const mail = function(subj, body){ return 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] ' + subj + ': ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n'); };
   const fx = document.createElement('div'); fx.className = 'bp-fix';
   // Claim is the big one (Nick: "make the claim this page stand out more").
-  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : claimFormHtml()
+  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : '<button type="button" class="bp-claim" data-claim>' + verDrop(18) + ' Claim this page</button>'
     + '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>';
   if(!ver && CLAIM_FOR === 'band:' + slug){ fx.classList.add('bp-fix-top'); wrap.prepend(fx); }
   else wrap.appendChild(fx);
-  bindClaimForm(fx, name, slug);
+  { const cb = fx.querySelector('[data-claim]');
+    if(cb){
+      cb.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); claimPop(name, slug); });
+      if(CLAIM_FOR === 'band:' + slug && !CLAIM_OPENED){ CLAIM_OPENED = true; claimPop(name, slug); }   // the app's "Claim it on our website" link
+    } }
   bandAdminPanel(wrap, slug, name, all);
 }
 // Fan photos on a band page (Dec 30 2026, Nick: "not a stockpile, but maybe a mention"): the newest few photos and
@@ -4892,14 +4898,28 @@ function claimBoxHtml(type, name, url){
 // right after I'm going. Fans pay at the merch table; nothing is sold here. supabase/schema-band-claims.sql.
 const MERCH_KINDS = [['shirts', 'Shirts'], ['records', 'Vinyl, CDs'], ['posters', 'Posters'], ['', 'Not yet']];
 const MERCH_SIZES = ['S', 'M', 'L', 'XL', '2X'];
-let CLAIM_DRAFT = null;   // {slug, v: [name, email, proof], merch: null | []}: the page can redraw while someone types
+let CLAIM_OPENED = false;
+let CLAIM_DRAFT = null;   // {slug, v: [name, email, proof], merch: null | []}: kept if the popup is closed half filled in
 function claimFormHtml(){
   const inp = (n, type, label, max, ac) => '<input name="' + n + '" type="' + type + '" maxlength="' + max + '" autocomplete="' + ac + '" placeholder="' + label + '" aria-label="' + label + '" required>';
-  return '<form class="cl-form" novalidate><div class="bp-claim-q">Is this your band?</div>'
+  return '<form class="cl-form" novalidate><h3 id="clT">Is this your band?</h3>'
     + inp('who', 'text', 'Your name', 80, 'name') + inp('email', 'email', 'Your email', 254, 'email') + inp('proof', 'text', 'Your band\u2019s Facebook or website', 300, 'off')
     + '<div class="cl-h" id="clMerch">Got merch?</div><div class="cl-items" role="group" aria-labelledby="clMerch">'
     + MERCH_KINDS.map(k => '<button type="button" class="cl-pick" data-cl="' + k[0] + '" aria-pressed="false">' + k[1] + '</button>').join('') + '</div>'
-    + '<button type="submit" class="bp-claim">' + verDrop(18) + ' Claim this page</button><div class="cl-msg" role="status"></div></form>';
+    + '<div class="cl-msg" role="status"></div><button type="submit" class="mi-yes">Claim this page</button></form><button type="button" class="mi-later" data-x>Not now</button>';
+}
+// The page shows only the Claim button; the form opens over it (Jan 1 2027, Nick).
+function claimPop(name, slug){
+  if(document.querySelector('.mi-ov')) return;
+  const back = document.activeElement, ov = document.createElement('div'); ov.className = 'mi-ov';
+  ov.innerHTML = '<div class="mi-card" role="dialog" aria-modal="true" aria-labelledby="clT" tabindex="-1">' + claimFormHtml() + '</div>';
+  document.body.appendChild(ov);
+  const key = function(e){ if(e.key === 'Escape') close(); };
+  const close = function(){ document.removeEventListener('keydown', key); window.removeEventListener('popstate', close); ov.remove(); try{ if(back && back.isConnected) back.focus({preventScroll: true}); }catch(_){} };
+  document.addEventListener('keydown', key); window.addEventListener('popstate', close);
+  ov.addEventListener('click', function(e){ e.stopPropagation(); if(e.target === ov || e.target.closest('[data-x]')) close(); });
+  bindClaimForm(ov, name, slug);
+  ov.querySelector('.mi-card').focus({preventScroll: true});
 }
 function bindClaimForm(host, name, slug){
   const f = host.querySelector('.cl-form'); if(!f) return;
@@ -4930,7 +4950,8 @@ function bindClaimForm(host, name, slug){
       return;
     }
     CLAIM_DRAFT = null;
-    f.outerHTML = '<div role="status"><div class="bp-claim-q">Got it, thanks!</div><div class="bp-claim-sub" style="font-size:17px">We check each one by hand, then email you at ' + esc(v[1]) + '.</div></div>';
+    f.outerHTML = '<div role="status"><h3 id="clT">Got it, thanks!</h3><div class="mi-w" style="font-size:18px;margin-bottom:14px;overflow-wrap:anywhere">We check each one by hand, then email you at ' + esc(v[1]) + '.</div></div>';
+    host.querySelector('[data-x]').textContent = 'Close';
   });
 }
 // Waits for the database client, which loads after this script; null if it never comes.
@@ -6458,8 +6479,7 @@ async function renderUnsubscribeRoute(route){
 // The email box in the show list (Dec 31 2026, Nick picked it over a popup): the Thursday letter without an account.
 // After the third show, on the website only, for people not signed in. The address does nothing until its owner taps
 // the link we mail (supabase/schema-newsletter-signup.sql). A new city needs a line here and its header picture.
-// The Bay Area (bay: 'bayarea') joins once it has its own mailing list (Jan 1 2027).
-const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin' };
+const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin', bay: 'bayarea', den: 'denver' };
 const NLB = { draft: '', sent: false };
 function nlBoxWanted(){
   try{
@@ -15572,14 +15592,10 @@ html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
     // Delegate in capture phase: cards render dynamically, and stopPropagation keeps
     // the click from reaching card handlers (heart / ticket / navigation).
     document.addEventListener("click", function(e){
-      // The gradient .s-scrim sits above the img, so clicks land on it, not the img.
-      // Resolve to the enclosing .s-media and use its artwork img (if any).
-      var media = e.target && e.target.closest ? e.target.closest(".s-media") : null;
-      // In the photo listings the photo is most of the listing, so it opens the show like the rest of it (Nick,
-      // Dec 31 2026). The show page has the whole picture.
-      if(media && media.closest(".px .list:not(.plain)")) return;
-      // The short list on a phone too: a tap anywhere in a listing opens the show.
-      if(media && !media.closest(".show-detail-card") && media.closest("html:not(.ros-app) .scard") && matchMedia("(max-width:600px)").matches) return;
+      // One rule everywhere (Nick, Dec 31 2026 and Jan 1 2027): a picture in any list opens the show, like the rest of the
+      // listing. The whole picture opens only from the show's own page: .sp-poster on the website, .s-media in the apps.
+      // The gradient .s-scrim sits above the img, so resolve to the box around both.
+      var media = e.target && e.target.closest ? e.target.closest(".sp-poster, .show-detail-card .s-media") : null;
       var zi = media ? media.querySelector('img.s-img--zoom[data-lb="1"]') : null;
       if(zi){
         var src = zi.getAttribute("src");
