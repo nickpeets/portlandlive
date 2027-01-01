@@ -4,6 +4,13 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- The flick, working in Safari; the name on two lines
+Nick: "Swipe isn't working on Safari." assets/flick.js moved the page itself, and Safari cancelled the first quick flicks. It's gone;
+the phone's own snapping does it again, without the two things that spoiled it before (the search row that grew the header mid-flick,
+and the day headings). Tried in real Safari 26 on an iPhone simulator: a GitHub macOS job serves the repo, and a small XCUITest flicks
+Safari and logs where the page rests. Use that for any change to scrolling; Chrome's phone mode hid this. On phones the name is always
+Rain Or over Shows (Nick: "almost better than the one line").
+
 ### 2027-01-01 -- A show with a poster never shows the no-poster card first
 Nick, swiping in the app: "sometimes you'll see the blank show poster card before the other one lands", in every city. The no-poster
 picture sat under every poster, and each swipe made the card's <img> again, so the raindrop showed until the poster arrived. Now the
@@ -11,6 +18,7 @@ raindrop goes on a card only when the show has no poster or its poster fails. Ea
 already decoded, and the next seven are fetched ahead (`picImg`, `fillPics`, `warmPics`). Until a slow poster lands the card is plain
 dark with the show's name, and the poster fades in. Same rule on the app's show page and the website's phone listings. Checked in
 WebKit (Safari's engine, WebKitGTK) with posters slowed to 2.5 seconds, old against new.
+
 ### 2026-12-31 -- Portland's TONIGHT picture in the new look; posters never trimmed
 Nick, about Portland's Instagram post: "This is the old format". The day's redraw covered only Seattle and Austin. Portland now uses the
 same picture (`city_card`) in its own green, with og/portland/drop.png and tonight-bg.jpg (drawn by og/portland/raindrop_scene.js from the

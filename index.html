@@ -1562,8 +1562,17 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
    both). The poster fills the screen like the app's Swipe card, the name sits on it, and a tap anywhere but the heart opens the show.
    A gold (paid) spot stays a card. A sideways poster is shown whole over a blurred copy of itself (.s-wide, set as it loads). */
 @media(max-width:600px){
-  /* One flick up = one show: assets/flick.js moves the page. No day heading, every show says its own date (Nick, Jan 1 2027: "hung up
-     on the date display"); Browse jumps to another day. */
+  /* One flick up = one show, with the phone's own snapping: a script that moved the page missed quick flicks in Safari (Nick, Dec 31
+     2026). Nothing may change the page's height mid-flick. Pages with more on them (a venue, a member) get the gentler pull.
+     Check it in real Safari, never only in Chrome: see BUILDLOG. No day heading, every show says its own date (Nick: "hung up on the
+     date display"); Browse jumps to another day. */
+  html.px{scroll-snap-type:y proximity;scroll-padding-top:116px}   /* 116: the header and its search row */
+  html.px:has(#results>:is(.daygroup,.list)){scroll-snap-type:y mandatory}
+  .px .list:not(.plain)>.scard,.px .nlb,.px .feed-extra{scroll-snap-align:start;scroll-snap-stop:always}
+  .px .list:not(.plain)>.scard.promo{scroll-margin-top:30px}   /* its golden ticket sticks out above it */
+  html.px:has(#results>:is(.daygroup,.list)) .controls{scroll-snap-align:start}
+  html.px:has(#results>:is(.daygroup,.list)) .foot-bar{scroll-snap-align:end}
+  .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:first-child{scroll-snap-align:none}   /* already whole at the top */
   .px #results>.daygroup>.dayhead{display:none}
   /* The search row hangs under the header instead of making it taller: that used to shove the page 56px in the middle of a flick. */
   html:not(.ros-app) #siteHeader .mast-search:not([hidden]){position:absolute;left:0;right:0;top:100%;margin:0;padding:0 16px 10px;box-sizing:border-box;background:var(--px-deep)}
@@ -2103,8 +2112,7 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 // no-poster pictures keep their birds and boats but not their own rain.
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
   (function(s){ s.src = '/assets/page-rain.js?v=20261231a'; s.setAttribute('data-on', '.scard'); document.head.appendChild(s); })(document.createElement('script'));
-  // Off on iPhones until it works in Safari (Nick, Dec 31 2026: "Swipe isn't working on Safari"); ?flick=1 turns it on to test.
-  if(!/iP(hone|ad|od)/.test(navigator.userAgent) || /[?&]flick=1/.test(location.search)) (function(s){ s.src = '/assets/flick.js?v=20270101b'; document.head.appendChild(s); })(document.createElement('script')); }   // one flick, one show
+}
 </script>
 <script src="/assets/live-drop.js?v=20270101a" defer></script>
 <script>
@@ -15132,11 +15140,10 @@ html.ros-app .fest-set{background:#fffaf0}
    and the menu, which only leads to signing in, stays away; signed in the menu comes back and Sign in goes. */
 html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
 /* One line on every phone (same day, Nick's iPhone wrapped it): the name is always the same size (Nick: "I don't like the way it
-   looks when it squeezes") and stacks as Rain Or / Shows when the line is tight. Only the search box may drop to a second line. */
+   looks when it squeezes") and always stacks as Rain Or / Shows (Nick: "almost better than the one line"). Only the search box may drop to a second line. */
 @media(max-width:600px){
-  html:not(.ros-app) .masthead-brand{flex:1 1 0;max-width:204px;container-type:inline-size}
-  html:not(.ros-app) .masthead-word{font-size:14.5px}
-  @container (max-width:200px){html:not(.ros-app) .masthead-word{white-space:normal;width:86px;line-height:1.08}}
+  html:not(.ros-app) .masthead-brand{flex:1 1 0;max-width:none;container-type:inline-size}
+  html:not(.ros-app) .masthead-word{font-size:14.5px;white-space:normal;width:86px;line-height:1.08}
   @container (max-width:120px){html:not(.ros-app) .masthead-word{display:none}}
 }
 
