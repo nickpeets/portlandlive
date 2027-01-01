@@ -124,7 +124,7 @@ Set all of this up as part of opening. Don't ask Nick city by city whether to ha
 | Board, ticker news, resale links | always | by itself |
 | Tonight map (app, Swipe) | nightly | by itself: the build writes `<key>/venue_geo.json`. The log's "Map:" line names rooms with no spot: give them an address in VENUES, or a spot in VENUE_SPOTS |
 | Festival pages | when one is announced | `<key>/festivals.json`, same fields as Portland's. Dates and names from the festival's own site only |
-| Further Out | nightly | `FAR_AREAS` (towns about an hour away) and `FAR_ROOMS` in city_<key>.py; `FAR_NEAR` for small rooms 20 miles or more out that are already read; `FAR_MAIN` for big stages that stay on the main page. The log's "rooms we don't carry" is the list to pick from |
+| Further Out | nightly | the city's own suburbs and nearby spots, never another big city (Nick, Dec 31 2026: San Antonio and Houston are "major metropolises", "Tacoma and Everett are suburbs"); none needed if nothing fits, as in Austin. `FAR_AREAS` (those towns) and `FAR_ROOMS` in city_<key>.py; `FAR_NEAR` for small rooms 20 miles or more out that are already read; `FAR_MAIN` for big stages that stay on the main page. The log's "rooms we don't carry" is the list to pick from |
 | Launch campaign | once | section 5b |
 
 Portland only for now: Liner Notes (they're Tim's). A ticket giveaway runs in one city at a
