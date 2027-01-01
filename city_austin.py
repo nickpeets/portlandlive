@@ -17,7 +17,7 @@ TZ = "America/Chicago"
 BASE = "/austin"
 REGION = "TX"
 LISTED = True           # open to search engines
-VIVID_ZIPS = ("786", "787", "780", "781", "782")   # 78x: San Antonio and New Braunfels, for Further Out
+VIVID_ZIPS = ("786", "787")
 VIVID_ALIASES = {           # the catalog's spellings, from the build log's "Vivid venues we don't carry" (Dec 31 2026)
     "Austin City Limits Live at The Moody Theater": "ACL Live at the Moody Theater",
     "3TEN Austin City Limits Live": "3TEN ACL Live",
@@ -179,20 +179,15 @@ ZIP_HOODS = {
     "78756": "North Austin", "78757": "North Austin", "78758": "North Austin", "78759": "North Austin",
     "78735": "Southwest Austin", "78736": "Oak Hill", "78746": "West Lake Hills", "78617": "Del Valle",
 }
-EXCLUDE_VENUE = None
-
-# Further Out (Dec 31 2026, Portland's rule): towns an hour or so away read from Ticketmaster, only at the rooms named
-# here; their shows stay off the everyday feed. FAR_NEAR: smaller rooms past the suburbs that are already in the feed.
-FAR_AREAS = [
-    ("San Antonio", "29.4241,-98.4936", 15),
-    ("New Braunfels", "29.7030,-98.1245", 10),
-    ("San Marcos", "29.8833,-97.9414", 6),
-]
-FAR_ROOMS = {"Majestic Theatre", "Charline McCombs Empire Theatre", "Aztec Theatre", "Tobin Center for the Performing Arts", "Paper Tiger",
-             "Frost Bank Center", "Alamodome", "Vibes Underground", "Vibes Event Center", "Gruene Hall", "Whitewater Amphitheater", "The Marc",
-             "Sam's Burger Joint", "Boeing Center at Tech Port", "Stable Hall", "Little Carver Theatre", "Jo Long Theatre", "H-E-B Performance Hall",
-             "Freeman Coliseum", "Thirsty Horse Saloon", "The Rock Box", "The Espee", "Brauntex Performing Arts Theatre", "UFCU Stadium"}
-FAR_NEAR = {"Copper Shot Distillery", "Hudson's on Mercer"}   # Bastrop, Dripping Springs
+# No San Antonio here (Nick, Dec 31 2026: "eliminate those kind of outer skirts venues around Austin"; San Antonio and
+# Houston are their own big cities). Austin has no Further Out: these rooms in San Antonio, New Braunfels (San Antonio's
+# side) and San Marcos stay out whatever a feed brings. Austin's own towns (Round Rock, Cedar Park, Buda, Bastrop,
+# Dripping Springs) are on the main page. Don't add these back.
+TOO_FAR = {"Majestic Theatre", "Charline McCombs Empire Theatre", "Aztec Theatre", "Tobin Center for the Performing Arts", "Paper Tiger",
+           "Frost Bank Center", "Alamodome", "Vibes Underground", "Vibes Event Center", "Gruene Hall", "Whitewater Amphitheater", "The Marc",
+           "Sam's Burger Joint", "Boeing Center at Tech Port", "Stable Hall", "Little Carver Theatre", "Jo Long Theatre", "H-E-B Performance Hall",
+           "Freeman Coliseum", "Thirsty Horse Saloon", "The Rock Box", "The Espee", "Brauntex Performing Arts Theatre", "UFCU Stadium"}
+EXCLUDE_VENUE = _re.compile("^(?:" + "|".join(_re.escape(v) for v in sorted(TOO_FAR)) + ")$")
 
 
 def clean_tm_venue(name):
