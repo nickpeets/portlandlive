@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T22:08:05+00:00",
+  "at": "2027-01-01T22:28:50+00:00",
   "center": "39.7392,-104.9903",
   "radius": {
     "15": {
@@ -169,92 +169,5 @@
     }
   },
   "aeg_ids": [],
-  "captures": {
-    "grizzly-one": {
-      "url": "https://grizzlyrose.com/event/14356294/josh-weathers-band",
-      "bytes": 99330,
-      "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "swallow-one": {
-      "url": "https://swallowhillmusic.org/events/taylorsimsbandsomethingtosay/",
-      "bytes": 149171,
-      "via": "plain",
-      "hints": [
-        "tribe-events"
-      ],
-      "aeg_ids": []
-    },
-    "swallow-two": {
-      "url": "https://swallowhillmusic.org/concerts/?_paged=2",
-      "bytes": 183745,
-      "via": "plain",
-      "hints": [
-        "tribe-events"
-      ],
-      "aeg_ids": []
-    },
-    "velvetelk-one": {
-      "url": "https://www.velvetelklounge.com/event/january-2-the-good-kind/",
-      "bytes": 41829,
-      "via": "plain",
-      "hints": [
-        "etix.com"
-      ],
-      "aeg_ids": []
-    },
-    "dcl-shows": {
-      "url": "https://www.denvercomedylounge.com/shows",
-      "bytes": 496945,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "chaos-cal": {
-      "url": "https://www.chaosbloomtheater.com/shows-calendar?format=json",
-      "bytes": 6456656,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "comedyworks-feb": {
-      "url": "https://www.comedyworks.com/shows/calendar?month=2&year=2027",
-      "bytes": 79307,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "clocktower": {
-      "url": "https://www.clocktowercabaret.com/calendar",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.h"
-    },
-    "dickens": {
-      "url": "https://www.dickensoperahouse.com/",
-      "error": "ChallengeError: challenge status 403 from https://www.dickensoperahouse.com/"
-    },
-    "violets": {
-      "url": "https://www.violetsvenue.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.violetsvenue.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for m"
-    },
-    "appaloosa": {
-      "url": "https://www.appaloosagrill.com/",
-      "bytes": 57492,
-      "via": "plain",
-      "hints": [
-        "tockify"
-      ],
-      "aeg_ids": []
-    },
-    "lincolns": {
-      "url": "https://www.lincolnsroadhouse.com/",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.lincolnsroadhouse.com'. See https://curl.se/libcurl/c/li"
-    }
-  }
+  "captures": {}
 }

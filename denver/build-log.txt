@@ -5,7 +5,7 @@ Denver: build for 2027-01-01
   Lost Lake (RHP): 48 shows
   Globe Hall (RHP): 46 shows
   Denver Comedy Underground (SeatEngine): 70 shows
-  Comedy Works (calendar): 257 shows
+  Comedy Works (calendar): 243 shows
   Oriental Theater (calendar): 40 shows
   HQ (Hold My Ticket): 35 shows
   Boulder Theater and Fox Theatre (calendar): 191 shows
@@ -21,6 +21,7 @@ Denver: build for 2027-01-01
   Lion's Lair (calendar): 61 shows
   Skylark Lounge (calendar): 0 shows
   The Caribou Room (calendar): 2 shows
+  Chaos Bloom Theater (calendar): 170 shows
   note: next-month button failed (TimeoutError); kept 1 month(s)
   The Black Box (browser): 20 shows
   Seventh Circle (calendar): 6 shows
@@ -32,15 +33,15 @@ Denver: build for 2027-01-01
   WARN: Swallow Hill Music (calendar): ChallengeError: challenge status 429 from https://swallowhillmusic.org/concerts/?_paged=8 (https://swallowhillmusic.org/concerts/?_paged=8)
   Swallow Hill Music (calendar): 42 shows
   Further Out: 0 Ticketmaster events; rooms we don't carry: 
-  Ticketmaster: 0 skipped as rescheduled (venue date kept), 5 skipped as cancelled/offsale
-  Ticketmaster: 1000 events -> 90 matched to venue rows, 884 added
-  Tidied titles: 2396 rows -> 2197
+  Ticketmaster: 0 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
+  Ticketmaster: 984 events -> 83 matched to venue rows, 876 added
+  Tidied titles: 2544 rows -> 2342
   Not shows: 2 row(s) dropped
       - HQ: 4130 Management Holiday Party (w/ Free Entry! Open To The Public! Potluck Style!)
       - RISE Comedy: Potluck! & The Storytelling Crew
-  Show kinds: {'other': 20, 'comedy': 10}
+  Show kinds: {'other': 20, 'comedy': 9}
   Ticketmaster: 308 resale-only links replaced with the venue's own page
-  Multi-show nights: 132 row(s) carry more than one show time (early + late)
+  Multi-show nights: 131 row(s) carry more than one show time (early + late)
   Left out: 160 show(s) at excluded rooms
   Further Out: 2 show(s) at 1 rooms
   Address kept: 2027-01-01-mission-ballroom-pretty-lights -> 2027-01-01-mission-ballroom-pretty-lights-16-and-over
@@ -190,6 +191,7 @@ Denver: build for 2027-01-01
   Address kept: 2027-03-04-marquis-theater-youth-fountain -> 2027-03-04-marquis-youth-fountain
   Address kept: 2027-03-04-paramount-theatre-denver-flans40-sin-control-tour -> 2027-03-04-paramount-theatre-flans40-sin-control-tour
   Address kept: 2027-03-04-summit-pradabagshawty-x-diamond-degenerates-b-rn-t-shine-t-ur -> 2027-03-04-summit-music-hall-pradabagshawty-x-diamond-degenerates-b-rn-t-shine-t-ur
+  Address kept: 2027-03-05-boulder-theater-jessica-kirson-a-different-show-every-time -> 2027-03-05-boulder-theater-jessica-kirson
   Address kept: 2027-03-05-gothic-theatre-the-brothers-comatose -> 2027-03-05-gothic-theatre-the-brothers-comatose-ages-16
   Address kept: 2027-03-05-mission-ballroom-zack-fox -> 2027-03-05-mission-ballroom-zack-fox-ages-16
   Address kept: 2027-03-05-newman-center-wynton-marsalis -> 2027-03-05-gates-concert-hall-wynton-marsalis
@@ -207,7 +209,7 @@ Denver: build for 2027-01-01
   Address kept: 2027-03-10-gothic-theatre-caroline-rose-uncle-carols-world-of-fun-tour -> 2027-03-10-gothic-theatre-caroline-rose-uncle-carols-world-of-fun-tour-16
   Address kept: 2027-03-10-summit-vacations-pursuit-of-anything-tour -> 2027-03-10-summit-music-hall-vacations-pursuit-of-anything-tour
   Address kept: 2027-03-11-bluebird-theater-bo-staloch -> 2027-03-11-bluebird-theatre-bo-staloch
-  Address kept: 2027-03-11-boulder-theater-joey-diaz -> 2027-03-11-boulder-theater-joey-diaz-21-and-over
+  Address kept: 2027-03-11-boulder-theater-joey-diaz-i-didn-t-get-the-memo-tour -> 2027-03-11-boulder-theater-joey-diaz-21-and-over
   Address kept: 2027-03-12-boettcher-concert-hall-colorado-symphony-orchestra-presents-beethoven-s-fifth-and-emperor-concerto-with-kahane-and-oundjian -> 2027-03-12-boettcher-hall-colorado-symphony-orchestra-presents-beethoven-s-fifth-and-emperor-concerto-with-kahane-and-oundjian
   Address kept: 2027-03-12-club-vinyl-twofaced -> 2027-03-12-the-basement-at-club-vinyl-twofaced
   Address kept: 2027-03-12-mission-ballroom-hamdi-fc-vs-denver -> 2027-03-12-mission-ballroom-hamdi-fc-vs-denver-ages-16
@@ -254,6 +256,7 @@ Denver: build for 2027-01-01
   Address kept: 2027-03-27-ogden-theatre-winyah -> 2027-03-27-ogden-theatre-winyah-16-and-over
   Address kept: 2027-03-28-boulder-theater-julian-lage-quartet-feat-john-medeski-jorge-roeder-kenny-wollesen -> 2027-03-28-boulder-theater-julian-lage-w-john-medeski
   Address kept: 2027-03-28-ogden-theatre-david-kushner -> 2027-03-28-ogden-theatre-david-kushner-16-event
+  Address kept: 2027-03-29-ball-arena-def-leppard-and-goo-goo-dolls -> 2027-03-29-ball-arena-club-level-seating-def-leppard-and-goo-goo-dolls
   Address kept: 2027-03-29-marquis-theater-midrift -> 2027-03-29-marquis-midrift
   Address kept: 2027-03-29-mission-ballroom-dashboard-confessional -> 2027-03-29-mission-ballroom-dashboard-confessional-ages-16
   Address kept: 2027-03-29-summit-just-b-kpop-rave-2027 -> 2027-03-29-summit-music-hall-just-b-kpop-rave-2027
@@ -348,6 +351,7 @@ Denver: build for 2027-01-01
   Address kept: 2027-05-21-chautauqua-auditorium-rising-appalachia-with-lone-pi-on-trade-my-troubles-tour -> 2027-05-21-chautauqua-auditorium-rising-appalachia
   Address kept: 2027-05-22-boettcher-concert-hall-colorado-symphony-orchestra-presents-star-wars-a-new-hope-in-concert -> 2027-05-22-boettcher-hall-colorado-symphony-orchestra-presents-star-wars-a-new-hope-in-concert
   Address kept: 2027-05-22-chautauqua-auditorium-rising-appalachia-with-the-little-mercies-trade-my-troubles-tour -> 2027-05-22-chautauqua-auditorium-rising-appalachia
+  Address kept: 2027-05-23-bellco-theatre-the-basement-yard-live -> 2027-05-23-comedy-works-downtown-the-basement-yard-live
   Address kept: 2027-05-23-boettcher-concert-hall-colorado-symphony-orchestra-presents-star-wars-a-new-hope-in-concert -> 2027-05-23-boettcher-hall-colorado-symphony-orchestra-presents-star-wars-a-new-hope-in-concert
   Address kept: 2027-05-28-boettcher-concert-hall-colorado-symphony-orchestra-presents-strauss-also-sprach-zarathustra-with-peter-oundjian -> 2027-05-28-boettcher-hall-colorado-symphony-orchestra-presents-strauss-also-sprach-zarathustra-with-peter-oundjian
   Address kept: 2027-05-28-mission-ballroom-ravenscoon-mission-paulroom-ii-sanctuary -> 2027-05-28-mission-ballroom-ravenscoon-mission-paulroom-ii-sanctuary-ages-16
@@ -373,26 +377,36 @@ Denver: build for 2027-01-01
   Address kept: 2027-09-19-buell-theatre-roger-waters-presents-legacy-a-pink-floyd-tribute-show -> 2027-09-19-the-buell-theatre-roger-waters-presents-legacy-a-pink-floyd-tribute-show
   Address kept: 2027-10-16-mission-ballroom-medeski-martin-and-wood -> 2027-10-16-mission-ballroom-medeski-martin-and-wood-16-and-over
   Address kept: 2027-10-17-mission-ballroom-medeski-martin-and-wood -> 2027-10-17-mission-ballroom-medeski-martin-and-wood-16-and-over
-  Addresses kept: 330 show(s) whose title changed since the last feed
-  Vivid: 953 catalog nights at our rooms -> 572 resale links
-  Vivid venues we don't carry (top): Boettcher Hall 60; Garner Galleria Theatre at Denver Center for the Performing Arts 51; Summit Music Hall 44; Lakewood Cultural Center 41; Kilstrom Theatre at Denver Center for the Performing Arts 40; Denver Coliseum 37; Trinity United Methodist Church 31; Parsons Theatre 27; The Marvin and Judi Wolf Theatre at Denver Center for the Performing Arts 26; Cervantes Masterpiece and The Other Side 18; Magness Arena 17; CU Events Center 17; Hamilton Gym - Denver 16; Singleton Theatre at Denver Center for the Performing Arts 15; NW Events Center/Cinch Arena 14; Strings Music Pavilion 12; Arvada Center - Main Stage Theatre 12; National Western Complex 8; Asterisk 6; Kirk of Highland 6; Ritz Carlton - Denver 5; 10 Mile Music Hall 5; Casey Jones Park 4; Stampede Aurora 3; Dillon Amphitheater 3; The Perplexiplex At Meow Wolf Convergence Station 3; Gates Concert Hall 2; St. John's Episcopal Church of Boulder 2; Parker Arts Culture and Events Center 2; Parfet Park 1
-  Affiliate links: 220 Ticketmaster, 572 Vivid resale, of 1895 shows
-  Affiliate audit: 220 tracked link(s); 0 need a look
+  Address kept: 2027-01-01-dazzle-keith-oxman-quartet-w-dave-hanson-piano-patrick-mcdevitt-bass-harold-summey-drums -> 2027-01-01-dazzle-keith-oxman-quartet-w-with-dave-hanson-piano-patrick-mcdevitt-bass-harold-summey-drums
+  Address kept: 2027-01-08-dazzle-an-evening-with-the-steve-turre-quintet-w-teodross-avery-sax-xavier-davis-piano-corcoran-holt-bass-orion-turre-drums -> 2027-01-08-dazzle-an-evening-with-the-steve-turre-quintet-w-ft-teodross-avery-sax-xavier-davis-piano-corcoran-holt-bass-orion-turre-drums
+  Address kept: 2027-01-11-dazzle-daniel-glass-trio-w-daniel-glass-drums-sean-harkness-guitar-michael-o-brien-bass -> 2027-01-11-dazzle-daniel-glass-trio-w-with-daniel-glass-drums-sean-harkness-guitar-michael-o-brien-bass
+  Address kept: 2027-01-13-dazzle-the-jazz-singers-myra-warren-marylynn-gillaspie-tina-phillips-w-stu-macaskie-p-andrew-hudson-b-and-harold-summey-d -> 2027-01-13-dazzle-the-jazz-singers-myra-warren-marylynn-gillaspie-tina-phillips-w-with-stu-macaskie-p-andrew-hudson-b-and-harold-summey-d
+  Address kept: 2027-02-11-dazzle-the-peter-erskine-quartet-w-alan-pasqua-bob-mintzer-darek-oles -> 2027-02-11-dazzle-the-peter-erskine-quartet-w-feat-alan-pasqua-bob-mintzer-darek-oles
+  Address kept: 2027-02-24-dazzle-charlie-hunter-ella-feingold-w-corey-fonville-on-drums -> 2027-02-24-dazzle-charlie-hunter-ella-feingold-w-ft-corey-fonville-on-drums
+  Address kept: 2027-02-25-dazzle-charlie-hunter-ella-feingold-w-corey-fonville-on-drums -> 2027-02-25-dazzle-charlie-hunter-ella-feingold-w-ft-corey-fonville-on-drums
+  Address kept: 2027-04-11-dazzle-ben-markley-big-band-w-paul-romaine -> 2027-04-11-dazzle-ben-markley-big-band-w-feat-paul-romaine
+  Addresses kept: 341 show(s) whose title changed since the last feed
+  Vivid: 1061 catalog nights at our rooms -> 660 resale links
+  Vivid venues we don't carry (top): Garner Galleria Theatre at Denver Center for the Performing Arts 51; Lakewood Cultural Center 41; Kilstrom Theatre at Denver Center for the Performing Arts 40; Denver Coliseum 37; Trinity United Methodist Church 31; Parsons Theatre 27; The Marvin and Judi Wolf Theatre at Denver Center for the Performing Arts 26; Cervantes Masterpiece and The Other Side 18; Magness Arena 17; CU Events Center 17; Hamilton Gym - Denver 16; Singleton Theatre at Denver Center for the Performing Arts 15; NW Events Center/Cinch Arena 14; Strings Music Pavilion 12; Arvada Center - Main Stage Theatre 12; National Western Complex 8; Asterisk 6; Kirk of Highland 6; Ritz Carlton - Denver 5; 10 Mile Music Hall 5; Casey Jones Park 4; Dillon Amphitheater 3; The Perplexiplex At Meow Wolf Convergence Station 3; St. John's Episcopal Church of Boulder 2; Parker Arts Culture and Events Center 2; Parfet Park 1; CoBank Arena - National Western Center 1; eTown Hall 1; MCA Denver at the Holiday Theater 1; Macky Auditorium 1
+  Affiliate links: 212 Ticketmaster, 660 Vivid resale, of 2041 shows
+  Affiliate audit: 212 tracked link(s); 0 need a look
   HEALTH: venue Swallow Hill Music, kind note, text some of its pages could not be read today (ChallengeError: challenge status 429 from https://swallowhillmusic.org/concerts/?_paged=8)
   band edits: 5
-  Act keys: 1623 rows with acts, 424 first seen today (424 upcoming)
-  note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/morgan-seatree-the-basement-at-clu
-  Posters: 183 show(s) had none, 1 still do; 107 page(s) opened; {"the show's own page": 215, "the act's own photo": 39}
+  Act keys: 1685 rows with acts, 0 first seen today (0 upcoming)
+  Posters: 167 show(s) had none, 1 still do; 0 page(s) opened; {"the show's own page": 209, "the act's own photo": 38}
   Posters still missing: Comedy Works South 1
   Picks: 16 candidates, 12 with a Deezer match; top buzz: The Temptations (618,746); Pretty Lights (41,760); Pretty Lights (41,760); Umphrey's McGee (3,536); The Disco Biscuits (1,834)
-  Map: 60 of 61 rooms have a spot; none for: The Caribou Room
-  News: 2 new line(s): 10 new venues on the calendar: RISE Comedy, Herb's, Denver Comedy Lounge and 7 more.; Further Out: The Caribou Room — new on the calendar. Tap Further Out.
-Archive: +5 new past show(s), 22 total in archive.json
-  Pages: 1896 show pages, 61 venue pages; 0 festival pages; hubs tonight 21, week 102, weekend 64 (/denver)
-Wrote 1895 Denver shows across 61 venues ({'ticketmaster': 660, 'venue feed': 1235}); 61 rooms in venues.json
+  Map: 61 of 62 rooms have a spot; none for: The Caribou Room
+Archive: +2 new past show(s), 24 total in archive.json
+Archive: 2 slug collision(s) disambiguated:
+  COLLIDE base='2027-01-01-herb-s-the-munchies' -> '2027-01-01-herb-s-the-munchies-2' (times '6:30 PM' vs '9:30 PM')
+  COLLIDE base='2027-01-01-lion-s-lair-the-stephen-lear-band-the-street-deacons' -> '2027-01-01-lion-s-lair-the-stephen-lear-band-the-street-deacons-2' (times '8:00 PM' vs '9:00 PM')
+  Pages: 2042 show pages, 62 venue pages; 0 festival pages; hubs tonight 21, week 107, weekend 68 (/denver)
+Wrote 2041 Denver shows across 62 venues ({'ticketmaster': 652, 'venue feed': 1389}); 62 rooms in venues.json
+     170  Chaos Bloom Theater
      134  Dazzle
      115  RISE Comedy
-     103  Comedy Works Downtown
+      86  Comedy Works Downtown
       82  Comedy Works South
       82  Red Rocks Amphitheatre
       76  Herb's
@@ -424,9 +438,8 @@ Wrote 1895 Denver shows across 61 venues ({'ticketmaster': 660, 'venue feed': 12
       27  Ophelia's Electric Soapbox
       23  Gothic Theatre
       22  Meow Wolf Denver
-      22  Ball Arena
       20  The Black Box
       20  Nissi's
       16  The Church Nightclub
+      14  Ball Arena
       10  Grizzly Rose
-       9  Velvet Elk Lounge
