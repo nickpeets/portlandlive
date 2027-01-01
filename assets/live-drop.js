@@ -131,6 +131,19 @@ function water(g, t, c, L){ g.fillStyle = c; L.forEach(function(l, i){ var w = l
 function glint(g, t, r){   // headlights over the St. Johns
   for(var i = 0; i < 5; i++){ var v = i % 2 ? -1 : 1, x = 270 + mod(v * t * (30 + i * 4) + i * 137 + r * 50, 540); g.fillStyle = v > 0 ? '#ffe9a8' : '#e0653a'; pill(g, x, 629, 9, 5); }
 }
+function losangelesArt(){   // the sun going down behind downtown and the hills, the ocean in front; made-up towers, no named landmark (Jan 1 2027)
+  var x = 0, sk = '', T = '#8c2f63';
+  [[22,40],[18,62],[24,52],[16,96],[22,128],[14,84],[24,156],[6,176],[22,148],[18,104],[24,134],[16,78],[22,98],[20,60],[24,44]].forEach(function(b){ sk += rect(394 + x, 650 - b[1], b[0] + .6, b[1] + 12, T); x += b[0]; });
+  return [ rect(280, 160, 520, 200, '#ffd9b0') + rect(280, 340, 520, 90, '#ffc59e') + rect(280, 430, 520, 80, '#ffab8f') + rect(280, 510, 520, 200, '#fb8d86') + '<circle cx="540" cy="520" r="104" fill="#fff0c4"/>',
+    path('M270 660V566Q340 528 404 560T520 590T640 574T736 540T810 560V670Z', '#c9527a') + sk + path('M270 668V620Q360 596 450 626T640 628T810 606V672Z', '#6a2a62'),
+    rect(280, 660, 520, 200, '#5c3c94') + rect(280, 660, 520, 8, '#ffb58f') + path('M270 776Q420 748 560 768T810 750V870H270Z', '#f0a07c') ];
+}
+// A palm: its trunk leans, its crown sways a little in the wind.
+function palm(g, x, y, h, lean, k, t){
+  var w = sin(t * .9 + x) * 5 * k, tx = x + lean + w, ty = y - h; g.lineCap = 'round'; g.lineWidth = 9 * k; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + lean * .2, y - h * .55, tx, ty); g.stroke();
+  for(var i = 0; i < 8; i++){ var a = -Math.PI * (1.12 - i * .177) + sin(t * 1.5 + i + x) * .05, L = (62 - abs(i - 3.5) * 2) * k, ex = tx + cos(a) * L, ey = ty + sin(a) * L * .62 + 20 * k * abs(cos(a)) + 4 * k, mx = tx + cos(a) * L * .55, my = ty + sin(a) * L * .95 - 8 * k;
+    g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(mx, my - 6 * k, ex, ey); g.quadraticCurveTo(mx, my + 13 * k, tx, ty); g.fill(); }
+}
 var CITY = {
   pdx: { bg: '#2f4539', rain: '#6f9482', out: '#8fb39f', art: portlandArt, fly: swifts, flyc: '#22352b', draw: function(g, t, L, r){
     L(0); clouds(g, t, '#f8e3c0', .8); L(1); glint(g, t, r); L(2); water(g, t, '#a9c2ad', [[500,728,84],[340,744,60],[664,748,70],[430,776,50],[560,782,90]]); } },
@@ -150,7 +163,11 @@ var CITY = {
     for(var i = 0; i < 2; i++){ var a = t * (.34 + i * .07) + i * 2.6; bird(g, 520 + i * 54 + cos(a) * 74, 318 + i * 44 + sin(a) * 20, 1.15 - i * .3, -sin(a) * .35, .25 + .12 * sin(t * 2 + i)); }
     L(2); } },
   aus: { sky: ['#a04a12', '#53290f', '#21130b'], bg: '#53290f', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
-    L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } }
+    L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } },
+  lax: { sky: ['#a8428a', '#4a2570', '#170f33'], bg: '#4a2570', rain: '#c987b4', art: losangelesArt, draw: function(g, t, L, r){   // palms sway, gulls drift home, the sun lies on the water
+    L(0); clouds(g, t, '#fff3dc', .7); L(1); L(2); g.fillStyle = '#5b2358'; gulls(g, t, r);
+    water(g, t, '#ffb58f', [[540,684,150],[540,700,110],[540,716,74],[420,708,50],[668,712,56],[540,734,44]]);
+    g.fillStyle = g.strokeStyle = '#1f1240'; palm(g, 352, 800, 330, 22, 1.15, t); palm(g, 408, 800, 232, -14, .95, t + 2); palm(g, 716, 800, 290, -20, 1.1, t + 4); } }
 };
 
 /* ---- one picture ---- */

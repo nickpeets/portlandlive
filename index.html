@@ -86,7 +86,7 @@ html[data-city="aus"]{--forest:#5a2503;--water:#4a2c1a;--water-d:#3d2314;--water
     h.classList.toggle('px-bg', mq.matches || page);
     h.classList.toggle('px', mq.matches || me);
     var t = document.querySelector('meta[name="theme-color"]');
-    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400', bay: '#e3a72f', den: '#1b6ca8' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400', bay: '#e3a72f', den: '#1b6ca8' }[city];
+    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400', bay: '#e3a72f', den: '#1b6ca8', lax: '#a62f6b' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400', bay: '#e3a72f', den: '#1b6ca8' }[city];
   };
   rosLook();
   // The top of the Board and Messages: the page's name with the city's raindrop beside it (the app has its own copy, rpTop).
@@ -1581,6 +1581,7 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
 /* No picture, or it didn't load: the city's raindrop. */
 .px .list:not(.plain) .s-tile{background:url(/assets/drop-pdx.png?v=2) center/auto 86% no-repeat!important}
 .px[data-px="bay"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-bay.png)!important}
+.px[data-px="lax"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-lax.png)!important}
 .px[data-px="den"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-den.png)!important}
 .px[data-px="sea"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-sea.png?v=2)!important}
 .px[data-px="aus"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-aus.png?v=2)!important}
@@ -3535,7 +3536,7 @@ function setHomeCity(c){ try{ localStorage.setItem('ros:city', c); localStorage.
 function cityBase(){ return CITIES[currentCity()].base; }
 // A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
 // with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
-const DROP_BG = { den: '#1f6698', bay: '#0a2c4f', pdx: '#2f4539', sea: '#33206b', aus: '#53290f' };
+const DROP_BG = { den: '#1f6698', bay: '#0a2c4f', pdx: '#2f4539', sea: '#33206b', aus: '#53290f', lax: '#4a2570' };
 function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png?v=2) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
 // The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
 // from a setting, not the address).
