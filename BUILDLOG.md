@@ -4,6 +4,68 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- No stray backslash in show names; Edit details in the app
+Nick: "there is a \ in the show listing i cant edit". Google calendars write a comma as `\,`, and the Switchback and Wild Hare readers kept the
+backslash in the show's name. They read it properly now (a check in test_parsers.py holds it), and the one listing it had reached is fixed.
+The app's show page had no Edit details button: it sits in the part of the website's page that the app hides. Moderators get it there now.
+
+### 2027-01-01 -- The website's show page: the poster first, one card to act on
+Nick asked what a show page would look like "with a poster, without a poster", found the first version "a little bit too much information",
+and picked this one over the old page. The whole poster (or the city's moving raindrop) hangs in the rain. Beside it, or sliding over it on
+a phone, one cream card has the name, when, where and the buttons. Miracles and Who's Going come next; the bill, story and street address
+are last. `showPageTop` builds it from the same parts as before. The apps keep their own show page.
+
+### 2027-01-01 -- The flick, working in Safari; the name on two lines
+Nick: "Swipe isn't working on Safari." assets/flick.js moved the page itself, and Safari cancelled the first quick flicks. It's gone;
+the phone's own snapping does it again, without the two things that spoiled it before (the search row that grew the header mid-flick,
+and the day headings). Tried in real Safari 26 on an iPhone simulator: a GitHub macOS job serves the repo, and a small XCUITest flicks
+Safari and logs where the page rests. Use that for any change to scrolling; Chrome's phone mode hid this. On phones the name is always
+Rain Or over Shows (Nick: "almost better than the one line").
+Venue and band pages flick the same way; a part taller than the screen (Tomatoes' pitch) scrolls freely inside.
+
+### 2026-12-31 -- Portland's TONIGHT picture in the new look; posters never trimmed
+Nick, about Portland's Instagram post: "This is the old format". The day's redraw covered only Seattle and Austin. Portland now uses the
+same picture (`city_card`) in its own green, with og/portland/drop.png and tonight-bg.jpg (drawn by og/portland/raindrop_scene.js from the
+site's own raindrop). In every city a wide poster is shown whole; the old picture cut its sides off. Portland's Facebook stays a link.
+
+### 2027-01-01 -- A show with a poster never shows the no-poster card first
+Nick, swiping in the app: "sometimes you'll see the blank show poster card before the other one lands", in every city. The no-poster
+picture sat under every poster, and each swipe made the card's <img> again, so the raindrop showed until the poster arrived. Now the
+raindrop goes on a card only when the show has no poster or its poster fails. Each poster is one <img> that moves from card to card
+already decoded, and the next seven are fetched ahead (`picImg`, `fillPics`, `warmPics`). Until a slow poster lands the card is plain
+dark with the show's name, and the poster fades in. Same rule on the app's show page and the website's phone listings. Checked in
+WebKit (Safari's engine, WebKitGTK) with posters slowed to 2.5 seconds, old against new.
+
+### 2027-01-01 -- Phone listings: one flick, one show, one look
+Nick, on an iPhone: "The scrolling was weird ... It should probably just be a flick up to go to the next show", and "I'm kind of
+hung up on the date display and the toggle ... we've just got to prescribe how it's going to look." On the phone website a flick, hard
+or soft, now moves exactly one show (assets/flick.js replaces the browser's own snapping, which skipped shows or sprang back). The
+Photos / Short list switch is gone, and so are the day headings: every show says its own date, and Browse has "Go to a day" and
+Heating Up. The search row under the header no longer pushes the page down as it appears. Apps and computers are unchanged.
+
+### 2027-01-01 -- Header on one line, one button
+Nick's iPhone dropped Sign in and the bookmark to a second line ("The wrap looks no good"), and "why would you need a bookmark icon
+and a sign-in?" Signed out, the website header now shows only Sign in; signed in, only the menu, with a person instead of a bookmark.
+Nothing is saved for signed-out visitors, so nobody loses anything; Add to home screen still has its own bar. The name keeps its size and stacks on two lines when it is tight.
+
+### Venue pages, and one look for every kind of page
+
+**2026-12-31** (Nick: "The Tomatoes venue page needs to have the link to the apps and all the stuff ... let's style out venue pages ... styling is considered with every page type."). A venue page opens like a band page: a wall of its next posters (or the photo a moderator set), Follow, Directions and the venue's own website, then its calendar by month, 30 shows at a time. On a computer, venue and band pages use the photo listings, and show, festival and venue-list pages share the dark page. The venue list is a tidy grid. Tomatoes brings its own top, `assets/venues/tomatoes.html`, used by the website, both apps and the search page: Watch free, the iPhone app, how a show works, comics' sign-up. Add its Google Play button there once Google approves the Android app. The pages Google visitors land on (`seo_pages.py`: venue, show, tonight, week, weekend, festival) got the same look in each city's colors, with Rain Or Shows' own app links in the footer.
+
+**Phone website next to the app** (Nick: "I need to see what it looks like on a mobile website versus the app"). Recording every page both ways turned up five things, now fixed: Back from a show lands on the row you tapped on venue, band, festival and member pages (`pageRestore`; it used to go to the top); a venue link no longer opens the home page when sign-in finishes before the listings load (`reRenderCurrentView` waits); the app's venue page has the same picture as the website's (`venueWall`, `mountVenuePhoto`); a show's page on a phone has thumb-sized buttons; Tomatoes' next-show time fits on one line. Known difference: the app's venue page counts comedy at music rooms, the website's doesn't.
+
+**Calmer listings** (Nick: "it's kind of a lot", "hard to figure out what to click on"). A photo listing is one cream card: photo, name, one plain line with date, time and venue. All of it opens the show; only the heart is separate. One button, "See the show", says so (Nick: "which one do you click on to get into the show page?"), and on phones a photo in the short list opens the show too.
+
+**One show at a time** (Nick: "why does it work so well on the apps?"; picked it over the cards after scrolling both on a private copy of the site). On a phone each listing fills the screen like the app's Swipe card: poster, name, one line, and a tap opens the show. One flick up lands on the next show. Computers keep the cards on venue, band and member pages. The short list switch stays. The giveaway, photos and people strips sit below the sixth show.
+
+**Went out together with PR 58:** gold promoted shows (/promoted.json, empty until one is sold), the FAQ on the About page (its promoter answer is on the website only) and the photo listings. It now rains behind the whole website (assets/page-rain.js), not in the apps. The ticket shape, the pills, Listen and Who's in left the listing; Listen joined the show page's buttons. The gold spot and the Google pages (`pic()`) match.
+
+### 2026-12-31 -- The living raindrop
+Nick: "Is it possible to put some movement in those moments?" In the app, a show with no picture now gets its city's raindrop,
+moving (assets/live-drop.js): rain splashing off the drop, bats in Austin, swifts in Portland, the ferry in Seattle. The show page
+drops the big printed name on those, since the name is right under it. The website's photo listings pick it up too. Only what is
+on screen is drawn, and phones set to less motion get a still one.
+
 ### 2026-12-31 -- Seattle: Conor Byrne, Slim's, Black Lodge and Blue Moon
 Nick tapped "Add all four rooms". Conor Byrne's calendar page (JSON), Slim's VenuePilot list, Black Lodge from The Vera
 Project's list, and Blue Moon's public Google Calendar (crafts, karaoke, bingo and DJ nights dropped).
@@ -23,6 +85,9 @@ app opens it by itself once per show (last 21 days); the bell has one row for it
 and website). "Didn't make it" takes back the heart and the going mark, as before.
 
 ### Seattle and Austin: the tonight map, festival pages and Further Out
+
+- Dec 31 2026, later: Austin's page and post backgrounds went from burnt orange to deep brown (#4a2c1a), with orange kept for the header, tickets and accents (Nick: "That's a lot of burnt orange"). Check new city colors on a full-width desktop, not only a phone.
+**2026-12-31 (city colors).** Nick picked, from mockups, each city's best-known university color: Seattle purple with gold, Austin burnt orange with teal buttons, Portland stays green. Until now every city's site and app were green. html[data-city] at the top of index.html sets the colors by address (or by the app's chosen city); fixed greens and oranges in the CSS became variables, so Portland is unchanged. Also redrawn: seo_pages site.css, mastheads, TONIGHT and On This Day art, link previews, newsletter colors and headers, campaign pictures.
 
 **2026-12-31** (Nick: "we should have the same operating structure in any city."). Each city's build finds its rooms' spots
 for the map, reads the towns an hour out from Ticketmaster (only rooms named in city_<key>.py) and builds festival pages from
@@ -1721,3 +1786,7 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 - 2026-12-31: Affiliate links in every city (Nick: "make sure affiliates are working in seattle and any subsequent city"). Seattle's were fine in the feed (219 Ticketmaster, 448 Vivid of 985). Found: the Vivid matcher only read Oregon and Washington addresses even when a city gave its own ZIPs, so Austin's private builds got 0 resale links. ZIPs alone now decide, and a catalog name may end in the city's own name or state. Every city build prints its affiliate counts, runs the link audit Portland has, and warns when a kind is missing altogether (build_city.link_check). A new city needs VIVID_ZIPS (and VIVID_ALIASES for odd room names) in its city file. TicketWeb stays a plain link: not confirmed as covered.
 
 - 2026-12-31: Seattle's show pages work like Portland's (Nick: "show pages not showing up on ROS seattle...make sure it works exactly as Portland"). On rainorshows.com/seattle every show opened empty: the app couldn't read its own /seattle/show/<slug>/ address. Also: Seattle shows shared or reloaded from the app went to a Portland address that doesn't exist (404.html now forwards the ones already sent); a show link opened in the app could stay blank when the listings loaded first (any city); an alert for another city's show switches city. Seattle now keeps its past shows (seattle/archive.json, filled back to Dec 14) and their pages, so shared links last past show day.
+
+- 2027-01-01: Olsen Run Comedy Club, Eugene (Nick: "just booked Dave Attell. So I think you probably need that venue"). Read from the club's own shop list (olsenrun.com, Shopify): one row per showtime with price and per-show sold out. Further Out, like the other Eugene rooms. Tribute bands there stay music.
+
+- 2027-01-01: The bottom bar offers the app (Nick: "you could put download the app in there as well, or instead of"). "Add ROS to your home screen" is gone, with its instructions sheet. iPhone and Android go to their own store; a narrow window on a computer opens the app popup with both. Only on a visit after the popup's; closing or tapping it retires it. Counted as app-bar-shown / app-bar-click.

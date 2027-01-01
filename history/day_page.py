@@ -24,8 +24,8 @@ FOREST, RUST, CREAM, INK = tp.FOREST, tp.RUST, tp.CREAM, tp.INK
 AMBER, DARK = (233, 160, 102), (32, 49, 40)
 NAVY, BLUE, SKY = (15, 47, 92), (26, 95, 180), (156, 192, 236)
 # ticket colors: around the ticket, its shadow, frame and venue, artist, year
-TICKET = {"PORTLAND": (RUST, (120, 50, 22), FOREST, RUST, RUST), "SEATTLE": (NAVY, (8, 28, 58), BLUE, NAVY, RUST),
-          "AUSTIN": ((47, 33, 72), (28, 18, 46), (106, 68, 160), (47, 33, 72), RUST)}
+TICKET = {"PORTLAND": (RUST, (120, 50, 22), FOREST, RUST, RUST), "SEATTLE": ((51, 32, 107), (30, 18, 66), (75, 46, 131), (51, 32, 107), RUST),
+          "AUSTIN": ((74, 44, 26), (44, 24, 12), (153, 68, 0), (90, 37, 3), (23, 96, 109))}
 F = lambda n: tp._font(int(n * S)); B = lambda n: tp._sans(int(n * S))
 BAR = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), int(n * S))
 
@@ -139,8 +139,8 @@ def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and 
     from PIL import ImageFilter
     PAPER, PEN = (248, 241, 224), (43, 36, 32)
     looks = {"PORTLAND": ("assets/raindrop-portland.png", (233, 160, 102), RUST, (47, 69, 57)),   # picture, accent, ticket, background
-                         "SEATTLE": ("og/seattle/raindrop-bg.jpg", SKY, BLUE, NAVY),
-                         "AUSTIN": ("og/austin/raindrop-bg.jpg", (240, 163, 95), (106, 68, 160), (47, 33, 72))}   # the bats and the Congress Avenue bridge
+                         "SEATTLE": ("og/seattle/raindrop-bg.jpg", (230, 207, 154), (106, 75, 184), (51, 32, 107)),
+                         "AUSTIN": ("og/austin/raindrop-bg.jpg", (255, 207, 143), (168, 74, 8), (74, 44, 26))}   # the bats and the Congress Avenue bridge
     if i["city"] not in looks: raise SystemExit(f"{i['city'].title()} needs its own raindrop first: a 1080x1350 picture with a local scene in the drop, and its colors, in raindrop(). See history/MEDIA.md")
     art, AMB, TIX, BG = looks[i["city"]]
     im = Image.open(os.path.join(REPO, art)).convert("RGB"); d = ImageDraw.Draw(im)

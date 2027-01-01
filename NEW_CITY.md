@@ -36,7 +36,16 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
 - Raindrop scene for On This Day: copy og/austin/raindrop_scene.js, draw the city's own scene (no trademarked landmarks),
   save it as og/<key>/raindrop-bg.jpg, and add the city's colors to `TICKET` and `looks` in history/day_page.py and to
   `.hs-new[data-city=...]` in index.html. The layout stays the same for every city (Nick's standing rule).
+- The moving raindrop on shows with no picture: the city's colors and scene in `CITY` in assets/live-drop.js, its color in `DROP_BG`
+  in index.html, and the still drop, assets/drop-<key>.png. Without them the app keeps its plain colored stand-in.
 - Swap the dot color in `.city-dot-<code>` to match.
+- Photo listings (phones and member pages): the city's dark color, ticket and tape in the `html[data-px=...]` lines of index.html,
+  its name in the city list and `theme-color` map of `rosLook` at the top of index.html, and assets/drop-<key>.png (og/<key>/drop.png,
+  248 px wide), used when a show has no picture. The same colors go in `CSS`, `PX` and `theme-color` in seo_pages.py (the search pages). Without them the city gets Portland's green.
+- The whole site and app wear the city's color (Nick, Dec 31 2026: the best-known university's color; Seattle purple, Austin burnt orange). Add the code to
+  the color script and an `html[data-city="<code>"]` line at the top of index.html, a tinted `water_bg-<key>.png`, a line in `CSS` and `THEME` in seo_pages.py,
+  and the bar color in <key>/index.html. Never write a fixed green or orange in new CSS: use --forest, --water-dd, --rust and the rest. If the color is close to
+  orange, change --rust too, so ticket buttons still stand out (Austin's are teal). Show Nick pictures first.
 
 ## 4. Check it
 
@@ -109,13 +118,13 @@ Set all of this up as part of opening. Don't ask Nick city by city whether to ha
 | Band, comedy and event sorting check | daily | by itself |
 | Corrections and new-show emails | every 2 hours, 8 AM to 10 PM | by itself: TITLE_RENAMES and DROP_SHOWS in build_shows.py work in every city; a show added by hand goes in `<key>/hand_shows.json`; then run that city's workflow |
 | On This Day, Facebook and Instagram | daily | its own daily task, copied from Seattle's or Austin's |
-| TONIGHT post, Facebook and Instagram, with tags | daily | `TONIGHT_ROOMS` in city_<key>.py: the build writes `<key>/tonight/posts.json` and the Instagram picture. The picture needs og/<key>/drop.png (the raindrop alone) and og/<key>/tonight-bg.jpg (the background without it). A daily task posts them; add the city to it. Check with `python3 postcheck.py --tonight --city <key>` |
+| TONIGHT post, Facebook and Instagram, with tags | daily | `TONIGHT_ROOMS` in city_<key>.py: the build writes `<key>/tonight/posts.json` and both pictures (`<date>.jpg` for Facebook, `<date>-ig.jpg` for Instagram; attach them, the same look on both). They need og/<key>/drop.png (the raindrop alone) and og/<key>/tonight-bg.jpg (the background without it). A daily task posts them; add the city to it. Check with `python3 postcheck.py --tonight --city <key>` |
 | Thursday newsletter | weekly | the city's list in Resend, then its row (newsletter.py) |
 | Band alerts | as shows are added | the SQL in section 6 |
 | Board, ticker news, resale links | always | by itself |
 | Tonight map (app, Swipe) | nightly | by itself: the build writes `<key>/venue_geo.json`. The log's "Map:" line names rooms with no spot: give them an address in VENUES, or a spot in VENUE_SPOTS |
 | Festival pages | when one is announced | `<key>/festivals.json`, same fields as Portland's. Dates and names from the festival's own site only |
-| Further Out | nightly | `FAR_AREAS` (towns about an hour away) and `FAR_ROOMS` in city_<key>.py; `FAR_NEAR` for small rooms 20 miles or more out that are already read; `FAR_MAIN` for big stages that stay on the main page. The log's "rooms we don't carry" is the list to pick from |
+| Further Out | nightly | the city's own suburbs and nearby spots, never another big city (Nick, Dec 31 2026: San Antonio and Houston are "major metropolises", "Tacoma and Everett are suburbs"); none needed if nothing fits, as in Austin. `FAR_AREAS` (those towns) and `FAR_ROOMS` in city_<key>.py; `FAR_NEAR` for small rooms 20 miles or more out that are already read; `FAR_MAIN` for big stages that stay on the main page. The log's "rooms we don't carry" is the list to pick from |
 | Launch campaign | once | section 5b |
 
 Portland only for now: Liner Notes (they're Tim's). A ticket giveaway runs in one city at a

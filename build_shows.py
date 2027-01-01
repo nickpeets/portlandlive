@@ -478,6 +478,9 @@ SLUG_SEED = {
     "2026-12-04-hawthorne-theatre-unkle-w-small-skies": ("2026-12-04-hawthorne-theatre-unkle", None),
     "2026-12-06-switchback-saloon-secret-show-shhh": ("2026-12-06-switchback-saloon-secret-show", None),
     "2026-12-18-kickstand-comedy-the-astrolo-show-winter-solstice": ("2026-12-18-kickstand-comedy-the-astrolo-show", None),
+    # Same address, but its name lost a stray backslash (Jan 1 2027): hearts stay under the old name.
+    "2027-01-02-switchback-saloon-mike-coykendall-janis-carper-and-nina-yates":
+        ("2027-01-02-switchback-saloon-mike-coykendall-janis-carper-and-nina-yates", "Mike Coykendall\\, Janis Carper and Nina Yates"),
 }
 _STOP = set("the a an and w with feat ft featuring special guest guests presents present tour live at of in on for by tba support plus x".split())
 
@@ -1915,6 +1918,7 @@ OUT_OF_TOWN_VENUES = {
     "McDonald Theatre",           # Eugene
     "Cuthbert Amphitheater",      # Eugene
     "WOW Hall",                   # Eugene
+    "Olsen Run Comedy Club",      # Eugene (Jan 1 2027)
     "PRAx",                       # Corvallis (Oregon State, Dec 15 2026)
     "The Pickled Fish",           # Long Beach WA
     "Aurora Vineyards",           # Aurora (Nick, Dec 31 2026: about 20 miles, but he wants it here)
@@ -2059,6 +2063,7 @@ VENUE_TICKETER = {
     "Aladdin Theater": "venue", "Hawthorne Theatre": "venue", "Revolution Hall": "venue",
     "Bunk Bar": "venue", "The Siren Theater": "venue", "Britt Pavilion": "venue", "Tomorrow Theater": "venue",
     "The Off Beat": "venue", "Trinity Episcopal Cathedral": "venue", "The Get Down": "venue",
+    "Olsen Run Comedy Club": "venue",
 }
 
 
@@ -3481,6 +3486,13 @@ def main():
             stamp_acts_first_seen(out["shows"], OUT)
         except Exception as e:
             print(f"  Act keys skipped ({type(e).__name__}: {e})")
+        try:   # shows whose calendar gave no picture: their own page, the room's page... (posters.py)
+            import posters
+            from zoneinfo import ZoneInfo as _ZP
+            posters.fill(out["shows"], os.path.join(HERE, "og", "posters.json"),
+                         datetime.datetime.now(_ZP("America/Los_Angeles")).date())
+        except Exception as e:
+            print(f"  WARN: posters skipped ({type(e).__name__}: {e})")
         out["festivals"] = festival_summaries(out["shows"])
         try:
             from zoneinfo import ZoneInfo as _ZI

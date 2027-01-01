@@ -17,6 +17,13 @@ got = bc.far_events(City, None, {"4"}, ""); bs.tm_fetch_guarded = real
 assert [e["id"] for e in got] == ["1", "2"], got; ok += 1
 rows = [{"venue": "Pantages"}, {"venue": "Tacoma Dome", "outOfTown": True}, {"venue": "Ferry Room"}, {"venue": "Neumos"}]
 assert bc.mark_far(City, rows) == 2 and [bool(r.get("outOfTown")) for r in rows] == [True, False, True, False]; ok += 1
+# Bandzoogle's small pictures become the 1000 px ones; anything else is left alone
+import base64
+z = "https://images.zoogletools.com/s:bzglfiles/u/1/x/original/a.jpeg/!!/b%3A" + base64.b64encode(b'[["resize",[125,null,{"fit":"outside"}]]]').decode().replace("=", "%3D") + "/meta%3AeyJ9.jpg"
+rows = [{"imageUrl": z}, {"imageUrl": "https://a.com/b.jpg"}, {}]; bc.big_pictures(rows)
+part = rows[0]["imageUrl"].split("/b%3A")[1].split("/meta")
+assert json.loads(base64.b64decode(part[0].replace("%3D", "=")))[0][1][0] == 1000 and part[1] == "%3AeyJ9.jpg"; ok += 1
+assert rows[1:] == [{"imageUrl": "https://a.com/b.jpg"}, {}]; ok += 1
 # Map spots: a known spot is kept, then the address, then Ticketmaster; the hand list wins; suite numbers are dropped
 p = os.path.join(d, "venue_geo.json"); json.dump({"Old": [47.5, -122.3]}, open(p, "w")); asked = []
 def look(a):
@@ -38,4 +45,19 @@ assert bs.FESTIVALS_FILE == before and bs.load_festivals(); ok += 1
 for c in ("seattle", "austin"):   # the lists themselves
     for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), c, "festivals.json")))["festivals"]:
         assert f["slug"] and f["start"] <= f["end"] and f["url"].startswith("https://"), f; ok += 1
+# Venue pages (Dec 31 2026): only the venue's own address is called its website; each city's colors; Tomatoes' own top
+import seo_pages as sp
+u = lambda *a: [{"venueUrl": x} for x in a]
+assert sp.venue_site("Helium Comedy Club", u("https://portland.heliumcomedy.com/shows/1")) == "https://portland.heliumcomedy.com/"
+assert not any(sp.venue_site(n, u(x)) for n, x in [("Doug Fir Lounge", "https://monqui.com/a"), ("Moody Center", "https://www.ticketmaster.com/moody"),
+    ("The Crocodile", "https://calendar.thecrocodile.com/x"), ("Nowhere", "")]); ok += 2
+os.makedirs(os.path.join(d, "v"))
+P = sp.Pages(os.path.join(d, "s"), os.path.join(d, "v"), bs.make_slug, bs._venue_slug, bs.clean_title, base="/seattle", city="Seattle", region="WA")
+row = lambda v, i: {"title": f"Band {i} <b>", "venue": v, "date": f"2027-0{1 + i // 10}-{1 + i % 10:02d}", "time": "8:00 PM", "imageUrl": f"https://x.test/{i}.jpg"}
+P.venue_page({"name": "Neumos", "address": "925 E Pike St", "neighborhood": "Capitol Hill"}, [row("Neumos", i) for i in range(20)], "https://x.test/0.jpg")
+h = open(os.path.join(d, "v", "neumos", "index.html"), encoding="utf-8").read()
+assert 'data-px="sea"' in h and h.count('class="ph"') == 12 and h.count('<span class="t">') == 8 and "Band 0 <b>" not in h and 'href="/seattle/show/' in h; ok += 1
+assert h.count("<ul") == h.count("</ul>") and h.count("<h2>") == 2 and h.count("<h1") == 1, h.count("<h2>"); ok += 1
+P.venue_page({"name": "Tomatoes"}, [row("Tomatoes", 1)], ""); h = open(os.path.join(d, "v", "tomatoes", "index.html"), encoding="utf-8").read()
+assert "apps.apple.com/us/app/throw-tomatoes/id6845709118" in h and h.count("<h1") == 1 and "Directions" not in h; ok += 1
 print(f"test_city_extras: {ok} ok, ALL PASS")
