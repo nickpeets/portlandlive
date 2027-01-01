@@ -128,6 +128,7 @@ ZIP_HOODS = {"94102": "Civic Center", "94103": "SoMa", "94107": "SoMa", "94108":
              "94114": "Castro", "94115": "Fillmore", "94117": "Haight", "94118": "Richmond", "94121": "Richmond", "94122": "Sunset", "94123": "Marina",
              "94124": "Bayview", "94133": "North Beach", "94158": "Mission Bay"}   # ZIP -> neighborhood, for San Francisco rooms not in VENUES
 EXCLUDE_VENUE = _re.compile(r"(?i)war memorial opera house|^red devil lounge")   # ballet and opera; a room closed for years that Ticketmaster still names
+VENUE_SPOTS = {"Presidio Theatre": (37.79847, -122.46038)}   # Moraga Ave is missing from the census map
 AEG_IDS = {}
 
 
@@ -548,7 +549,7 @@ SOURCES = [
     {"name": "Paramount Theatre Oakland (calendar)", "parser": parse_paramount_oakland, "urls": ["https://www.paramountoakland.org/events"]},
     {"name": "Rancho Nicasio (Tribe)", "parser": parse_rancho, "urls": ["https://ranchonicasio.com/", "https://ranchonicasio.com/events/list/page/2/?shortcode=f0b1cb7d"]},
     {"name": "Bankhead Theater (calendar)", "parser": parse_bankhead, "urls": ["https://livermorearts.org/event-list/"]},
-    {"name": "HopMonk Tavern Novato (Eventim)", "parser": parse_hopmonk, "urls": ["https://wl.eventim.us/HopMonkNovato"] + ["https://wl.eventim.us/wafform.aspx?_act=Search&_tab=Event&_sea=WhiteLabelEventSearchNdV3&_sft=0&ProfileID=5852065&WhiteLabelKey=HopMonkNovato&IsProfilePage=1&IsWhiteLabelPage=1&CurrentTab=all&_lfv=%d" % n for n in (12, 24, 36)]},
+    {"name": "HopMonk Tavern Novato (Eventim)", "parser": parse_hopmonk, "urls": ["https://wl.eventim.us/HopMonkNovato"] + ["https://wl.eventim.us/wafform.aspx?_act=Search&_tab=Event&_sea=WhiteLabelEventSearchNdV3&_sft=0&ProfileID=5852065&WhiteLabelKey=HopMonkNovato&IsProfilePage=1&IsWhiteLabelPage=1&CurrentTab=all&FetchSize=12&_lfv=%d&AJAX=1" % n for n in (12, 24, 36)]},
     {"name": "Presidio Theatre (calendar)", "parser": parse_presidio, "urls": ["https://www.presidiotheatre.org/shows/"]},
     {"name": "Keys Jazz Bistro (tickets)", "parser": parse_keys, "urls": ["https://keysjazzbistro.com/upcoming-shows/"]},
     {"name": "Cheaper Than Therapy (calendar)", "parser": parse_cheaper, "urls": ["https://tickets.cttcomedy.com/events/"]},
