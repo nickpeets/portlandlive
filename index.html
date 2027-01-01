@@ -1665,22 +1665,27 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 .sp-sheet .venue-info{font-size:16px!important;line-height:1.45;margin:0 0 5px;color:var(--ink);opacity:1}
 .sp-sheet .venue-when{font:600 18px/1.35 'Oswald',sans-serif!important;color:var(--rust-deep)}
 .sp-sheet :is(.venue-info,.venue-header) a:not(.bill-act){color:var(--ink);text-decoration-color:rgba(74,53,38,.45)}
-.sp-sheet .bill-acts{margin-top:14px}.sp-sheet .bill-acts .venue-most-k{color:#6d5845!important;opacity:1}
-.sp-sheet .bill-act{background:none;border:1.5px solid rgba(74,53,38,.35);color:var(--ink);min-height:38px;display:inline-flex;align-items:center}
+.sp-more{position:relative;box-sizing:border-box;background:#f8f1e0;color:var(--ink);border-radius:16px;padding:20px}
+.sp-more .bill-acts{margin:0}.sp-more .bill-acts .venue-most-k{color:#6d5845!important;opacity:1}
+.sp-more .bill-act{background:none;border:1.5px solid rgba(74,53,38,.35);color:var(--ink);min-height:38px;display:inline-flex;align-items:center}
+.sp-more .venue-addr{font-size:15px!important;line-height:1.45;margin:0;color:var(--ink);opacity:1}
+.sp-more>*+*{margin-top:18px!important}
+.sp .show-side .plan-btn{width:100%;min-height:48px;box-sizing:border-box;margin:14px 0 0;border-radius:24px;border:1.5px solid rgba(243,234,215,.5);background:none;color:var(--cream);font-size:15px}
+@media(min-width:900px){.sp .mir-chip{display:none}}
 .sp-sheet .show-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0}
 .sp-sheet .show-actions>*{flex:1 1 0;min-width:0;white-space:nowrap;min-height:48px;box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0 6px;border-radius:24px}
 .sp-sheet .show-actions>:is(.tix,.iwt-btn){flex:1 0 100%;min-height:54px;font-size:18px;border-radius:27px}
 .sp-sheet .show-actions .heart{flex:0 0 50px;border:1.5px solid rgba(74,53,38,.35)}
 .sp-sheet .show-actions :is(.listen,.plan-btn,.share-btn){background:none;color:var(--ink);border:1.5px solid rgba(74,53,38,.35)}
-.sp-sheet .act-about{margin:22px 0 0;padding:20px 0 0;border:0;border-top:1.5px solid rgba(74,53,38,.16);border-radius:0;background:none;box-shadow:none}.sp-sheet .act-about>*{color:var(--ink)!important;opacity:1}.sp-sheet .act-about p{font-size:16px;line-height:1.5}.sp-sheet .act-about-more{min-height:44px;padding-left:0}
-.sp-sheet .show-tally{margin-top:14px}.sp-sheet .show-tally:empty{display:none}
+.sp-more .act-about{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}.sp-more .act-about>*{color:var(--ink)!important;opacity:1}.sp-more .act-about p{font-size:16px;line-height:1.5}.sp-more .act-about-more{min-height:44px;padding-left:0}
+.sp-sheet .show-tally{display:none}.sp .show-side>.wg{margin-top:26px}
 .sp>:is(.show-side,.cmts,.ph-section,.mod-panel){position:relative}
 @media(max-width:899px){
   .sp{--ph:45svh}.sp-drop{--ph:43svh}
   .results-inner:has(>.sp){padding-top:0}
   .sp-pic{position:sticky;top:72px;padding:20px 0 26px;min-height:200px}
   .sp-sheet{margin:0 -16px;padding-left:20px;padding-right:20px}
-  .sp>.show-side{margin-top:30px}
+  .sp>.show-side{margin-top:26px}.sp>.sp-more{margin-top:26px}
 }
 @media(max-width:600px){html:has(.sp) .controls{display:none}}
 @media(min-width:900px){
@@ -1690,7 +1695,7 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
   .sp .sp-pic{grid-column:1;grid-row:1/9;position:sticky;top:96px;align-self:start;align-items:flex-start}
   .sp-drop{--ph:min(66vh,600px)}
   .sp>.sp-top>.sp-sheet{grid-column:2;padding:30px 28px 26px}
-  .sp.show-grid>:is(.show-side,.cmts,.ph-section,.mod-panel){grid-column:2;grid-row:auto}
+  .sp.show-grid>:is(.show-side,.sp-more,.cmts,.ph-section,.mod-panel){grid-column:2;grid-row:auto}
   .sp-sheet .venue-name{font-size:33px!important}
 }
 @media(prefers-reduced-motion:reduce){.sp-glow{animation:none}.sp-poster,.sp-poster.in{transition:none;transform:none}}
@@ -2165,7 +2170,7 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 // The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
 // no-poster pictures keep their birds and boats but not their own rain.
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
-  (function(s){ s.src = '/assets/page-rain.js?v=20261231a'; s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet'); document.head.appendChild(s); })(document.createElement('script')); }
+  (function(s){ s.src = '/assets/page-rain.js?v=20261231a'; s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more'); document.head.appendChild(s); })(document.createElement('script')); }
 </script>
 <script src="/assets/live-drop.js?v=20270101a" defer></script>
 <script>
@@ -8449,7 +8454,16 @@ function showPageTop(grid, show){
   const top = document.createElement('div'), pic = document.createElement('div'), sheet = document.createElement('div');
   top.className = 'sp-top'; pic.className = 'sp-pic'; sheet.className = 'sp-sheet'; grid.classList.add('sp');
   while(grid.firstChild) sheet.appendChild(grid.firstChild);
-  const about = sheet.querySelector('.act-about'); if(about) sheet.appendChild(about);   // tickets first, the story after
+  // Name, when, where and the buttons only (Nick: "a little bit too much information there"). Miracles and Who's Going come next,
+  // then one quiet card with the bill, the story and the street address.
+  const more = document.createElement('div'); more.className = 'sp-more';
+  const bill = sheet.querySelector('.bill-acts'), about = sheet.querySelector('.act-about'), addr = sheet.querySelector('.venue-addr'), where = sheet.querySelector('.venue-where');
+  const dir = addr && addr.querySelector('.venue-dir');
+  if(dir && where) where.append(' \u00b7 ', dir);
+  [bill, about, show.address && addr].forEach(function(x){ if(x) more.appendChild(x); });
+  if(addr && !show.address && where) addr.remove();
+  if(more.firstChild) grid._more = more;
+  const plan = sheet.querySelector('.plan-btn'); if(plan){ plan.textContent = 'Ask friends who\u2019s in'; plan.remove(); grid._plan = plan; }
   top.append(pic, sheet); grid.appendChild(top);
   const fill = function(){
     pic.innerHTML = showPicHtml(show);
@@ -8618,6 +8632,8 @@ function renderShowDetail(wrap, show, kind){
   // exchange -- so, like Miracles, this only shows on upcoming shows. A past
   // show gets comments (recaps) but no Who's Going.
   if(kind === 'upcoming') mountWhosGoing(side, _slug);
+  if(grid._plan) side.appendChild(grid._plan);
+  if(grid._more) grid.appendChild(grid._more);
   // A past show lists who has its stub (Sep 20 2026, Nick), the people the
   // viewer is allowed to see, in the same slot Who's Going used.
   if(kind === 'past') mountWasThere(side, show);
