@@ -15,7 +15,11 @@ BASE = "/bayarea"
 REGION = "CA"
 LISTED = False              # new_city.py open turns this on
 VIVID_ZIPS = ('940', '941', '943', '944', '945', '946', '947', '948', '949')   # resale links: ticket catalog rows in these ZIP areas
-VIVID_ALIASES = {}          # the catalog's spelling -> ours, from the build log's "Vivid venues we don't carry"
+VIVID_ALIASES = {          # the ticket catalog's spelling -> ours, from the build log
+    "Bankhead Theater - Livermore Valley PAC": "Bankhead Theater", "Fillmore San Francisco": "The Fillmore", "Yoshis Jazz Club - Oakland": "Yoshi's",
+    "The Midway - San Francisco": "The Midway", "Cafe Du Nord at Swedish American Hall": "Cafe du Nord", "SF Masonic Auditorium": "The Masonic",
+    "Hopmonk Tavern - Novato": "HopMonk Tavern Novato", "SF Jazz Center - Miner Auditorium": "SFJAZZ Center",
+}
 PICK_ROOMS = {"The Fillmore", "The Warfield", "The Masonic", "The Regency Ballroom", "Great American Music Hall", "The Independent", "August Hall",
               "Bill Graham Civic Auditorium", "Chase Center", "The Castro Theatre", "Fox Theater Oakland", "Paramount Theatre Oakland", "Greek Theatre Berkeley",
               "The UC Theatre", "SFJAZZ Center", "The Chapel", "Oakland Arena"}          # the big rooms, for Nick's Picks
@@ -33,7 +37,7 @@ FAR_ROOMS = {"Uptown Theatre Napa", "Napa Music Hall", "Bankhead Theater", "Myst
 FAR_NEAR = set()           # small rooms 20+ miles out that are already in the feed
 CENTER = "37.7749,-122.4194"
 RADIUS = 35                 # Menlo Park, Mountain View and Concord; stops short of San Jose
-MIN_SHOWS = 100             # the feed alarm's floor: raise to about half a normal night once the rooms are in
+MIN_SHOWS = 700             # the feed alarm's floor: raise to about half a normal night once the rooms are in
 
 # name -> (neighborhood, address, home page)
 VENUES = {
@@ -278,19 +282,6 @@ def parse_clubfox(text, today):
     return _out(items, today)
 
 
-def parse_donttell(text, today):
-    """Don't Tell Comedy: pop-up shows, the address sent to ticket holders; the part of town is public. Sonoma's stay out."""
-    a, items = _a(), []
-    for l in a._soup(text).select('a.show-card-link[href^="/shows/"]'):
-        t = a._txt(l.parent)
-        m = _re.match(r"[A-Z][a-z]+day, ([A-Z][a-z]+ \d{1,2}) (?:San Francisco - |[A-Z][\w ]+ County - )(.+?) (?:\d\d\+|Indoor|Outdoor)", t)
-        tm = _re.search(r"(\d{1,2}:\d{2} [AP]M) Tickets", t)
-        if m and "sonoma" not in l["href"]:
-            place = _re.sub(r", CA\b", "", m.group(2)).strip()
-            items.append(("Don't Tell Comedy", a._day(m.group(1), today), tm.group(1) if tm else "", f"Don't Tell Comedy: {place}", "https://www.donttellcomedy.com" + l["href"], "", "21+" if "21+" in t else "", "", ""))
-    return _out(items, today, True)
-
-
 def ticketweb(room, site=""):
     """TicketWeb's list on a room's own page (Brick & Mortar, Neck of the Woods, August Hall, Bimbo's, Uptown Napa)."""
     def read(text, today):
@@ -403,6 +394,78 @@ def parse_cheaper(text, today):
     return _out(items, today, True)
 
 
+def venuepilot(rooms, page):
+    """VenuePilot's public list, as the room's own page asks for it (Ivy Room, Ashkenaz). Classes stay out."""
+    def read(text, today):
+        import city_seattle
+        return [r for r in city_seattle._venuepilot(rooms, page)(text, today) if not _SKIP.search(r["title"])]
+    return read
+
+
+def tockify(room, cal, page):
+    def read(text, today):
+        import json as _json
+        from zoneinfo import ZoneInfo
+        a, items = _a(), []
+        import datetime as _dt
+        for e in _json.loads(text).get("events") or []:
+            c, when = e.get("content") or {}, e.get("when") or {}
+            ms, title = (when.get("start") or {}).get("millis"), ((c.get("summary") or {}).get("text") or "").strip()
+            if not ms or when.get("allDay") or not title:
+                continue
+            t, uid, pic = _dt.datetime.fromtimestamp(ms / 1000, tz=ZoneInfo(TZ)), e.get("eid") or {}, (c.get("imageSets") or [{}])[0]
+            img = f"https://d3flpus5evl89n.cloudfront.net/{pic['ownerId']}/{pic['id']}/scaled_640.jpg" if pic.get("id") and pic.get("ownerId") else ""
+            link = c.get("customButtonLink") or ""
+            items.append((room, t.date(), a._clock(t.strftime("%I:%M %p")), title, f"https://tockify.com/{cal}/detail/{uid.get('uid')}/{uid.get('tid')}" if uid.get("uid") else page,
+                          img, a._sv()._norm_age(((c.get("description") or {}).get("text") or "")[:1500]), "", link if link.startswith("http") else ""))
+        return _out(items, today)
+    return read
+
+
+_DNA_SKIP = _re.compile(r"(?i)wrestling|bondage|\bmovie\b|screening|street fest|hubba")
+
+
+def parse_dna(text, today):
+    """DNA Lounge's own calendar file; each night's page is its address. Burlesque, wrestling and films stay out."""
+    rows = []
+    for r in readers.google_calendar("DNA Lounge", "https://www.dnalounge.com/calendar/")(text, today):
+        if not _DNA_SKIP.search(r["title"]) and not _SKIP.search(r["title"]) and "AM" not in r["time"]:
+            r["venueUrl"] = f"https://www.dnalounge.com/calendar/{r['date'][:4]}/{r['date'][5:]}.html"
+            rows.append(r)
+    return rows
+
+
+def parse_makeout(text, today):
+    """Make-Out Room types its calendar by hand: a day, its date, then each show's acts down to its hours. Bands only; its
+    many DJ nights are left out."""
+    a, items, day, lines = _a(), [], None, []
+    for line in a._soup(text).get_text("\n", strip=True).split("\n"):
+        line = _re.sub(r"[\u200b\s]+", " ", line).strip()
+        m = _re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", line)
+        if m:
+            day, lines = a._day(f"{_MON[int(m.group(1)) - 1]} {m.group(2)}, {m.group(3)}", today), []
+            continue
+        tm = _re.search(r"(\d{1,2}(?::\d{2})?\s*pm)\s*-\s*\d{1,2}(?::\d{2})?\s*[ap]m", line, _re.I)
+        if not day or not line:
+            continue
+        if not tm:
+            lines.append(line)
+            continue
+        act = []
+        for x in lines:
+            if x.strip("~ ") == "" and act:
+                break
+            if x.strip("~ "):
+                act.append(x.strip("~ "))
+            if x.endswith("~"):
+                break
+        t = _re.sub(r"\s+", " ", " ".join(act)).strip(" -~")
+        if t and len(t) < 90 and not _re.search(r"(?i)\bDJs?\b|karaoke|#|^free$", " ".join(lines)):
+            items.append(("Make-Out Room", day, a._clock(tm.group(1)), t.title() if t.isupper() else t, "https://www.makeoutroom.com/events", "", "21+", "", ""))
+        lines = []
+    return _out(items, today)
+
+
 SOURCES = [
     {"name": "Great American Music Hall (See Tickets)", "parser": seetickets("Great American Music Hall"), "urls": ["https://gamh.com/calendar/"]},
     {"name": "The Chapel (See Tickets)", "parser": seetickets("The Chapel"), "urls": ["https://thechapelsf.com/music/"]},
@@ -413,24 +476,21 @@ SOURCES = [
     {"name": "The Midway (calendar)", "parser": parse_midway, "urls": ["https://themidwaysf.com/events/"]},
     {"name": "The Lost Church (calendar)", "parser": parse_lostchurch, "urls": ["https://thelostchurch.org/san-francisco/"]},
     {"name": "Club Fox (calendar)", "parser": parse_clubfox, "urls": ["https://clubfoxrwc.com/"]},
-    {"name": "Don't Tell Comedy (calendar)", "parser": parse_donttell, "urls": ["https://www.donttellcomedy.com/cities/san-francisco/"]},
     {"name": "Sweetwater Music Hall (RHP)", "parser": readers.rhp("Sweetwater Music Hall", "sweetwater-music-hall"), "urls": ["https://sweetwatermusichall.com/events/"]},
-    {"name": "The Starry Plough (RHP)", "parser": readers.rhp("The Starry Plough", "the-starry-plough-pub"), "urls": ["https://thestarryplough.com/calendar/"]},
+    {"name": "The Starry Plough (RHP)", "parser": readers.rhp("The Starry Plough", "the-starry-plough-pub"), "urls": ["https://www.thestarryplough.com/"]},
     {"name": "Boom Boom Room (RHP)", "parser": readers.rhp("Boom Boom Room", "client-club-demo"), "urls": ["https://boomboomroom.com/events/"]},
     {"name": "The Function (SeatEngine)", "parser": readers.seatengine("The Function", "https://the-function.seatengine-sites.com/events", TZ), "urls": ["https://the-function.seatengine-sites.com/events"]},
     {"name": "Alameda Comedy Club (SeatEngine)", "parser": readers.seatengine("Alameda Comedy Club", "https://www.alamedacomedy.com/events", TZ), "urls": ["https://www.alamedacomedy.com/events"]},
     {"name": "Biscuits & Blues (Squarespace)", "parser": readers.squarespace("Biscuits & Blues", "https://www.biscuitsandblues.com/find-a-show"), "urls": ["https://www.biscuitsandblues.com/find-a-show?format=json"]},
     {"name": "Dawn Club (Squarespace)", "parser": readers.squarespace("Dawn Club", "https://www.dawnclub.com/music"), "urls": ["https://www.dawnclub.com/music?format=json"]},
-    {"name": "The Knockout (Squarespace)", "parser": readers.squarespace("The Knockout", "https://theknockoutsf.com/calendar2"), "urls": ["https://theknockoutsf.com/calendar2?format=json"]},
-    {"name": "Benders Bar (Squarespace)", "parser": readers.squarespace("Benders Bar", "https://www.bendersbar.com/events"), "urls": ["https://www.bendersbar.com/events?format=json"]},
     {"name": "The Sound Room (Squarespace)", "parser": readers.squarespace("The Sound Room", "https://www.soundroom.org/events"), "urls": ["https://www.soundroom.org/events?format=json"]},
-    {"name": "El Rio (Squarespace)", "parser": readers.squarespace("El Rio", "https://www.elriosf.com/home"), "urls": ["https://www.elriosf.com/home?format=json"]},
-    {"name": "Ivy Room (Squarespace)", "parser": readers.squarespace("Ivy Room", "https://www.ivyroom.com/shows"), "urls": ["https://www.ivyroom.com/shows?format=json"]},
-    {"name": "Ashkenaz (Squarespace)", "parser": readers.squarespace("Ashkenaz", "https://www.ashkenaz.com/shows"), "urls": ["https://www.ashkenaz.com/shows?format=json"]},
     {"name": "The Lab (Squarespace)", "parser": readers.squarespace("The Lab", "https://www.thelab.org/projects"), "urls": ["https://www.thelab.org/projects?format=json"]},
     {"name": "Piedmont Piano Company (Squarespace)", "parser": readers.squarespace("Piedmont Piano Company", "https://piedmontpiano.com/calendar"), "urls": ["https://piedmontpiano.com/calendar?format=json"]},
-    {"name": "HopMonk Tavern Novato (Squarespace)", "parser": readers.squarespace("HopMonk Tavern Novato", "https://www.hopmonk.com/livemusic"), "urls": ["https://www.hopmonk.com/livemusic?format=json"]},
-    {"name": "Kilowatt (Squarespace)", "parser": readers.squarespace("Kilowatt", "https://kilowattbar.com/events"), "urls": ["https://kilowattbar.com/events?format=json"]},
+    {"name": "Ivy Room (VenuePilot)", "parser": venuepilot({"Ivy Room": "Ivy Room", "The Ivy Room": "Ivy Room"}, "https://www.ivyroom.com/shows"), "venuepilot": 992, "urls": ["https://www.venuepilot.co/graphql"]},
+    {"name": "Ashkenaz (VenuePilot)", "parser": venuepilot({"Ashkenaz": "Ashkenaz", "Ashkenaz Music & Dance Community Center": "Ashkenaz"}, "https://www.ashkenaz.com/shows"), "venuepilot": 1228, "urls": ["https://www.venuepilot.co/graphql"]},
+    {"name": "El Rio (Tockify)", "parser": tockify("El Rio", "elriosf2", "https://www.elriosf.com/home"), "urls": ["https://tockify.com/api/ngevent?max=200&calname=elriosf2&startms=1798761600000"]},
+    {"name": "DNA Lounge (calendar)", "parser": parse_dna, "urls": ["https://cdn.dnalounge.com/calendar/dnalounge.ics"]},
+    {"name": "Make-Out Room (calendar)", "parser": parse_makeout, "urls": ["https://www.makeoutroom.com/events"]},
     {"name": "Brick & Mortar Music Hall (TicketWeb)", "parser": ticketweb("Brick & Mortar Music Hall"), "urls": ["https://www.brickandmortarmusic.com/calendar/"]},
     {"name": "Neck of the Woods (TicketWeb)", "parser": ticketweb("Neck of the Woods"), "urls": ["https://www.neckofthewoodssf.com/calendar/"]},
     {"name": "August Hall (TicketWeb)", "parser": ticketweb("August Hall"), "urls": ["https://www.augusthallsf.com/"]},
@@ -452,23 +512,12 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # bayarea/captures/, and `python3 new_city.py readers bayarea` says which reader fits.
 CAPTURE = [             # pages to look at while writing a room's reader (saved to bayarea/captures)
-    ("biscuits-json", "https://www.biscuitsandblues.com/find-a-show?format=json"),
-    ("dawnclub-json", "https://www.dawnclub.com/music?format=json"),
-    ("knockout-json", "https://theknockoutsf.com/calendar2?format=json"),
-    ("benders-json", "https://www.bendersbar.com/events?format=json"),
-    ("soundroom-json", "https://www.soundroom.org/events?format=json"),
-    ("elrio-home", "https://www.elriosf.com/home"),
-    ("ivyroom-shows", "https://www.ivyroom.com/shows"),
-    ("ashkenaz-shows", "https://www.ashkenaz.com/shows"),
-    ("piedmont-json", "https://piedmontpiano.com/calendar?format=json"),
-    ("hopmonk-music", "https://www.hopmonk.com/livemusic"),
-    ("kilowatt-json", "https://kilowattbar.com/events?format=json"),
-    ("tommyts-events", "https://tommyts-com.seatengine.com/events"),
-    ("function-events", "https://the-function.seatengine-sites.com/events"),
-    ("dna-ics", "https://cdn.dnalounge.com/calendar/dnalounge.ics"),
-    ("gilman-showslinger", "https://www.924gilman.org/shows"),
-    ("foxoakland2", "https://thefoxoakland.com/listings/"),
-    ("independent2", "https://www.theindependentsf.com/calendar/"),
+    ("hopmonk-eventim", "https://wl.eventim.us/HopMonkNovato"),
+    ("kilowatt-dice", "https://dice.fm/event/ekoyq2-disco-dive-dj-night-30th-dec-kilowatt-san-francisco-tickets"),
+    ("knockout-page", "https://theknockoutsf.com/"),
+    ("presidio", "https://www.presidiotheatre.org/shows/"),
+    ("gilman-page", "https://www.924gilman.org/"),
+    ("ivyroom-vp", "https://www.ivyroom.com/shows"),
 ]
 
 
