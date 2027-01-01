@@ -430,11 +430,6 @@ html.ros-app .bph-ask{color:#3a2a1e;font-size:15px}
 .bp-lab{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);font-weight:600}
 .bp-nt{font-family:'Alfa Slab One',serif;color:var(--forest);font-size:19px}
 .bp-ns{font-size:13.5px}
-.reg-night{margin:0 0 18px;flex-wrap:wrap;gap:0 14px}
-.reg-night>div{flex:1 1 220px;min-width:0}
-.reg-night .bp-ns{font-size:15px;line-height:1.45;margin-top:3px}
-.reg-night .bp-ns a{color:inherit}
-.reg-night .bp-go{margin-left:0;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .bp-go{margin-left:auto;font-family:'Oswald',sans-serif;font-size:13px;color:var(--rust);font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .bp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 0}
 .bp-stat{background:rgba(243,234,215,.1);border:1px solid rgba(243,234,215,.28);border-radius:9px;padding:10px 12px;color:var(--cream);min-width:0}
@@ -4033,30 +4028,6 @@ function syncFollowingPill(){
 }
 // Venue links above search results (Sep 30 2026): whole venue directory, drawn
 // even when no show matched; a date in the search is set aside first.
-// Regular nights a room announces late (Jan 1 2027, Nick, looking for Kill Tony: "not the weekly one"). A taping is listed
-// as a show only once the club posts its date. Until then a search for it, and the room's own page, say when it
-// usually happens and where tickets come from. No dates are made up here. Once the club posts one, the card points to it.
-const REGULAR_NIGHTS = { aus: [
-  { title: 'Kill Tony', venue: 'Comedy Mothership', find: /\bkill ?ton|hinchcliffe/i,
-    when: 'Most Mondays at 8 PM', where: 'Comedy Mothership, Fat Man room',
-    none: 'The club hasn\u2019t posted the next taping yet. When it does, tickets go by online draw.',
-    some: 'Tickets go by online draw.',
-    url: 'https://comedymothership.com/killtony', link: 'Ticket draw' }
-] };
-function regularNight(venue){
-  const q = (state.q || '').trim();
-  const r = (REGULAR_NIGHTS[currentCity()] || []).find(x => venue ? x.venue === venue : x.find.test(q));
-  if(!r) return null;
-  const today = pacificTodayISO();
-  const next = sortShows((state.shows || []).filter(s => s.venue === r.venue && s.date >= today && r.find.test(s.title || '')))[0];
-  const box = document.createElement('div');
-  box.className = 'bp-next reg-night';
-  box.innerHTML = '<div><div class="bp-lab">' + esc(r.when) + '</div><div class="bp-nt">' + esc(r.title) + '</div>'
-    + '<div class="bp-ns">' + (venue ? '' : '<a href="#/venue/' + encodeURIComponent(venueSlug(r.venue)) + '">' + esc(r.where) + '</a>. ')
-    + (next ? 'Next taping: <a href="#/show/' + encodeURIComponent(next._slug || makeSlug(next)) + '">' + esc(fmtShort(next.date)) + '</a>. ' + esc(r.some) : esc(r.none)) + '</div></div>'
-    + '<a class="bp-go" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.link) + ' \u2192</a>';
-  return box;
-}
 function venueMatchChips(){
   let q = (state.q || '').trim();
   if(!q || /^@/.test(q)) return null;
@@ -4265,13 +4236,11 @@ function render(){
     if(!state.picks && !state.following && !state.myShows){
       const vc = venueMatchChips(); if(vc) wrap.insertBefore(vc, wrap.firstChild);
       const bc = bandMatchChips(); if(bc) wrap.insertBefore(bc, wrap.firstChild);
-      const rn = regularNight(); if(rn) wrap.insertBefore(rn, wrap.firstChild);
       mountPastMatches(wrap);
     }
     return;
   }
 
-  { const rn = regularNight(); if(rn) wrap.appendChild(rn); }
   { const bc = bandMatchChips(); if(bc) wrap.appendChild(bc); }
   { const vc = venueMatchChips(); if(vc) wrap.appendChild(vc); }
 
@@ -5332,7 +5301,6 @@ function renderVenues(){
     if(!q) head.insertAdjacentHTML('beforeend', '<div class="venue-most" data-vmost hidden></div>');
     wrap.appendChild(head);
     if(!isOnlineVenue(vname)) mountVenuePhoto(head, vname);
-    if(!pastMode && !q){ const rn = regularNight(vname); if(rn) wrap.appendChild(rn); }
     if(!pastMode){
       if(vshows.length){
         venueCalendar(wrap, vshows);
