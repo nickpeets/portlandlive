@@ -1,8 +1,8 @@
 Bay Area: build for 2027-01-01
-  Further Out: 0 Ticketmaster events; rooms we don't carry: Uptown Theatre Napa (Napa) 44; Napa Music Hall (Napa) 16; Shoreline Amphitheatre (Mountain View) 9; Bankhead Theater - Livermore Valley PAC (Livermore) 5; Mystic Theatre (Petaluma) 4; Napa Valley Expo (Napa) 3; The Club at Napa Music Hall (Napa) 2
+  Further Out: 67 Ticketmaster events; rooms we don't carry: Bankhead Theater - Livermore Valley PAC (Livermore) 5; The Club at Napa Music Hall (Napa) 2
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 15 skipped as cancelled/offsale
-  Ticketmaster: 1068 events -> 29 matched to venue rows, 935 added
-  Not shows: 54 row(s) dropped
+  Ticketmaster: 1168 events -> 29 matched to venue rows, 1030 added
+  Not shows: 56 row(s) dropped
       - Neck of the Woods: Karaoke Tuesday
       - Neck of the Woods: Karaoke Tuesday
       - Neck of the Woods: Karaoke Tuesday
@@ -43,23 +43,23 @@ Bay Area: build for 2027-01-01
       - Neck of the Woods: Karaoke Tuesday
       - Neck of the Woods: Karaoke Tuesday
       - Neck of the Woods: Karaoke Tuesday
-  Show kinds: {'music': 3, 'other': 2}
-  Ticketmaster: 11 resale-only links replaced with the venue's own page
-  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
-  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
-  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
-  Affiliate links: 490 Ticketmaster, 0 Vivid resale, of 881 shows
-  Affiliate audit: 490 tracked link(s); 0 need a look
-::warning::Bay Area affiliate links: no Vivid resale links (catalog not fetched, or VIVID_ZIPS / VIVID_ALIASES don't fit this city)
-  HEALTH: venue Affiliate links, kind note, text no Vivid resale links (catalog not fetched, or VIVID_ZIPS / VIVID_ALIASES don't fit this city)
+  Show kinds: {'music': 3, 'other': 5}
+  Ticketmaster: 115 resale-only links replaced with the venue's own page
+  Further Out: 62 show(s) at 4 rooms
+  Vivid: 1040 catalog nights at our rooms -> 504 resale links
+  Vivid venues we don't carry (top): San Francisco Playhouse 228; Punch Line San Francisco 134; American Conservatory Theater - Toni Rembe Theater 72; Coastal Repertory Theatre 57; Hillbarn Theatre 51; Bankhead Theater - Livermore Valley PAC 48; Fillmore San Francisco 46; Lesher Center for the Arts - Margaret Lesher Theatre 44; Yoshis Jazz Club - Oakland 42; Klein Field At Sunken Diamond 35; The Midway - San Francisco 34; American Conservatory Theater - The Strand Theater 34; Zellerbach Hall 32; Lesher Center for the Arts - Hofmann Theatre 30; Cafe Du Nord at Swedish American Hall 29; Cardinal Softball Stadium 29; Fox Theatre Redwood City 29; Herbst Theatre 28; SF Masonic Auditorium 28; Presidio Theatre Performing Arts Center 25; Weill Hall at Sonoma State University 24; Maples Pavilion 23; Marin Theatre Company 22; Hopmonk Tavern - Novato 17; War Memorial Gymnasium 17; Haas Pavilion 16; Berkeley Playhouse 16; Audio 15; The Event at Graton Resort and Casino 15; SF Jazz Center - Miner Auditorium 15
+  Affiliate links: 553 Ticketmaster, 504 Vivid resale, of 974 shows
+  Affiliate audit: 553 tracked link(s); 0 need a look
   band edits: 5
-  Act keys: 805 rows with acts, 805 first seen today (805 upcoming)
-  note: posters: www.ticketweb.com: ChallengeError: challenge signature 'One moment' from https://www.ticketweb.com/event/full-circl
-  Posters: 0 show(s) had none, 0 still do; 115 page(s) opened; {"the show's own page": 56, "the act's own photo": 2}
-  Map: 48 of 48 rooms have a spot
-Archive: +4 new past show(s), 4 total in archive.json
-  Pages: 881 show pages, 48 venue pages; 0 festival pages; hubs tonight 4, week 24, weekend 15 (/bayarea)
-Wrote 881 Bay Area shows across 48 venues ({'ticketmaster': 881}); 48 rooms in venues.json
+  Act keys: 889 rows with acts, 84 first seen today (84 upcoming)
+  note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/full-circle-boys-brick-and-mortar-
+  Posters: 0 show(s) had none, 0 still do; 24 page(s) opened; {"the show's own page": 56, "the act's own photo": 2}
+  Picks: 7 candidates, 5 with a Deezer match; top buzz: Jodeci - 35th Anniversary To (147,650); ILLENIUM (18+) (131,023); AJ McLean presents Alexander (19,973); Pepper w/ Bumpin Uglies (17,967); STS9 - 1/15 (18+) (3,457)
+  Map: 78 of 79 rooms have a spot; none for: Greek Theatre Berkeley
+  News: 2 new line(s): 3 new venues on the calendar: The Guild Theatre, Shoreline Amphitheatre and Toyota Pavilion at Concord.; Further Out: Uptown Theatre Napa, Napa Music Hall, Mystic Theatre and 1 more — new on the calendar. Tap Further Out.
+Archive: +0 new past show(s), 4 total in archive.json
+  Pages: 974 show pages, 79 venue pages; 0 festival pages; hubs tonight 4, week 24, weekend 15 (/bayarea)
+Wrote 974 Bay Area shows across 55 venues ({'ticketmaster': 974}); 79 rooms in venues.json
      115  Punch Line Comedy Club - San Francisco
      113  Cobb's Comedy Club
       91  The Independent
@@ -67,15 +67,18 @@ Wrote 881 Bay Area shows across 48 venues ({'ticketmaster': 881}); 48 rooms in v
       44  August Hall
       41  Brick and Mortar Music Hall
       41  The Castro Theatre
+      40  Uptown Theatre Napa
       38  Cafe Du Nord
       34  The Chapel
       25  Fox Theater - Oakland
       23  The Masonic
+      23  The Guild Theatre
       19  The Regency Ballroom
       17  Feinstein's at The Nikko
       17  Warfield
       16  Historic BAL Theatre
       16  Oakland Arena
+      15  Napa Music Hall
       15  Palace of Fine Arts
       14  Cornerstone
       14  War Memorial Opera House
@@ -91,12 +94,9 @@ Wrote 881 Bay Area shows across 48 venues ({'ticketmaster': 881}); 48 rooms in v
        7  Great American Music Hall
        7  Curran Theatre
        7  Greek Theatre-U.C. Berkeley
+       7  Shoreline Amphitheatre
        6  Golden Gate Theater
        4  Brick & Mortar Music Hall
+       4  Mystic Theatre
        4  Golden Gate Park
        3  Zellerbach Auditorium
-       3  Cow Palace
-       3  Paramount Theatre Oakland
-       2  Pier 48
-       2  Pier 80 - San Francisco
-       2  The Theater at Bill Graham Civic Auditorium
