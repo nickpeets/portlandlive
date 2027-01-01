@@ -849,11 +849,12 @@ def city_card(show, act, path, fetch=None):
     a = d.textlength(venue, font=_font(m))
     w = a + d.textlength(day, font=bar(m + 6)) + 124
     x, cut = (W - w) / 2, (W - w) / 2 + a + 62
+    back = min((im.getpixel((c, int(y))) for c in range(20, 60, 4)), key=sum)   # the page beside the ticket (Austin's sky gets darker down the page), not a star
     d.rounded_rectangle((x, y, x + w, y + h), 10, fill=RUST)
     for v in (y, y + h):
-        d.ellipse((cut - 11, v - 11, cut + 11, v + 11), fill=im.getpixel((20, 700)))
+        d.ellipse((cut - 11, v - 11, cut + 11, v + 11), fill=back)
     for v in range(int(y) + 18, int(y + h) - 14, 10):
-        d.rectangle((cut - 1.5, v, cut + 1.5, v + 5), fill=im.getpixel((20, 700)))
+        d.rectangle((cut - 1.5, v, cut + 1.5, v + 5), fill=back)
     d.text((x + 31, y + h / 2), venue, font=_font(m), fill=CREAM, anchor="lm")
     d.text((cut + 31, y + h / 2), day, font=bar(m + 6), fill=CREAM, anchor="lm")
     im.save(path, quality=90)

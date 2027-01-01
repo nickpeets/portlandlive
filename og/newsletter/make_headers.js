@@ -52,7 +52,7 @@ const wv=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="6" rx="3" fill="
 const scene=`<path d="${D}" fill="#ffd9a0"/><g clip-path="url(#d)"><circle cx="540" cy="560" r="86" fill="#fff1cf"/>${sky}${hills}<rect x="280" y="${W}" width="520" height="160" fill="${LAKE}"/>${br}${bats}${wv(500,738,84)}${wv(346,746,60)}${wv(660,752,70)}${wv(430,782,50)}${wv(560,790,90)}</g>`;
 const one=sky.replace(MID,'#a95012');
 const band=`<path d="M0 590Q300 540 700 584T1640 566V720H0Z" fill="#9c480a"/>${[-60,500,1060].map(x=>`<g transform="translate(${x-280*1.09} ${640-640*.95}) scale(1.09 .95)">${one}</g>`).join('')}<rect y="608" width="1640" height="112" fill="#a95012"/><rect y="640" width="1640" height="80" fill="#2a6472"/>${[[40,658,90],[640,660,120],[900,654,70],[1130,664,110],[1420,656,90],[170,690,70],[560,694,80],[800,690,130],[1290,692,120],[1540,694,70]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="6" rx="3" fill="#7fb3b8"/>`).join('')}`;
-const flock=[[560,96,.8,-10],[650,150,.6,12],[720,82,1.1,-8],[840,128,.8,14],[930,70,.7,-12],[1040,120,1.2,8],[1160,78,.8,-14],[1250,140,.7,10],[1350,88,1.1,-6],[1470,130,.8,12],[1560,78,.6,-10],[1590,190,.9,14],[90,120,.7,10],[60,250,.9,-12]].map(a=>bat(...a,'#c0621f')).join('');
+const flock=[[560,96,.8,-10],[650,150,.6,12],[720,82,1.1,-8],[840,128,.8,14],[930,70,.7,-12],[1040,120,1.2,8],[1160,78,.8,-14],[1250,140,.7,10],[1350,88,1.1,-6],[1470,130,.8,12],[1560,78,.6,-10],[1590,190,.9,14],[90,120,.7,10],[60,250,.9,-12]].map(a=>bat(...a,'#3b1a05')).join('');
 return {scene,band,flock}})();
 
 const rain=(col,sd,c2)=>{const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;let o='';for(let i=0;i<(c2||80);i++){const x=rnd()*1660,y=rnd()*470-20,l=28+rnd()*34;
@@ -61,16 +61,17 @@ const rain=(col,sd,c2)=>{const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;let
 const mast=(k,h,fill)=>{const s=fs.readFileSync(R+`mast/${k}.svg`,'utf8');const [w,hh]=s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
  return s.replace(/<svg[^>]*>/,`<svg x="452" y="${206}" width="${w*h/hh}" height="${h}" viewBox="0 0 ${w} ${hh}">`)};
 const FONT=`<style>@font-face{font-family:A;src:url(data:font/ttf;base64,${b64('assets/AlfaSlabOne.ttf')})}body{margin:0}</style>`;
+const K=require('../austin/sky.js'),STARS=K.stars(1200,300,75,31,[[430,90,1180,310]]);   // Austin: a sunset with stars, no rain (Jan 1 2027)
 // the layers, back to front (make_moving.js puts moving rain, bats and drops between them)
-const parts=c=>({back:`<rect width="1200" height="420" fill="${c.bg}"/>`,sky:`<g transform="translate(0 -26) scale(.7317)">${c.art.flock||rain(c.rain,c.seed)}</g>`,band:`<g transform="translate(0 -107) scale(.7317)">${c.art.band}</g>`,
-ring:`<path transform="translate(${236-540*.56} ${18-176*.56}) scale(.56)" d="${D}" fill="none" stroke="${c.bg}" stroke-width="24" stroke-linejoin="round"/>`,
+const parts=c=>({back:c.stars?K.back(1200,420):`<rect width="1200" height="420" fill="${c.bg}"/>`,sky:(c.stars?K.svg(STARS):'')+`<g transform="translate(0 -26) scale(.7317)">${c.art.flock||rain(c.rain,c.seed)}</g>`,band:`<g transform="translate(0 -107) scale(.7317)">${c.art.band}</g>`,
+ring:c.stars?K.ring(D,420,236-540*.56,18-176*.56,.56):`<path transform="translate(${236-540*.56} ${18-176*.56}) scale(.56)" d="${D}" fill="none" stroke="${c.bg}" stroke-width="24" stroke-linejoin="round"/>`,
 drop:`<g transform="translate(${236-540*.56} ${18-176*.56}) scale(.56)">${c.art.scene}</g>`,words:`<text x="448" y="172" font-family="A" font-size="88" fill="#efe2c4">Rain Or Shows</text>${mast(c.key,c.h)}`});
 const header=c=>{const p=parts(c);return `${FONT}
 <svg width="1200" height="420" style="display:block"><defs><clipPath id="d"><path d="${D}"/></clipPath></defs>${p.back}${p.sky}${p.band}${p.ring}${p.drop}${p.words}</svg>`};
 const C=[{key:'portland',bg:'#2f4539',rain:'#4d6f5e',seed:11,art:portland,h:104},
 {key:'seattle',bg:'#33206b',rain:'#5a41a3',seed:7,art:seattle,h:92},
-{key:'austin',bg:'#4a2c1a',art:austin,h:96}];
-module.exports={C,parts,FONT};
+{key:'austin',stars:1,bg:'#53290f',art:austin,h:96}];
+module.exports={C,parts,FONT,STARS,D};
 if(require.main===module)(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:420}});
 for(const c of C){if(process.argv[2]&&process.argv[2]!==c.key)continue;if(!fs.existsSync(R+`mast/${c.key}.svg`))continue;
 await p.setContent(header(c));await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${__dirname}/header-${c.key}.jpg`,type:'jpeg',quality:88})}await b.close()})();
