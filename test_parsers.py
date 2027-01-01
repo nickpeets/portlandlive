@@ -2603,6 +2603,41 @@ def city_health_check():
     print("  ok   city health                   dead, blank, half-read, stuck and running-dry rooms all named; Portland's tables untouched")
 
 
+def record_stores_check():
+    """Jan 1 2027: in-stores at Easy Street Records (Seattle) and Waterloo Records (Austin). Both samples are rebuilt from
+    the pages' text, so they also try other tag layouts."""
+    import datetime as _dt
+    import city_seattle as cs, city_austin as ca
+    T, bad = _dt.date(2027, 1, 1), []
+    want = [("2027-01-09", "7:00 PM", "Princess Pulpit Live In-Store", "Free", "All Ages"),
+            ("2027-03-13", "7:00 PM", "Carissa's Wierd Live In-Store", "Free", "")]
+    page = ("<article><h1>IN-STORE EVENTS AT EASY STREET RECORDS</h1><p>Princess Pulpit Live In-Store</p><p>1/9/27 @ 7pm</p><p>Free &amp; All Ages</p>"
+            "<p>Music Quiz<br>Free to Play! All Ages! Kitchen Open Late (7:00PM)<br>1st Round: 6:30PM<br>2nd Round: 7:30PM</p><p>1/11/27</p>"
+            "<p>Carissa's Wierd Live In-Store</p><p>3/13/27 @ 7pm</p><p>Performance is Free;<br>to attend the Meet &amp; Greet, preorder</p>"
+            "<p>PAST IN-STORES ARCHIVE:</p><p>2018 In-Stores</p></article>")
+    for p in (page, page.replace("</p><p>", "<br>"), page.replace("Pulpit Live", "Pulpit<br>Live"), page.replace("1/9/27 @ 7pm", "<b>1/9/27</b> @ <i>7pm</i>")):
+        got = [(r["date"], r["time"], r["title"], r.get("price", ""), r["age"]) for r in cs.parse_easystreet(p, T)]
+        if got != want:
+            bad.append(f"easy street {got}")
+    post = lambda t, d, body="": (f'<entry><published>{d}T10:00:00-06:00</published><link rel="alternate" href="https://waterloorecords.com/blogs/store-events/x"/>'
+                                  f'<title>{t}</title><content type="html"><![CDATA[{body}]]></content></entry>')
+    feed = '<?xml version="1.0"?><feed><title>Waterloo Records - Store Events</title>' + "".join([
+        post("HAPPY HOLIDAYS AUSTIN!", "2026-12-30"),
+        post("WOMEN ON A MISSION Live Broadcast at Waterloo: Thursday, December 31st at 11:00am", "2026-12-29"),
+        post("JANE WIEDLIN Book Signing at Waterloo: Friday, February 19th at 7:00pm", "2026-12-29"),
+        post("THE WELL In-Store Performance &amp; Record Signing at Waterloo: Thursday, January 14th at 5:00pm", "2026-12-29",
+             '<img src="https://cdn.shopify.com/s/files/1/a/well.jpg?v=1">'),
+        post("VOXTROT In-Store Performance at Waterloo: Friday, February 27th at 5:30pm", "2026-02-10")]) + "</feed>"
+    got = [(r["date"], r["time"], r["title"], r["imageUrl"]) for r in ca.parse_waterloo(feed, T)]
+    if got != [("2027-01-14", "5:00 PM", "THE WELL In-Store Performance & Record Signing", "https://cdn.shopify.com/s/files/1/a/well.jpg")]:
+        bad.append(f"waterloo {got}")
+    if bad:
+        print("  FAIL record stores:", *bad, sep="\n    ")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   record stores                 Easy Street's in-stores, Waterloo's feed without signings, broadcasts or last year's posts")
+
+
 def seattle_dec31_check():
     """Dec 31 2026: the Triple Door's January was never opened, and a month grid's last cells are the next month's
     first days; Little Red Hen's next month is cal_jan27.html; Darrell's and Egan's typed lists."""
@@ -3530,6 +3565,11 @@ def venue_hunt_portland_check():
                ("Rock Creek Tavern", "Open Bluegrass Jam", "7:00 PM", False),
                ("Rock Creek Tavern", 'The BundyBand "Sweet Preserves" Jazz Band', "8:00 PM", False)]:
         bad.append(f"mcmenamins {got}")
+    got = sv.unread_reports(["High Limit Room (Afton)", "Alberta Street Pub", "Realm (realmpdx.com)"], [{"venue": "Realm"}],
+                            {"High Limit Room (Afton)": "ChallengeError: challenge status 202"})
+    if got != [("High Limit Room (Afton)", "could not be read: ChallengeError: challenge status 202"),
+               ("Alberta Street Pub", "could not be read: no answer")]:
+        bad.append(f"a venue that never opened must be named {got}")
     if bad:
         print("  FAIL venue hunt portland:", *bad, sep="\n    ")
         print("GATE FAILURE")
@@ -3690,6 +3730,7 @@ if __name__ == "__main__":
     city_archive_check()
     city_health_check()
     seattle_dec31_check()
+    record_stores_check()
     seattle_whole_lists_check()
     seattle_comedy_check()
     every_city_check()
