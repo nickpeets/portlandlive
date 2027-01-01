@@ -3461,6 +3461,109 @@ def dec29_crystal_fill_check():
     print("  ok   dec29 crystal fill             ballroom's own crystalballroompdx.com nights fill open dates only; Ringlers/bingo/tour out; poster/time/age read; Monqui row kept")
 
 
+def venue_hunt_portland_check():
+    """Jan 1 2027 venue hunt: Rose City Book Pub, High Limit Room, High Water Mark, Rock Creek Tavern, and the house music at
+    Edgefield and Grand Lodge."""
+    import datetime as _dt
+    T, bad = _dt.date(2027, 1, 1), []
+    rd = lambda f: open(os.path.join(HERE, "fixtures", f), encoding="utf-8").read()
+
+    def down(u):
+        raise IOError("down")
+    months = json.loads(rd("rosecitybookpub-jan2027.json"))
+    asked = []
+
+    def month(u):
+        asked.append(u[-7:])
+        return json.dumps(months.get(u[-7:], {"items": []}))
+    rows = sv.parse_rosecitybookpub(json.dumps(months["01-2027"]), T, month)
+    got = {(r["date"], r["time"], r["title"]) for r in rows}
+    if (len(rows) != 15 or asked != ["02-2027", "03-2027"] or ("2027-01-02", "4:00 PM", "Jazz: Sari Isreb Quintet") not in got
+            or ("2027-01-02", "7:00 PM", "Apple Seed") not in got or ("2027-02-13", "7:00 PM", "The Rose Pedals") not in got
+            or any(w in t for _, _, t in got for w in ("Trivia", "Zine", "Drink", "Writers", "Open Mic", "MtG", "CLOSED", "Craft"))
+            or rows[0]["address"] != "1329 NE Fremont St, Portland, OR 97212"):
+        bad.append(f"book pub {len(rows)} {asked} {sorted(got)}")
+    if len(sv.parse_rosecitybookpub(json.dumps(months["01-2027"]), T, down)) != 12:
+        bad.append("book pub: a month that fails should leave the months already read")
+    rows = sv.parse_highlimit(rd("highlimit-afton-jan2027.json"), T, down)
+    by = {(r["date"], r["title"]): r for r in rows}
+    if (len(rows) != 13 or by[("2027-01-01", "One Gladiator Fifty Leopards, Claire, Talking Doll, Dial")]["time"] != "7:30 PM"
+            or by[("2027-01-10", "Red Room Fest")]["time"] or by[("2027-01-09", "Red Room Fest")]["price"] != "$25\u201335"
+            or ("2027-01-14", "UnderRuneStuck #3") in by or ("2027-02-07", "Riley!") not in by
+            or by[("2027-03-02", "DYING FETUS")]["price"] != "$49.50" or not by[("2027-03-02", "DYING FETUS")].get("soldOut")
+            or ("2027-01-23", "Death Parade, Mu\u00f1eca, & Orc") not in by or ("2027-01-26", "Girl of Glass, Azshara, Surfaced & guests") not in by
+            or ("2027-03-16", "HAYWIRE SHOW ONE") not in by or ("2027-03-16", "HAYWIRE SHOW TWO") not in by
+            or any(r["age"] for r in rows)):
+        bad.append(f"high limit {len(rows)} {sorted(by)}")
+    opened = []
+
+    def night(u):
+        opened.append(u)
+        return ('<html><img src="https://www.treetix.com/templates/highwatermark/navbar-brand.png"><p>Doors 8 Show 8:30</p><p>Ages 21 &amp; Over</p>'
+                '<p>$15 advance</p><p>$20 at the door</p><img src="https://www.treetix.com/templates/highwatermark/images/events/2027-01-01-1-x.jpg?v=1"></html>')
+    page, tt = rd("highwatermark-jan2027.html"), "https://www.treetix.com/event?id=%s&cal=highwatermark"
+    rows = sv.parse_highwatermark(page, T, night, {tt % 204981: {"time": "8:30 PM", "price": "$10"}}, 0)
+    by = {r["date"]: r for r in rows}
+    if (len(rows) != 8 or "2027-01-05" in by or by["2027-01-08"]["title"] != "NATIONAL DIET with Exploding Whales, Sentient Meat"
+            or by["2027-05-24"]["title"] != "RUNNER AND BOBBY" or by["2027-05-24"]["time"] or len(opened) != 4 or tt % 204981 in opened
+            or by["2027-01-01"]["price"] != "$10" or by["2027-01-02"]["time"] != "8:30 PM" or by["2027-01-02"]["age"] != "21+"
+            or by["2027-01-02"]["price"] != "$15 adv / $20 door" or not by["2027-01-02"]["imageUrl"].endswith("/images/events/2027-01-01-1-x.jpg")):
+        bad.append(f"high water mark {len(rows)} opened {len(opened)} {by}")
+    for alt in (page.replace("</div><div>", "<br>"), page.replace("<div>Friday January 1</div>", "<div><b>Friday</b> <i>January 1</i></div>")):
+        if [(r["date"], r["title"]) for r in sv.parse_highwatermark(alt, T, None, {})] != [(r["date"], r["title"]) for r in rows]:
+            bad.append("high water mark: another layout reads differently")
+    saved = (sv._mcmenamins_session_get, sv._mcmenamins_filter_html, sv._mcmenamins_scroll_html, sv.MCMENAMINS_VENUES, sv.MCMENAMINS_FILL_VENUES)
+    files = {"46": "rockcreek", "3": "edgefield", "4": "grandlodge"}
+    try:
+        sv._mcmenamins_session_get = lambda s, u: "<html></html>"
+        sv._mcmenamins_filter_html = lambda s, t, vid: "<html></html>"
+        sv._mcmenamins_scroll_html = lambda s, vid, page_size=250: rd(f"mcmenamins-{files[vid]}-jan2027.html")
+        sv.MCMENAMINS_VENUES = {"46": "McMenamins Rock Creek Tavern"}
+        sv.MCMENAMINS_FILL_VENUES = {"3": "McMenamins Edgefield", "4": "McMenamins Grand Lodge"}
+        rows = sv.parse_mcmenamins("<html></html>", T)
+    finally:
+        (sv._mcmenamins_session_get, sv._mcmenamins_filter_html, sv._mcmenamins_scroll_html, sv.MCMENAMINS_VENUES, sv.MCMENAMINS_FILL_VENUES) = saved
+    got = sorted((r["venue"].replace("McMenamins ", ""), r["title"], r["time"], bool(r.get("_fill_only"))) for r in rows)
+    if got != [("Edgefield", "Blair Borax", "7:00 PM", True), ("Edgefield", "Uncle Mary and The Juke Joint Revival", "7:00 PM", True),
+               ("Grand Lodge", "Lucid Fusion", "7:30 PM", True), ("Grand Lodge", "The McAllister Four All-Star Band", "7:30 PM", True),
+               ("Rock Creek Tavern", "Irish Sundays Cary Novotny", "5:00 PM", False), ("Rock Creek Tavern", "Jawbone Flats", "8:00 PM", False),
+               ("Rock Creek Tavern", "Open Bluegrass Jam", "7:00 PM", False),
+               ("Rock Creek Tavern", 'The BundyBand "Sweet Preserves" Jazz Band', "8:00 PM", False)]:
+        bad.append(f"mcmenamins {got}")
+    if bad:
+        print("  FAIL venue hunt portland:", *bad, sep="\n    ")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   venue hunt portland            Book Pub months, High Limit's Afton list, High Water Mark's TreeTix nights, Rock Creek, Edgefield and Grand Lodge house music")
+
+
+def city_clock_check():
+    """Jan 1 2027: Batch, Mayfair and Little Longhorn (Austin) were two hours early: set_clock() missed the copy of
+    scrape_venues that the city files use. Read through each city's own readers, not through sv."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    import build_city as bc, city_austin as ca, city_bayarea as cb, city_seattle as cs
+    T, bad = _dt.date(2027, 1, 1), []
+    at = _dt.datetime(2027, 1, 3, 19, 0, tzinfo=_dt.timezone.utc)      # 1 PM in Austin, 11 AM on the coast
+    sqs = json.dumps({"upcoming": [{"title": "Sunday Bluegrass Jam", "startDate": int(at.timestamp() * 1000), "fullUrl": "/e/jam"}]})
+    ics = ("BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20270103T190000Z\nSUMMARY:One Night Band\nEND:VEVENT\n"
+           "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20270104T210000\nSUMMARY:Typed Zone Band\nEND:VEVENT\nEND:VCALENDAR\n")
+    try:
+        for city, want in ((ca, "1:00 PM"), (cs, "11:00 AM"), (cb, "11:00 AM"), (ca, "1:00 PM")):
+            bc.set_clock(city)
+            got = [r["time"] for r in ca._sqs("Batch", "https://www.batchatx.com/new-events")(sqs, T)]
+            got += [r["time"] for r in ca._gcal("Little Longhorn Saloon", "https://x.test")(ics, T)]
+            if got != [want, want, "9:00 PM"]:
+                bad.append(f"{city.__name__}: {got}, wanted {want}")
+            if cs._sv()._ASP_PDT != ZoneInfo(bc.TZ) or bc.bs._sv()._ASP_PDT != ZoneInfo(bc.TZ):
+                bad.append(f"{city.__name__}: the two copies of scrape_venues are on different clocks")
+    finally:
+        bc.set_clock(cs)
+    if bad:
+        raise SystemExit("FAIL city clock: " + "; ".join(bad))
+    print("  ok   city clock                     Austin's shared readers run on Austin time; Seattle and the Bay Area stay Pacific")
+
+
 def jan1_repair_check():
     """Jan 1 2027: on New Year's Day December's leftovers came back as December 2027; Little Red Hen's page was still
     December; Donn's Depot, Cactus Cafe and Wolves & People were read only as far as their first page."""
@@ -3612,3 +3715,5 @@ if __name__ == "__main__":
     dec29_crystal_fill_check()
     dec30_event_page_times_check()
     jan1_repair_check()
+    city_clock_check()
+    venue_hunt_portland_check()
