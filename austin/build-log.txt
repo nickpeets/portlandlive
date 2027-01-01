@@ -10,8 +10,8 @@ Austin: build for 2027-01-01
   note: next-month button failed (TimeoutError); kept 1 month(s)
   Evangeline Cafe (browser): 0 shows
   Pershing Hall (Prekindle): 6 shows
-  Cactus Cafe (UT events): 10 shows
-  Vulcan Gas Company: 10 shows
+  Cactus Cafe (UT events): 24 shows
+  Vulcan Gas Company: 9 shows
   Donn's Depot (EventON): 25 shows
   Still Austin Whiskey: 15 shows
   Jester King Brewery: 28 shows
@@ -32,7 +32,7 @@ Austin: build for 2027-01-01
   Continental Club Gallery (Timely): 52 shows
   C-Boy's Heart & Soul (Timely): 54 shows
   Radio Coffee / Radio/East / Rosewood (Prekindle): 102 shows
-  Sahara Lounge (month grid): 46 shows
+  Sahara Lounge (month grid): 44 shows
   Cap City Comedy Club (SeatEngine): 243 shows
   Comedy Mothership (list read in Chrome): 335 shows
   State Theatre + Paramount Theatre (list read in Chrome): 43 shows
@@ -47,10 +47,10 @@ Austin: build for 2027-01-01
   Gnar Bar: 28 shows
   Don't Tell Comedy: 5 shows
   The Creek and the Cave (calendar): 245 shows
-  Resound Presents (all rooms): 101 shows
+  Resound Presents (all rooms): 99 shows
   Saxon Pub (Tribe REST): 98 shows
   Flamingo Cantina (Tribe REST): 10 shows
-  Elephant Room (Bandzoogle): 141 shows
+  Elephant Room (Bandzoogle): 132 shows
   Sam's Town Point (Bandzoogle): 233 shows
   Kingdom (RHP): 16 shows
   Come and Take It Live (RHP): 23 shows
@@ -62,7 +62,7 @@ Austin: build for 2027-01-01
   Ticketmaster: 1 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
   Ticketmaster: 339 events -> 84 matched to venue rows, 250 added
   Addresses: 11 show(s) had another room's address; set to Austin's
-  Tidied titles: 3592 rows -> 3429
+  Tidied titles: 3592 rows -> 3430
   Not shows: 6 row(s) dropped
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo! w/ Christopher Seymore & The Slow Hands
       - C-Boy's Heart & Soul: Ginny’s Chicken $#!+ Bingo with Guitar Grady
@@ -78,44 +78,41 @@ Austin: build for 2027-01-01
   Address kept: 2027-01-01-sagebrush-the-mellows -> 2027-01-01-sagebrush-the-mellows-10pm-hayden-butler-late-night-chasen-wayne-htm-15-cash
   Address kept: 2027-01-02-sagebrush-shane-fitzgerald -> 2027-01-02-sagebrush-shane-fitzgerald-9-15pm-billy-broome-11-15pm-austin-stambaugh-15-cash
   Address kept: 2027-02-06-state-theatre-nurse-georgie-carroll -> 2027-02-06-stateside-theatre-nurse-georgie-carroll
-  Addresses kept: 3 show(s) whose title changed since the last feed
-  Vivid: 703 catalog nights at our rooms -> 475 resale links
-  Vivid venues we don't carry (top): Dell Diamond 80; Bastrop Opera House 40; UFCU Disch-Falk Field 35; Rockbox Theater 19; Red and Charline McCombs Field 18; Rodeo Austin - Luedecke Arena 16; Circuit of The Americas 15; Pinballz Kingdom 15; Austin VFW Post 8787 15; Barton Creek Square 13; Westwood Country Club 12; Trinity Street Playhouse 11; Q2 Stadium 10; Zilker Park 8; Darrell K Royal - Texas Memorial Stadium 8; Austin Scottish Rite Theater 7; UFCU Stadium - TX 6; Coupland Dance Hall 5; The Boot - Cattle Country Music Festival Grounds 4; Travis County Expo Center 4; St. David's Episcopal Church 4; San Gabriel Park 3; Strahan Arena at the University Events Center 3; Cheatham Street Warehouse 3; East View High School - Auditorium 2; The Marc 2; Devils Backbone Tavern 2; The Mansion (TFWC) - Austin 2; Klett Performing Art Center 1; The Fieldhouse at the Crossover 1
-  Affiliate links: 145 Ticketmaster, 475 Vivid resale, of 3240 shows
-  Affiliate audit: 145 tracked link(s); 0 need a look
-  HEALTH: venue Evangeline Cafe, kind empty, why fetched OK but the reader found no events
-  HEALTH: venue Batch, kind short, scraped 25, furthest 2027-01-30, days 29
-  HEALTH: venue Broken Spoke, kind short, scraped 35, furthest 2027-01-30, days 29
-  HEALTH: venue Cactus Cafe, kind short, scraped 10, furthest 2027-01-29, days 28
+  Address kept: 2027-01-02-antone-s-nightclub-gary-clark-jr-w-sana-sana-m-sica -> 2027-01-02-antone-s-nightclub-gary-clark-jr-w-support-tba
+  Addresses kept: 4 show(s) whose title changed since the last feed
+  Vivid: 704 catalog nights at our rooms -> 475 resale links
+  Vivid venues we don't carry (top): Dell Diamond 80; Bastrop Opera House 40; UFCU Disch-Falk Field 35; Rockbox Theater 19; Red and Charline McCombs Field 18; Rodeo Austin - Luedecke Arena 16; Circuit of The Americas 15; Pinballz Kingdom 15; Austin VFW Post 8787 15; Barton Creek Square 13; Westwood Country Club 12; Q2 Stadium 10; Trinity Street Playhouse 10; Zilker Park 8; Darrell K Royal - Texas Memorial Stadium 8; Austin Scottish Rite Theater 7; UFCU Stadium - TX 6; Coupland Dance Hall 5; The Boot - Cattle Country Music Festival Grounds 4; Travis County Expo Center 4; St. David's Episcopal Church 4; San Gabriel Park 3; East View High School - Auditorium 3; Strahan Arena at the University Events Center 3; Cheatham Street Warehouse 3; The Marc 2; Devils Backbone Tavern 2; The Mansion (TFWC) - Austin 2; Klett Performing Art Center 1; The Fieldhouse at the Crossover 1
+  Affiliate links: 144 Ticketmaster, 475 Vivid resale, of 3241 shows
+  Affiliate audit: 144 tracked link(s); 0 need a look
   HEALTH: venue Donn's Depot, kind short, scraped 25, furthest 2027-01-30, days 29
   band edits: 5
-  Act keys: 2733 rows with acts, 0 first seen today (0 upcoming)
+  Act keys: 2736 rows with acts, 15 first seen today (15 upcoming)
   note: posters: 5 show(s) left blank, the picture doesn't open: ['https://jpmccabemusic.com/img/JP.JPG']
-  Posters: 1172 show(s) had none, 629 still do; 12 page(s) opened; {"the club's own picture": 80, "the show's own page": 270, 'a band photo picked by hand': 133, "the act's own photo": 60}
-  Posters still missing: Sam's Town Point 152, San Jac Saloon 102, Carousel Lounge 95, Little Longhorn Saloon 80, Comedy Mothership 57, Sahara Lounge 41, Gnar Bar 28, Broken Spoke 22, Mohawk 8, C-Boy's Heart & Soul 6, Saxon Pub 4, The ABGB 4, Chess Club 4, Elysium 4, Stubb's 4, Swan Dive 4, The 13th Floor 4, Kingdom 3, Vulcan Gas Company 2, Cheer Up Charlies 2, Sagebrush 1, Barbarella 1, Flamingo Cantina 1
-  Picks: 8 candidates, 5 with a Deezer match; top buzz: Gary Clark Jr. w/ Support TB (105,438); Gary Clark Jr. (SOLO SET) w/ (105,438); Gary Clark Jr. (BLUES DUO SE (105,438); Big D and the Kids Table (w/ (4,991); Jackie Venson's 5th Annual J (147)
+  Posters: 1173 show(s) had none, 630 still do; 15 page(s) opened; {"the club's own picture": 80, "the show's own page": 270, 'a band photo picked by hand': 133, "the act's own photo": 60}
+  Posters still missing: Sam's Town Point 152, San Jac Saloon 102, Carousel Lounge 95, Little Longhorn Saloon 80, Comedy Mothership 57, Sahara Lounge 40, Gnar Bar 28, Broken Spoke 22, Mohawk 8, C-Boy's Heart & Soul 6, Saxon Pub 4, The ABGB 4, Chess Club 4, Elysium 4, Stubb's 4, Swan Dive 4, The 13th Floor 4, Kingdom 3, Vulcan Gas Company 2, Cactus Cafe 2, Cheer Up Charlies 2, Sagebrush 1, Barbarella 1, Flamingo Cantina 1
+  Picks: 8 candidates, 5 with a Deezer match; top buzz: Gary Clark Jr. w/ Sana Sana  (105,445); Gary Clark Jr. (SOLO SET) w/ (105,445); Gary Clark Jr. (BLUES DUO SE (105,445); Big D and the Kids Table (w/ (4,992); Jackie Venson's 5th Annual J (147)
   Map: 90 of 91 rooms have a spot; none for: Don't Tell Comedy
   News: 1 new line(s): This weekend: Free Week Jan 7-9. Full lineup on the site.
 Archive: +0 new past show(s), 108 total in archive.json
   SEO page skipped (name too long): show/2026-12-31-sahara-lounge-le-freak-c-est-chic-2027-nye-boogie-with-austin-bo...
-  Pages: 3300 show pages, 91 venue pages; 6 festival pages; hubs tonight 48, week 316, weekend 171 (/austin)
-  Sitemap: 3342 urls
+  Pages: 3301 show pages, 91 venue pages; 6 festival pages; hubs tonight 48, week 316, weekend 171 (/austin)
+  Sitemap: 3343 urls
 Wrote austin/newsletter/latest.html (7 nights, 3 pictures, 4 comedy, 0 Liner Notes)
 Wrote austin/tonight/posts.json (8 nights)
-Wrote 3240 Austin shows across 87 venues ({'ticketmaster': 249, 'venue feed': 2991}); 91 rooms in venues.json
+Wrote 3241 Austin shows across 87 venues ({'ticketmaster': 249, 'venue feed': 2992}); 91 rooms in venues.json
      245  The Creek and the Cave
      233  Sam's Town Point
      209  Comedy Mothership
      182  Sunset Strip Comedy Club
      168  Cap City Comedy Club
      168  The Velveeta Room
-     140  Elephant Room
      135  San Jac Saloon
+     131  Elephant Room
      126  Little Longhorn Saloon
      124  Continental Club
      114  Carousel Lounge
       98  Saxon Pub
-      60  Antone's Nightclub
+      59  Antone's Nightclub
       59  Radio Coffee & Beer
       56  East Austin Comedy Club
       52  Continental Club Gallery
@@ -123,8 +120,8 @@ Wrote 3240 Austin shows across 87 venues ({'ticketmaster': 249, 'venue feed': 29
       47  Fallout Theater
       44  ACL Live at the Moody Theater
       42  ColdTowne Theater
-      41  Sahara Lounge
-      40  Mohawk
+      40  Sahara Lounge
+      39  Mohawk
       37  Radio/East
       36  Banger's
       35  Broken Spoke
@@ -139,7 +136,7 @@ Wrote 3240 Austin shows across 87 venues ({'ticketmaster': 249, 'venue feed': 29
       25  Come and Take It Live
       25  Donn's Depot
       25  29th Street Ballroom
+      24  Cactus Cafe
       23  Scoot Inn
       23  Moody Center
       23  Stubb's
-      20  3TEN ACL Live
