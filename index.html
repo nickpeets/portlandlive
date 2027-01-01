@@ -17187,7 +17187,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
 .ad-dym .m span{font-size:16px;color:#5a4636}
 .ad-dym-go{flex:1 1 100%;height:48px;border-radius:24px;border:0;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
 /* ===== RAIN PAGES (Jan 1 2027, Nick: "following, board and you sections need work", next to the raindrops, tickets and taped photos) =====
-   The app's Following, Board, Messages list and profile pages. htmlhtml.ros-app.ros-rp is on only while one of them is showing (rainPage() in the
+   The app's Following, Board, Messages and profile pages. htmlhtml.ros-app.ros-rp is on only while one of them is showing (rainPage() in the
    app script): the city's dark color with rain behind, its moving raindrop at the top, shows as tickets, bands as photos, Board posts as
    paper notes. The only tape is on your own picture (Nick, Jan 1 2027: "cool, but it's being used a lot", and "weird on the board"). Colors come from --px-* (one line per city, by PHOTO LISTINGS above). */
 html{--rp-tk:#a84d25}html[data-city="sea"]{--rp-tk:#6a4bb8}html[data-city="aus"]{--rp-tk:#17606d}
@@ -17267,6 +17267,16 @@ html.ros-app.ros-rp #results .rp-top~.ap-guest :is(.rp-drop,h2){display:none}
 html.ros-app.ros-rp #results>.empty{color:#f6ecd6}
 html.ros-app.ros-rp #results>.dm-card:not(:has(.dm-row)){background:none;box-shadow:none}
 html.ros-app.ros-rp #results .dm-card{margin:22px 0 0;overflow:hidden;padding:4px 0}html.ros-app.ros-rp #results .dm-card-head{display:none}html.ros-app.ros-rp #results .dm-row{background:none}html.ros-app.ros-rp #results .dm-row:last-child{border-bottom:0}html.ros-app.ros-rp #results .dm-row.dm-unread{background:#f7ecd2}
+/* one conversation */
+html.ros-app.ros-rp #results .dm-thread{background:none}
+html.ros-app.ros-rp #results .dm-head{background:var(--px-bg);box-shadow:0 1px 0 rgba(246,236,214,.22)}
+html.ros-app.ros-rp #results .dm-head-name,html.ros-app.ros-rp #results .dm-head-name .dm-handle{color:#f6ecd6}
+html.ros-app.ros-rp #results .dm-msgs .empty,html.ros-app.ros-rp #results .dm-seen{color:#f6ecd6}
+html.ros-app.ros-rp #results .dm-day{background:none;color:#f6ecd6}
+html.ros-app.ros-rp #results .dm-msg{background:#fffdf6;color:#2b2420;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+html.ros-app.ros-rp #results .dm-msg.dm-mine{background:var(--rp-tk);color:#fff7e6}
+html.ros-app.ros-rp #results .dm-time{opacity:.8}
+html.ros-app.ros-rp #results .dm-typing{background:none}
 /* You, and a friend's page */
 html.ros-app.ros-rp #results .pf-page.ap-you .pf-head{margin:0;padding:30px 0 0 6px;background:none;gap:14px;align-items:center}
 html.ros-app.ros-rp #results .pf-page.ap-you .rp-ph{position:relative;flex:0 0 auto;padding:7px 7px 24px;background:#fffdf6;box-shadow:0 6px 16px rgba(0,0,0,.32);transform:rotate(-3deg)}
@@ -18413,13 +18423,13 @@ html.ros-app.ros-rp #results .pf-page .pf-stubs{margin:0 -16px;padding-left:16px
       catch(err){ return _listOf.apply(this, arguments); }
     };
   }
-  // Rain pages (Jan 1 2027): Following, the Board, the Messages list and profiles get the city's dark page with rain behind it,
+  // Rain pages (Jan 1 2027): Following, the Board, Messages and profiles get the city's dark page with rain behind it,
   // like our posts. The rain script loads the first time one opens and stops when you leave.
-  var RAIN_ON = '.ar,.rp-drop,.bd-card,.bd-write,.ap-face.band,.rp-ph,.ap-stats,.dm-card,.ap-alerts';
+  var RAIN_ON = '.ar,.rp-drop,.bd-card,.bd-write,.ap-face.band,.rp-ph,.ap-stats,.dm-card,.dm-msg,.ap-alerts';
   function rpOn(t){
     if(SW.open) return false;
     if(t === 'feed') return !(state.q && state.q.trim()) && (state.following || (state.myShows && !state._signedIn));
-    return t === 'board' || t === 'boardpost' || t === 'dms' || t === 'profile';
+    return t === 'board' || t === 'boardpost' || t === 'dms' || t === 'dm' || t === 'profile';
   }
   function rainPage(t){
     var on = rpOn(t);
