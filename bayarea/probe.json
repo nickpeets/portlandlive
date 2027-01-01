@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:45:11+00:00",
+  "at": "2027-01-01T11:00:35+00:00",
   "center": "37.7749,-122.4194",
   "radius": {
     "15": {
@@ -195,71 +195,91 @@
   },
   "aeg_ids": [],
   "captures": {
-    "bottomofthehill": {
-      "url": "https://www.bottomofthehill.com/calendar.html",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "independent": {
-      "url": "https://www.theindependentsf.com/calendar/",
-      "bytes": 120447,
+    "biscuits": {
+      "url": "https://www.biscuitsandblues.com/find-a-show",
+      "bytes": 624695,
       "via": "plain",
       "hints": [
-        "ticketweb.com"
+        "squarespace",
+        "squarespace",
+        "eventbrite.com",
+        "google.com/calendar",
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "gamh": {
-      "url": "https://gamh.com/calendar/",
-      "bytes": 252507,
+    "dawnclub": {
+      "url": "https://www.dawnclub.com/music",
+      "bytes": 580978,
       "via": "plain",
       "hints": [
-        "seetickets.us"
+        "squarespace",
+        "squarespace",
+        "eventbrite.com",
+        "google.com/calendar",
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "chapel": {
-      "url": "https://thechapelsf.com/music/",
-      "bytes": 111570,
+    "knockout": {
+      "url": "https://theknockoutsf.com/calendar2",
+      "bytes": 123013,
       "via": "plain",
       "hints": [
-        "seetickets.us"
+        "squarespace",
+        "squarespace",
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "rickshaw": {
-      "url": "https://rickshawstop.com/calendar/",
-      "error": "ChallengeError: challenge status 403 from https://rickshawstop.com/calendar/"
-    },
-    "cafedunord": {
-      "url": "https://cafedunord.com/calendar/",
-      "bytes": 416823,
+    "benders": {
+      "url": "https://www.bendersbar.com/liveshows",
+      "bytes": 233263,
       "via": "plain",
       "hints": [
-        "ticketweb.com"
+        "squarespace",
+        "squarespace",
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "brickmortar": {
-      "url": "https://www.brickandmortarmusic.com/",
-      "bytes": 262203,
+    "parkside": {
+      "url": "https://www.theeparkside.com/shows",
+      "error": "TLSHTTPError: HTTP 404 from https://www.theeparkside.com/shows"
+    },
+    "backroom": {
+      "url": "https://collections.humanitix.com/the-back-room-calendar",
+      "bytes": 204938,
       "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
+      "hints": [],
       "aeg_ids": []
     },
-    "neckofthewoods": {
-      "url": "https://www.neckofthewoodssf.com/calendar",
-      "bytes": 195262,
+    "soundroom": {
+      "url": "https://www.soundroom.org/events",
+      "bytes": 471751,
       "via": "plain",
       "hints": [
-        "ticketweb.com"
+        "squarespace",
+        "squarespace",
+        "eventbrite.com",
+        "google.com/calendar",
+        "squarespace"
       ],
       "aeg_ids": []
     },
     "boomboom": {
-      "url": "https://boomboomroom.com/",
-      "bytes": 252018,
+      "url": "https://boomboomroom.com/events/",
+      "bytes": 274049,
+      "via": "plain",
+      "hints": [
+        "etix.com",
+        "rhp-event"
+      ],
+      "aeg_ids": []
+    },
+    "starryplough": {
+      "url": "https://thestarryplough.com/calendar/",
+      "bytes": 179038,
       "via": "plain",
       "hints": [
         "etix.com",
@@ -268,57 +288,219 @@
       "aeg_ids": []
     },
     "dnalounge": {
-      "url": "https://www.dnalounge.com/calendar/",
-      "bytes": 4466,
+      "url": "https://www.dnalounge.com/calendar/latest.html",
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    },
+    "keysjazz": {
+      "url": "https://keysjazzbistro.com/upcoming-shows/",
+      "bytes": 329274,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "bimbos": {
-      "url": "https://bimbos365club.com/shows/",
-      "bytes": 234400,
+    "function": {
+      "url": "https://the-function.seatengine-sites.com/events",
+      "bytes": 6166,
       "via": "plain",
-      "hints": [
-        "ticketmaster.com",
-        "ticketweb.com",
-        "tribe-events"
-      ],
+      "hints": [],
       "aeg_ids": []
     },
-    "warfield": {
-      "url": "https://www.thewarfieldtheatre.com/events",
-      "bytes": 57167,
-      "via": "tls",
-      "hints": [
-        "axs.com",
-        "axs.com"
-      ],
+    "alamedacomedy": {
+      "url": "https://www.alamedacomedy.com/events",
+      "bytes": 20661,
+      "via": "plain",
+      "hints": [],
       "aeg_ids": []
     },
-    "regency": {
-      "url": "https://www.theregencyballroom.com/events",
-      "error": "ChallengeError: challenge status 403 from https://www.theregencyballroom.com/events"
-    },
-    "augusthall": {
-      "url": "https://www.augusthallsf.com/shows/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.augusthallsf.com/shows/"
-    },
-    "makeoutroom": {
-      "url": "https://www.makeoutroom.com/events",
-      "bytes": 63493,
+    "endgames": {
+      "url": "https://endgamesimprov.com/shows/",
+      "bytes": 230217,
       "via": "plain",
       "hints": [
         "eventbrite.com"
       ],
       "aeg_ids": []
     },
-    "elrio": {
-      "url": "https://www.elriosf.com/calendar",
-      "error": "TLSHTTPError: HTTP 404 from https://www.elriosf.com/calendar"
+    "comedyoakland": {
+      "url": "https://www.comedyoakland.com/shows.html",
+      "bytes": 753300,
+      "via": "browser",
+      "hints": [
+        "eventbrite.com"
+      ],
+      "aeg_ids": []
     },
-    "knockout": {
-      "url": "https://theknockoutsf.com/",
-      "bytes": 197033,
+    "roosterfeathers": {
+      "url": "https://rooster-t-feathers.seatengine-sites.com/events",
+      "bytes": 433354,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "bats": {
+      "url": "https://www.improv.org/shows",
+      "bytes": 369076,
+      "via": "plain",
+      "hints": [
+        "eventbrite.com"
+      ],
+      "aeg_ids": []
+    },
+    "cheaper": {
+      "url": "https://tickets.cttcomedy.com/events/",
+      "bytes": 80971,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "gilman": {
+      "url": "https://www.924gilman.org/tickets",
+      "bytes": 413344,
+      "via": "browser",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "lesher": {
+      "url": "https://www.lesherartscenter.org/events/all-events",
+      "bytes": 37314,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "bankhead": {
+      "url": "https://livermorearts.org/event-list/",
+      "bytes": 377840,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "augusthall": {
+      "url": "https://www.augusthallsf.com/",
+      "bytes": 284366,
+      "via": "plain",
+      "hints": [
+        "ticketmaster.com",
+        "ticketweb.com"
+      ],
+      "aeg_ids": []
+    },
+    "castro": {
+      "url": "https://thecastro.com/",
+      "bytes": 234100,
+      "via": "plain",
+      "hints": [
+        "ticketmaster.com",
+        "ticketweb.com"
+      ],
+      "aeg_ids": []
+    },
+    "elrio": {
+      "url": "https://www.elriosf.com/",
+      "bytes": 176150,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace",
+        "tockify"
+      ],
+      "aeg_ids": []
+    },
+    "ivyroom": {
+      "url": "https://www.ivyroom.com/",
+      "bytes": 225394,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace",
+        "venuepilot"
+      ],
+      "aeg_ids": []
+    },
+    "cornerstone": {
+      "url": "https://cornerstoneberkeley.com/",
+      "bytes": 96766,
+      "via": "plain",
+      "hints": [
+        "prekindle",
+        "tixr.com"
+      ],
+      "aeg_ids": []
+    },
+    "ashkenaz": {
+      "url": "https://www.ashkenaz.com/",
+      "bytes": 262520,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "venuepilot",
+        "venuepilot",
+        "squarespace",
+        "venuepilot"
+      ],
+      "aeg_ids": []
+    },
+    "hopmonknovato": {
+      "url": "https://www.hopmonk.com/novato",
+      "bytes": 229353,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "ranchonicasio": {
+      "url": "https://ranchonicasio.com/",
+      "bytes": 692209,
+      "via": "plain",
+      "hints": [
+        "google.com/calendar",
+        "tribe-events",
+        "wp-json/tribe"
+      ],
+      "aeg_ids": []
+    },
+    "bach": {
+      "url": "https://bachddsoc.org/calendar/",
+      "bytes": 195510,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "tommyts": {
+      "url": "https://tommyts.com/",
+      "bytes": 138837,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "saloon": {
+      "url": "https://www.sfblues.net/Saloon.html",
+      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.sfblues.net'. See https://curl.se/libcurl/c/libcurl-erro"
+    },
+    "madronelounge": {
+      "url": "https://www.madroneartbar.com/calendar",
+      "bytes": 291423,
+      "via": "plain",
+      "hints": [
+        "tribe-events",
+        "wp-json/tribe"
+      ],
+      "aeg_ids": []
+    },
+    "milkbar": {
+      "url": "https://www.milksf.com/calendar",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.milksf.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more de"
+    },
+    "thelab": {
+      "url": "https://www.thelab.org/projects",
+      "bytes": 257840,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -330,478 +512,70 @@
       ],
       "aeg_ids": []
     },
-    "hotelutah": {
-      "url": "https://www.hotelutah.com/calendar/",
-      "bytes": 144905,
+    "littlehill": {
+      "url": "https://www.littlehilllounge.com/",
+      "bytes": 3014,
       "via": "plain",
       "hints": [
-        "seetickets.us"
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "lostchurch": {
-      "url": "https://thelostchurch.org/san-francisco/",
-      "bytes": 83398,
+    "eastbaybooking": {
+      "url": "https://www.birdlandjazz.org/",
+      "bytes": 58646,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "biscuits": {
-      "url": "https://www.biscuitsandblues.com/",
-      "bytes": 297824,
+    "piedmontpiano": {
+      "url": "https://piedmontpiano.com/concerts/",
+      "bytes": 330865,
       "via": "plain",
       "hints": [
         "squarespace",
-        "squarespace",
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "mrtipples": {
-      "url": "https://mrtipplessf.com/",
-      "error": "ChallengeError: challenge status 202 from https://mrtipplessf.com/"
-    },
-    "keysjazz": {
-      "url": "https://keysjazzbistro.com/",
-      "bytes": 224203,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "dawnclub": {
-      "url": "https://www.dawnclub.com/",
-      "bytes": 390933,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "blackcat": {
-      "url": "https://blackcatsf.com/",
-      "error": "ChallengeError: challenge status 202 from https://blackcatsf.com/"
-    },
-    "sfjazz": {
-      "url": "https://www.sfjazz.org/calendar/",
-      "error": "ChallengeError: challenge status 403 from https://www.sfjazz.org/calendar/"
-    },
-    "publicworks": {
-      "url": "https://publicsf.com/",
-      "error": "ChallengeError: challenge status 202 from https://publicsf.com/"
-    },
-    "midway": {
-      "url": "https://themidwaysf.com/events/",
-      "bytes": 177894,
-      "via": "plain",
-      "hints": [
-        "seetickets.us",
-        "tixr.com"
-      ],
-      "aeg_ids": []
-    },
-    "greatnorthern": {
-      "url": "https://thegreatnorthernsf.com/",
-      "bytes": 127976,
-      "via": "plain",
-      "hints": [
         "squarespace",
         "squarespace",
         "squarespace"
       ],
       "aeg_ids": []
     },
-    "monarch": {
-      "url": "https://monarchsf.com/",
-      "bytes": 220557,
+    "firehousepleasanton": {
+      "url": "https://www.firehousearts.org/",
+      "bytes": 198961,
       "via": "plain",
       "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
+        "google.com/calendar",
+        "tribe-events",
+        "wp-json/tribe"
       ],
       "aeg_ids": []
     },
-    "parkside": {
-      "url": "https://www.theeparkside.com/",
-      "bytes": 173122,
+    "mystic": {
+      "url": "https://www.mystictheatre.com/",
+      "error": "ChallengeError: challenge status 403 from https://www.mystictheatre.com/"
+    },
+    "uptownnapa": {
+      "url": "https://www.uptowntheatrenapa.com/events",
+      "bytes": 263200,
       "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "kilowatt": {
-      "url": "https://kilowattbar.com/events",
-      "bytes": 105399,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "dice.fm",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "benders": {
-      "url": "https://www.bendersbar.com/",
-      "bytes": 192051,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "riptide": {
-      "url": "https://www.riptidesf.com/",
-      "bytes": 3475,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "plough": {
-      "url": "https://theploughandstars.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "grayarea": {
-      "url": "https://grayarea.org/events/",
-      "bytes": 129167,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "castro": {
-      "url": "https://thecastro.com/events/",
-      "error": "TLSHTTPError: HTTP 404 from https://thecastro.com/events/"
-    },
-    "apeconcerts": {
-      "url": "https://apeconcerts.com/calendar/",
-      "bytes": 769272,
-      "via": "plain",
-      "hints": [
-        "eventim",
-        "eventbrite.com",
-        "ticketmaster.com",
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "palaceoffinearts": {
-      "url": "https://palaceoffinearts.com/",
-      "bytes": 127418,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "yoshis": {
-      "url": "https://yoshis.com/events/calendar",
-      "bytes": 305268,
-      "via": "plain",
-      "hints": [
-        "etix.com"
-      ],
-      "aeg_ids": []
-    },
-    "ivyroom": {
-      "url": "https://www.ivyroom.com/events",
-      "error": "TLSHTTPError: HTTP 404 from https://www.ivyroom.com/events"
-    },
-    "cornerstone": {
-      "url": "https://cornerstoneberkeley.com/music-venue/cornerstone-events/",
-      "error": "TLSHTTPError: HTTP 404 from https://cornerstoneberkeley.com/music-venue/cornerstone-events/"
-    },
-    "uctheatre": {
-      "url": "https://theuctheatre.org/events",
-      "bytes": 128927,
-      "via": "plain",
-      "hints": [
-        "opendate.io"
-      ],
-      "aeg_ids": []
-    },
-    "freight": {
-      "url": "https://thefreight.org/shows/",
-      "error": "ChallengeError: challenge status 403 from https://thefreight.org/shows/"
-    },
-    "starryplough": {
-      "url": "https://www.thestarryplough.com/",
-      "bytes": 246699,
-      "via": "plain",
-      "hints": [
-        "etix.com",
-        "rhp-event"
-      ],
-      "aeg_ids": []
-    },
-    "ashkenaz": {
-      "url": "https://www.ashkenaz.com/calendar",
-      "error": "TLSHTTPError: HTTP 404 from https://www.ashkenaz.com/calendar"
-    },
-    "gilman": {
-      "url": "https://www.924gilman.org/",
-      "bytes": 429047,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "backroom": {
-      "url": "https://backroommusic.com/",
-      "bytes": 79701,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "foxoakland": {
-      "url": "https://thefoxoakland.com/calendar/",
-      "bytes": 152439,
-      "via": "plain",
-      "hints": [
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "paramountoakland": {
-      "url": "https://www.paramountoakland.org/events",
-      "bytes": 62201,
-      "via": "tls",
       "hints": [
         "ticketmaster.com",
-        "ticketmaster.com"
+        "ticketweb.com",
+        "universe.com"
       ],
       "aeg_ids": []
     },
-    "greek": {
-      "url": "https://thegreekberkeley.com/calendar/",
-      "bytes": 109904,
-      "via": "plain",
-      "hints": [
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "crybaby": {
-      "url": "https://crybaby.live/",
-      "bytes": 122682,
-      "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "storkclub": {
-      "url": "https://theestorkclub.com/",
-      "error": "ChallengeError: challenge status 202 from https://theestorkclub.com/"
-    },
-    "elis": {
-      "url": "https://elismilehigh.com/",
-      "bytes": 455,
+    "bluenotenapa": {
+      "url": "https://www.bluenotenapa.com/",
+      "bytes": 49413,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "newparish": {
-      "url": "https://www.thenewparish.com/",
-      "bytes": 85843,
-      "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "soundroom": {
-      "url": "https://www.soundroom.org/",
-      "bytes": 160804,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "calperformances": {
-      "url": "https://calperformances.org/events/",
-      "bytes": 1331449,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "tribe-events"
-      ],
-      "aeg_ids": []
-    },
-    "sweetwater": {
-      "url": "https://sweetwatermusichall.com/events/",
-      "bytes": 249305,
-      "via": "plain",
-      "hints": [
-        "etix.com",
-        "etix.com",
-        "rhp-event"
-      ],
-      "aeg_ids": []
-    },
-    "hopmonknovato": {
-      "url": "https://www.hopmonk.com/novato-calendar",
-      "error": "TLSHTTPError: HTTP 404 from https://www.hopmonk.com/novato-calendar"
-    },
-    "peris": {
-      "url": "https://www.perisbar.com/",
-      "bytes": 63894,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "ranchonicasio": {
-      "url": "https://ranchonicasio.com/calendar/",
-      "error": "TLSHTTPError: HTTP 404 from https://ranchonicasio.com/calendar/"
-    },
-    "guild": {
-      "url": "https://www.guildtheatre.com/",
-      "bytes": 99924,
-      "via": "plain",
-      "hints": [
-        "opendate.io"
-      ],
-      "aeg_ids": []
-    },
-    "clubfox": {
-      "url": "https://clubfoxrwc.com/",
-      "bytes": 152263,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "bach": {
-      "url": "https://bachddsoc.org/",
-      "error": "ChallengeError: challenge signature 'One moment' from https://bachddsoc.org/"
-    },
-    "winters": {
-      "url": "https://www.winterstavern.com/",
-      "error": "ChallengeError: challenge status 202 from https://www.winterstavern.com/"
-    },
-    "stanfordlive": {
-      "url": "https://live.stanford.edu/events",
-      "bytes": 181274,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "lesher": {
-      "url": "https://www.lesherartscenter.org/",
-      "bytes": 94381,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "bankhead": {
-      "url": "https://livermorearts.org/events/",
-      "bytes": 266167,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "cobbs": {
-      "url": "https://www.cobbscomedy.com/shows",
-      "error": "ChallengeError: challenge status 429 from https://www.cobbscomedy.com/shows"
-    },
-    "punchline": {
-      "url": "https://www.punchlinecomedyclub.com/shows",
-      "error": "ChallengeError: challenge status 429 from https://www.punchlinecomedyclub.com/shows"
-    },
-    "cheaper": {
-      "url": "https://www.cttcomedy.com/",
-      "bytes": 40760,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "function": {
-      "url": "https://www.thefunctionsf.com/",
-      "bytes": 150937,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "alamedacomedy": {
-      "url": "https://www.alamedacomedy.com/",
-      "bytes": 17156,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "tommyts": {
-      "url": "https://www.tommyts.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "bats": {
-      "url": "https://www.improv.org/",
-      "bytes": 392670,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "endgames": {
-      "url": "https://www.endgamesimprov.com/",
-      "bytes": 100722,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "donttellsf": {
-      "url": "https://www.donttellcomedy.com/cities/san-francisco/",
-      "bytes": 442528,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "comedyoakland": {
-      "url": "https://www.comedyoakland.com/",
-      "bytes": 55692,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "alloutcomedy": {
-      "url": "https://www.alloutcomedy.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.alloutcomedy.com (Timeout while contacting DNS servers). See https://curl.se/libcurl/c/libcurl-errors.h"
-    },
-    "hellafunny": {
-      "url": "https://hellafunny.com/",
-      "bytes": 5753,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "roosterfeathers": {
-      "url": "https://www.roostertfeathers.com/",
-      "bytes": 17190,
-      "via": "tls",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
+    "marincenter": {
+      "url": "https://tickets.marincenter.org/events",
+      "error": "TLSHTTPError: HTTP 404 from https://tickets.marincenter.org/events"
     }
   }
 }
