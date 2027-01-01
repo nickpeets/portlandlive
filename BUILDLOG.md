@@ -4,6 +4,12 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- The website's show page: the poster first, one card to act on
+Nick asked what a show page would look like "with a poster, without a poster", found the first version "a little bit too much information",
+and picked this one over the old page. The whole poster (or the city's moving raindrop) hangs in the rain. Beside it, or sliding over it on
+a phone, one cream card has the name, when, where and the buttons. Miracles and Who's Going come next; the bill, story and street address
+are last. `showPageTop` builds it from the same parts as before. The apps keep their own show page.
+
 ### 2027-01-01 -- The flick, working in Safari; the name on two lines
 Nick: "Swipe isn't working on Safari." assets/flick.js moved the page itself, and Safari cancelled the first quick flicks. It's gone;
 the phone's own snapping does it again, without the two things that spoiled it before (the search row that grew the header mid-flick,
