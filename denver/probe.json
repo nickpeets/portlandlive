@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T21:50:12+00:00",
+  "at": "2027-01-01T22:08:05+00:00",
   "center": "39.7392,-104.9903",
   "radius": {
     "15": {
@@ -170,343 +170,78 @@
   },
   "aeg_ids": [],
   "captures": {
-    "federal": {
-      "url": "https://www.thefederaltheatre.com/",
-      "bytes": 198286,
-      "via": "plain",
-      "hints": [
-        "holdmyticket",
-        "holdmyticket"
-      ],
-      "aeg_ids": []
-    },
-    "hq-cal": {
-      "url": "https://www.hqdenver.com/page/calendar",
-      "bytes": 4759,
-      "via": "plain",
-      "hints": [
-        "holdmyticket"
-      ],
-      "aeg_ids": []
-    },
-    "comedyworks-cal": {
-      "url": "https://www.comedyworks.com/shows/calendar",
-      "bytes": 93085,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "comedyworks-down": {
-      "url": "https://www.comedyworks.com/events?location=Downtown",
-      "bytes": 41516,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "comedyworks-south": {
-      "url": "https://www.comedyworks.com/events?location=Landmark",
-      "bytes": 43841,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "comedyworks-one": {
-      "url": "https://www.comedyworks.com/comedians/mike-finoia",
-      "bytes": 34239,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "grizzly-list": {
-      "url": "https://grizzlyrose.com/event-list/",
-      "bytes": 137407,
+    "grizzly-one": {
+      "url": "https://grizzlyrose.com/event/14356294/josh-weathers-band",
+      "bytes": 99330,
       "via": "plain",
       "hints": [
         "ticketweb.com"
       ],
       "aeg_ids": []
     },
-    "grizzly-cal": {
-      "url": "https://grizzlyrose.com/calendar/",
-      "bytes": 190961,
+    "swallow-one": {
+      "url": "https://swallowhillmusic.org/events/taylorsimsbandsomethingtosay/",
+      "bytes": 149171,
       "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "lonetree-events": {
-      "url": "https://www.lonetreeartscenter.org/events",
-      "bytes": 110298,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "nissis-shows": {
-      "url": "https://nissis.com/shows/",
-      "bytes": 384951,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "swallowhill-api": {
-      "url": "https://swallowhillmusic.org/wp-json/tribe/events/v1/events?per_page=50",
-      "error": "TLSHTTPError: HTTP 404 from https://swallowhillmusic.org/wp-json/tribe/events/v1/events?per_page=50"
-    },
-    "swallowhill-concerts": {
-      "url": "https://swallowhillmusic.org/concerts/",
-      "bytes": 211509,
-      "via": "browser",
       "hints": [
         "tribe-events"
       ],
       "aeg_ids": []
     },
-    "rise-cal": {
-      "url": "https://risecomedy.com/denver-comedy-show-event-calendar/",
-      "bytes": 163534,
-      "via": "browser",
+    "swallow-two": {
+      "url": "https://swallowhillmusic.org/concerts/?_paged=2",
+      "bytes": 183745,
+      "via": "plain",
       "hints": [
-        "crowdwork",
-        "wp-json/tribe"
+        "tribe-events"
       ],
       "aeg_ids": []
     },
-    "rise-api": {
-      "url": "https://risecomedy.com/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 484418,
+    "velvetelk-one": {
+      "url": "https://www.velvetelklounge.com/event/january-2-the-good-kind/",
+      "bytes": 41829,
       "via": "plain",
-      "hints": [
-        "crowdwork"
-      ],
-      "aeg_ids": []
-    },
-    "chautauqua-api": {
-      "url": "https://www.chautauqua.com/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 248153,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "herbs-cal": {
-      "url": "https://www.herbsbar.com/live-music-calendar-1?format=json",
-      "bytes": 234193,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "skylark-cal": {
-      "url": "https://www.skylarklounge.com/schedule?format=json",
-      "bytes": 206264,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "lionslair-cal": {
-      "url": "https://www.lionslairco.com/events?format=json",
-      "bytes": 655733,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "caribou-cal": {
-      "url": "https://www.thecaribouroom.com/calendar",
-      "bytes": 340980,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "caribou-live": {
-      "url": "https://www.thecaribouroom.com/live-music",
-      "bytes": 88240,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "rayback-cal": {
-      "url": "https://therayback.com/events?format=json",
-      "bytes": 21709,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "levitt-cal": {
-      "url": "https://www.levittdenver.org/full-calendar?format=json",
-      "bytes": 601881,
-      "via": "plain",
-      "hints": [
-        "axs.com",
-        "eventbrite.com",
-        "squarespace",
-        "ticketmaster.com",
-        "universe.com",
-        "venuepilot"
-      ],
-      "aeg_ids": []
-    },
-    "levitt-tix": {
-      "url": "https://www.levittdenver.org/ticketed-events?format=json",
-      "bytes": 52916,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com",
-        "squarespace",
-        "venuepilot"
-      ],
-      "aeg_ids": []
-    },
-    "velvetelk-cal": {
-      "url": "https://www.velvetelklounge.com/events/",
-      "bytes": 66907,
-      "via": "browser",
       "hints": [
         "etix.com"
       ],
       "aeg_ids": []
     },
-    "roots-cal": {
-      "url": "https://www.rootsmusicproject.org/calendar",
-      "bytes": 943473,
-      "via": "browser",
-      "hints": [
-        "eventbrite.com",
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "junkyard-cal": {
-      "url": "https://junkyardsocialclub.org/events/",
-      "bytes": 313598,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "goldhill-cal": {
-      "url": "https://www.goldhillinn.com/music/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "roxy-cal": {
-      "url": "https://www.theroxydenver.com/calendar",
-      "bytes": 450254,
-      "via": "browser",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "blackbox-app": {
-      "url": "https://blackboxdenver.co/",
-      "bytes": 88401,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "ophelias-cal": {
-      "url": "https://opheliasdenver.com/calendar/",
-      "bytes": 114178,
-      "via": "plain",
-      "hints": [
-        "seetickets.us",
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "paramount-cal": {
-      "url": "https://www.paramountdenver.com/event-calendar/",
-      "bytes": 17312,
-      "via": "plain",
-      "hints": [
-        "etix.com",
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "arvada-events": {
-      "url": "https://arvadacenter.org/events",
-      "bytes": 205005,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "bar404": {
-      "url": "https://www.eventbrite.com/o/bar-404-58749647813",
-      "bytes": 233610,
+    "dcl-shows": {
+      "url": "https://www.denvercomedylounge.com/shows",
+      "bytes": 496945,
       "via": "plain",
       "hints": [
         "eventbrite.com"
       ],
       "aeg_ids": []
     },
-    "dickens": {
-      "url": "https://www.dickensoperahouse.com/",
-      "error": "ChallengeError: challenge status 403 from https://www.dickensoperahouse.com/"
-    },
-    "chaosbloom": {
-      "url": "https://www.chaosbloomtheater.com/",
-      "bytes": 405572,
+    "chaos-cal": {
+      "url": "https://www.chaosbloomtheater.com/shows-calendar?format=json",
+      "bytes": 6456656,
       "via": "plain",
       "hints": [
-        "squarespace",
-        "squarespace",
         "squarespace"
       ],
       "aeg_ids": []
     },
-    "dcl": {
-      "url": "https://www.denvercomedylounge.com/",
-      "bytes": 148927,
+    "comedyworks-feb": {
+      "url": "https://www.comedyworks.com/shows/calendar?month=2&year=2027",
+      "bytes": 79307,
       "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
+      "hints": [],
       "aeg_ids": []
     },
     "clocktower": {
       "url": "https://www.clocktowercabaret.com/calendar",
       "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.h"
     },
-    "seventhcircle": {
-      "url": "https://7thcirclemusiccollective.org/",
-      "bytes": 16794,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+    "dickens": {
+      "url": "https://www.dickensoperahouse.com/",
+      "error": "ChallengeError: challenge status 403 from https://www.dickensoperahouse.com/"
     },
     "violets": {
       "url": "https://www.violetsvenue.com/",
       "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.violetsvenue.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for m"
-    },
-    "reelworks": {
-      "url": "https://www.reelworksdenver.com/",
-      "bytes": 68215,
-      "via": "plain",
-      "hints": [
-        "axs.com"
-      ],
-      "aeg_ids": []
-    },
-    "lincolns": {
-      "url": "https://www.lincolnsroadhouse.com/",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.lincolnsroadhouse.com'. See https://curl.se/libcurl/c/li"
     },
     "appaloosa": {
       "url": "https://www.appaloosagrill.com/",
@@ -517,24 +252,9 @@
       ],
       "aeg_ids": []
     },
-    "meadowlark": {
-      "url": "https://www.meadowlarkbar.com/",
-      "bytes": 105378,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "mercury": {
-      "url": "https://www.mercurycafe.com/calendar",
-      "error": "TLSHTTPError: HTTP 404 from https://www.mercurycafe.com/calendar"
-    },
-    "bovine-cal": {
-      "url": "https://www.bovinemetropolis.com/shows",
-      "error": "TLSHTTPError: HTTP 404 from https://www.bovinemetropolis.com/shows"
-    },
-    "underground-dove": {
-      "url": "https://undergrounddove.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: undergrounddove.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
+    "lincolns": {
+      "url": "https://www.lincolnsroadhouse.com/",
+      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.lincolnsroadhouse.com'. See https://curl.se/libcurl/c/li"
     }
   }
 }
