@@ -122,7 +122,7 @@ Set all of this up as part of opening. Don't ask Nick city by city whether to ha
 | New-venue hunt | Tue and Fri, one city a run | by itself |
 | Band, comedy and event sorting check | daily | by itself |
 | Corrections and new-show emails | every 2 hours, 8 AM to 10 PM | by itself: TITLE_RENAMES and DROP_SHOWS in build_shows.py work in every city; a show added by hand goes in `<key>/hand_shows.json`; then run that city's workflow |
-| On This Day, Facebook and Instagram | daily | its own daily task, copied from Seattle's or Austin's |
+| On This Day, Facebook and Instagram | daily | its own daily task, copied from Seattle's or Austin's. Facebook gets the raindrop card as a picture with no web address (see "Facebook's 8 links a month" below) |
 | TONIGHT post, Facebook and Instagram, with tags | daily | `TONIGHT_ROOMS` in city_<key>.py: the build writes `<key>/tonight/posts.json` and both pictures (`<date>.jpg` for Facebook, `<date>-ig.jpg` for Instagram; attach them, the same look on both). They need og/<key>/drop.png (the raindrop alone) and og/<key>/tonight-bg.jpg (the background without it). A daily task posts them; add the city to it. Check with `python3 postcheck.py --tonight --city <key>` |
 | Thursday newsletter | weekly | a line in LOOKS (newsletter.py), a header picture, a line in NL_BOX (index.html), then one line of SQL: `select public.newsletter_city_add('den', 'Denver', '/denver', 'denver', 5);` (supabase/schema-newsletter-topics.sql: new cities share Austin's Resend list, each with its own Topic; free, no limit on letters, 1,000 people over all cities. Nick won't pay $40 a month, Jan 1 2027) |
 | Band alerts | as shows are added | the SQL in section 6 |
@@ -131,6 +131,18 @@ Set all of this up as part of opening. Don't ask Nick city by city whether to ha
 | Festival pages | when one is announced | `<key>/festivals.json`, same fields as Portland's. Dates and names from the festival's own site only |
 | Further Out | nightly | the city's own suburbs and nearby spots, never another big city (Nick, Dec 31 2026: San Antonio and Houston are "major metropolises", "Tacoma and Everett are suburbs"); none needed if nothing fits, as in Austin. `FAR_AREAS` (those towns) and `FAR_ROOMS` in city_<key>.py; `FAR_NEAR` for small rooms 20 miles or more out that are already read; `FAR_MAIN` for big stages that stay on the main page. The log's "rooms we don't carry" is the list to pick from |
 | Launch campaign | once | section 5b |
+
+### Facebook's 8 links a month
+
+Facebook lets a new Page post 8 links a month (seen Jan 1 2027 on Austin, Seattle and the Bay Area; Portland's Page shows no
+limit). Any web address counts, even a plain rainorshows.com/<key>, and so do the app store links. Posts, reels and comments
+all count, and a scheduled post uses its link up on the day it is scheduled. It starts over on the 1st. Instagram is not limited.
+Never buy more without Nick's yes. To see what is left: type a link in the city's composer, read "N links remaining", discard.
+
+- Daily posts (On This Day, TONIGHT) carry a picture and no web address. The address is printed on the picture (Nick, Jan 1 2027).
+- Launch month: at most 6 of the eight launch posts carry an address: Now in <City>, the app, comedy, the local theme and the
+  two weekend picks. The app post's two store links sit in one post. That leaves 2.
+- Every other month: 4 for the weekend picks (one a week), 2 for a giveaway, 2 kept back for news or a correction.
 
 Portland only for now: Liner Notes (they're Tim's). A ticket giveaway runs in one city at a
 time (`GIVEAWAY_CITY` in index.html).
