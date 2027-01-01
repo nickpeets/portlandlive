@@ -1915,6 +1915,7 @@ OUT_OF_TOWN_VENUES = {
     "McDonald Theatre",           # Eugene
     "Cuthbert Amphitheater",      # Eugene
     "WOW Hall",                   # Eugene
+    "Olsen Run Comedy Club",      # Eugene (Jan 1 2027)
     "PRAx",                       # Corvallis (Oregon State, Dec 15 2026)
     "The Pickled Fish",           # Long Beach WA
     "Aurora Vineyards",           # Aurora (Nick, Dec 31 2026: about 20 miles, but he wants it here)
@@ -2059,6 +2060,7 @@ VENUE_TICKETER = {
     "Aladdin Theater": "venue", "Hawthorne Theatre": "venue", "Revolution Hall": "venue",
     "Bunk Bar": "venue", "The Siren Theater": "venue", "Britt Pavilion": "venue", "Tomorrow Theater": "venue",
     "The Off Beat": "venue", "Trinity Episcopal Cathedral": "venue", "The Get Down": "venue",
+    "Olsen Run Comedy Club": "venue",
 }
 
 
