@@ -25,6 +25,9 @@
   // The place one flick away from `from`, or null to leave the scrolling to the browser.
   function next(from, dir){
     var a = stops(), h = window.innerHeight, max = root.scrollHeight - h, i, s = null, here = null;
+    if(dir < 0 && from <= 12) return null;                           // the top: pull to refresh still works
+    // A banner that loads late nudges the page a little: still the same show, so the flick isn't spent on lining it up.
+    if(from > 12) for(i = 0; i < a.length; i++) if(Math.abs(a[i].y - from) <= 40){ from = a[i].y; break; }
     for(i = 0; i < a.length; i++) if(a[i].y <= from + 12 && a[i].end > from + h * .3) here = a[i];
     if(dir > 0){
       for(i = 0; i < a.length && !s; i++) if(a[i].y > from + 12) s = a[i];
@@ -36,7 +39,6 @@
       return Math.min(s.y, max);
     }
     for(i = a.length - 1; i >= 0 && !s; i--) if(a[i].y < from - 12) s = a[i];
-    if(from <= 12) return null;                                      // the top: pull to refresh still works
     if(s && from - s.y <= h * 1.25 && (s.big || (here && here.big))){
       return s.y < h * .6 && s === a[0] ? 0 : s.y;                   // the page's own top already shows the first show
     }
