@@ -393,6 +393,18 @@ body{
 .venue-header .venue-dir{color:var(--cream);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .venue-header .venue-dir:hover{opacity:1}
 /* Band pages (Dec 11 2026) */
+.bp-about{margin:18px 0 0;color:var(--cream);font-size:16px;line-height:1.5}
+.bp-about p{margin:0 0 12px}
+.bp-mem{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.bp-links{display:flex;flex-wrap:wrap;gap:10px}
+.bp-lk{color:var(--cream);border:1px solid rgba(243,234,215,.5);border-radius:999px;padding:9px 16px;font-size:15px;text-decoration:none}
+.bp-vids{max-width:640px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bp-vid{color:var(--cream);text-decoration:none;min-width:0}
+.bp-vid b,.bp-vid small{display:block}.bp-vid b{font-size:15px;margin-top:7px}.bp-vid small{font-size:13px;opacity:.85}
+.bp-vp{position:relative;display:block;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:rgba(0,0,0,.3)}
+.bp-vp img{width:100%;height:100%;object-fit:cover;display:block}
+.bp-vp i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(20,30,25,.78);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;padding-left:3px;box-sizing:border-box}
+.bp-watch{text-decoration:none}
 .bill-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 2px}
 .bill-acts .venue-most-k{margin-right:2px}
 .bill-act{background:var(--cream);color:var(--forest);border-radius:999px;padding:4px 12px;font-family:'Alfa Slab One',serif;font-size:13px;text-decoration:none;box-shadow:0 2px 6px rgba(20,40,30,.15)}
@@ -4392,13 +4404,33 @@ function festBandHtml(spots, name){
 // band_edits_all (supabase/schema-band-edits.sql) on load: actKey -> {name,
 // hidden}. The resolver applies them inside billActs; BAND_EDITS_V bumps the
 // per-show act cache so a fresh edit shows at once.
+// Pages set up for a band (Jan 1 2027, Nick: "go ahead and set the page up for me"): band_profiles.json, actKey ->
+// photo, bio, members, links, videos. Nothing else about the page changes; a band without one looks as before.
+let BAND_PROFILES = {}, BAND_PROFILES_P = null;
+function loadBandProfiles(){
+  if(!BAND_PROFILES_P) BAND_PROFILES_P = fetch('/band_profiles.json?v=' + Math.floor(Date.now() / 600000)).then(function(r){ return r.ok ? r.json() : {}; })
+    .then(function(d){ BAND_PROFILES = d || {}; }).catch(function(){ BAND_PROFILES_P = null; });
+  return BAND_PROFILES_P;
+}
+function bandProfile(name){ try{ const b = BAND_PROFILES[ArtistResolver.actKey(name)]; return b && typeof b === 'object' ? b : null; }catch(_){ return null; } }
+// Who they are, in their own published words and links. Shared by the website's band page and the app's.
+function bandProfileHtml(b){
+  if(!b) return '';
+  const link = (u, t, c) => '<a class="' + c + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a>';
+  return '<div class="bp-about">' + (b.bio ? '<p>' + esc(b.bio) + '</p>' : '')
+    + ((b.members || []).length ? '<ul class="bp-mem">' + b.members.map(m => '<li><b>' + esc(m[0]) + '</b> ' + esc(m[1]) + '</li>').join('') + '</ul>' : '')
+    + ((b.links || []).length ? '<div class="bp-links">' + b.links.map(l => link(l[1], esc(l[0]) + ' <span aria-hidden="true">\u2197</span>', 'bp-lk')).join('') + '</div>' : '') + '</div>'
+    + ((b.videos || []).length ? '<h3 class="bp-sec">See them live</h3><div class="bp-vids">' + b.videos.map(v =>
+        link('https://www.youtube.com/watch?v=' + encodeURIComponent(v[0]), '<span class="bp-vp"><img src="https://i.ytimg.com/vi/' + encodeURIComponent(v[0]) + '/hqdefault.jpg" alt="" loading="lazy"><i aria-hidden="true">\u25B6</i></span><b>' + esc(v[1]) + '</b><small>' + esc(v[2] || '') + ' \u00b7 on YouTube</small>', 'bp-vid')).join('') + '</div>' : '');
+}
 let BAND_EDITS_V = 0, BAND_EDITS_LOADED = false;
 function loadBandEdits(tries){
   const sb = window.__plAuth;
   if(!sb){ if((tries || 0) < 25) setTimeout(function(){ loadBandEdits((tries || 0) + 1); }, 200); else BAND_EDITS_LOADED = true; return Promise.resolve(); }
-  return Promise.resolve(sb.rpc('band_edits_all')).then(function(r){
-    const map = {};
+  return Promise.all([sb.rpc('band_edits_all'), loadBandProfiles()]).then(function(l){
+    const r = l[0], map = {};
     ((r && !r.error && r.data) || []).forEach(function(e){ if(e.act_key) map[e.act_key] = {name: e.new_name || null, hidden: !!e.hidden, verified: !!e.verified}; });
+    for(const k in BAND_PROFILES) if(BAND_PROFILES[k] && BAND_PROFILES[k].verified) map[k] = Object.assign({name: null, hidden: false}, map[k], {verified: true});
     try{ ArtistResolver.setEdits(map); }catch(_){}
     BAND_EDITS_V++; BAND_EDITS_LOADED = true;
     const t = parseRoute().type;
@@ -4537,7 +4569,7 @@ async function renderBandRoute(slug){
   try{ clearTogglePills(); }catch(_){}
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   let arch = [], fests = [], spots = {};
-  try{ const l = await Promise.all([loadArchive(), festIndex().catch(() => ({}))]); arch = (l[0] && l[0].shows) || []; spots = l[1]; }catch(_){}
+  try{ const l = await Promise.all([loadArchive(), festIndex().catch(() => ({})), loadBandProfiles()]); arch = (l[0] && l[0].shows) || []; spots = l[1]; }catch(_){}
   const r = parseRoute();
   if(r.type !== 'band' || r.slug !== slug) return;          // navigated away meanwhile
   const same = n => bandSlug(n) === slug || festKey(n) === slug;   // festKey: the longer address a festival bill links to
@@ -4585,7 +4617,8 @@ async function renderBandRoute(slug){
   const name = ver ? ver.n : (Object.keys(names).sort((a, b) => names[b] - names[a] || b.length - a.length)[0] || festActTarget(fests[0].act));
   let handVer = false;
   try{ const ed = ArtistResolver.getEdits()[ArtistResolver.actKey(name)]; handVer = !!(ed && ed.verified); }catch(_){}
-  if(!ver && handVer) ver = {n: name};
+  const prof = bandProfile(name);
+  if(!ver && (handVer || (prof && prof.verified))) ver = {n: name, g: prof && prof.genre};
   $('#resultCount').textContent = name;
   try{ document.title = name + ' — Rain Or Shows'; }catch(_){}
 
@@ -4594,7 +4627,7 @@ async function renderBandRoute(slug){
   const pick = up.concat(past);
   const solo = pick.find(s => s.imageUrl && showActs(s).length === 1)
             || pick.find(s => s.imageUrl && same(showActs(s)[0] || ''));
-  const img = (ver && ver.img) || (solo ? solo.imageUrl : '');
+  const img = (prof && prof.photo) || (ver && ver.img) || (solo ? solo.imageUrl : '');
 
   // Rooms, bills, first seen.
   const rooms = {};
@@ -4612,12 +4645,13 @@ async function renderBandRoute(slug){
 
   const head = document.createElement('div');
   head.className = 'bp';
-  let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '>'
+  let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')' + (prof && prof.photo && prof.focus ? ';background-position:' + esc(prof.focus) : '') + '"' : '') + '>'
     + (img ? '<button type="button" class="bp-zoom" data-bpzoom aria-label="See the whole photo"><span aria-hidden="true">See photo</span></button>' : '') + '<div class="bp-in">'
     + '<div class="bp-kick">' + (ver ? '<span class="bp-ver">Verified band</span> \u00b7 ' : '')
       + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + (first ? 'On Rain Or Shows since ' + esc(bpMonthYear(first)) : 'Festival act') + '</div>'
     + '<h2 class="bp-name">' + esc(name) + (ver ? ' ' + verDrop(30) : '') + '</h2>'
-    + '<div class="bp-btns"><button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>'
+    + '<div class="bp-btns">' + (prof && (prof.videos || []).length ? '<a class="bp-b bp-play bp-watch" href="https://www.youtube.com/watch?v=' + encodeURIComponent(prof.videos[0][0]) + '" target="_blank" rel="noopener">▶ Watch</a>'
+      : '<button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>')
     + '<button type="button" class="bp-b bp-fol' + (followed() ? ' on' : '') + '" data-bpfollow>' + (followed() ? 'Following' : 'Follow') + '</button>'
     + (ver && ver.web ? '<a class="bp-b bp-web" href="' + esc(ver.web) + '" target="_blank" rel="noopener">Website</a>' : '')
     + '</div><div class="bp-alert" data-bpalert' + (followed() ? '' : ' hidden') + '></div>'
@@ -4631,6 +4665,7 @@ async function renderBandRoute(slug){
       + '<div class="bp-ns">' + [n.neighborhood, n.age === 'all-ages' ? 'All Ages' : n.age, n.price].filter(Boolean).map(esc).join(' · ') + '</div></div>'
       + '<span class="bp-go">Details →</span></a>';
   }
+  h += bandProfileHtml(prof);
   const festHtml = festBandHtml(fests, name);
   if(!up.length) h += festHtml;
   if(!all.length) h += '<p class="bp-none">No ' + esc(CITIES[currentCity()].name) + ' dates right now. Follow them and we\u2019ll tell you when they add one.</p>';
@@ -4658,7 +4693,7 @@ async function renderBandRoute(slug){
   // The picture up top is cropped to a band; a tap shows all of it (Dec 30 2026, Nick). A poster links to its show.
   const zoom = head.querySelector('[data-bpzoom]');
   if(zoom){
-    const from = !(ver && ver.img) && solo ? solo : null;
+    const from = !(prof && prof.photo) && !(ver && ver.img) && solo ? solo : null;
     zoom.addEventListener('click', function(e){
       e.preventDefault(); e.stopPropagation();
       phLightbox(img, null, { title: name, venue: from ? from.venue : '', date: from ? from.date : '' }, from ? (from._slug || makeSlug(from)) : null);
@@ -4704,9 +4739,11 @@ async function renderBandRoute(slug){
   if(!document.documentElement.classList.contains('ros-app')) mountBandPhotos(wrap, past);
   if(past.length){
     const ps = document.createElement('section'); ps.className = 'bp-past';
-    const chips = past.slice().reverse().map(s => '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>');
+    const more0 = (prof && prof.past || []).map(x => ({date: x[0], t: '<span class="bp-tk" title="' + esc(x[1] + ', ' + x[2]) + '"><b>' + esc(bpShortDate(x[0])) + '</b>' + esc(x[1]) + '</span>'}));
+    const chips = past.map(s => ({date: s.date, t: '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>'}))
+      .concat(more0).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).map(x => x.t);
     const keep = 14, hidden = Math.max(0, chips.length - keep);
-    ps.innerHTML = '<h3 class="bp-sec">The run so far <small>' + past.length + ' past show' + (past.length === 1 ? '' : 's') + '</small></h3>'
+    ps.innerHTML = '<h3 class="bp-sec">The run so far <small>' + chips.length + ' past show' + (chips.length === 1 ? '' : 's') + '</small></h3>'
       + '<div class="bp-tl">' + (hidden ? '<button type="button" class="bp-tk bp-more"><b>+' + hidden + '</b>earlier</button>' : '') + chips.slice(hidden).join('') + '</div>';
     wrap.appendChild(ps);
     const tl = ps.querySelector('.bp-tl');
@@ -16908,6 +16945,7 @@ html.ros-app #appTabs,html.ros-app .sw-acts{user-select:none;-webkit-user-select
 .ap-note{font-size:16px}
 .ap-past{font-size:16px;line-height:1.7}
 .ap-claim{font-size:15px}
+.ap-bpic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-top:14px}
 html.ros-app .bp-past{display:none}
 .ap-web{display:block;margin:22px 0 4px;padding:14px 16px;border-radius:14px;background:var(--forest);color:#f3ead7;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-align:center;text-decoration:none}
 /* Detail */
@@ -19002,12 +19040,15 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     var fk = bandFavKey(name), on = state.favorites.has(fk);
     var ver = false; try{ ver = up.concat(past).some(function(s){ return showVerKeys(s).has(ArtistResolver.actKey(name)); }); }catch(_){}
     var tier = typeof smTier === 'function' ? smTier(name, '') : null;
+    var prof = bandProfile(name), vid = prof && (prof.videos || [])[0];
+    if(prof && prof.verified) ver = true;
     var html = '<div class="ap-hero rp-hero">' + rpDrop()
       + '<div class="ap-kick" style="font-family:Oswald,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase">Band</div>'
       + '<h2 style="font-family:\'Alfa Slab One\',serif;font-weight:400;font-size:30px;line-height:1.08;margin:4px 0 0;color:inherit">' + e(name) + (ver && typeof verDrop === 'function' ? ' ' + verDrop(24) : '') + '</h2>'
       + '<div style="font-size:14px;margin-top:6px;opacity:.9">' + up.length + (up.length === 1 ? ' show coming up' : ' shows coming up') + '</div></div>'
+      + (prof && prof.photo ? '<img class="ap-bpic" src="' + e(prof.photo) + '" alt="' + e(name) + '"' + (prof.focus ? ' style="object-position:' + e(prof.focus) + '"' : '') + '>' : '')
       + '<div class="ap-btns" style="margin-top:14px"><button type="button" class="ap-btn solid" style="flex:1" data-ap-bfav>' + ICON.smHeart + ' ' + (on ? 'Following' : 'Follow') + '</button>'
-      + '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>'
+      + (vid ? '<a class="ap-btn out" style="flex:1;text-decoration:none" href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid[0]) + '" target="_blank" rel="noopener">▶ Watch</a></div>' + bandProfileHtml(prof) : '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>' + bandProfileHtml(prof))
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No ' + e(CITIES[currentCity()].name) + ' dates right now. Follow and we’ll tell you when they add one.</div>')
       + festBandHtml(fests, name)
@@ -19019,7 +19060,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     wrap.innerHTML = html;
     wrap.querySelector('[data-ap-bfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appBand(slug); });
     mountBandPhotos(wrap.querySelector('[data-ap-bphotos]'), past);
-    wrap.querySelector('[data-ap-blisten]').addEventListener('click', function(){ if(tier && tier.tier !== 3 && typeof openSample === 'function') openSample(name, ''); });
+    var bl = wrap.querySelector('[data-ap-blisten]'); if(bl) bl.addEventListener('click', function(){ if(tier && tier.tier !== 3 && typeof openSample === 'function') openSample(name, ''); });
   }
   if(typeof renderBandRoute === 'function'){
     var _rbr = renderBandRoute;

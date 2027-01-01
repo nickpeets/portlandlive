@@ -4,6 +4,12 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Jester Brown's band page, set up by hand
+Nick claimed it and asked: "go ahead and set the page up for me". band_profiles.json holds what a band has published about itself (photo,
+bio, members, links, videos, older shows, the verified mark), keyed by act key; `bandProfileHtml` draws it on the website's band page and
+the app's. Bands without an entry look as before. A band with a video gets Watch instead of Listen, which could have found another act with
+a similar name (Jester J Brown). Everything came from the band's Facebook Page and jesterbrown.com, which that Page links to.
+
 ### 2027-01-01 -- The app's tab bar wears the city's color
 Nick, on Swipe: "the bottom nav could be better or a color to distinguish the two sets of buttons". The tab bar was the same cream as the
 round buttons above it. It now uses the header's color (`--water-dd`: green, purple, burnt orange), with the open tab on a cream pill. Same
