@@ -53,6 +53,7 @@ VENUES = {
     "Cervantes' Masterpiece Ballroom": ("Five Points", "2637 Welton St, Denver, CO 80205", "https://www.cervantesmasterpiece.com/"),
     "Cervantes' Other Side": ("Five Points", "2637 Welton St, Denver, CO 80205", "https://www.cervantesmasterpiece.com/"),
     "Chautauqua Auditorium": ("Boulder", "900 Baseline Rd, Boulder, CO 80302", "https://www.chautauqua.com/"),
+    "Chaos Bloom Theater": ("Baker", "70 S Broadway, Denver, CO 80209", "https://www.chaosbloomtheater.com/"),
     "The Church Nightclub": ("Golden Triangle", "1160 Lincoln St, Denver, CO 80203", "https://coclubs.com/the-church"),
     "Club Vinyl": ("Golden Triangle", "1082 Broadway, Denver, CO 80203", "https://coclubs.com/club-vinyl"),
     "Comedy Works Downtown": ("LoDo", "1226 15th St, Denver, CO 80202", "https://www.comedyworks.com/"),
@@ -112,7 +113,7 @@ TM_ALIASES = {              # Ticketmaster's spelling -> the name above
 ZIP_HOODS = {"80202": "Downtown", "80203": "Capitol Hill", "80204": "Lincoln Park", "80205": "Five Points", "80206": "City Park", "80209": "Baker", "80210": "University",
              "80211": "Highland", "80212": "Berkeley", "80216": "RiNo", "80218": "Capitol Hill", "80223": "Ruby Hill", "80238": "Central Park"}   # for rooms not in VENUES
 EXCLUDE_VENUE = _re.compile(r"(?i)^la rumba$")   # a dance club: Ticketmaster lists its weekly dance nights, 211 of them, not shows
-ADD_ON = _re.compile(r"(?i)club seating")   # "Paramount Theatre Club Seating: David Spade" is the same night, sold twice
+ADD_ON = _re.compile(r"(?i)club (?:level )?seating")   # "Paramount Theatre Club Seating: David Spade" is the same night, sold twice
 AEG_IDS = {}
 
 
@@ -282,8 +283,10 @@ def comedyworks_month(text, today):
         for c in td.select("li.calendar-event"):
             link = c.select_one(".calendar-event-title a[href]")
             if link:
-                room = "Comedy Works South" if "south" in a._txt(c.select_one(".calendar-event-location")).lower() else "Comedy Works Downtown"
-                items.append((room, _dt.date.fromisoformat(td["data-date"]), "", a._txt(link), "https://www.comedyworks.com" + link["href"], "", "", "", ""))
+                where = a._txt(c.select_one(".calendar-event-location"))                # it also lists shows it puts on at the Paramount and elsewhere
+                if where not in VENUES:
+                    continue
+                items.append((where, _dt.date.fromisoformat(td["data-date"]), "", a._txt(link), "https://www.comedyworks.com" + link["href"], "", "", "", ""))
     return _out(items, today, comedy=True)
 
 
@@ -324,9 +327,10 @@ def _pick_tribe(room, page, cats, comedy=False):
     return read
 
 
-def _sq(room, page):
+def _sq(room, page, comedy=False):
     def read(text, today):
-        return [r for r in readers.squarespace(room, page)(text, today) if not _SKIP.search(r["title"])]
+        rows = [r for r in readers.squarespace(room, page)(text, today) if not _SKIP.search(r["title"])]
+        return [dict(r, contentType="comedy") for r in rows] if comedy else rows
     return read
 
 
@@ -477,6 +481,8 @@ def _page_times(page, date):
         found = [f"{int(h) % 12 or 12}:{m} {'PM' if int(h) >= 12 else 'AM'}" for h, m in _re.findall(r'"startDate"\s*:\s*"' + date + r"[T ](\d\d):(\d\d)", page)]
     if not found:
         t = a._txt(a._soup(page)) if page else ""
+        found = _re.findall(d.strftime(r"%B 0?") + str(d.day) + r", " + str(d.year) + r"\s+(\d{1,2}:\d\d\s*[ap]m)", t, _re.I)[:1]                                    # Grizzly Rose, Velvet Elk
+    if not found and page:
         found = _re.findall(r"(?i)\bshow(?:time)?s?(?: starts?)?(?: at)?\s*[:@]?\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m)", t)[:1]
     return list(dict.fromkeys(t for t in (a._clock(x) for x in found) if t and t != "12:00 AM"))
 
@@ -506,6 +512,7 @@ SOURCES = [
     {"name": "Lion's Lair (calendar)", "parser": _sq("Lion's Lair", "https://www.lionslairco.com/events"), "urls": ["https://www.lionslairco.com/events?format=json"]},
     {"name": "Skylark Lounge (calendar)", "parser": _sq("Skylark Lounge", "https://www.skylarklounge.com/schedule"), "urls": ["https://www.skylarklounge.com/schedule?format=json"], "may_be_empty": True},
     {"name": "The Caribou Room (calendar)", "parser": _sq_page("The Caribou Room", "https://www.thecaribouroom.com"), "urls": ["https://www.thecaribouroom.com/calendar"], "may_be_empty": True},
+    {"name": "Chaos Bloom Theater (calendar)", "parser": _sq("Chaos Bloom Theater", "https://www.chaosbloomtheater.com/shows-calendar", comedy=True), "urls": ["https://www.chaosbloomtheater.com/shows-calendar?format=json"], "may_be_empty": True},
     {"name": "The Black Box (browser)", "parser": parse_blackbox, "browser": True, "urls": ["https://blackboxdenver.co/"]},
     {"name": "Seventh Circle (calendar)", "parser": parse_seventhcircle, "urls": ["https://7thcirclemusiccollective.org/"], "may_be_empty": True},
     {"name": "Denver Comedy Lounge (calendar)", "parser": parse_dcl, "urls": ["https://www.denvercomedylounge.com/", "https://www.denvercomedylounge.com/shows"], "may_be_empty": True},
@@ -517,23 +524,11 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # denver/captures/, and `python3 new_city.py readers denver` says which reader fits.
 CAPTURE = [
-    ("grizzly-one", "https://grizzlyrose.com/event/14356294/josh-weathers-band"),
-    ("swallow-one", "https://swallowhillmusic.org/events/taylorsimsbandsomethingtosay/"),
-    ("swallow-two", "https://swallowhillmusic.org/concerts/?_paged=2"),
-    ("velvetelk-one", "https://www.velvetelklounge.com/event/january-2-the-good-kind/"),
-    ("dcl-shows", "https://www.denvercomedylounge.com/shows"),
-    ("chaos-cal", "https://www.chaosbloomtheater.com/shows-calendar?format=json"),
-    ("comedyworks-feb", "https://www.comedyworks.com/shows/calendar?month=2&year=2027"),
-    ("clocktower", "https://www.clocktowercabaret.com/calendar"),
-    ("dickens", "https://www.dickensoperahouse.com/"),
-    ("violets", "https://www.violetsvenue.com/"),
-    ("appaloosa", "https://www.appaloosagrill.com/"),
-    ("lincolns", "https://www.lincolnsroadhouse.com/"),
 ]
 
 
 _AGE = _re.compile(r"(?i)\s*[-\u2013]?\s*\(?\s*(?:ages?:?\s*)?(16|18|21)\s*(?:\+|and over|& over|and up)(?: (?:recommended|event|only))?\s*\)?\s*$")
-_EXTRA = _re.compile(r"(?i)\b\d[- ](?:day|night|show) (?:pass|ticket)\b|\bparking\b|\bvip (?:upgrade|package)|\bupgrade\b|club (?:seating|access)|season tickets?\b|^suite\b|\bshuttle\b|gift card|add-?on\b|\brecital\b|\bkids'? matinee|^ladies night\b|\btodos gratis\b")
+_EXTRA = _re.compile(r"(?i)\b\d[- ](?:day|night|show) (?:pass|ticket)\b|\bparking\b|\bvip (?:upgrade|package)|\bupgrade\b|club (?:level )?(?:seating|access)|season tickets?\b|^suite\b|\bshuttle\b|gift card|add-?on\b|\brecital\b|\bkids'? matinee|^ladies night\b|\btodos gratis\b")
 
 
 def tidy(rows):
