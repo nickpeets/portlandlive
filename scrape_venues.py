@@ -118,6 +118,10 @@ VENUE_INFO = {
     "Midtown Beer Garden": ("Downtown", "431 SW Harvey Milk St, Portland, OR 97204"),
     "Bar Botellón": ("Kerns", "606 NE Davis St, Portland, OR 97232"),
     "McMenamins Hotel Oregon": ("McMinnville", "310 NE Evans St, McMinnville, OR 97128"),
+    "McMenamins Rock Creek Tavern": ("Hillsboro", "10000 NW Old Cornelius Pass Rd, Hillsboro, OR 97124"),
+    "High Water Mark": ("Woodlawn", "6800 NE Martin Luther King Jr Blvd, Portland, OR 97211"),
+    "High Limit Room": ("Central Eastside", "720 SE Hawthorne Blvd, Portland, OR 97214"),
+    "Rose City Book Pub": ("Sabin", "1329 NE Fremont St, Portland, OR 97212"),
     "McMenamins Wilsonville Old Church & Pub": ("Wilsonville", "30340 SW Boones Ferry Rd, Wilsonville, OR 97070"),
     "Funhouse Lounge": ("Hosford-Abernethy", "2432 SE 11th Ave, Portland, OR 97214"),
     "Wolves & People Bar": ("Newberg", "107 N Meridian St, Newberg, OR 97132"),
@@ -270,7 +274,8 @@ def to_time(s):
 # one. to_time() itself is unchanged; parsers whose text carries both call
 # show_time() first.
 _SHOW_AFTER = re.compile(r"\bshow\s*(?:time|starts?|at)?\s*[:@-]?\s*(\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)", re.I)
-_SHOW_BEFORE = re.compile(r"(\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)\s*show\b", re.I)
+# Jan 1 2027: "6pm doors, 7-9pm show" is a 7 PM show; the end of a range is never the show time (start_time reads the range).
+_SHOW_BEFORE = re.compile(r"(?<![\d:])(?<!\d[-\u2013])(?<!\d\s[-\u2013]\s)(\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)\s*show\b", re.I)
 _RANGE_START = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*(?:([ap])\.?m\.?)?\s*[-\u2013]\s*\d{1,2}(?::\d{2})?\s*([ap])\.?m", re.I)
 
 
@@ -4535,6 +4540,7 @@ MCMENAMINS_VENUES = {
     "6": "Kennedy School",
     "5": "McMenamins Hotel Oregon",                   # McMinnville; locationID from its page (Sep 21 2026)
     "152": "McMenamins Wilsonville Old Church & Pub",  # Wilsonville
+    "46": "McMenamins Rock Creek Tavern",              # Hillsboro; Jan 1 2027 venue hunt (ids from the page's location filter)
 }
 # Fill-only rooms (Dec 29 2026, daily auto-repair): Crystal Ballroom's own
 # McMenamins-promoted nights never reach Monqui or Ticketmaster -- the feed held
@@ -4546,6 +4552,10 @@ MCMENAMINS_VENUES = {
 # slug stays exactly as it was (the double-listing the comment above warns of).
 MCMENAMINS_FILL_VENUES = {
     "2": "Crystal Ballroom",
+    # Jan 1 2027 venue hunt: these two came only from their big summer concerts (Monqui, Ticketmaster), so the free
+    # music inside -- Edgefield's winery and ballroom, Grand Lodge's weekend bands -- was missing.
+    "3": "McMenamins Edgefield",
+    "4": "McMenamins Grand Lodge",
 }
 # Location 2 is the whole Crystal block (Ringlers, Lola's Room, the bars): the
 # first build read 115 cards, the ballroom's own nights all linking
@@ -4553,8 +4563,13 @@ MCMENAMINS_FILL_VENUES = {
 # Shamrock Irish nights, Dance Flashbacks) mcmenamins.com/events. Only the
 # ballroom's own links are kept; Lola's Room has its own source. Building
 # tours and the record fair are not shows.
-_MCM_FILL_KEEP = {"Crystal Ballroom": re.compile(r"^https?://(www\.)?crystalballroompdx\.com/", re.I)}
-_MCM_FILL_SKIP = re.compile(r"history\s*&\s*art\s*tour|\brecord\s+show\b|\bbingo\b", re.I)
+# Edgefield and Grand Lodge are the other way round: the big concerts link their own sites and are already listed,
+# the house nights link mcmenamins.com.
+_MCM_HOUSE = re.compile(r"^https?://(www\.)?mcmenamins\.com/", re.I)
+_MCM_FILL_KEEP = {"Crystal Ballroom": re.compile(r"^https?://(www\.)?crystalballroompdx\.com/", re.I),
+                  "McMenamins Edgefield": _MCM_HOUSE, "McMenamins Grand Lodge": _MCM_HOUSE}
+_MCM_FILL_SKIP = re.compile(r"history\s*&\s*art\s*tour|\brecord\s+show\b|\bbingo\b|\bhistory pub\b|\b(?:winery|makers|brewery|distillery) tour\b|"
+                            r"\bkaraoke\b|\btrivia\b|\bline danc|\bmassage\b|\bwine social\b|\b(?:cider|beer|brew|wine)\s*fest|\bdinner\b|\bbrunch\b", re.I)
 # Kennedy School is a pub/hotel whose music-calendar entries are mostly NOT
 # music (the first live run was 8-of-10 non-music: building tours, bingo,
 # OMSI Science Pub, a film networking night). Rather than pollute a live-music
@@ -9347,7 +9362,202 @@ def _aeg_rows(text, today, venue, home):
 def parse_stumptown_music_hall(text, today):
     return _aeg_rows(text, today, "Stumptown Music Hall", "https://www.stumptownmusichall.com/calendar")
 
+# ===== Jan 1 2027 venue hunt: three rooms nobody was listing ================
+# Rose City Book Pub (1329 NE Fremont): a bookshop bar with free music most nights. Its Squarespace calendar hands out
+# one month at a time (items, not upcoming), newest first, so the months are asked for one by one until one holds no
+# music. Trivia, writing groups, zine and craft nights share the calendar, so only titles that read as music are kept.
+_RCBP_URL = "https://www.rosecitybookpub.com/events-1?format=json"
+_RCBP_MONTHS = 6
+_RCBP_KEEP = re.compile(r"(?i)\blive music\b|^music\b|\bjazz\b|\bblues\b|\bbluegrass\b|\bfolk\b|\bhouse band\b|\bsongwriter|"
+                        r"\btrad music\b|\bpub sing\b|\bconcert\b|\balbum\b")
+_RCBP_SKIP = re.compile(r"(?i)\btrivia\b|\bclosed\b|\bcancell?ed\b|\bworkshop\b")
+_RCBP_STRIP = re.compile(r"(?i)^(?:live )?music\s*:\s*")
+
+
+def parse_rosecitybookpub(text, today, fetcher=None):
+    fetcher = fetcher or fetch
+    out, seen = [], set()
+    for i in range(_RCBP_MONTHS):
+        y, m = today.year + (today.month - 1 + i) // 12, (today.month - 1 + i) % 12 + 1
+        if i:
+            try:
+                text = fetcher(f"{_RCBP_URL}&month={m:02d}-{y}")
+            except Exception as e:
+                print(f"  note: Rose City Book Pub: {m:02d}-{y} not read ({type(e).__name__})")
+                break
+        try:
+            items = json.loads(text).get("items") or []
+        except Exception:
+            break
+        rows = [r for r in _sqs_json_rows(json.dumps({"upcoming": items}), today, "Rose City Book Pub",
+                                          "https://www.rosecitybookpub.com/events-1", keep=_RCBP_KEEP, skip=_RCBP_SKIP,
+                                          strip=_RCBP_STRIP)
+                if (r["date"], r["time"], r["title"].lower()) not in seen]
+        if i and not rows:
+            break
+        seen |= {(r["date"], r["time"], r["title"].lower()) for r in rows}
+        out += rows
+    return out
+
+
+# High Limit Room (720 SE Hawthorne, 2nd floor): all-ages hardcore, metal and indie. Its shows page embeds Afton's list,
+# and that list is plain JSON at Afton for the page's public embed id. The list gives no age, so age stays blank.
+_HLR_API = "https://aftontickets.com/api/get-events?key=7b6b6d028dabac2aebba5acdff518c91&per_page=50&page=%d"
+_HLR_TAIL = re.compile(r"(?i)\s*(?:\blive\s+)?(?:@|\bat)\s+the\s+(?:high limit room|hlr)\b|\s*@\s*(?:high limit room|hlr)\b|"
+                       r"\s*\(\s*\d{1,2}(?::\d{2})?\s*[ap]m doors\s*\)")
+
+
+def parse_highlimit(text, today, fetcher=None):
+    fetcher = fetcher or fetch
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    events, page = [], 1
+    while True:
+        try:
+            data = json.loads(text)
+        except Exception:
+            break
+        events += [e for e in (data.get("data") or []) if isinstance(e, dict)]
+        page += 1
+        if not data.get("next_page_url") or page > 6:
+            break
+        try:
+            text = fetcher(_HLR_API % page)
+        except Exception as e:
+            print(f"  note: High Limit Room: page {page} not read ({type(e).__name__})")
+            break
+    out, seen = [], set()
+    for e in events:
+        raw = _unhtml(e.get("event_name"))
+        try:
+            start = datetime.datetime.fromisoformat(str(e.get("start_time")))
+        except ValueError:
+            continue
+        if not raw or "high limit" not in (e.get("venue_name") or "").lower() or re.search(r"(?i)\b(karaoke|trivia|bingo|cancell?ed)\b", raw):
+            continue
+        title = re.sub(r"\s+", " ", _HLR_TAIL.sub("", raw)).strip(" -@") or raw
+        days = [start.date()]
+        try:            # a fest sold as one ticket runs on to a later day; a show that ends at 2 AM does not
+            end = datetime.datetime.fromisoformat(str(e.get("end_time")))
+            while end.hour >= 12 and days[-1] < end.date() and len(days) < 4:
+                days.append(days[-1] + datetime.timedelta(days=1))
+        except ValueError:
+            pass
+        try:
+            lo, hi = float(e.get("min_price")), float(e.get("max_price"))
+            price = ("$" + _fmt_money(f"{lo:.2f}") + (f"\u2013{_fmt_money(f'{hi:.2f}')}" if hi > lo else "")) if lo > 0 else ""
+        except (TypeError, ValueError):
+            price = ""
+        for d in days:
+            if not (today <= d <= horizon) or (d, start.time(), title.lower()) in seen:
+                continue
+            seen.add((d, start.time(), title.lower()))
+            tm = _pt_clock(start) if d == start.date() and e.get("hide_start_time") != "yes" else ""
+            row = _batch_row("High Limit Room", d.isoformat(), tm, title, e.get("buy_ticket_url") or "https://highlimitroompdx.com/shows/",
+                             e.get("event_img_url") or "", price=price)
+            if e.get("sold_out") is True:
+                row["soldOut"] = True
+            out.append(row)
+    return out
+
+
+# High Water Mark (6800 NE MLK, Woodlawn): punk and metal bar. Its home page lists every night as one TreeTix link whose
+# text is the date (with its weekday, no year) and then the bands, one a line. Time, price, age and poster are on each
+# night's TreeTix page. TreeTix's robots.txt asks for 30 seconds between requests, so a build opens only a few new ones,
+# soonest first, and keeps what earlier builds already learned from shows.json.
+_HWM_DATE = re.compile(r"(?i)\b(mon|tues|wednes|thurs|fri|satur|sun)day,?\s+(january|february|march|april|may|june|july|august|september|"
+                       r"october|november|december)\s+(\d{1,2})\b")
+_HWM_SKIP = re.compile(r"(?i)\bkaraoke\b|\btrivia\b|\bbingo\b|\bclosed\b|\bprivate\b")
+_HWM_SHOW = re.compile(r"(?i)\bshow\W{0,3}(\d{1,2})(?::(\d{2}))?\b")
+_HWM_IMG = re.compile(r"https?://[^\s\"'<>]*?/images/events/[^\s\"'<>?]+\.(?:jpe?g|png|webp|gif)", re.I)
+_HWM_PAGES, _HWM_PAUSE_S = 4, 30
+
+
+def _hwm_facts(page):
+    """{time, age, price, imageUrl} from one night's TreeTix page; what it doesn't say is left out."""
+    t = clean(BeautifulSoup(page or "", "html.parser").get_text(" "))
+    f, m = {}, _HWM_SHOW.search(t)
+    if m and 1 <= int(m.group(1)) <= 11:          # "Doors 8 Show 8:30": an evening bar, no AM/PM written
+        f["time"] = "%d:%s PM" % (int(m.group(1)), m.group(2) or "00")
+    f["age"] = _age_in_text(t)
+    adv, door = re.search(r"(?i)\$\s?(\d+(?:\.\d\d)?)\s*adv", t), re.search(r"(?i)\$\s?(\d+(?:\.\d\d)?)\s*(?:at the\s*)?door", t)
+    if adv and door:
+        f["price"] = f"${_fmt_money(adv.group(1))} adv / ${_fmt_money(door.group(1))} door"
+    else:
+        f["price"] = _price_in_text(t)
+    im = _HWM_IMG.search(page or "") or re.search(r"(?i)[\"'](/[^\"'?]*/images/events/[^\"'?]+\.(?:jpe?g|png|webp|gif))", page or "")
+    if im:
+        f["imageUrl"] = ("https://www.treetix.com" + im.group(1)) if im.re.groups else im.group(0)
+    return {k: v for k, v in f.items() if v}
+
+
+def _hwm_known():
+    """What earlier builds learned: {ticket link: {time, age, price, imageUrl}} from shows.json."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "shows.json"), encoding="utf-8") as fh:
+            rows = json.load(fh).get("shows") or []
+    except Exception:
+        return {}
+    return {r.get("venueUrl"): {k: r[k] for k in ("time", "age", "price", "imageUrl") if r.get(k)}
+            for r in rows if r.get("venue") == "High Water Mark" and r.get("time")}
+
+
+def parse_highwatermark(html, today, fetcher=None, known=None, pause_s=None):
+    soup = BeautifulSoup(html or "", "html.parser")
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    out, seen = [], set()
+    for a in soup.select('a[href*="treetix.com/event"]'):
+        idm = re.search(r"[?&]id=(\d+)", a["href"])
+        lines = [clean(x) for x in a.stripped_strings]
+        m = _HWM_DATE.search(" ".join(lines))
+        if not idm or not m or idm.group(1) in seen:
+            continue
+        mon, day = MONTHS_FULL.get(m.group(2).title()) or MONTHS[m.group(2)[:3].title()], int(m.group(3))
+        d = None
+        for y in (today.year, today.year + 1, today.year + 2):     # the weekday says which year it is
+            try:
+                c = datetime.date(y, mon, day)
+            except ValueError:
+                continue
+            if c >= today and c.strftime("%A").lower() == (m.group(1) + "day").lower():
+                d = c
+                break
+        # the lines after the date are the bands; the date may be split over a line or two of its own
+        acts, buf = [], ""
+        for x in lines:
+            if not acts and not _HWM_DATE.search(buf):
+                buf = (buf + " " + x).strip()
+                left = _HWM_DATE.search(buf)
+                if left and buf[left.end():].strip(" ,:-"):
+                    acts.append(buf[left.end():].strip(" ,:-"))
+                continue
+            acts.append(x)
+        if not d or d > horizon or not acts or _HWM_SKIP.search(" ".join(acts)):
+            continue
+        seen.add(idm.group(1))
+        out.append(_batch_row("High Water Mark", d.isoformat(), "", acts[0] + (" with " + ", ".join(acts[1:]) if acts[1:] else ""),
+                              f"https://www.treetix.com/event?id={idm.group(1)}&cal=highwatermark"))
+    known = _hwm_known() if known is None else known
+    left = _HWM_PAGES if (fetcher or EVENT_PAGE_FILL) else 0
+    pause_s, opened = _HWM_PAUSE_S if pause_s is None else pause_s, 0
+    for r in sorted(out, key=lambda r: r["date"]):
+        facts = known.get(r["venueUrl"])
+        if not facts and left:
+            if opened:
+                time.sleep(pause_s)
+            left, opened = left - 1, opened + 1
+            try:
+                facts = _hwm_facts((fetcher or fetch)(r["venueUrl"]))
+            except Exception as e:
+                print(f"  note: High Water Mark: TreeTix page not read ({type(e).__name__}); times wait for the next build")
+                left = 0
+        r.update(facts or {})
+    return out
+
+
 SOURCES = [
+    {"name": "Rose City Book Pub (rosecitybookpub.com)", "parser": parse_rosecitybookpub, "urls": [_RCBP_URL]},
+    {"name": "High Limit Room (Afton)", "parser": parse_highlimit, "urls": [_HLR_API % 1]},
+    {"name": "High Water Mark (highwatermarklounge.com)", "parser": parse_highwatermark, "urls": ["https://www.highwatermarklounge.com/"]},
     {"name": "Stumptown Music Hall (AEG feed)", "parser": parse_stumptown_music_hall,
      "urls": [SMH_FEED]},
     # CitySpark JSON API (single feed -> 2 venues). The parser ignores the

@@ -4,6 +4,16 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Venue hunt, Portland: four rooms we were missing, and the free music at Edgefield and Grand Lodge
+First run of the twice-a-week hunt. New rooms: **Rose City Book Pub** (Sabin; free music most nights, a Squarespace calendar read month by month, only
+titles that read as music kept), **McMenamins Rock Creek Tavern** (Hillsboro; McMenamins location 46), **High Limit Room** (Central Eastside; all-ages
+hardcore and indie, from the Afton list its own shows page embeds) and **High Water Mark** (Woodlawn; punk and metal, home page plus each night's TreeTix
+page). TreeTix asks for 30 seconds between requests, so a build opens four new night pages at most and remembers the rest from shows.json: times,
+prices and posters fill in over the first few builds. Edgefield and Grand Lodge had only their big summer concerts; their winery, ballroom and weekend
+bands now fill dates no other source has (fill-only, like the Crystal). Also fixed: "6pm doors, 7-9pm show" read as a 9 PM show; it is 7 PM now, at every
+room. The live tags inside High Water Mark's links were not seen, so its reader goes by text and the test tries three layouts. Everything else looked at,
+and why it was left out, is in sorting/venues.json. Next best: Portland Comedy Theater (ComedySportz), once its Eventbrite series dates can be read.
+
 ### 2027-01-01 -- The Bay Area on the Newsletter city page, without a fourth mailing list
 Nick: "Bay Area not showing on the newsletter setting", "I'm not going to pay $40" and "I don't want any throttling" (Resend's free plan has three
 lists, all used; sending one by one would have been held to a daily limit). Austin's list now also holds every later city, split by Resend Topic: a letter
