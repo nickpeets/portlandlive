@@ -4,6 +4,13 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Phone listings: one flick, one show, one look
+Nick, on an iPhone: "The scrolling was weird ... It should probably just be a flick up to go to the next show", and "I'm kind of
+hung up on the date display and the toggle ... we've just got to prescribe how it's going to look." On the phone website a flick, hard
+or soft, now moves exactly one show (assets/flick.js replaces the browser's own snapping, which skipped shows or sprang back). The
+Photos / Short list switch is gone, and so are the day headings: every show says its own date, and Browse has "Go to a day" and
+Heating Up. The search row under the header no longer pushes the page down as it appears. Apps and computers are unchanged.
+
 ### 2027-01-01 -- Header on one line, one button
 Nick's iPhone dropped Sign in and the bookmark to a second line ("The wrap looks no good"), and "why would you need a bookmark icon
 and a sign-in?" Signed out, the website header now shows only Sign in; signed in, only the menu, with a person instead of a bookmark.
