@@ -416,7 +416,7 @@ def parse_sahara(text, today):
         if m2:
             tm = _clock(m2.group(1) + "pm")
         for line in lines:
-            if _re.search(r"(?i)\brehearsal\b|\b(doors|party) at \d|^all ages|^free\b|\bhold\b|\bfilm shoot\b", line):   # staff notes, not acts
+            if _re.search(r"(?i)\brehearsal\b|\b(doors|party) at \d|^all ages|^free\b|\bhold\b|\bfilm shoot\b|\balso asked\b|\bsent (?:text|e-?mail)\b", line):   # staff notes, not acts
                 continue
             t = _re.match(r"(?i)^(\d{1,2})(?::(\d{2}))?\s*(p|pm|a|am)?\s+(.+)$", line)
             if t:

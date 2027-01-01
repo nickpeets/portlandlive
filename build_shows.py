@@ -1207,6 +1207,7 @@ def _tm_headliner(title):
     # Dec 21 2026: "New Year's Eve with Yak Attack" and "New Year's Eve with the
     # Soul Stew DJ's" are two bills, not one act called New Year's Eve.
     title = _NYE_LEAD.sub("", title or "") or title
+    title = re.sub(r"(?i)(?<=\w)\s+20\d\d\s+tour\s*$", "", title or "")   # "Sarah Julia 2027 Tour" = "Sarah Julia" (Jan 1 2027)
     head = re.split(r"\s*[:(]|\s+(?:w/|with|feat\.?|featuring)\s+|\s+[-\u2013\u2014]\s+", title or "", maxsplit=1)[0]
     return frozenset(_tm_words(head))
 
@@ -1472,6 +1473,10 @@ KIND_PINS = [
     ("music industry gathering", "other"),   # Artichoke Music: a meetup
     ("fatlesque fest", "other"),          # The Triple Door: burlesque festivals
     ("boylesque festival", "other"),
+    ("jack grady ~", "comedy"),           # The Rabbit Box: "a comedy magician", says the room (Jan 1 2027)
+    ("savior complex", "comedy"),         # Funhouse Lounge: a monthly late show at a comedy theater (Jan 1 2027)
+    ("all trans & non-binary", "other"),  # Kremwerk's T4T: a drag night; the venue's own address says so
+    ("acupuncture celebration", "other"), # Sahara Lounge: a clinic's party, no one on the bill
 ]
 _TM_KIND_OTHER = {"film", "sports"}
 
@@ -1952,6 +1957,34 @@ def mark_out_of_town(shows):
         else:
             r.pop("outOfTown", None)
     return n
+
+
+def drop_last_year_rows(shows, archive_path, today):
+    """Last month's shows under next year's date (Jan 1 2027). Rooms that print "Dec 31" with no year leave it up for a
+    while, and once the day has passed a reader takes it for next December: on New Year's Day Mohawk's "NYE: Wolf Parade",
+    Spare Room's whole December and 30 others came back as Dec 2027. A row exactly a year after a show in the archive
+    from the last 60 days, same room and same name, is that old show. McMenamins is left alone: its event pages print
+    the year, and its Dec 2027 nights are real (checked: 280098, 280111); it's the archive's copy that had the wrong year."""
+    try:
+        old = json.load(open(archive_path, encoding="utf-8")).get("shows") or []
+    except (OSError, ValueError):
+        return shows
+    lo, hi = (today - datetime.timedelta(days=60)).isoformat(), today.isoformat()
+    squash = lambda t: re.sub(r"[^a-z0-9]+", " ", clean_title(t or "").lower()).strip()
+    had = {(r.get("venue"), r["date"], squash(r.get("title"))) for r in old if lo <= (r.get("date") or "") < hi}
+    keep, dropped = [], []
+    for r in shows:
+        d = r.get("date") or ""
+        last = f"{int(d[:4]) - 1}{d[4:]}" if re.match(r"\d{4}-", d) else ""
+        if (r.get("venue"), last, squash(r.get("title"))) in had and "mcmenamins.com" not in (r.get("venueUrl") or ""):
+            dropped.append(r)
+        else:
+            keep.append(r)
+    if dropped:
+        print(f"  Last year's shows: {len(dropped)} row(s) dropped (already happened; the page still lists them with no year)")
+        for r in dropped[:40]:
+            print(f"      - {r.get('venue')}: {r.get('date')} {r.get('title')}")
+    return keep
 
 
 def drop_wrong_rows(shows):
@@ -3306,6 +3339,7 @@ def main():
         print(f"  Show kinds: {_n} moderator override(s) applied")
 
     shows = drop_wrong_rows(shows)
+    shows = drop_last_year_rows(shows, ARCHIVE, datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-8))).date())
     shows = drop_non_shows(shows)
     link_audit(shows)
     _fixed = tm_resale_links(shows)

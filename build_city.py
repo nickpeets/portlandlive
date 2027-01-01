@@ -743,7 +743,7 @@ def build(key):
         finally:
             bs._sv().VENUE_INFO = saved
         print(f"  Ticketmaster: {len(events)} events -> {m} matched to venue rows, {a} added")
-    rows = bs.drop_wrong_rows(rows) + hand_rows(out_dir)
+    rows = bs.drop_last_year_rows(bs.drop_wrong_rows(rows), os.path.join(out_dir, "archive.json"), today) + hand_rows(out_dir)
     n = same_names.own_addresses(rows, info)   # a room's address is this city's, whatever its name is elsewhere
     if n:
         print(f"  Addresses: {n} show(s) had another room's address; set to {city.LABEL}'s")
