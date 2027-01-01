@@ -25,8 +25,9 @@ const recolor=s=>Object.entries(C.scene||{}).reduce((t,[a,b])=>t.split(a).join(b
 function card(p){
  const big=p.big,top=big?862:540;let h=`<img class=a style="top:0" width=1080 height=1350 src="data:image/jpeg;base64,${b64(p.screen&&C.plain?C.plain:big?C.bigDrop:C.drop)}">`;
  if(p.scene)h+=`<svg class=a style="top:0" width=1080 height=1350><defs><clipPath id=d><path d="${D}"/></clipPath></defs><g transform="${T}"><g clip-path="url(#d)">${recolor(SCENES[p.scene])}</g></g></svg>`;
- if(p.screen)h+=`<div class=a style="top:0;height:560px;background:${C.plain?"none":C.bg};left:${p.wipe||320}px;right:${p.wipe||320}px;top:140px"></div><div style="position:absolute;left:225px;top:176px;width:630px;height:640px;border-radius:34px;overflow:hidden;border:6px solid ${CR}"><img src="data:image/png;base64,${b64(p.screen)}" style="width:618px;display:block"></div>`;
- let y=p.screen?866:top;
+ if(p.phone)h+=`<div style="position:absolute;left:${540-172}px;top:168px;width:332px;height:705px;border-radius:44px;overflow:hidden;border:6px solid ${CR}"><img src="data:image/png;base64,${b64(p.screen)}" style="width:320px;display:block"></div>`;
+ else if(p.screen)h+=`<div class=a style="top:0;height:560px;background:${C.plain?"none":C.bg};left:${p.wipe||320}px;right:${p.wipe||320}px;top:140px"></div><div style="position:absolute;left:225px;top:176px;width:630px;height:640px;border-radius:34px;overflow:hidden;border:6px solid ${CR}"><img src="data:image/png;base64,${b64(p.screen)}" style="width:618px;display:block"></div>`;
+ let y=p.phone?896:p.screen?866:top;
  const lines=p.title.split('|');h+=`<div class="a s" style="top:${y}px;font-size:${p.size||66}px;line-height:1.1">${lines.join('<br>')}</div>`;y+=lines.length*(p.size||66)*1.1+16;
  if(p.sub){h+=`<div class=a style="top:${y}px;font-size:42px;color:${C.accent}">${p.sub}</div>`;y+=68}
  if(p.text)h+=`<div class=a style="top:${y+10}px;left:110px;right:110px;font-size:${p.tsize||41}px;line-height:1.32">${p.text}</div>`;

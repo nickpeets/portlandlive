@@ -82,6 +82,10 @@ comedy"). Leave the website link and the app line off until the city is open. Bi
 <City>, every night / <room> to <room>, N+ rooms / GO SEE LIVE MUSIC!" The website link goes on the
 accounts, and the first post goes out, only once the city is live.
 
+**New installs open on their own city** (Nick, Jan 1 2027: "it should already be on Denver"). The phone's clock picks it near the top of
+index.html ('America/Denver':'den'): add the city there if it is the only one in its time zone; if a second city opens in a zone, take
+that line out and those phones get the one question, "Where do you go to shows?". A launch post never says "tap PDX".
+
 ## 5b. The launch campaign, planned before the city opens
 
 Nick, Dec 31 2026: "whenever we open up a new city ... we need to schedule a marketing campaign full of social posts and

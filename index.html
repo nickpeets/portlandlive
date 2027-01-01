@@ -43,6 +43,15 @@
   document.documentElement.classList.add('ros-city-path');
 }catch(_){}})();
 </script>
+<script>/* A new install opens on its own city (Jan 1 2027, Nick, on a post that said "tap PDX, then Denver": "it should already be on Denver").
+   The stores don't say which link someone came from, so the phone's clock decides where only one city fits: Mountain time is Denver,
+   Central is Austin. Pacific has three cities, so those phones (and any other) get one question, asked once: ros-pick, near "CITY SWITCH".
+   Phones that had the app before this are left as they are. */
+(function(){try{var h=document.documentElement,L=localStorage,k,i;if(!h.classList.contains('ros-app')||L.getItem('ros:city'))return;
+if(!L.getItem('ros:pick'))for(i=0;i<L.length;i++){k=L.key(i);if(/^(ros[:_]|pl_|sb-)/.test(k))return;}
+var c={'America/Denver':'den','America/Chicago':'aus'}[Intl.DateTimeFormat().resolvedOptions().timeZone];
+if(c){L.setItem('ros:city',c);return;}
+if(/^(#\/?)?$/.test(location.hash)){L.setItem('ros:pick','1');h.classList.add('ros-pick');}}catch(_){}})();</script>
 <script>/* Each city wears its own color (Dec 31 2026, Nick: Seattle purple, Austin burnt orange with teal buttons, Portland green). Set before
    anything is drawn: by the address on the website, by the chosen city in the app (which reloads on a switch). */
 (function(){try{var h=document.documentElement,p={seattle:'sea',austin:'aus',bayarea:'bay',denver:'den'},m=/^\/([a-z-]+)(\/|$)/.exec(location.pathname),c=m&&p[m[1]];
@@ -13655,6 +13664,22 @@ $('#browseSelect').addEventListener('change', e => {
   });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !menu.hidden){ close(); if(web) pill.focus(); } });
   if(web) addEventListener('scroll', function(){ if(!menu.hidden) close(); }, { passive: true });
+  // First open of a new install where the clock can't tell the city (ros-pick, set at the top of the page).
+  if(!web && document.documentElement.classList.contains('ros-pick')){
+    var pk = document.createElement('div');
+    pk.className = 'city-first'; pk.setAttribute('role', 'dialog'); pk.setAttribute('aria-modal', 'true'); pk.setAttribute('aria-labelledby', 'cityFirstH');
+    pk.innerHTML = '<div class="cf-in"><img src="/logo_raindrop.svg" alt="" width="56" height="56"><h2 id="cityFirstH">Where do you go to shows?</h2><div class="cf-list"></div><p>You can switch any time.</p></div>';
+    menu.querySelectorAll('.city-opt').forEach(function(o){ if(o.hidden) return; var n = o.cloneNode(true); n.removeAttribute('role'); n.removeAttribute('aria-checked'); var tk = n.querySelector('.city-tick'); if(tk) tk.remove(); pk.querySelector('.cf-list').appendChild(n); });
+    pk.addEventListener('click', function(e){
+      var o = e.target.closest('.city-opt'); if(!o) return;
+      var c = o.getAttribute('data-city');
+      try{ localStorage.setItem('ros:city', c); localStorage.removeItem('ros:pick'); }catch(_){}
+      if(c === cur){ document.documentElement.classList.remove('ros-pick'); pk.remove(); return; }
+      location.replace('/' + location.search);
+    });
+    document.body.appendChild(pk);
+    pk.querySelector('.city-opt').focus({ preventScroll: true });
+  }
 })();
 
 // ===== "WE'RE AN APP" POPUP =====
@@ -16929,6 +16954,12 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-pill.is-mast{height:44px;padding:0 8px;border:0;background:none}.city-pill.is-mast span,.city-pill.is-mast img{display:block}
 .city-menu{position:fixed;top:calc(56px + var(--sat,0px) + 4px);right:10px;width:272px;background:#fbf5e8;color:#4a3526;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.3);padding:8px;display:flex;flex-direction:column;gap:4px;z-index:2000}
 .city-menu[hidden]{display:none}
+.city-first{position:fixed;inset:0;z-index:2100;overflow:auto;display:flex;background:var(--water-dd);color:#f3ead7;padding:calc(20px + var(--sat,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.cf-in{margin:auto;width:100%;max-width:360px;text-align:center}
+.cf-in h2{font-family:'Alfa Slab One','Bitter',serif;font-weight:400;font-size:27px;line-height:1.15;margin:14px 0 18px;color:#f3ead7;text-wrap:balance}
+.cf-list{display:flex;flex-direction:column;gap:10px}
+.cf-list .city-opt{background:#fbf5e8;min-height:64px}
+.city-first p{font-family:'Bitter',serif;font-size:16px;margin:18px 0 0;color:#f3ead7}
 .city-menu-head{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b5444;padding:8px 12px 4px}
 .city-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border:0;border-radius:12px;background:transparent;text-align:left;cursor:pointer;color:#4a3526}
 .city-opt[aria-checked="true"]{background:#efe3c8}
