@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta charset="utf-8"><script type="text/javascript">(window.NREUM||(NREUM={})).init={"privacy":{"cookies_enabled":true},"ajax":{"deny_list":["bam.nr-data.net"]},"feature_flags":["rum_v2"],"distributed_tracing":{"enabled":true}};(window.NREUM||(NREUM={})).loader_config={"agentID":"1588938379","accountID":"135794","trustKey":"135794","xpid":"VQUCVl9XGwIFUVZaAgUDU10=","licenseKey":"2111d67822","applicationID":"1557854459","browserID":"1588938379"};;/*! For license information please see nr-loader-spa-1.325.1.min.js.LICENSE.txt */
+(()=>{var e={8122(e,t,r){"use strict";r.d(t,{a:()=>i});var n=r(944);function i(e,t){try{if(!e||"object"!=typeof e)return(0,n.R)(3);if(!t||"object"!=typeof t)return(0,n.R)(4);const r=Object.create(Object.getPrototypeOf(t),Object.getOwnPropertyDescriptors(t)),s=0===Object.keys(r).length?e:r;for(let a in s)if(void 0!==e[a])try{if(null===e[a]){r[a]=null;continue}Array.isArray(e[a])&&Array.isArray(t[a])?r[a]=Array.from(new Set([...e[a],...t[a]])):e[a]instanceof Map||e[a]instanceof Set||e[a]instanceof Date||e[a]instanceof RegExp?r[a]=e[a]:"object"==typeof e[a]&&null!==t[a]&&"object"==typeof t[a]?r[a]=i(e[a],t[a]):r[a]=e[a]}catch(e){r[a]||(0,n.R)(1,e)}return r}catch(e){(0,n.R)(2,e)}}},2555(e,t,r){"use strict";r.d(t,{f:()=>a});var n=r(384),i=r(8122);const s={beacon:n.NT.beacon,errorBeacon:n.NT.errorBeacon,licenseKey:void 0,applicationID:void 0,sa:void 0,queueTime:void 0,applicationTime:void 0,ttGuid:void 0,user:void 0,account:void 0,product:void 0,extra:void 0,jsAttributes:{},userAttributes:void 0,atts:void 0,transactionName:void 0,tNamePlain:void 0};function a(e){try{return!!e.licenseKey&&!!e.errorBeacon&&!!e.applicationID}catch(e){return!1}}r.d(t,["D",0,e=>(0,i.a)(e,s)])},7699(e,t,r){"use strict";var n=r(860);const i=1e6,s={[n.K7.logging]:!0,[n.K7.genericEvents]:!0,[n.K7.jserrors]:!0,[n.K7.ajax]:!0};r.d(t,["It",0,i,"KC",0,s,"qh",0,"SESSION_ERROR","zd",0,5e5])},9324(e,t,r){"use strict";r.d(t,["A",0,"@newrelic/rrweb","x",0,"1.325.1"])},981(e,t,r){"use strict";r.d(t,["R",0,{AJAX:"AjaxRequest",PA:"PageAction",UA:"UserAction",BP:"BrowserPerformance",WS:"WebSocket",SPV:"SecurityPolicyViolation",JSE:"JavaScriptError",LOG:"Log",PVE:"PageView",PVT:"PageViewTiming",SR:"SessionReplay",ST:"SessionTrace",BI:"BrowserInteraction"}])},9752(e,t,r){"use strict";const n="newrelic-iframe-",i=n+"timing-update",s=n+"api",a=n+"api-response",o=n+"vitals-update",c=n+"ajax";r.d(t,["$8",0,o,"Gi",0,a,"KU",0,c,"Pl",0,n,"cS",0,s,"cr",0,i])},6154(e,t,r){"use strict";var n=r(1863);const i="undefined"!=typeof window&&!!window.document,s="undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self.navigator instanceof WorkerNavigator||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis.navigator instanceof WorkerNavigator),a=i?window:"undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis),o=Boolean("hidden"===a?.document?.visibilityState),c=""+a?.location,d=/iPad|iPhone|iPod/.test(a.navigator?.userAgent),u=d&&"undefined"==typeof SharedWorker,l=(()=>{const e=a.navigator?.userAgent?.match(/Firefox[/\s](\d+\.\d+)/);return Array.isArray(e)&&e.length>=2?+e[1]:0})(),f=Date.now()-(0,n.t)();r.d(t,["OF",0,d,"RI",0,i,"WN",0,f,"bv",0,s,"gm",0,a,"lR",0,l,"m",0,c,"mw",0,o,"sb",0,u,"zk",0,()=>{const e=a?.performance?.getEntriesByType?.("navigation")?.[0];if(e&&e.responseStart>0&&e.responseStart<a.performance.now())return e}])},7295(e,t,r){"use strict";r.d(t,{PD:()=>o,Xv:()=>a,gX:()=>i,iW:()=>s});var n=[];function i(e){if(!e||s(e))return!1;if(0===n.length)return!0;if("*"===n[0].hostname)return!1;for(var t=0;t<n.length;t++){var r=n[t];if(r.hostname.test(e.hostname)&&r.pathname.test(e.pathname))return!1}return!0}function s(e){return void 0===e.hostname}function a(e){if(n=[],e&&e.length)for(var t=0;t<e.length;t++){let r=e[t];if(!r)continue;if("*"===r)return void(n=[{hostname:"*"}]);0===r.indexOf("http://")?r=r.substring(7):0===r.indexOf("https://")&&(r=r.substring(8));const i=r.indexOf("/");let s,a;i>0?(s=r.substring(0,i),a=r.substring(i)):(s=r,a="*");let[c]=s.split(":");n.push({hostname:o(c),pathname:o(a,!0)})}}function o(e,t=!1){const r=e.replace(/[.+?^${}()|[\]\\]/g,e=>"\\"+e).replace(/\*/g,".*?");return new RegExp((t?"^":"")+r+"$")}},3241(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(6154);function i(e={}){try{n.gm.dispatchEvent(new CustomEvent("newrelic",{detail:e}))}catch(e){}}},1687(e,t,r){"use strict";r.d(t,{Ak:()=>o,Ze:()=>d,x3:()=>c});var n=r(3241),i=r(3606),s=r(860),a=r(2646);function o(e,t){if(!e)return;const r={staged:!1,priority:s.P3[t]||0};e.runtime.drainRegistry.get(t)||e.runtime.drainRegistry.set(t,r)}function c(e,t){if(!e)return;const r=e.runtime.drainRegistry;r&&(r.get(t)&&r.delete(t),l(e,t,!1),r.size&&u(e))}function d(e,t="feature",r=!1){if(e){if(!e.runtime.drainRegistry.get(t)||r)return l(e,t);e.runtime.drainRegistry.get(t).staged=!0,u(e)}}function u(e){if(!e)return;const t=Array.from(e.runtime.drainRegistry);t.every(([e,t])=>t.staged)&&(t.sort((e,t)=>e[1].priority-t[1].priority),t.forEach(([t])=>{e.runtime.drainRegistry.delete(t),l(e,t)}))}function l(e,t,r=!0){if(!e)return;const s=e.ee,o=i.i.handlers;if(s&&!s.aborted&&s.backlog&&o){if((0,n.W)({type:"lifecycle",name:"drain",feature:t}),r){const e=s.backlog[t],r=o[t];if(r){for(let t=0;e&&t<e.length;++t)f(e[t],r);Object.entries(r).forEach(([e,t])=>{Object.values(t||{}).forEach(t=>{t[0]?.on&&t[0].context()instanceof a.y&&!t[0].listeners(e).includes(t[1])&&t[0].on(e,t[1])})})}}s.isolatedBacklog||delete o[t],s.backlog[t]=null,s.emit("drain-"+t,[])}}function f(e,t){var r=e[1];Object.values(t[r]||{}).forEach(t=>{var r=e[0];if(t[0]===r){var n=t[1],i=e[3],s=e[2];n.apply(i,s)}})}},7836(e,t,r){"use strict";var n=r(384),i=r(8990),s=r(2646),a=r(5607);const o="nr@context:".concat(a.W),c=function e(t,r){var n={},a={},u={},l=!1;try{l=16===r.length&&d.initializedAgents?.[r]?.runtime.isolatedBacklog}catch(e){}var f={on:p,addEventListener:p,removeEventListener:function(e,t){var r=n[e];if(!r)return;for(var i=0;i<r.length;i++)r[i]===t&&r.splice(i,1)},emit:function(e,r,n,i,s){!1!==s&&(s=!0);if(c.aborted&&!i)return;t&&s&&t.emit(e,r,n);var o=h(n);g(e).forEach(e=>{e.apply(o,r)});var d=v()[a[e]];d&&d.push([f,e,r,o]);return o},get:m,listeners:g,context:h,buffer:function(e,t){const r=v();if(t=t||"feature",f.aborted)return;Object.entries(e||{}).forEach(([e,n])=>{a[n]=t,t in r||(r[t]=[])})},abort:function(){f._aborted=!0,Object.keys(f.backlog).forEach(e=>{delete f.backlog[e]})},isBuffering:function(e){return!!v()[a[e]]},debugId:r,backlog:l?{}:t&&"object"==typeof t.backlog?t.backlog:{},isolatedBacklog:l};return Object.defineProperty(f,"aborted",{get:()=>{let e=f._aborted||!1;return e||(t&&(e=t.aborted),e)}}),f;function h(e){return e&&e instanceof s.y?e:e?(0,i.I)(e,o,()=>new s.y(o)):new s.y(o)}function p(e,t){n[e]=g(e).concat(t)}function g(e){return n[e]||[]}function m(t){return u[t]=u[t]||e(f,t)}function v(){return f.backlog}}(void 0,"globalEE"),d=(0,n.Zm)();d.ee||(d.ee=c),r.d(t,["P",0,o,"ee",0,c])},2646(e,t,r){"use strict";r.d(t,{y:()=>n});class n{constructor(e){this.contextId=e}}},9908(e,t,r){"use strict";r.d(t,{d:()=>n,p:()=>i});var n=r(7836).ee.get("handle");function i(e,t,r,i,s){s?(s.buffer([e],i),s.emit(e,t,r)):(n.buffer([e],i),n.emit(e,t,r))}},3606(e,t,r){"use strict";r.d(t,{i:()=>s});var n=r(9908);s.on=a;var i=s.handlers={};function s(e,t,r,s){a(s||n.d,i,e,t,r)}function a(e,t,r,i,s){s||(s="feature"),e||(e=n.d);var a=t[s]=t[s]||{};(a[r]=a[r]||[]).push([e,i])}},3878(e,t,r){"use strict";function n(e,t){return{capture:e,passive:!1,signal:t}}function i(e,t,r=!1,i){window.addEventListener(e,t,n(r,i))}function s(e,t,r=!1,i){document.addEventListener(e,t,n(r,i))}r.d(t,{DD:()=>s,jT:()=>n,sp:()=>i})},5607(e,t,r){"use strict";const n=(0,r(9566).bz)();r.d(t,["W",0,n])},9566(e,t,r){"use strict";r.d(t,{LA:()=>a,ZF:()=>o,bz:()=>s,el:()=>c});var n=r(6154);function i(e,t){return e?15&e[t]:16*Math.random()|0}function s(){const e=n.gm?.crypto||n.gm?.msCrypto;let t,r=0;return e&&e.getRandomValues&&(t=e.getRandomValues(new Uint8Array(30))),"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".split("").map(e=>"x"===e?i(t,r++).toString(16):"y"===e?(3&i()|8).toString(16):e).join("")}function a(e){const t=n.gm?.crypto||n.gm?.msCrypto;let r,s=0;t&&t.getRandomValues&&(r=t.getRandomValues(new Uint8Array(e)));const a=[];for(var o=0;o<e;o++)a.push(i(r,s++).toString(16));return a.join("")}function o(){return a(16)}function c(){return a(32)}},2614(e,t,r){"use strict";r.d(t,["BB",0,18e5,"Wt",0,"NRBA_SESSION::","g",0,{OFF:0,FULL:1,ERROR:2},"iL",0,{SAME_TAB:"same-tab",CROSS_TAB:"cross-tab"},"tS",0,{STARTED:"session-started",PAUSE:"session-pause",RESET:"session-reset",RESUME:"session-resume",UPDATE:"session-update"},"wk",0,144e5])},733(e,t,r){"use strict";function n(e,t){return function(e){let t=2166136261;for(let r=0;r<e.length;r++)t^=e.charCodeAt(r),t=Math.imul(t,16777619);return(t>>>0).toString(16).padStart(8,"0")}("".concat(String(e),":").concat(String(t)))}r.d(t,{Y:()=>n})},1863(e,t,r){"use strict";function n(){return Math.floor(performance.now())}r.d(t,{t:()=>n})},9119(e,t,r){"use strict";r.d(t,{L:()=>s});var n=/([^?#]*)[^#]*(#[^?]*|$).*/,i=/([^?#]*)().*/;function s(e,t){return e?e.replace(t?n:i,"$1$2"):e}},7485(e,t,r){"use strict";r.d(t,{D:()=>i});var n=r(6154);function i(e){if(0===(e||"").indexOf("data:"))return{protocol:"data"};try{const t=new URL(e,location.href),r={port:t.port,hostname:t.hostname,pathname:t.pathname,search:t.search,protocol:t.protocol.slice(0,t.protocol.indexOf(":")),sameOrigin:t.protocol===n.gm?.location?.protocol&&t.host===n.gm?.location?.host};return r.port&&""!==r.port||("http:"===t.protocol&&(r.port="80"),"https:"===t.protocol&&(r.port="443")),r.pathname&&""!==r.pathname?r.pathname.startsWith("/")||(r.pathname="/".concat(r.pathname)):r.pathname="/",r}catch(e){return{}}}},7866(e,t,r){"use strict";r.d(t,["Nc",0,/^\s*at Function code \(Function code:\d+:\d+\)\s*/i,"cn",0,/^\s*(?:([^@]*)(?:\(.*?\))?@)?((?:file|http|https|chrome|safari-extension).*?):(\d+)(?::(\d+))?\s*$/i,"fL",0,/^\s*at .+ \(eval at \S+ \((?:(?:file|http|https):[^)]+)?\)(?:, [^:]*:\d+:\d+)?\)$/i,"h3",0,/function (.+?)\s*\(/,"hB",0,/^\s*at (?:((?:\[object object\])?(?:[^(]*\([^)]*\))*[^()]*(?: \[as \S+\])?) )?\(?((?:file|http|https|chrome-extension):.*?)?:(\d+)(?::(\d+))?\)?\s*$/i])},944(e,t,r){"use strict";r.d(t,{R:()=>i});var n=r(3241);function i(e,t){"function"==typeof console.debug&&(console.debug("New Relic Warning: https://github.com/newrelic/newrelic-browser-agent/blob/main/docs/warning-codes.md#".concat(e),t),(0,n.W)({drained:null,type:"data",name:"warn",feature:"warn",data:{code:e,secondary:t}}))}},8990(e,t,r){"use strict";r.d(t,{I:()=>i});var n=Object.prototype.hasOwnProperty;function i(e,t,r){if(n.call(e,t))return e[t];var i=r();if(Object.defineProperty&&Object.keys)try{return Object.defineProperty(e,t,{value:i,writable:!0,enumerable:!1}),i}catch(e){}return e[t]=i,i}},6389(e,t,r){"use strict";function n(e,t=500,r={}){const n=r?.leading||!1;let i;return(...r)=>{n&&void 0===i&&(e.apply(this,r),i=setTimeout(()=>{i=clearTimeout(i)},t)),n||(clearTimeout(i),i=setTimeout(()=>{e.apply(this,r)},t))}}function i(e){let t=!1;return(...r)=>{t||(t=!0,e.apply(this,r))}}r.d(t,{J:()=>i,s:()=>n})},1910(e,t,r){"use strict";r.d(t,{i:()=>s});var n=r(944);const i=new Map;function s(...e){return e.every(e=>{if(i.has(e))return i.get(e);const t="function"==typeof e?e.toString():"",r=t.includes("[native code]"),s=t.includes("nrWrapper");return r||s||(0,n.R)(64,e?.name||t),i.set(e,r),r})}},3304(e,t,r){"use strict";r.d(t,{A:()=>i});var n=r(7836);function i(e){try{return JSON.stringify(e,(()=>{const e=new WeakSet;return(t,r)=>{if("object"==typeof r&&null!==r){if(e.has(r))return;e.add(r)}return r}})())??""}catch(e){try{n.ee.emit("internal-error",[e])}catch(e){}return""}}},9232(e,t,r){"use strict";r.d(t,["f",0,{MFE:"MFE",BA:"BA"}])},7560(e,t,r){"use strict";r.d(t,{N:()=>a,j:()=>c});var n=r(9119),i=r(944);const s=(0,r(6389).J)(e=>(0,i.R)(80,e));function a(e){if(!Array.isArray(e?.assets)||!e.assets.length)return;const t=e.assets.map(o).filter(Boolean);return t.length?{assets:t,scripts:t.filter(e=>e.isScript)}:void 0}function o(e){if(!e||"object"!=typeof e)return;const{matcher:t,type:r}=e;let i="string"==typeof t&&t.endsWith(".js");return void 0!==r&&(!function(e){return"script"===e||"asset"===e}(r)?s(r):i=function(e){return"script"===e}(r)),a=t,"[object RegExp]"===Object.prototype.toString.call(a)?{pattern:t,test:e=>(t.lastIndex=0,t.test((0,n.L)(e))),isScript:i}:"string"==typeof t&&t.length>0?{pattern:t,test:e=>(0,n.L)(e).includes(t),isScript:i}:void s(t);var a}function c(e,t,{scriptsOnly:r=!1}={}){if(!e||!t)return!1;return(r?e.scripts:e.assets).some(e=>e.test(t))}},5718(e,t,r){"use strict";r.d(t,{xo:()=>A,AZ:()=>v,cI:()=>g,Qr:()=>S,QL:()=>y});var n=r(6154),i=r(1863),s=r(9119),a=r(7866);class o{dom=new c;performance=new c;constructor(e){this.url=e,this.claimedBy=new Set}get script(){const e=Math.max(this.dom.start,this.performance.end);return{start:e,end:Math.max(this.dom.end,this.performance.end,e)}}}class c{start=0;end=0;value=void 0}function d(e=()=>{},t){return{get:()=>void 0!==t?t:e(),set:e=>{t=e}}}let u;try{u=v(y())[0]}catch(e){u=v(e)[0]}const l=new Map;let f=[];const h=new WeakMap;function p(e){let t=h.get(e);return t||(t={weighedAssetUrls:new Set,widenedAssetUrls:new Set,ownsFetchWindow:!1,recordManifestScriptWindow:(r,n)=>{r&&(e.scriptStart=t.scriptStartOwned?Math.min(e.scriptStart,r):r),n&&(e.scriptEnd=t.scriptEndOwned?Math.max(e.scriptEnd,n):n),r&&(t.scriptStartOwned=!0),n&&(t.scriptEndOwned=!0)}},h.set(e,t)),t}function g(e){return l.get(e)}function m(e){const t=g(e);if(t)return t;const r=new o(e);if(l.set(e,r),l.size>1e3){const e=l.keys().next().value;l.delete(e)}return r}if(n.gm.MutationObserver&&n.gm.document){new MutationObserver(e=>{e.forEach(e=>{e.addedNodes.forEach(e=>{if("SCRIPT"===e.nodeName&&e.src){const t=m((0,s.L)(e.src));if(t.dom.value)return;t.dom.start=(0,i.t)(),t.dom.value=e;const r=()=>{t.dom.end=(0,i.t)()};["load","error"].forEach(t=>e.addEventListener(t,r,{once:!0}))}})})}).observe(n.gm.document,{childList:!0,subtree:!0})}if(n.gm.PerformanceObserver?.supportedEntryTypes.includes("resource")){new PerformanceObserver(e=>{e.getEntries().forEach(e=>{if((e=>"script"===e.initiatorType||["link","fetch"].includes(e.initiatorType)&&(0,s.L)(e.name).endsWith(".js"))(e)){const t=m((0,s.L)(e.name));t.performance.value||(t.performance.start=Math.floor(e.startTime),t.performance.end=Math.floor(e.responseEnd),t.performance.value=e)}if(!f.length)return;const t=[];f.forEach(({test:r,addedAt:n},s)=>{(r(e)||(0,i.t)()-n>1e4)&&t.push(s)}),f=f.filter((e,r)=>!t.includes(r))})}).observe({type:"resource",buffered:!0})}function v(e){if(!e||"string"!=typeof e)return[];const t=new Set,r=e.split("\n");for(const e of r){const r=e.match(a.cn)||e.match(a.hB)||e.match(a.fL);if(r&&r[2])t.add((0,s.L)(r[2]));else{const r=e.match(/\(([^)]+\.js):\d+:\d+\)/)||e.match(/^\s+at\s+([^\s(]+\.js):\d+:\d+/);r&&r[1]&&t.add((0,s.L)(r[1]))}}return[...t]}function y(){let e;try{const t=Error.stackTraceLimit;Error.stackTraceLimit=50,e=(new Error).stack,Error.stackTraceLimit=t}catch(t){e=(new Error).stack}return e}function b(e,t){return(0,s.L)(e.name)===t}function w(e,t){if(p(e).ownsFetchWindow)return E(e,t),void(e.asset||(e.asset=t.name,e.type=t.initiatorType));e.fetchStart=Math.floor(t.startTime),e.fetchEnd=Math.floor(t.responseEnd),e.asset=t.name,e.type=t.initiatorType,E(e,t)}function E(e,t){const r=(0,s.L)(t.name),{weighedAssetUrls:n}=p(e);n.has(r)||(n.add(r),e.totalWeight=(e.totalWeight||0)+(t.transferSize||0),"blocking"===t.renderBlockingStatus?e.renderBlocking=!0:"non-blocking"===t.renderBlockingStatus&&!0!==e.renderBlocking&&(e.renderBlocking=!1))}function R(e,t,r,n,i){if(E(e,t),"scripts"!==i&&"all"!==i)return;const a=p(e),{widenedAssetUrls:o}=a,c=(0,s.L)(t.name);if(o.has(c))return;o.add(c);if("all"===i||r.isScript){const r=Math.floor(t.startTime),n=Math.floor(t.responseEnd);a.ownsFetchWindow||(a.ownsFetchWindow=!0,e.fetchStart=0,e.fetchEnd=0),e.fetchStart=e.fetchStart>0?Math.min(e.fetchStart,r):r,e.fetchEnd=e.fetchEnd>0?Math.max(e.fetchEnd,n):n}if(r.isScript){const r=g((0,s.L)(t.name));if(r){const t=()=>{const{start:t,end:n}=r.script;p(e).recordManifestScriptWindow(t,n)};t(),!r.dom.end&&r.dom.value&&["load","error"].forEach(e=>r.dom.value.addEventListener(e,t,{once:!0}))}n.resolved||(e.asset=t.name,e.type=t.initiatorType,n.resolved=!0)}}function T(e,t){const r=e.filter(e=>e.test(t.name));return r.find(e=>e.isScript)||r[0]}function A(e,t){const r=t?.manifest;if(!r||!r.assets.length)return;const s={resolved:!1},{assets:a}=r;(n.gm.performance?.getEntriesByType("resource")||[]).forEach(r=>{const n=T(a,r);n&&R(e,r,n,s,t.timingMethod)}),function(e,t,r,s){n.gm.PerformanceObserver?.supportedEntryTypes?.includes("resource")&&f.push({addedAt:(0,i.t)(),test:n=>{const i=T(t,n);return i&&R(e,n,i,r,s),!1}})}(e,a,s,t.timingMethod)}function S(e){const t=e?.id,r={registeredAt:(0,i.t)(),reportedAt:void 0,fetchStart:0,fetchEnd:0,scriptStart:0,scriptEnd:0,asset:void 0,type:"unknown",totalWeight:0,renderBlocking:void 0},a=y();if(!a)return r;const o=n.gm.performance?.getEntriesByType("navigation")?.[0]?.name||"";try{const e=v(a),c=(e.length>1?e.filter(e=>u!==e):e)[0];if(!c)return r;if(o.includes(c))return r.asset=(0,s.L)(o),r.type="inline",r;r.correlation=g(c);const l=r.correlation?.performance.value||n.gm.performance?.getEntriesByType("resource")?.find(e=>b(e,c));if(l)w(r,l);else{(function(e){if(!e||!n.gm.document)return!1;try{const t=n.gm.document.querySelectorAll('link[rel="preload"][as="script"]');for(const r of t)if((0,s.L)(r.href)===e)return!0}catch(e){}return!1})(c)&&(r.asset=c,r.type="preload"),function(e,t){n.gm.PerformanceObserver?.supportedEntryTypes?.includes("resource")&&f.push({addedAt:(0,i.t)(),test:r=>!!b(r,t)&&(w(e,r),!0)})}(r,c)}const h=r.correlation,m=!!t&&!!h?.claimedBy.has(t);h&&t&&h.claimedBy.add(t);const y=()=>{const e=h?.script.start;if(!m||!e)return!1;return r.registeredAt-e>1e4};let E=0,R=0;p(r).recordManifestScriptWindow=(e,t)=>{e&&(E=E>0?Math.min(E,e):e),t&&(R=R>0?Math.max(R,t):t)},Object.defineProperty(r,"scriptStart",d(()=>{const e=y()?r.registeredAt:h?.script.start??r.fetchEnd;return E>0?E:e})),Object.defineProperty(r,"scriptEnd",d(()=>{const e=y()?r.registeredAt:h?.script.end??r.registeredAt;return R>0?R:e}))}catch(e){}return r}},5732(e,t,r){"use strict";r.d(t,{$5:()=>m,B5:()=>g,K6:()=>u,M$:()=>o,Ms:()=>d,NG:()=>c,Ux:()=>h,YA:()=>p,yx:()=>l});var n=r(5718),i=r(7560),s=r(9119),a=r(9232);function o(e){return e?.type===a.f.MFE}function c(e,t){if(!y(e,t))return;const r=t.runtime.registeredEntities;return r?.find(t=>t.metadata.target.iframeInterfaceId===e)}function d(e,t){if(!y(e,t))return[];const r=t.runtime.registeredEntities;return r?.filter(t=>String(t.metadata.target.id)===String(e)).map(e=>e.metadata.target)||[]}function u(e,t){if(!y(e,t))return[];const r=t.runtime.registeredEntities,n=(0,s.L)(e),a=r?.filter(t=>{const r=t.metadata.target?.manifest;return r?(0,i.j)(r,e,{scriptsOnly:!1}):!!t.metadata.timings?.asset&&(0,s.L)(t.metadata.timings.asset)===n});return f(a).map(e=>e.metadata.target)}function l(e,t){if(!y(e,t))return[];const r=t.runtime.registeredEntities,n=r?.filter(t=>{const r=t.metadata.target?.manifest;return r?(0,i.j)(r,e,{scriptsOnly:!0}):!!t.metadata.timings?.asset?.endsWith(e)});return f(n).map(e=>e.metadata.target)}function f(e){if(!e?.length)return e||[];const t=new Map,r=[];for(const n of e){const e=n.metadata?.timings?.asset;if(!e){r.push(n);continue}const i="".concat(e,"::").concat(n.metadata?.target?.id),s=t.get(i);if(s){if(s.metadata.target?.blocked&&!n.metadata.target?.blocked){const e=r.indexOf(s);-1!==e&&(r[e]=n),t.set(i,n)}}else t.set(i,n),r.push(n)}return r}function h(e,t){return v(t)?o(e)?e.attributes:t.agentRef.runtime.v2Target.attributes:{}}function p(e,t){return g(e,t)?{"child.id":e.id,"child.type":e.type,...h(void 0,t)}:{}}function g(e,t){return o(e)&&!!v(t)&&t.agentRef.init.api.register.duplicate_data_to_container}function m(e){if(!e?.runtime)return[];if(!y(!0,e)||!e.runtime.registeredEntities?.length)return[e.runtime.v2Target];const t=[];try{var r=(0,n.AZ)((0,n.QL)());let i=r.length-1;for(;r[i];)t.push(...l(r[i--],e))}catch(e){}const i=function(e){const t=new Set,r=[];for(const n of e){const e=n?.instance;t.has(e)||(t.add(e),r.push(n))}return r}(t);return i.length||i.push(e.runtime.v2Target),i}function v(e){return 2===e?.harvestEndpointVersion}function y(e,t){return!!e&&!!t?.init.api.register.enabled}},5289(e,t,r){"use strict";r.d(t,{GG:()=>a,Qr:()=>c,sB:()=>o});var n=r(3878),i=r(6389);function s(){return"undefined"==typeof document||"complete"===document.readyState}function a(e,t){if(s())return e();const r=(0,i.J)(e),a=setInterval(()=>{s()&&(clearInterval(a),r())},500);(0,n.sp)("load",r,t)}function o(e){if(s())return e();(0,n.DD)("DOMContentLoaded",e)}function c(e){if(s())return e();(0,n.sp)("popstate",e)}},384(e,t,r){"use strict";r.d(t,{Zm:()=>c,bQ:()=>u,dV:()=>d,pV:()=>l});var n=r(6154),i=r(1863),s=r(944),a=r(1910);const o={beacon:"bam.nr-data.net",errorBeacon:"bam.nr-data.net"};function c(){return n.gm.NREUM||(n.gm.NREUM={}),void 0===n.gm.newrelic&&(n.gm.newrelic=n.gm.NREUM),n.gm.NREUM}function d(){let e=c();return e.o||(e.o={ST:n.gm.setTimeout,SI:n.gm.setImmediate||n.gm.setInterval,CT:n.gm.clearTimeout,XHR:n.gm.XMLHttpRequest,REQ:n.gm.Request,EV:n.gm.Event,PR:n.gm.Promise,MO:n.gm.MutationObserver,FETCH:n.gm.fetch,WS:n.gm.WebSocket},(0,a.i)(...Object.values(e.o))),e}function u(e,t){let r=c();r.initializedAgents??={},t.initializedAt={ms:(0,i.t)(),date:new Date},r.initializedAgents[e]=t,2===Object.keys(r.initializedAgents).length&&(0,s.R)(69)}function l(){return function(){let e=c();const t=e.info||{};e.info={beacon:o.beacon,errorBeacon:o.errorBeacon,...t}}(),function(){let e=c();const t=e.init||{};e.init={...t}}(),d(),function(){let e=c();const t=e.loader_config||{};e.loader_config={...t}}(),c()}r.d(t,["NT",0,o])},2843(e,t,r){"use strict";r.d(t,{G:()=>s,u:()=>i});var n=r(3878);function i(e,t=!1,r,i){(0,n.DD)("visibilitychange",function(){if(t)return void("hidden"===document.visibilityState&&e());e(document.visibilityState)},r,i)}function s(e,t,r){(0,n.sp)("pagehide",e,t,r)}},8139(e,t,r){"use strict";r.d(t,{u:()=>f});var n=r(7836),i=r(3434),s=r(8990),a=r(6154);const o={},c=a.gm.XMLHttpRequest,d="addEventListener",u="removeEventListener",l="nr@wrapped:".concat(n.P);function f(e,t){var r=function(e){return(e||n.ee).get("events")}(e);if(o[r.debugId]++)return r;o[r.debugId]=1;var f=(0,i.YM)(r,!0,t);function p(e){f.inPlace(e,[d,u],"-",g)}function g(e,t){return e[1]}return"getPrototypeOf"in Object&&(a.RI&&h(document,p),c&&h(c.prototype,p),h(a.gm,p)),r.on(d+"-start",function(e,t){var r=e[1];if(null!==r&&("function"==typeof r||"object"==typeof r)&&"newrelic"!==e[0]){var n=(0,s.I)(r,l,function(){var e={object:function(){if("function"!=typeof r.handleEvent)return;return r.handleEvent.apply(r,arguments)},function:r}[typeof r];return e?f(e,"fn-",null,e.name||"anonymous"):r});this.wrapped=e[1]=n}}),r.on(u+"-start",function(e){e[1]=this.wrapped||e[1]}),r}function h(e,t,...r){let n=e;for(;"object"==typeof n&&!Object.prototype.hasOwnProperty.call(n,d);)n=Object.getPrototypeOf(n);n&&t(n,...r)}},3434(e,t,r){"use strict";r.d(t,{YM:()=>d});var n=r(7836),i=r(5607),s=r(5732);const a="nr@original:".concat(i.W);var o=Object.prototype.hasOwnProperty,c=!1;function d(e,t,r){return e||(e=n.ee),i.inPlace=function(e,t,r,n,s,a){r||(r="");const o="-"===r.charAt(0);for(let c=0;c<t.length;c++){const d=t[c],u=e[d];l(u)||(e[d]=i(u,o?d+r:r,n,d,s,a))}},i.flag=a,i;function i(t,n,i,c,f,h){return l(t)?t:(n||(n=""),nrWrapper[a]=t,function(e,t,r){if(Object.defineProperty&&Object.keys)try{return Object.keys(e).forEach(function(r){Object.defineProperty(t,r,{get:function(){return e[r]},set:function(t){return e[r]=t,t}})}),t}catch(e){u([e],r)}for(var n in e)o.call(e,n)&&(t[n]=e[n])}(t,nrWrapper,e),nrWrapper);function nrWrapper(){var a,o,l,p;let g,m;try{o=this,a=[...arguments],m=h?(0,s.$5)(r):[r?.runtime?.v2Target],l="function"==typeof i?i(a,o):i||{}}catch(t){u([t,"",[a,o,c],l],e)}d(n+"start",[a,o,c,m],l,f);const v=performance.now();let y;try{return p=t.apply(o,a),y=performance.now(),p}catch(e){throw y=performance.now(),d(n+"err",[a,o,e,m],l,f),g=e,g}finally{const e=y-v,t={start:v,end:y,duration:e,isLongTask:e>=50,methodName:c,thrownError:g};t.isLongTask&&d("long-task",[t,o,m],l,f),d(n+"end",[a,o,p,m],l,f)}}}function d(r,n,i,s){if(!c||t){var a=c;c=!0;try{e.emit(r,n,i,t,s)}catch(t){u([t,r,n,i],e)}c=a}}}function u(e,t){t||(t=n.ee);try{t.emit("internal-error",e)}catch(e){}}function l(e){return!(e&&"function"==typeof e&&e.apply&&!e[a])}r.d(t,["Jt",0,a])},9300(e,t,r){"use strict";const n=r(860).K7.ajax;r.d(t,["TZ",0,n,"f5",0,"ajaxRequest.id","mo",0,{NONE:"none",FAILURES:"failures",ALL:"all"}])},3333(e,t,r){"use strict";var n=r(981);const i=r(860).K7.genericEvents,s=[n.R.PA,n.R.UA,n.R.BP];r.d(t,["$v",0,{RESOURCES:"experimental.resources",REGISTER:"register"},"TZ",0,i,"Zp",0,["auxclick","click","copy","keydown","paste","scrollend"],"kd",0,s,"qN",0,["focus","blur"]])},6774(e,t,r){"use strict";const n=r(860).K7.jserrors;r.d(t,["T",0,n])},993(e,t,r){"use strict";const n=r(860).K7.logging;r.d(t,["A$",0,{OFF:0,ERROR:1,WARN:2,INFO:3,DEBUG:4,TRACE:5},"TZ",0,n,"p_",0,{ERROR:"ERROR",WARN:"WARN",INFO:"INFO",DEBUG:"DEBUG",TRACE:"TRACE"}])},3785(e,t,r){"use strict";r.d(t,{R:()=>c,b:()=>d});var n=r(9908),i=r(1863),s=r(860),a=r(3969),o=r(993);function c(e,t,r={},c=o.p_.INFO,d=!0,u,l=(0,i.t)()){(0,n.p)(a.xV,["API/logging/".concat(c.toLowerCase(),"/called")],void 0,s.K7.metrics,e),(0,n.p)("log",[l,t,r,c,d,u],void 0,s.K7.logging,e)}function d(e){return"string"==typeof e&&Object.values(o.p_).some(t=>t===e.toUpperCase().trim())}},3969(e,t,r){"use strict";const n=r(860).K7.metrics;r.d(t,["TZ",0,n,"XG",0,"storeEventMetrics","xV",0,"storeSupportabilityMetrics"])},6630(e,t,r){"use strict";const n=r(860).K7.pageViewEvent;r.d(t,["T",0,n])},782(e,t,r){"use strict";const n=r(860).K7.pageViewTiming;r.d(t,["T",0,n])},6344(e,t,r){"use strict";var n=r(2614);const i=r(860).K7.sessionReplay,s={[n.g.ERROR]:15e3,[n.g.FULL]:3e5,[n.g.OFF]:0};r.d(t,["Qb",0,{API:"api",RESUME:"resume",SWITCH_TO_FULL:"switchToFull",INITIALIZE:"initialize",PRELOAD:"preload"},"TZ",0,i,"Vh",0,"errorDuringReplay","_s",0,{DomContentLoaded:0,Load:1,FullSnapshot:2,IncrementalSnapshot:3,Meta:4,Custom:5},"bc",0,{RESET:{message:"Session was reset",sm:"Reset"},IMPORT:{message:"Recorder failed to import",sm:"Import"},TOO_MANY:{message:"429: Too Many Requests",sm:"Too-Many"},TOO_BIG:{message:"Payload was too large",sm:"Too-Big"},CROSS_TAB:{message:"Session Entity was set to OFF on another tab",sm:"Cross-Tab"},ENTITLEMENTS:{message:"Session Replay is not allowed and will not be started",sm:"Entitlement"}},"yP",0,s])},5270(e,t,r){"use strict";r.d(t,{Aw:()=>a,SR:()=>s,rF:()=>o});var n=r(384),i=r(7767);function s(e){return!!(0,n.dV)().o.MO&&(0,i.V)(e)&&!0===e?.session_trace.enabled}function a(e){return!0===e?.session_replay.preload&&s(e)}function o(e,t){try{if("string"==typeof t?.type&&"password"===t.type.toLowerCase())return"*".repeat(e?.length||0);if(void 0!==t?.dataset?.nrUnmask||t?.classList?.contains("nr-unmask"))return e}catch(e){}return"string"==typeof e?e.replace(/[\S]/g,"*"):"*".repeat(e?.length||0)}},3738(e,t,r){"use strict";const n=r(860).K7.sessionTrace,i="-start",s="-end",a="fn"+i,o="fn"+s;r.d(t,["He",0,"bstResource","Kp",0,s,"Lc",0,o,"Rz",0,"pushState","TZ",0,n,"bD",0,"resource","bc",0,{CROSS_TAB:{message:"Session Entity was set to OFF on another tab"},ENTITLEMENTS:{message:"Session Trace is not allowed and will not be started"},RESET:{message:"Session was reset"},SESSION_CHANGED:{message:"Session identifier changed unexpectedly"}},"d3",0,i,"uP",0,a])},3962(e,t,r){"use strict";const n=r(860).K7.softNav;r.d(t,["O2",0,{INITIAL_PAGE_LOAD:"",ROUTE_CHANGE:1,UNSPECIFIED:2},"OV",0,"popstate","Qu",0,{INTERACTION:1,AJAX:2,CUSTOM_END:3,CUSTOM_TRACER:4},"TZ",0,n,"ih",0,{IP:"in progress",PF:"pending finish",FIN:"finished",CAN:"cancelled"},"pP",0,"initialPageLoad","tC",0,["click","keydown","submit"]])},4234(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(1687);class i{constructor(e,t){this.agentRef=e,this.ee=e?.ee,this.featureName=t,this.blocked=!1}deregisterDrain(){(0,n.x3)(this.agentRef,this.featureName)}}},7767(e,t,r){"use strict";var n=r(6154);r.d(t,["V",0,e=>n.RI&&!0===e?.privacy.cookies_enabled])},8362(e,t,r){"use strict";r.d(t,{d:()=>s});var n=r(9566),i=r(1741);class s extends i.W{agentIdentifier=(0,n.LA)(16)}},1741(e,t,r){"use strict";r.d(t,{W:()=>s});var n=r(944),i=r(4261);class s{#e(e,...t){if(this[e]!==s.prototype[e])return this[e](...t);(0,n.R)(35,e)}addPageAction(e,t){return this.#e(i.hG,e,t)}register(e){return this.#e(i.eY,e)}recordCustomEvent(e,t){return this.#e(i.fF,e,t)}setPageViewName(e,t){return this.#e(i.Fw,e,t)}setCustomAttribute(e,t,r){return this.#e(i.cD,e,t,r)}noticeError(e,t){return this.#e(i.o5,e,t)}setUserId(e,t=!1){return this.#e(i.Dl,e,t)}setApplicationVersion(e){return this.#e(i.nb,e)}setErrorHandler(e){return this.#e(i.bt,e)}addRelease(e,t){return this.#e(i.k6,e,t)}log(e,t){return this.#e("log",e,t)}start(){return this.#e("start")}finished(e){return this.#e(i.BL,e)}recordReplay(){return this.#e(i.CH)}pauseReplay(){return this.#e(i.Tb)}addToTrace(e){return this.#e(i.U2,e)}setCurrentRouteName(e){return this.#e(i.PA,e)}interaction(e){return this.#e(i.dT,e)}wrapLogger(e,t,r){return this.#e(i.Wb,e,t,r)}measure(e,t){return this.#e(i.V1,e,t)}consent(e){return this.#e(i.Pv,e)}}},4261(e,t,r){"use strict";r.d(t,["BL",0,"finished","CH",0,"recordReplay","Dl",0,"setUserId","Fw",0,"setPageViewName","PA",0,"setCurrentRouteName","Pv",0,"consent","Tb",0,"pauseReplay","U2",0,"addToTrace","V1",0,"measure","Wb",0,"wrapLogger","bt",0,"setErrorHandler","cD",0,"setCustomAttribute","dT",0,"interaction","eY",0,"register","fF",0,"recordCustomEvent","hG",0,"addPageAction","hw",0,"api-ixn-","k6",0,"addRelease","nb",0,"setApplicationVersion","o5",0,"noticeError"])},1738(e,t,r){"use strict";r.d(t,{U:()=>l,Y:()=>u});var n=r(3241),i=r(9908),s=r(1863),a=r(944),o=r(3969),c=r(8362),d=r(860);function u(e,t,r,s){const u=s||r;!u||u[e]&&u[e]!==c.d.prototype[e]||(u[e]=function(){(0,i.p)(o.xV,["API/"+e+"/called"],void 0,d.K7.metrics,r.ee),(0,n.W)({drained:!!r.runtime?.activatedFeatures,type:"data",name:"api",feature:"api-"+e,data:{}});try{return t.apply(this,arguments)}catch(e){(0,a.R)(23,e)}})}function l(e,t,r,n,a){const o=e.info;null===r?delete o.jsAttributes[t]:o.jsAttributes[t]=r,(a||null===r)&&(0,i.p)("api-"+n,[(0,s.t)(),t,r],void 0,"session",e.ee)}},8374(e,t,r){r.nc=(()=>{try{return document?.currentScript?.nonce}catch(e){}return""})()},860(e,t,r){"use strict";const n="events",i="jserrors",s="browser/blobs",a="browser/logs",o={ajax:"ajax",genericEvents:"generic_events",jserrors:i,logging:"logging",metrics:"metrics",pageAction:"page_action",pageViewEvent:"page_view_event",pageViewTiming:"page_view_timing",sessionReplay:"session_replay",sessionTrace:"session_trace",softNav:"soft_navigations"},c={[o.pageViewEvent]:1,[o.pageViewTiming]:2,[o.metrics]:3,[o.jserrors]:4,[o.softNav]:5,[o.ajax]:6,[o.sessionTrace]:7,[o.sessionReplay]:8,[o.logging]:9,[o.genericEvents]:10},d={[o.pageViewEvent]:"rum",[o.pageViewTiming]:n,[o.ajax]:n,[o.softNav]:n,[o.metrics]:i,[o.jserrors]:i,[o.sessionTrace]:s,[o.sessionReplay]:s,[o.logging]:a,[o.genericEvents]:"ins"};r.d(t,["$J",0,d,"K7",0,o,"P3",0,c,"XX",0,i,"Yy",0,a,"df",0,s,"hg",0,"connect"])}};const t={};function r(n){const i=t[n];if(void 0!==i)return i.exports;const s=t[n]={exports:{}};return e[n](s,s.exports,r),s.exports}r.m=e,r.d=(e,t)=>{if(Array.isArray(t))for(var n=0;n<t.length;){var i=t[n++],s=t[n++];r.o(e,i)?0===s&&n++:0===s?Object.defineProperty(e,i,{enumerable:!0,value:t[n++]}):Object.defineProperty(e,i,{enumerable:!0,get:s})}else for(var i in t)r.o(t,i)&&!r.o(e,i)&&Object.defineProperty(e,i,{enumerable:!0,get:t[i]})},r.f={},r.e=e=>Promise.all(Object.keys(r.f).reduce((t,n)=>(r.f[n](e,t),t),[])),r.u=e=>({212:"nr-spa-compressor",238:"nr-spa-iframe-message-handler",249:"nr-spa-recorder",478:"nr-spa"}[e]+"-1.325.1.min.js"),r.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),(()=>{const e={},t="NRBA-1.325.1.PROD:";r.l=(n,i,s,a)=>{if(e[n])return void e[n].push(i);let o,c;if(void 0!==s){const e=document.getElementsByTagName("script");for(var d=0;d<e.length;d++){const r=e[d];if(r.getAttribute("src")==n||r.getAttribute("data-webpack")==t+s){o=r;break}}}if(!o){c=!0;var u={478:"sha512-5p+fenKvytZhyd00sGbSR0K80OowDFi2OvZQgRpFzLC3ZfI7tAfG586kR7OPU07qIuphdXasZutRJu3De4WjaQ==",249:"sha512-SoiUZPk3zA1CSqoe1yjKhQn8m4B+KN8rcdpGhkczFho9SpTIloVeohFQIrQjHjziUKGBFo1ndCTNiy4qfJhELQ==",212:"sha512-62blc1/7Zglr9tnHXthtQa7or39ci6Ct2sWhmJnJjP4rZOzQnYg74nwlup60YQclx/2JWpHmvx5N/WuOcvH/cQ==",238:"sha512-+7BFg7aPCE0Q5pTvhtPsytvnEsn6LT/9+Inm6/87pHrqB/F5K5ki1lGJei1f8pohpM2w9GIuGQywhUgWNvih0A=="};o=document.createElement("script"),o.charset="utf-8",r.nc&&o.setAttribute("nonce",r.nc),o.setAttribute("data-webpack",t+s),o.src=n,0!==o.src.indexOf(window.location.origin+"/")&&(o.crossOrigin="anonymous"),u[a]&&(o.integrity=u[a])}e[n]=[i];const l=(t,r)=>{o.onerror=o.onload=null,clearTimeout(f);const i=e[n];if(delete e[n],o.parentNode?.removeChild(o),i?.forEach(e=>e(r)),t)return t(r)},f=setTimeout(l.bind(null,void 0,{type:"timeout",target:o}),12e4);o.onerror=l.bind(null,o.onerror),o.onload=l.bind(null,o.onload),c&&document.head.appendChild(o)}})(),r.r=e=>{Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},r.p="https://js-agent.newrelic.com/",(()=>{const e={38:0,788:0};r.f.j=(t,n)=>{let i=r.o(e,t)?e[t]:void 0;if(0!==i)if(i)n.push(i[2]);else{const s=new Promise((r,n)=>i=e[t]=[r,n]);n.push(i[2]=s);const a=r.p+r.u(t),o=new Error,c=n=>{if(r.o(e,t)&&(i=e[t],0!==i&&(e[t]=void 0),i)){const e=n&&("load"===n.type?"missing":n.type),r=n&&n.target&&n.target.src;o.message="Loading chunk "+t+" failed: ("+e+": "+r+")",o.name="ChunkLoadError",o.type=e,o.request=r,i[1](o)}};r.l(a,c,"chunk-"+t,t)}};const t=(t,n)=>{let[i,s,a]=n;var o,c,d=0;if(i.some(t=>0!==e[t])){for(o in s)r.o(s,o)&&(r.m[o]=s[o]);if(a)a(r)}for(t&&t(n);d<i.length;d++)c=i[d],r.o(e,c)&&e[c]&&e[c][0](),e[c]=0},n=self["webpackChunk:NRBA-1.325.1.PROD"]=self["webpackChunk:NRBA-1.325.1.PROD"]||[];n.forEach(t.bind(null,0)),n.push=t.bind(null,n.push.bind(n))})(),(()=>{"use strict";r(8374);var e=r(8362),t=r(860);const n=Object.values(t.K7);var i=r(384),s=r(1741);var a=r(2555),o=r(3333),c=r(9300);const d=e=>{if(!e||"string"!=typeof e)return!1;try{document.createDocumentFragment().querySelector(e)}catch{return!1}return!0};var u=r(2614),l=r(944),f=r(8122);const h="[data-nr-mask]",p=e=>(0,f.a)(e,(()=>{const e={feature_flags:[],experimental:{register:!1,resources:!1,iframe_bridge:!1,iframe_domains:[]},mask_selector:"*",block_selector:"[data-nr-block]",mask_input_options:{color:!1,date:!1,"datetime-local":!1,email:!1,month:!1,number:!1,range:!1,search:!1,tel:!1,text:!1,time:!1,url:!1,week:!1,textarea:!1,select:!1,password:!0}};return{ajax:{deny_list:void 0,block_internal:!0,enabled:!0,autoStart:!0,capture_payloads:c.mo.NONE},api:{register:{get enabled(){return e.feature_flags.includes(o.$v.REGISTER)||e.experimental.register},set enabled(t){e.experimental.register=t},duplicate_data_to_container:!1,get allow_iframe_bridge(){return e.feature_flags.includes(o.$v.IFRAME_BRIDGE)||e.experimental.iframe_bridge},set allow_iframe_bridge(t){e.experimental.iframe_bridge=t},get iframe_domains(){return e.experimental.iframe_domains},set iframe_domains(t){Array.isArray(t)?e.experimental.iframe_domains=t:(0,l.R)(1,t)}}},browser_consent_mode:{enabled:!1},distributed_tracing:{enabled:void 0,exclude_newrelic_header:void 0,cors_use_newrelic_header:void 0,cors_use_tracecontext_headers:void 0,allowed_origins:void 0},get feature_flags(){return e.feature_flags},set feature_flags(t){e.feature_flags=t},generic_events:{enabled:!0,autoStart:!0},harvest:{interval:30},jserrors:{enabled:!0,autoStart:!0},logging:{enabled:!0,autoStart:!0},metrics:{enabled:!0,autoStart:!0},obfuscate:void 0,page_action:{enabled:!0},page_view_event:{enabled:!0,autoStart:!0},page_view_timing:{enabled:!0,autoStart:!0},performance:{capture_marks:!1,capture_measures:!1,capture_detail:!0,resources:{get enabled(){return e.feature_flags.includes(o.$v.RESOURCES)||e.experimental.resources},set enabled(t){e.experimental.resources=t},asset_types:[],first_party_domains:[],ignore_newrelic:!0}},privacy:{cookies_enabled:!0},proxy:{assets:void 0,beacon:void 0},session:{expiresMs:u.wk,inactiveMs:u.BB},session_replay:{autoStart:!0,enabled:!1,preload:!1,collect_fonts:!1,inline_images:!1,fix_stylesheets:!0,mask_all_inputs:!0,get mask_text_selector(){return e.mask_selector},set mask_text_selector(t){d(t)?e.mask_selector="".concat(t,",").concat(h):""===t||null===t?e.mask_selector=h:(0,l.R)(5,t)},get block_class(){return"nr-block"},get ignore_class(){return"nr-ignore"},get mask_text_class(){return"nr-mask"},get block_selector(){return e.block_selector},set block_selector(t){d(t)?e.block_selector+=",".concat(t):""!==t&&(0,l.R)(6,t)},get mask_input_options(){return e.mask_input_options},set mask_input_options(t){t&&"object"==typeof t?e.mask_input_options={...t,password:!0}:(0,l.R)(7,t)}},session_trace:{enabled:!0,autoStart:!0},soft_navigations:{enabled:!0,autoStart:!0},ssl:void 0,user_actions:{enabled:!0,elementAttributes:["id","className","tagName","type"]},web_sockets:{enabled:!1}}})());var g=r(6154),m=r(9324);let v=0;const y={buildEnv:"PROD",distMethod:"CDN",version:m.x,originTime:g.WN},b={consented:!1},w={activatedFeatures:void 0,appMetadata:{},configured:!1,get consented(){return this.session?.state?.consent||b.consented},set consented(e){b.consented=e},customTransaction:void 0,denyList:[],disabled:!1,drainRegistry:new Map,connector:void 0,harvester:void 0,v2Target:void 0,isolatedBacklog:!1,isRecording:!1,loaderType:void 0,maxBytes:3e4,obfuscator:void 0,onerror:void 0,ptid:void 0,releaseIds:{},session:void 0,timeKeeper:void 0,registeredEntities:[],jsAttributesMetadata:{bytes:0},get harvestCount(){return++v},listeningForIframeMessages:!1};var E=r(9232);var R=r(7836),T=r(3241);const A={accountID:void 0,trustKey:void 0,agentID:void 0,licenseKey:void 0,applicationID:void 0,xpid:void 0};var S=r(9908),x=r(9752);function O(e,t={},n,o){let{init:c,info:d,loader_config:u,runtime:l={},exposed:h=!0}=t;if(!d){const e=(0,i.pV)();c=e.init,d=e.info,u=e.loader_config}var m;e.init=p(c||{}),e.loader_config=(m=u||{},(0,f.a)(m,A)),d.jsAttributes??={},g.bv&&(d.jsAttributes.isWorker=!0),e.info=(0,a.D)(d);const v=e.init;e.runtime??=(e=>{const t=(0,f.a)(e,w),r=Object.keys(y).reduce((e,t)=>(e[t]={value:y[t],writable:!1,configurable:!0,enumerable:!0},e),{});return Object.defineProperties(t,r)})(l),e.runtime.v2Target??={type:E.f.BA,instance:e.agentIdentifier,get id(){return e.runtime.appMetadata?.agents?.[0]?.entityGuid},get attributes(){return{"entity.guid":this.id,appId:e.info.applicationID}}},v.proxy.assets&&(e=>{const t=e.startsWith("http");e+="/",r.p=t?e:"https://"+e})(v.proxy.assets),e.runtime.configured||(Object.defineProperty(e,"beacons",{get:()=>[e.info.beacon,e.info.errorBeacon,e.init.proxy.assets,e.init.proxy.beacon].filter(Boolean)}),Object.defineProperty(e.runtime,"denyList",{get:()=>[...e.init.ajax.deny_list||[],...e.init.ajax.block_internal?e.beacons:[]]}),e.runtime.ptid=e.agentIdentifier,function(e){const t=(0,i.pV)();Object.getOwnPropertyNames(s.W.prototype).forEach(r=>{const n=s.W.prototype[r];if("function"!=typeof n||"constructor"===n)return;let i=t[r];e[r]&&!1!==e.exposed&&"micro-agent"!==e.runtime?.loaderType&&(t[r]=(...t)=>{const n=e[r](...t);return i?i(...t):n})})}(e),e.runtime.loaderType=n,e.ee=R.ee.get(e.agentIdentifier),e.exposed=h,(0,T.W)({drained:!!e.runtime.activatedFeatures,type:"lifecycle",name:"initialize",feature:void 0,data:e.config}),e.init.api.register.allow_iframe_bridge&&g.gm.addEventListener("message",t=>{"string"==typeof t.data?.type&&t.data.type.startsWith(x.Pl)&&(0,S.p)("iframe-message",[t],void 0,"IFRAME",e.ee)}),e.runtime.configured=!0)}var _=r(1863),L=r(4261),N=r(1738);var k=r(1687),M=r(4234),P=r(5289),C=r(5270),I=r(7767),j=r(6389),D=r(7699);const B=new WeakSet,H=new WeakMap;class W extends M.W{constructor(e,t){super(e,t),this.abortHandler=void 0,this.featAggregate=void 0,this.loadedSuccessfully=void 0,this.onAggregateImported=new Promise(e=>{this.loadedSuccessfully=e}),this.deferred=Promise.resolve(),!1===e.init[this.featureName].autoStart?this.deferred=new Promise((t,r)=>{this.ee.on("manual-start-all",(0,j.J)(()=>{(0,k.Ak)(e,this.featureName),t()}))}):(0,k.Ak)(e,t)}importAggregator(e,t,n={}){if(this.featAggregate)return;const i=async()=>{if(await this.deferred,this.#t(e),!(0,a.f)(e.info))return(0,l.R)(43),e.ee.abort(),void this.loadedSuccessfully(!1);try{await async function(e,t,n){if(H.has(e))return H.get(e);const i=(async()=>{if((0,I.V)(e.init))try{const{setupAgentSession:t}=await r.e(478).then(r.bind(r,8766));t(e)}catch(e){(0,l.R)(20,e),t.emit("internal-error",[e]),(0,S.p)(D.qh,[e],void 0,n,t)}if(e.init.api.register.allow_iframe_bridge)try{const{setupIframeMFEMessageListener:t}=await r.e(238).then(r.bind(r,6417));t(e)}catch(e){(0,l.R)(23,e)}const[{Connector:i},{Harvester:s}]=await Promise.all([r.e(478).then(r.bind(r,6589)),r.e(478).then(r.bind(r,5237))]);e.runtime.connector=new i(e),e.runtime.harvester=new s(e);const a=Object.values(e.features).filter(t=>e.runtime.drainRegistry.has(t.featureName));Promise.all(a.map(e=>e.onAggregateImported)).then(()=>e.runtime.harvester.startTimer())})();H.set(e,i),await i}(e,this.ee,this.featureName)}catch(e){return(0,l.R)(79,e),this.ee.abort(),void this.loadedSuccessfully(!1)}try{if(!this.#r(this.featureName,e.runtime.session,e.init))return this.abortHandler?.(),(0,k.Ze)(this.agentRef,this.featureName),void this.loadedSuccessfully(!1);const{Aggregate:r}=await t();this.featAggregate=new r(e,n),e.runtime.harvester.initializedAggregates.push(this.featAggregate),this.loadedSuccessfully(!0)}catch(e){(0,l.R)(34,e),this.abortHandler?.(),(0,k.Ze)(this.agentRef,this.featureName,!0),this.loadedSuccessfully(!1)}};g.RI?(0,P.GG)(()=>i(),!0):i()}#r(e,r,n){if(this.blocked)return!1;switch(e){case t.K7.sessionReplay:return(0,C.SR)(n)&&!!r;case t.K7.sessionTrace:return!!r;default:return!0}}#t(e){if(!B.has(e)&&(B.add(e),!(0,a.f)(e.info))){const t=(0,i.pV)();let r={...t.info?.jsAttributes};try{r={...r,...e.info?.jsAttributes}}catch(e){}O(e,{...t,info:{...t.info,jsAttributes:r},runtime:e.runtime},e.runtime.loaderType)}}}var U=r(6630);class F extends W{static featureName=U.T;constructor(e){var t;super(e,U.T),this.setupInspectionEvents(),t=e,(0,N.Y)(L.Fw,function(e,r){"string"==typeof e&&("/"!==e.charAt(0)&&(e="/"+e),t.runtime.customTransaction=(r||"http://custom.transaction")+e,(0,S.p)("api-"+L.Fw,[(0,_.t)()],void 0,void 0,t.ee))},t),this.importAggregator(e,()=>e.init.feature_flags.includes("rum_v2")?r.e(478).then(r.bind(r,908)):r.e(478).then(r.bind(r,7927)))}setupInspectionEvents(){const e=(e,t)=>{e&&(0,T.W)({timeStamp:e.timeStamp,loaded:"complete"===e.target.readyState,type:"window",name:t,data:e.target.location+""})};(0,P.sB)(t=>{e(t,"DOMContentLoaded")}),(0,P.GG)(t=>{e(t,"load")}),(0,P.Qr)(t=>{e(t,"navigate")}),this.ee.on(u.tS.UPDATE,(e,t)=>{(0,T.W)({type:"lifecycle",name:"session",data:t})})}}class K extends e.d{constructor(e){var t;(super(),g.gm)?(this.features={},(0,i.bQ)(this.agentIdentifier,this),this.desiredFeatures=new Set(e.features||[]),this.desiredFeatures.add(F),O(this,e,e.loaderType||"agent"),t=this,(0,N.Y)(L.cD,function(e,r,n=!1){if("string"==typeof e){if(["string","number","boolean"].includes(typeof r)||null===r)return(0,N.U)(t,e,r,L.cD,n);(0,l.R)(40,typeof r)}else(0,l.R)(39,typeof e)},t),function(e){(0,N.Y)(L.Dl,function(t,r=!1){if("string"!=typeof t&&null!==t)return void(0,l.R)(41,typeof t);const n=e.info.jsAttributes["enduser.id"];r&&null!=n&&n!==t?(0,S.p)("api-setUserIdAndResetSession",[t],void 0,"session",e.ee):(0,N.U)(e,"enduser.id",t,L.Dl,!0)},e)}(this),function(e){(0,N.Y)(L.nb,function(t){if("string"==typeof t||null===t)return(0,N.U)(e,"application.version",t,L.nb,!1);(0,l.R)(42,typeof t)},e)}(this),function(e){(0,N.Y)("start",function(){e.ee.emit("manual-start-all")},e)}(this),function(e){(0,N.Y)(L.Pv,function(t=!0){if("boolean"==typeof t){if((0,S.p)("api-"+L.Pv,[t],void 0,"session",e.ee),e.runtime.consented=t,t){const t=e.features.page_view_event;t.onAggregateImported.then(e=>{const r=t.featAggregate;e&&!r.sentRum&&r.sendRum?.()})}}else(0,l.R)(65,typeof t)},e)}(this),this.run()):(0,l.R)(21)}get config(){return{info:this.info,init:this.init,loader_config:this.loader_config,runtime:this.runtime}}get api(){return this}run(){try{const e=function(e){const t={};return n.forEach(r=>{t[r]=!!e[r]?.enabled}),t}(this.init),r=[...this.desiredFeatures],i=this.init.feature_flags.includes("rum_v2");r.sort((e,r)=>t.P3[e.featureName]-t.P3[r.featureName]),r.forEach(r=>{if(!e[r.featureName]&&(i||r.featureName!==t.K7.pageViewEvent))return;const n=function(e){switch(e){case t.K7.ajax:return[t.K7.jserrors];case t.K7.sessionTrace:return[t.K7.ajax,t.K7.pageViewEvent];case t.K7.sessionReplay:return[t.K7.sessionTrace];case t.K7.pageViewTiming:return[t.K7.pageViewEvent];default:return[]}}(r.featureName).filter(e=>!(e in this.features));n.length>0&&(0,l.R)(36,{targetFeature:r.featureName,missingDependencies:n}),this.features[r.featureName]=new r(this)})}catch(e){(0,l.R)(22,e);for(const e in this.features)this.features[e].abortHandler?.();const t=(0,i.Zm)();delete t.initializedAgents[this.agentIdentifier]?.features,delete this.sharedAggregator;return t.ee.get(this.agentIdentifier).abort(),!1}}}var V=r(2843),z=r(782);class G extends W{static featureName=z.T;constructor(e){super(e,z.T),g.RI&&((0,V.u)(()=>(0,S.p)("docHidden",[(0,_.t)()],void 0,z.T,this.ee),!0),(0,V.G)(()=>(0,S.p)("winPagehide",[(0,_.t)()],void 0,z.T,this.ee)),this.importAggregator(e,()=>r.e(478).then(r.bind(r,9917))))}}var q=r(3969);class Y extends W{static featureName=q.TZ;constructor(e){super(e,q.TZ),this.importAggregator(e,()=>r.e(478).then(r.bind(r,6555)))}}var Z=r(6774),J=r(3878),X=r(3304);class Q{constructor(e,t,r,n,i){this.name="UncaughtError",this.message="string"==typeof e?e:(0,X.A)(e),this.sourceURL=t,this.line=r,this.column=n,this.__newrelic=i}}function ee(e){return ne(e)?e:new Q(void 0!==e?.message?e.message:e,e?.filename||e?.sourceURL,e?.lineno||e?.line,e?.colno||e?.col,e?.__newrelic,e?.cause)}function te(e){const t="Unhandled Promise Rejection: ";if(!e?.reason)return;if(ne(e.reason)){try{e.reason.message.startsWith(t)||(e.reason.message=t+e.reason.message)}catch(e){}return ee(e.reason)}const r=ee(e.reason);return(r.message||"").startsWith(t)||(r.message=t+r.message),r}function re(e){if(e.error instanceof SyntaxError&&!/:\d+$/.test(e.error.stack?.trim())){const t=new Q(e.message,e.filename,e.lineno,e.colno,e.error.__newrelic,e.cause);return t.name=SyntaxError.name,t}return ne(e.error)?e.error:ee(e)}function ne(e){return e instanceof Error&&!!e.stack}function ie(e,r,n,i,s=(0,_.t)()){"string"==typeof e&&(e=new Error(e)),(0,S.p)("err",[e,s,!1,r,n.runtime.isRecording,void 0,i],void 0,t.K7.jserrors,n.ee),(0,S.p)("uaErr",[],void 0,t.K7.genericEvents,n.ee)}var se=r(993),ae=r(3785);function oe(e,{customAttributes:t={},level:r=se.p_.INFO}={},n,i,s=(0,_.t)()){(0,ae.R)(n.ee,e,t,r,!1,i,s)}function ce(e,r,n,i,s=(0,_.t)()){(0,S.p)("api-"+L.hG,[s,e,r,i],void 0,t.K7.genericEvents,n.ee)}function de(e,r,n,i,s=(0,_.t)()){const{start:a,end:o,customAttributes:c}=r||{},d={customAttributes:c||{}};if("object"!=typeof d.customAttributes||"string"!=typeof e||0===e.length)return void(0,l.R)(57);const u=(e,t)=>null==e?t:"number"==typeof e?e:e instanceof PerformanceMark?e.startTime:Number.NaN;if(d.start=u(a,0),d.end=u(o,s),Number.isNaN(d.start)||Number.isNaN(d.end))(0,l.R)(57);else{if(d.duration=d.end-d.start,!(d.duration<0))return(0,S.p)("api-"+L.V1,[d,e,i],void 0,t.K7.genericEvents,n.ee),d;(0,l.R)(58)}}function ue(e,r={},n,i,s=(0,_.t)()){(0,S.p)("api-"+L.fF,[s,e,r,i],void 0,t.K7.genericEvents,n.ee)}var le=r(5718);const fe=(e,t)=>e?.nrMfeId===t.id&&(!e?.nrMfeObserved||e?.nrMfeObserved===t.instance),he=e=>{try{return g.gm.CSS.escape(e)}catch(t){return e}},pe=(e,t={})=>{const r=t.id,n=t.instance;if(!e||!r||!n)return!1;try{let r=1===e.nodeType?e:e.parentElement;for(;r?.tagName;){if(fe(r.dataset,t))return r.dataset.nrMfeObserved=n,!0;r=r.parentNode}}catch(e){}return!1},ge=(e,t)=>{const r=g.gm.document?.querySelectorAll('[data-nr-mfe-id="'.concat(he(e.id),'"]')),n=(Array.from(r)||[]).find(t=>fe(t.dataset,e));let i=!!n;i&&(n.dataset.nrMfeObserved??=e.instance);const s=new g.gm.MutationObserver(r=>{r.forEach(r=>{r.addedNodes.forEach(r=>{const n=1===r.nodeType?r:null;!i&&fe(n?.dataset,e)&&(s.disconnect(),s.observe(n,{childList:!0,subtree:!0}),i=!0,n.dataset.nrMfeObserved=e.instance),(e=>{try{return e?.textContent?.trim()||["img","video","canvas","svg"].includes(e?.nodeName?.toLowerCase())}catch(e){return!1}})(r)&&(i||pe(r,e))&&t(r,s)})})});return s.observe(n||g.gm.document,{childList:!0,subtree:!0}),s},me=(e,t,r)=>{try{const n=new g.gm.PerformanceObserver(e=>{e.getEntries().forEach(r)});return n.observe(t),e.push(n),n}catch(e){return null}};function ve(e,t){let r,n,i=!1;const s=e=>null==e?e:e-(t?.scriptStart||t?.registeredAt||0),a={fcp:{get value(){const e=s(r);return e>1e4?void 0:e},set value(e){i||(r=e)}},lcp:{get value(){if(void 0!==a.fcp.value)return s(n)},set value(e){i||(n=e)}},cls:{value:void 0},inp:{value:void 0},disconnect:()=>{}};if(!(e&&g.RI&&g.gm.MutationObserver&&g.gm.PerformanceObserver))return a;const o=[];setTimeout(()=>{r||a.disconnect()},1e4);const c=()=>{if(!i){if(null==r){const e=(0,_.t)();if(s(e)>1e4)return void a.disconnect();r=e}n??=(0,_.t)(),a.cls.value??=0}},d=ge(e,(e,t)=>{c(),t.disconnect()});o.push(d);let u=0,l=null;const f=new Set;try{l=new g.gm.ResizeObserver(e=>{i||e.forEach(e=>{try{const t=e.contentRect.width*e.contentRect.height;t>u&&(u=t,a.lcp.value=(0,_.t)()),l.unobserve(e.target)}catch(e){}})})}catch(e){}const h=ge(e,e=>{if(c(),l)try{const t=1===e.nodeType?e:e.parentElement;t&&!f.has(t)&&(f.add(t),"IMG"===t.tagName?t.complete?l.observe(t):t.addEventListener("load",()=>{l.observe(t)},{once:!0}):"VIDEO"===t.tagName?t.readyState>=2?l.observe(t):t.addEventListener("loadeddata",()=>{l.observe(t)},{once:!0}):l.observe(t))}catch(e){}});l&&o.push(l),o.push(h),me(o,{type:"layout-shift",buffered:!0},t=>{i||t.hadRecentInput||(t.sources||[]).some(r=>!!pe(r.node,e)&&(c(),a.cls.value+=t.value,!0))}),me(o,{type:"event",buffered:!0,durationThreshold:40},t=>{!i&&t.interactionId&&pe(t.target,e)&&(void 0===a.inp.value||t.duration>a.inp.value)&&(c(),a.inp.value=t.duration)});const p=["pointerdown","keydown"],m=()=>{p.forEach(e=>{g.gm.removeEventListener(e,v,{passive:!0})})};a.disconnect=()=>{i=!0,o.forEach(e=>{try{e?.disconnect()}catch(e){}}),m(),["visibilitychange","pagehide"].forEach(e=>{g.gm.removeEventListener(e,a.disconnect,{once:!0,passive:!0})})};const v=t=>{pe(t?.target,e)&&((()=>{try{h?.disconnect(),l?.disconnect()}catch(e){}})(),m())};p.forEach(e=>{g.gm.addEventListener(e,v,{passive:!0})}),["visibilitychange","pagehide"].forEach(e=>{g.gm.addEventListener(e,a.disconnect,{once:!0,passive:!0})});const y=g.gm.document?.querySelectorAll('[data-nr-mfe-id="'.concat(he(e.id),'"]'));return Array.from(y||[]).some(t=>fe(t.dataset,e))&&c(),a}var ye=r(9566),be=r(7560),we=r(9119);const Ee=["entry","scripts","all"],Re=["name","id","type"],Te=new Map([[ce,"addPageAction"],[oe,"log"],[de,"measure"],[ie,"noticeError"],[ue,"recordCustomEvent"]]),Ae={experimental:(0,j.J)(()=>(0,l.R)(54,"newrelic.register")),disabled:(0,j.J)(()=>(0,l.R)(55)),invalidTarget:(0,j.J)(e=>(0,l.R)(48,e)),deregistered:(0,j.J)(()=>(0,l.R)(68)),invalidTimingMethod:(0,j.J)(e=>(0,l.R)(80,e)),duplicateName:(0,j.J)(e=>(0,l.R)(81,e)),duplicateId:(0,j.J)(e=>(0,l.R)(82,e))};function Se(e){(0,N.Y)(L.eY,function(t){return xe(e,t)},e)}function xe(e,r){Ae.experimental(),r||={},r.instance=(0,ye.LA)(8),r.type=E.f.MFE,r.licenseKey||=e.info.licenseKey,r.blocked=!1,("object"!=typeof r.tags||null===r.tags||Array.isArray(r.tags))&&(r.tags={}),r.parent??={get id(){return e.runtime.appMetadata.agents?.[0].entityGuid},type:E.f.BA},r.manifest=(0,be.N)(r.manifest),void 0===r.timingMethod||Ee.includes(r.timingMethod)||(Ae.invalidTimingMethod(r.timingMethod),r.timingMethod=void 0);const n=(0,le.Qr)(r);r.manifest&&(0,le.xo)(n,r);const i=ve(r,n),s=(0,we.L)(""+location),a={};Object.prototype.hasOwnProperty.call(r,"attributes")||Object.defineProperty(r,"attributes",{get:()=>({...a,"source.id":r.id,"source.name":r.name,"source.type":r.type,"parent.type":r.parent?.type||E.f.BA,"parent.id":r.parent?.id})}),Object.entries(r.tags).forEach(([e,t])=>{Re.includes(e)||(a["source.".concat(e)]=t)});let o=()=>{};const c=e.runtime.registeredEntities,d=e=>{r.blocked=!0,o=e};function u(e){return"string"==typeof e&&!!e.trim()&&e.trim().length<501}e.init.api.register.enabled||d(Ae.disabled),u(r.id)&&u(r.name)||d(()=>Ae.invalidTarget(r)),c.forEach(e=>{try{const{name:t,id:n}=e.metadata.target;t===r.name&&n!==r.id&&Ae.duplicateName(r),n===r.id&&t!==r.name&&Ae.duplicateId(r)}catch(e){}});const f={addPageAction:(t,n={})=>m(ce,[t,{...a,...n},e],r),deregister:()=>{p(),d(Ae.deregistered)},log:(t,n={})=>m(oe,[t,{...n,customAttributes:{...a,...n.customAttributes||{}}},e],r),measure:(t,n={})=>m(de,[t,{...n,customAttributes:{...a,...n.customAttributes||{}}},e],r),noticeError:(t,n={})=>m(ie,[t,{...a,...n},e],r),recordCustomEvent:(t,n={})=>m(ue,[t,{...a,...n},e],r),setApplicationVersion:e=>g("application.version",e),setCustomAttribute:(e,t)=>g(e,t),setUserId:e=>g("enduser.id",e),metadata:{get customAttributes(){return a},target:r,timings:n,vitals:i,events:{latestTimestamp:void 0}}},h=()=>(r.blocked&&o(),r.blocked);function p(){if(n.reportedAt)return;n.reportedAt=(0,_.t)(),i.disconnect(),n.fcp=i.fcp,n.lcp=i.lcp,n.cls=i.cls,n.inp=i.inp;const e=n.fetchEnd-n.fetchStart,t=n.scriptEnd-n.scriptStart,r={assetUrl:n.asset,assetType:n.type,registerUrl:s,deregisterUrl:(0,we.L)(""+location),pageUrl:void 0,currentUrl:void 0,timeAlive:n.reportedAt-n.registeredAt,timeToBeRequested:n.fetchStart,timeToExecute:t,timeToFetch:e,timeToLoad:e+t,timeToRegister:n.registeredAt,totalWeight:n.totalWeight,...void 0!==n.renderBlocking&&{renderBlocking:n.renderBlocking},...i.fcp.value>=0&&{"vitals.fcp.value":i.fcp.value},...i.lcp.value>=0&&{"vitals.lcp.value":i.lcp.value},...i.cls.value>=0&&{"vitals.cls.value":i.cls.value},...i.inp.value>=0&&{"vitals.inp.value":i.inp.value}};f.recordCustomEvent("MicroFrontEndTiming",r)}h()||(c.push(f),(0,V.G)(p));const g=(e,t)=>{h()||(a[e]=t)},m=(r,n,i)=>{if(h()&&r!==xe)return;const s=f.metadata.events.latestTimestamp??(0,_.t)();f.metadata.events.latestTimestamp=void 0;const a=Te.get(r)||"unknown";(0,S.p)(q.xV,["API/register/".concat(a,"/called")],void 0,t.K7.metrics,e.ee);try{return r(...n,i,s)}catch(e){(0,l.R)(50,e)}};return f}class Oe extends W{static featureName=Z.T;constructor(e){var t;super(e,Z.T),t=e,(0,N.Y)(L.o5,(e,r)=>ie(e,r,t),t),function(e){(0,N.Y)(L.bt,function(t){e.runtime.onerror=t},e)}(e),function(e){let t=0;(0,N.Y)(L.k6,function(e,r){++t>10||(this.runtime.releaseIds[e.slice(-200)]=(""+r).slice(-200))},e)}(e),Se(e);try{this.removeOnAbort=new AbortController}catch(e){}this.ee.on("internal-error",(t,r)=>{this.abortHandler&&(0,S.p)("ierr",[ee(t),(0,_.t)(),!0,{},e.runtime.isRecording,r],void 0,this.featureName,this.ee)}),g.gm.addEventListener("unhandledrejection",t=>{this.abortHandler&&(0,S.p)("err",[te(t),(0,_.t)(),!1,{unhandledPromiseRejection:1},e.runtime.isRecording],void 0,this.featureName,this.ee)},(0,J.jT)(!1,this.removeOnAbort?.signal)),g.gm.addEventListener("error",t=>{this.abortHandler&&(0,S.p)("err",[re(t),(0,_.t)(),!1,{},e.runtime.isRecording],void 0,this.featureName,this.ee)},(0,J.jT)(!1,this.removeOnAbort?.signal)),this.abortHandler=this.#n,this.importAggregator(e,()=>r.e(478).then(r.bind(r,9377)))}#n(){this.removeOnAbort?.abort(),this.abortHandler=void 0}}var _e=r(8990);let Le=1;function Ne(e){const t=typeof e;return!e||"object"!==t&&"function"!==t?-1:e===g.gm?0:(0,_e.I)(e,"nr@id",function(){return Le++})}function ke(e){if("string"==typeof e)return e.length;if("object"==typeof e){if("undefined"!=typeof ArrayBuffer&&e instanceof ArrayBuffer&&e.byteLength)return e.byteLength;if("undefined"!=typeof Blob&&e instanceof Blob&&e.size)return e.size;if(!("undefined"!=typeof FormData&&e instanceof FormData))try{return(0,X.A)(e).length}catch(e){return}}}var Me=r(8139),Pe=r(3434),Ce=r(5732);const Ie={},je=["open","send","setRequestHeader"];function De(e,t){var r=e||R.ee;const n=function(e){return(e||R.ee).get("xhr")}(r);if(void 0===g.gm.XMLHttpRequest)return n;if(Ie[n.debugId]++)return n;Ie[n.debugId]=1,(0,Me.u)(r,t);var i=(0,Pe.YM)(n,void 0,t),s=g.gm.XMLHttpRequest,a=g.gm.MutationObserver,o=g.gm.Promise,c=g.gm.setInterval,d="readystatechange",u=["onload","onerror","onabort","onloadstart","onloadend","onprogress","ontimeout"],f=[],h=g.gm.XMLHttpRequest=function(e){const r=new s(e),a=n.context(r);a.targets=(0,Ce.$5)(t);try{n.emit("new-xhr",[r],a),r.addEventListener(d,(o=a,function(){var e=this;e.readyState>3&&!o.resolved&&(o.resolved=!0,n.emit("xhr-resolved",[],e)),i.inPlace(e,u,"fn-",w)}),(0,J.jT)(!1))}catch(e){(0,l.R)(15,e);try{n.emit("internal-error",[e])}catch(e){}}var o;return r};function p(e,t){i.inPlace(t,["onreadystatechange"],"fn-",w)}if(function(e,t){for(var r in e)t[r]=e[r]}(s,h),h.prototype=s.prototype,i.inPlace(h.prototype,je,"-xhr-",w),n.on("send-xhr-start",function(e,t){p(e,t),function(e){f.push(e),a&&(m?m.then(b):c?c(b):(v=-v,y.data=v))}(t)}),n.on("open-xhr-start",p),a){var m=o&&o.resolve();if(!c&&!o){var v=1,y=document.createTextNode(v);new a(b).observe(y,{characterData:!0})}}else r.on("fn-end",function(e){e[0]&&e[0].type===d||b()});function b(){for(var e=0;e<f.length;e++)p(0,f[e]);f.length&&(f=[])}function w(e,t){return t}return n}var Be="fetch-",He=Be+"body-",We=["arrayBuffer","blob","json","text","formData"],Ue=g.gm.Request,Fe=g.gm.Response,Ke="prototype";const Ve={};function ze(e,t){const r=function(e){return(e||R.ee).get("fetch")}(e);if(!(Ue&&Fe&&g.gm.fetch))return r;if(Ve[r.debugId]++)return r;function n(e,n,i){var s=e[n];"function"==typeof s&&(e[n]=function(){var e=[...arguments];const n={},a=(0,Ce.$5)(t);var o;r.emit(i+"before-start",[e],n),n[R.P]&&n[R.P].dt&&(o=n[R.P].dt);var c=s.apply(this,e);return r.emit(i+"start",[e,o],c),c.then(function(e){return r.emit(i+"end",[null,e,a],c),e},function(e){throw r.emit(i+"end",[e,void 0,a],c),e})})}return Ve[r.debugId]=1,We.forEach(e=>{n(Ue[Ke],e,He),n(Fe[Ke],e,He)}),n(g.gm,"fetch",Be),r.on(Be+"end",function(e,n,i){var s=this;if(s.targets=i||[t.runtime.v2Target],n){var a=n.headers.get("content-length");null!==a&&(s.rxSize=a),r.emit(Be+"done",[null,n],s)}else r.emit(Be+"done",[e],s)}),r}var Ge=r(7485),qe=r(7295);const Ye=/^(https?):\/\/([^/:]+)(?::(\d+))?(?:\/.*)?$/i;class Ze{constructor(e){this.agentRef=e}generateTracePayload(e){const t=this.agentRef.loader_config;if(!this.shouldGenerateTrace(e)||!t)return null;var r=(t.accountID||"").toString()||null,n=(t.agentID||"").toString()||null,i=(t.trustKey||"").toString()||null;if(!r||!n)return null;var s,a=(0,ye.ZF)(),o=(0,ye.el)(),c=Date.now();this.agentRef.runtime?.timeKeeper?.ready&&(s=Math.floor(this.agentRef.runtime.timeKeeper.correctAbsoluteTimestamp(c)));var d={spanId:a,traceId:o,timestamp:c,timestampCorrected:s};return(e.sameOrigin||this.isAllowedOrigin(e)&&this.useTraceContextHeadersForCors())&&(d.traceContextParentHeader=this.generateTraceContextParentHeader(a,o),d.traceContextStateHeader=this.generateTraceContextStateHeader(a,s??c,r,n,i)),(e.sameOrigin&&!this.excludeNewrelicHeader()||!e.sameOrigin&&this.isAllowedOrigin(e)&&this.useNewrelicHeaderForCors())&&(d.newrelicHeader=this.generateTraceHeader(a,o,s??c,r,n,i)),d}generateTraceContextParentHeader(e,t){return"00-"+t+"-"+e+"-01"}generateTraceContextStateHeader(e,t,r,n,i){return i+"@nr=0-1-"+r+"-"+n+"-"+e+"----"+t}generateTraceHeader(e,t,r,n,i,s){if(!("function"==typeof g.gm?.btoa))return null;var a={v:[0,1],d:{ty:"Browser",ac:n,ap:i,id:e,tr:t,ti:r}};return s&&n!==s&&(a.d.tk=s),btoa((0,X.A)(a))}shouldGenerateTrace(e){return this.agentRef.init?.distributed_tracing?.enabled&&this.isAllowedOrigin(e)}isAllowedOrigin(e){if(e.sameOrigin)return!0;const t=this.agentRef.init?.distributed_tracing?.allowed_origins;return t instanceof Array&&this.getMatchers(t).some(t=>t(e))}getMatchers(e){const t=this.matcherCache;if(!t||t.entries.length!==e.length||e.some((e,r)=>e!==t.entries[r])){const t=e.map(e=>{try{return function(e){const t=String(e).replace(/%2A/gi,"*");if(-1===t.indexOf("*")){const t=(0,Ge.D)(e);return e=>e.hostname===t.hostname&&e.protocol===t.protocol&&e.port===t.port}const r=Ye.exec(t);if(!r||!r[2].replace(/[*.]/g,""))return(0,l.R)(84,e),()=>!1;const n=r[1].toLowerCase(),i=r[3]||("http"===n?"80":"443"),s=(0,qe.PD)(r[2].toLowerCase(),!0);return e=>e.protocol===n&&e.port===i&&s.test(e.hostname)}(e)}catch(t){return(0,l.R)(84,e),()=>!1}});this.matcherCache={entries:e.slice(),matchers:t}}return this.matcherCache.matchers}excludeNewrelicHeader(){var e=this.agentRef.init?.distributed_tracing;return!!e&&!!e.exclude_newrelic_header}useNewrelicHeaderForCors(){var e=this.agentRef.init?.distributed_tracing;return!!e&&!1!==e.cors_use_newrelic_header}useTraceContextHeadersForCors(){var e=this.agentRef.init?.distributed_tracing;return!!e&&!!e.cors_use_tracecontext_headers}}function $e(e){return"string"==typeof e?e:e instanceof(0,i.dV)().o.REQ?e.url:g.gm?.URL&&e instanceof URL?e.href:void 0}function Je(e,t){var r=(0,Ge.D)(t),n=e.params||e;n.hostname=r.hostname,n.port=r.port,n.protocol=r.protocol,n.host=r.hostname+":"+r.port,n.pathname=r.pathname,e.parsedOrigin=r,e.sameOrigin=r.sameOrigin}var Xe=["load","error","abort","timeout"],Qe=Xe.length,et=(0,i.dV)().o.REQ,tt=(0,i.dV)().o.XHR;const rt="X-NewRelic-App-Data",nt="internal-error";class it extends W{static featureName=c.TZ;constructor(e){super(e,c.TZ),this.dt=new Ze(e),this.handler=(e,t,r,n)=>(0,S.p)(e,t,r,n,this.ee);try{const e={xmlhttprequest:"xhr",fetch:"fetch",beacon:"beacon"};g.gm?.performance?.getEntriesByType("resource").forEach(r=>{if(r.initiatorType in e&&0!==r.responseStatus){const n={status:r.responseStatus},i={rxSize:r.transferSize,duration:Math.floor(r.duration),cbTime:0};Je(n,r.name),this.handler("xhr",[n,i,r.startTime,r.responseEnd,e[r.initiatorType]],void 0,t.K7.ajax)}})}catch(e){}ze(this.ee,e),De(this.ee,e),function(e,r,n,i){const s=[c.mo.ALL,c.mo.FAILURES].includes(e.init.ajax?.capture_payloads);function a(e){var t=this;t.totalCbs=0,t.called=0,t.cbTime=0,t.end=A,t.ended=!1,t.xhrGuids={},t.lastSize=null,t.loadCaptureCalled=!1,t.params=this.params||{},t.metrics=this.metrics||{},t.latestLongtaskEnd=0,e.addEventListener("load",function(r){O(t,e)},(0,J.jT)(!1)),g.lR||e.addEventListener("progress",function(e){t.lastSize=e.loaded},(0,J.jT)(!1))}function o(e){this.params={method:e[0]},Je(this,e[1]),this.metrics={}}function d(t,r){e.loader_config.xpid&&this.sameOrigin&&r.setRequestHeader("X-NewRelic-ID",e.loader_config.xpid);var n=i.generateTracePayload(this.parsedOrigin);if(n){var s=!1;n.newrelicHeader&&(r.setRequestHeader("newrelic",n.newrelicHeader),s=!0),n.traceContextParentHeader&&(r.setRequestHeader("traceparent",n.traceContextParentHeader),n.traceContextStateHeader&&r.setRequestHeader("tracestate",n.traceContextStateHeader),s=!0),s&&(this.dt=n)}}function u(e,t){s&&e.length>=2&&(this.requestHeaders??={},this.requestHeaders[e[0].toLowerCase()]=e[1])}function l(e,t){var n=this.metrics,i=e[0],s=this;if(n&&i){var a=ke(i);a&&(n.txSize=a)}this.startTime=(0,_.t)(),this.requestBody=i,this.listener=function(e){try{"abort"!==e.type||s.loadCaptureCalled||(s.params.aborted=!0),("load"!==e.type||s.called===s.totalCbs&&(s.onloadCalled||"function"!=typeof t.onload)&&"function"==typeof s.end)&&s.end(t)}catch(e){try{r.emit(nt,[e])}catch(e){}}};for(var o=0;o<Qe;o++)t.addEventListener(Xe[o],this.listener,(0,J.jT)(!1))}function f(e,t,r){this.cbTime+=e,t?this.onloadCalled=!0:this.called+=1,this.called!==this.totalCbs||!this.onloadCalled&&"function"==typeof r.onload||"function"!=typeof this.end||this.end(r)}function h(e,t){var r=""+Ne(e)+!!t;this.xhrGuids&&!this.xhrGuids[r]&&(this.xhrGuids[r]=!0,this.totalCbs+=1)}function p(e,t){var r=""+Ne(e)+!!t;this.xhrGuids&&this.xhrGuids[r]&&(delete this.xhrGuids[r],this.totalCbs-=1)}function m(){this.endTime=(0,_.t)()}function v(e,t){t instanceof tt&&"load"===e[0]&&r.emit("xhr-load-added",[e[1],e[2]],t)}function y(e,t){t instanceof tt&&"load"===e[0]&&r.emit("xhr-load-removed",[e[1],e[2]],t)}function b(e,t,r){t instanceof tt&&("onload"===r&&(this.onload=!0),("load"===(e[0]&&e[0].type)||this.onload)&&(this.xhrCbStart=(0,_.t)()))}function w(e,t){this.xhrCbStart&&r.emit("xhr-cb-time",[(0,_.t)()-this.xhrCbStart,this.onload,t],t)}function E(e){var t,r=e[1]||{};if("string"==typeof e[0]?0===(t=e[0]).length&&g.RI&&(t=""+g.gm.location.href):e[0]&&e[0].url?t=e[0].url:g.gm?.URL&&e[0]&&e[0]instanceof URL?t=e[0].href:"function"==typeof e[0].toString&&(t=e[0].toString()),"string"==typeof t&&0!==t.length){t&&(this.parsedOrigin=(0,Ge.D)(t),this.sameOrigin=this.parsedOrigin.sameOrigin);var n=i.generateTracePayload(this.parsedOrigin);if(n&&(n.newrelicHeader||n.traceContextParentHeader))if(e[0]&&e[0].headers)o(e[0].headers,n)&&(this.dt=n);else{var s={};for(var a in r)s[a]=r[a];s.headers=new Headers(r.headers||{}),o(s.headers,n)&&(this.dt=n),e.length>1?e[1]=s:e.push(s)}}function o(e,t){var r=!1;return t.newrelicHeader&&(e.set("newrelic",t.newrelicHeader),r=!0),t.traceContextParentHeader&&(e.set("traceparent",t.traceContextParentHeader),t.traceContextStateHeader&&e.set("tracestate",t.traceContextStateHeader),r=!0),r}}function R(e,t){this.params={},this.metrics={},this.startTime=(0,_.t)(),this.dt=t;let[r,n={}]=e;Je(this,$e(r));const i=(""+(r&&r instanceof et&&r.method||n.method||"GET")).toUpperCase();this.params.method=i,this.txSize=ke(n.body||r?.body)||0;try{var a=n.headers||r?.headers;if(s&&a)if(this.requestHeaders??={},a instanceof Headers)a.forEach(function(e,t){this.requestHeaders[t.toLowerCase()]=e}.bind(this));else if("object"==typeof a)for(var o in a)this.requestHeaders[o.toLowerCase()]=a[o]}catch(e){}this.requestBody=n.body||r?.body}function T(e,t){if(this.endTime=(0,_.t)(),this.params||(this.params={}),(0,qe.iW)(this.params))return;this.params.status=t?t.status:0;const n=()=>{const e=+this.rxSize,t=null==this.rxSize||isNaN(e)?void 0:e,r={txSize:this.txSize,rxSize:t,duration:this.endTime-this.startTime},n=[this.params,r,this.startTime,this.endTime,"fetch"];this.targets.forEach(e=>x(n,this,e))};t&&s?t.clone().text().then(e=>{this.responseBody=e,this.rxSize&&"0"!==this.rxSize&&0!==this.rxSize||void 0===e||0===this.params.status||(this.rxSize=ke(e)),t?.headers&&(this.responseHeaders={},t.headers.forEach(function(e,t){this.responseHeaders[t.toLowerCase()]=e}.bind(this)))}).catch(e=>{r.emit(nt,[e])}).finally(()=>{n()}):n()}function A(e){const t=this.params,n=this.metrics;if(this.ended)return;this.ended=!0;for(let t=0;t<Qe;t++)e.removeEventListener(Xe[t],this.listener,!1);if(t.aborted)return;if((0,qe.iW)(t))return;if(n.duration=this.endTime-this.startTime,this.loadCaptureCalled||4!==e.readyState?null==t.status&&(t.status=0):O(this,e),n.cbTime=this.cbTime,s){try{this.responseBody=e.responseText}catch(t){this.responseBody=e.response}if((!n.rxSize||0===n.rxSize)&&void 0!==this.responseBody&&0!==t.status){const e=ke(this.responseBody);void 0!==e&&(n.rxSize=e)}try{this.responseHeaders=function(e){const t={};return e?(e.split("\r\n").forEach(function(e){const r=e.indexOf(": ");if(r>0){const n=e.substring(0,r),i=e.substring(r+2);t[n.toLowerCase()]=i}}),t):t}(e.getAllResponseHeaders())}catch(e){r.emit(nt,[e])}}const i=[t,n,this.startTime,this.endTime,"xhr"];this.targets.forEach(e=>x(i,this,e))}function x(e,r,i){n("xhr",[...e,i],r,t.K7.ajax)}function O(e,n){e.params.status=n.status;var i=function(e,t){var r=e.responseType;return"json"===r&&null!==t?t:"arraybuffer"===r||"blob"===r||"json"===r?ke(e.response):"text"===r||""===r||void 0===r?ke(e.responseText):void 0}(n,e.lastSize);if(void 0!==i&&0!==n.status&&(e.metrics.rxSize=i),e.sameOrigin&&n.getAllResponseHeaders().indexOf(rt)>=0){var s=n.getResponseHeader(rt);s&&((0,S.p)("sm",["Ajax/CrossApplicationTracing/Header/Seen"],void 0,t.K7.metrics,r),e.params.cat=s.split(", ").pop())}e.loadCaptureCalled=!0}r.on("new-xhr",a),r.on("open-xhr-start",o),r.on("open-xhr-end",d),r.on("send-xhr-start",l),r.on("setRequestHeader-xhr-start",u),r.on("xhr-cb-time",f),r.on("xhr-load-added",h),r.on("xhr-load-removed",p),r.on("xhr-resolved",m),r.on("addEventListener-end",v),r.on("removeEventListener-end",y),r.on("fn-end",w),r.on("fetch-before-start",E),r.on("fetch-start",R),r.on("fn-start",b),r.on("fetch-done",T)}(e,this.ee,this.handler,this.dt),this.importAggregator(e,()=>r.e(478).then(r.bind(r,3845)))}}const st={},at=["pushState","replaceState"];function ot(e,t){const r=function(e){return(e||R.ee).get("history")}(e);return!g.RI||st[r.debugId]++||(st[r.debugId]=1,(0,Pe.YM)(r,void 0,t).inPlace(window.history,at,"-")),r}var ct=r(3738);function dt(e){(0,N.Y)(L.BL,function(r=Date.now()){const n=r-g.WN;n<0&&(0,l.R)(62,r),(0,S.p)(q.XG,[L.BL,{time:n}],void 0,t.K7.metrics,e.ee),e.addToTrace({name:L.BL,start:r,origin:"nr"}),(0,S.p)("api-"+L.hG,[n,L.BL],void 0,t.K7.genericEvents,e.ee)},e)}const{He:ut,bD:lt,d3:ft,Kp:ht,TZ:pt,Lc:gt,uP:mt,Rz:vt}=ct;class yt extends W{static featureName=pt;constructor(e){var n;super(e,pt),n=e,(0,N.Y)(L.U2,function(e){if(!(e&&"object"==typeof e&&e.name&&e.start))return;const r={n:e.name,s:e.start-g.WN,e:(e.end||e.start)-g.WN,o:e.origin||"",t:"api"};r.s<0||r.e<0||r.e<r.s?(0,l.R)(61,{start:r.s,end:r.e}):(0,S.p)("bstApi",[r],void 0,t.K7.sessionTrace,n.ee)},n),dt(e);if(!(0,I.V)(e.init))return void this.deregisterDrain();const i=this.ee;let s;ot(i,e),this.eventsEE=(0,Me.u)(i,e),this.eventsEE.on(mt,function(e,t){this.bstStart=(0,_.t)()}),this.eventsEE.on(gt,function(e,r){(0,S.p)("bst",[e[0],r,this.bstStart,(0,_.t)()],void 0,t.K7.sessionTrace,i)}),i.on(vt+ft,function(e){this.time=(0,_.t)(),this.startPath=location.pathname+location.hash}),i.on(vt+ht,function(e){(0,S.p)("bstHist",[location.pathname+location.hash,this.startPath,this.time],void 0,t.K7.sessionTrace,i)});try{s=new PerformanceObserver(e=>{const r=e.getEntries();(0,S.p)(ut,[r],void 0,t.K7.sessionTrace,i)}),s.observe({type:lt,buffered:!0})}catch(e){}this.importAggregator(e,()=>r.e(478).then(r.bind(r,6974)),{resourceObserver:s})}}var bt=r(733),wt=r(6344);class Et extends W{static featureName=wt.TZ;#i;recorder;constructor(e){var n;let i;super(e,wt.TZ),n=e,(0,N.Y)(L.CH,function(){(0,S.p)(L.CH,[],void 0,t.K7.sessionReplay,n.ee)},n),function(e){(0,N.Y)(L.Tb,function(){(0,S.p)(L.Tb,[],void 0,t.K7.sessionReplay,e.ee)},e)}(e);const s="".concat(u.Wt).concat((0,bt.Y)(e.info.licenseKey,e.info.applicationID));try{i=JSON.parse(localStorage.getItem(s))}catch(e){}(0,C.SR)(e.init)&&this.ee.on(L.CH,()=>this.#s()),this.#a(i)&&this.importRecorder().then(e=>{e.startRecording(wt.Qb.PRELOAD,i?.sessionReplayMode)}),this.abortHandler=this.#n,this.importAggregator(this.agentRef,()=>r.e(478).then(r.bind(r,6167)),this),this.ee.on("err",e=>{this.blocked||this.agentRef.runtime.isRecording&&(this.errorNoticed=!0,(0,S.p)(wt.Vh,[e],void 0,this.featureName,this.ee))})}#a(e){return e&&(e.sessionReplayMode===u.g.FULL||e.sessionReplayMode===u.g.ERROR)||(0,C.Aw)(this.agentRef.init)}importRecorder(){return this.recorder?Promise.resolve(this.recorder):(this.#i??=Promise.all([r.e(478),r.e(249)]).then(r.bind(r,4866)).then(({Recorder:e})=>(this.recorder=new e(this),this.recorder)).catch(e=>{throw this.ee.emit("internal-error",[e]),this.blocked=!0,e}),this.#i)}#s(){this.blocked||(this.featAggregate?this.featAggregate.mode!==u.g.FULL&&this.featAggregate.initializeRecording(u.g.FULL,!0,wt.Qb.API):this.importRecorder().then(()=>{this.recorder.startRecording(wt.Qb.API,u.g.FULL)}))}#n(){this.recorder?.stopRecording()}}var Rt=r(3962);class Tt extends W{static featureName=Rt.TZ;constructor(e){if(super(e,Rt.TZ),function(e){const r=e.ee.get("tracer");function n(){}(0,N.Y)(L.dT,function(e){return(new n).get("object"==typeof e?e:{})},e);const i=n.prototype={createTracer:function(n,i){var s={},a=this,o="function"==typeof i;return(0,S.p)(q.xV,["API/createTracer/called"],void 0,t.K7.metrics,e.ee),function(){if(r.emit((o?"":"no-")+"fn-start",[(0,_.t)(),a,o],s),o)try{return i.apply(this,arguments)}catch(e){const t="string"==typeof e?new Error(e):e;throw r.emit("fn-err",[arguments,this,t],s),t}finally{r.emit("fn-end",[(0,_.t)()],s)}}}};["actionText","setName","setAttribute","save","ignore","onEnd","getContext","end","get"].forEach(r=>{N.Y.apply(this,[r,function(){return(0,S.p)(L.hw+r,[performance.now(),...arguments],this,t.K7.softNav,e.ee),this},e,i])}),(0,N.Y)(L.PA,function(){(0,S.p)(L.hw+"routeName",[performance.now(),...arguments],void 0,t.K7.softNav,e.ee)},e)}(e),!g.RI||!(0,i.dV)().o.MO)return;const n=ot(this.ee,e);try{this.removeOnAbort=new AbortController}catch(e){}Rt.tC.forEach(e=>{(0,J.sp)(e,e=>{c(e)},!0,this.removeOnAbort?.signal)});const s=()=>(0,S.p)("newURL",[(0,_.t)(),""+window.location],void 0,this.featureName,this.ee);n.on("pushState-end",s),n.on("replaceState-end",s),(0,J.sp)(Rt.OV,e=>{c(e),(0,S.p)("newURL",[e.timeStamp,""+window.location],void 0,this.featureName,this.ee)},!0,this.removeOnAbort?.signal);let a=!1;const o=new((0,i.dV)().o.MO)((e,t)=>{a||(a=!0,requestAnimationFrame(()=>{(0,S.p)("newDom",[(0,_.t)()],void 0,this.featureName,this.ee),a=!1}))}),c=(0,j.s)(e=>{"loading"!==document.readyState&&((0,S.p)("newUIEvent",[e],void 0,this.featureName,this.ee),o.observe(document.body,{attributes:!0,childList:!0,subtree:!0,characterData:!0}))},100,{leading:!0});this.abortHandler=function(){this.removeOnAbort?.abort(),o.disconnect(),this.abortHandler=void 0},this.importAggregator(e,()=>r.e(478).then(r.bind(r,4393)),{domObserver:o})}}var At=r(981);const St={},xt=new Set;function Ot(e){return"string"==typeof e?{type:"string",size:(new TextEncoder).encode(e).length}:e instanceof ArrayBuffer?{type:"ArrayBuffer",size:e.byteLength}:e instanceof Blob?{type:"Blob",size:e.size}:e instanceof DataView?{type:"DataView",size:e.byteLength}:ArrayBuffer.isView(e)?{type:"TypedArray",size:e.byteLength}:{type:"unknown",size:0}}class _t{constructor(e,t){this.timestamp=(0,_.t)(),this.currentUrl=(0,we.L)(window.location.href),this.socketId=(0,ye.LA)(8),this.requestedUrl=(0,we.L)(e),this.requestedProtocols=Array.isArray(t)?t.join(","):t||"",this.openedAt=void 0,this.protocol=void 0,this.extensions=void 0,this.binaryType=void 0,this.messageOrigin=void 0,this.messageCount=0,this.messageBytes=0,this.messageBytesMin=0,this.messageBytesMax=0,this.messageTypes=void 0,this.sendCount=0,this.sendBytes=0,this.sendBytesMin=0,this.sendBytesMax=0,this.sendTypes=void 0,this.closedAt=void 0,this.closeCode=void 0,this.closeReason="unknown",this.closeWasClean=void 0,this.connectedDuration=0,this.hasErrors=void 0}}class Lt extends W{static featureName=o.TZ;constructor(e){super(e,o.TZ);const n=e.init.feature_flags.includes("websockets")||e.init.web_sockets?.enabled,s=!e.init.feature_flags.includes("no_spv"),a=[e.init.page_action.enabled,e.init.performance.capture_marks,e.init.performance.capture_measures,e.init.performance.resources.enabled,e.init.user_actions.enabled,n,s];var c;let d;if(c=e,(0,N.Y)(L.hG,(e,t)=>ce(e,t,c),c),function(e){(0,N.Y)(L.fF,(t,r)=>ue(t,r,e),e)}(e),dt(e),Se(e),function(e){(0,N.Y)(L.V1,(t,r)=>de(t,r,e),e)}(e),this.removeOnAbort=new AbortController,this.abortHandler=()=>{this.removeOnAbort.abort(),this.abortHandler=void 0},n){const u=function(e,t){if(!(0,i.dV)().o.WS)return e;const r=e.get("websockets");if(St[r.debugId]++)return r;St[r.debugId]=1,(0,V.G)(()=>{const e=(0,_.t)();xt.forEach(t=>{t.nrData.closedAt=e,t.nrData.closeCode=1001,t.nrData.closeReason="Page navigating away",t.nrData.closeWasClean=!1,t.nrData.openedAt&&(t.nrData.connectedDuration=e-t.nrData.openedAt),r.emit("ws",[t.nrData,t.targets],t)})});class n extends WebSocket{static name=At.R.WS;static toString(){return"function WebSocket() { [native code] }"}toString(){return"[object WebSocket]"}get[Symbol.toStringTag](){return n.name}#o(e){(e.__newrelic??={}).socketId=this.nrData.socketId,this.nrData.hasErrors??=!0}constructor(...e){super(...e),this.nrData=new _t(e[0],e[1]),this.targets=(0,Ce.$5)(t),this.addEventListener("open",()=>{this.nrData.openedAt=(0,_.t)(),["protocol","extensions","binaryType"].forEach(e=>{this.nrData[e]=this[e]}),xt.add(this)}),this.addEventListener("message",e=>{const{type:t,size:r}=Ot(e.data);this.nrData.messageOrigin??=(0,we.L)(e.origin),this.nrData.messageCount++,this.nrData.messageBytes+=r,this.nrData.messageBytesMin=Math.min(this.nrData.messageBytesMin||1/0,r),this.nrData.messageBytesMax=Math.max(this.nrData.messageBytesMax,r),(this.nrData.messageTypes??"").includes(t)||(this.nrData.messageTypes=this.nrData.messageTypes?"".concat(this.nrData.messageTypes,",").concat(t):t)}),this.addEventListener("close",e=>{this.nrData.closedAt=(0,_.t)(),this.nrData.closeCode=e.code,e.reason&&(this.nrData.closeReason=e.reason),this.nrData.closeWasClean=e.wasClean,this.nrData.connectedDuration=this.nrData.closedAt-this.nrData.openedAt,xt.delete(this),r.emit("ws",[this.nrData,this.targets],this)})}addEventListener(e,t,...r){const n=this,i="function"==typeof t?function(...e){try{return t.apply(this,e)}catch(e){throw n.#o(e),e}}:t?.handleEvent?{handleEvent:function(...e){try{return t.handleEvent.apply(t,e)}catch(e){throw n.#o(e),e}}}:t;return super.addEventListener(e,i,...r)}send(e){if(this.readyState===WebSocket.OPEN){const{type:t,size:r}=Ot(e);this.nrData.sendCount++,this.nrData.sendBytes+=r,this.nrData.sendBytesMin=Math.min(this.nrData.sendBytesMin||1/0,r),this.nrData.sendBytesMax=Math.max(this.nrData.sendBytesMax,r),(this.nrData.sendTypes??"").includes(t)||(this.nrData.sendTypes=this.nrData.sendTypes?"".concat(this.nrData.sendTypes,",").concat(t):t)}try{return super.send(e)}catch(e){throw this.#o(e),e}}close(...e){try{super.close(...e)}catch(e){throw this.#o(e),e}}}return g.gm.WebSocket=n,r}(this.ee,e);u.on("ws",(e,t)=>{(0,S.p)("ws-complete",[e,t],void 0,this.featureName,this.ee)})}if(s){if("function"==typeof g.gm.ReportingObserver){const l=new g.gm.ReportingObserver(e=>{e.forEach(e=>{(0,S.p)("spv",[Nt(e),(0,_.t)()],void 0,t.K7.genericEvents,this.ee)}),l.disconnect()},{types:["csp-violation"],buffered:!0});l.observe()}g.gm.addEventListener("securitypolicyviolation",e=>{(0,S.p)("spv",[Nt(e),e.timeStamp],void 0,t.K7.genericEvents,this.ee)},(0,J.jT)(!1,this.removeOnAbort.signal))}if(g.RI){if(ze(this.ee,e),De(this.ee,e),d=ot(this.ee,e),e.init.user_actions.enabled){function f(t){const r=(0,Ge.D)(t);return e.beacons.includes(r.hostname+":"+r.port)}function h(){d.emit("navChange")}o.Zp.forEach(e=>(0,J.sp)(e,e=>(0,S.p)("ua",[e],void 0,this.featureName,this.ee),!0)),o.qN.forEach(e=>{const t=(0,j.s)(e=>{(0,S.p)("ua",[e],void 0,this.featureName,this.ee)},500,{leading:!0});(0,J.sp)(e,t)}),g.gm.addEventListener("error",()=>{(0,S.p)("uaErr",[],void 0,t.K7.genericEvents,this.ee)},(0,J.jT)(!1,this.removeOnAbort.signal)),this.ee.on("open-xhr-start",(e,r)=>{f(e[1])||r.addEventListener("readystatechange",()=>{2===r.readyState&&(0,S.p)("uaXhr",[],void 0,t.K7.genericEvents,this.ee)},(0,J.jT)(void 0,this.removeOnAbort.signal))}),this.ee.on("fetch-start",e=>{e.length>=1&&!f($e(e[0]))&&(0,S.p)("uaXhr",[],void 0,t.K7.genericEvents,this.ee)}),d.on("pushState-end",h),d.on("replaceState-end",h),window.addEventListener("hashchange",h,(0,J.jT)(!0,this.removeOnAbort.signal)),window.addEventListener("popstate",h,(0,J.jT)(!0,this.removeOnAbort.signal))}if(e.init.performance.resources.enabled&&g.gm.PerformanceObserver?.supportedEntryTypes.includes("resource")){new PerformanceObserver(e=>{e.getEntries().forEach(e=>{(0,S.p)("browserPerformance.resource",[e],void 0,this.featureName,this.ee)})}).observe({type:"resource",buffered:!0})}}a.some(e=>e)?this.importAggregator(e,()=>r.e(478).then(r.bind(r,8019))):this.deregisterDrain()}}function Nt(e){const t=e.body??e;return{blockedUrl:t.blockedURL??e.blockedURI,documentUrl:t.documentURL??e.documentURI,effectiveDirective:t.effectiveDirective,originalPolicy:t.originalPolicy,sourceFile:t.sourceFile,statusCode:t.statusCode,lineNumber:t.lineNumber,columnNumber:t.columnNumber,disposition:"reporting"===t.disposition?"report":t.disposition,sample:t.sample,referrer:t.referrer}}var kt=r(2646);const Mt=new Map;function Pt(e,t,r,n,i=!0,s){if("object"!=typeof t||!t||"string"!=typeof r||!r||"function"!=typeof t[r])return(0,l.R)(29);const a=function(e){return(e||R.ee).get("logger")}(e),o=(0,Pe.YM)(a,void 0,s),c=new kt.y(R.P);c.level=n.level,c.customAttributes=n.customAttributes,c.autoCaptured=i;const d=t[r]?.[Pe.Jt]||t[r];return Mt.set(d,c),o.inPlace(t,[r],"wrap-logger-",()=>Mt.get(d),void 0,!0),a}var Ct=r(1910);class It extends W{static featureName=se.TZ;constructor(e){var t;super(e,se.TZ),t=e,(0,N.Y)("log",(e,r)=>oe(e,r,t),t),function(e){(0,N.Y)(L.Wb,(t,r,{customAttributes:n={},level:i=se.p_.INFO}={})=>{Pt(e.ee,t,r,{customAttributes:n,level:i},!1,e)},e)}(e),Se(e);const n=this.ee;["log","error","warn","info","debug","trace"].forEach(t=>{(0,Ct.i)(g.gm.console[t]),Pt(n,g.gm.console,t,{level:"log"===t?"info":t},void 0,e)}),this.ee.on("wrap-logger-end",function([t],r,i,s=[e.runtime.v2Target]){const{level:a,customAttributes:o,autoCaptured:c}=this;s.forEach(e=>{(0,ae.R)(n,t,o,a,c,e)})}),this.importAggregator(e,()=>r.e(478).then(r.bind(r,5288)))}}new K({features:[it,F,G,yt,Et,Y,Oe,Lt,It,Tt],loaderType:"spa"})})()})();</script>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://d1v0phes3s5vu3.cloudfront.net/baseplate/releases/2.6.11">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://d1v0phes3s5vu3.cloudfront.net/baseplate/releases/2.6.11">
+
+    <script src="https://ticketing.purchase.live.stanford.edu/stanfordlive/website/scripts/integrate.js"></script>
+    <script src="https://webcomponents.spektrix.com/stable/spektrix-component-loader.js" async></script>
+
+    
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NNMPCS');</script>
+    
+
+    <title>Events - Stanford Live</title>
+<meta name="generator" content="Silverstripe CMS 4.13" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta class="swiftype" name="type" data-type="enum" />
+<meta class="swiftype" name="internal_title" data-type="string" content="Events" />
+<meta class="swiftype" name="internal_weight" data-type="float" />
+<meta class="swiftype" name="image" data-type="enum" content="https://res.cloudinary.com/dopulypdj/image/upload/f_auto/q_auto/v1709623859/IMG_2640?_a=BAAAV6GY" />
+<meta class="swiftype" name="swiftype_summary" data-type="enum" content=" Theater &amp;amp; Dance Dance Presented by Stanford Live The Surge: An Ode to Sinéad O’Connor Directed and Choreographed by Sonya Tayeh Sat, Jan 30, 2027 at 7:30 PM Memorial Auditorium Dance Presented by Stanford Live I AM by Camille A. Brown &amp;" />
+
+    
+        <link rel="stylesheet" href="https://d1v0phes3s5vu3.cloudfront.net/baseplate/releases/2.6.11/style.css?cb=652a9089f25d785d7e6b39096bb09eac47c9d554">
+    
+
+    <style>[v-cloak] { display: none; } .sg-pattern__title {display: grid;} .sg-pattern__title a {padding-bottom: 10px;}</style>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+    <link rel="manifest" href="/assets/images/site.webmanifest">
+    <link rel="mask-icon" href="/assets/images/safari-pinned-tab.svg" color="#000000">
+    <meta name="msapplication-TileColor" content="#8c1515">
+    <meta name="theme-color" content="#8c1515">
+
+    <script id="script-config">
+        window.AppConfig = window.AppConfig || {};
+        window.AppConfig = {
+            timezone: 'America/Los_Angeles',
+            isModernBrowser:
+                'querySelector' in document &&
+                'addEventListener' in window &&
+                'localStorage' in window &&
+                'bind' in Function,
+            default_mos: 7,
+            stage: 'Live',
+            spektrix_base: 'https://ticketing.purchase.live.stanford.edu/stanfordlive/',
+            basket_url: '/basket'
+        };
+
+        (function(AppConfig) {
+            var docEl = document.documentElement;
+            var docClass = docEl.className;
+            var classes = ['supports-js'];
+
+            if (AppConfig.isModernBrowser) {
+                classes.push('modern');
+            }
+
+            docEl.className = docClass.replace('no-js', '') + classes.join(' ');
+        })(window.AppConfig);
+    </script>
+    
+</head>
+
+<body class="WhatsOnPage">
+    
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NNMPCS"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    
+    <div class="unsupported-browser" data-swiftype-index="false">
+        <div class="unsupported-browser__wrapper">
+            <h2>Update browser for a secure Made experience</h2>
+            <p>It looks like you may be using a web browser version that we don't support. Make sure you're using the most recent version of your browser, or try using of these supported browsers, to get the full Made experience: Chrome, Firefox, Safari, or Edge.</p>
+        </div>
+    </div>
+
+    <div id="svg-sprite" style="height: 0; width: 0; position: absolute; visibility: hidden">
+        <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs/><symbol id="icon-youtube" viewBox="0 0 16 11.2">
+  <path d="M6.3 7.7l4.3-2.2-4.3-2.3v4.5zM8 0c3.4 0 5.6.2 5.6.2.3 0 1 0 1.6.7 0 0 .5.5.6 1.6C16 3.7 16 5 16 5v1.2s0 1.3-.2 2.6c-.1 1.1-.6 1.6-.6 1.6-.6.6-1.3.6-1.6.7 0 0-2.2.2-5.6.2-4.2 0-5.4-.2-5.4-.2-.4-.1-1.2 0-1.8-.7 0 0-.5-.5-.6-1.6C0 7.5 0 6.2 0 6.2V5s0-1.3.2-2.6C.3 1.3.8.8.8.8 1.4.2 2.1.2 2.4.1 2.4.2 4.6 0 8 0z"/>
+</symbol><symbol id="icon-x" viewBox="0 0 512 462.799"><path fill-rule="nonzero" d="M403.229 0h78.506L310.219 196.04 512 462.799H354.002L230.261 301.007 88.669 462.799h-78.56l183.455-209.683L0 0h161.999l111.856 147.88L403.229 0zm-27.556 415.805h43.505L138.363 44.527h-46.68l283.99 371.278z"/></symbol><symbol id="icon-warning" viewBox="0 0 16 15.9858"><path fill="none" d="M.0072 0H15.993v15.9858H.0072z"/><path d="M1.9431 15.8833H14.057c1.0631.0099 1.9329-.8438 1.9428-1.9068.0006-.0607-.0017-.1213-.0069-.1818-.0053-.4038-.1064-.8005-.2949-1.1576L9.6406 1.0413C9.2131.1348 8.1317-.2535 7.2252.174c-.3809.1797-.6876.4863-.8672.8673L.3021 12.6349c-.1942.3557-.2956.7546-.2949 1.1598-.0911 1.0586.6932 1.9906 1.7518 2.0816.0612.0053.1227.0076.1841.007zm.0077-1.0214c-.548-.0034-.9894-.4505-.986-.9984.0002-.0264.0014-.0529.0037-.0792.0014-.2323.0547-.4613.156-.6703L7.1733 1.5308c.1575-.3099.4794-.5013.8269-.4917.3458-.0096.6658.1822.8202.4917l6.0482 11.5886c.1037.2062.1587.4334.161.6642.0445.5489-.3645 1.03-.9134 1.0744-.0238.0019-.0477.003-.0716.0032l-12.0938.0007zm6.0493-4.5659c.29 0 .4647-.199.4702-.5545l.0887-4.4832c.0222-.3091-.2103-.5777-.5195-.6-.015-.0011-.03-.0016-.045-.0014-.3043-.0053-.5553.2372-.5606.5416-.0003.0181.0003.0362.0017.0542l.0832 4.4887c.0056.3501.1803.5546.4813.5546zm0 2.6018c.4191.0241.7784-.2962.8025-.7154s-.2963-.7784-.7154-.8024c-.4191-.024-.7784.2962-.8025.7154-.0008.0145-.0012.0289-.0012.0434-.009.4066.3101.7452.7166.7602v-.0012z"/></symbol><symbol id="icon-twitter" viewBox="0 0 19 15">
+  <path d="M18.469 1.78a8.184 8.184 0 01-1.898 1.957c.011.164.011.328.011.492 0 5.004-3.808 10.77-10.77 10.77-2.143 0-4.136-.623-5.812-1.701.305.036.598.048.915.048 1.77 0 3.397-.598 4.699-1.617a3.803 3.803 0 01-3.54-2.625c.236.035.47.058.716.058.34 0 .679-.047.996-.129A3.798 3.798 0 01.751 5.318v-.047c.504.281 1.09.458 1.71.48a3.777 3.777 0 01-1.686-3.15c0-.703.187-1.348.517-1.91a10.757 10.757 0 007.804 3.961 4.278 4.278 0 01-.094-.867A3.784 3.784 0 0112.787 0a3.774 3.774 0 012.766 1.195A7.467 7.467 0 0017.955.28a3.77 3.77 0 01-1.665 2.086 7.58 7.58 0 002.18-.585l-.001-.001z" fill-rule="nonzero"/>
+</symbol><symbol id="icon-trailer" viewBox="0 0 16 16">
+  <path d="M8 0c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8zm3.8 8.5-2.7 1.6-2.7 1.6c-.3.2-.7.1-.9-.2-.1-.1-.1-.2-.1-.3V4.8c0-.3.3-.6.6-.6.1 0 .2 0 .3.1L9 5.9l2.7 1.6c.3.2.4.5.3.8 0 .1-.1.2-.2.2z" fill-rule="evenodd" clip-rule="evenodd"/>
+</symbol><symbol id="icon-tickets" viewBox="0 0 16 16"><path d="M0 6.7781c.0789-.3315.1955-.6435.434-.8992.2929-.3139.6504-.4921 1.0765-.5417.0964-.0113.1922-.0432.2838-.0774 3.4325-1.2805 6.8645-2.5624 10.2965-3.8441.5968-.2229 1.1695.0462 1.3752.65.3536 1.0379.7065 2.076 1.0541 3.1159.0385.1153.0895.1686.2143.2029.672.1847 1.0846.6254 1.2359 1.308.0065.0293.0197.0571.0297.0856v1.6562c-.1001.1769-.2507.2439-.4527.2294-.1286-.0092-.2609-.0022-.3887.0167-.5232.0774-.8898.3653-1.0724.8603-.183.4963-.0859.9534.2626 1.3499.3133.3564.7262.4679 1.183.4399.2059-.0126.3652.0436.4681.2288v1.6562c-.0486.152-.0803.3121-.1486.4546-.3228.6738-.8666.9924-1.6117.9918-3.0923-.0026-6.1846-.0011-9.277-.0011-1.0777 0-2.1554-.0012-3.2331.0004-.6723.001-1.1867-.2819-1.5175-.8659-.0999-.1766-.1429-.3856-.212-.5797v-1.6562c.0996-.1777.2504-.244.4525-.2294.1286.0093.2601-.0009.3887-.0164.5853-.0704 1.0345-.5122 1.141-1.1153.097-.5496-.2012-1.1285-.7109-1.3891-.259-.1324-.5362-.1628-.8187-.1457C.2504 8.6756.0999 8.6116 0 8.4343V6.7781zm15.3099 5.2238c-.5057-.0202-.965-.1881-1.344-.5479-.3785-.3593-.5906-.7988-.6253-1.3213-.0311-.4689.0833-.8995.3573-1.2816.3986-.556.9525-.8314 1.6381-.8627 0-.3122.0009-.6084-.0002-.9046-.0023-.6751-.4167-1.0867-1.0947-1.0867-2.6869-.0003-5.3738-.0001-8.0607-.0001h-.1813c0 .1244.0051.2329-.0011.3407-.011.1908-.1511.3222-.334.321-.185-.0012-.3165-.1303-.3258-.3267-.0051-.1074-.0009-.2153-.0009-.3196-.036-.0081-.0508-.0143-.0656-.0143-1.2185-.0002-2.437-.0052-3.6554.0029-.434.0029-.858.3325-.911.76-.0499.4027-.0107.8165-.0107 1.2262 1.2658.0633 1.9303 1.0644 1.9664 1.882.0223.5045-.1073.9588-.4202 1.3552-.3976.5038-.9283.7516-1.5768.7792 0 .3078-.0006.6036.0001.8995.0016.6772.4152 1.0933 1.088 1.0936 1.1352.0005 2.2703.0001 3.4055.0001h.1786c0-.1191-.0026-.2171.0005-.315.0068-.2099.1321-.3432.3222-.3468.1966-.0037.3336.1345.3402.347.0032.102.0005.2042.0005.3148h.2065c2.6661 0 5.3322 0 7.9982-.0001.0625 0 .1251.0012.1874-.0021.4407-.0237.8613-.3538.9087-.7857.0436-.3944.0095-.7972.0095-1.207zm-1.4546-6.6762c-.012-.0518-.0164-.0823-.0261-.1109-.3312-.9797-.6618-1.9596-.9952-2.9385-.0883-.2592-.2582-.3301-.5306-.2285C9.4407 3.116 6.5781 4.1846 3.7157 5.2537c-.0391.0146-.0756.036-.1498.072h10.2894z"/><path d="M5.9998 8.5953c0 .1769.0028.3539-.0007.5307-.0041.2118-.1426.3572-.3331.3567-.1905-.0005-.3267-.1438-.3288-.3586-.0035-.359-.0035-.718.0001-1.077.0022-.2111.1438-.3592.3308-.3581.1886.0011.3272.149.331.36.0033.182.0007.3642.0007.5463zM5.9998 11.4147c0 .1769.0026.3538-.0007.5306-.004.2109-.1429.3586-.3316.3592-.187.0006-.3281-.1473-.3302-.3587-.0036-.3589-.0037-.7179-.0001-1.0768.0021-.2146.1384-.3571.3295-.3571.1916 0 .3285.144.3324.3566.0035.182.0008.3642.0007.5462z"/></symbol><symbol id="icon-star" viewBox="0 0 16 16">
+  <path d="m8 .4 1.9 5.8H16l-4.9 3.6 1.9 5.8L8 12l-4.9 3.6L5 9.8 0 6.2h6.1L8 .4z"/>
+</symbol><symbol id="icon-stanford-live" viewBox="0 0 100 19.8885"><path d="m10.4249 11.1524 1.2015 3.3711s.8156-1.158.4845-2.0898-1.6856-1.2809-1.6856-1.2809M12.5699 17.1745l-.9443-2.6518s-.6238.9029-.3628 1.6355c.261.7326 1.3071 1.0175 1.3071 1.0175M11.2541 10.4417l3.0408 1.7932s-.1041-1.4226-.9436-1.9176-2.0973.1248-2.0973.1248M16.6881 13.6461l-2.3912-1.4089s.0904 1.1013.7506 1.4899c.6602.3886 1.6406-.0783 1.6406-.0783M11.4416 9.3549l3.4572-.6262s-.9749-1.0222-1.9302-.85-1.5263 1.4731-1.5263 1.4731M17.6191 8.2403l-2.7187.4896s.762.7827 1.5138.6489C17.166 9.245 17.6207 8.24 17.6207 8.24M10.9003 8.3957l2.2565-2.7481s-1.3897-.1425-2.0135.6172c-.6237.7596-.2433 2.1309-.2433 2.1309M14.9325 3.4862 13.1573 5.648s1.0766.101 1.5654-.4966c.4888-.5976.209-1.6648.209-1.6648M9.8836 8.0184V4.4313s-1.1545.8034-1.1545 1.7936 1.1545 1.7935 1.1545 1.7935M9.8836 1.6092v2.822s.8876-.6305.8876-1.4089-.8876-1.4115-.8876-1.4115M8.8669 8.3965 6.6103 5.6484s-.3796 1.3736.2434 2.1325 2.0135.6152 2.0135.6152M4.8332 3.487l1.776 2.1618s.2833-1.066-.2074-1.6636-1.5686-.4982-1.5686-.4982M8.326 9.3541l-3.4596-.623s.5741 1.3009 1.529 1.4723c.9549.1714 1.929-.8492 1.929-.8492"/><path d="m2.1485 8.2411 2.7195.4908s-.4532-1.0034-1.2054-1.1388-1.5141.648-1.5141.648M8.5143 10.4429l-3.0408 1.7936s1.2578.6191 2.0973.1241.9435-1.9177.9435-1.9177M3.0815 13.6469l2.3919-1.412s-.9784-.4696-1.639-.0802-.753 1.4914-.753 1.4914M9.3451 11.1528l-1.2015 3.3711s1.3545-.3522 1.6856-1.2829c.3311-.9306-.4841-2.0882-.4841-2.0882M7.1962 17.1749l.9443-2.6522s-1.0453.2822-1.3063 1.0175c-.261.7354.362 1.6366.362 1.6366M9.8852 13.4801v3.5871s1.1525-.8031 1.1525-1.794S9.8836 13.48 9.8836 13.48"/><path d="M9.8852 19.8885v-2.8217s-.8884.6309-.8884 1.4089.8884 1.4116.8884 1.4116M12.3037 12.5793l2.2565 2.7481s.3788-1.3736-.2438-2.1325c-.6226-.7588-2.0127-.6152-2.0127-.6152M16.3358 17.4892l-1.7752-2.1618s-.2841 1.066.2066 1.6632c.4908.5972 1.5685.4982 1.5685.4982M13.5897 10.302l3.458.6219s-.5741-1.3009-1.529-1.4723c-.9549-.1715-1.929.8504-1.929.8504M19.7672 11.4146l-2.7195-.4896s.4536 1.003 1.2054 1.1388c.7518.1358 1.5141-.6489 1.5141-.6489M13.1416 7.7132l3.0408-1.7936s-1.2578-.6199-2.0984-.1241-.9428 1.9176-.9428 1.9176M18.5752 4.508 16.182 5.9169s.9784.4696 1.6402.081.753-1.4914.753-1.4914M11.1692 6.0225l1.2007-3.3711s-1.3537.3522-1.6852 1.2829c-.3315.9306.4845 2.0882.4845 2.0882"/><path d="m13.315 0-.9455 2.6518s1.0461-.2826 1.3071-1.0152S13.315 0 13.315 0M8.5949 6.0241 7.3942 2.653s-.8156 1.158-.4845 2.0894 1.6852 1.2817 1.6852 1.2817M6.4495 0l.9451 2.6518s.623-.9025.362-1.6347C7.4956.2849 6.4495 0 6.4495 0M6.6244 7.7143 3.5836 5.9208s.1033 1.4233.9428 1.9176 2.0984-.1252 2.0984-.1252M1.1913 4.5103l2.3919 1.4089s-.0904-1.1005-.7506-1.4899c-.6602-.3894-1.6413.0783-1.6413.0783M6.1795 10.3043l-3.4599.6211s.9749 1.0222 1.9305.85c.9556-.1722 1.5294-1.4711 1.5294-1.4711M0 11.4173l2.7195-.4896s-.7608-.7827-1.513-.6489S0 11.4173 0 11.4173M7.4658 12.5816l-2.2573 2.7481s1.3897.1428 2.0135-.616.2438-2.1321.2438-2.1321M3.4329 17.4903l1.7756-2.161s-1.0758-.101-1.5682.4974-.2074 1.6636-.2074 1.6636M23.6565 13.7709c-.7947-.0117-1.5677-.2612-2.2194-.7162l.2826-.5158c.5786.4254 1.2716.6674 1.9892.6947 1.0148 0 1.695-.6528 1.695-1.5055 0-.8954-.596-1.2848-1.6852-1.7799-1.1831-.5268-1.9047-1.0743-1.9047-2.138 0-1.1165.9314-2.0119 2.3027-2.0119.6151.0011 1.2161.1845 1.727.5272l-.2822.4951c-.4381-.3097-.96-.4789-1.4965-.4849-1.0265 0-1.6644.632-1.6644 1.4324 0 .832.6489 1.2332 1.5799 1.6648 1.3193.5996 2.0202 1.1165 2.0202 2.2221 0 1.2633-1.0469 2.1168-2.3446 2.1168M29.9678 6.4511v7.1935h-.5968V6.4511h-2.6064v-.5264h5.7991v.5264h-2.5959zM35.6706 6.9993l-1.5811 3.7805h3.1613l-1.5802-3.7805zm2.7947 6.6452-.994-2.3595h-3.6004l-.9839 2.3595h-.6168l3.3613-7.8439h.1045l3.3602 7.8458-.6309-.0019zM46.1808 13.7604l-5.1079-6.5505v6.435h-.5761V5.8405l.1362-.0313 5.0668 6.4765V5.9251h.587v7.8145l-.106.0208zM49.53 6.4511v3.1488h3.3805v.5264H49.53v3.5183h-.587V5.9247h4.3327v.5264H49.53zM58.0705 6.3466c-1.8421 0-3.161 1.4954-3.161 3.4439 0 1.9384 1.3189 3.4337 3.161 3.4337s3.1614-1.4961 3.1614-3.4337c0-1.9482-1.3185-3.4439-3.161-3.4439m-.0208 7.4036c-2.1043 0-3.7785-1.6742-3.7785-3.9601-.0744-2.1229 1.5863-3.9042 3.7092-3.9785.0372-.0013.0744-.0021.1116-.0023 2.1035 0 3.7785 1.6957 3.7785 3.9808.0728 2.113-1.581 3.885-3.694 3.9578-.0423.0015-.0845.0022-.1268.0023M65.2502 6.3986c-.3719-.0003-.7431.0315-1.1095.0951v3.4862c.3198.0382.6414.0591.9635.0626 1.5392 0 2.3653-.7271 2.3653-1.8534 0-1.0324-.7635-1.7908-2.219-1.7908m2.5858 7.2462-2.0937-3.1383c-.2218.0308-.4457.045-.6696.0423-.2739 0-.6802-.0215-.9318-.0423v3.1383h-.596V5.9983c.5444-.0797 1.0935-.1218 1.6437-.126 1.8945 0 2.9101.9392 2.9101 2.2855.0041 1.067-.737 1.9922-1.7791 2.2213l2.2307 3.2654h-.7143zM71.96 6.3673c-.4306-.0047-.8609.0234-1.2872.0841v6.6667c.4435.062.8911.0901 1.3388.0841 2.4389 0 3.6748-1.5263 3.6748-3.4862 0-1.8424-1.3086-3.3487-3.7264-3.3487m.0309 7.3508c-.6372-.0018-1.2736-.0441-1.9055-.1264V5.9771c.6177-.0821 1.2401-.1244 1.8632-.1264 2.8569 0 4.3648 1.8855 4.3648 3.8654 0 2.1274-1.475 4.002-4.3225 4.002M78.2815 13.6445V5.9247h1.3087v6.5192h3.3699v1.2007h-4.6786zM84.5095 5.9247h1.3087v7.7198h-1.3087zM90.6533 13.7502h-.1675l-3.5484-7.8271h1.4969l2.1564 5.1404 2.1458-5.1404h1.4547l-3.5379 7.8271zM95.3214 13.6445V5.9247H100v1.2007h-3.3699v2.0217h3.0455v1.1588h-3.0455v2.138H100v1.2007h-4.6786z"/></symbol><symbol id="icon-spotify" viewBox="0 0 24.8 17"><g id="Group_5406" transform="translate(-5.231 -8.5)"><path id="Path_5301" d="M27.6 14.8c-5.6-3.4-14.9-3.7-20.3-2-.9.3-1.8-.2-2-1.1-.3-.9.2-1.8 1.1-2.1 6.2-1.9 16.4-1.5 22.9 2.4.8.5 1 1.5.6 2.3-.5.7-1.5 1-2.3.5z"/><path id="Path_5302" d="M27.3 20.3c-.4.6-1.2.8-1.8.5-5.2-3-11.4-3.7-17.1-2.1-.7.2-1.5-.2-1.7-.9-.3-.8.1-1.5.8-1.8 6.5-1.9 13.5-1 19.3 2.4.7.4.9 1.2.5 1.9z"/><path id="Path_5303" d="M25.3 25c-.3.5-1 .7-1.5.3-4.1-2.4-9.3-3-15.3-1.6-.6.1-1.2-.2-1.3-.8-.1-.6.2-1.1.8-1.2 6.6-1.5 12.3-.8 16.9 1.9.6.2.7.9.4 1.4.1 0 0 0 0 0z"/></g></symbol><symbol id="icon-spotify-full" viewBox="0 0 16 16">
+  <path d="M11.7 11.3c0-.3-.1-.4-.3-.5-1.3-.8-2.9-1.2-4.7-1.2-1 0-2 .1-3 .4-.2.1-.4.2-.4.5s.2.5.5.5c.1 0 .3-.1.4-.1.8-.2 1.7-.3 2.5-.3 1.5 0 3 .4 4.1 1.1.1.1.2.1.3.1.4 0 .6-.2.6-.5zm1-2.3c0-.3-.1-.5-.4-.6-1.6-.9-3.6-1.5-5.7-1.5-1.3 0-2.3.2-3.2.4-.2.2-.4.4-.4.7s.3.6.6.6c.1 0 .2 0 .4-.1.7-.2 1.6-.3 2.6-.3 2 0 3.8.5 5.1 1.3.1.1.2.1.4.1.4.1.6-.2.6-.6zm1.2-2.6c0-.4-.2-.6-.4-.7-1.8-1.1-4.3-1.5-6.6-1.5-1.5 0-2.7.1-3.9.5-.3 0-.5.3-.5.7 0 .4.3.8.8.8.2 0 .3-.1.4-.1 1-.3 2.1-.4 3.2-.4 2.2 0 4.4.5 5.9 1.3.1.1.2.1.4.1.3.1.7-.2.7-.7zM16 8c0 4.4-3.6 8-8 8s-8-3.6-8-8 3.6-8 8-8 8 3.6 8 8z"/>
+</symbol><symbol id="icon-speaker" viewBox="0 0 11.7342 16"><path fill="none" d="M0 0h11.7342v16H0z"/><path d="M0 2.0824v11.8295c0 1.3776.6971 2.0824 2.0638 2.0824h7.6118c1.3666 0 2.0585-.7048 2.0585-2.0824V2.0824C11.7342.7024 11.0446 0 9.6756 0H2.0638C.6948 0 0 .7024 0 2.0824zm.9761.0157c-.0744-.5464.3082-1.0497.8546-1.1241.0887-.0121.1786-.0122.2674-.0003h7.5422c.5444-.0733 1.0452.3086 1.1185.8531.0121.0901.0119.1813-.0008.2713v11.8004c.0679.5515-.3241 1.0536-.8756 1.1215-.0804.01-.1616.0102-.2421.0006H2.0981c-.5523.0679-1.0551-.3249-1.1229-.8772-.01-.0815-.01-.1638-.0001-.2453l.001-11.8zm4.8924 11.5601c1.7892.0018 3.2412-1.4471 3.243-3.2363s-1.4471-3.2412-3.2363-3.243C4.086 7.177 2.634 8.626 2.6322 10.4152v.0005c-.0074 1.7824 1.4315 3.2332 3.2139 3.2406h.0225v.0019zm0-1.7719c-.8116-.0005-1.4697-.6576-1.4715-1.4692-.0013-.8127.6564-1.4726 1.4691-1.4739s1.4726.6564 1.4739 1.4692c.0013.8127-.6564 1.4726-1.4692 1.4739h-.0023zm0-6.0478c.9639-.0029 1.7429-.7866 1.74-1.7505s-.7866-1.7429-1.7505-1.74c-.9588.0029-1.7358.7788-1.74 1.7376-.004.9628.7733 1.7465 1.7362 1.7505h.0143v.0024zm0-.7115c-.5727-.0018-1.0361-.4663-1.0366-1.039-.0104-.5619.4367-1.0258.9986-1.0362.0127-.0002.0254-.0002.038 0 .5725 0 1.0367.4641 1.0367 1.0367 0 .5725-.4641 1.0367-1.0367 1.0367v.0018z"/></symbol><symbol id="icon-soundcloud" viewBox="0 0 16 16">
+  <path d="m5.4 11.3.1-1.7L5.4 6c0-.1-.1-.2-.2-.2 0 0-.1.1-.1.2L5 9.6l.1 1.7c0 .1.1.2.2.2s.1-.1.1-.2zm2.1-.2.1-1.5-.1-4c0-.1 0-.1-.1-.2h-.2c-.1 0-.1.1-.1.2l-.1 4 .1 1.6v.1s.1.1.2.1.1 0 .1-.1l.1-.1v-.1zM.2 8.7l.1.9-.1.9s0 .1-.1.1-.1 0-.1-.1v-.9l.1-.9h.1zm.6-.5L1 9.6.8 11s0 .1-.1.1c0 0-.1 0-.1-.1L.5 9.6l.2-1.4s0-.1.1 0c0-.1 0 0 0 0zm2 3.1zM1.5 7.9l.2 1.7-.2 1.6s0 .1-.1.1-.1 0-.1-.1l-.1-1.6.1-1.7s.1-.1.2 0c-.1-.1 0 0 0 0zm.6 0 .2 1.7-.2 1.7c0 .1 0 .1-.1.1 0 0-.1 0-.1-.1l-.1-1.7.1-1.7c0-.1.1-.1.2 0 0-.1 0-.1 0 0zm.7.1.1 1.6-.1 1.7c0 .1-.1.1-.1.1-.1 0-.1 0-.1-.1l-.2-1.7.2-1.6c0-.1 0-.1.1-.1l.1.1zm2.6 3.3zM3.4 7l.1 2.6-.1 1.7c0 .1-.1.1-.1.1-.1 0-.1-.1-.1-.1l-.1-1.7.1-2.6c0-.1.1-.1.1-.1.1 0 .1 0 .1.1zm.7-.6.1 3.2-.1 1.7c0 .1-.1.1-.1.1-.1 0-.1-.1-.1-.1l-.2-1.7.1-3.2c0-.1.1-.1.1-.1.1 0 .2 0 .2.1zm.7-.3.1 3.5-.1 1.7c0 .1-.1.1-.2.1s-.1-.1-.1-.1l-.1-1.7.1-3.5c0-.1 0-.1.1-.1s.2 0 .2.1zm2.7 5.2zM6.1 6.1l.1 3.5-.1 1.7c0 .1-.1.2-.2.2s-.2-.1-.2-.2V9.6l.1-3.5c0-.1.1-.2.2-.2 0 0 .1.1.1.2zm.7.1.1 3.4-.1 1.6c0 .1-.1.2-.2.2s-.2-.1-.2-.2l-.1-1.6.1-3.4c0-.1.1-.2.2-.2s.2.1.2.2zm1.5 3.4-.1 1.6c0 .1-.1.2-.2.2s-.2-.1-.2-.2V9.6l.1-4.4c0-.1 0-.1.1-.2h.1C8 5 8 5 8.1 5s.1.1.1.2l.1 4.4zm7.7-.1c0 1.1-.9 2-2 2H8.6c-.1 0-.2-.1-.2-.2V5c0-.1 0-.2.2-.2.4-.2.8-.2 1.3-.2 1.8 0 3.3 1.4 3.5 3.2.2-.1.5-.2.8-.2.9-.1 1.8.8 1.8 1.9z"/>
+</symbol><symbol id="icon-search" viewBox="0 0 16 16">
+<g id="Group_4402">
+	<path id="Path_1027" d="M6.9,0.1c3.7,0,6.7,3,6.7,6.7c0,1.3-0.4,2.6-1.2,3.8l3.3,3.3c0.5,0.5,0.5,1.2,0,1.7
+		c-0.5,0.5-1.2,0.5-1.7,0l-3.3-3.3c-1.1,0.7-2.4,1.1-3.8,1.2C3.2,13.6,0.1,10.7,0,7s2.8-6.8,6.5-6.9C6.6,0.1,6.8,0.1,6.9,0.1
+		L6.9,0.1z M6.9,2C4.3,2,2.1,4.1,2.1,6.7s2.1,4.8,4.7,4.8c0,0,0.1,0,0.1,0c2.6,0,4.7-2.2,4.7-4.8C11.6,4.2,9.5,2.1,6.9,2z"/>
+</g>
+</symbol><symbol id="icon-results" viewBox="0 0 16 16">
+<path d="M1.1,2.3c-0.3,0-0.6,0.1-0.8,0.3C0.1,2.8,0,3.1,0,3.4S0.1,4,0.3,4.2c0.2,0.2,0.5,0.3,0.8,0.3c0.3,0,0.6-0.1,0.8-0.3
+	C2.2,4,2.3,3.7,2.3,3.4S2.2,2.8,2,2.6C1.7,2.4,1.4,2.3,1.1,2.3L1.1,2.3z M4.6,2.3C4.3,2.3,4,2.4,3.8,2.6C3.5,2.8,3.4,3.1,3.4,3.4
+	S3.5,4,3.8,4.2C4,4.5,4.3,4.6,4.6,4.6h10.3c0.3,0,0.6-0.1,0.8-0.3C15.9,4,16,3.7,16,3.4c0-0.3-0.1-0.6-0.3-0.8
+	c-0.2-0.2-0.5-0.3-0.8-0.3H4.6z M1.1,6.9L1.1,6.9C0.8,6.9,0.5,7,0.3,7.2C0.1,7.4,0,7.7,0,8c0,0.3,0.1,0.6,0.3,0.8
+	C0.5,9,0.8,9.1,1.1,9.1C1.4,9.1,1.7,9,2,8.8C2.2,8.6,2.3,8.3,2.3,8c0-0.3-0.1-0.6-0.3-0.8C1.7,7,1.4,6.9,1.1,6.9L1.1,6.9z M4.6,6.9
+	C4.3,6.9,4,7,3.8,7.2C3.5,7.4,3.4,7.7,3.4,8s0.1,0.6,0.3,0.8C4,9,4.3,9.1,4.6,9.1h10.3c0.3,0,0.6-0.1,0.8-0.3C15.9,8.6,16,8.3,16,8
+	c0-0.3-0.1-0.6-0.3-0.8c-0.2-0.2-0.5-0.3-0.8-0.3H4.6z M1.1,11.4L1.1,11.4c-0.3,0-0.6,0.1-0.8,0.3C0.1,12,0,12.3,0,12.6
+	s0.1,0.6,0.3,0.8c0.2,0.2,0.5,0.3,0.8,0.3c0.3,0,0.6-0.1,0.8-0.3c0.2-0.2,0.3-0.5,0.3-0.8S2.2,12,2,11.8C1.7,11.5,1.4,11.4,1.1,11.4
+	L1.1,11.4z M4.6,11.4L4.6,11.4c-0.3,0-0.6,0.1-0.8,0.3c-0.2,0.2-0.3,0.5-0.3,0.8c0,0.3,0.1,0.6,0.3,0.8c0.2,0.2,0.5,0.3,0.8,0.3
+	h10.3c0.3,0,0.6-0.1,0.8-0.3c0.2-0.2,0.3-0.5,0.3-0.8c0-0.3-0.1-0.6-0.3-0.8c-0.2-0.2-0.5-0.3-0.8-0.3L4.6,11.4z"/>
+</symbol><symbol id="icon-program" viewBox="0 0 16.147 20.819">
+  <rect id="Rectangle_3652" data-name="Rectangle 3652" width="16.147" height="20.819" opacity="0"/>
+  <path id="Path_5816" data-name="Path 5816" d="M5.259,5.912h7.766a.509.509,0,0,0,.5-.508.5.5,0,0,0-.5-.5H5.259a.5.5,0,0,0-.5.5A.509.509,0,0,0,5.259,5.912Zm0,2.622h5.669a.51.51,0,0,0,.5-.511.5.5,0,0,0-.5-.5H5.259a.5.5,0,0,0-.5.5A.51.51,0,0,0,5.259,8.534ZM2.792,20.819H15.551a.587.587,0,0,0,.6-.6.621.621,0,0,0-.4-.573c-1.318-.649-1.608-2.28-.364-3.6a2.5,2.5,0,0,0,.769-1.856V2.894A2.547,2.547,0,0,0,13.292.012H2.855A2.544,2.544,0,0,0,0,2.894V18.056A2.484,2.484,0,0,0,2.792,20.819Zm-1.583-5V2.92a1.52,1.52,0,0,1,1.7-1.7H13.233a1.522,1.522,0,0,1,1.706,1.7V14.044a1.119,1.119,0,0,1-1.252,1.242H2.9A2.511,2.511,0,0,0,1.209,15.822Zm1.65,3.788a1.461,1.461,0,0,1-1.65-1.57,1.514,1.514,0,0,1,1.708-1.545h10.24a2.178,2.178,0,0,0,.581-.072,2.8,2.8,0,0,0,.3,3.187Zm-.467-3.684H3.408V.886H2.392Z"/>
+</symbol><symbol id="icon-plus" viewBox="0 0 16 16">
+<g transform="translate(0,-952.36218)">
+	<path d="M6.2,952.4v6.2H0v3.6h6.2v6.2h3.6v-6.2H16v-3.6H9.8v-6.2H6.2L6.2,952.4z"/>
+</g>
+</symbol><symbol id="icon-play" viewBox="0 0 16 16"><path d="M2 0C1.3 0 .7.6.7 1.3v13.3c0 1 1.1 1.7 2 1.2l12-6.7c.9-.5.9-1.8 0-2.3L2.7.1C2.5.1 2.2 0 2 0z"/></symbol><symbol id="icon-play-white" viewBox="0 0 54.381 54.002">
+  <g id="pause-white" transform="translate(2 2)">
+    <g id="Ellipse_83" data-name="Ellipse 83" transform="translate(0 0)" fill="#fff" stroke="rgba(0,0,0,0.75)" stroke-width="2">
+      <ellipse cx="25.19" cy="25.001" rx="25.19" ry="25.001" stroke="none"/>
+      <ellipse cx="25.19" cy="25.001" rx="26.19" ry="26.001" fill="none"/>
+    </g>
+    <path id="Path_5779" data-name="Path 5779" d="M2,18.009a1.184,1.184,0,0,1-1.329.046A1.266,1.266,0,0,1,0,16.88V1.357A1.266,1.266,0,0,1,.671.182,1.184,1.184,0,0,1,2,.228L14.214,8.033a1.275,1.275,0,0,1,0,2.171Z" transform="translate(18.78 15.882)"/>
+  </g>
+</symbol><symbol id="icon-person" viewBox="0 0 16 16"><path d="M11.8 3.8c0 2.1-1.7 3.8-3.8 3.8S4.2 5.9 4.2 3.8C4.2 1.7 5.9 0 8 0s3.8 1.7 3.8 3.8M8 8.4c-1.3 0-2.5.1-3.8.2-.3 0-.6.2-.8.5-1.2 1.9-1.6 3.5-1.6 5.5 0 .6.4 1 1 1.1 1.7.2 3.5.3 5.2.3 1.7 0 3.5-.1 5.2-.3.6-.1 1-.5 1-1.1 0-2-.4-3.5-1.6-5.5-.2-.3-.5-.5-.8-.5-1.3-.2-2.5-.2-3.8-.2z"/></symbol><symbol id="icon-pause" viewBox="0 0 14.313 24.054">
+  <rect id="Rectangle_3851" data-name="Rectangle 3851" width="14.313" height="24.054" transform="translate(0)" opacity="0"/>
+  <path id="Path_5942" data-name="Path 5942" d="M1.708,24.049a1.6,1.6,0,0,0,1.721-1.517v-21A1.606,1.606,0,0,0,1.708.008,1.6,1.6,0,0,0,0,1.536v21A1.593,1.593,0,0,0,1.708,24.049Zm10.884,0a1.6,1.6,0,0,0,1.721-1.517v-21A1.614,1.614,0,0,0,12.592.008a1.6,1.6,0,0,0-1.708,1.528v21A1.591,1.591,0,0,0,12.592,24.049Z" transform="translate(0 0.005)"/>
+</symbol><symbol id="icon-pause-white" viewBox="0 0 54.38 54.001">
+  <g transform="translate(2 2)">
+    <g fill="#fff" stroke="rgba(0,0,0,0.75)" stroke-width="2">
+      <ellipse cx="25.19" cy="25.001" rx="25.19" ry="25.001" stroke="none"/>
+      <ellipse cx="25.19" cy="25.001" rx="26.19" ry="26.001" fill="none"/>
+    </g>
+    <g transform="translate(16.733 15.64)">
+      <g transform="translate(0 0)">
+        <path d="M13.063,18.723a1.83,1.83,0,0,1-1.809-1.809V1.809A1.739,1.739,0,0,1,11.789.536,1.741,1.741,0,0,1,13.063,0H15.1a1.739,1.739,0,0,1,1.274.536,1.739,1.739,0,0,1,.536,1.274v15.1A1.83,1.83,0,0,1,15.1,18.723Zm-11.253,0a1.739,1.739,0,0,1-1.274-.536A1.739,1.739,0,0,1,0,16.913V1.809A1.739,1.739,0,0,1,.536.536,1.739,1.739,0,0,1,1.809,0h2.05a1.744,1.744,0,0,1,1.27.536,1.733,1.733,0,0,1,.539,1.274v15.1a1.733,1.733,0,0,1-.539,1.274,1.744,1.744,0,0,1-1.27.536Z" transform="translate(0 0)"/>
+      </g>
+    </g>
+  </g>
+</symbol><symbol id="icon-parking" viewBox="0 0 16 7.2363"><path d="M1.1405 6.1992H2.436v-.5713H1.1679c-.4064 0-.5962-.2089-.5962-.6584v-.8226c0-.7209.492-1.184 1.3844-1.2937l2.2067-.2729 1.9609-1.222C7.1438.7244 7.7697.5719 9.5202.5719h1.0691c1.2557 0 2.2813.5201 3.1511 1.7231l1.1152.2868c.3585.0568.6084.3864.5662.7469v1.7275c0 .3628-.1829.5702-.5088.5702h-1.0765v.5717h1.1657c.5094.0392.9541-.3419.9933-.8513.0045-.0562.0037-.1127-.0023-.1688V3.3287c.0657-.6252-.3517-1.1989-.9667-1.3288l-.9568-.2736c-.818-1.098-2.1111-1.7394-3.4803-1.7261H9.5202c-1.8676 0-2.5918.1759-3.7005.8698L3.9693 2.0324l-2.0871.256C.6924 2.4329 0 3.1155 0 4.1469v.8841c0 .775.3855 1.1682 1.1405 1.1682zm3.5417 0h6.9306v-.5713h-6.931l.0004.5713zm-1.1423 1.037c.8321.0004 1.5069-.6738 1.5073-1.5059.0004-.832-.6738-1.5069-1.5058-1.5073-.8321-.0004-1.507.6738-1.5074 1.5059v.0015c-.0089.8227.6508 1.4969 1.4735 1.5058.0108.0001.0216.0001.0324 0zm0-.5702c-.5171.0004-.9367-.4185-.9371-.9357-.0004-.5171.4185-.9367.9356-.9371.5171-.0004.9367.4185.9371.9356v.0015c.0067.51-.4013.9289-.9113.9356-.0081.0002-.0162.0002-.0243.0001zm9.2013.5702c.8321-.0004 1.5063-.6753 1.5059-1.5073-.0004-.8321-.6753-1.5063-1.5073-1.5059-.8321.0004-1.5063.6753-1.5059 1.5073-.0085.8231.6518 1.4973 1.475 1.5059.0107.0001.0215.0001.0323 0zm0-.5702c-.5171.0004-.9367-.4185-.9371-.9356-.0004-.5171.4185-.9367.9356-.9371.5171-.0004.9367.4185.9371.9356v.0015c.0067.51-.4013.9289-.9113.9356-.0081.0001-.0162.0001-.0243 0z"/></symbol><symbol id="icon-newspaper" viewBox="0 0 25.817 24.847"><rect id="Rectangle_3823" data-name="Rectangle 3823" width="25.817" height="24.847" opacity="0"/><path id="Path_5874" data-name="Path 5874" d="M0,21.7a2.8,2.8,0,0,0,3.144,3.144H22.381c2.285,0,3.436-1.146,3.436-3.4V3.412c0-2.253-1.151-3.407-3.436-3.407H8.265C5.991.005,4.829,1.16,4.829,3.412V9.4H2.109A1.868,1.868,0,0,0,0,11.362Zm1.443-.011V11.611a.719.719,0,0,1,.8-.77H4.829V21.691A1.636,1.636,0,0,1,3.144,23.4,1.656,1.656,0,0,1,1.443,21.691ZM5.778,23.4a3.093,3.093,0,0,0,.494-1.778V3.492A1.822,1.822,0,0,1,8.3,1.448H22.346a1.823,1.823,0,0,1,2.031,2.044V21.367A1.817,1.817,0,0,1,22.346,23.4Zm3.7-16.736h11.7a.58.58,0,0,0,.585-.586.565.565,0,0,0-.585-.562H9.483a.566.566,0,0,0-.59.562A.58.58,0,0,0,9.483,6.666Zm0,4.175h11.7a.574.574,0,1,0,0-1.148H9.483a.574.574,0,1,0,0,1.148Zm.742,8.418h3.037a1.26,1.26,0,0,0,1.357-1.353V15.233a1.262,1.262,0,0,0-1.357-1.361H10.225A1.264,1.264,0,0,0,8.86,15.233v2.673A1.262,1.262,0,0,0,10.225,19.26Zm6.528-4.239h4.419a.559.559,0,0,0,.582-.562.569.569,0,0,0-.582-.586H16.752a.572.572,0,0,0-.585.586A.562.562,0,0,0,16.752,15.02Zm0,4.239h4.419a.56.56,0,0,0,.582-.566.574.574,0,0,0-.582-.586H16.752a.577.577,0,0,0-.585.586A.563.563,0,0,0,16.752,19.26Z" transform="translate(0 0.001)"/></symbol><symbol id="icon-logo-made" viewBox="0 0 110 32">
+    <g>
+        <path d="M0,8.9L6,8.9L6,11.9L6.1,11.9C7.3,9.8 9.5,8.3 12.6,8.3C15.4,8.3 17.7,9.9 18.8,12.2L18.9,12.2C20.4,9.7 22.8,8.3 25.6,8.3C30.3,8.3 33,11.4 33,16.3L33,31.4L27,31.4L27,17.2C27,14.7 25.7,13.3 23.5,13.3C21,13.3 19.5,15.2 19.5,18.2L19.5,31.3L13.5,31.3L13.5,17.2C13.5,14.7 12.2,13.3 10,13.3C7.6,13.3 6,15.2 6,18.2L6,31.3L0,31.3L0,8.9ZM48.9,28.8C47.7,30.5 46.1,31.8 42.2,31.8C37.6,31.8 34.4,29.4 34.4,24.9C34.4,19.9 38.4,18.4 43.4,17.7C47.1,17.2 48.8,16.9 48.8,15.2C48.8,13.6 47.5,12.5 45,12.5C42.2,12.5 40.8,13.5 40.7,15.7L35.4,15.7C35.6,11.8 38.5,8.3 45.1,8.3C51.8,8.3 54.6,11.3 54.6,16.6L54.6,28C54.6,29.7 54.9,30.7 55.4,31.1L55.4,31.3L49.7,31.3C49.3,30.9 49.1,29.9 48.9,28.8ZM49,23.4L49,20C47.9,20.6 46.3,21 44.8,21.3C41.7,22 40.2,22.7 40.2,24.8C40.2,26.9 41.6,27.6 43.7,27.6C47.1,27.7 49,25.6 49,23.4ZM55.8,20.1C55.8,13.1 59.8,8.2 65.4,8.2C68.6,8.2 70.5,9.6 71.8,11.5L71.9,11.5L71.9,0L77.9,0L77.9,31.3L72.2,31.3L72.2,28.4L72.1,28.4C70.8,30.5 68.6,32 65.4,32C59.7,32 55.8,27.4 55.8,20.1ZM72,20.3C72,16 70.6,13.1 66.8,13.1C63.5,13.1 61.8,16 61.8,20.2C61.8,24.5 63.5,27.1 66.6,27.1C70.2,27 72,24.4 72,20.3ZM79.2,20.1C79.2,13.4 83.7,8.3 90.3,8.3C97.5,8.3 101.4,13.8 101.4,21.8L85.1,21.8C85.5,25.3 87.5,27.4 90.8,27.4C93.1,27.4 94.5,26.3 95.1,24.6L101,24.6C100.2,28.6 96.6,32 90.8,32C83.5,32 79.2,26.8 79.2,20.1ZM85.2,17.7L95.2,17.7C95,14.9 93.1,12.9 90.4,12.9C87.3,12.9 85.7,14.7 85.2,17.7Z" style="fill-rule:nonzero;"/>
+    </g>
+    <g>
+        <circle cx="105.9" cy="28.4" r="3.6"/>
+    </g>
+</symbol><symbol id="icon-location" viewBox="0 0 16 16"><path d="M7.9987 15.996c4.407-.0243 7.9743-3.5893 8.0013-7.9963C15.9721 3.5911 12.4019.0257 7.9932.004 3.5885.03.0245 3.595 0 7.9997c.0286 4.4053 3.5935 7.969 7.9987 7.9963zm0-1.0341c-3.8462-.0014-6.9631-3.1205-6.9617-6.9667.0015-3.8462 3.1206-6.9631 6.9668-6.9617 3.8452.0014 6.9617 3.119 6.9617 6.9642.0114 3.8348-3.088 6.9528-6.9228 6.9642-.0146.0001-.0293.0001-.044 0z"/><path d="M3.2126 7.5607c-.3692.1261-.5663.5277-.4402.897.102.2985.3896.4933.7047.4772l3.4367.0116c.0505 0 .0585.004.0585.0595l.0096 3.4109c.004.8428 1.0416.9992 1.3994.2195L11.88 5.0763c.3724-.8155-.2554-1.3999-1.0678-1.0229L3.2126 7.5607zm1.1743.4764c-.0217 0-.0273-.0192 0-.0303l6.4202-2.9335c.0343-.0141.0505-.0056.0348.0358l-2.9517 6.4156c-.0066.0207-.0252.0151-.0252-.0056l.0252-3.0496c.0276-.2213-.1294-.423-.3506-.4506-.0344-.0042-.0692-.0041-.1035.0005l-3.0492.0177z"/></symbol><symbol id="icon-link" viewBox="0 0 17.1 16"><path d="M10.5 6.5v.3c0 .2-.1.4-.3.5-.4.4-1.1.4-1.5 0-.4-.4-1-.6-1.6-.5-.1.1-.2.1-.3.2-.2 0-.4.2-.6.3L4.6 9l-2 2c-.7.7-.7 1.8 0 2.5s1.8.7 2.5 0L6.6 12c.6.4 1.3.7 2.1.9L6.6 15c-.8.6-1.8 1-2.8 1s-2-.4-2.7-1.1c-1.5-1.5-1.5-3.9 0-5.4l3.6-3.6c.7-.7 1.7-1.1 2.7-1.1s2 .4 2.7 1.1c.1.1.1.2.2.3.1.1.1.2.2.3zm5.4-5.4C15.2.4 14.2 0 13.2 0s-2 .4-2.7 1.1L8.4 3.3c.7.1 1.5.4 2.1.9L12 2.6c.7-.7 1.8-.7 2.5 0 .3.3.5.8.5 1.2s-.2.9-.5 1.2l-.7.7-2.9 2.9c-.7.7-1.8.7-2.5 0-.4-.3-1.1-.3-1.5.1-.4.4-.4 1.1 0 1.5.7.7 1.7 1.1 2.7 1.1s2-.4 2.7-1.1l2.9-2.9.7-.7c.7-.7 1.1-1.7 1.1-2.7s-.3-2.1-1.1-2.8z"/></symbol><symbol id="icon-instagram" viewBox="0 0 16 16"><path d="M8 1.4h3.2c.8 0 1.2.2 1.5.3.4.1.6.3.9.6.3.3.5.5.6.9.1.3.2.7.3 1.5v6.4c0 .8-.2 1.2-.3 1.5-.1.4-.3.6-.6.9-.3.3-.5.5-.9.6-.3.1-.7.2-1.5.3H4.8c-.8 0-1.2-.2-1.5-.3-.4-.1-.6-.3-.9-.6-.3-.3-.5-.5-.6-.9-.1-.3-.2-.7-.3-1.5V4.7c0-.8.2-1.2.3-1.5.1-.4.3-.6.6-.9.3-.3.5-.5.9-.6.3 0 .7-.2 1.5-.2s1.1-.1 3.2-.1zM8 0H4.7c-.9 0-1.4.2-1.9.4s-1 .5-1.4.9c-.5.5-.8.9-1 1.5-.2.5-.3 1.1-.3 1.9C0 5.6 0 5.8 0 8v3.3c0 .9.2 1.4.4 1.9s.5 1 .9 1.4c.4.4.9.7 1.4.9.5.2 1.1.3 1.9.4h6.6c.9 0 1.4-.2 1.9-.4s1-.5 1.4-.9.7-.9.9-1.4c.2-.5.3-1.1.4-1.9V4.7c0-.9-.2-1.4-.4-1.9s-.5-1-.9-1.4c-.4-.4-.9-.7-1.4-.9-.5-.2-1.1-.3-1.9-.4-.8-.1-1-.1-3.2-.1z"/><path d="M8 3.9C5.7 3.9 3.9 5.7 3.9 8s1.8 4.1 4.1 4.1 4.1-1.8 4.1-4.1S10.3 3.9 8 3.9zm0 6.8c-1.5 0-2.7-1.2-2.7-2.7S6.5 5.3 8 5.3s2.7 1.2 2.7 2.7-1.2 2.7-2.7 2.7zM13.2 3.7c0 .5-.4 1-1 1-.5 0-1-.4-1-1s.4-1 1-1c.6.1 1 .5 1 1z"/></symbol><symbol id="icon-info" viewBox="0 0 16 16"><path fill="none" d="M0 0h16v16H0z"/><path d="M8 15.9945c4.4056-.0253 7.9717-3.5889 8-7.9945-.0259-4.4101-3.5965-7.9777-8.0066-8C3.587.0259.0223 3.5936 0 8c.0301 4.4048 3.5951 7.9674 8 7.9945zm0-1.0339c-3.8463-.0006-6.9639-3.1192-6.9633-6.9655s3.1192-6.9639 6.9655-6.9633c3.8463.0006 6.9639 3.1192 6.9633 6.9655v.0028c.0092 3.8351-3.0923 6.9514-6.9274 6.9606-.0127-.0001-.0254-.0001-.0381-.0001zm-1.4251-2.5623h3.2634c.2456.0002.4448-.1988.445-.4444.0002-.2456-.1988-.4448-.4444-.445h-1.147V7.04c0-.3244-.1683-.5473-.4839-.5473H6.6759c-.245 0-.4436.1986-.4436.4436s.1986.4436.4436.4436H7.717v4.1291H6.5732c-.2456-.0002-.4448.1988-.445.4444-.0002.2456.1988.4448.4444.445h.0023zm1.3793-7.36c.4842.0018.8782-.3892.88-.8734.0018-.4841-.3892-.8781-.8734-.8799s-.8782.3892-.88.8734v.0061c-.0027.4799.3841.8712.864.8739h.0094z"/></symbol><symbol id="icon-frost" viewBox="0 0 97.998 35"><path d="M69.664 23.526c-3.7284-.0039-6.7497-3.0256-6.753-6.754h3.545c.0022 1.7708 1.4372 3.2058 3.208 3.208h.718c1.7717 0 3.208-1.4363 3.208-3.208s-1.4363-3.208-3.208-3.208h-.718c-3.7296 0-6.753-3.0234-6.753-6.753S65.9344.058 69.664.058h.718c3.7186.017 6.7252 3.0344 6.729 6.753h-3.545c-.0016-1.7617-1.4223-3.1932-3.184-3.208h-.718c-1.7717.0005-3.2076 1.4371-3.2072 3.2088.0005 1.7711 1.4361 3.2067 3.2072 3.2072h.718c3.7296.0012 6.752 3.0256 6.7508 6.7552-.0012 3.7279-3.0229 6.7496-6.7508 6.7508l-.718.001zM14.847 13.587l-.012-3.545-11.29.036V3.803h11.3V.258H0V23.34h3.545v-9.717l11.302-.036zM21.934 3.788h6.4c1.7273-.0028 3.1297 1.3952 3.1325 3.1225s-1.3952 3.1297-3.1225 3.1325l-6.407.021-.003-6.276zm8.022 9.6c3.5777-.882 5.7631-4.4973 4.8811-8.075C34.0998 2.3224 31.4112.2251 28.331.238h-9.942V23.32h3.545v-9.717l4.487-.014c.37 4.746 2.44 7.463 7.37 9.966l1.6-3.161c-3.8-1.93-5.169-3.579-5.439-7.013M48.928 0c-6.4822-.0011-11.7379 5.2528-11.739 11.735-.0011 6.4822 5.2528 11.7379 11.735 11.739 6.4822.0011 11.7379-5.2528 11.739-11.735v-.002C60.6636 5.2554 55.4096.0006 48.928 0m0 3.545c4.5243 0 8.192 3.6677 8.192 8.192s-3.6677 8.192-8.192 8.192-8.192-3.6677-8.192-8.192c.0044-4.5225 3.6695-8.1876 8.192-8.192M90.434 4.993c2.2857 1.3449 4.9139 1.9944 7.563 1.869v-3.32c-4.8 0-6.959-1.588-7.449-3.314h-3.55c-.49 1.726-2.655 3.314-7.451 3.314v3.323c2.6511.1255 5.2812-.5251 7.568-1.872v.038c0 .894.31 5.237-7.563 5.237v3.325c2.936.113 6.877-1.153 7.451-2.292V23.32h3.547V11.306c.573 1.138 4.519 2.4 7.455 2.289v-3.323c-7.874 0-7.563-4.343-7.563-5.237l-.008-.042zM20.762 33.453l-.441-1.358h-.135l-.441 1.358h1.017zm1.3 1.547h-.8l-.274-.854h-1.466l-.274.854h-.8l1.318-3.91h.983L22.062 35zM28.073 35h-.732v-2.389h-.044l-.732 2.106h-.9l-.725-2.106h-.045v2.385h-.732v-3.91h.956l.955 2.771h.09l.956-2.771h.955L28.073 35zM32.551 32.291c.0172-.2673-.1855-.498-.4528-.5152-.0257-.0017-.0515-.0013-.0772.0012h-.726v1.084h.726c.2927.0008.5307-.2358.5315-.5285 0-.0138-.0005-.0277-.0015-.0415m.738 0c.0315.662-.4796 1.2242-1.1416 1.2557-.0235.0011-.0469.0015-.0704.0013h-.782V35h-.71v-3.91h1.491c.6365-.0326 1.1789.457 1.2115 1.0935.0018.0355.002.071.0005.1065M38.497 31.09V35h-.754v-1.626h-1.541V35h-.75v-3.91h.755v1.576h1.542V31.09h.748zM41.005 31.09h.776V35h-.776zM46.809 31.783h-1.056v3.218h-.748v-3.218h-1.056v-.693h2.86v.693zM52.02 31.09V35h-.758v-1.626h-1.537V35h-.755v-3.91h.755v1.576h1.537V31.09h.758zM57.159 34.301v.7h-2.631v-3.91h2.575v.7H55.26v.882h1.676v.7H55.26v.933l1.899-.005zM61.449 33.453l-.441-1.358h-.134l-.441 1.358h1.016zm1.3 1.547h-.8l-.274-.854h-1.466l-.274.854h-.8l1.318-3.91h.983L62.749 35zM67.036 31.783h-1.058v3.218h-.748v-3.218h-1.052v-.693h2.86l-.002.693zM71.828 34.301v.7h-2.631v-3.91h2.575v.7h-1.844v.882h1.677v.7h-1.676v.933l1.899-.005zM74.901 32.872h.614c.2933.0008.5316-.2363.5324-.5296 0-.0135-.0004-.027-.0014-.0404.0149-.2691-.1912-.4993-.4603-.5142-.0236-.0013-.0472-.0009-.0707.0012h-.614v1.083zm1.3 2.128-.833-1.436h-.463V35h-.71v-3.91h1.38c.6388-.0303 1.1812.4631 1.2115 1.1019.0015.0327.0017.0654.0005.0981.0082.4838-.2648.9285-.7 1.14l.944 1.569-.83.001z"/></symbol><symbol id="icon-frost-venue" viewBox="0 0 50 12.0188"><path d="M35.5413 12.0028c-1.9021-.0017-3.4437-1.5434-3.4451-3.4455h1.8102c0 .9046.7333 1.6378 1.6378 1.6378h.3664c.9038-.0359 1.6074-.7978 1.5715-1.7016-.0339-.8535-.718-1.5376-1.5715-1.5715h-.3664c-1.9028 0-3.4453-1.5425-3.4453-3.4453S33.6414.0314 35.5442.0314h.3664c1.8974.0083 3.4316 1.5481 3.433 3.4455h-1.8102c0-.8994-.7252-1.6305-1.6245-1.6378h-.3664c-.9038.0359-1.6074.7978-1.5715 1.7016.0339.8535.718 1.5376 1.5715 1.5715h.3664c1.9028 0 3.4453 1.5425 3.4453 3.4453s-1.5425 3.4453-3.4453 3.4453h-.3676zM7.5746 6.932l-.006-1.8103-5.7583.0186V1.9408h5.7613V.1318H0v11.7753h1.8103V6.9505l5.7643-.0185zM11.1904 1.9301h3.2636c.8808-.0014 1.5959.7114 1.5973 1.5922s-.7114 1.5959-1.5922 1.5973l-3.2688.0108.0001-3.2003zm4.0946 4.8963c1.8225-.4637 2.9239-2.3171 2.4602-4.1395C17.362 1.181 16.0079.1255 14.454.1215H9.3818v11.7761h1.8103V6.9402l2.2891-.0073c.1888 2.4214 1.2448 3.8076 3.7601 5.0859l.8189-1.6128c-1.9396-.9849-2.6369-1.8258-2.7749-3.5774M24.9621 0c-3.3071-.0002-5.9882 2.6805-5.9885 5.9876s2.6805 5.9882 5.9876 5.9885c3.3071.0002 5.9882-2.6805 5.9885-5.9876v-.0004C30.9499 2.6812 28.2694.0002 24.9625 0h-.0004m0 1.8103c2.309 0 4.1808 1.8718 4.1808 4.1808s-1.8718 4.1808-4.1808 4.1808-4.1808-1.8718-4.1808-4.1808c.0016-2.3083 1.8725-4.1792 4.1808-4.1808M46.1386 2.549c1.1662.6862 2.5072 1.0175 3.8589.9534V1.8072c-2.4464 0-3.5502-.8099-3.8007-1.6909h-1.8102c-.25.8806-1.3547 1.6909-3.8011 1.6909v1.6952c1.3516.0641 2.6926-.2672 3.8589-.9534v.0194c0 .4564.1582 2.6723-3.8589 2.6723v1.6956c1.4978.0573 3.5089-.5883 3.8011-1.1693v6.1307h1.8102V5.7682c.2922.5806 2.3054 1.2254 3.8032 1.1681V5.2407c-4.017 0-3.8589-2.2158-3.8589-2.6723l-.0025-.0194z"/></symbol><symbol id="icon-food" viewBox="0 0 16 16"><path d="M4.2644 4.4881V.6805c0-.1945.1576-.3523.3522-.3524.1946-.0001.3524.1576.3525.3521V4.488c0 .1946-.1577.3523-.3523.3523-.1946.0001-.3524-.1576-.3524-.3522m1.8798.3523c.1925-.0048.3475-.1598.3523-.3523V.6805c0-.1946-.1577-.3523-.3523-.3523s-.3524.1578-.3524.3523V4.488c.0049.1926.1598.3476.3524.3524M7.6947.3295c-.1925.0049-.3474.1598-.3523.3524v3.8075c-.0006.8353-.528 1.5794-1.316 1.8565-.0236 0-.0236.0236-.0468.0236H5.956c-.0236 0-.0236.0236-.0468.0236h-.0237c-.0236 0-.0236.0236-.0236.0468l-.0237.0237c0 .0236-.0236.0236-.0236.0468v.0236c0 .0236 0 .0236-.0236.0468v8.6672c-.0017.0251-.0217.0451-.0468.0468h-.7515c-.0251-.0017-.0451-.0217-.0468-.0468V6.5792c-.0009-.0435-.0176-.0852-.0469-.1173l-.0468-.0468-.0468-.0469c-.0236 0-.0236-.0236-.0468-.0236-.7863-.2795-1.3129-1.0221-1.3165-1.8565V.6805c-.0055-.192-.1603-.3462-.3523-.351-.1927.0048-.3477.16-.3523.3527v3.8075c.0072 1.0382.6105 1.9797 1.5506 2.4199v8.3385c-.0044.4109.3251.7475.736.7519.0053.0001.0106.0001.0158 0h.7519c.4109.0051.7481-.3238.7532-.7347.0001-.0057.0001-.0114 0-.0172V6.9078c.9488-.4303 1.5561-1.378 1.5506-2.4198V.6805C8.0545.4879 7.8923.3449 7.6961.3282m5.5664 2.7266v4.1577c.0049.4109-.3243.7479-.7352.7527-.0056.0001-.0112.0001-.0167 0h-.5637v7.2829c.0044.4109-.3252.7475-.736.7519-.0053.0001-.0106.0001-.0158 0h-.7514c-.4109.0044-.7475-.3252-.7519-.736-.0001-.0053-.0001-.0106 0-.0158V0h.3523c1.1278-.0236 3.2185.6342 3.2185 3.0544m-.7047 0c0-1.8088-1.4565-2.232-2.1379-2.3257v14.5194c.0017.0251.0217.0451.0468.0468h.7519c.0251-.0017.0451-.0217.0468-.0468v-7.988h1.2692c.0251-.0017.0451-.0217.0468-.0468V3.0548l-.0236-.0004z"/></symbol><symbol id="icon-filter" viewBox="0 0 21.9 21.908"><rect id="Rectangle_3634" data-name="Rectangle 3634" width="21.9" height="21.908" opacity="0"/><path id="Path_5790" data-name="Path 5790" d="M10.948,21.9A11.014,11.014,0,0,0,21.9,10.948,11.016,11.016,0,0,0,10.941,0,11.007,11.007,0,0,0,0,10.948,11.019,11.019,0,0,0,10.948,21.9Zm0-1.416a9.534,9.534,0,1,1,9.536-9.533A9.505,9.505,0,0,1,10.948,20.481ZM4.912,8.568h12.1a.605.605,0,1,0,0-1.208H4.912a.605.605,0,1,0,0,1.208Zm1.6,3.6h8.894a.6.6,0,1,0,0-1.208H6.514a.605.605,0,1,0,0,1.208Zm1.668,3.621h5.551a.6.6,0,1,0,0-1.2H8.181a.6.6,0,1,0,0,1.2Z"/></symbol><symbol id="icon-facebook" viewBox="0 0 11 20"><path d="M10.125.14v3.094H8.284c-1.44 0-1.71.692-1.71 1.688v2.214h3.434l-.458 3.469H6.574V19.5H2.989v-8.895H0V7.136h2.989V4.582C2.989 1.616 4.804 0 7.452 0c1.265 0 2.355.094 2.672.14h.001z" fill-rule="nonzero"/></symbol><symbol id="icon-expand" viewBox="0 0 20.357 20.375"><rect id="Rectangle_3811" data-name="Rectangle 3811" width="20.357" height="20.375" transform="translate(0)" opacity="0"/><path id="Path_5862" data-name="Path 5862" d="M.748,8.506a.732.732,0,0,0,.747-.765V5.947L1.323,2.3,4.578,5.658l3.5,3.518a.687.687,0,0,0,.512.213.745.745,0,0,0,.8-.758.776.776,0,0,0-.218-.557L5.648,4.558,2.3,1.319,5.954,1.5H7.741A.739.739,0,0,0,8.513.751.733.733,0,0,0,7.741,0H1.318A1.207,1.207,0,0,0,0,1.318V7.741A.739.739,0,0,0,.748,8.506ZM12.608,20.368h6.42a1.216,1.216,0,0,0,1.329-1.318V12.627a.751.751,0,1,0-1.5,0v1.794l.176,3.645-3.26-3.356-3.489-3.518a.7.7,0,0,0-.523-.213.751.751,0,0,0-.8.758.766.766,0,0,0,.228.557L14.7,15.81l3.357,3.239L14.4,18.87H12.608a.749.749,0,1,0,0,1.5Z" transform="translate(0)"/></symbol><symbol id="icon-email" viewBox="0 0 16 16">
+  <path d="m7.93 10.299-1.9-1.7-5.6 4.7c.2.2.5.3.8.3l13.4.1c.3 0 .6-.1.8-.3l-5.5-4.8-2 1.7z"/>
+  <path d="M15.53 2.699c-.2-.2-.5-.3-.8-.3l-13.4-.1c-.3 0-.6.1-.8.3l7.4 6.5 7.6-6.4zM.13 3.299l-.1 9.3 5.4-4.5-5.3-4.8zM10.53 8.099l5.4 4.6.1-9.3-5.5 4.7z"/>
+</symbol><symbol id="icon-download" viewBox="0 0 17.334 21.572"><rect id="Rectangle_3644" data-name="Rectangle 3644" width="17.334" height="21.572" opacity="0"/><path id="Path_5797" data-name="Path 5797" d="M3.066,21.084h11.2c2.041,0,3.066-1.016,3.066-3.027V8.311c0-2.012-1.025-3.027-3.066-3.027H11.543V6.855h2.7A1.381,1.381,0,0,1,15.762,8.4v9.57a1.381,1.381,0,0,1-1.523,1.543H3.086a1.37,1.37,0,0,1-1.514-1.543V8.4A1.37,1.37,0,0,1,3.086,6.855H5.791V5.283H3.066C1.025,5.283,0,6.3,0,8.311v9.746C0,20.068,1.025,21.084,3.066,21.084Zm5.6-6.426a.734.734,0,0,0,.566-.254l3.3-3.193a.691.691,0,0,0,.234-.508.681.681,0,0,0-.713-.684.7.7,0,0,0-.527.234l-1.484,1.572-.654.693.059-1.465V.762A.786.786,0,0,0,8.662,0a.778.778,0,0,0-.771.762V11.055l.059,1.465-.664-.693L5.811,10.254a.734.734,0,0,0-.537-.234.667.667,0,0,0-.7.684.681.681,0,0,0,.225.508L8.1,14.4A.762.762,0,0,0,8.662,14.658Z"/></symbol><symbol id="icon-door" viewBox="0 0 15 21">
+    <path d="M0 19.7386C0 20.0744 0.266798 20.3412 0.599611 20.3412C0.945217 20.3412 1.21201 20.0744 1.21201 19.7386V1.72354C1.21201 1.41104 1.41407 1.20899 1.70703 1.20899H12.4159C12.7059 1.20899 12.9079 1.41104 12.9079 1.72354V19.7386C12.9079 20.0744 13.1747 20.3412 13.5203 20.3412C13.8562 20.3412 14.1199 20.0744 14.1199 19.7386V1.62891C14.1199 0.65547 13.4547 0 12.4422 0H1.67774C0.671974 0 0 0.65547 0 1.62891V19.7386Z"/>
+    <path d="M2.22141 19.8419C2.22141 20.0002 2.35343 20.0827 2.50871 20.0137L5.7719 18.52C5.98577 18.4247 6.05919 18.3466 6.05919 18.1411V4.08698C6.05919 3.88825 5.99484 3.80641 5.79376 3.72087L2.50871 2.21442C2.35343 2.14538 2.22141 2.2279 2.22141 2.39294V19.8419Z"/>
+</symbol><symbol id="icon-donate" viewBox="0 0 16 16"><path d="m11.0345 8.5927-.2401-.1973c-1.0756-.8848-2.0932-1.8578-3.0245-2.8919-.8532-.9691-1.2845-1.8853-1.2845-2.7265-.0096-.6299.2455-1.2496.7002-1.6942C7.6255.6276 8.2581.372 8.8936.3826c.4566.0121.901.1452 1.2863.3858.3189.1958.6047.4333.8537.7083.2465-.2736.53-.5108.8459-.7083.3887-.2431.8365-.3764 1.2951-.3858.6397-.0089 1.268.245 1.7153.7078.4473.437.7027 1.0567.6928 1.6925 0 .8355-.431 1.7517-1.2818 2.7174-.9344 1.038-1.952 2.0111-3.0262 2.8951l-.2402.1973zM8.8458 1.1379c-.4207 0-.8296.1732-1.1244.4778-.3144.3078-.4868.7263-.4802 1.1556 0 .6576.3678 1.4058 1.0934 2.2295.8336.9261 1.7419 1.8042 2.7 2.6111.9571-.8062 1.8649-1.6846 2.7019-2.6143.7228-.8205 1.0904-1.5687 1.0904-2.2207.0069-.435-.1658-.8535-.4729-1.1539-.309-.3196-.7278-.494-1.1647-.4847-.3218.0064-.6362.1001-.9093.2709-.371.2318-.6859.5312-.9359.8897l-.31.4438-.31-.4436c-.251-.3595-.5678-.6584-.9418-.8884-.2736-.1703-.586-.2642-.9059-.2726-.0104.0001-.0207-.0002-.0306-.0002zM15.9526 10.6319c-.0965-.3769-.3473-.6957-.6908-.8783-.3416-.1834-.7431-.2198-1.1121-.1008l-3.5543 1.1287c-.1106-.114-.2422-.2055-.3875-.2696l-2.678-1.0762c-.7434-.3009-1.564-.3541-2.34-.1517l-1.8532.4888v-.2867c.0016-.2402-.1917-.4362-.4318-.4379H.4379C.1977 9.0465.0017 9.2399 0 9.48v5.4636c-.0017.2402.1916.4362.4318.4379h2.4655c.2401.002.4364-.1911.4384-.4313v-.3593l5.66.977c.172.0334.3468.0503.522.0504.656-.0013 1.2962-.2014 1.8361-.5739l4.0597-2.8973c.4763-.345.6906-.9479.5391-1.5162M2.4594 14.5228H.8591V9.9073h1.6003v4.6155zm12.4487-3.0656-4.0597 2.8817c-.4982.3531-1.1167.4925-1.7182.3875l-5.7946-.9952v-3.0661l2.072-.5391c.5978-.1555 1.2299-.1142 1.8024.1179l2.6786 1.0783c.0705.0315.1294.0844.1683.1512.0334.0692.0334.15 0 .2192-.0527.1254-.1869.196-.32.1682l-3.1503-.5038c-.2323-.0379-.4514.1198-.4892.3522s.1198.4514.3522.4893l3.1502.5039c.0608.0139.1231.0195.1854.0166.4635-.0001.8817-.2781 1.0612-.7054.0601-.1434.0888-.298.0841-.4535l3.4868-1.0949c.146-.0513.3074-.0327.4379.0504.1332.0695.231.1919.2696.3371.0502.227-.0352.4626-.2192.6046"/></symbol><symbol id="icon-close" viewBox="0 0 16 16">
+  <path d="M.3 15.7c.4.4 1 .4 1.4 0L8 9.4l6.3 6.3c.4.4 1 .5 1.4.1.4-.3.5-1 .1-1.4l-.1-.1L9.4 8l6.3-6.3c.4-.4.4-1 .1-1.4-.4-.4-1-.4-1.4-.1l-.1.1L8 6.6 1.7.3C1.3-.1.7 0 .3.4c-.3.3-.3 1 0 1.3L6.6 8 .3 14.3c-.4.3-.4 1 0 1.4z"/>
+</symbol><symbol id="icon-clock" viewBox="0 0 16 16"><path d="M3.6659 8.7822h4.329c.2381.006.436-.1822.442-.4203.0001-.0063.0002-.0127 0-.019V2.7508c.0001-.2382-.1929-.4314-.4311-.4314-.0036 0-.0073 0-.0109.0001-.2337-.0045-.4268.1813-.4313.4149-.0001.0054-.0001.0109 0 .0163v5.1614H3.6659c-.2398-.0084-.4411.1791-.4496.419-.0084.2398.1792.4411.419.4495a.3903.3903 0 0 0 .0306 0v.0016zm4.3344 7.2165C12.4072 15.9728 15.9735 12.4069 16 8 15.9729 3.5906 12.4027.024 7.9933.0013 3.5876.0279.0235 3.5944 0 8c.0279 4.4059 3.5927 7.9707 7.9987 7.9987h.0016zm0-1.0346c-3.8471.0003-6.966-3.1181-6.9663-6.9652s3.1181-6.966 6.9652-6.9663 6.966 3.1181 6.9663 6.9652V8c.011 3.8354-3.0893 6.9536-6.9247 6.9647h-.0421l.0016-.0006z"/></symbol><symbol id="icon-chevron-up" viewBox="0 0 16 16"><path d="M15.9989 11.6557c0 .1754-.067.3509-.2009.4848-.2678.2678-.7018.2678-.9696 0L7.9991 5.3117l-6.8297 6.8288c-.2678.2678-.7018.2678-.9696 0-.2678-.2678-.2678-.7018 0-.9696l7.3145-7.3136c.2678-.2678.7018-.2678.9696 0l7.3141 7.3136c.1339.1339.2009.3094.2009.4848z"/></symbol><symbol id="icon-chevron-right" viewBox="0 0 16 16"><path d="M4.3432 16c-.1754 0-.3509-.067-.4848-.2009-.2678-.2678-.2678-.7018 0-.9696l6.8288-6.8293-6.8288-6.8297c-.2678-.2678-.2678-.7018 0-.9696s.7018-.2678.9696 0l7.3136 7.3145c.2678.2678.2678.7018 0 .9696L4.828 15.7991c-.1339.1339-.3094.2009-.4848.2009z"/></symbol><symbol id="icon-chevron-left" viewBox="0 0 16 16"><path d="M11.6568 0c.1754 0 .3509.067.4848.2009.2678.2678.2678.7018 0 .9696L5.3128 7.9998l6.8288 6.8297c.2678.2678.2678.7018 0 .9696-.2678.2679-.7018.2679-.9696 0L3.8584 8.4846c-.2678-.2678-.2678-.7018 0-.9696L11.172.2009C11.3059.067 11.4814 0 11.6568 0z"/></symbol><symbol id="icon-chevron-down" viewBox="0 0 16 16"><path d="M-.0011 4.3421c0-.1754.067-.3509.2009-.4848.2678-.2678.7018-.2678.9696 0l6.8293 6.8288 6.8297-6.8288c.2678-.2678.7018-.2678.9696 0s.2678.7018 0 .9696l-7.3145 7.3136c-.2678.2678-.7018.2678-.9696 0L.1998 4.8269c-.134-.1339-.2009-.3094-.2009-.4848z"/></symbol><symbol id="icon-checkmark" viewBox="0 0 16.24 16.381">
+  <rect id="Rectangle_3726" data-name="Rectangle 3726" width="16.24" height="16.381" opacity="0"/>
+  <path id="Path_5839" data-name="Path 5839" d="M6.215,16.409a1.264,1.264,0,0,0,1.117-.6L15.969,2.345a1.465,1.465,0,0,0,.271-.806A1.028,1.028,0,0,0,15.155.47a1.04,1.04,0,0,0-.992.584L6.178,13.741,2.063,8.449a1.092,1.092,0,0,0-.946-.5A1.064,1.064,0,0,0,0,9.04a1.287,1.287,0,0,0,.331.826l4.761,5.957A1.353,1.353,0,0,0,6.215,16.409Z" transform="translate(0 -0.028)" fill="rgba(0,0,0,0.85)"/>
+</symbol><symbol id="icon-cart" viewBox="0 0 16 16"><path d="M5.5829 11.5113h8.3145c.2288 0 .4143-.1855.4143-.4143s-.1855-.4143-.4143-.4143H5.6978c-.4419 0-.7098-.2878-.7838-.7706L3.7092 1.7058c-.0552-.4215-.2104-.6408-.7733-.6408H.3789c-.2288.0205-.3977.2226-.3772.4514.0179.2004.1768.3593.3772.3772h2.5145l1.1749 8.1488c.1298.906.6004 1.4689 1.5146 1.4689zM4.3378 8.9857h9.5077c.9518 0 1.4053-.5701 1.5439-1.5075l.584-3.8882c.0135-.0834.0223-.1675.0265-.2519.0063-.2745-.2111-.5021-.4856-.5084-.0223-.0005-.0446.0005-.0667.003H3.6347l.0199.8286H15.089l-.5524 3.7214c-.069.4894-.3077.7733-.7507.7733H4.3108l.027.8297zM6.3331 13.2778c-.3051 0-.5524.2473-.5524.5524 0 .3051.2473.5524.5524.5524s.5524-.2473.5524-.5524c0-.3051-.2474-.5524-.5524-.5524m0-.5524c.6102 0 1.1048.4946 1.1048 1.1048 0 .6102-.4946 1.1048-1.1048 1.1048s-1.1048-.4946-1.1048-1.1048c0-.6102.4946-1.1048 1.1048-1.1048zM12.7684 13.2778c-.3051 0-.5524.2473-.5524.5524 0 .3051.2473.5524.5524.5524s.5524-.2473.5524-.5524c0-.3051-.2473-.5524-.5524-.5524m0-.5524c.6102 0 1.1048.4946 1.1048 1.1048 0 .6102-.4946 1.1048-1.1048 1.1048s-1.1048-.4946-1.1048-1.1048c0-.6102.4946-1.1048 1.1048-1.1048z"/></symbol><symbol id="icon-calendar" viewBox="0 0 16 16"><path fill="none" d="M0 .6758h15.9978v14.6484H0z"/><path d="M2.3817 15.3242h11.24c1.5781 0 2.3783-.8081 2.3783-2.3626V3.053c0-1.5546-.8002-2.3626-2.3783-2.3626h-11.24C.8058.6903 0 1.485 0 3.053v9.9086c0 1.568.8058 2.3626 2.3817 2.3626zm-.0711-1.0004c-.6435.0809-1.2307-.3753-1.3116-1.0188-.0127-.1007-.0122-.2026.0014-.3032V5.608c-.0865-.6428.3644-1.234 1.0071-1.3206.1004-.0135.2021-.014.3026-.0014h11.372c.6509-.0761 1.2403.3898 1.3165 1.0407.0109.0934.0107.1878-.0007.2812v7.3938c.0809.6488-.3794 1.2403-1.0282 1.3213-.0955.0119-.1921.0121-.2876.0007H2.3106zM6.399 7.1553h.4792c.2528 0 .3187-.061.3187-.3109v-.4742c0-.2505-.0665-.3165-.3187-.3165h-.4764c-.2528 0-.3243.0665-.3243.3165v.4742c-.0034.25.0688.3104.3215.3104v.0005zm2.7373 0h.4764c.2528 0 .3243-.061.3243-.3109v-.4742c0-.2505-.0721-.3165-.3243-.3165h-.4764c-.2528 0-.3243.0665-.3243.3165v.4742c-.0006.25.0716.3104.3238.3104l.0005.0005zm2.7373 0h.4764c.2528 0 .3243-.061.3243-.3109v-.4742c0-.2505-.0721-.3165-.3243-.3165h-.4764c-.2528 0-.3165.0665-.3165.3165v.4742c-.0006.25.0632.3104.316.3104l.0005.0005zM3.6617 9.8529h.4709c.2584 0 .3243-.061.3243-.3109v-.4742c0-.2505-.0665-.3109-.3243-.3109h-.4709c-.2584 0-.3243.061-.3243.3109v.4742c-.0001.2489.0659.3109.3243.3109zm2.7373 0h.4792c.2528 0 .3187-.061.3187-.3109v-.4742c0-.2505-.0665-.3109-.3187-.3109h-.4764c-.2528 0-.3243.061-.3243.3109v.4742c-.0034.2489.0687.3109.3215.3109zm2.7373 0h.4764c.2528 0 .3243-.061.3243-.3109v-.4742c0-.2505-.0721-.3109-.3243-.3109h-.4764c-.2528 0-.3243.061-.3243.3109v.4742c-.0006.2489.0715.3109.3237.3109h.0006zm2.7373 0h.4764c.2528 0 .3243-.061.3243-.3109v-.4742c0-.2505-.0721-.3109-.3243-.3109h-.4764c-.2528 0-.3165.061-.3165.3109v.4742c-.0006.2488.0632.3109.316.3109h.0005zm-8.2119 2.7038h.4709c.2584 0 .3243-.0665.3243-.3143v-.477c0-.2505-.0665-.3109-.3243-.3109h-.4709c-.2584 0-.3243.061-.3243.3109v.477c-.0001.2477.0659.3143.3243.3143zm2.7373 0h.4792c.2528 0 .3187-.0665.3187-.3143v-.477c0-.2505-.0665-.3109-.3187-.3109h-.4764c-.2528 0-.3243.061-.3243.3109v.477c-.0034.2477.0687.3143.3215.3143zm2.7373 0h.4764c.2528 0 .3243-.0665.3243-.3143v-.477c0-.2505-.0721-.3109-.3243-.3109h-.4764c-.2528 0-.3243.061-.3243.3109v.477c-.0006.2477.0716.3143.3238.3143h.0005z"/></symbol><symbol id="icon-account" viewBox="0 0 16 16"><path d="M8 15.9943c4.4059-.0259 7.9713-3.5912 7.9971-7.9971C15.9706 3.5888 12.4015.0228 7.9931 0 3.5887.0269.0259 3.5927.0029 7.9971.0306 12.4023 3.5948 15.9665 8 15.9943m0-1.0339c-3.8463.0006-6.9649-3.1169-6.9655-6.9632s3.1169-6.9649 6.9632-6.9655c3.8463-.0006 6.9649 3.1169 6.9655 6.9632v.0023c.0111 3.8343-3.0883 6.9516-6.9226 6.9627H8v.0005z"/><path d="M8 11.3674c2.3375 0 4.0888.9397 4.7674 1.7954C11.4432 14.3264 9.7612 15.0029 8 15.0803c-1.762-.0814-3.4443-.758-4.772-1.9193.6855-.8568 2.4397-1.7936 4.7703-1.7936m0-.914c-3.1235 0-5.3855 1.5086-5.8785 2.8081l-.0183.0954C3.66 14.9553 5.7697 15.8986 8 15.9943c2.2297-.0914 4.3391-1.036 5.8922-2.6385l-.0154-.0777c-.4821-1.3138-2.7419-2.8258-5.8785-2.8258M8 4.275c1.0409.0647 1.8411.9462 1.8051 1.9884v.0337c0 1.1853-.7614 2.081-1.7828 2.0895h-.0269c-1.0587-.064-1.8651-.9741-1.8011-2.0328v-.0903C6.155 5.2198 6.9573 4.3362 8 4.275m0-.9139c-1.5618.0607-2.7791 1.3753-2.7196 2.9372C5.1861 7.8608 6.3759 9.204 7.9383 9.299h.0766c1.5269 0 2.7025-1.3024 2.7025-3.0035C10.7736 4.7359 9.5592 3.424 8 3.3599"/></symbol><symbol id="icon-accessibility" viewBox="0 0 16 16"><path d="M13.9789 7.2546c-.1918-.1968-.4598-.3007-.7336-.2857l-3.3144.1845 1.824-2.0774c.2599-.2959.3341-.6904.2336-1.0429-.053-.2415-.1993-.4613-.424-.6017-.0069-.0049-4.36-2.5338-4.36-2.5338-.3555-.2065-.8034-.161-1.1102.1126L3.9679 2.907c-.3918.3495-.4261.9504-.0766 1.3422.3495.3918.9504.4262 1.3422.0766l1.6121-1.4381 1.3327.7739-2.3525 2.6793c-.9755.1591-1.8532.6086-2.5422 1.2567l1.2285 1.2285c.5553-.505 1.2927-.8132 2.1007-.8132 1.7234 0 3.1256 1.4022 3.1256 3.1256 0 .808-.3082 1.5453-.8131 2.1007l1.2284 1.2285c.8183-.8699 1.3206-2.0405 1.3206-3.3292 0-.7677-.1782-1.4938-.4952-2.1394l1.2829-.0715-.312 3.8283c-.0427.5233.347.982.8703 1.0247.0262.0021.0523.0031.0782.0031.49 0 .9059-.3765.9464-.8734l.4006-4.9151c.0223-.2738-.0749-.5439-.2666-.7406zM12.2183 3.1824c.8788 0 1.5911-.7124 1.5911-1.5912C13.8093.7125 13.097 0 12.2183 0c-.8789 0-1.5912.7125-1.5912 1.5912-.0001.8789.7123 1.5912 1.5912 1.5912zM6.6129 14.2642c-1.7235 0-3.1256-1.4022-3.1256-3.1256 0-.6495.1993-1.2532.5397-1.7536L2.7852 8.1432c-.647.8257-1.0338 1.8651-1.0338 2.9953C1.7514 13.8235 3.9279 16 6.6129 16c1.1303 0 2.1696-.3868 2.9953-1.0339l-1.2417-1.2417c-.5005.3404-1.1042.5398-1.7536.5398z"/></symbol></svg>
+    </div>
+
+    
+    <spektrix-basket-summary class="js-basket-summary" hidden client-name="stanfordlive" custom-domain="ticketing.purchase.live.stanford.edu" dd-basket-insights-active dd-basket-insights-cart-url="https://live.stanford.edu/basket"></spektrix-basket-summary>
+
+    <div id="widget-bootstrap">
+        <div class="global-container theme-default">
+    
+    <div
+        class="
+            global-alert
+            js-message
+        "
+        data-message-id=""
+        role="alert"
+        data-swiftype-index="false"
+    >
+        <div class="global-alert__inner">
+            <div class="global-alert__message"><p>The Ticket Office will be closed for phone and in-person assistance from Tues, Dec 15–Sun, Jan 3, resuming regular hours Mon, Jan 4, 2027.<br>Email <a href="mailto:bingboxoffice@stanford.edu">bingboxoffice@stanford.edu</a> for inquiries through Fri, Dec 18.</p></div>
+            <button class="global-alert__close u-button-reset js-message__close" aria-label="Close this alert">
+                <span class="visually-hidden">Close</span>
+                <svg class="o-icon o-icon--close o-icon-- " role="img" aria-labelledby="icon-title-close" >
+    
+    <title id="icon-title-close">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-close"></use>
+</svg>
+            </button>
+        </div>
+    </div>
+
+<header class="global-header " data-swiftype-index="false">
+	<div class="global-header__inner">
+		<a href="https://live.stanford.edu/" class="global-header__logo">
+			<svg class="o-icon o-icon--stanford-live o-icon-- " role="img" aria-labelledby="icon-title-stanford-live" >
+    
+    <title id="icon-title-stanford-live">
+        Stanford Live logo
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-stanford-live"></use>
+</svg>
+			<span class="visually-hidden">Back to home</span>
+		</a>
+
+		<div class="global-header__toolbar">
+			<div class="global-header__account">
+				<div class="global-header__account-menu">
+					<button class="global-header__button global-header__button--account" data-toggle="#account-menu" aria-label="Toggle account menu" aria-expanded="false" aria-controls="account-menu">
+						<svg class="o-icon o-icon--account o-icon-- " role="img" aria-labelledby="icon-title-account" >
+    
+    <title id="icon-title-account">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-account"></use>
+</svg> <span class="global-header__button-text">Account</span>
+					</button>
+					<ul class="account-menu" id="account-menu">
+                        <li class="account-menu__item"><a class="account-menu__link" href="/s/tickets"><span class="account-menu__text">My Tickets</span></a></li>
+                        <li class="account-menu__item"><a class="account-menu__link" href="/s/memberships"><span class="account-menu__text">My Memberships</span></a></li>
+						<li class="account-menu__item account-menu__item--logout"><a class="account-menu__link" href="/s/account">View Account</a></li>
+					</ul>
+				</div>
+			</div>
+
+
+
+
+
+            
+                <a class="global-header__button global-header__button--memberships" href="/support/membership/#e265"><svg class="o-icon o-icon--donate o-icon-- " role="img" aria-labelledby="icon-title-donate" >
+    
+    <title id="icon-title-donate">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-donate"></use>
+</svg> <span class="global-header__button-text">Donate</span></a>
+            
+
+            <a class="global-header__button global-header__button--cart " href="/basket"><svg class="o-icon o-icon--cart o-icon-- " role="img" aria-labelledby="icon-title-cart" >
+    
+    <title id="icon-title-cart">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-cart"></use>
+</svg><span class="cart-number js-cart-status"></span> <span class="global-header__button-text">Cart</span></span></a>
+
+			
+				<a class="global-header__button global-header__button--tickets" href="https://live.stanford.edu/events/events"><svg class="o-icon o-icon--tickets o-icon-- " role="img" aria-labelledby="icon-title-tickets" >
+    
+    <title id="icon-title-tickets">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-tickets"></use>
+</svg> <span class="global-header__button-text">Events</span></a>
+			
+
+			<button role="button" class="global-header__menu" data-toggle="#global-navigation" data-toggle-body-class="nav-open" aria-label="Toggle nav" aria-expanded="false" aria-controls="global-nav">
+				<div class="hamburger">
+                    <div class="hamburger__inner"></div>
+                </div>
+				<span class="global-header__menu-open" aria-label="Menu">Menu</span>
+                <span class="global-header__menu-close" aria-label="Close">Close</span>
+			</button>
+ 		</div>
+	</div>
+</header>
+<nav class="global-navigation" id="global-navigation" data-swiftype-index="false">
+    <div class="global-navigation__inner">
+        
+            <form class="global-navigation__search" action="https://live.stanford.edu/search-results/">
+                <label class="visually-hidden" for="field-search">Search our site</label>
+                <input class="global-navigation__search-input " id="field-search" name="q" type="search" placeholder="Search our site">
+                <button class="global-navigation__search-submit" type="submit" aria-label="Search">
+                    <svg class="o-icon o-icon--search o-icon-- " role="img" aria-labelledby="icon-title-search" >
+    
+    <title id="icon-title-search">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-search"></use>
+</svg>
+                </button>
+            </form>
+        
+
+        <div class="global-navigation__items">
+            <div id="global-nav" class="global-nav">
+                <div class="global-nav__inner">
+                    <ul
+                        class="
+                            global-nav__list
+                            global-nav--level-0
+                        "
+                        role="menu"
+                        aria-label="Desktop Navigation"
+                    >
+                        
+                            <li
+                                role="none"
+                                class="
+                                    global-nav__item
+                                    
+                                "
+                                data-id=""
+                            >
+                                <a href="https://live.stanford.edu/"
+                                role="menuitem"
+                                class="
+                                    
+                                    global-nav__link"
+                                >
+                                    <span>Home</span>
+                                </a>
+
+                                
+                            </li>
+                        
+                            <li
+                                role="none"
+                                class="
+                                    global-nav__item
+                                    
+                                        has-child
+                                    
+                                "
+                                data-id=""
+                            >
+                                <a href="https://live.stanford.edu/events/events"
+                                role="menuitem"
+                                class="
+                                    
+                                        prioritize-submenu
+                                    
+                                    global-nav__link"
+                                >
+                                    <span>Season &amp; Tickets</span>
+                                </a>
+
+                                
+    <span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span>
+    <ul role="menu" class="global-nav__child global-nav__list global-nav--level-1">
+        <li role="none" class="global-nav__item global-nav__item--section">
+            <a role="menuitem" href="https://live.stanford.edu/events/events" class="global-nav__link"><span>Season &amp; Tickets</span><span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span></a>
+        </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/events/events" class="global-nav__link"><span>Events</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/tickets-and-policies/" class="global-nav__link"><span>Discounts &amp; Ticket Policies</span></a>
+
+                
+            </li>
+        
+
+        <li role="button" class="global-nav__item global-nav__item--back"><svg class="o-icon o-icon--chevron-left o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-left"></use>
+</svg> Back</li>
+    </ul>
+
+                            </li>
+                        
+                            <li
+                                role="none"
+                                class="
+                                    global-nav__item
+                                    
+                                        has-child
+                                    
+                                "
+                                data-id=""
+                            >
+                                <a href="https://live.stanford.edu/support/"
+                                role="menuitem"
+                                class="
+                                    
+                                        prioritize-submenu
+                                    
+                                    global-nav__link"
+                                >
+                                    <span>Support</span>
+                                </a>
+
+                                
+    <span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span>
+    <ul role="menu" class="global-nav__child global-nav__list global-nav--level-1">
+        <li role="none" class="global-nav__item global-nav__item--section">
+            <a role="menuitem" href="https://live.stanford.edu/support/" class="global-nav__link"><span>Support</span><span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span></a>
+        </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/support/" class="global-nav__link"><span>Make an Impact</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/support/membership/#e268" class="global-nav__link"><span>Ways to Give</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/support/membership/" class="global-nav__link"><span>Membership</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/support/institutional-giving/" class="global-nav__link"><span>Institutional Giving</span></a>
+
+                
+            </li>
+        
+
+        <li role="button" class="global-nav__item global-nav__item--back"><svg class="o-icon o-icon--chevron-left o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-left"></use>
+</svg> Back</li>
+    </ul>
+
+                            </li>
+                        
+                            <li
+                                role="none"
+                                class="
+                                    global-nav__item
+                                    
+                                        has-child
+                                    
+                                "
+                                data-id=""
+                            >
+                                <a href="https://live.stanford.edu/news/"
+                                role="menuitem"
+                                class="
+                                    
+                                        prioritize-submenu
+                                    
+                                    global-nav__link"
+                                >
+                                    <span>Discover</span>
+                                </a>
+
+                                
+    <span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span>
+    <ul role="menu" class="global-nav__child global-nav__list global-nav--level-1">
+        <li role="none" class="global-nav__item global-nav__item--section">
+            <a role="menuitem" href="https://live.stanford.edu/news/" class="global-nav__link"><span>Discover</span><span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span></a>
+        </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/events/26-27season/" class="global-nav__link"><span>2026-2027 Season</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/news/the-future-generation-of-creatives/" class="global-nav__link"><span>The Future Generation of Creatives</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/discover/america-250/" class="global-nav__link"><span>America250</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/news/six-strings-infinite-stories/" class="global-nav__link"><span>Six Strings, Infinite Stories</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/news/" class="global-nav__link"><span>News</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/education-and-engagement/on-campus-and-in-the-community/" class="global-nav__link"><span>Masterclasses &amp; Public Programs</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/discover/program/" class="global-nav__link"><span>Program Notes</span></a>
+
+                
+            </li>
+        
+
+        <li role="button" class="global-nav__item global-nav__item--back"><svg class="o-icon o-icon--chevron-left o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-left"></use>
+</svg> Back</li>
+    </ul>
+
+                            </li>
+                        
+                            <li
+                                role="none"
+                                class="
+                                    global-nav__item
+                                    
+                                        has-child
+                                    
+                                "
+                                data-id=""
+                            >
+                                <a href="https://live.stanford.edu/education-and-engagement/"
+                                role="menuitem"
+                                class="
+                                    
+                                        prioritize-submenu
+                                    
+                                    global-nav__link"
+                                >
+                                    <span>Campus &amp; K-12 Programs</span>
+                                </a>
+
+                                
+    <span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span>
+    <ul role="menu" class="global-nav__child global-nav__list global-nav--level-1">
+        <li role="none" class="global-nav__item global-nav__item--section">
+            <a role="menuitem" href="https://live.stanford.edu/education-and-engagement/" class="global-nav__link"><span>Campus &amp; K-12 Programs</span><span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span></a>
+        </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/education-and-engagement/students/" class="global-nav__link"><span>Stanford Students</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/education-and-engagement/on-campus-and-in-the-community/" class="global-nav__link"><span>Masterclasses &amp; Public Programs</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/education-and-engagement/k-12-students-and-teachers/" class="global-nav__link"><span>K-12 Students and Teachers</span></a>
+
+                
+            </li>
+        
+
+        <li role="button" class="global-nav__item global-nav__item--back"><svg class="o-icon o-icon--chevron-left o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-left"></use>
+</svg> Back</li>
+    </ul>
+
+                            </li>
+                        
+                            <li
+                                role="none"
+                                class="
+                                    global-nav__item
+                                    
+                                        has-child
+                                    
+                                "
+                                data-id=""
+                            >
+                                <a href="https://live.stanford.edu/your-visit/venues/"
+                                role="menuitem"
+                                class="
+                                    
+                                        prioritize-submenu
+                                    
+                                    global-nav__link"
+                                >
+                                    <span>Your Visit</span>
+                                </a>
+
+                                
+    <span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span>
+    <ul role="menu" class="global-nav__child global-nav__list global-nav--level-1">
+        <li role="none" class="global-nav__item global-nav__item--section">
+            <a role="menuitem" href="https://live.stanford.edu/your-visit/venues/" class="global-nav__link"><span>Your Visit</span><span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span></a>
+        </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/your-visit/venues/" class="global-nav__link"><span>Venues</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/your-visit/directions-and-parking/" class="global-nav__link"><span>Directions and Parking</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/your-visit/accessibility/" class="global-nav__link"><span>Accessibility</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://docs.google.com/forms/d/e/1FAIpQLSeG3sLgke9UziP1HBJn_Cmd8LRrL8WL_TdRr3znopTSXUnn3g/viewform" class="global-nav__link"><span>Lost &amp; Found</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/news/know-before-you-go-your-ultimate-guide-to-attending-a-stanford-live-performance/" class="global-nav__link"><span>Know Before You Go</span></a>
+
+                
+            </li>
+        
+
+        <li role="button" class="global-nav__item global-nav__item--back"><svg class="o-icon o-icon--chevron-left o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-left"></use>
+</svg> Back</li>
+    </ul>
+
+                            </li>
+                        
+                            <li
+                                role="none"
+                                class="
+                                    global-nav__item
+                                    
+                                        has-child
+                                    
+                                "
+                                data-id=""
+                            >
+                                <a href="https://live.stanford.edu/partner-events/"
+                                role="menuitem"
+                                class="
+                                    
+                                        prioritize-submenu
+                                    
+                                    global-nav__link"
+                                >
+                                    <span>Events by Our Partners</span>
+                                </a>
+
+                                
+    <span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span>
+    <ul role="menu" class="global-nav__child global-nav__list global-nav--level-1">
+        <li role="none" class="global-nav__item global-nav__item--section">
+            <a role="menuitem" href="https://live.stanford.edu/partner-events/" class="global-nav__link"><span>Events by Our Partners</span><span class="global-nav__item-arrow"><svg class="o-icon o-icon--chevron-right o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-right"></use>
+</svg></span></a>
+        </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/partner-events/#e3872" class="global-nav__link"><span>Department of Music</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/partner-events/#e4026" class="global-nav__link"><span>School of Medicine</span></a>
+
+                
+            </li>
+        
+            <li role="none" class="global-nav__item " data-id="">
+                <a role="menuitem" href="https://live.stanford.edu/partner-events/#e5356" class="global-nav__link"><span>St. Lawrence Chamber Music Seminar</span></a>
+
+                
+            </li>
+        
+
+        <li role="button" class="global-nav__item global-nav__item--back"><svg class="o-icon o-icon--chevron-left o-icon-- " aria-hidden="true">
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-left"></use>
+</svg> Back</li>
+    </ul>
+
+                            </li>
+                        
+                            <li
+                                role="none"
+                                class="
+                                    global-nav__item
+                                    
+                                "
+                                data-id=""
+                            >
+                                <a href="https://live.stanford.edu/about-us/"
+                                role="menuitem"
+                                class="
+                                    
+                                    global-nav__link"
+                                >
+                                    <span>About Us</span>
+                                </a>
+
+                                
+                            </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="global-navigation__footer">
+            <a class="global-navigation__button global-navigation__button--login js-append-returnurl" data-href="/s/tickets">
+                <svg class="o-icon o-icon--account o-icon-- " role="img" aria-labelledby="icon-title-account" >
+    
+    <title id="icon-title-account">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-account"></use>
+</svg> <span class="global-navigation__button-text">Log in</span>
+            </a>
+
+            <a class="global-navigation__button global-navigation__button--donate" href=""><svg class="o-icon o-icon--donate o-icon-- " role="img" aria-labelledby="icon-title-donate" >
+    
+    <title id="icon-title-donate">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-donate"></use>
+</svg> <span class="global-navigation__button-text">Donate</span></a>
+        </div>
+    </div>
+</nav>
+
+<div
+    class="global-navigation__overlay"
+    onclick="document.querySelector('.global-header__menu').click()"
+    aria-hidden="true"
+></div>
+
+
+
+    <div class="page-content" id="page-content">
+        <div class="whats-on-header">
+    <div class="whats-on-header__inner">
+        <ul class="whats-on-header__list">
+            
+                <li >
+                    <a href="/events/recommended">Recommended</a>
+                </li>
+			
+                <li class="whats-on-header__current">
+                    <a href="/events/events">Events</a>
+                </li>
+			
+                <li >
+                    <a href="/events/calendar">Calendar</a>
+                </li>
+			
+        </ul>
+    </div>
+</div>
+        <date-selector inline-template>
+	<div
+		class="date-selector"
+		id="date-selector"
+		data-swiftype-index="false"
+	>
+		<div class="date-selector__inner">
+			<div class="date-selector__month" v-for="month in ViewModel.Months">
+				<div class="date-selector__month-header">
+					<h4 class="date-selector__month-title">
+						<strong>{{month.Month}}</strong>
+						<span v-if="month.Year > 2021">{{month.Year}}</span>
+					</h4>
+					<div class="date-selector__days-header">
+						<div class="date-selector__day-name">Sun</div>
+						<div class="date-selector__day-name">Mon</div>
+						<div class="date-selector__day-name">Tue</div>
+						<div class="date-selector__day-name">Wed</div>
+						<div class="date-selector__day-name">Thu</div>
+						<div class="date-selector__day-name">Fri</div>
+						<div class="date-selector__day-name">Sat</div>
+					</div>
+				</div>
+				<div class="date-selector__days">
+					<div
+						v-for="day in month.Days"
+						class="date-selector__day"
+						:class="{'date-selector__day--today': day.Today, 'date-selector__day--events': day.Events}"
+						v-on:click="dateClicked(day)"
+						data-toggle="#date-selector"
+						data-toggle-body-class="dates-open"
+					>
+						{{day.Day}}
+					</div>
+				</div>
+			</div>
+		</div>
+		<button class="date-selector__close calendar-toggle" data-toggle="#date-selector" data-toggle-body-class="dates-open" aria-label="Close date selector" aria-expanded="true" aria-controls="date-selector">
+            <svg class="o-icon o-icon--close o-icon-- " role="img" aria-labelledby="icon-title-close" >
+    
+    <title id="icon-title-close">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-close"></use>
+</svg> Close<span class="visually-hidden"> Date Picker</span>
+        </button>
+	</div>
+</date-selector>
+        <calendar-event-list inline-template url="https://live.stanford.edu/events/calendar">
+    <section>
+        
+    </section>
+</calendar-event-list>
+
+        <div class="content-blocks">
+            <event-grid class="events-grid" inline-template>
+	<div class="events-grid__inner" data-swiftype-index="false">
+		<div class="loading-spinner" v-show="ViewModel.Loading"></div>
+		
+		<div class="events-grid__titlewrap" v-if="!ViewModel.Loading" v-cloak>
+			<h2 class="events-grid__title">Events</h2>
+
+				<div class="events-grid__action">
+					
+						<button class="calendar-filters__date btn btn--icon btn--text" data-toggle="#date-selector" data-toggle-body-class="dates-open" aria-label="Open date selector" aria-expanded="true" aria-controls="date-selector"><svg class="o-icon o-icon--calendar o-icon-- " role="img" aria-labelledby="icon-title-calendar" >
+    
+    <title id="icon-title-calendar">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-calendar"></use>
+</svg> Go to date</button>
+					
+
+					
+						<button class="calendar-filters__toggle btn btn--icon btn--text" data-toggle="#calendar-filters" v-on:click="toggleFilters"><svg class="o-icon o-icon--filter o-icon-- " role="img" aria-labelledby="icon-title-filter" >
+    
+    <title id="icon-title-filter">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-filter"></use>
+</svg> <span class="visually-hidden">Open </span>Filters</button>
+						
+				</div>
+
+		</div>
+        
+		<div class="events-grid__list">
+			<div class="events-grid__item" v-for="event in ViewModel.Events" v-show="!ViewModel.Loading" v-cloak>
+				<div class="event-item">
+					<a class="event-item__link" :href="event.EventLink">
+						<div class="event-item__media" v-if="event.Image">
+							<img
+                                loading="lazy"
+								class="event-item__image"
+								:srcset="srcSetString(event.Image, [300, 180, '300w'], [410, 246, '410w'], [600, 360, '600w'], [820, 492, '820w'])"
+								:src="event.Image"
+								width="410"
+								height="342"
+								:alt="event.ImageAlt"
+							/>
+							<span class="event-item__tag" v-if="event.Tag">{{event.Tag[0]}}</span>
+						</div>
+						<div class="event-item__details">
+							<span class="event-item__prefix" v-if="event.Prefix">{{event.Prefix}}</span>
+							<h3 class="event-item__title" v-if="event.DisplayTitle" v-html="event.DisplayTitle"></h3> <h3 class="event-item__title" v-else>{{event.Title}}</h3>
+							<span class="event-item__suffix" v-if="event.Suffix" v-html="event.Suffix"></span>
+							<div class="event-item__meta">
+								<span class="event-item__date">{{event.FormattedDate}}</span>
+								<div class="event-header__frost" v-if="event.Frost"><svg class="o-icon o-icon--frost-venue o-icon-- " role="img" aria-labelledby="icon-title-frost-venue" >
+    
+    <title id="icon-title-frost-venue">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-frost-venue"></use>
+</svg></div>
+								<span class="event-item__venue" v-if="!event.Frost && event.Venue">{{event.Venue}}</span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</event-grid>
+            <calendar-event-filter inline-template>
+	<div
+		class="calendar-filters calendar-filters--events"
+        id="calendar-filters"
+		v-show="ViewModel.Groups.length && ViewModel.Open"
+		data-swiftype-index="false"
+		v-cloak
+	>
+		<form class="calendar-filters__body">
+			<button class="calendar-filters__close" type="button" data-toggle="#calendar-filters" data-toggle-body-class="filters-open" aria-label="Close Filters" aria-expanded="true" aria-controls="calendar-filters">
+                <svg class="o-icon o-icon--close o-icon-- " role="img" aria-labelledby="icon-title-close" >
+    
+    <title id="icon-title-close">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-close"></use>
+</svg> Close <span class="visually-hidden">Filters</span>
+            </button>
+
+			<div
+				v-for="group in ViewModel.Groups"
+				class="calendar-filters__group"
+				:class="{'calendar-filters__group--long': group.Options.length > 6}"
+				:id="'filter-group-' + group.ID"
+				v-cloak
+			>
+				<div class="calendar-filters__group__header is-toggled" :data-toggle="'#filter-options-' + group.ID" aria-expanded="true">
+					<h3 class="calendar-filters__group__name">{{group.Name}}</h3>
+					<div class="calendar-filters__group__toggle"><span class="visually-hidden">Toggle {{group.Name}} filter</span></div>
+				</div>
+
+				<div class="calendar-filters__options is-toggled" :id="'filter-options-' + group.ID" aria-expanded="true">
+					<div class="calendar-filters__list">
+						<div
+							class="calendar-filters__item calendar-filters__item--disabled"
+							v-for="option in group.Options"
+						>
+							<input
+								class="calendar-filters__checkbox"
+								type="checkbox"
+								:value="option.Value"
+								:id="'filter-option-' + group.ID + '-' + option.ID"
+								v-on:change="filterChanged"
+								v-model="filters[group.Name]"
+							/>
+							<label class="calendar-filters__label" :for="'filter-option-' + group.ID + '-' + option.ID">{{option.Label}}</label>
+						</div>
+					</div>
+					<div
+						class="calendar-filters__more btn btn--text btn--icon"
+						:data-toggle="'#filter-group-' + group.ID"
+						:aria-label="'Show all ' + group.Name + 's'"
+						aria-expanded="false"
+						v-if="group.Options.length > 10"
+					>
+						<svg class="o-icon o-icon--chevron-down o-icon-- " role="img" aria-labelledby="icon-title-chevron-down" >
+    
+    <title id="icon-title-chevron-down">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-chevron-down"></use>
+</svg> View All
+					</div>
+				</div>
+			</div>
+			<button
+				class="calendar-filters__reset btn btn--small btn--text"
+				type="reset"
+				v-on:click="clearForm"
+			>
+				Clear Filters
+			</button>
+		</form>
+	</div>
+</calendar-event-filter>
+        </div>
+    </div>
+
+    <footer class="global-footer" data-swiftype-index="false">
+	<div class="global-footer__strip">
+        <div class="global-footer__strip-inner">
+            <div class="global-footer__left-strip">
+                
+                    <div class="global-footer__logo">
+                        <svg class="o-icon o-icon--stanford-live o-icon-- " role="img" aria-labelledby="icon-title-stanford-live" >
+    
+    <title id="icon-title-stanford-live">
+        Stanford Live logo
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-stanford-live"></use>
+</svg>
+                    </div>
+                
+
+        		<div class="global-footer__social">
+        			
+        		        <a class="social-link" href="https://www.facebook.com/stanfordlive"><span class="visually-hidden">Like us on Facebook</span><svg class="o-icon o-icon--facebook o-icon-- " role="img" aria-labelledby="icon-title-facebook" >
+    
+    <title id="icon-title-facebook">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-facebook"></use>
+</svg></a>
+        		    
+        		    
+        		    
+        		        <a class="social-link" href="https://www.instagram.com/stanfordlive"><span class="visually-hidden">Follow us on Instagram</span><svg class="o-icon o-icon--instagram o-icon-- " role="img" aria-labelledby="icon-title-instagram" >
+    
+    <title id="icon-title-instagram">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-instagram"></use>
+</svg></a>
+        		    
+        		    
+        		        <a class="social-link" href="https://www.youtube.com/@stanfordlive2202"><span class="visually-hidden">Subscribe on YouTube</span><svg class="o-icon o-icon--youtube o-icon-- " role="img" aria-labelledby="icon-title-youtube" >
+    
+    <title id="icon-title-youtube">
+        Events
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-youtube"></use>
+</svg></a>
+        		    
+        		</div>
+            </div>
+
+            
+                <div class="global-footer__newsletter">
+                    <div class="footer-newsletter">
+                        <div class="footer-newsletter__details">
+                            <h3 class="footer-newsletter__title">Sign up for our Insider&#039;s List!</h3>
+                            <p class="footer-newsletter__text">Get ticket alerts, exclusive behind-the-scenes content, special offers, and more!</p>
+                        </div>
+                        <a class="footer-newsletter__button btn btn--white btn--small" href="/sign-up/">Sign up</a>
+                    </div>
+                </div>
+            
+        </div>
+	</div>
+	<div class="global-footer__inner">
+		<div class="global-footer__details">
+			<h3 class="global-footer__title">Ticket Office</h3>
+			<div class="global-footer__address">
+				327 Lasuen Street<br>Stanford, CA 94305
+			</div>
+			
+				<div class="global-footer__contact">
+					<div class="global-footer__phone"><strong>Phone:</strong> <a href='tel:650.724.2464'>650.724.2464</a> </div>
+
+                    <div class="global-footer__email"><strong>Email:</strong> <a href='mailto:bingboxoffice@stanford.edu'>bingboxoffice@stanford.edu</a></div>
+				</div>
+			
+		</div>
+
+		
+			<nav class="global-footer__links global-footer__links--stanford">
+                <h3 class="global-footer__title">Stanford Live</h3>
+				<ul class="footer-links">
+					
+						<li class="footer-links__item">
+							<a class="footer-links__link" href="https://live.stanford.edu/about-us/privacy-policy/">Privacy Policy</a>
+						</li>
+					
+						<li class="footer-links__item">
+							<a class="footer-links__link" href="https://live.stanford.edu/about-us/jobs/">Jobs</a>
+						</li>
+					
+						<li class="footer-links__item">
+							<a class="footer-links__link" href="https://live.stanford.edu/about-us/contact-us/">Contact Us</a>
+						</li>
+					
+						<li class="footer-links__item">
+							<a class="footer-links__link" href="https://live.stanford.edu/about-us/press/">Press</a>
+						</li>
+					
+						<li class="footer-links__item">
+							<a class="footer-links__link" href="https://live.stanford.edu/tickets-and-policies/">Tickets &amp; Policies</a>
+						</li>
+					
+						<li class="footer-links__item">
+							<a class="footer-links__link" href="https://live.stanford.edu/discover/program/">Program Notes</a>
+						</li>
+					
+						<li class="footer-links__item">
+							<a class="footer-links__link" href="https://live.stanford.edu/about-us/">About Us</a>
+						</li>
+					
+				</ul>
+			</nav>
+		
+
+        
+            <nav class="global-footer__links global-footer__links--campus">
+                <h3 class="global-footer__title">Campus Partners</h3>
+                <ul class="footer-links">
+                    
+                        <li class="footer-links__item">
+                            <a class="footer-links__link" href="https://arts.stanford.edu">Stanford Arts</a>
+                        </li>
+                    
+                        <li class="footer-links__item">
+                            <a class="footer-links__link" href="https://music.stanford.edu/">Department of Music</a>
+                        </li>
+                    
+                        <li class="footer-links__item">
+                            <a class="footer-links__link" href="https://taps.stanford.edu/">Theater &amp; Performance Studies</a>
+                        </li>
+                    
+                </ul>
+            </nav>
+        
+
+        
+	</div>
+    <div class="global-footer__stanford">
+        <div class="stanford-footer">
+            <div class="stanford-footer__brand">
+                <img loading="lazy" class="stanford-footer__sponsor-image" src="https://res.cloudinary.com/dopulypdj/image/upload/c_fit%2Ch_160%2Cw_220/f_auto/q_auto/v1697810726/pattern-library/stanford-university-stacked?_a=BAAAV6GY" alt="Stanford University"/>
+            </div>
+
+            <nav class="stanford-footer__nav">
+                <ul class="stanford-footer__global-links">
+                    <li><a class="stanford-footer__link" href="https://www.stanford.edu/">Stanford Home</a></li>
+                    <li><a class="stanford-footer__link" href="https://visit.stanford.edu/plan/">Maps &amp; Directions</a></li>
+                    <li><a class="stanford-footer__link" href="https://www.stanford.edu/search/">Search Stanford</a></li>
+                    <li><a class="stanford-footer__link" href="https://emergency.stanford.edu/">Emergency Info</a></li>
+                </ul>
+                <ul class="stanford-footer__global-policy-links">
+                    <li><a class="stanford-footer__link" href="https://www.stanford.edu/site/terms/" title="Terms of use for sites">Terms of Use</a></li>
+                    <li><a class="stanford-footer__link" href="https://www.stanford.edu/site/privacy" title="Privacy and cookie policy">Privacy</a></li>
+                    <li><a class="stanford-footer__link" href="https://uit.stanford.edu/security/copyright-infringement" title="Report alleged copyright infringement">Copyright</a></li>
+                    <li><a class="stanford-footer__link" href="https://adminguide.stanford.edu/chapter-1/subchapter-5/policy-1-5-4" title="Ownership and use of Stanford trademarks and images">Trademarks</a></li>
+                    <li><a class="stanford-footer__link" href="https://studentservices.stanford.edu/more-resources/student-policies/non-academic/non-discrimination" title="Non-discrimination policy">Non-Discrimination</a></li>
+                    <li><a class="stanford-footer__link" href="https://www.stanford.edu/site/accessibility/" title="Report web accessibility issues">Accessibility</a></li>
+                </ul>
+                <div class="stanford-footer__info">
+                    <p class="vcard"><span aria-hidden="true">&copy;</span><span class="visually-hidden">Copyright </span>
+                        <span class="fn org">Stanford University</span>. &nbsp;
+                        <span class="adr">
+                        <span class="locality">Stanford</span>
+                        <span class="region">California</span>
+                        <span class="postal-code">94305</span>.</span>
+                    </p>
+                </div>
+            </nav>
+            <div class="global-footer__made">
+                <a href="https://made.media" class="global-footer__made"><span class="visually-hidden">Site by Made Media</span><svg class="o-icon o-icon--logo-made o-icon-- " role="img" aria-labelledby="icon-title-logo-made" >
+    
+    <title id="icon-title-logo-made">
+        Made Media logo
+    </title>
+    
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-logo-made"></use>
+</svg></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</div>
+
+    </div>
+
+    
+        <script src="https://d1v0phes3s5vu3.cloudfront.net/baseplate/releases/2.6.11/bundle.js?cb=652a9089f25d785d7e6b39096bb09eac47c9d554" async></script>
+    
+    
+<script type="text/javascript">window.NREUM||(NREUM={});NREUM.info={"beacon":"bam.nr-data.net","licenseKey":"2111d67822","applicationID":"1557854459","transactionName":"YwFQMkpZXkpSVURZDlpLcRNLTF9UHFNGVQ9AFx0DTl1eTUA=","queueTime":0,"applicationTime":3149,"atts":"T0ZTRAJDTUQ=","errorBeacon":"bam.nr-data.net","agent":""}</script></body>
+</html>
