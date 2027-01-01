@@ -56,34 +56,27 @@ html[data-city="aus"]{--forest:#5a2503;--water:#4a2c1a;--water-d:#3d2314;--water
 </style>
 <script>
 /* The website's listing look (Dec 31 2026, Nick): on a phone every show is one big taped photo with a dated ticket, in the
-   city's own dark color, like our social pictures. A switch gives the short rows back (saved as ros:look). A computer
+   city's own dark color, like our social pictures. One look for everyone (Nick, Jan 1 2027: "prescribe how it's going to look"). A computer
    keeps its rows, except on a member's page. The apps are untouched. px-bg = the dark page, px = the photo listings. */
 (function(){try{
   var h = document.documentElement, mq = matchMedia('(max-width:600px)');
   if(h.classList.contains('ros-app')) return;
   var m = /^\/(seattle|austin)(\/|$)/.exec(location.pathname), city = m ? m[1].slice(0, 3) : 'pdx';
   h.setAttribute('data-px', city);
-  window.rosLook = function(set, box){
-    if(set) try{ localStorage.setItem('ros:look', set); }catch(_){}
+  window.rosLook = function(){
     // A page about one member, venue or band lists its shows as photos on a computer too; the pages around them share the dark page.
-    var rows = false, at = /^#\//.test(location.hash) ? location.hash.slice(1) : location.pathname.replace(/^\/(seattle|austin)(?=\/)/, ''),
+    var at = /^#\//.test(location.hash) ? location.hash.slice(1) : location.pathname.replace(/^\/(seattle|austin)(?=\/)/, ''),
       me = /^\/(u|venue|band)\/./.test(at), page = me || /^\/(venues|show|festivals?)(\/|\?|$)/.test(at);
-    try{ rows = localStorage.getItem('ros:look') === 'rows'; }catch(_){}
     h.classList.toggle('px-bg', mq.matches || page);
-    h.classList.toggle('px', mq.matches ? !rows : me);
+    h.classList.toggle('px', mq.matches || me);
     var t = document.querySelector('meta[name="theme-color"]');
     if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400' }[city];
-    var b = (box || document).querySelectorAll('.look-sw button,button[data-look]');
-    for(var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String((b[i].getAttribute('data-look') === 'rows') === rows));
   };
   rosLook();
   window.addEventListener('hashchange', function(){ rosLook(); });
   window.addEventListener('popstate', function(){ rosLook(); });
   document.addEventListener('DOMContentLoaded', function(){ rosLook(); });
   if(mq.addEventListener) mq.addEventListener('change', function(){ rosLook(); });
-  document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('.look-sw button'); if(b) rosLook(b.getAttribute('data-look'));
-  });
 }catch(_){}})();
 </script>
 <style>html.ros-app .foot-cities{display:none}</style>
@@ -1509,26 +1502,13 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 html{--px-bg:#2f4539;--px-deep:#263a2f;--px-tk:#b5562b;--px-tape:rgba(235,155,95,.9)}
 html[data-px="sea"]{--px-bg:#3d2670;--px-deep:#2f1c58;--px-tk:#7a5bc4;--px-tape:rgba(196,178,236,.9)}
 html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:rgba(240,163,95,.9)}
-.s-tk,.s-go,.soon,.look-sw{display:none}
+.s-tk,.s-go,.soon{display:none}
 .px .list:not(.plain) .scard{cursor:pointer}
 .px-bg body,.px-bg .foot-bar{background:var(--px-bg)}
 .px-bg .masthead{background:var(--px-deep)}
 .px-bg .results-wrap .venue-most-k{color:var(--cream);opacity:.85}
 .px-bg .controls{background:var(--px-bg);border-top-color:transparent}
 .px-bg .results-wrap{background:var(--px-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23fff' stroke-opacity='.13' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M28 40l-6 21M120 96l-7 25M214 30l-5 18M330 74l-7 24M372 180l-5 19M64 214l-6 22M176 268l-7 24M288 236l-5 19M20 356l-5 18M142 402l-7 25M250 380l-6 20M352 344l-7 24M84 512l-6 21M206 540l-5 18M310 494l-7 25M380 566l-6 20'/%3E%3C/svg%3E")}
-@media(max-width:600px){
-  .px-bg .look-sw{display:flex;justify-content:flex-end;gap:0;margin:14px 0 -8px}
-  .px-bg .pf-page .look-sw{margin:-10px 0 16px}
-  .look-sw button{min-height:40px;padding:0 15px;border:1px solid rgba(243,234,215,.45);background:none;color:var(--cream);font:500 14px 'Oswald',sans-serif;letter-spacing:.03em;cursor:pointer}
-  .dayhead:has(.look-sw){display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding-bottom:10px}
-  .dh-day{grid-column:1/-1;grid-row:1}
-  .dayhead .heat-btn{grid-column:2;grid-row:1;justify-self:end;margin:0}
-  .dayhead .count{grid-column:1}
-  .px-bg .dayhead .look-sw{grid-column:2;grid-row:2;margin:0;text-shadow:none}
-  .look-sw button:first-child{border-radius:20px 0 0 20px}
-  .look-sw button:last-child{border-radius:0 20px 20px 0;border-left:0}
-  .look-sw button[aria-pressed="true"]{background:var(--cream);color:var(--ink);font-weight:600}
-}
 .px .list:not(.plain){display:flex;flex-direction:column;gap:22px;padding:6px 0 8px}
 .px .list:not(.plain) .scard{display:flex;flex-direction:column;min-height:0;background:#f8f1e0;color:var(--ink);border:0;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.35);overflow:hidden;isolation:isolate}
 .px .list:not(.plain) .scard:hover{transform:none}
@@ -1580,19 +1560,18 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
    both). The poster fills the screen like the app's Swipe card, the name sits on it, and a tap anywhere but the heart opens the show.
    A gold (paid) spot stays a card. A sideways poster is shown whole over a blurred copy of itself (.s-wide, set as it loads). */
 @media(max-width:600px){
-  html.px{scroll-snap-type:y proximity;scroll-padding-top:120px}
-  /* One flick up = one show (Jan 1 2027, Nick: "you should kind of flick it up ... like kind of a modified scroll"). On the home feed
-     every stop is firm; pages with more on them (a venue's top, a member's) keep the gentler pull. */
-  html.px:has(#results>.daygroup){scroll-snap-type:y mandatory}
-  html.px:has(#results>.daygroup) :is(.controls,.nlb,.feed-extra,.scard.promo){scroll-snap-align:start}   /* .controls: the top of the page */
-  html.px:has(#results>.daygroup) .foot-bar{scroll-snap-align:end}
-  .px .dayhead+.list>.scard:first-child{scroll-margin-top:64px}   /* a new day's date stays in sight */
+  /* One flick up = one show: assets/flick.js moves the page. No day heading, every show says its own date (Nick, Jan 1 2027: "hung up
+     on the date display"); Browse jumps to another day. */
+  .px #results>.daygroup>.dayhead{display:none}
+  /* The search row hangs under the header instead of making it taller: that used to shove the page 56px in the middle of a flick. */
+  html:not(.ros-app) #siteHeader .mast-search:not([hidden]){position:absolute;left:0;right:0;top:100%;margin:0;padding:0 16px 10px;box-sizing:border-box;background:var(--px-deep)}
+  .px #results>.daygroup+.daygroup{margin-top:26px}
   .px .list:not(.plain){gap:26px}
   html:not(.ros-app) .controls{padding:12px 0 8px}
   html:not(.ros-app) .results-wrap{padding-top:4px}
-  .px .list:not(.plain) .scard:not(.promo){position:relative;display:block;height:calc(100vh - 210px);height:calc(100svh - 210px);min-height:430px;max-height:640px;background:#20130c;border-radius:18px;scroll-snap-align:start;scroll-snap-stop:always}
-  /* The very first show is already on screen at the top of the page: it fits whole there, and is no second stop. */
-  .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child{scroll-snap-align:none;height:calc(100svh - 285px);min-height:340px}
+  .px .list:not(.plain) .scard:not(.promo){position:relative;display:block;height:calc(100vh - 150px);height:calc(100svh - 148px);min-height:400px;max-height:760px;background:#20130c;border-radius:18px;touch-action:pan-x pinch-zoom}
+  /* The very first show is already on screen at the top of the page: it fits whole there. */
+  .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child{height:calc(100svh - 190px);min-height:340px}
   .px .list:not(.plain) .scard:not(.promo) .s-media{position:absolute;inset:0;height:100%;aspect-ratio:auto}
   .px .list:not(.plain) .scard:not(.promo) .s-img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
   .px .list:not(.plain) .scard:not(.promo) .s-wide .s-img{object-fit:contain;object-position:50% 22%}
@@ -1880,6 +1859,8 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
           <option value="outoftown" id="phoneBrowseFar">Further Out</option>
           <option value="history">On This Day</option>
           <option value="stories" id="phoneBrowseStories" hidden>Liner Notes</option>
+          <option value="heat" id="phoneBrowseHeat" hidden>Heating Up</option>
+          <optgroup label="Go to a day" id="phoneBrowseDays"></optgroup>
         </select>
       </div>
     </div>
@@ -2119,7 +2100,8 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 // The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
 // no-poster pictures keep their birds and boats but not their own rain.
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
-  (function(s){ s.src = '/assets/page-rain.js?v=20261231a'; s.setAttribute('data-on', '.scard'); document.head.appendChild(s); })(document.createElement('script')); }
+  (function(s){ s.src = '/assets/page-rain.js?v=20261231a'; s.setAttribute('data-on', '.scard'); document.head.appendChild(s); })(document.createElement('script'));
+  (function(s){ s.src = '/assets/flick.js?v=20270101a'; document.head.appendChild(s); })(document.createElement('script')); }   // one flick, one show
 </script>
 <script src="/assets/live-drop.js?v=20270101a" defer></script>
 <script>
@@ -3839,7 +3821,8 @@ function drawDaysInPieces(wrap, days, drawDay){
     if(!sentinel.isConnected){ stop(); return; }     // another view replaced #results
     let n = 0, d = 0;
     while(i < days.length && (d < FEED_BATCH_DAYS || n < FEED_BATCH_MIN)){
-      sentinel.parentNode.insertBefore(drawDay(days[i][0], days[i][1]), sentinel);
+      const g = drawDay(days[i][0], days[i][1]); g.dataset.day = days[i][0];
+      sentinel.parentNode.insertBefore(g, sentinel);
       n += days[i][1].length; d++; i++;
     }
     if(i >= days.length) stop();
@@ -3865,6 +3848,7 @@ function drawDaysInPieces(wrap, days, drawDay){
     // Draw on until a given card exists (old #show-{id} share links).
     untilId: function(id){ while(!stopped && !document.getElementById('show-' + id)) batch(); },
     // ...or a given slug (Back to where you were, Sep 24 2026).
+    untilDay: function(d){ while(!stopped && !wrap.querySelector('.daygroup[data-day="' + d + '"]')) batch(); },
     untilSlug: function(sl){ while(!stopped && !wrap.querySelector('.scard[data-slug="' + CSS.escape(sl) + '"]')) batch(); }
   };
 }
@@ -4146,7 +4130,7 @@ function render(){
     : "No results";
   }
   const wrap = $('#results');
-  wrap.innerHTML = "";
+  wrap.innerHTML = ""; paintDayJumps([]);
       // TEMP audit/debug panel: lists every classification bucket (music /
       // comedy / trivia / other) with counts + titles so Nick can eyeball the
       // music/non-music separation before trusting it to hide shows.
@@ -4185,8 +4169,6 @@ function render(){
 
   { const bc = bandMatchChips(); if(bc) wrap.appendChild(bc); }
   { const vc = venueMatchChips(); if(vc) wrap.appendChild(vc); }
-
-  if(PX_CARDS) wrap.appendChild(lookSwitch());
 
   if(state.byHood && !state.picks){
     // DAY-first, NEIGHBORHOOD-second: day headers in date order, each containing
@@ -4231,6 +4213,7 @@ function render(){
     });
     if(plainHome) mountPromo(wrap);
     if(PX_CARDS && matchMedia('(max-width:600px)').matches) firstShowUp(wrap);
+    paintDayJumps(days.map(function(x){ return x[0]; }));
   } else {
     wrap.appendChild(listOf(list, true));
   }
@@ -5244,7 +5227,6 @@ function renderVenues(){
     if(!q) head.insertAdjacentHTML('beforeend', '<div class="venue-most" data-vmost hidden></div>');
     wrap.appendChild(head);
     if(!isOnlineVenue(vname)) mountVenuePhoto(head, vname);
-    if(PX_CARDS) wrap.appendChild(lookSwitch());
     if(!pastMode){
       if(vshows.length){
         venueCalendar(wrap, vshows);
@@ -5430,28 +5412,14 @@ function pxDay(d){
   const x = new Date(d + 'T12:00:00'); if(isNaN(x)) return '';
   return x.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + x.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
-// On a phone the first show comes right after the date (Jan 1 2027, Nick's iPhone had five things above it): the switch sits in the
-// date's own row, and the giveaway, photos and people strips wait a few shows down.
+// On a phone the first show comes first (Jan 1 2027, Nick's iPhone had five things above it): the giveaway, photos and people
+// strips wait a few shows down.
 function firstShowUp(wrap){
-  const head = wrap.querySelector('.daygroup .dayhead'), sw = wrap.querySelector(':scope > .look-sw');
-  if(head && sw){
-    const d = document.createElement('span'); d.className = 'dh-day';
-    [].slice.call(head.childNodes).forEach(function(x){ if(x.nodeType === 3) d.appendChild(x); });
-    head.prepend(d); head.appendChild(sw);
-  }
   const list = wrap.querySelector('.daygroup .list'); if(!list) return;
   const cards = list.querySelectorAll(':scope > .scard'), at = cards[Math.min(5, cards.length - 1)]; if(!at) return;
   const box = document.createElement('div'); box.className = 'feed-extra';
   wrap.querySelectorAll(':scope > :is(.gw-banner,.ph-strip,.pymk)').forEach(function(x){ box.appendChild(x); });
   if(box.firstChild) at.after(box);
-}
-// Photos or a short list: the switch over the listings (phones only, see rosLook).
-function lookSwitch(){
-  const d = document.createElement('div');
-  d.className = 'look-sw'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'How shows are listed');
-  d.innerHTML = '<button type="button" data-look="photos">Photos</button><button type="button" data-look="rows">Short list</button>';
-  if(window.rosLook) rosLook(null, d);   // it isn't on the page yet
-  return d;
 }
 function listOf(items, showDate){
   const l=document.createElement('div');
@@ -8168,7 +8136,6 @@ async function renderProfileRoute(handle){
   // viewer may see it. An empty list and "not allowed" look the same on the
   // wire by design; upcoming_visibility (public in the header row) is what
   // lets the page word the difference.
-  if(PX_CARDS) page.appendChild(lookSwitch());
   var up = document.createElement('section');
   up.className = 'pf-section';
   up.innerHTML = '<h3 class="pf-section-head">Upcoming shows</h3>';
@@ -13186,6 +13153,19 @@ $('#followingToggle').addEventListener('click',()=>{
 // presses the matching pill, so the filter logic is unchanged.
 // Phones: one dropdown for every section (Sep 22 2026). Picking a section
 // presses its toggle if it isn't already on; "All shows" is the logo.
+// The website's phone list has no day headings (Jan 1 2027), so Browse also jumps to a day: the next ten that have shows.
+function paintDayJumps(days){
+  const g = document.getElementById('phoneBrowseDays'); if(!g) return;
+  const today = cityToday();
+  g.innerHTML = (PX_CARDS ? days.slice(0, 10) : []).map(function(d){ return '<option value="day:' + d + '">' + (d === today ? 'Today' : pxDay(d)) + '</option>'; }).join('');
+  g.hidden = !g.firstChild; g.disabled = !g.firstChild;
+  const h = document.getElementById('phoneBrowseHeat'); if(h) h.hidden = !(PX_CARDS && days.length && document.querySelector('#results .heat-btn'));
+}
+function goToDay(d){
+  if(_feedPager && _feedPager.untilDay) _feedPager.untilDay(d);
+  const c = document.querySelector('#results .daygroup[data-day="' + d + '"] .scard'); if(!c) return;
+  window.scrollTo({ top: c === document.querySelector('#results .scard') ? 0 : c.getBoundingClientRect().top + window.scrollY - 116, behavior: 'instant' });   // the header and its search row
+}
 $('#phoneBrowse').addEventListener('change', e => {
   const v = e.target.value;
   const ids = { tonight:'tonightToggle', thisweek:'thisWeekToggle', picks:'picksToggle', venues:'venuesToggle',
@@ -13194,6 +13174,8 @@ $('#phoneBrowse').addEventListener('change', e => {
   if(v === 'all' || !v){ goHome(); return; }
   if(v === 'stories'){ location.hash = '#/stories'; return; }
   if(v === 'history'){ location.hash = '#/history'; return; }
+  if(v === 'heat'){ e.target.value = ''; const b = document.querySelector('#results [data-heat-on]'); if(b) b.click(); return; }
+  if(/^day:/.test(v)){ e.target.value = ''; goToDay(v.slice(4)); return; }
   const t = ids[v] && document.getElementById(ids[v]);
   if(t && !t.classList.contains('on')) t.click();
 });
