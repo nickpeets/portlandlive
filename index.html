@@ -2135,7 +2135,7 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
   <div class="foot-links foot-when"><a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">Venues</a></div>
   <div class="foot-links foot-cities"><a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a> &middot; <a href="/bayarea/">Bay Area</a></div>
   <div class="foot-links foot-small"><a href="#/about">About &amp; FAQ</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
-  <div class="foot-small">&copy; 2026 Scholls Development LLC</div>
+  <div class="foot-small">&copy; <span id="footYear">2027</span> Scholls Development LLC<script>document.getElementById("footYear").textContent = Math.max(2027, new Date().getFullYear());</script></div>
 </footer>
 <!-- GoatCounter: visit counts, no cookies, no identification. The code is
      Nick's site code from goatcounter.com. -->
@@ -6452,8 +6452,7 @@ async function renderUnsubscribeRoute(route){
 // The email box in the show list (Dec 31 2026, Nick picked it over a popup): the Thursday letter without an account.
 // After the third show, on the website only, for people not signed in. The address does nothing until its owner taps
 // the link we mail (supabase/schema-newsletter-signup.sql). A new city needs a line here and its header picture.
-// The Bay Area (bay: 'bayarea') joins once it has its own mailing list (Jan 1 2027).
-const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin' };
+const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin', bay: 'bayarea' };
 const NLB = { draft: '', sent: false };
 function nlBoxWanted(){
   try{

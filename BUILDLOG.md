@@ -14,6 +14,13 @@ bands now fill dates no other source has (fill-only, like the Crystal). Also fix
 room. The live tags inside High Water Mark's links were not seen, so its reader goes by text and the test tries three layouts. Everything else looked at,
 and why it was left out, is in sorting/venues.json. Next best: Portland Comedy Theater (ComedySportz), once its Eventbrite series dates can be read.
 
+### 2027-01-01 -- The Bay Area on the Newsletter city page, without a fourth mailing list
+Nick: "Bay Area not showing on the newsletter setting", "I'm not going to pay $40" and "I don't want any throttling" (Resend's free plan has three
+lists, all used; sending one by one would have been held to a daily limit). Austin's list now also holds every later city, split by Resend Topic: a letter
+with a city's Topic reaches only people opted in to it. Letters are unlimited and Unsubscribe is still Resend's; the free limit is 1,000 people over all
+cities. Portland and Seattle are untouched. A new city is one line of SQL. Run supabase/schema-newsletter-topics.sql BEFORE this goes out. Also: the
+letter skips swear words and a club's own nightly show, knows the Bay's comedy clubs, and the (c) year in the footers keeps itself current.
+
 ### 2027-01-01 -- Website: a real top bar when you're signed in, and a better profile page
 Nick asked for a better profile page, notifications and messaging at the very top. Signed in on the website (`html.tb-on`), the bar says Messages,
 Notifications and you, with your picture; the panels' words are bigger; the account menu is four or five short rows with the forms behind Settings. A
