@@ -3054,6 +3054,14 @@ def denver_check():
     for a, b in (("Paramount Theatre", "Paramount Theatre Denver"), ("Fox Theatre & Cafe", "Fox Theatre Boulder"), ("The Basement at Club Vinyl", "Club Vinyl")):
         if cd.clean_tm_venue(a) != b or b not in cd.VENUES:
             bad.append(("names", a, cd.clean_tm_venue(a)))
+    import json as _json
+    import build_city as _bc
+    _bc.set_clock(cd)
+    sq = _json.dumps({"website": {"timeZone": "America/New_York"}, "upcoming": [{"title": "The Munchies", "startDate": 1798857000593, "fullUrl": "/a"}]})
+    got = [(r["date"], r["time"]) for r in cd._sq("Herb's", "https://www.herbsbar.com/x")(sq, T)]
+    if got != [("2027-01-01", "9:30 PM")]:
+        bad.append(("Squarespace clock", got))
+    _bc.set_clock(type("P", (), {"TZ": "America/Los_Angeles"}))
     if cd._page_times("<p>Saturday, Jan 02 2027 6:30PM</p><p>Saturday, Jan 02 2027 8:45PM</p><p>Friday, Jan 01 2027 7:00PM</p>", "2027-01-02") != ["6:30 PM", "8:45 PM"]:
         bad.append(("two shows a night",))
     if not cd.ADD_ON.search("Paramount Theatre Club Seating: David Spade") or cd.ADD_ON.search("David Spade: I Got A Feel For It"):

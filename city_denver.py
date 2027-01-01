@@ -327,8 +327,27 @@ def _pick_tribe(room, page, cats, comedy=False):
     return read
 
 
+def _site_clock(text):
+    """A Squarespace page prints its times in the time zone set on that site, which isn't always the room's (Herb's is set to
+    New York). Shift those, so a show typed in as 9:30 PM is listed at 9:30 PM."""
+    import datetime as _dt
+    import json as _json
+    from zoneinfo import ZoneInfo
+    try:
+        data = _json.loads(text)
+        site, city = ZoneInfo(data["website"]["timeZone"]), ZoneInfo(TZ)
+    except Exception:
+        return text
+    for e in data.get("upcoming") or []:
+        if e.get("startDate"):
+            wall = _dt.datetime.fromtimestamp(e["startDate"] / 1000, _dt.timezone.utc).astimezone(site).replace(tzinfo=None)
+            e["startDate"] = int(wall.replace(tzinfo=city).timestamp() * 1000)
+    return _json.dumps(data)
+
+
 def _sq(room, page, comedy=False):
     def read(text, today):
+        text = _site_clock(text)
         rows = [r for r in readers.squarespace(room, page)(text, today) if not _SKIP.search(r["title"])]
         return [dict(r, contentType="comedy") for r in rows] if comedy else rows
     return read

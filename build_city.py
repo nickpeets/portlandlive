@@ -54,6 +54,8 @@ def set_clock(city):
     import seo_pages
     TZ = getattr(city, "TZ", "America/Los_Angeles")
     bs._sv()._ASP_PDT = ZoneInfo(TZ)
+    import scrape_venues                       # the city files' own readers import this second copy, which stayed on Pacific
+    scrape_venues._ASP_PDT = ZoneInfo(TZ)
     seo_pages.PT = ZoneInfo(TZ)
     seo_pages.PT_NAME = TZ
     import fetch_headless
