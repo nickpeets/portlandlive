@@ -103,6 +103,13 @@ begin
     execute replace(d, '''Weekly '' || c.name || '' '' || v_day, ''send'', true))',
       '''Weekly '' || c.name || '' '' || v_day, ''send'', true) || case when c.topic_id is null then ''{}''::jsonb else jsonb_build_object(''topic_id'', c.topic_id) end)');
   end if;
+  -- Everyone who picked the city has since unsubscribed: Resend refuses the letter, and that is fine, not a failure.
+  d := pg_get_functiondef('public._newsletter_city_tick(public.newsletter_cities,date,int)'::regprocedure);
+  if position('no contacts' in d) = 0 then
+    if position('if r.status_code between 200 and 299 and v_json ? ''id'' then' in d) = 0 then raise exception '_newsletter_city_tick: sending step not found'; end if;
+    execute replace(d, 'if r.status_code between 200 and 299 and v_json ? ''id'' then',
+      'if (r.status_code between 200 and 299 and v_json ? ''id'') or v_json ->> ''message'' ilike ''%no contacts%'' then');
+  end if;
   d := pg_get_functiondef('public.miracle_alert_sweep()'::regprocedure);
   if position('topic_id' in d) = 0 then
     if position('''Miracle: '' || r.show_slug, ''send'', true))' in d) = 0 or position('trim(c.segment_id) as seg' in d) = 0
