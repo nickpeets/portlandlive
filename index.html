@@ -15584,14 +15584,10 @@ html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
     // Delegate in capture phase: cards render dynamically, and stopPropagation keeps
     // the click from reaching card handlers (heart / ticket / navigation).
     document.addEventListener("click", function(e){
-      // The gradient .s-scrim sits above the img, so clicks land on it, not the img.
-      // Resolve to the enclosing .s-media and use its artwork img (if any).
-      var media = e.target && e.target.closest ? e.target.closest(".s-media") : null;
-      // In the photo listings the photo is most of the listing, so it opens the show like the rest of it (Nick,
-      // Dec 31 2026). The show page has the whole picture.
-      if(media && media.closest(".px .list:not(.plain)")) return;
-      // The short list on a phone too: a tap anywhere in a listing opens the show.
-      if(media && !media.closest(".show-detail-card") && media.closest("html:not(.ros-app) .scard") && matchMedia("(max-width:600px)").matches) return;
+      // One rule everywhere (Nick, Dec 31 2026 and Jan 1 2027): a picture in any list opens the show, like the rest of the
+      // listing. The whole picture opens only from the show's own page: .sp-poster on the website, .s-media in the apps.
+      // The gradient .s-scrim sits above the img, so resolve to the box around both.
+      var media = e.target && e.target.closest ? e.target.closest(".sp-poster, .show-detail-card .s-media") : null;
       var zi = media ? media.querySelector('img.s-img--zoom[data-lb="1"]') : null;
       if(zi){
         var src = zi.getAttribute("src");
