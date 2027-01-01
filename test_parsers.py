@@ -3479,6 +3479,33 @@ def venue_hunt_portland_check():
     print("  ok   venue hunt portland            Book Pub months, High Limit's Afton list, High Water Mark's TreeTix nights, Rock Creek, Edgefield and Grand Lodge house music")
 
 
+def city_clock_check():
+    """Jan 1 2027: Batch, Mayfair and Little Longhorn (Austin) were two hours early: set_clock() missed the copy of
+    scrape_venues that the city files use. Read through each city's own readers, not through sv."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    import build_city as bc, city_austin as ca, city_bayarea as cb, city_seattle as cs
+    T, bad = _dt.date(2027, 1, 1), []
+    at = _dt.datetime(2027, 1, 3, 19, 0, tzinfo=_dt.timezone.utc)      # 1 PM in Austin, 11 AM on the coast
+    sqs = json.dumps({"upcoming": [{"title": "Sunday Bluegrass Jam", "startDate": int(at.timestamp() * 1000), "fullUrl": "/e/jam"}]})
+    ics = ("BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20270103T190000Z\nSUMMARY:One Night Band\nEND:VEVENT\n"
+           "BEGIN:VEVENT\nDTSTART;TZID=America/Chicago:20270104T210000\nSUMMARY:Typed Zone Band\nEND:VEVENT\nEND:VCALENDAR\n")
+    try:
+        for city, want in ((ca, "1:00 PM"), (cs, "11:00 AM"), (cb, "11:00 AM"), (ca, "1:00 PM")):
+            bc.set_clock(city)
+            got = [r["time"] for r in ca._sqs("Batch", "https://www.batchatx.com/new-events")(sqs, T)]
+            got += [r["time"] for r in ca._gcal("Little Longhorn Saloon", "https://x.test")(ics, T)]
+            if got != [want, want, "9:00 PM"]:
+                bad.append(f"{city.__name__}: {got}, wanted {want}")
+            if cs._sv()._ASP_PDT != ZoneInfo(bc.TZ) or bc.bs._sv()._ASP_PDT != ZoneInfo(bc.TZ):
+                bad.append(f"{city.__name__}: the two copies of scrape_venues are on different clocks")
+    finally:
+        bc.set_clock(cs)
+    if bad:
+        raise SystemExit("FAIL city clock: " + "; ".join(bad))
+    print("  ok   city clock                     Austin's shared readers run on Austin time; Seattle and the Bay Area stay Pacific")
+
+
 def jan1_repair_check():
     """Jan 1 2027: on New Year's Day December's leftovers came back as December 2027; Little Red Hen's page was still
     December; Donn's Depot, Cactus Cafe and Wolves & People were read only as far as their first page."""
@@ -3629,4 +3656,5 @@ if __name__ == "__main__":
     dec29_crystal_fill_check()
     dec30_event_page_times_check()
     jan1_repair_check()
+    city_clock_check()
     venue_hunt_portland_check()
