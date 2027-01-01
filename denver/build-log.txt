@@ -1,0 +1,62 @@
+Denver: build for 2027-01-01
+  Ticketmaster: 0 skipped as rescheduled (venue date kept), 5 skipped as cancelled/offsale
+  Ticketmaster: 1049 events -> 69 matched to venue rows, 955 added
+  Not shows: 1 row(s) dropped
+      - Summit Music Hall: Emo Night Karaoke
+  Show kinds: {'other': 12}
+  Same-act twins: 1 row(s) merged into the listing already there (one act, one room, one night)
+  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
+  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
+  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
+  Affiliate links: 229 Ticketmaster, 0 Vivid resale, of 953 shows
+  Affiliate audit: 229 tracked link(s); 0 need a look
+::warning::Denver affiliate links: no Vivid resale links (catalog not fetched, or VIVID_ZIPS / VIVID_ALIASES don't fit this city)
+  HEALTH: venue Affiliate links, kind note, text no Vivid resale links (catalog not fetched, or VIVID_ZIPS / VIVID_ALIASES don't fit this city)
+  band edits: 5
+  Act keys: 872 rows with acts, 872 first seen today (872 upcoming)
+  note: posters: www.ticketweb.com: ChallengeError: challenge status 403 from https://www.ticketweb.com/event/morgan-seatree-the-bas
+  Posters: 0 show(s) had none, 0 still do; 133 page(s) opened; {"the show's own page": 80, "the act's own photo": 39, 'the same show on another night': 170}
+  Map: 50 of 50 rooms have a spot
+Archive: +7 new past show(s), 7 total in archive.json
+  Pages: 953 show pages, 50 venue pages; 0 festival pages; hubs tonight 7, week 24, weekend 19 (/denver)
+Wrote 953 Denver shows across 49 venues ({'ticketmaster': 953}); 50 rooms in venues.json
+     211  La Rumba
+      82  Red Rocks Amphitheatre
+      59  Mission Ballroom
+      55  Paramount Theatre
+      50  Boettcher Hall
+      48  Bluebird Theatre
+      46  Marquis
+      46  Summit Music Hall
+      34  Ogden Theatre
+      30  Denver Improv
+      29  Fillmore Auditorium (Denver)
+      27  Ophelia's Electric Soapbox
+      23  Gothic Theatre
+      22  Ball Arena
+      21  Meow Wolf Denver
+      17  Meow Wolf Denver Convergence Station
+      16  The Church Nightclub
+      16  The Basement at Club Vinyl
+      14  Club Vinyl
+      13  Boulder Theater
+      12  Stampede
+      10  Cervantes Masterpiece Ballroom
+       8  Bellco Theatre
+       6  Stampede - Aurora
+       6  Gates Concert Hall
+       6  Fox Theatre & Cafe
+       4  ReelWorks Denver
+       4  Oriental Theater
+       4  Oriental Theatre
+       4  Skylark Lounge
+       3  Cervantes Other Side
+       3  Comedy Works South
+       3  Auraria Campus
+       3  Fiddlers Green Amphitheatre
+       2  Chautauqua Auditorium
+       2  Empower Field At Mile High
+       2  DICK'S Sporting Goods Park
+       1  Holiday Theater - MCA Denver
+       1  Globe Hall
+       1  Moon Room at Summit
