@@ -4,6 +4,11 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- The app's tab bar wears the city's color
+Nick, on Swipe: "the bottom nav could be better or a color to distinguish the two sets of buttons". The tab bar was the same cream as the
+round buttons above it. It now uses the header's color (`--water-dd`: green, purple, burnt orange), with the open tab on a cream pill. Same
+height, with the icons and labels centered in it. A long press on a tab or a round button no longer selects its label as text.
+
 ### 2027-01-01 -- No stray backslash in show names; Edit details in the app
 Nick: "there is a \ in the show listing i cant edit". Google calendars write a comma as `\,`, and the Switchback and Wild Hare readers kept the
 backslash in the show's name. They read it properly now (a check in test_parsers.py holds it), and the one listing it had reached is fixed.

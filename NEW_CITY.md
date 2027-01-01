@@ -28,6 +28,10 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
 6. `python3 sort_check.py --city <key>`: judge the odd titles. Comedy, bands and other events must be sorted right.
 7. Add a saved page and a test for every new reader (test_parsers.py). Set `MIN_SHOWS` to about half a normal night.
 
+8. `python3 same_names.py`: every room name this city shares with another (Nick, Jan 1 2027, after Austin's Paramount showed
+   Portland's photo and address). Each must have its own address. Open those venue pages and look at the picture too. A
+   name that really is one place goes in `ONE_ROOM` there and `VENUE_ONE_ROOM` in index.html. Every build repeats the check.
+
 ## 3. Its look
 
 - Masthead: `python3 new_city.py lettering <key> font.ttf "#color"`. Tall, thin, a different style per city, never script

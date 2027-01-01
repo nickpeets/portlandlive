@@ -6634,12 +6634,18 @@ function venueMostPlayed(rows){
 // The venue's photo across the top of its page, set by a moderator (Set /
 // Remove under the header). Stored in the posters bucket under venues/.
 const VENUE_PHOTO_CACHE = {};
+// Two cities can have a room of the same name (Jan 1 2027: Austin's and Seattle's Paramount Theatre wore Portland's photo). Portland's
+// photos keep the bare name; any other city's are kept as "austin/Paramount Theatre". VENUE_ONE_ROOM: names that are one
+// place listed in two cities, so they share a photo (same list as ONE_ROOM in same_names.py).
+const VENUE_ONE_ROOM = ["Gorge Amphitheatre"];
+function venuePhotoKey(vname){ const b = cityBase().slice(1); return !b || VENUE_ONE_ROOM.indexOf(vname) >= 0 ? vname : b + '/' + vname; }
 async function mountVenuePhoto(head, vname){
   const sb = window.__plAuth; if(!sb || !head) return;
-  let url = VENUE_PHOTO_CACHE[vname];
+  const pkey = venuePhotoKey(vname);
+  let url = VENUE_PHOTO_CACHE[pkey];
   if(url === undefined){
-    try{ const r = await sb.rpc('venue_photo', { p_venue: vname }); url = (r && !r.error && typeof r.data === 'string') ? r.data : ''; }catch(_){ url = ''; }
-    VENUE_PHOTO_CACHE[vname] = url;
+    try{ const r = await sb.rpc('venue_photo', { p_venue: pkey }); url = (r && !r.error && typeof r.data === 'string') ? r.data : ''; }catch(_){ url = ''; }
+    VENUE_PHOTO_CACHE[pkey] = url;
   }
   if(!head.isConnected) return;
   function paint(){
@@ -6661,15 +6667,15 @@ async function mountVenuePhoto(head, vname){
     + '<span class="poster-edit-note" data-vp-note></span>';
   head.appendChild(box);
   const note = box.querySelector('[data-vp-note]');
-  const path = 'venues/' + venueSlug(vname).slice(0, 150) + '.jpg';
+  const path = 'venues/' + venueSlug(pkey).slice(0, 150) + '.jpg';
   box.addEventListener('click', async function(e){
     if(e.target.closest('[data-vp-pick]')){ box.querySelector('[data-vp-file]').click(); return; }
     if(e.target.closest('[data-vp-clear]')){
       if(!confirm('Remove this venue\u2019s photo?')) return;
-      const r = await sb.rpc('set_venue_photo', { p_venue: vname, p_image_url: null });
+      const r = await sb.rpc('set_venue_photo', { p_venue: pkey, p_image_url: null });
       if(r.error){ note.textContent = 'Couldn\u2019t remove: ' + r.error.message; return; }
       try{ await sb.storage.from('posters').remove([path]); }catch(_){}
-      url = ''; VENUE_PHOTO_CACHE[vname] = ''; paint();
+      url = ''; VENUE_PHOTO_CACHE[pkey] = ''; paint();
       box.querySelector('[data-vp-clear]').hidden = true;
       box.querySelector('[data-vp-pick]').innerHTML = '&#128444; Set venue photo';
       note.textContent = 'Removed.';
@@ -6683,9 +6689,9 @@ async function mountVenuePhoto(head, vname){
       const up = await sb.storage.from('posters').upload(path, out.blob, { contentType: 'image/jpeg', upsert: true });
       if(up.error){ note.textContent = 'Upload failed: ' + up.error.message; return; }
       const u = sb.storage.from('posters').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
-      const r = await sb.rpc('set_venue_photo', { p_venue: vname, p_image_url: u });
+      const r = await sb.rpc('set_venue_photo', { p_venue: pkey, p_image_url: u });
       if(r.error){ note.textContent = 'Couldn\u2019t save: ' + r.error.message; return; }
-      url = u; VENUE_PHOTO_CACHE[vname] = u; paint();
+      url = u; VENUE_PHOTO_CACHE[pkey] = u; paint();
       box.querySelector('[data-vp-clear]').hidden = false;
       box.querySelector('[data-vp-pick]').innerHTML = '&#128444; Change venue photo';
       note.textContent = 'Saved. It\u2019s the venue\u2019s share picture from the next build.';
@@ -16496,7 +16502,7 @@ html.ros-app .sw-x{display:none}
 /* In the app, sign-in is email only: Google blocks its sign-in inside app web views, and an
    Apple/Google redirect would leave the app (Tomatoes does the same). */
 html.ros-app:not(.ros-native-login) #authOAuth{display:none !important}
-html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tabbar);padding-bottom:var(--tabpad);box-sizing:border-box;background:#fbf6ea;border-top:1px solid #ddd0b2;justify-content:space-around;align-items:center}
+html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tabbar);padding-bottom:var(--tabpad);box-sizing:border-box;background:var(--water-dd);justify-content:space-around;align-items:center}
 #appTabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;min-height:52px;justify-content:center;border:0;background:transparent;cursor:pointer;color:#7c6a55;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0}
 #appTabs button.on{color:var(--rust);font-weight:600}
 #appTabs svg{width:24px;height:24px}
@@ -16608,7 +16614,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-more{border-top:1px solid #e6dbc3;margin:4px 8px 0;padding:10px 4px 6px;font-family:'Bitter',serif;font-size:13px;color:#6b5444}
 .city-more a{color:var(--rust-text)}
 .city-scrim{position:fixed;inset:0;background:rgba(36,26,18,.45);z-index:1999}.city-scrim.is-web{background:transparent}   /* the right end of the header is kept for the city switch */
-#appTabs .tab-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;line-height:18px;text-align:center;letter-spacing:0}
+#appTabs .tab-badge{position:absolute;top:calc(50% - 25px);left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;line-height:18px;text-align:center;letter-spacing:0}
 #appTabs .tab-badge[hidden]{display:none}
 /* The feed-top folds (Latest photos, People you may know) were drawn for the green site: white-on-cream ghosts here. */
 html.ros-app .ph-strip-head{background:#fffaf0;border:1px solid #e4d8bd;color:#3a2a1e;border-radius:14px}
@@ -16629,7 +16635,7 @@ html.ros-app .sw-when{color:#f3b07c}
 html.ros-app .sw-chip{font-size:12px;padding:2px 8px;border-color:rgba(243,234,215,.7)}
 html.ros-app .sw-tally{color:#d9cdb4}
 html.ros-app .sw-more{right:18px;bottom:18px}
-html.ros-app .sw-acts{padding:12px 16px 10px}
+html.ros-app .sw-acts{padding:12px 16px}
 html.ros-app .sw-card{box-shadow:0 8px 24px rgba(74,53,38,.28)}
 
 /* ---- App list rows (Following / Venue / Band / You): date block, poster thumb, title, venue + time ---- */
@@ -16843,9 +16849,16 @@ html.ros-app .pf-page{color:#4a3526}
    Body text 16px+, titles 19px+, darker inks on cream. */
 html.ros-app.ros-inset{--sat:0px !important;--sab:0px !important;--tabpad:6px !important;--tabbar:56px !important}
 /* Tab bar: 58pt of icons + labels, then only the home-indicator inset. */
-html.ros-app #appTabs{align-items:flex-start}
-html.ros-app #appTabs button{height:50px;min-height:50px;font-size:11.5px;gap:3px;color:#5f4e3e;padding-top:2px}
-html.ros-app #appTabs button.on{color:var(--rust-text)}
+/* Icon and label sit in the middle of the whole bar, nudged up a hair for the home indicator, so the space above and below matches. */
+html.ros-app #appTabs{align-items:stretch;padding-bottom:calc(var(--tabpad) * .2)}
+/* Jan 1 2027 (Nick: "a color to distinguish the two sets of buttons"): the bar wears the city's header color, so it
+   never reads as one group with Swipe's round buttons. The open tab's icon sits on a cream pill. */
+html.ros-app #appTabs button{height:auto;min-height:0;font-size:11.5px;line-height:15px;gap:2px;color:rgba(251,246,234,.88)}
+html.ros-app #appTabs button.on{color:#fbf6ea}
+html.ros-app #appTabs button.on svg{background:#fbf6ea;color:var(--water-dd)}
+html.ros-app #appTabs .tab-badge{box-shadow:0 0 0 1.5px #fbf6ea}
+/* A long press used to select the labels as text. */
+html.ros-app #appTabs,html.ros-app .sw-acts{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 /* Rows */
 .ar{align-items:flex-start;gap:14px;padding:12px;border-radius:16px;background:#fffaf0;border:1px solid #e4d8bd;color:#3a2a1e;margin:0 0 10px}
 .ar.tonight{border-color:var(--rust-line);box-shadow:inset 4px 0 0 var(--rust)}
@@ -17100,7 +17113,7 @@ html.ros-app .dayhead .count{font-size:14px}
 /* ===== APP LOOK, ROUND 3 (Dec 13 2026, Nick: "followers and following list needs work, still VERY small";
    tab bar still too tall). App only. */
 /* Tab bar: 50pt of icon + label, then half the home-indicator inset (Instagram/Spotify height). */
-html.ros-app #appTabs svg{width:24px;height:24px}
+html.ros-app #appTabs svg{width:22px;height:22px;padding:2px 14px;border-radius:13px;box-sizing:content-box}
 /* Profile head, tighter: avatar beside name, then big stat numbers. */
 html.ros-app .pf-page.ap-you .pf-head{padding:14px 16px 16px;gap:14px;align-items:center;flex-wrap:wrap}
 html.ros-app .pf-page.ap-you .pf-head > .av{width:68px;height:68px;min-width:68px;font-size:27px}
