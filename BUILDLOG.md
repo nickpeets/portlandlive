@@ -4,6 +4,13 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Phone listings: one flick, one show, one look
+Nick, on an iPhone: "The scrolling was weird ... It should probably just be a flick up to go to the next show", and "I'm kind of
+hung up on the date display and the toggle ... we've just got to prescribe how it's going to look." On the phone website a flick, hard
+or soft, now moves exactly one show (assets/flick.js replaces the browser's own snapping, which skipped shows or sprang back). The
+Photos / Short list switch is gone, and so are the day headings: every show says its own date, and Browse has "Go to a day" and
+Heating Up. The search row under the header no longer pushes the page down as it appears. Apps and computers are unchanged.
+
 ### 2027-01-01 -- Header on one line, one button
 Nick's iPhone dropped Sign in and the bookmark to a second line ("The wrap looks no good"), and "why would you need a bookmark icon
 and a sign-in?" Signed out, the website header now shows only Sign in; signed in, only the menu, with a person instead of a bookmark.
@@ -1737,3 +1744,5 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 - 2026-12-31: Affiliate links in every city (Nick: "make sure affiliates are working in seattle and any subsequent city"). Seattle's were fine in the feed (219 Ticketmaster, 448 Vivid of 985). Found: the Vivid matcher only read Oregon and Washington addresses even when a city gave its own ZIPs, so Austin's private builds got 0 resale links. ZIPs alone now decide, and a catalog name may end in the city's own name or state. Every city build prints its affiliate counts, runs the link audit Portland has, and warns when a kind is missing altogether (build_city.link_check). A new city needs VIVID_ZIPS (and VIVID_ALIASES for odd room names) in its city file. TicketWeb stays a plain link: not confirmed as covered.
 
 - 2026-12-31: Seattle's show pages work like Portland's (Nick: "show pages not showing up on ROS seattle...make sure it works exactly as Portland"). On rainorshows.com/seattle every show opened empty: the app couldn't read its own /seattle/show/<slug>/ address. Also: Seattle shows shared or reloaded from the app went to a Portland address that doesn't exist (404.html now forwards the ones already sent); a show link opened in the app could stay blank when the listings loaded first (any city); an alert for another city's show switches city. Seattle now keeps its past shows (seattle/archive.json, filled back to Dec 14) and their pages, so shared links last past show day.
+
+- 2027-01-01: Olsen Run Comedy Club, Eugene (Nick: "just booked Dave Attell. So I think you probably need that venue"). Read from the club's own shop list (olsenrun.com, Shopify): one row per showtime with price and per-show sold out. Further Out, like the other Eugene rooms. Tribute bands there stay music.

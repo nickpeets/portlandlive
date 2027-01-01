@@ -29,11 +29,11 @@ function tick(ts){
   g.clearRect(0, 0, w, h);
   for(i = 0; i < drops.length; i++){
     d = drops[i]; var y0 = d.y; d.y += d.v * dt; d.x -= d.v * dt * .27;
-    if(d.z > .35) for(k = 0; k < R.length; k++) if(d.x > R[k].left + 6 && d.x < R[k].right - 6){ var e = cards[k]._edge, off = e ? e(d.x - R[k].left) : 0, top = R[k].top + off; if(d.y > top && (y0 <= top || (e && d.y < top + 40))){ if(splash.length < 40) splash.push({ c: cards[k], x: d.x, off: off, a: 0, z: d.z }); d.y = h + 99; break; } }
+    if(d.z > .35) for(k = 0; k < R.length; k++) if(y0 <= R[k].top && d.y > R[k].top && d.x > R[k].left + 6 && d.x < R[k].right - 6){ if(splash.length < 40) splash.push({ c: cards[k], x: d.x, a: 0, z: d.z }); d.y = h + 99; break; }
     if(d.y - d.l > h){ drops[i] = one(false); continue; }
     g.globalAlpha = .1 + d.z * .2; g.lineWidth = 1.1 + d.z * 1.1; g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.x + d.l * .27, d.y - d.l); g.stroke();
   }
-  splash = splash.filter(function(s){ s.a += dt * 3.2; if(s.a >= 1) return false; var y = s.c.getBoundingClientRect().top + s.off; g.globalAlpha = (1 - s.a) * .5;
+  splash = splash.filter(function(s){ s.a += dt * 3.2; if(s.a >= 1) return false; var y = s.c.getBoundingClientRect().top; g.globalAlpha = (1 - s.a) * .5;
     for(var j = -1; j < 2; j++){ g.beginPath(); g.arc(s.x + j * 9 * s.a, y - 2 - Math.sin(s.a * Math.PI) * (j ? 7 : 11), 1 + s.z * .6, 0, 6.3); g.fill(); } return true; });
 }
 function go(){ if(on && !raf && !document.hidden){ last = performance.now(); raf = requestAnimationFrame(tick); } }

@@ -142,6 +142,7 @@ VENUE_INFO = {
     "Domino Room": ("Bend", "51 NW Greenwood Ave, Bend, OR 97701"),
     "45 East": ("Central Eastside", "315 SE 3rd Ave, Portland, OR 97214"),
     "WOW Hall": ("Eugene", "291 W 8th Ave, Eugene, OR 97401"),
+    "Olsen Run Comedy Club": ("Eugene", "44 E 7th Ave, Eugene, OR 97401"),
     "PRAx": ("Corvallis", "470 SW 15th St, Corvallis, OR 97331"),   # Oregon State arts center (Dec 15 2026)
     "Lola's Room": ("Downtown", "1332 W Burnside St (upstairs at the Crystal)"),
     "Haymaker": ("Overlook", "1223 N Killingsworth St, Portland, OR 97217"),
@@ -9081,6 +9082,83 @@ def parse_wowhall(text, today):
 
 
 
+# ---- Olsen Run Comedy Club & Lounge (44 E 7th Ave, Eugene). Jan 1 2027, Nick:
+# "just booked Dave Attell. So I think you probably need that venue." The site
+# is a Shopify shop: each act is a product, each set a variant whose options are
+# DATE ("FRIDAY - FEBRUARY 26th 2027"), TIME ("8:30PM - LATE SHOW") and often
+# TICKET TYPE. One row per date and time, the cheapest ticket as the price; a
+# set is sold out when none of its tickets can be bought. Gift cards have no
+# DATE. AXS resells some of these; the club's own page is the real box office.
+_OLSEN_DATE = re.compile(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b[\s,-]*(20\d\d)")
+_OLSEN_TIME = re.compile(r"(?i)\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b")
+
+
+def _olsen_title(s):
+    """'SHENG WANG - WORK IN PROGRESS' -> 'Sheng Wang: Work in Progress'; T.J. and O'Brien keep their capitals."""
+    s = re.sub(r"\s+", " ", _unhtml(s)).strip()
+    if s.upper() == s:
+        small = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with"}
+        up = lambda m: m.group(0).upper()
+        words = s.lower().split(" ")
+        for i, w in enumerate(words):
+            if i == 0 or w not in small or words[i - 1] == "-":
+                w = re.sub(r"(?<![\w'\u2019])\w", up, w)
+                words[i] = re.sub(r"(?<=^[OD]['\u2019])\w", up, w)
+        s = " ".join(words)
+    return re.sub(r"\s+[-\u2013\u2014]\s+", ": ", s, count=1)
+
+
+def parse_olsenrun(text, today):
+    try:
+        products = json.loads(text or "").get("products") or []
+    except Exception:
+        return []
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    out = []
+    for p in products:
+        names = [(o.get("name") or "").strip().lower() for o in p.get("options") or []]
+        if "date" not in names or "time" not in names:
+            continue
+        kd, kt = "option%d" % (names.index("date") + 1), "option%d" % (names.index("time") + 1)
+        sets = {}
+        for v in p.get("variants") or []:
+            m, t = _OLSEN_DATE.search(v.get(kd) or ""), _OLSEN_TIME.search(v.get(kt) or "")
+            if not m:
+                continue
+            try:
+                d = datetime.date(int(m.group(3)), MONTHS[m.group(1)[:3].title()], int(m.group(2)))
+            except ValueError:
+                continue
+            tm = _hhmm(int(t.group(1)) % 12 + (12 if t.group(3).lower() == "p" else 0), int(t.group(2) or 0)) if t else ""
+            sets.setdefault((d, tm), []).append(v)
+        title = _olsen_title(p.get("title"))
+        body = _unhtml(re.sub(r"<[^>]+>", " ", p.get("body_html") or ""))
+        about = re.sub(r"(?is)^.*?\bTHE SHOW\s*:|\bADMISSION\s*:.*$", "", body)
+        about = about_text(about, title)
+        img = ((p.get("images") or [{}])[0] or {}).get("src") or ""
+        if img.startswith("http"):      # press photos run to 4000x6000
+            img += ("&" if "?" in img else "?") + "width=1200"
+        for (d, tm), vs in sorted(sets.items(), key=lambda kv: kv[0][0]):
+            if not (today <= d <= horizon):
+                continue
+            # Tribute bands and dueling pianos are music; a medium is neither.
+            music = re.search(r"(?i)\btribute\b|\bdueling pianos\b|\blive music\b", title)
+            row = _batch_row("Olsen Run Comedy Club", d.isoformat(), tm, title,
+                             "https://olsenrun.com/products/" + (p.get("handle") or ""), img, _age_in_text(body), not music)
+            if re.search(r"(?i)\b(?:psychic|renowned) medium\b", body):
+                row["contentType"] = "other"
+            buy = [v for v in vs if v.get("available")]
+            prices = [float(v["price"]) for v in (buy or vs) if v.get("price")]
+            if prices and min(prices) > 0:
+                row["price"] = "$" + ("%.2f" % min(prices)).replace(".00", "")
+            if not buy:
+                row["soldOut"] = True
+            if about:
+                row["about"] = about_cut(about)
+            out.append(row)
+    return out
+
+
 # ---- PRAx (Patricia Valian Reser Center for the Creative Arts, Oregon State,
 # Corvallis). Dec 15 2026: Kerstan Ruffer (Bernese Mountain Series) asked for
 # it -- "Detrick Concert Hall ... I'm going Friday for Alex and Tatiana
@@ -9398,6 +9476,8 @@ SOURCES = [
     # midday build; the morning build read it fine) -- TLS tier like Kelly's.
     {"name": "WOW Hall (wowhall.org)", "parser": parse_wowhall, "tls": True,
      "urls": ["https://wowhall.org/wp-json/tribe/events/v1/events?per_page=50"]},
+    {"name": "Olsen Run Comedy Club (olsenrun.com)", "parser": parse_olsenrun,
+     "urls": ["https://olsenrun.com/collections/shows/products.json?limit=250"]},
     {"name": "Haymaker (haymakerportland.com)", "parser": parse_haymaker,
      "urls": ["https://www.haymakerportland.com/events"]},
     # A watcher: their calendar is films and lectures, so nothing is normal.
