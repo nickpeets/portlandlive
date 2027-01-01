@@ -17,7 +17,7 @@
   // Every city but Portland lives under its own path (Dec 17 2026, Nick: "same every new city"). Add a city
   // here and in CITIES below. Show and venue pages are prebuilt per city (<base>/show/<slug>/), so clean
   // addresses stay clean; band pages and the giveaway still ride the hash.
-  var CITY_PATHS = ['seattle','austin','bayarea'];
+  var CITY_PATHS = ['seattle','austin','bayarea','denver'];
   var mc = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), cb = mc && CITY_PATHS.indexOf(mc[1]) >= 0 ? '/' + mc[1] : '';
   if(!cb) return;
   var mine = new RegExp('^' + cb + '(\\/|$|[?#])');
@@ -1877,6 +1877,7 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
             <button type="button" class="city-opt" role="menuitemradio" data-city="sea" aria-checked="false"><span class="city-dot city-dot-sea" aria-hidden="true"></span><span class="city-txt"><b>Seattle</b><em>Washington</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="city-opt" role="menuitemradio" data-city="aus" aria-checked="false"><span class="city-dot city-dot-aus" aria-hidden="true"></span><span class="city-txt"><b>Austin</b><em>Texas</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="city-opt" role="menuitemradio" data-city="bay" aria-checked="false"><span class="city-dot city-dot-bay" aria-hidden="true"></span><span class="city-txt"><b>Bay Area</b><em>California</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="city-opt" role="menuitemradio" data-city="den" aria-checked="false"><span class="city-dot city-dot-den" aria-hidden="true"></span><span class="city-txt"><b>Denver</b><em>Colorado</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <div class="city-more">More cities coming. <a href="mailto:nick@rainorshows.com?subject=Rain%20Or%20Shows%20in%20my%20city">Want yours next?</a></div>
           </div>
         </div>
@@ -3465,7 +3466,8 @@ const CITIES = {
   pdx: { code: 'PDX', name: 'Portland', base: '', state: 'OR', region: 'Oregon', tz: 'America/Los_Angeles' },
   sea: { code: 'SEA', name: 'Seattle', base: '/seattle', state: 'WA', region: 'Washington', tz: 'America/Los_Angeles' },
   aus: { code: 'AUS', name: 'Austin', base: '/austin', state: 'TX', region: 'Texas', tz: 'America/Chicago' },
-  bay: { code: 'BAY', name: 'Bay Area', base: '/bayarea', state: 'CA', region: 'California', tz: 'America/Los_Angeles' }
+  bay: { code: 'BAY', name: 'Bay Area', base: '/bayarea', state: 'CA', region: 'California', tz: 'America/Los_Angeles' },
+  den: { code: 'DEN', name: 'Denver', base: '/denver', state: 'CO', region: 'Colorado', tz: 'America/Denver' }
 };
 // "in Seattle", but "in the Bay Area" (Jan 1 2027): use this after a small word, and .name alone everywhere else.
 function cityThe(c){ c = c || currentCity(); return (/\bArea$/.test(CITIES[c].name) ? 'the ' : '') + CITIES[c].name; }
@@ -16905,6 +16907,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-dot-sea{background-color:#4b2e83}
 .city-dot-aus{background-color:#bf5700}
 .city-dot-bay{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%2300284f'/%3E%3C/svg%3E") center/12px 15px no-repeat,linear-gradient(#e3a72f 55%,#a2604a)}
+.city-dot-den{background-color:#7a5c2e}
 .city-txt{flex:1 1 auto;display:flex;flex-direction:column}
 .city-txt b{font-family:'Bitter',serif;font-weight:700;font-size:17px}
 .city-txt em{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}
