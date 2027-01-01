@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T22:32:30+00:00",
+  "at": "2027-01-01T23:08:51+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -204,7 +204,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 59394,
+      "bytes": 59187,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -329,7 +329,7 @@
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1112101,
+      "bytes": 1109523,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -383,7 +383,7 @@
     },
     "comedyunderground": {
       "url": "https://www.comedyunderground.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10). See https://curl.se/libcurl/c/libcurl-errors.html first for m"
     },
     "laughs": {
       "url": "https://www.laughscomedyclub.com/",
@@ -436,7 +436,7 @@
     },
     "townhall": {
       "url": "https://townhallseattle.org/events/",
-      "bytes": 206203,
+      "bytes": 205782,
       "via": "plain",
       "hints": [
         "tribe-events",
@@ -450,7 +450,7 @@
     },
     "tractor-wpjson": {
       "url": "https://www.tractortavern.com/wp-json/",
-      "bytes": 326356,
+      "bytes": 326727,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
@@ -512,7 +512,7 @@
     },
     "kremwerk-sqs": {
       "url": "https://www.kremwerk.com/upcoming-events?format=json",
-      "bytes": 151058,
+      "bytes": 145962,
       "via": "plain",
       "hints": [
         "squarespace"
@@ -665,7 +665,10 @@
     },
     "comedyunderground-2": {
       "url": "http://www.comedyunderground.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "bytes": 7636,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
     },
     "washingtonhall-2": {
       "url": "https://washingtonhall.org/",
@@ -714,7 +717,7 @@
     },
     "clockout-events": {
       "url": "https://clockoutlounge.com/events/",
-      "error": "TLSHTTPError: HTTP 404 from https://clockoutlounge.com/events/"
+      "error": "Timeout: Failed to perform, curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
     },
     "chopsuey-events": {
       "url": "https://chopsuey.com/events/",
@@ -734,7 +737,7 @@
     },
     "fremontabbey-events": {
       "url": "https://fremontabbey.org/events/?format=json",
-      "bytes": 253613,
+      "bytes": 253611,
       "via": "plain",
       "hints": [
         "eventbrite.com",
@@ -780,7 +783,7 @@
     },
     "bluemoon": {
       "url": "https://www.thebluemoonseattle.com/",
-      "bytes": 715743,
+      "bytes": 715898,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -800,7 +803,7 @@
     },
     "slims": {
       "url": "https://www.slimslastchance.com/",
-      "bytes": 675782,
+      "bytes": 675803,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -848,7 +851,7 @@
     },
     "darrells-cal": {
       "url": "https://darrellstavern.com/live-music-calendar/",
-      "bytes": 109841,
+      "bytes": 106165,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
