@@ -152,7 +152,7 @@ def _a():
     return city_austin
 
 
-_SKIP = _re.compile(r"(?i)\bkaraoke\b|\btrivia\b|\bbingo\b|\bclosed\b|private (?:event|party)|\bworkshop\b|\bclass(?:es)?\b|open to close|gift card|^salsa crazy|\bmovie night\b|\bgame night\b|big brain")
+_SKIP = _re.compile(r"(?i)\bkaraok[ei]|\btrivia\b|\bbingo\b|figure drawing|record fair|\bclosed\b|private (?:event|party)|\bworkshop\b|\bclass(?:es)?\b|open to close|gift card|^salsa crazy|\bmovie night\b|\bgame night\b|big brain")
 
 
 def _out(items, today, comedy=False):
@@ -448,8 +448,29 @@ def venuepilot(rooms, page):
     """VenuePilot's public list, as the room's own page asks for it (Ivy Room, Ashkenaz). Classes stay out."""
     def read(text, today):
         import city_seattle
-        return [r for r in city_seattle._venuepilot(rooms, page)(text, today) if not _SKIP.search(r["title"])]
+        rows = [r for r in city_seattle._venuepilot(rooms, page)(text, today) if not _SKIP.search(r["title"])]
+        for r in rows:
+            r["title"] = no_genre(r["title"])
+        return rows
     return read
+
+
+def no_genre(title):
+    """The Ivy Room types "genre - punk, ska" where VenuePilot asks for the openers: that isn't an act."""
+    t = _re.sub(r"(?i)\s*\(?\s*\bgenre\s*-.*$", "", title)
+    if t == title:
+        return title
+    t = _re.sub(r"\s*\(w/\s*$", "", t).rstrip(" ,-")
+    return t + ")" * max(0, t.count("(") - t.count(")"))
+
+
+def door_price(title):
+    """El Rio ends its titles with the door price: "($10 Cover)", "($15 - $20)", "(FREE)". Returns (title, price)."""
+    m = _re.search(r"(?i)\s*\((\$\d[^()]*|free)\)\s*$", title)
+    if not m:
+        return title, ""
+    d = _re.findall(r"\$\d+(?:\.\d\d)?", m.group(1))
+    return title[:m.start()], " - ".join(dict.fromkeys(d[:2])) if d else "Free"
 
 
 def tockify(room, cal, page):
@@ -466,8 +487,9 @@ def tockify(room, cal, page):
             t, uid, pic = _dt.datetime.fromtimestamp(ms / 1000, tz=ZoneInfo(TZ)), e.get("eid") or {}, (c.get("imageSets") or [{}])[0]
             img = f"https://d3flpus5evl89n.cloudfront.net/{pic['ownerId']}/{pic['id']}/scaled_640.jpg" if pic.get("id") and pic.get("ownerId") else ""
             link = c.get("customButtonLink") or ""
+            title, price = door_price(title)
             items.append((room, t.date(), a._clock(t.strftime("%I:%M %p")), title, f"https://tockify.com/{cal}/detail/{uid.get('uid')}/{uid.get('tid')}" if uid.get("uid") else page,
-                          img, a._sv()._norm_age(((c.get("description") or {}).get("text") or "")[:1500]), "", link if link.startswith("http") else ""))
+                          img, a._sv()._norm_age(((c.get("description") or {}).get("text") or "")[:1500]), price, link if link.startswith("http") else ""))
         return _out(items, today)
     return read
 

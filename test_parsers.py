@@ -3059,6 +3059,11 @@ def bayarea_check():
         bad.append(("titles", t))
     if (cb.clean_tm_venue("Warfield"), cb.clean_tm_venue("Paramount Theatre")) != ("The Warfield", "Paramount Theatre Oakland"):
         bad.append(("names",))
+    for a, b in (("Mike Dillon (w/ genre - soul, punk)", "Mike Dillon"), ("FANGS (w/ DJ L (BESTIAL) - BDAY SHOW (genre - darkwave))", "FANGS (w/ DJ L (BESTIAL) - BDAY SHOW)"),
+                 ("The Genre Benders (w/ Cobra)", "The Genre Benders (w/ Cobra)")):
+        bad += [(a, cb.no_genre(a))] if cb.no_genre(a) != b else []
+    for a, b in (("hailo ($15 - $20)", ("hailo", "$15 - $20")), ("JAM! (FREE)", ("JAM!", "Free")), ("Slosh ($5 Cover)", ("Slosh", "$5")), ("MANGO! 2-8pm!", ("MANGO! 2-8pm!", ""))):
+        bad += [(a, cb.door_price(a))] if cb.door_price(a) != b else []
     if bad:
         print(f"  FAIL bay area                      {bad}")
         print("GATE FAILURE")
