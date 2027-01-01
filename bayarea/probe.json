@@ -1,13 +1,13 @@
 {
-  "at": "2027-01-01T11:11:21+00:00",
+  "at": "2027-01-01T11:21:27+00:00",
   "center": "37.7749,-122.4194",
   "radius": {
     "15": {
-      "events": 1046,
+      "events": 1045,
       "rooms": 44,
       "towns": {
         "San Francisco": 957,
-        "Oakland": 48,
+        "Oakland": 47,
         "Berkeley": 37,
         "Daly City": 3,
         "Orinda": 1
@@ -23,7 +23,7 @@
         "The Castro Theatre": 44,
         "Cafe du Nord": 40,
         "The Chapel": 34,
-        "Fox Theater Oakland": 28,
+        "Fox Theater Oakland": 27,
         "The Masonic": 27,
         "The Regency Ballroom": 19,
         "Feinstein's at the Nikko": 17,
@@ -60,11 +60,11 @@
       }
     },
     "25": {
-      "events": 1065,
+      "events": 1064,
       "rooms": 45,
       "towns": {
         "San Francisco": 957,
-        "Oakland": 48,
+        "Oakland": 47,
         "Berkeley": 37,
         "San Leandro": 19,
         "Daly City": 3,
@@ -81,7 +81,7 @@
         "The Castro Theatre": 44,
         "Cafe du Nord": 40,
         "The Chapel": 34,
-        "Fox Theater Oakland": 28,
+        "Fox Theater Oakland": 27,
         "The Masonic": 27,
         "Historic Bal Theatre": 19,
         "The Regency Ballroom": 19,
@@ -119,11 +119,11 @@
       }
     },
     "35": {
-      "events": 1096,
+      "events": 1095,
       "rooms": 48,
       "towns": {
         "San Francisco": 957,
-        "Oakland": 48,
+        "Oakland": 47,
         "Berkeley": 37,
         "Menlo Park": 23,
         "San Leandro": 19,
@@ -143,7 +143,7 @@
         "The Castro Theatre": 44,
         "Cafe du Nord": 40,
         "The Chapel": 34,
-        "Fox Theater Oakland": 28,
+        "Fox Theater Oakland": 27,
         "The Masonic": 27,
         "The Guild Theatre": 23,
         "Historic Bal Theatre": 19,
@@ -186,6 +186,27 @@
   },
   "aeg_ids": [],
   "captures": {
+    "sweetwater-list": {
+      "url": "https://sweetwatermusichall.org/events/?view=list",
+      "bytes": 554134,
+      "via": "plain",
+      "hints": [
+        "etix.com",
+        "eventbrite.com",
+        "rhp-event"
+      ],
+      "aeg_ids": []
+    },
+    "guild-calendar": {
+      "url": "https://www.guildtheatre.com/calendar",
+      "bytes": 316460,
+      "via": "plain",
+      "hints": [
+        "opendate.io",
+        "tixr.com"
+      ],
+      "aeg_ids": []
+    },
     "hopmonk-eventim": {
       "url": "https://wl.eventim.us/HopMonkNovato",
       "bytes": 77572,
@@ -231,24 +252,30 @@
     },
     "gilman-page": {
       "url": "https://www.924gilman.org/",
-      "bytes": 425458,
+      "bytes": 429047,
       "via": "plain",
       "hints": [
         "static.wixstatic"
       ],
       "aeg_ids": []
     },
-    "ivyroom-vp": {
-      "url": "https://www.ivyroom.com/shows",
-      "bytes": 225394,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace",
-        "venuepilot"
-      ],
+    "sketchfest": {
+      "url": "https://www.sfsketchfest.com/",
+      "bytes": 59781,
+      "via": "tls",
+      "hints": [],
       "aeg_ids": []
+    },
+    "sketchfest-sched": {
+      "url": "https://sfsketchfest2027.sched.com/",
+      "bytes": 195103,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "outsidelands": {
+      "url": "https://sfoutsidelands.com/info/",
+      "error": "TLSHTTPError: HTTP 404 from https://sfoutsidelands.com/info/"
     }
   }
 }
