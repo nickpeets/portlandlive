@@ -263,7 +263,7 @@ function restoreKnown(s){
 }
 // A venue, booker or promoter "presents" the act; an act can also present its
 // own show ("Liquid Stranger Presents: Electric Helix"), so only these go.
-var PROMOTER = /\b(?:presents?|productions?|booking|entertainment|events|promotions?|concerts|live nation|insomniac|stg|aeg|lounge|tavern|club|hall|theat(?:er|re)|ballroom|saloon|records|radio|kexp|school of rock|ceremony|el corazon|tractor|neumos|crocodile|showbox|monqui|pdx jazz)\b/i;
+var PROMOTER = /\b(?:presents?|productions?|booking|entertainment|events|promotions?|concerts|live nation|insomniac|stg|aeg|lounge|tavern|club|hall|theat(?:er|re)|ballroom|saloon|records|tapes|radio|kexp|school of rock|ceremony|el corazon|tractor|neumos|crocodile|showbox|monqui|pdx jazz)\b/i;
 function isPromoter(l, venue){
   if (PROMOTER.test(l)) return true;
   var v = (venue || '').toLowerCase().replace(/^the\s+/, ''), x = l.toLowerCase().replace(/^the\s+/, '');
@@ -337,11 +337,24 @@ var VERIFIED_ACTS = [
 ];
 var VERIFIED_RE = new RegExp('(^|[^\\w])(' + VERIFIED_ACTS.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=$|[^\\w])', 'ig');
 // The parts of a title that say something about the night, not who plays.
+var WEEKDAY_HEAD = /^(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\s+ni(?:ght|te))?\s*(?:[:\u2013]|\s-)\s+(?=\S)/i;
 function plainBill(t, venue){
   t = String(t || '').replace(/^\s*(?:\*+\s*)?sold\s+out!?\s*(?:\*+)?\s*[:\-\u2013]?\s+/i, '').replace(/^\s*free!\s+/i, '');
   var at = /^(.+?)\s+@\s+(.+)$/.exec(t);
   if (at && venue && actKey(venue).indexOf(actKey(at[2])) === 0 && actKey(at[2])) t = at[1];
+  // The Spare Room types "Friday Night The Mystic Mama Band", no dash. Elsewhere "Saturday Night Jazz" is the night's name.
+  if (/^(?:the\s+)?spare room$/i.test(venue || '')) t = t.replace(/^(?:fri|satur|thurs)day\s+night\s+(?=[A-Z])/i, '');
+  if (/^(?:satur|sun)day\s+brunch\s*!/i.test(t) && !/\s(?:w\/|with|feat\.?|featuring)\s/i.test(t)) return '';                // a brunch's menu and show time, no act named
   return t
+    // Jan 1 2027: a weekday in front, or a release party at the end, hid the band (Deepest Darkest at the Spare Room).
+    .replace(WEEKDAY_HEAD, '').replace(/^[^:]{3,60}\bgathering\s+featuring\s+/i, '')                                                                                            // "Friday Night - Deepest Darkest", "Thursday: ..."
+    .replace(/\bw\/(?=[^\s,])/ig, 'w/ ').replace(/,\s+(w\/|with)\s+(?=\S)/ig, ' $1 ')                                                                         // "Blues Band, w/ Kivett Bednar", "Single Release w/Sush 28"
+    .replace(/\s+(?:w\/|with)\s+(?:an?\s+|their\s+)?(?:album|record|ep|lp|cd|single|vinyl|tape)\s+release\b(?:(?!\s(?:w\/|with|featuring)\s).)*/i, '')   // "... w/ Album Release Party for Someday Diamonds"
+    .replace(/,\s+vol\.?\s+\d+(?=\s+(?:album|record|ep|lp|cd|single|vinyl|tape)\s+release\b)/i, '')                         // "THIS IS GOING WELL, VOL 1 EP RELEASE SHOW"
+    .replace(/^((?:(?!\b(?:album|record|ep|lp|cd|single|vinyl|tape|cassette|music|video|game|book|beer)\b).)+?)\s+release\s+(?:show|party)\s*!*$/i, '$1')   // "Picket line Release show"
+    .replace(/\s+[-\u2013]\s+new\s+year['\u2019]?s?\s+(?:day|eve)\s+(?:celebration|party|show|bash)\s*!*$/i, '')               // "The Mystic Mama Band - New Years Day Celebration"
+    .replace(/\s+[-\u2013]\s+\d{1,2}(?::\d\d)?\s*[ap]?m$/i, '')                                                             // "Joseph Konty - 9m"
+    .replace(/(\s(?:&|and)\s+the(?:\s+[\w'\u2019-]+){1,2})\s+and\s+(?=The\s+[A-Z])/, '$1, ')                                          // "LP & the Old Fashioneds and The Lottie Doddies"
     .replace(/^["\u201c][^"\u201c\u201d]{3,60}["\u201d]\s+w\/\s+(?=.*(?:\sw\/|,))/i, '')                                    // "\"St Paddy's Day Assault\" w/ Red Panda Death March w/ Archvile, Maneater"
     .replace(/^[^:\/]{3,40}\s(?:metal|punk|hardcore|goth|ska)\s+show:\s+(?=[^:]*\s\/\s)/i, '')                              // "420 Stoner Metal Show: FarReaches / Hexecutioner"
     .replace(/^\d{2,4}\s+\/\s+(?=\S.*\s\/\s)/, '')                                                                        // "1967 / Bowlers and Spoons / Gipfel": a name with no letters blanked the whole bill
