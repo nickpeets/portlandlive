@@ -33,6 +33,7 @@ Seattle: build for 2027-01-01
   Sea Monster Lounge (Wix Events): 93 shows
   The Vera Project (its calendar): 43 shows
   Add-a-Ball (VenuePilot): 25 shows
+  WARN: Clock-Out Lounge (TicketWeb list): ReadTimeout: HTTPSConnectionPool(host='clockoutlounge.com', port=443): Read timed out. (read timeout=30) (https://clockoutlounge.com/page/4/)
   Clock-Out Lounge (TicketWeb list): 24 shows
   Conor Byrne Pub (its calendar): 45 shows
   Slim's Last Chance (VenuePilot): 16 shows
@@ -65,6 +66,9 @@ Seattle: build for 2027-01-01
   Address kept: 2027-01-30-clock-out-lounge-the-drowns-w-vic-bondi-and-his-issues-the-chloroforms -> 2027-01-30-clock-out-lounge-clock-out-lounge-presents-the-drowns-w-vic-bondi-and-his-issues-the-chloroforms
   Address kept: 2027-02-04-the-rabbit-box-peter-bradley-adams-w-hillary-fretland -> 2027-02-04-the-rabbit-box-peter-bradley-adams-w-hillary-fretland-at-the-rabbit-box
   Address kept: 2027-02-05-clock-out-lounge-the-briefs-record-release-w-the-darts-the-neins-dj-thirst-n-howl -> 2027-02-05-clock-out-lounge-clock-out-lounge-presents-the-briefs-record-release-w-the-darts-the-neins-dj-thirst-n-howl
+  Address kept: 2027-02-06-clock-out-lounge-the-mummies-w-the-hi-line-lanes-suprrr-powrrr -> 2027-02-06-clock-out-lounge-sold-out-clock-out-lounge-presents-the-mummies-w-the-hi-line-lanes-suprrr-powrrr
+  Address kept: 2027-02-07-clock-out-lounge-2nd-show-added-the-mummies-w-special-guests-tba -> 2027-02-07-clock-out-lounge-clock-out-lounge-presents-2nd-show-added-the-mummies-w-special-guests-tba
+  Address kept: 2027-02-09-clock-out-lounge-el-corazon-presents-the-sea-tac-tour-reverend-horton-heat-presents-the-sub-pop-years-plus-guests -> 2027-02-09-clock-out-lounge-sold-out-el-corazon-presents-the-sea-tac-tour-reverend-horton-heat-presents-the-sub-pop-years-plus-guests
   Address kept: 2027-02-12-tractor-tavern-jess-williamson-w-andrew-sa-night-one -> 2027-02-12-tractor-tavern-jess-williamson-w-andrew-sa-2-show-pass
   Address kept: 2027-02-13-tractor-tavern-jess-williamson-w-andrew-sa-night-two -> 2027-02-13-tractor-tavern-jess-williamson-w-guests-night-two
   Address kept: 2027-02-16-neumos-gutta-child-tour-w-tiger-lewis -> 2027-02-16-neumos-gutta-child-tour
@@ -82,9 +86,6 @@ Seattle: build for 2027-01-01
   Address kept: 2027-04-13-neumos-destroy-boys-w-illuminati-hotties-the-rat-utopia-experiment -> 2027-04-13-neumos-destroy-boys
   Address kept: 2027-04-15-the-rabbit-box-alberto-lombardi -> 2027-04-15-the-rabbit-box-alberto-lombardi-at-the-rabbit-box
   Address kept: 2027-05-06-clock-out-lounge-sex-mex-w-wimps-killbuzz -> 2027-05-06-clock-out-lounge-clock-out-lounge-presents-sex-mex-w-wimps-killbuzz
-  Address kept: 2027-02-06-clock-out-lounge-the-mummies-w-the-hi-line-lanes-suprrr-powrrr -> 2027-02-06-clock-out-lounge-sold-out-clock-out-lounge-presents-the-mummies-w-the-hi-line-lanes-suprrr-powrrr
-  Address kept: 2027-02-07-clock-out-lounge-2nd-show-added-the-mummies-w-special-guests-tba -> 2027-02-07-clock-out-lounge-clock-out-lounge-presents-2nd-show-added-the-mummies-w-special-guests-tba
-  Address kept: 2027-02-09-clock-out-lounge-el-corazon-presents-the-sea-tac-tour-reverend-horton-heat-presents-the-sub-pop-years-plus-guests -> 2027-02-09-clock-out-lounge-sold-out-el-corazon-presents-the-sea-tac-tour-reverend-horton-heat-presents-the-sub-pop-years-plus-guests
   Addresses kept: 26 show(s) whose title changed since the last feed
   note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
   note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
@@ -94,15 +95,16 @@ Seattle: build for 2027-01-01
   Affiliate audit: 237 tracked link(s); 0 need a look
   HEALTH: venue Central Saloon, kind zero, scraped 0, shown 30, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge status 202 from https://www.centralsaloon.com/
   HEALTH: venue Laughs Comedy Club, kind zero, scraped 0, shown 91, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge signature 'One moment' from https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100
+  HEALTH: venue Clock-Out Lounge, kind note, text some of its pages could not be read today (ReadTimeout: HTTPSConnectionPool(host='clockoutlounge.com', port=443): Read timed out. (read timeout=30))
   HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 594 links kept from 2027-01-01, dropped after 3 days.
   band edits: 5
-  Act keys: 1756 rows with acts, 4 first seen today (4 upcoming)
+  Act keys: 1757 rows with acts, 0 first seen today (0 upcoming)
   note: posters: www.unexpectedproductions.org: HTTPError: 404 Client Error: Not Found for url: https://www.eventbrite.com/e/2007932951510/
   note: posters: www.ticketweb.com: ChallengeError: challenge status 403 from https://www.ticketweb.com/event/ray-lau-neptune-theatr
   note: posters: 7 show(s) left blank, the picture doesn't open: ['https://centralsaloon.com/events/bugs-eep-oop-the-disorderlies/', 'https://dakotapoorman.com/wp-content/uploads/2026/12/12.2026_ProfilePhoto.jpg', 'https://www.littleredhen.com/pages/poster/showcase.jpg']
   Posters: 228 show(s) had none, 80 still do; 10 page(s) opened; {"the show's own page": 244, "the band's own site": 9, "the room's page": 0, 'a band photo picked by hand': 11, 'the same show on another night': 1}
   Posters still missing: Little Red Hen 22, Egan's Ballard Jam House 18, Blue Moon Tavern 18, Darrell's Tavern 15, Unexpected Productions 5, Sea Monster Lounge 1, Central Saloon 1
-  Picks: 25 candidates, 19 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,988); Brandi Carlile: Burn The Set (52,988); Brandi Carlile: Burn The Set (52,988); Brandi Carlile: Burn The Set (52,988); High On Fire (18,650)
+  Picks: 25 candidates, 19 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,990); Brandi Carlile: Burn The Set (52,990); Brandi Carlile: Burn The Set (52,990); Brandi Carlile: Burn The Set (52,990); High On Fire (18,651)
   Map: 80 of 80 rooms have a spot
 Archive: +0 new past show(s), 188 total in archive.json
   SEO page skipped (name too long): show/2026-12-18-el-corazon-rain-city-doom-fest-2026-w-yob-king-woman-earthless-c...

@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T22:42:13+00:00",
+  "generated": "2027-01-01T23:20:32+00:00",
   "city": "Seattle",
   "source": "Ticketmaster + venue feeds",
   "counts": {
@@ -28,6 +28,11 @@
         "drops": "2027-01-09",
         "days": 0,
         "why": "ChallengeError: challenge signature 'One moment' from https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100"
+      },
+      {
+        "venue": "Clock-Out Lounge",
+        "kind": "note",
+        "text": "some of its pages could not be read today (ReadTimeout: HTTPSConnectionPool(host='clockoutlounge.com', port=443): Read timed out. (read timeout=30))"
       },
       {
         "venue": "Resale ticket list",
@@ -419,7 +424,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 18650
+      "buzz": 18651
     },
     {
       "title": "Insomniac Presents: Fisher (18+)",
@@ -1488,7 +1493,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52988
+      "buzz": 52990
     },
     {
       "title": "Joe Doria Presents",
@@ -1687,7 +1692,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52988
+      "buzz": 52990
     },
     {
       "title": "Lone & Loucas",
@@ -3576,7 +3581,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52988
+      "buzz": 52990
     },
     {
       "title": "Buene Vibra",
@@ -4098,7 +4103,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52988
+      "buzz": 52990
     },
     {
       "title": "Randy Weeks & The Silent Treatment",
@@ -6595,7 +6600,9 @@
       "ticketer": "dice",
       "id": 338,
       "ak": [
-        "den tapes"
+        "evangelos lascos",
+        "semisoft",
+        "versing"
       ],
       "firstSeen": "2026-12-31"
     },
@@ -7287,7 +7294,8 @@
       "ticketer": null,
       "id": 377,
       "ak": [
-        "antarcticans"
+        "antarcticans",
+        "sush 28"
       ],
       "firstSeen": "2026-12-30"
     },
@@ -17589,7 +17597,8 @@
       "ticketer": "dice",
       "id": 913,
       "ak": [
-        "mariee siou"
+        "mariee siou",
+        "tispur"
       ],
       "firstSeen": "2026-12-31"
     },
@@ -18595,6 +18604,9 @@
       "ticketUrl": "https://opendatecal.theveraproject.org/events/picket-line-release-show-february-19-2027-798167/",
       "ticketer": null,
       "id": 960,
+      "ak": [
+        "picket line"
+      ],
       "firstSeen": "2027-01-01"
     },
     {
@@ -20707,7 +20719,9 @@
       "ticketer": "dice",
       "id": 1067,
       "ak": [
-        "den tapes"
+        "m a sampson",
+        "generifus",
+        "m o s s"
       ],
       "firstSeen": "2026-12-31"
     },
