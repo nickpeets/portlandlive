@@ -296,6 +296,11 @@ def start_time(s):
 
 
 def infer_year(month, today):
+    """The year of a date typed without one. Jan 1 2027: last night's New Year's
+    Eve parties and December's leftovers were still on the venues' pages and
+    came back as December 2027. Ten or more months ahead is last year's."""
+    if month - today.month >= 10:
+        return today.year - 1
     return today.year + 1 if month < today.month else today.year
 
 class ChallengeError(Exception):
@@ -1189,7 +1194,7 @@ def parse_holocene(html, today):
         if di < len(dates):
             _, mon, day = dates[di]
             mo = MONTHS[mon]; d = int(day)
-            yr = today.year if mo >= today.month else today.year + 1
+            yr = infer_year(mo, today)
             date_iso = f"{yr}-{mo:02d}-{d:02d}"
             if di < len(times):
                 showtime = to_time(times[di])
@@ -1982,6 +1987,8 @@ def parse_kentonclub(html, today):
             year = today.year
             if mon and mon < today.month - 3:
                 year += 1
+            elif mon - today.month >= 10:   # December's nights, still up in January
+                year -= 1
             date = f"{year}-{mon:02d}-{day:02d}" if mon else ""
             note = clean(m.group(3))
             lines = []
@@ -2098,6 +2105,8 @@ def parse_spareroom(html, today):
     year = today.year
     if mon < today.month - 3:
         year += 1
+    elif mon - today.month >= 10:   # December's page, still up in January
+        year -= 1
     venue = "Spare Room"
     nb, addr = VENUE_INFO.get(venue, ("Cully", "4830 NE 42nd Ave"))
     shows, seen = [], set()
@@ -5012,7 +5021,9 @@ def parse_mcmenamins(html, today):
             mon = MONTHS.get(m.group(1))
             if not mon:
                 continue
-            yr = infer_year(mon, today)
+            # Not infer_year(): this list holds upcoming nights only, a year out. On Jan 1 2027 its "December 11"
+            # at the Kennedy School was Dec 2027, as the event page (280098) prints.
+            yr = today.year + 1 if mon < today.month else today.year
             try:
                 date = datetime.date(yr, mon, int(m.group(2))).isoformat()
             except ValueError:
@@ -5549,6 +5560,8 @@ def _reser_event_dates(text, today, horizon):
             continue
         if not m.group(4) and day < today - datetime.timedelta(days=60):
             day = day.replace(year=y + 1)
+        elif not m.group(4) and (day - today).days > 303:   # last month's, seen in January
+            day = day.replace(year=y - 1)
         if not (today <= day <= horizon):
             continue
         t = ""
@@ -7713,14 +7726,33 @@ def parse_funhouse(ics, today):
 # ---- Wolves & People Bar (107 N Meridian, Newberg): the farm brewery's
 # downtown bar and music hall; its calendar is its Eventbrite organizer page,
 # read like Barrel Room's. Age unknown, so left blank. Sep 21 2026.
-def parse_wolves(html, today):
+# Jan 1 2027: that page embeds only the first 12 ("upcomingEventsTotal": 14),
+# so the rest come from its show-more list, like Ponderosa's.
+_WOLVES_EB = "https://www.eventbrite.com/o/wolves-people-bar-and-music-hall-121529882609"
+
+
+def parse_wolves(html, today, fetcher=None):
     out = []
     for r in parse_barrelroom(html, today):
         nb, addr = VENUE_INFO.get("Wolves & People Bar", ("", ""))
         r.update({"venue": "Wolves & People Bar", "neighborhood": nb, "address": addr, "age": ""})
         if "barrel-room" in (r.get("venueUrl") or ""):
-            r["venueUrl"] = "https://www.eventbrite.com/o/wolves-people-bar-and-music-hall-121529882609"
+            r["venueUrl"] = _WOLVES_EB
         out.append(r)
+    seen = {(r["date"], r["title"].lower()) for r in out}
+    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
+    for e in filter(None, map(_eb_norm, _eb_more_events(html, fetcher, "Wolves & People Bar",
+                                                        org_url="" if fetcher else _WOLVES_EB))):
+        key = (e["date"], e["name"].lower())
+        if (e["cancelled"] or key in seen or _BARREL_SKIP.search(e["name"])
+                or not today <= datetime.date.fromisoformat(e["date"]) <= horizon):
+            continue
+        seen.add(key)
+        row = _batch_row("Wolves & People Bar", e["date"], e["time"], e["name"], e["url"] or _WOLVES_EB, e["img"],
+                         price=e["price"])
+        if e["sold"]:
+            row["soldOut"] = True
+        out.append(row)
     return out
 
 
@@ -8750,6 +8782,8 @@ def _next_date(today, month, day):
         except ValueError:
             return None
         if d >= today - datetime.timedelta(days=60):
+            if (d - today).days > 303:   # last month's, seen in January (Jan 1 2027)
+                return d.replace(year=y - 1)
             return d
     return None
 
@@ -8923,6 +8957,8 @@ def parse_britt(html, today):
             continue
         if d < today - datetime.timedelta(days=7):
             d = d.replace(year=d.year + 1)
+        elif (d - today).days > 303:   # last month's, seen in January
+            d = d.replace(year=d.year - 1)
         if not (today <= d <= horizon):
             continue
         tm = re.search(r'<span class="time">\s*([^<]+)', tile)
@@ -9109,6 +9145,9 @@ def _olsen_title(s):
 
 
 def parse_olsenrun(text, today):
+    if (text or "").lstrip()[:1] == "<":   # the browser tier's page wraps the JSON in <pre>
+        pre = BeautifulSoup(text, "html.parser").find("pre")
+        text = pre.get_text() if pre else ""
     try:
         products = json.loads(text or "").get("products") or []
     except Exception:
@@ -9203,7 +9242,7 @@ def parse_prax(text, today):
         if m.group(3):
             yr = int(m.group(3))
         else:
-            yr = today.year if (mon, day_n) >= (today.month, today.day) else today.year + 1
+            yr = today.year + 1 if (mon, day_n) < (today.month, today.day) else infer_year(mon, today)
         try:
             d = datetime.date(yr, mon, day_n)
         except ValueError:
@@ -9432,7 +9471,9 @@ SOURCES = [
      "urls": ["https://elks823.org/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Hoku Events (hoku-events.com)", "parser": parse_hoku,
      "urls": ["https://www.hoku-events.com/upcoming-events?format=json"]},
-    {"name": "The Cazadero (thecazadero.com)", "parser": parse_cazadero,
+    # Jan 1 2027: the page (read in Chrome) still ends with the 2026 lineup's
+    # NYE night; no 2027 lineup is typed yet.
+    {"name": "The Cazadero (thecazadero.com)", "parser": parse_cazadero, "may_be_empty": True,
      "urls": ["https://www.thecazadero.com/events"]},
     # Oct 28 2026: plain fetches from the runner get a 403 challenge (a real
     # browser loads it fine) -- TLS tier: Chrome/Safari handshake, then window.
@@ -9476,7 +9517,9 @@ SOURCES = [
     # midday build; the morning build read it fine) -- TLS tier like Kelly's.
     {"name": "WOW Hall (wowhall.org)", "parser": parse_wowhall, "tls": True,
      "urls": ["https://wowhall.org/wp-json/tribe/events/v1/events?per_page=50"]},
-    {"name": "Olsen Run Comedy Club (olsenrun.com)", "parser": parse_olsenrun,
+    # Jan 1 2027: the runner's plain fetch got a 403 on the morning build, hours
+    # after an evening build read it fine -- TLS tier, like WOW Hall.
+    {"name": "Olsen Run Comedy Club (olsenrun.com)", "parser": parse_olsenrun, "tls": True,
      "urls": ["https://olsenrun.com/collections/shows/products.json?limit=250"]},
     {"name": "Haymaker (haymakerportland.com)", "parser": parse_haymaker,
      "urls": ["https://www.haymakerportland.com/events"]},
@@ -10259,6 +10302,7 @@ STALE_DAYS = 21
 # Verified Nov 30 2026 from the runner's own fetch of each venue's calendar
 # (og/health coverage captures) -- the venue's page, not our parse of it.
 SHORT_HORIZON_OK = {    # venue -> dated reason it's fine (verified on the venue's site)
+    "Stoller Wine Bar Newberg": "2027-01-01: own Tribe API (read in Chrome) total 24, one page; live music ends Jan 30, then only a cornhole night and a paint class",
     "Hopworks Brewery": "2026-12-25: own Popmenu page and Eventbrite organizer page (o/113763965071, web reader) both end Jan 23 -- books about four weeks out; all 10 music nights now in the feed",
     "WonderLove": "2026-12-02: own /event-venue/ page is hand-typed a month at a time; the runner's copy holds December only (25 cards, Dec 2-31), no later month or pager",
     "Havalina": "2026-11-30: own Squarespace feed lists 38 upcoming, last Dec 30; posts a month at a time (Nov 17 -> Dec 4 -> Dec 29 in our history); nextPage is the past list",

@@ -30,6 +30,9 @@ ul.shows .n:hover{text-decoration:underline}
 ul.shows .v{grid-column:2;font-size:16px;color:var(--soft)}
 ul.shows .v a{color:var(--soft)}
 .chip{display:inline-block;font:500 13px/1.6 Oswald,Arial,sans-serif;letter-spacing:.3px;background:rgba(243,234,215,.14);border-radius:12px;padding:0 9px;margin-left:7px;vertical-align:2px;color:var(--cream);white-space:nowrap}
+/* the Bay Area's sunset (the same lines are in index.html, html[data-city="bay"]): a gold header with navy words over a page that fades from dusk to navy */
+html[data-px="bay"] body{background-color:transparent}html[data-px="bay"]{background:linear-gradient(180deg,#8f5245 0,#57475a 190px,#26395c 420px,#0a2c4f 640px) 0 0/100% 640px no-repeat,#0a2c4f}
+html[data-px="bay"] .top{background:#e3a72f}html[data-px="bay"] .top :is(.mark,nav a){color:#00284f}html[data-px="bay"] .top nav a:is([aria-current],:hover){border-bottom-color:#00284f}
 /* photo listings: one show per row, always */
 .pics{list-style:none;display:grid;gap:22px;padding:6px 0}
 .pics a{display:block;background:var(--paper);color:#5a4636;border-radius:12px;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.35);text-decoration:none;font-size:17px;line-height:1.4}

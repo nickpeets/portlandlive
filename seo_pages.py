@@ -46,7 +46,7 @@ SITE = "https://rainorshows.com"
 
 # The same look as the photo listings in index.html (html.px-bg there): the city's dark, rainy page, taped photos, dated
 # tickets. <html data-px="sea"> picks the city's colors; keep them in step with the html[data-px=...] lines in index.html.
-THEME = {"/seattle": "#2f1c58", "/austin": "#994400", "/bayarea": "#003262"}   # the phone browser's bar
+THEME = {"/seattle": "#2f1c58", "/austin": "#994400", "/bayarea": "#e3a72f"}   # the phone browser's bar
 CSS = """:root{--bg:#2f4539;--deep:#263a2f;--tk:#b5562b;--tape:rgba(235,155,95,.9);--drop:url(/assets/drop-pdx.png);--ink:#4a3526;--rust:#b5562b;--forest:#3d574a;--cream:#f3ead7;--paper:#f8f1e0;--soft:#d9d6c4;--line:rgba(243,234,215,.22)}
 html[data-px="bay"]{--bg:#0a2c4f;--deep:#003262;--tk:#c4472a;--tape:rgba(253,196,80,.9);--drop:url(/assets/drop-bay.png)}
 html[data-px="sea"]{--bg:#3d2670;--deep:#2f1c58;--tk:#7a5bc4;--tape:rgba(196,178,236,.9);--drop:url(/assets/drop-sea.png)}
@@ -79,6 +79,9 @@ ul.shows .n:hover{text-decoration:underline}
 ul.shows .v{grid-column:2;font-size:16px;color:var(--soft)}
 ul.shows .v a{color:var(--soft)}
 .chip{display:inline-block;font:500 13px/1.6 Oswald,Arial,sans-serif;letter-spacing:.3px;background:rgba(243,234,215,.14);border-radius:12px;padding:0 9px;margin-left:7px;vertical-align:2px;color:var(--cream);white-space:nowrap}
+/* the Bay Area's sunset (the same lines are in index.html, html[data-city="bay"]): a gold header with navy words over a page that fades from dusk to navy */
+html[data-px="bay"] body{background-color:transparent}html[data-px="bay"]{background:linear-gradient(180deg,#8f5245 0,#57475a 190px,#26395c 420px,#0a2c4f 640px) 0 0/100% 640px no-repeat,#0a2c4f}
+html[data-px="bay"] .top{background:#e3a72f}html[data-px="bay"] .top :is(.mark,nav a){color:#00284f}html[data-px="bay"] .top nav a:is([aria-current],:hover){border-bottom-color:#00284f}
 /* photo listings: one show per row, always */
 .pics{list-style:none;display:grid;gap:22px;padding:6px 0}
 .pics a{display:block;background:var(--paper);color:#5a4636;border-radius:12px;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.35);text-decoration:none;font-size:17px;line-height:1.4}

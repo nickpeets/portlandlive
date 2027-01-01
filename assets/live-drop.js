@@ -28,23 +28,6 @@ function austinArt(){
     + path('M280 640V570H318V540H346V584H372V512H402V566H420V548H446V590H470V498L484 480L498 498V590H530V556H566V584H590V520H622V574H648V536H682V580H706V552H738V590H800V640Z', '#bf5700')
     + path('M280 660V604Q400 580 540 600T800 592V702H280Z', '#7a3300') + rect(280, W, 520, 160, '#2f7480'), br ];
 }
-function bayArt(){   // the Golden Gate Bridge with the fog coming in (Jan 1 2027); no Transamerica Pyramid, its owners hold the trademark
-  var OR = '#cf4a2c', DO = '#a5371f', W = 704, x, t, h = '', T = [[468, 322, 1], [694, 462, .56]];
-  function deck(x){ return 646 - (x - 468) * .062; }
-  function tower(c, top, k){ var w = 29 * k, l = 11 * k, o = '', i, y, b = W + 8, n = [0, .24, .46, .66];
-    for(i = 0; i < 2; i++){ x = i ? c + w - l : c - w; o += path('M' + x + ' ' + b + 'V' + (top + 60 * k) + 'H' + (x + 1.5 * k) + 'V' + top + 'H' + (x + l - 1.5 * k) + 'V' + (top + 60 * k) + 'H' + (x + l) + 'V' + b + 'Z', OR); }
-    for(i = 0; i < 4; i++){ y = top + 8 * k + (deck(c) - top) * n[i]; o += rect(c - w + l - 1, y, 2 * (w - l) + 2, 20 * k, OR) + rect(c - w + l + 2 * k, y + 6 * k, 2 * (w - l) - 4 * k, 3 * k, DO); }
-    return o + rect(c - w - 9 * k, b - 6 * k, 2 * w + 18 * k, 16 * k, '#e9dcc0'); }
-  function main(x){ t = (x - 468) / 226; return 322 + 140 * t + 4 * 128 * t * (1 - t); }
-  function left(x){ return 322 + (468 - x) * 1.36 - (468 - x) * (468 - x) * .0011; }
-  function right(x){ return 462 + (x - 694) * 1.22; }
-  function poly(f, a, b){ var p = [], i; for(i = 0; i <= 30; i++){ x = a + (b - a) * i / 30; p.push(x.toFixed(1) + ',' + f(x).toFixed(1)); } return '<polyline points="' + p.join(' ') + '"/>'; }
-  for(x = 484; x < 686; x += 13 - (x - 484) * .018) h += '<path d="M' + x.toFixed(1) + ' ' + main(x).toFixed(1) + 'V' + deck(x).toFixed(1) + '"/>';
-  for(x = 452; x > 280; x -= 15) if(left(x) < deck(x)) h += '<path d="M' + x + ' ' + left(x).toFixed(1) + 'V' + deck(x).toFixed(1) + '"/>';
-  return [ rect(280, 160, 520, 700, '#ffd58a') + '<circle cx="590" cy="520" r="74" fill="#fff0c4"/>',
-    path('M280 700V600Q330 560 372 582T470 606T560 590Q640 520 708 516T800 548V700Z', '#5d8fb3') + path('M280 704V650Q380 622 470 654T640 640Q700 590 752 584T800 596V704Z', '#2f6690') + rect(280, W, 520, 160, '#14507f'),
-    '<g stroke="' + OR + '" stroke-width="2.2">' + h + '</g><g fill="none" stroke="' + OR + '" stroke-width="6">' + poly(left, 468, 280) + poly(main, 468, 694) + poly(right, 694, 800) + '</g>' + path('M280 ' + deck(280) + 'L800 ' + deck(800) + 'V' + (deck(800) + 8) + 'L280 ' + (deck(280) + 15) + 'Z', DO) + tower.apply(null, T[1]) + tower.apply(null, T[0]) ];
-}
 function portlandArt(){
   var W = 694, DY = 640, RU = '#1f5a45', SG = '#a9c2ad', DK = '#22352b', CR = '#efe2c4', a = 418, b = 662, top = 508, low = 626, x, k, h = '';
   function fir(x, y, h, f){ var o = '', w = h * .42; for(var k = 0; k < 4; k++){ var t = y - h + k * h * .2, ww = w * (.38 + k * .2), bt = t + h * .36; o += path('M' + x + ' ' + t + 'L' + (x + ww/2) + ' ' + bt + 'H' + (x - ww/2) + 'Z', f); } return o + rect(x - h * .03, y - h * .08, h * .06, h * .1, f); }
@@ -128,10 +111,6 @@ var CITY = {
     g.save(); g.translate(540 + x, 728 + y); g.rotate(sin(t * 1.05) * .008); g.translate(-540, -728); L(2); g.restore();
     g.fillStyle = '#e4dcf3'; for(var i = 0; i < 4; i++){ g.globalAlpha = .9 - i * .2; pill(g, 540 + x + 132 + i * 46 + mod(t * 22, 46), 723 + i * 1.5, 30 - i * 4, 5); } g.globalAlpha = 1;
     water(g, t, '#b9a5e0', [[392 + x * .12,741,296],[400,752,50],[640,756,60],[470,786,120]]); } },
-  bay: { bg: '#0a2c4f', rain: '#3f74a3', art: bayArt, draw: function(g, t, L){   // fog slides in off the ocean, behind the bridge and in front of it
-    L(0); L(1); g.fillStyle = '#fff6e2'; g.globalAlpha = .7; cloud(g, 200 + mod(420 + t * 6, 660), 604, 1.5); cloud(g, 200 + mod(90 + t * 8, 660), 566, 1); g.globalAlpha = 1;
-    L(2); g.fillStyle = '#fff6e2'; g.globalAlpha = .92; cloud(g, 180 + mod(40 + t * 9, 700), 684, 1.7); cloud(g, 180 + mod(330 + t * 9, 700), 692, 1.3); cloud(g, 180 + mod(560 + t * 9, 700), 680, 1.5); g.globalAlpha = 1;
-    water(g, t, '#7fb0d3', [[500,744,84],[346,752,60],[660,756,70],[430,786,50],[560,796,90]]); } },
   aus: { bg: '#4a2c1a', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
     L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } }
 };
@@ -171,7 +150,7 @@ function paint(g, city, w, h, o, t, r, A){
 
 /* ---- the ones on the page ---- */
 var KINDS = [['.px .list:not(.plain) .s-tile', { cx: .5, cy: .5, h: .86 }], ['.sw-art.is-drop', { cx: .5, cy: .37, h: .56 }], ['.ad-drop', { cx: .5, cy: .5, h: .9 }],
-  ['.sp-drop', { cx: .5, cy: .5, h: .84, clear: 1, rain: 0 }]];
+  ['.sp-drop', { cx: .5, cy: .5, h: .84, clear: 1, rain: 0 }], ['.rp-drop', { cx: .5, cy: .5, h: .94, clear: 1, rain: 0 }]];
 var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false }, on = new Map(), raf = 0, last = 0, t0 = performance.now();
 function city(){ var c = 'pdx'; try{ c = currentCity(); }catch(_){} return CITY[c] ? c : null; }
 function covered(el){ var im = el.parentNode && el.parentNode.querySelector('img'); return !!(im && !im.classList.contains('s-img--broken')); }

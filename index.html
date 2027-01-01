@@ -47,7 +47,7 @@
    anything is drawn: by the address on the website, by the chosen city in the app (which reloads on a switch). */
 (function(){try{var h=document.documentElement,p={seattle:'sea',austin:'aus',bayarea:'bay'},m=/^\/([a-z-]+)(\/|$)/.exec(location.pathname),c=m&&p[m[1]];
 if(!c&&h.classList.contains('ros-app'))c=localStorage.getItem('ros:city');
-var t={sea:'#4b2e83',aus:'#994400',bay:'#003262'}[c];if(!t)return;h.setAttribute('data-city',c);
+var t={sea:'#4b2e83',aus:'#994400',bay:'#e3a72f'}[c];if(!t)return;h.setAttribute('data-city',c);
 document.addEventListener('DOMContentLoaded',function(){var e=document.querySelector('meta[name="theme-color"]');if(e)e.content=t;});}catch(_){}})();</script>
 <style>
 html[data-city="bay"]{--forest:#0a3a66;--water:#2a6496;--water-d:#1d5482;--water-dd:#003262;--water-img:url('/water_bg-bayarea.png');--forest-rgb:10,58,102;--water-rgb:0,50,98;--forest-ink:#00284f;--forest-dk:#00284f;--forest-tint:#dfeaf3}
@@ -67,13 +67,19 @@ html[data-city="aus"]{--forest:#5a2503;--water:#4a2c1a;--water-d:#3d2314;--water
   window.rosLook = function(){
     // A page about one member, venue or band lists its shows as photos on a computer too; the pages around them share the dark page.
     var at = /^#\//.test(location.hash) ? location.hash.slice(1) : location.pathname.replace(/^\/(seattle|austin|bayarea)(?=\/)/, ''),
-      me = /^\/(u|venue|band)\/./.test(at), page = me || /^\/(venues|show|festivals?)(\/|\?|$)/.test(at);
+      me = /^\/(u|venue|band)\/./.test(at), wb = /^\/(board|messages)(\/|\?|$)/.test(at), page = me || wb || /^\/(venues|show|festivals?|about|privacy|terms|submit|giveaway|stories|story|history|newsletter|ghost|requests|review|unsubscribe)(\/|\?|$)/.test(at);
+    h.classList.toggle('ros-home', !at || /^\/((seattle|austin|bayarea)\/?)?(\?|$)/.test(at));   // the city's own front page (the Bay Area's sunset is gold only here)
+    h.classList.toggle('ros-wb', wb);   // the Board and Messages: RAIN PAGES, near the end of the styles
     h.classList.toggle('px-bg', mq.matches || page);
     h.classList.toggle('px', mq.matches || me);
     var t = document.querySelector('meta[name="theme-color"]');
-    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400', bay: '#003262' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400', bay: '#003262' }[city];
+    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400', bay: '#e3a72f' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400', bay: '#e3a72f' }[city];
   };
   rosLook();
+  // The top of the Board and Messages: the page's name with the city's raindrop beside it (the app has its own copy, rpTop).
+  window.rosRainTop = function(title, more){
+    return '<div class="rp-top"><div class="l"><h2>' + title + '</h2>' + (more || '') + '</div><div class="rp-drop" aria-hidden="true" style="--still:url(/assets/drop-' + currentCity() + '.png?v=2)"></div></div>';
+  };
   window.addEventListener('hashchange', function(){ rosLook(); });
   window.addEventListener('popstate', function(){ rosLook(); });
   document.addEventListener('DOMContentLoaded', function(){ rosLook(); });
@@ -389,6 +395,18 @@ body{
 .venue-header .venue-dir{color:var(--cream);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .venue-header .venue-dir:hover{opacity:1}
 /* Band pages (Dec 11 2026) */
+.bp-about{margin:18px 0 0;color:var(--cream);font-size:16px;line-height:1.5}
+.bp-about p{margin:0 0 12px}
+.bp-mem{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.bp-links{display:flex;flex-wrap:wrap;gap:10px}
+.bp-lk{color:var(--cream);border:1px solid rgba(243,234,215,.5);border-radius:999px;padding:9px 16px;font-size:15px;text-decoration:none}
+.bp-vids{max-width:640px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bp-vid{color:var(--cream);text-decoration:none;min-width:0}
+.bp-vid b,.bp-vid small{display:block}.bp-vid b{font-size:15px;margin-top:7px}.bp-vid small{font-size:13px;opacity:.85}
+.bp-vp{position:relative;display:block;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:rgba(0,0,0,.3)}
+.bp-vp img{width:100%;height:100%;object-fit:cover;display:block}
+.bp-vp i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(20,30,25,.78);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;padding-left:3px;box-sizing:border-box}
+.bp-watch{text-decoration:none}
 .bill-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 2px}
 .bill-acts .venue-most-k{margin-right:2px}
 .bill-act{background:var(--cream);color:var(--forest);border-radius:999px;padding:4px 12px;font-family:'Alfa Slab One',serif;font-size:13px;text-decoration:none;box-shadow:0 2px 6px rgba(20,40,30,.15)}
@@ -632,7 +650,6 @@ body:has(.gv-card) .egg-toast,html.ros-app body:has(.gv-card) .egg-toast{bottom:
 .gv-spot a,html.ros-app .ghost-page .gv-spot a{color:#fff}
 .gv-spot a{flex:0 0 auto;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
 .gv-set{position:relative;margin:8px 4px 0;padding:26px 18px 16px;background:#fffdf6;box-shadow:0 2px 8px rgba(74,53,38,.22);transform:rotate(-.7deg)}
-.gv-set::before{content:'';position:absolute;left:50%;top:-12px;width:96px;height:25px;margin-left:-48px;background:rgba(227,178,60,.62);transform:rotate(1.500deg)}
 .gv-set h2{margin:0 0 10px;font-family:'Alfa Slab One',serif;font-weight:400;font-size:22px;color:#231b14}
 .gv-set ol{margin:0;padding:0;list-style:none;counter-reset:s}
 .gv-set li{counter-increment:s;display:flex;gap:12px;padding:10px 0;border-top:1px solid #e6dcc4;font-family:'Bitter',Georgia,serif;font-size:16.5px;line-height:1.45;color:#3a2a1e}
@@ -1503,9 +1520,9 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 /* ===== PHOTO LISTINGS (Dec 31 2026, Nick) ===== html.px = one cream card per show, photo on top (Nick, same day: the taped photo with a ticket and pills was "kind of a lot" and "hard to figure out what to click on"; now the whole card opens the show, only the heart is separate); html.px-bg = the city's dark, rainy page.
    rosLook() at the top of the file turns them on. One listing per row, always (Nick). */
 html{--px-bg:#2f4539;--px-deep:#263a2f;--px-tk:#b5562b;--px-tape:rgba(235,155,95,.9)}
-html[data-px="bay"]{--px-bg:#0a2c4f;--px-deep:#003262;--px-tk:#c4472a;--px-tape:rgba(253,196,80,.9)}
-html[data-px="sea"]{--px-bg:#3d2670;--px-deep:#2f1c58;--px-tk:#7a5bc4;--px-tape:rgba(196,178,236,.9)}
-html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:rgba(240,163,95,.9)}
+html[data-px="bay"],html[data-city="bay"]{--px-bg:#0a2c4f;--px-deep:#003262;--px-tk:#c4472a;--px-tape:rgba(253,196,80,.9)}
+html[data-px="sea"],html[data-city="sea"]{--px-bg:#3d2670;--px-deep:#2f1c58;--px-tk:#7a5bc4;--px-tape:rgba(196,178,236,.9)}
+html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:rgba(240,163,95,.9)}
 .s-tk,.s-go,.soon{display:none}
 .px .list:not(.plain) .scard{cursor:pointer}
 .px-bg body,.px-bg .foot-bar{background:var(--px-bg)}
@@ -1612,7 +1629,6 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 }
 /* The member's page itself */
 .px-bg .pf-head{position:relative;background:#f8f1e0;border-radius:6px;padding:20px 18px;margin:24px 0 36px;color:var(--ink);box-shadow:0 7px 14px rgba(0,0,0,.35)}
-.px-bg .pf-head::before{content:"";position:absolute;top:-11px;left:calc(50% - 46px);width:92px;height:22px;background:var(--px-tape);transform:rotate(-2deg)}
 .px-bg .pf-head :is(.pf-handle,.pf-you,.pf-meta,.pf-counts,.pf-count){color:#5a4636;opacity:1}
 .px-bg .pf-head .pf-handle,.px-bg .pf-head .pf-meta,.px-bg .pf-head .pf-counts{font-size:15px}
 .px-bg .pf-counts .pf-count{margin-left:0;text-decoration-color:rgba(74,53,38,.45)}
@@ -1626,6 +1642,8 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 .px-bg .pf-stubs{background:none;padding:0}
 @media(min-width:601px){.px-bg .pf-head{padding:24px 28px}.px-bg .pf-name{font-size:32px}.px-bg .pf-section-head{font-size:25px}}
 
+/* links on the dark page that had no color of their own (browser blue) */
+html:not(.ros-app) #results :is(.empty a,.sr-desk-note a,.sub-lead a){color:var(--cream)}
 /* A venue's page (Dec 31 2026): band-page top, then its calendar by month. The room's name and neighborhood are said once, up top. */
 .vp-addr{font-size:15px;margin:-6px 0 12px;opacity:.92}
 .vp .bp-b{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
@@ -1760,6 +1778,25 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 @media(min-width:601px){.px .list:not(.plain) .promo .s-media{border-radius:12px 0 0 12px}}
 @media(prefers-reduced-motion:reduce){.promo-gt,.promo-gt>*,.promo-shade{transition:none!important;animation:none!important}}
 </style>
+<style>
+/* ===== THE BAY AREA'S SUNSET (Jan 1 2027, Nick's pick: "Sunset, gold into blue") ===== Gold header with navy words; the front page fades from gold
+   through dusk to navy, top to bottom, and is navy from there on. Other pages start at dusk, so their cream headings read well. */
+html[data-city="bay"]{--sun:#e3a72f;--sun-ink:#00284f;--sun-page:linear-gradient(180deg,#8f5245 0,#57475a 190px,#26395c 420px,#0a2c4f 640px)}
+html[data-city="bay"].ros-home:not(.ros-app){--sun-page:linear-gradient(180deg,#d9a02c 0,#cf8c2c 300px,#a2604a 500px,#33415f 700px,#0a2c4f 900px)}
+html[data-city="bay"]{background:var(--sun-page) 0 0/100% 900px no-repeat,#0a2c4f!important}
+html[data-city="bay"] :is(body,.controls){background:none}
+html[data-city="bay"] .results-wrap{background-color:transparent}html[data-city="bay"]:not(.px-bg) .results-wrap{background-image:none}
+html[data-city="bay"] .masthead{background:var(--sun)}
+html[data-city="bay"].ros-app .masthead{background:linear-gradient(#0a2c4f var(--sat,0px),var(--sun) 0)}   /* the phone's own clock is white, so it keeps a navy strip */
+html[data-city="bay"] .masthead :is(.masthead-word,.mast-city,.city-pill){color:var(--sun-ink)}
+html[data-city="bay"] .masthead .mast-search input{color:var(--sun-ink);border-color:rgba(0,40,79,.45);background:rgba(255,255,255,.3)}
+html[data-city="bay"] .masthead .mast-search input::placeholder{color:rgba(0,40,79,.8)}
+html[data-city="bay"].ros-home:not(.ros-app) .controls .pill:not(.on):not(.active):not([aria-pressed="true"]){color:var(--sun-ink);border-color:rgba(0,40,79,.42);background:rgba(255,255,255,.26)}
+html[data-city="bay"].ros-home:not(.ros-app) .controls .pill:not(.on):not(.active):not([aria-pressed="true"]) :is(input,select,span,label){color:var(--sun-ink)}
+html[data-city="bay"].ros-home:not(.ros-app) #results>.daygroup:first-of-type>.dayhead{color:var(--sun-ink);border-color:rgba(0,40,79,.5)}
+html[data-city="bay"].ros-home:not(.ros-app) #results>.daygroup:first-of-type>.dayhead .count{color:rgba(0,40,79,.9)}
+html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::placeholder{color:rgba(0,40,79,.82)}
+</style>
 </head>
 <body>
 
@@ -1786,9 +1823,11 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
            city is mast/<path>.svg, mast/<path>-short.svg, a line in MAST and a button in #cityMenu. -->
       <button type="button" class="mast-city" id="mastCity" aria-haspopup="true" aria-expanded="false" hidden></button>
       <script>(function(){try{
-        if(document.documentElement.classList.contains('ros-app')) return;
+        var app = document.documentElement.classList.contains('ros-app');
         var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17], austin: ['Austin', 61, 26, 27, 21], bayarea: ['Bay Area', 87, 26, 25, 21] };   // name, then width and height of the full and short lettering
         var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
+        // The app's city button wears the same short lettering (Jan 1 2027, Nick: "stylized, like on the website"); the switch code below puts it in.
+        if(app){ window.rosMast = MAST; return; }
         if(!c) return;
         var el = document.getElementById('mastCity');
         el.innerHTML = '<img class="mc-long" src="/mast/' + k + '.svg" width="' + c[1] + '" height="' + c[2] + '" alt=""><img class="mc-short" src="/mast/' + k + '-short.svg" width="' + c[3] + '" height="' + c[4] + '" alt=""><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2162,15 +2201,15 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
     </div>
 
 <!-- Bump ?v= whenever sampler/artist-resolver.js changes, or browsers keep the old copy (Dec 11 2026). -->
-<script src="/sampler/artist-resolver.js?v=20261231a"></script>
+<script src="/sampler/artist-resolver.js?v=20270101a"></script>
 <script>
 // The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
 // no-poster pictures keep their birds and boats but not their own rain.
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
-  (function(s){ s.src = '/assets/page-rain.js?v=20270101b'; s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more'); document.head.appendChild(s); })(document.createElement('script'));
+  (function(s){ s.src = '/assets/page-rain.js?v=20270101b'; s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more,.bd-card,.bd-write,.dm-card,.dm-msg,.pf-head,.fest-card,.sub-form'); document.head.appendChild(s); })(document.createElement('script'));
 }
 </script>
-<script src="/assets/live-drop.js?v=20270101b" defer></script>
+<script src="/assets/live-drop.js?v=20270101c" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -4264,6 +4303,7 @@ function renderFestivals(){
   wrap.innerHTML = '';
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const meta = (state.festivalsMeta || []).slice().sort((a,b) => (a.start||'').localeCompare(b.start||''));
+  if(window.rosRainTop) wrap.innerHTML = rosRainTop('Festivals');
   const up = meta.filter(f => (f.end || f.start || '') >= today);
   const past = meta.filter(f => (f.end || f.start || '') < today).reverse();
   $('#resultCount').textContent = up.length ? `${up.length} festival${up.length>1?'s':''} coming up` : 'Festivals';
@@ -4392,13 +4432,33 @@ function festBandHtml(spots, name){
 // band_edits_all (supabase/schema-band-edits.sql) on load: actKey -> {name,
 // hidden}. The resolver applies them inside billActs; BAND_EDITS_V bumps the
 // per-show act cache so a fresh edit shows at once.
+// Pages set up for a band (Jan 1 2027, Nick: "go ahead and set the page up for me"): band_profiles.json, actKey ->
+// photo, bio, members, links, videos. Nothing else about the page changes; a band without one looks as before.
+let BAND_PROFILES = {}, BAND_PROFILES_P = null;
+function loadBandProfiles(){
+  if(!BAND_PROFILES_P) BAND_PROFILES_P = fetch('/band_profiles.json?v=' + Math.floor(Date.now() / 600000)).then(function(r){ return r.ok ? r.json() : {}; })
+    .then(function(d){ BAND_PROFILES = d || {}; }).catch(function(){ BAND_PROFILES_P = null; });
+  return BAND_PROFILES_P;
+}
+function bandProfile(name){ try{ const b = BAND_PROFILES[ArtistResolver.actKey(name)]; return b && typeof b === 'object' ? b : null; }catch(_){ return null; } }
+// Who they are, in their own published words and links. Shared by the website's band page and the app's.
+function bandProfileHtml(b){
+  if(!b) return '';
+  const link = (u, t, c) => '<a class="' + c + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a>';
+  return '<div class="bp-about">' + (b.bio ? '<p>' + esc(b.bio) + '</p>' : '')
+    + ((b.members || []).length ? '<ul class="bp-mem">' + b.members.map(m => '<li><b>' + esc(m[0]) + '</b> ' + esc(m[1]) + '</li>').join('') + '</ul>' : '')
+    + ((b.links || []).length ? '<div class="bp-links">' + b.links.map(l => link(l[1], esc(l[0]) + ' <span aria-hidden="true">\u2197</span>', 'bp-lk')).join('') + '</div>' : '') + '</div>'
+    + ((b.videos || []).length ? '<h3 class="bp-sec">See them live</h3><div class="bp-vids">' + b.videos.map(v =>
+        link('https://www.youtube.com/watch?v=' + encodeURIComponent(v[0]), '<span class="bp-vp"><img src="https://i.ytimg.com/vi/' + encodeURIComponent(v[0]) + '/hqdefault.jpg" alt="" loading="lazy"><i aria-hidden="true">\u25B6</i></span><b>' + esc(v[1]) + '</b><small>' + esc(v[2] || '') + ' \u00b7 on YouTube</small>', 'bp-vid')).join('') + '</div>' : '');
+}
 let BAND_EDITS_V = 0, BAND_EDITS_LOADED = false;
 function loadBandEdits(tries){
   const sb = window.__plAuth;
   if(!sb){ if((tries || 0) < 25) setTimeout(function(){ loadBandEdits((tries || 0) + 1); }, 200); else BAND_EDITS_LOADED = true; return Promise.resolve(); }
-  return Promise.resolve(sb.rpc('band_edits_all')).then(function(r){
-    const map = {};
+  return Promise.all([sb.rpc('band_edits_all'), loadBandProfiles()]).then(function(l){
+    const r = l[0], map = {};
     ((r && !r.error && r.data) || []).forEach(function(e){ if(e.act_key) map[e.act_key] = {name: e.new_name || null, hidden: !!e.hidden, verified: !!e.verified}; });
+    for(const k in BAND_PROFILES) if(BAND_PROFILES[k] && BAND_PROFILES[k].verified) map[k] = Object.assign({name: null, hidden: false}, map[k], {verified: true});
     try{ ArtistResolver.setEdits(map); }catch(_){}
     BAND_EDITS_V++; BAND_EDITS_LOADED = true;
     const t = parseRoute().type;
@@ -4537,7 +4597,7 @@ async function renderBandRoute(slug){
   try{ clearTogglePills(); }catch(_){}
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:cityTZ(),year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   let arch = [], fests = [], spots = {};
-  try{ const l = await Promise.all([loadArchive(), festIndex().catch(() => ({}))]); arch = (l[0] && l[0].shows) || []; spots = l[1]; }catch(_){}
+  try{ const l = await Promise.all([loadArchive(), festIndex().catch(() => ({})), loadBandProfiles()]); arch = (l[0] && l[0].shows) || []; spots = l[1]; }catch(_){}
   const r = parseRoute();
   if(r.type !== 'band' || r.slug !== slug) return;          // navigated away meanwhile
   const same = n => bandSlug(n) === slug || festKey(n) === slug;   // festKey: the longer address a festival bill links to
@@ -4585,7 +4645,8 @@ async function renderBandRoute(slug){
   const name = ver ? ver.n : (Object.keys(names).sort((a, b) => names[b] - names[a] || b.length - a.length)[0] || festActTarget(fests[0].act));
   let handVer = false;
   try{ const ed = ArtistResolver.getEdits()[ArtistResolver.actKey(name)]; handVer = !!(ed && ed.verified); }catch(_){}
-  if(!ver && handVer) ver = {n: name};
+  const prof = bandProfile(name);
+  if(!ver && (handVer || (prof && prof.verified))) ver = {n: name, g: prof && prof.genre};
   $('#resultCount').textContent = name;
   try{ document.title = name + ' — Rain Or Shows'; }catch(_){}
 
@@ -4594,7 +4655,7 @@ async function renderBandRoute(slug){
   const pick = up.concat(past);
   const solo = pick.find(s => s.imageUrl && showActs(s).length === 1)
             || pick.find(s => s.imageUrl && same(showActs(s)[0] || ''));
-  const img = (ver && ver.img) || (solo ? solo.imageUrl : '');
+  const img = (prof && prof.photo) || (ver && ver.img) || (solo ? solo.imageUrl : '');
 
   // Rooms, bills, first seen.
   const rooms = {};
@@ -4612,12 +4673,13 @@ async function renderBandRoute(slug){
 
   const head = document.createElement('div');
   head.className = 'bp';
-  let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')"' : '') + '>'
+  let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')' + (prof && prof.photo && prof.focus ? ';background-position:' + esc(prof.focus) : '') + '"' : '') + '>'
     + (img ? '<button type="button" class="bp-zoom" data-bpzoom aria-label="See the whole photo"><span aria-hidden="true">See photo</span></button>' : '') + '<div class="bp-in">'
     + '<div class="bp-kick">' + (ver ? '<span class="bp-ver">Verified band</span> \u00b7 ' : '')
       + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + (first ? 'On Rain Or Shows since ' + esc(bpMonthYear(first)) : 'Festival act') + '</div>'
     + '<h2 class="bp-name">' + esc(name) + (ver ? ' ' + verDrop(30) : '') + '</h2>'
-    + '<div class="bp-btns"><button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>'
+    + '<div class="bp-btns">' + (prof && (prof.videos || []).length ? '<a class="bp-b bp-play bp-watch" href="https://www.youtube.com/watch?v=' + encodeURIComponent(prof.videos[0][0]) + '" target="_blank" rel="noopener">▶ Watch</a>'
+      : '<button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>')
     + '<button type="button" class="bp-b bp-fol' + (followed() ? ' on' : '') + '" data-bpfollow>' + (followed() ? 'Following' : 'Follow') + '</button>'
     + (ver && ver.web ? '<a class="bp-b bp-web" href="' + esc(ver.web) + '" target="_blank" rel="noopener">Website</a>' : '')
     + '</div><div class="bp-alert" data-bpalert' + (followed() ? '' : ' hidden') + '></div>'
@@ -4631,6 +4693,7 @@ async function renderBandRoute(slug){
       + '<div class="bp-ns">' + [n.neighborhood, n.age === 'all-ages' ? 'All Ages' : n.age, n.price].filter(Boolean).map(esc).join(' · ') + '</div></div>'
       + '<span class="bp-go">Details →</span></a>';
   }
+  h += bandProfileHtml(prof);
   const festHtml = festBandHtml(fests, name);
   if(!up.length) h += festHtml;
   if(!all.length) h += '<p class="bp-none">No ' + esc(CITIES[currentCity()].name) + ' dates right now. Follow them and we\u2019ll tell you when they add one.</p>';
@@ -4658,7 +4721,7 @@ async function renderBandRoute(slug){
   // The picture up top is cropped to a band; a tap shows all of it (Dec 30 2026, Nick). A poster links to its show.
   const zoom = head.querySelector('[data-bpzoom]');
   if(zoom){
-    const from = !(ver && ver.img) && solo ? solo : null;
+    const from = !(prof && prof.photo) && !(ver && ver.img) && solo ? solo : null;
     zoom.addEventListener('click', function(e){
       e.preventDefault(); e.stopPropagation();
       phLightbox(img, null, { title: name, venue: from ? from.venue : '', date: from ? from.date : '' }, from ? (from._slug || makeSlug(from)) : null);
@@ -4704,9 +4767,11 @@ async function renderBandRoute(slug){
   if(!document.documentElement.classList.contains('ros-app')) mountBandPhotos(wrap, past);
   if(past.length){
     const ps = document.createElement('section'); ps.className = 'bp-past';
-    const chips = past.slice().reverse().map(s => '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>');
+    const more0 = (prof && prof.past || []).map(x => ({date: x[0], t: '<span class="bp-tk" title="' + esc(x[1] + ', ' + x[2]) + '"><b>' + esc(bpShortDate(x[0])) + '</b>' + esc(x[1]) + '</span>'}));
+    const chips = past.map(s => ({date: s.date, t: '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>'}))
+      .concat(more0).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).map(x => x.t);
     const keep = 14, hidden = Math.max(0, chips.length - keep);
-    ps.innerHTML = '<h3 class="bp-sec">The run so far <small>' + past.length + ' past show' + (past.length === 1 ? '' : 's') + '</small></h3>'
+    ps.innerHTML = '<h3 class="bp-sec">The run so far <small>' + chips.length + ' past show' + (chips.length === 1 ? '' : 's') + '</small></h3>'
       + '<div class="bp-tl">' + (hidden ? '<button type="button" class="bp-tk bp-more"><b>+' + hidden + '</b>earlier</button>' : '') + chips.slice(hidden).join('') + '</div>';
     wrap.appendChild(ps);
     const tl = ps.querySelector('.bp-tl');
@@ -6361,7 +6426,7 @@ function dmClearPills(){
 }
 async function renderMessagesRoute(){
   // The Board | Direct switch (Dec 15 2026) sits on top of the inbox; the inbox itself is unchanged.
-  let SEG = typeof rosBoardSeg === 'function' ? rosBoardSeg('direct') : '';
+  let SEG = typeof rosBoardSeg === 'function' ? rosBoardSeg('direct') : ''; if(window.rosRainTop) SEG = rosRainTop('Messages', SEG);
   try{ localStorage.setItem('ros_msg_tab', 'direct'); }catch(_){}
   const wrap = $('#results'); wrap.innerHTML = SEG; dmClearPills();
   $('#resultCount').textContent = 'Messages';
@@ -13315,7 +13380,9 @@ $('#browseSelect').addEventListener('change', e => {
   var web = !document.documentElement.classList.contains('ros-app');
   if(web){ pill = document.getElementById('mastCity'); if(!pill || pill.hidden) return; }
   else sw.hidden = false;
-  document.getElementById('cityCode').textContent = CITIES[cur].code;
+  var code = document.getElementById('cityCode'), ck = (CITIES[cur].base || '/portland').slice(1), cm = !web && window.rosMast && rosMast[ck];
+  if(cm){ code.innerHTML = '<img src="/mast/' + ck + '-short.svg" width="' + cm[3] + '" height="' + cm[4] + '" alt="">'; pill.classList.add('is-mast'); code.firstChild.onerror = function(){ pill.classList.remove('is-mast'); code.textContent = CITIES[cur].code; }; }
+  else code.textContent = CITIES[cur].code;
   pill.setAttribute('aria-label', 'Change city, now ' + CITIES[cur].name);
   menu.querySelectorAll('.city-opt').forEach(function(b){ b.setAttribute('aria-checked', b.getAttribute('data-city') === cur ? 'true' : 'false'); });
   var scrim = null;
@@ -14630,7 +14697,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .inbox-fr-acts{display:flex;gap:8px;padding:0 14px 10px 54px}
 .auth-link{display:block;margin:10px auto 0;border:0;background:none;padding:4px;font-family:'Bitter',Georgia,serif;font-size:13.5px;color:var(--rust);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .auth-link[hidden],.auth-tabs[hidden],.auth-field[hidden]{display:none}
-.sub-note{background:rgba(0,0,0,.14);border-left:4px solid #ffff00;border-radius:8px;padding:10px 14px;margin:0 0 18px;font-family:'Bitter',Georgia,serif;font-size:14.5px;line-height:1.5;color:var(--cream)}
+.sub-note{background:rgba(0,0,0,.14);border-left:4px solid var(--px-tape);border-radius:8px;padding:10px 14px;margin:0 0 18px;font-family:'Bitter',Georgia,serif;font-size:14.5px;line-height:1.5;color:var(--cream)}
 .gw-odds{margin:0 0 10px}
 .gw-odds[hidden]{display:none}
 .gw-tally{display:inline-flex;align-items:baseline;gap:6px;margin:0 0 14px;padding:8px 14px;border-radius:10px;background:rgba(0,0,0,.14);color:var(--cream);font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.04em}
@@ -14886,7 +14953,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 /* Festivals */
 .fest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin:6px 0 18px}
 .fest-card{display:flex;flex-direction:column;background:var(--cream);color:var(--ink);border-radius:12px;overflow:hidden;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.fest-card.past{opacity:.78}
+.fest-card.past .fest-media{opacity:.78}.px-bg .vc-count.vc-quiet{color:#5a4636;opacity:1}
 .fest-media{aspect-ratio:16/9;overflow:hidden;background:#d9d0bb}
 .fest-media img{width:100%;height:100%;object-fit:cover;display:block}
 /* Dec 17 2026: a festival with no poster yet gets a drawn panel, not a blank box */
@@ -15470,6 +15537,7 @@ function madeItSheet(list){
     if(busy()){ setTimeout(reloadFresh, 20000); return; }
     try{ localStorage.setItem('pl_self_reload_at', String(Date.now())); }catch(e){}
     Promise.all([
+      fetch(location.pathname + location.search, { cache: 'reload' }).catch(function(){}),
       fetch('/index.html', { cache: 'reload' }).catch(function(){}),
       fetch('/auth.js', { cache: 'reload' }).catch(function(){})
     ]).then(function(){ location.reload(); });
@@ -15484,6 +15552,15 @@ function madeItSheet(list){
       DUE = true; reloadFresh();
     });
   }
+  // The app can open on the phone's saved copy of the page (Jan 1 2027: a new look was live and Nick's app still showed the old one),
+  // and the check above then takes the new build as its starting point. So in the app, once, soon after it opens: is the
+  // server's page newer than this one? Five minutes of slack, since the time differs a little between servers.
+  if(document.documentElement.classList.contains('ros-app')) setTimeout(function(){
+    var mine = Date.parse(document.lastModified); if(DUE || recently() || !mine) return;
+    fetch('/index.html', { method: 'HEAD', cache: 'no-store' }).then(function(r){
+      var t = Date.parse(r.headers.get('last-modified') || ''); if(!DUE && t && t - mine > 300000){ DUE = true; reloadFresh(); }
+    }).catch(function(){});
+  }, 4000);
   setTimeout(check, 60000);
   setInterval(check, 180000);
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') check(); });
@@ -15729,8 +15806,8 @@ html.ros-app .bd-compose .mac-list{left:14px;right:70px}
 .bd-ct button.on{color:#3a2a1e;border-bottom-color:var(--rust)}
 .bd-who > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bd-who span .cy{font-weight:600;color:var(--forest-ink)}
-.bd-div{margin:18px 0 12px;padding:12px 14px;border-radius:12px;background:#efe5cf;font-size:15px;line-height:1.4;color:#3a2a1e}
-.bd-div b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.8px;text-transform:uppercase;color:var(--forest-ink)}
+.bd-start > b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.8px;text-transform:uppercase;color:var(--forest-ink)}
+.bd-start{margin:0 0 20px}
 /* App: the cream page is the card. */
 /* On a computer (Dec 30 2026, Nick: "the actual board design kind of looks weird on the website"): the Board fills
    the site's column. The filters are a drop-down beside the city tabs, not a side column (Nick: "you're giving up
@@ -15772,11 +15849,19 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 (function(){
   var CATS = [['rides','Rides'],['tickets','Extra tickets'],['crew','Looking for crew'],['recs','Recs'],['chat','Chat']];
   var FILTERS = [['all','All'],['tonight','Tonight'],['rides','Rides'],['tickets','Extra tickets'],['crew','Looking for crew'],['recs','Recs']];
-  // By city (Dec 30 2026, Nick approved the mock): opens on your city's posts; "All cities" is the other tab. While
-  // a city has fewer than FILL_UNDER posts in the last 30 days, the other cities' posts follow its own, labeled.
+  // By city (Dec 30 2026, Nick approved the mock): opens on your city's posts; "All cities" is the other tab. A
+  // city's Board never shows another city's posts (Jan 1 2027, Nick, on a Seattle post there: "This is the Austin
+  // board"). With no posts of its own it offers a few of the city's shows to start one about.
   // The city lives on the post (supabase/schema-board-cities.sql). A new city in CITIES needs nothing here.
-  var FILL_UNDER = 10;
-  var BD = { scope: 'mine', filter: 'all', rows: [], more: false, fill: false, seq: 0 };
+  var BD = { scope: 'mine', filter: 'all', rows: [], more: false, seq: 0 };
+  // The city's top 3 Picks, a different room each if it can, soonest first.
+  function starters(){
+    try{ rebuildPickSet(); }catch(_){}
+    var room = {}, by = {}; (state.shows || []).forEach(function(s){ by[s._slug] = s; });
+    var all = Array.from(PICK_SET).map(function(k){ return by[k]; }).filter(Boolean);
+    var first = all.filter(function(s){ return room[s.venue] ? false : (room[s.venue] = 1); });
+    return first.concat(all.filter(function(s){ return first.indexOf(s) < 0; })).slice(0, 3).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
   // Photos on posts (Dec 30 2026, Nick): up to 4, in the show photos' bucket under <me>/board/ (schema-board-photos.sql).
   var MAX_PH = 4, PHS = {};
   function photosHtml(p){
@@ -15819,8 +15904,9 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
   function inits(t){ var w = String(t || '').replace(/^the\s+/i, '').split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
   function showChip(s, extra, k){
     var p = pal(s.title), when = (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) + (s.time ? ' · ' + s.time : '');
+    var still = window.rosRainTop && (!k || k === currentCity()) ? dropStill(6, 88) : '';   // the app: no poster, the city's raindrop
     if(s.date === pacificTodayISO()) when = 'Tonight' + (s.time ? ' · ' + s.time : '');
-    return '<button type="button" class="bd-show' + (extra || '') + '" data-bd-show="' + esc(s._slug) + '"' + (k && k !== currentCity() ? ' data-bd-scity="' + k + '"' : '') + '><span class="th" style="background:' + p[0] + ';color:' + p[1] + '">' + esc(inits(s.title))
+    return '<button type="button" class="bd-show' + (extra || '') + '" data-bd-show="' + esc(s._slug) + '"' + (k && k !== currentCity() ? ' data-bd-scity="' + k + '"' : '') + '><span class="th" style="background:' + (still || p[0]) + ';color:' + p[1] + '">' + (still ? '' : esc(inits(s.title)))
       + (s.imageUrl ? '<img src="' + esc(s.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>'
       + '<span class="m"><b>' + esc(soldStrip(s.title || '')) + '</b><span>' + esc(when) + '</span><em>' + esc(s.venue || '') + '</em></span></button>';
   }
@@ -15922,7 +16008,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       + (inThread ? '' : '<div class="bd-cmts"></div><form class="bd-qc" data-bd-qc>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '')
           + '<input type="text" maxlength="1000" enterkeyhint="send" placeholder="' + (state._signedIn ? 'Write a comment…' : 'Sign in to comment') + '"><button type="submit" aria-label="Send" hidden>→</button></form>');
     var tb = splitTitle(p.body), body = tb[1], long = !inThread && body.length > 320;
-    return '<div class="bd-card' + (inThread ? '' : ' link') + '" data-bd-post="' + esc(p.id) + '" data-bd-author="' + esc(p.author_id) + '" data-bd-handle="' + esc(p.handle || '') + '"' + (p.mine ? ' data-bd-mine="1"' : '') + '>'
+    return '<div class="bd-card' + (inThread ? '' : ' link') + '" data-bd-post="' + esc(p.id) + '" data-bd-author="' + esc(p.author_id) + '" data-bd-handle="' + esc(p.handle || '') + '"' + (p.mine ? ' data-bd-mine="1" data-bd-in="' + ct + '"' + (p.show_slug ? ' data-bd-tag="1"' : '') : '') + '>'
       + '<div class="bd-top">' + avImg(p.author_id, p.display_name) + '<a class="bd-who" href="#/u/' + encodeURIComponent(p.handle || '') + '"><b>' + esc(p.display_name || p.handle || 'Someone') + '</b><span><span class="cy">' + esc(CITIES[ct].name) + '</span> · ' + esc(ago(p.created_at)) + (p.edited_at ? ' · edited' : '') + '</span></a>'
       + '<span class="bd-cat ' + esc(p.category) + '">' + esc(catName(p.category)) + '</span></div>'
       + (tb[0] ? '<div class="bd-title">' + bodyHtml(p.id, tb[0]) + '</div>' : '')
@@ -15958,11 +16044,11 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     try{ dmClearPills(); }catch(_){}
     $('#resultCount').textContent = 'Board';
     if(!append){
-      wrap.innerHTML = seg('board') + '<div class="bd-wrap"><nav class="bd-ct" aria-label="Which city">'
+      wrap.innerHTML = (window.rosRainTop ? rosRainTop('The Board', seg('board')) : seg('board')) + '<div class="bd-wrap"><nav class="bd-ct" aria-label="Which city">'
         + [['mine', CITIES[currentCity()].name], ['all', 'All cities']].map(function(x){ return '<button type="button" class="' + (BD.scope === x[0] ? 'on' : '') + '" aria-pressed="' + (BD.scope === x[0]) + '" data-bd-scope="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('')
         + '<select class="bd-fsel' + (BD.filter === 'all' ? '' : ' on') + '" data-bd-fsel aria-label="Show posts about">' + FILTERS.map(function(f){ return '<option value="' + f[0] + '"' + (BD.filter === f[0] ? ' selected' : '') + '>' + (f[0] === 'all' ? 'All posts' : f[1]) + '</option>'; }).join('') + '</select></nav>' + pinCard()
-        + '<button type="button" class="bd-new" data-bd-new>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '') + 'Write something…<b>Post</b></button>'
-        + '<div class="bd-quick"><button type="button" data-bd-quick="photo">📷 Photo</button><button type="button" data-bd-quick="show">🎵 Show</button><button type="button" data-bd-quick="rides">🚗 Ride</button><button type="button" data-bd-quick="tickets">🎟️ Tix</button></div>'
+        + '<div class="bd-write"><button type="button" class="bd-new" data-bd-new>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '') + 'Write something…<b>Post</b></button>'
+        + '<div class="bd-quick"><button type="button" data-bd-quick="photo">📷 Photo</button><button type="button" data-bd-quick="show">🎵 Show</button><button type="button" data-bd-quick="rides">🚗 Ride</button><button type="button" data-bd-quick="tickets">🎟️ Tix</button></div></div>'
         + '<div class="bd-chips">' + FILTERS.map(function(f){ return '<button type="button" class="bd-chip' + (BD.filter === f[0] ? ' on' : '') + '" data-bd-filter="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>'
         + '<div class="bd-list"><div class="bd-empty">Loading…</div></div></div>';
       BD.rows = [];
@@ -15973,36 +16059,22 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     function stale(){ return seq !== BD.seq || parseRoute().type !== 'board'; }
     function get(args){ return safe(c.rpc('board_list', Object.assign({ p_category: BD.filter, p_before: null, p_limit: 30 }, args))); }
     var before = append && BD.rows.length ? BD.rows[BD.rows.length - 1].created_at : null, rows, r;
-    if(BD.scope === 'all' || append){
-      r = await get(Object.assign({ p_before: before }, BD.scope === 'all' ? {} : BD.fill ? { p_except: me } : { p_city: me }));
-      if(stale()) return;
-      rows = r.data || []; BD.more = rows.length === 30;
-    } else {
-      // Quiet is judged on the whole city, not on the filter that happens to be on.
-      var both = await Promise.all([get({ p_city: me }), BD.filter === 'all' ? null : get({ p_category: 'all', p_city: me, p_limit: FILL_UNDER })]);
-      if(stale()) return;
-      r = both[0]; rows = r.data || []; BD.more = rows.length === 30;
-      var whole = both[1] ? (both[1].error ? null : both[1].data || []) : rows;
-      BD.fill = !r.error && !!whole && whole.length < FILL_UNDER;
-      if(BD.fill){
-        var o = await get({ p_except: me });
-        if(stale()) return;
-        var others = o.data || []; rows = rows.concat(others); BD.more = others.length === 30;
-      }
-    }
+    r = await get(Object.assign({ p_before: before }, BD.scope === 'all' ? {} : { p_city: me }));
+    if(stale()) return;
+    rows = r.data || []; BD.more = rows.length === 30;
     if(r.error){ list.innerHTML = '<div class="bd-empty">Couldn’t load the Board. Reload to try again.</div>'; console.warn('[board]', r.error.message || r.error); return; }
     await loadMentions(rows.map(function(p){ return p.id; }));
     if(stale()) return;
     BD.rows = BD.rows.concat(rows);
     var here = CITIES[me].name, cat = (FILTERS.find(function(f){ return f[0] === BD.filter; }) || [])[1];
-    var none = '<div class="bd-empty"><b>' + (BD.filter === 'all' ? (BD.scope === 'all' ? 'Be the first' : 'Be the first in ' + esc(cityThe())) : 'Nothing here yet') + '</b>' + (BD.filter === 'all' ? 'Share a show, find a ride, find your people.' : 'Be the first to post in ' + esc(cat) + '.') + '</div>';
-    if(!BD.rows.length){ list.innerHTML = none; return; }
+    var none = '<div class="bd-empty"><b>' + (BD.filter === 'all' ? (BD.scope === 'all' ? 'Be the first' : 'Be the first in ' + esc(cityThe(me))) : 'Nothing here yet') + '</b>' + (BD.filter === 'all' ? 'Share a show, find a ride, find your people.' : 'Be the first to post in ' + esc(cat) + '.') + '</div>';
+    if(!BD.rows.length){
+      var st = BD.filter === 'all' ? starters() : [];
+      list.innerHTML = none + (st.length ? '<div class="bd-start"><b>Going to one of these?</b>' + st.map(function(s){ return showChip(s, '').replace('data-bd-show=', 'data-bd-start='); }).join('') + '</div>' : '');
+      return;
+    }
     function cards(a){ return a.map(function(p){ return card(p, false); }).join(''); }
-    var own = BD.rows, oth = [];
-    if(BD.scope === 'mine'){ own = BD.rows.filter(function(p){ return cityKey(p) === me; }); oth = BD.rows.filter(function(p){ return cityKey(p) !== me; }); }
-    var from = oth.map(cityKey).filter(function(k, i, a){ return a.indexOf(k) === i; });
-    list.innerHTML = (own.length ? cards(own) : none)
-      + (oth.length ? '<div class="bd-div"><b>More from ' + (from.length === 1 ? esc(CITIES[from[0]].name) : 'other cities') + '</b>Shown here while ' + esc(here) + '’s Board gets going.</div>' + cards(oth) : '')
+    list.innerHTML = cards(BD.rows)
       + (BD.more ? '<button type="button" class="bd-older" data-bd-older>Older posts</button>' : '');
     fillShows(BD.rows);
     loadInlineComments(rows);
@@ -16059,16 +16131,16 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
   function dropFiles(c, a){ if(a && a.length) try{ Promise.resolve(c.storage.from('photos').remove(a.map(function(x){ return x.path; }))).catch(function(){}); }catch(_){} }
   // ---- New post sheet
   var SH = null;
-  function openSheet(preset){
+  function openSheet(preset, show){
     if(!needIn('post on the Board')) return;
     if(!SH){
       SH = document.createElement('div'); SH.className = 'bd-sheet-bg'; SH.hidden = true;
       SH.innerHTML = '<div class="bd-sheet" role="dialog" aria-modal="true" aria-label="New post"><div class="grab"></div>'
         + '<h3>Create post <button type="button" data-bd-cancel>Cancel</button></h3>'
+        + '<div class="bd-k">Post to</div><div class="bd-chips bd-cities">' + Object.keys(CITIES).sort(function(a, b){ return (b === currentCity()) - (a === currentCity()); }).map(function(k){ return '<button type="button" class="bd-chip" data-bd-city="' + k + '">' + esc(CITIES[k].name) + '</button>'; }).join('') + '</div>'
         + '<textarea maxlength="2000" placeholder="Write something… (the first line is the title)\n\nA show you’re going to, a ride, a spare ticket, a rec. @handle to tag someone."></textarea>'
         + '<div class="bd-fnote" role="status" hidden></div>'
         + '<div class="bd-addph"><button type="button" data-bd-addph>📷 Add photos</button><input type="file" accept="image/*" multiple hidden></div>'
-        + '<div class="bd-k">Post to</div><div class="bd-chips bd-cities">' + Object.keys(CITIES).sort(function(a, b){ return (b === currentCity()) - (a === currentCity()); }).map(function(k){ return '<button type="button" class="bd-chip" data-bd-city="' + k + '">' + esc(CITIES[k].name) + '</button>'; }).join('') + '</div>'
         + '<div class="bd-k">Category</div><div class="bd-chips bd-cats">' + CATS.map(function(c){ return '<button type="button" class="bd-chip" data-bd-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>'
         + '<div class="bd-k">Tag a show <span style="text-transform:none;letter-spacing:0;font-family:Bitter,serif;color:#5a4636">(optional)</span></div>'
         + '<input type="search" placeholder="Search shows" autocomplete="off"><div class="bd-pick"></div>'
@@ -16079,6 +16151,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       var phb = SH.querySelector('.bd-addph'), add = phb.querySelector('[data-bd-addph]'), fi = phb.querySelector('input'), busy = false;
       SH._ph = [];
       function close(){ if(!busy) SH.hidden = true; }
+      function goText(){ go.textContent = 'Post to ' + CITIES[SH._city].name; }   // the button names the city (Jan 1 2027: a Seattle post went to Portland)
       function ok(){ go.disabled = busy || !(ta.value.trim() || SH._ph.length); folNote(); }
       // What @followers will do, before it does it. Nothing shows for anyone who can't use it.
       var fnote = SH.querySelector('.bd-fnote');
@@ -16134,7 +16207,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       SH.addEventListener('click', function(e){ if(e.target === SH || e.target.closest('[data-bd-cancel]')) close(); });
       SH.querySelector('.bd-cats').addEventListener('click', function(e){ var b = e.target.closest('[data-bd-cat]'); if(!b) return; SH._cat = b.getAttribute('data-bd-cat'); SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.toggle('on', x === b); }); });
       // The show search follows the city the post goes to; switching city lets go of the tagged show.
-      SH._setCity = function(k){ if(SH._city && SH._city !== k) SH._show = null; SH._city = k; SH.querySelectorAll('[data-bd-city]').forEach(function(x){ var on = x.getAttribute('data-bd-city') === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); };
+      SH._setCity = function(k){ if(SH._city && SH._city !== k) SH._show = null; SH._city = k; SH.querySelectorAll('[data-bd-city]').forEach(function(x){ var on = x.getAttribute('data-bd-city') === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); goText(); };
       SH.querySelector('.bd-cities').addEventListener('click', function(e){ var b = e.target.closest('[data-bd-city]'); if(!b) return; var k = b.getAttribute('data-bd-city'); SH._setCity(k); results(); cityShows(k).then(function(){ if(SH._city === k) results(); }); });
       function results(){
         var t = q.value.trim().toLowerCase(), today = pacificTodayISO();
@@ -16157,13 +16230,13 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
         if(SH._ph.length){
           go.textContent = 'Sending photos…';
           try{ photos = await sendPhotos(c); }
-          catch(e){ console.warn('[board] upload:', e); busy = false; add.disabled = false; go.textContent = 'Post'; ok(); msg.textContent = 'Your photos didn’t upload, so nothing was posted. Try again.'; return; }
+          catch(e){ console.warn('[board] upload:', e); busy = false; add.disabled = false; goText(); ok(); msg.textContent = 'Your photos didn’t upload, so nothing was posted. Try again.'; return; }
         }
         var s = SH._show;
         var args = { p_body: body, p_category: SH._cat || 'chat', p_show_slug: s ? s._slug : null, p_show_date: s ? s.date : null, p_city: SH._city };
         if(photos.length) args.p_photos = photos;
         var r = await safe(c.rpc('board_post', args));
-        busy = false; add.disabled = false; go.textContent = 'Post'; ok();
+        busy = false; add.disabled = false; goText(); ok();
         if(r.error){ dropFiles(c, photos); msg.textContent = errText(r.error); return; }
         if(SH._fol && !SH._fol.used && SH._fol.people && FOL_RE.test(body) && typeof flashStub === 'function') flashStub('Posted. Alerting your ' + people(SH._fol.people) + '.');
         close(); ta.value = ''; dropPhotos(); SH._show = null; SH._cat = null;
@@ -16174,6 +16247,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
         SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.remove('on'); }); };
     }
     SH._reset(); SH._folLoad(); SH.hidden = false;
+    if(show){ SH._show = show; SH.querySelector('.bd-pick').innerHTML = showChip(show, ' sel'); }
     if(preset === 'photo'){ SH.querySelector('.bd-addph input').click(); return; }
     if(preset && preset !== 'show'){ var pb = SH.querySelector('[data-bd-cat="' + preset + '"]'); if(pb) pb.click(); }
     if(preset === 'show'){ var qi = SH.querySelector('input[type=search]'); if(qi) setTimeout(function(){ qi.focus(); }, 60); }
@@ -16213,6 +16287,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     var sp = t.closest('[data-bd-scope]'); if(sp){ BD.scope = sp.getAttribute('data-bd-scope'); renderBoard(false); return; }
     var f = t.closest('[data-bd-filter]'); if(f){ BD.filter = f.getAttribute('data-bd-filter'); renderBoard(false); return; }
     if(t.closest('[data-bd-older]')){ renderBoard(true); return; }
+    var stt = t.closest('[data-bd-start]'); if(stt){ e.preventDefault(); openSheet('', showBy(stt.getAttribute('data-bd-start'))); return; }
     var sh = t.closest('.bd-card [data-bd-show]'); if(sh){ e.preventDefault(); e.stopPropagation(); openShow(sh.getAttribute('data-bd-show'), sh.getAttribute('data-bd-scity')); return; }
     var c = sb();
     var rh = t.closest('[data-bd-rheart]');
@@ -16244,7 +16319,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       e.stopPropagation();
       var cd = more.closest('.bd-card'), mine = cd.hasAttribute('data-bd-mine'), hd = cd.getAttribute('data-bd-handle');
       var m = document.createElement('div'); m.className = 'bd-menu';
-      m.innerHTML = mine ? '<button type="button" class="red" data-bd-del>Delete post</button>'
+      m.innerHTML = mine ? (cd.hasAttribute('data-bd-tag') ? '' : Object.keys(CITIES).filter(function(k){ return k !== cd.getAttribute('data-bd-in'); }).map(function(k){ return '<button type="button" data-bd-move="' + k + '">Move to ' + esc(CITIES[k].name) + '</button>'; }).join('')) + '<button type="button" class="red" data-bd-del>Delete post</button>'
         : (state._signedIn
           ? '<button type="button" data-rp-type="board_post" data-rp-id="' + esc(cd.getAttribute('data-bd-post')) + '">Report post</button>'
             + '<button type="button" data-rp-type="profile" data-rp-id="' + esc(cd.getAttribute('data-bd-author')) + '">Report @' + esc(hd) + '</button>'
@@ -16254,6 +16329,16 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       return;
     }
     if(t.closest('[data-bd-signin]')){ needIn('report or block'); return; }
+    // Your own post to another city's Board (schema-board-move.sql). Alerts nobody again. Not one with a show tagged: that show is the city's.
+    var mv = t.closest('[data-bd-move]');
+    if(mv){
+      if(!c) return;
+      var mid = mv.closest('.bd-card').getAttribute('data-bd-post'), mk = mv.getAttribute('data-bd-move');
+      var mr = await safe(c.rpc('board_move_own', { p_post: mid, p_city: mk }));
+      if(typeof flashStub === 'function') flashStub(mr.error || !mr.data ? 'Couldn’t move that. Try again.' : 'Moved to ' + CITIES[mk].name + '.');
+      if(r === 'boardpost') renderThread(mid); else renderBoard(false);
+      return;
+    }
     if(t.closest('[data-bd-del]')){
       var cd2 = t.closest('.bd-card'); if(!c || !confirm('Delete this post?')) return;
       var gone = cd2.getAttribute('data-bd-post'), dl = await safe(c.rpc('board_delete_own', { p_kind: 'post', p_id: gone }));
@@ -16598,6 +16683,7 @@ html.ros-app .city-sw[hidden]{display:none}
 html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-pill{display:flex;align-items:center;gap:5px;height:34px;min-width:44px;padding:0 10px 0 12px;border-radius:999px;border:1px solid rgba(243,234,215,.45);background:rgba(243,234,215,.12);color:#f3ead7;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;cursor:pointer}
 .city-pill[aria-expanded="true"] svg{transform:rotate(180deg)}
+.city-pill.is-mast{height:44px;padding:0 8px;border:0;background:none}.city-pill.is-mast span,.city-pill.is-mast img{display:block}
 .city-menu{position:fixed;top:calc(56px + var(--sat,0px) + 4px);right:10px;width:272px;background:#fbf5e8;color:#4a3526;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.3);padding:8px;display:flex;flex-direction:column;gap:4px;z-index:2000}
 .city-menu[hidden]{display:none}
 .city-menu-head{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b5444;padding:8px 12px 4px}
@@ -16606,7 +16692,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-dot{width:34px;height:34px;border-radius:50%;flex:0 0 auto;background:#3f6555 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center/12px 15px no-repeat}
 .city-dot-sea{background-color:#4b2e83}
 .city-dot-aus{background-color:#bf5700}
-.city-dot-bay{background-color:#003262}
+.city-dot-bay{background:linear-gradient(#e3a72f 40%,#a2604a 65%,#0a2c4f)}
 .city-txt{flex:1 1 auto;display:flex;flex-direction:column}
 .city-txt b{font-family:'Bitter',serif;font-weight:700;font-size:17px}
 .city-txt em{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}
@@ -16896,6 +16982,7 @@ html.ros-app #appTabs,html.ros-app .sw-acts{user-select:none;-webkit-user-select
 .ap-note{font-size:16px}
 .ap-past{font-size:16px;line-height:1.7}
 .ap-claim{font-size:15px}
+.ap-bpic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-top:14px}
 html.ros-app .bp-past{display:none}
 .ap-web{display:block;margin:22px 0 4px;padding:14px 16px;border-radius:14px;background:var(--forest);color:#f3ead7;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-align:center;text-decoration:none}
 /* Detail */
@@ -17195,6 +17282,164 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
 .ad-dym b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:19px;color:#3a2a1e}
 .ad-dym .m span{font-size:16px;color:#5a4636}
 .ad-dym-go{flex:1 1 100%;height:48px;border-radius:24px;border:0;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+/* ===== RAIN PAGES (Jan 1 2027, Nick: "following, board and you sections need work", next to the raindrops, tickets and taped photos) =====
+   The app's Following, Board, Messages and profile pages. htmlhtml.ros-app.ros-rp is on only while one of them is showing (rainPage() in the
+   app script): the city's dark color with rain behind, its moving raindrop at the top, shows as tickets, bands as photos, Board posts as
+   paper notes. The only tape is on your own picture (Nick, Jan 1 2027: "cool, but it's being used a lot", and "weird on the board"). Colors come from --px-* (one line per city, by PHOTO LISTINGS above). */
+html{--rp-tk:#a84d25}html[data-city="sea"]{--rp-tk:#6a4bb8}html[data-city="aus"]{--rp-tk:#17606d}
+html.ros-app.ros-rp,html.ros-app.ros-rp.raining{background:var(--px-bg)}
+html.ros-app.ros-rp :is(body,.controls,.results-wrap){background:none}
+.rp-top{display:flex;align-items:center;gap:10px;padding:16px 0 2px;color:#f6ecd6}
+.rp-top .l{flex:1 1 0;min-width:0}
+.rp-top h2{font-family:'Alfa Slab One',serif;font-weight:400;font-size:31px;line-height:1.05;margin:0;color:#f6ecd6}
+.rp-top .s{font-size:16px;line-height:1.4;margin:6px 0 0;color:#f6ecd6;opacity:.88}
+.rp-drop{position:relative;flex:0 0 auto;width:104px;height:128px;background:var(--still) 50% 50%/auto 94% no-repeat}.rp-drop.has-drop{background:none}
+.rp-ppl{display:inline-flex;align-items:center;gap:8px;height:42px;margin-top:12px;padding:0 16px 0 12px;border-radius:21px;border:1.5px solid rgba(246,236,214,.55);background:none;color:#f6ecd6;font:600 15px 'Oswald',sans-serif;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+html.ros-app.ros-rp #results .ap-k{margin:16px 0 8px}html.ros-app.ros-rp #results .ap-k,html.ros-app.ros-rp #results .bd-k{color:#f6ecd6}
+html.ros-app.ros-rp #results .ap-empty,html.ros-app.ros-rp #results .ap-guest,html.ros-app.ros-rp #results .ap-guest p.sub{color:#f6ecd6}
+html.ros-app.ros-rp #results .ap-legal,html.ros-app.ros-rp #results .ap-legal a{color:#f6ecd6}html.ros-app.ros-rp #results .ap-guest .ap-btn.out{border-color:rgba(246,236,214,.6);color:#f6ecd6}
+html.ros-app.ros-rp #results .ap-guest .rp-drop{width:190px;height:236px;margin:0 auto 14px}
+html.ros-app.ros-rp #results .ap-chip{border-color:rgba(246,236,214,.5);color:#f6ecd6}
+html.ros-app.ros-rp #results .ap-chip.on{background:#f6ecd6;border-color:#f6ecd6;color:#2b2420}
+html.ros-app.ros-rp #results .ap-face b,html.ros-app.ros-rp #results .ap-face span{color:#f6ecd6}html.ros-app.ros-rp #results .ap-face .ring.out{border-color:var(--px-tape)}
+/* bands: photos */
+html.ros-app.ros-rp #results .ap-faces.ph{gap:16px;padding:6px 4px 12px;margin:0 -16px;padding-left:16px;padding-right:16px}
+html.ros-app.ros-rp #results .ap-face.band{flex:0 0 118px;width:118px;min-width:0;box-sizing:border-box;position:relative;gap:2px;padding:7px 7px 9px;background:#fffdf6;box-shadow:0 5px 14px rgba(0,0,0,.3);transform:rotate(-1.6deg);align-items:stretch}
+html.ros-app.ros-rp #results .ap-face.band:nth-child(even){transform:rotate(1.3deg)}
+html.ros-app.ros-rp #results .ap-face.band .ring{width:100%;max-width:none;height:104px;border:0;border-radius:0;padding:0;overflow:hidden}
+html.ros-app.ros-rp #results .ap-face.band .ring .ini{border-radius:0;max-width:none;font-family:'Alfa Slab One',serif;font-size:30px}
+html.ros-app.ros-rp #results .ap-face.band b{max-width:none;margin-top:5px;font:400 15.5px/1.15 'Permanent Marker','Bitter',cursive;color:#2b2420}
+html.ros-app.ros-rp #results .ap-face.band span:not(.ring):not(.ini){max-width:none;color:#5a4636;font-size:13.5px}
+.rp-still{display:block;width:100%;height:100%}
+/* shows: tickets with the date on the stub */
+html.ros-app.ros-rp #results .ar{--stub:74px;min-height:112px;align-items:stretch;gap:12px;padding:10px calc(var(--stub) + 10px) 10px 10px;border:0;border-radius:7px;background:#fbf3e0;margin:0 0 12px;box-shadow:none;
+  -webkit-mask:radial-gradient(circle 9px at calc(100% - var(--stub)) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--stub)) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 9px at calc(100% - var(--stub)) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--stub)) 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
+html.ros-app.ros-rp #results .ar-th{width:70px;height:92px;border-radius:3px}
+html.ros-app.ros-rp #results .ar-m{justify-content:center;padding:0}
+html.ros-app.ros-rp #results .ar-w{font-size:15px}
+html.ros-app.ros-rp #results .ar-c{background:none;padding:0;margin:0;font-size:14.5px;color:#5a4636}
+html.ros-app.ros-rp #results .ar-c.who{font:400 15px/1.25 'Permanent Marker','Bitter',cursive;color:var(--rp-tk)}
+.ar-stub{display:none}
+html.ros-app.ros-rp #results .ar-stub{position:absolute;right:0;top:0;bottom:0;width:var(--stub);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding-bottom:30px;background:var(--rp-tk);color:#fff7e6;border-left:2px dashed rgba(255,247,230,.6);font:600 14px/1.15 'Oswald',sans-serif;letter-spacing:.8px;text-transform:uppercase;text-align:center}
+.ar-stub b{font:400 27px/1 'Alfa Slab One',serif;letter-spacing:0}
+.ar-stub.now{font-size:15px}
+html.ros-app.ros-rp #results .ar.tonight{box-shadow:none}
+html.ros-app.ros-rp #results .ar.tonight .ar-stub{background:#f3b65c;color:#2b2420;border-left-color:rgba(43,36,32,.45)}
+html.ros-app.ros-rp #results .ar .heart{position:absolute;z-index:1;right:0;bottom:0;width:var(--stub);height:44px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;color:#fff7e6}
+html.ros-app.ros-rp #results .ar.tonight .heart{color:#2b2420}
+/* the Board: paper notes */
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-seg{background:rgba(0,0,0,.24);margin:10px 0 0;padding:3px;max-width:232px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-seg a{color:#f6ecd6;height:38px}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-seg a.on{color:#2b2420}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-ct{border-bottom-color:rgba(246,236,214,.25);margin:10px 0 24px;gap:18px;align-items:center}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-ct button{color:rgba(246,236,214,.72)}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-ct button.on{color:#f6ecd6;border-bottom-color:var(--px-tape)}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-fsel{display:block;margin:0 0 6px auto;height:36px;max-width:132px;padding:0 10px;border-radius:18px;border:1.5px solid rgba(246,236,214,.5);background:var(--px-bg);color:#f6ecd6;font:500 15px 'Oswald',sans-serif;letter-spacing:.3px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-fsel.on{background:#f6ecd6;color:#2b2420}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-wrap>.bd-chips{display:none}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results :is(.bd-card,.bd-write,.bd-pin:not(.closed),.ap-alerts,.egg-panel,.dm-card){position:relative;background:#fffdf6;border:0;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-card{margin:0 0 14px;padding:16px 16px 12px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-write{margin:0 0 14px;padding:14px 14px 10px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-new{margin:0;padding:0 0 10px;border:0;border-radius:0;background:none;font:400 19px 'Permanent Marker','Bitter',cursive;color:#5a4636;border-bottom:1.5px solid #d9cdb4}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-quick{margin:8px 0 0}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-quick button{background:none;height:38px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-title{font:400 21px/1.22 'Permanent Marker','Bitter',cursive;color:#2b2420;margin-top:12px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-pin{margin:0 0 26px}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-pin:not(.closed){padding:20px 16px 12px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-pin.closed{display:flex;align-items:center;justify-content:space-between;background:none;border:0;padding:0;margin:-12px 0 22px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-pin.closed .k{display:none}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-pin.closed h4{font:400 16px 'Bitter',Georgia,serif;color:#f6ecd6;margin:0}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-pin.closed .tog{color:#f6ecd6;min-height:36px;padding:0 0 0 20px;text-decoration:underline;text-underline-offset:3px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-show{--n:52px;background:var(--rp-tk);border:0;border-radius:6px;padding:9px calc(var(--n) + 8px) 9px 9px;margin-top:14px;position:relative;color:#fff7e6;
+  -webkit-mask:radial-gradient(circle 7px at calc(100% - var(--n)) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at calc(100% - var(--n)) 100%,#0000 96%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 7px at calc(100% - var(--n)) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at calc(100% - var(--n)) 100%,#0000 96%,#000) bottom/100% 51% no-repeat}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-show::after{content:"";position:absolute;right:0;top:9px;bottom:9px;width:var(--n);box-sizing:border-box;border-left:2px dashed rgba(255,247,230,.6);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff7e6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") 50%/22px no-repeat}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-show .m :is(b,span,em){color:#fff7e6}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-show .m span{font-size:14px}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-show .m em{font-size:14.5px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-photos{overflow:visible;gap:10px;margin:18px 4px 6px}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-photos button{background:#fff;padding:6px;box-sizing:border-box;border-radius:0;box-shadow:0 3px 10px rgba(0,0,0,.25);transform:rotate(-.9deg)}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-photos button:nth-child(even){transform:rotate(1deg)}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-acts{border-bottom:0}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-start>b{color:#f6ecd6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-list>.bd-empty,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-list>.bd-empty b,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-back,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread>.bd-empty,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread>.bd-empty b,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-replies>.bd-empty{color:#f6ecd6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-older{border-color:rgba(246,236,214,.55);color:#f6ecd6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread{padding-top:10px}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread .bd-card{margin-top:14px}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread .bd-rheart{color:#f6ecd6}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread .bd-rheart b,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread .bd-rheart i{color:#f6ecd6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread>.bd-msg{color:#ffd2c2}
+/* Messages list */
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .rp-top~.ap-guest :is(.rp-drop,h2){display:none}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results>.empty{color:#f6ecd6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results>.dm-card:not(:has(.dm-row)){background:none;box-shadow:none}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-card{margin:22px 0 0;overflow:hidden;padding:4px 0}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-card-head{display:none}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-row{background:none}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-row:last-child{border-bottom:0}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-row.dm-unread{background:#f7ecd2}
+/* one conversation */
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-thread{background:none}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-head{background:var(--px-bg);box-shadow:0 1px 0 rgba(246,236,214,.22)}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-head-name,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-head-name .dm-handle{color:#f6ecd6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-msgs .empty,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-seen{color:#f6ecd6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-day{background:none;color:#f6ecd6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-msg{background:#fffdf6;color:#2b2420;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-msg.dm-mine{background:var(--rp-tk);color:#fff7e6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-time{opacity:.8}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-typing{background:none}
+html:not(.ros-app).px-bg.ros-wb #results .bd-wrap{background:none;box-shadow:none;border-radius:0;padding:0 0 6px}
+html:not(.ros-app).px-bg.ros-wb #results .bd-thread .bd-k{color:#f6ecd6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results :is(.dm-when,.dm-row .dm-handle){color:#5a4636;opacity:1}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .dm-row.dm-unread .dm-when{color:var(--rust-deep)}
+html:not(.ros-app).px-bg.ros-wb #results .dm-msgs{background:none}
+html:not(.ros-app).px-bg.ros-wb #results .dm-thread{border:0;box-shadow:none}
+/* You, and a friend's page */
+html.ros-app.ros-rp #results .pf-page.ap-you .pf-head{margin:0;padding:30px 0 0 6px;background:none;gap:14px;align-items:center}
+html.ros-app.ros-rp #results .pf-page.ap-you .rp-ph{position:relative;flex:0 0 auto;padding:7px 7px 24px;background:#fffdf6;box-shadow:0 6px 16px rgba(0,0,0,.32);transform:rotate(-3deg)}
+html.ros-app.ros-rp #results .pf-page.ap-you .rp-ph::before{content:"";position:absolute;z-index:1;top:-10px;left:50%;width:56px;height:20px;margin-left:-28px;background:var(--px-tape);transform:rotate(4deg)}
+html.ros-app.ros-rp #results .pf-page.ap-you .rp-ph>.av{width:88px;height:88px;min-width:88px;border-radius:0;display:flex;align-items:center;justify-content:center;font:400 40px 'Alfa Slab One',serif;color:#fff;object-fit:cover;border:0;background:var(--rp-tk)!important}
+html.ros-app.ros-rp #results .pf-page.ap-you .pf-name{font-size:25px;color:#f6ecd6;overflow-wrap:anywhere}
+html.ros-app.ros-rp #results .pf-page.ap-you .pf-handle{color:#f6ecd6;opacity:.88}html.ros-app.ros-rp #results .pf-page.ap-you .ap-stat{color:#f6ecd6}
+html.ros-app.ros-rp #results .pf-page .rp-drop{width:84px;height:106px;align-self:center}
+html.ros-app.ros-rp #results .pf-page.ap-you .ap-stats{flex:1 1 100%;display:flex;gap:0;margin:20px 0 4px -6px;background:#fbf3e0;border-radius:7px;overflow:hidden}
+html.ros-app.ros-rp #results .pf-page.ap-you .ap-stats button{flex:1 1 0;min-width:0;background:none;border:0;border-radius:0;padding:12px 4px 11px;text-align:center;align-items:center;color:#2b2420}
+html.ros-app.ros-rp #results .pf-page.ap-you .ap-stats button+button{border-left:2px dashed rgba(43,36,32,.3)}
+html.ros-app.ros-rp #results .pf-page.ap-you .ap-stats button b{color:#2b2420}html.ros-app.ros-rp #results .pf-page.ap-you .ap-stats button span{color:#5a4636}
+html.ros-app.ros-rp #results .pf-page,html.ros-app.ros-rp #results .pf-page.ap-you :is(.pf-empty,.pf-prize,.pf-stub-how),html.ros-app.ros-rp #results .pf-page .pf-section-head,html.ros-app.ros-rp #results .pf-page.ap-you .pf-badges .pf-section-head,html.ros-app.ros-rp #results .pf-page:not(.x) .pf-section-head .pf-count{color:#f6ecd6}
+html.ros-app.ros-rp #results .pf-page .pf-people,html.ros-app.ros-rp #results .pf-page .people-name,html.ros-app.ros-rp #results .pf-page .people-handle{color:#f6ecd6}
+html.ros-app.ros-rp #results .pf-page .bdg-n,html.ros-app.ros-rp #results .pf-page .bdg-how{color:#f6ecd6}html.ros-app.ros-rp #results .pf-page .bdg-s{color:var(--px-tape)}
+/* badges: raindrops */
+html.ros-app.ros-rp #results .bdg :is(.bdg-pin,.bdg-face){border-radius:0;--d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='296 176 488 658'%3E%3Cpath d='M540 176C598 300 784 412 784 590A244 244 0 0 1 296 590C296 412 482 300 540 176Z'/%3E%3C/svg%3E") 50%/100% 100% no-repeat;-webkit-mask:var(--d);mask:var(--d)}
+html.ros-app.ros-rp #results .bdg-pin{width:80px;height:108px;padding:9px 6px 6px;box-shadow:none}
+html.ros-app.ros-rp #results .bdg-face{padding-top:28px;box-sizing:border-box;background:#fbf3e0}
+html.ros-app.ros-rp #results .bdg-lock{opacity:1}html.ros-app.ros-rp #results .bdg-lock .bdg-pin{opacity:.5}
+html.ros-app.ros-rp #results .ap-alerts{margin:34px 0 10px;padding:18px 16px 14px;color:#2b2420}
+html.ros-app.ros-rp #results .ap-alerts .ap-k{margin-top:4px;color:#2b2420}html.ros-app.ros-rp #results .ap-alerts .ap-legal,html.ros-app.ros-rp #results .ap-alerts .ap-legal a{color:#5a4636}
+html.ros-app.ros-rp #results .egg-panel{margin-top:22px}
+html.ros-app.ros-rp #results .ap-alerts .ap-acct .ap-btn{padding:0 6px;font-size:14px}
+html.ros-app.ros-rp #results .pf-page .pf-stubs{margin:0 -16px;padding-left:16px;padding-right:16px;scroll-padding-left:16px}
+/* every other page (Nick, Jan 1 2027: "All of our pages and areas need to have the updated look") */
+html.ros-app.ros-rp #results :is(.sub-page,.sub-title,.sub-lead,.static-body,.static-body *,.dayhead,.dayhead .count,.empty,.empty *,.venue-name,.venue-info,.fest-blurb,.fest-bill-head,.fest-credit,.fest-src,.bp-none,.bp-sec,.bp-fests,.ap-past,.ap-past a,.ap-web){color:#f6ecd6;opacity:1}
+html.ros-app.ros-rp #results .dayhead{border-bottom-color:rgba(246,236,214,.3)}
+html.ros-app.ros-rp #results :is(.static-body a,.sub-lead a,.empty a,.ap-empty a,.fest-src a){color:#f6ecd6;text-decoration:underline;text-underline-offset:3px}
+html.ros-app.ros-rp #results .static-body h2{font-family:'Alfa Slab One',serif;font-weight:400}
+html.ros-app.ros-rp #results .rp-top :is(.sub-title,.venue-name){font-size:31px;line-height:1.08;margin:0}
+html.ros-app.ros-rp #results .sub-form{background:#fbf3e0;border-radius:7px;padding:18px 16px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+html.ros-app.ros-rp #results .sub-note{background:rgba(0,0,0,.2);border:0;border-left:4px solid var(--px-tape);color:#f6ecd6}
+html.ros-app.ros-rp #results :is(.fest-btn,.fest-tab,.bp-seeall,.fest-sec .bp-seeall){color:#f6ecd6;border-color:rgba(246,236,214,.55)}
+html.ros-app.ros-rp #results .fest-btn.solid{background:var(--rust);border-color:var(--rust);color:#fff}
+html.ros-app.ros-rp #results .fest-tab.on{background:#f6ecd6;border-color:#f6ecd6;color:#2b2420}
+html.ros-app.ros-rp #results :is(.fest-facts div,.bp-fest,.bp-stat){background:#fbf3e0;border:0}
+html.ros-app.ros-rp #results .fest-head .venue-dir{color:#f6ecd6}
+html.ros-app.ros-rp #results .fest-card{background:#fffdf6;border:0;border-radius:3px;padding:8px 8px 0;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+html.ros-app.ros-rp #results .fest-card .fest-name{font:400 20px/1.2 'Permanent Marker','Bitter',cursive}
+html.ros-app.ros-rp #results .ap-band{background-color:var(--px-deep)}
+html.ros-app.ros-rp #results .ap-btn.out{border-color:rgba(246,236,214,.6);color:#f6ecd6}html.ros-app.ros-rp #results .ap-alerts .ap-btn.out{border-color:var(--rust);color:var(--rust-deep)}
+html.ros-app.ros-rp #results :is(.ap-claim,.ap-claim *,.bph-ask,.bph-ask a){color:#f6ecd6}
+html.ros-app.ros-rp #results :is(.sr-page,.sr-kicker,.sr-kicker a,.sr-title,.sr-by,.sr-by a,.sr-desk-note,.sr-desk-note a,.hs-src,.hs-src a,.gw-kicker,.gw-h,.gw-steps,.gw-rules,.gw-rules a,.sr-page .cmts-head h3,.sr-page .cmts-state,.sr-page .cmts-count,.sr-page .cmt-signin p,.sr-page .ph-head,.sr-page .ph-note,.sr-page .ph-state){color:#f6ecd6}
+html.ros-app.ros-rp #results .hs-page .rp-top .sr-title{font-size:27px;line-height:1.1;margin:0}
+html.ros-app.ros-rp #results :is(.se-add button,.se-page>.se-upload,.se-bar button:not(.se-pub),.se-bar .se-btn,.se-cover button,.se-cover .se-upload){border-color:rgba(246,236,214,.6);color:#f6ecd6}
+html.ros-app .app-ppl{background:var(--px-bg)}
+html.ros-app :is(.pp-k,.pp-empty,.pp-empty b){color:#f6ecd6}
+html.ros-app #results .rp-hero{min-height:150px;padding-right:132px;background:var(--px-deep);color:#f6ecd6}.rp-hero .rp-drop{position:absolute;right:16px;top:50%;margin-top:-62px;width:100px;height:124px}
+/* Swipe and the map: the same dark page behind the card */
+html.ros-app .sw-ov{background:var(--px-bg);overflow:hidden}
+/* Falling rain behind the cards (Jan 1 2027, Nick: "is the background supposed to be in motion?"). The same rain as on a card with no poster
+   (assets/live-drop.js: its color, slant, speeds and thickness), so the two read as one shower. Two tiles slide down, far and near, moved by the
+   phone's graphics chip only, so swiping stays smooth. */
+html{--rp-rain:#6f9482}html[data-city="sea"]{--rp-rain:#7a5cc0}html[data-city="aus"]{--rp-rain:#8a5230}
+html.ros-app .sw-ov::before,html.ros-app .sw-ov::after{content:"";position:absolute;z-index:-1;inset:-640px -40% -25%;pointer-events:none;rotate:15deg;background:var(--rp-rain);--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23000' stroke-opacity='0.5' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M123 107v13M372 492v14M82 70v11M13 564v14M151 62v17M116 551v15M187 178v13M57 221v13M16 268v17M142 170v12M161 383v13M47 347v17M346 520v14M130 255v12M245 93v13M283 309v17M6 588v13M363 522v13M102 435v14M309 443v13M234 240v12M159 46v13M44 475v11M323 533v13M276 484v16M361 150v13M347 70v12M214 453v12M144 366v12M226 330v16M327 205v15M168 65v11M365 286v12M301 245v15M65 183v13M151 28v14M24 86v13M149 336v16M12 297v13M167 422v12M320 81v16M153 198v15M230 141v13M131 164v14M172 11v15M189 467v11M89 373v13M151 101v15M227 436v12M109 62v11M34 174v11M307 155v16M313 561v11M254 257v15M167 127v11M273 421v13M336 491v12M106 451v12M213 39v14M115 456v14M130 440v16M113 194v14M19 262v11M132 540v12M109 239v17M216 269v17M75 54v13M164 121v15M294 43v14M256 97v14M223 588v12M87 305v13M339 324v14M218 222v15M338 276v17M176 510v14M41 288v17M324 197v16M25 132v14M140 63v16'/%3E%3C/svg%3E");-webkit-mask:var(--t);mask:var(--t);animation:swRain 4s linear infinite}
+html.ros-app .sw-ov::after{--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23000' stroke-opacity='0.75' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M88 477v23M294 415v21M202 5v19M111 15v19M315 120v20M205 392v24M116 56v22M106 340v19M290 484v24M272 29v21M43 117v18M253 265v22M314 144v24M24 83v20M270 306v18M180 78v24M46 466v22M198 320v19M201 500v19M207 81v18M61 376v22M265 427v21M367 456v24M37 202v23M329 492v20M219 573v18M88 168v20M93 154v23M170 348v21M135 6v22M366 7v19M334 125v20M282 500v18M369 497v22M272 535v18M128 302v21M185 186v19M323 56v18M315 559v20M242 583v24M159 520v24M228 454v22M203 259v19M308 350v20M71 86v21M313 183v19M149 204v20M297 360v24M348 97v22M42 185v21M171 382v23M170 309v19M14 22v22M271 92v24M186 102v24M84 509v19M341 80v22M62 492v19M348 229v23M319 312v24M355 245v21M253 228v23M161 237v20M384 552v20M323 464v22M207 412v22M163 450v20M213 15v22M131 555v19M237 576v23M317 375v24M209 30v21M82 71v22M237 357v23M312 321v24'/%3E%3C/svg%3E");animation-duration:2.8s}
+html.ros-app .sw-ov:not(.on)::before,html.ros-app .sw-ov:not(.on)::after{animation:none}
+@keyframes swRain{to{transform:translateY(620px)}}
+@media(prefers-reduced-motion:reduce){html.ros-app .sw-ov::before,html.ros-app .sw-ov::after{animation:none}}
+html.ros-app :is(.sw-date,.sw-count){color:#f6ecd6}
+html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-map .sw-map-btn{background:var(--rust);border-color:var(--rust)}
 </style>
 <nav id="appTabs" aria-label="App sections">
   <button type="button" data-tab="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg>Swipe</button>
@@ -17983,7 +18228,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     if(age) bits.push(/all/i.test(age) ? 'All ages' : age);
     var fav = !!(state.favorites && state.favorites.has(favKey(s)));
     var free = (typeof MIRACLES !== 'undefined' && MIRACLES[slugOf(s)]) ? '<span class="fr">Free ticket</span>' : '';
-    mapCard.innerHTML = '<button type="button" class="th" data-m="go" aria-label="Open ' + e(s.title) + '">' + '<span style="background:' + PALS[hash(s.title || '') % PALS.length][0] + ';color:' + PALS[hash(s.title || '') % PALS.length][1] + '">' + e(s.title) + '</span>' + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" onerror="this.remove()">' : '') + '</button>'
+    mapCard.innerHTML = '<button type="button" class="th" data-m="go" aria-label="Open ' + e(s.title) + '">' + (typeof dropStill === 'function' && dropStill(8, 84) ? '<span style="background:' + dropStill(8, 84) + '"></span>' : '<span style="background:' + PALS[hash(s.title || '') % PALS.length][0] + ';color:' + PALS[hash(s.title || '') % PALS.length][1] + '">' + e(s.title) + '</span>') + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" onerror="this.remove()">' : '') + '</button>'
       + '<div class="bd"><div class="t">' + e(s.title) + '</div><div class="v">' + e(s.venue) + (s.neighborhood ? ' \u00b7 ' + e(s.neighborhood) : '') + '</div><div class="w">' + e(bits.join(' \u00b7 ')) + free + '</div>'
       + '<div class="a"><button type="button" class="h' + (fav ? ' on' : '') + '" data-m="heart" aria-label="Heart this show" aria-pressed="' + fav + '"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C1 8 3.2 4.5 6.8 4.5c2.2 0 3.9 1.3 5.2 3 1.3-1.7 3-3 5.2-3 3.6 0 5.8 3.5 4.4 6.8-2.1 4.6-9.6 9.2-9.6 9.2z" fill="' + (fav ? '#fbf6ea' : 'none') + '" stroke="' + (fav ? '#fbf6ea' : 'var(--rust)') + '" stroke-width="2" stroke-linejoin="round"/></svg></button>'
       + '<button type="button" class="p" data-m="go">Show page</button><span class="sp"></span>'
@@ -18289,16 +18534,23 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
   // 16px venue, 16px date + time, a legible reason line, a heart. Tonight gets a rust edge.
   function appRow(s, opt){
     opt = opt || {};
+    var rp = root.classList.contains('ros-rp'), still = rp && typeof dropStill === 'function' ? dropStill(8, 84) : '';
     var p = palOf(s), tonight = (s.date || '') === tod();
     var ven = (opt.noVenue ? '' : (s.venue || '')) + (opt.extra ? ((opt.noVenue ? '' : ' · ') + opt.extra) : '');
     return '<a class="ar' + (tonight ? ' tonight' : '') + '" href="#/show/' + encodeURIComponent(slugOf(s)) + '">'
-      + '<span class="ar-th" style="background:' + p[0] + '">' + '<span class="ar-ini" style="color:' + p[1] + '">' + e(initials(headliner(s))) + '</span>' + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>'
+      + '<span class="ar-th" style="background:' + (still || p[0]) + '">' + (still ? '' : '<span class="ar-ini" style="color:' + p[1] + '">' + e(initials(headliner(s))) + '</span>') + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>'
       + '<span class="ar-m"><span class="ar-t">' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</span>'
       + (ven ? '<span class="ar-v">' + e(ven) + '</span>' : '')
-      + '<span class="ar-w">' + e(whenTxt(s)) + '</span>'
-      + (opt.chip ? '<span class="ar-c">' + e(opt.chip) + '</span>' : '') + '</span>'
+      + (rp ? (s.time ? '<span class="ar-w">' + e(hhmm(s.time)) + '</span>' : '') : '<span class="ar-w">' + e(whenTxt(s)) + '</span>')
+      + (opt.chip ? '<span class="ar-c">' + e(opt.chip) + '</span>' : '') + (opt.who ? '<span class="ar-c who">' + e(opt.who) + '</span>' : '') + '</span>'
+      + (rp ? stubEnd(s) : '')
       + (opt.heart === false || typeof heartBtn !== 'function' ? '' : heartBtn(s))
       + '</a>';
+  }
+  // The torn end of a ticket (rain pages): the date, big.
+  function stubEnd(s){
+    var d = s.date || '', t = tod(), day = d ? MON[+d.split('-')[1] - 1] + '<b>' + (+d.split('-')[2]) + '</b>' : '';
+    return '<span class="ar-stub' + (d === t ? ' now' : '') + '">' + (!d ? '' : d === t ? 'Tonight' : DOW[dow(d)] + ' ' + day) + '</span>';
   }
   function rowsEl(list, opt){ var d = document.createElement('div'); d.className = 'ap-rows'; d.innerHTML = list.map(function(s){ return appRow(s, opt && opt(s)); }).join(''); return d; }
   // Every list of shows the site draws goes out as app rows (search results, sections, profiles).
@@ -18309,6 +18561,33 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
       catch(err){ return _listOf.apply(this, arguments); }
     };
   }
+  // Rain pages (Jan 1 2027, Nick: "All of our pages and areas need to have the updated look"): every page but a show's and a
+  // gone room's gets the city's dark page with rain behind it, like our posts. The rain script loads the first time one opens and stops when you leave.
+  var RAIN_ON = '.ar,.rp-drop,.bd-card,.bd-write,.ap-face.band,.rp-ph,.ap-stats,.dm-card,.dm-msg,.ap-alerts,.fest-card,.fest-set,.fest-tile,.ap-band,.ap-hero,.sub-form,.venue-chip';
+  function rpOn(t){
+    if(SW.open) return false;
+    if(t === 'feed') return true;
+    return t !== 'show' && t !== 'ghost';   // a show and a gone room have their own picture at the top
+  }
+  function rainPage(t){
+    var on = rpOn(t);
+    if(root.classList.contains('ros-rp') === on) return;
+    root.classList.toggle('ros-rp', on);
+    if(window.PageRain){ if(on) PageRain.start(RAIN_ON); else PageRain.stop(); return; }
+    if(on && !rainPage.js){ var s = rainPage.js = document.createElement('script'); s.src = '/assets/page-rain.js?v=20270101b';
+      s.onload = function(){ if(root.classList.contains('ros-rp')) PageRain.start(RAIN_ON); }; s.onerror = function(){ rainPage.js = null; }; document.head.appendChild(s); }
+  }
+  function rpDrop(){ return '<div class="rp-drop" aria-hidden="true" style="--still:url(/assets/drop-' + currentCity() + '.png?v=2)"></div>'; }
+  // The top of a rain page: its name, and the city's raindrop beside it.
+  function rpTop(title, more){ return '<div class="rp-top"><div class="l"><h2>' + e(title) + '</h2>' + (more || '') + '</div>' + rpDrop() + '</div>'; }
+  window.rosRainTop = rpTop;
+  // A page that only has a heading (About, Send a show, All Venues...) gets the raindrop beside it.
+  function dressTop(){
+    var h = document.querySelector('#results .sub-title,#results>.venue-header:not(.fest-head)>.venue-name:first-child,#results .hs-page>.sr-title:first-child');
+    if(!h || h.closest('.rp-top') || !root.classList.contains('ros-rp')) return;
+    var t = document.createElement('div'); t.className = 'rp-top'; t.innerHTML = '<div class="l"></div>' + rpDrop();
+    h.parentNode.insertBefore(t, h); t.firstChild.appendChild(h);
+  }
   var SEARCHING = false;
   function setPageClass(){
     var t = parseRoute().type;
@@ -18318,6 +18597,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     root.classList.toggle('ros-search', t === 'feed' && !SW.open && !state.following && (SEARCHING || !!(state.q && state.q.trim())));
     root.classList.toggle('ros-detail', t === 'show');
     root.classList.toggle('ros-thread', t === 'dm' || t === 'boardpost');
+    rainPage(t); dressTop();
   }
   // Routes change by hash and by history.pushState (clean /show/ URLs): follow both, via the router itself.
   window.addEventListener('hashchange', setPageClass);
@@ -18671,11 +18951,13 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
   function bandPic(n){
     var img = bandImage(n), bg = PALS[hash(n) % PALS.length];
     var ini = '<span class="ini" style="background:' + bg[0] + ';color:' + bg[1] + '">' + e(initials(n)) + '</span>';
+    if(typeof DROP_BG !== 'undefined' && DROP_BG[currentCity()]) ini = '<span class="ini" style="background:' + dropStill(6, 88) + '"></span>';   // no picture: the city's raindrop
     return img ? '<img class="ini" src="' + e(img) + '" alt="" loading="lazy" onerror="this.outerHTML=this.getAttribute(\'data-f\')" data-f="' + e(ini) + '">' : ini;
   }
   function faceRing(inner, ring){ return '<span class="ring' + (ring ? ' out' : '') + '">' + inner + '</span>'; }
   function appFollowing(){
     var wrap = document.getElementById('results'); if(!wrap) return;
+    setPageClass();
     if(ARCH_SHOWS === null && typeof loadArchive === 'function'){
       ARCH_SHOWS = [];
       Promise.resolve(loadArchive()).then(function(a){ ARCH_SHOWS = (a && a.shows) || []; if(state.following && parseRoute().type === 'feed' && !SW.open) appFollowing(); }, function(){});
@@ -18692,16 +18974,15 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
       var b = [];
       if(showMatchesBand(s, bfs)) b.push('Band you follow');
       else if(venues.indexOf(s.venue) !== -1) b.push('Venue you follow');
-      var pp = followPeopleFor(s); if(pp.length) b.push((pp[0].display_name || ('@' + pp[0].handle)).split(' ')[0] + (pp.length > 1 ? ' +' + (pp.length - 1) : '') + ' going');
       return b;
     }
-    var html = '<div class="ap-band"><h2>Following</h2><div class="ap-sub">' + bands.length + (bands.length === 1 ? ' band' : ' bands') + ' · ' + venues.length + (venues.length === 1 ? ' venue' : ' venues') + ' · ' + nPeople + (nPeople === 1 ? ' friend going' : ' friends going') + '</div></div>';
+    function who(s){ var pp = followPeopleFor(s); return pp.length ? (pp[0].display_name || ('@' + pp[0].handle)).split(' ')[0] + (pp.length > 1 ? ' +' + (pp.length - 1) : '') + ' going' : ''; }
+    var tally = bands.length + (bands.length === 1 ? ' band' : ' bands') + ' · ' + venues.length + (venues.length === 1 ? ' venue' : ' venues') + (nPeople ? '<br>' + nPeople + (nPeople === 1 ? ' friend going' : ' friends going') : '');
+    // Round 3: People (your followers and who you follow) stays right at the top.
+    var html = rpTop('Following', state._signedIn ? '<div class="s">' + tally + '</div><button type="button" class="rp-ppl" data-ap-people><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.4 2 5 5"/></svg>Your people</button>' : '');
     if(!state._signedIn){
-      html += '<div class="ap-empty" style="padding-top:18px">Sign in, then heart bands and venues (or follow people) to see their shows here.</div><div class="ap-btns"><button type="button" class="ap-btn solid" data-ap-signin>Sign in</button></div>';
-      wrap.innerHTML = html; bindCommon(wrap); return;
+      guestCard(wrap, 'Following', 'Sign in, then heart bands and venues, or follow people, to see their shows here.'); return;
     }
-    // Round 3: People (your followers and who you follow) gets its own row, right under the header.
-    html += '<button type="button" class="ap-pplrow" data-ap-people><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--forest-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.4 2 5 5"/></svg></span><span class="t"><b>People</b><i>Your followers and following</i></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a4636" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>';
     if(tonightPeople.length){
       html += '<div class="ap-k">Friends out tonight</div><div class="ap-faces">' + tonightPeople.slice(0, 20).map(function(x){
         var nm = x.p.display_name || x.p.handle || '';
@@ -18710,7 +18991,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
       }).join('') + '</div>';
     }
     if(bands.length){
-      html += '<div class="ap-k">Your bands</div><div class="ap-faces">' + bands.slice(0, 30).map(function(n){
+      html += '<div class="ap-k">Your bands</div><div class="ap-faces ph">' + bands.slice(0, 30).map(function(n){
         var one = new Set([_normTitle(n)]); try{ one.add('act:' + ArtistResolver.actKey(n)); }catch(_){}
         var nx = null; for(var i = 0; i < state.shows.length && !nx; i++){ var s = state.shows[i]; if((s.date || '') >= t && showMatchesBand(s, one)) nx = s; }
         var when = nx ? (nx.date === t ? 'Tonight' : DOW[dow(nx.date)] + ' · ' + (typeof bpShortVenue === 'function' ? bpShortVenue(nx.venue) : nx.venue)) : 'No dates yet';
@@ -18726,7 +19007,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
       if(FOLLOW_FILTER === 'friends') return followPeopleFor(s).length > 0;
       return true;
     });
-    html += shown.length ? shown.slice(0, 150).map(function(s){ return appRow(s, { chip: why(s).join(' · ') }); }).join('')
+    html += shown.length ? shown.slice(0, 150).map(function(s){ return appRow(s, { chip: why(s).join(' · '), who: who(s) }); }).join('')
       : '<div class="ap-empty">' + (bands.length + venues.length ? 'Nothing coming up here yet.' : 'Heart some bands and venues, or follow people from their profiles, to see their shows here.') + '</div>';
     wrap.innerHTML = html;
     bindCommon(wrap);
@@ -18796,12 +19077,15 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     var fk = bandFavKey(name), on = state.favorites.has(fk);
     var ver = false; try{ ver = up.concat(past).some(function(s){ return showVerKeys(s).has(ArtistResolver.actKey(name)); }); }catch(_){}
     var tier = typeof smTier === 'function' ? smTier(name, '') : null;
-    var html = '<div class="ap-hero" style="background:' + p[0] + ';color:' + p[1] + '"><div class="sun" style="background:' + p[2] + '"></div>'
+    var prof = bandProfile(name), vid = prof && (prof.videos || [])[0];
+    if(prof && prof.verified) ver = true;
+    var html = '<div class="ap-hero rp-hero">' + rpDrop()
       + '<div class="ap-kick" style="font-family:Oswald,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase">Band</div>'
-      + '<h2 style="font-family:\'Alfa Slab One\',serif;font-weight:400;font-size:30px;line-height:1.08;margin:4px 0 0;color:' + p[1] + '">' + e(name) + (ver && typeof verDrop === 'function' ? ' ' + verDrop(24) : '') + '</h2>'
+      + '<h2 style="font-family:\'Alfa Slab One\',serif;font-weight:400;font-size:30px;line-height:1.08;margin:4px 0 0;color:inherit">' + e(name) + (ver && typeof verDrop === 'function' ? ' ' + verDrop(24) : '') + '</h2>'
       + '<div style="font-size:14px;margin-top:6px;opacity:.9">' + up.length + (up.length === 1 ? ' show coming up' : ' shows coming up') + '</div></div>'
+      + (prof && prof.photo ? '<img class="ap-bpic" src="' + e(prof.photo) + '" alt="' + e(name) + '"' + (prof.focus ? ' style="object-position:' + e(prof.focus) + '"' : '') + '>' : '')
       + '<div class="ap-btns" style="margin-top:14px"><button type="button" class="ap-btn solid" style="flex:1" data-ap-bfav>' + ICON.smHeart + ' ' + (on ? 'Following' : 'Follow') + '</button>'
-      + '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>'
+      + (vid ? '<a class="ap-btn out" style="flex:1;text-decoration:none" href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid[0]) + '" target="_blank" rel="noopener">▶ Watch</a></div>' + bandProfileHtml(prof) : '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>' + bandProfileHtml(prof))
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No ' + e(CITIES[currentCity()].name) + ' dates right now. Follow and we’ll tell you when they add one.</div>')
       + festBandHtml(fests, name)
@@ -18813,7 +19097,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     wrap.innerHTML = html;
     wrap.querySelector('[data-ap-bfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appBand(slug); });
     mountBandPhotos(wrap.querySelector('[data-ap-bphotos]'), past);
-    wrap.querySelector('[data-ap-blisten]').addEventListener('click', function(){ if(tier && tier.tier !== 3 && typeof openSample === 'function') openSample(name, ''); });
+    var bl = wrap.querySelector('[data-ap-blisten]'); if(bl) bl.addEventListener('click', function(){ if(tier && tier.tier !== 3 && typeof openSample === 'function') openSample(name, ''); });
   }
   if(typeof renderBandRoute === 'function'){
     var _rbr = renderBandRoute;
@@ -18834,7 +19118,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     // Round 2: a friend's profile (tapped from Following) gets the same layout as yours, with their
     // Follow / Message buttons; only your own adds phone alerts and account buttons.
     var me = !!page.querySelector('.pf-you');
-    page.classList.add('ap-you');
+    page.classList.add('ap-you'); setPageClass();
+    var rh = page.querySelector('.pf-head'), rav = rh && rh.querySelector(':scope > .av');
+    if(rav){ var rph = document.createElement('div'); rph.className = 'rp-ph'; rh.insertBefore(rph, rav); rph.appendChild(rav); }   // your picture, taped up
     if(!me) page.classList.add('ap-them');
     var secs = Array.prototype.slice.call(page.querySelectorAll(':scope > .pf-section'));
     var by = {}; secs.forEach(function(s){ var h = s.querySelector('.pf-section-head'); var k = h ? h.textContent : ''; if(/^Upcoming/.test(k)) by.going = s; else if(/^Hoping/.test(k)) by.hearted = s; else if(/^Stubs/.test(k)) by.stubs = s; });
@@ -18850,6 +19136,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
       stb.insertAdjacentHTML('beforeend', '<button type="button" data-ap-stubs><b>' + nStubs + '</b><span>' + (nStubs === 1 ? 'Stub' : 'Stubs') + '</span></button>');
       stb.querySelector('[data-ap-stubs]').addEventListener('click', function(){ if(by.stubs) by.stubs.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     }
+    if(rh){ rh.insertAdjacentHTML('beforeend', rpDrop()); if(stb) rh.appendChild(stb); }
     if(ids && wk && !ids.querySelector('.ap-stat')) ids.insertAdjacentHTML('beforeend', '<div class="ap-stat">' + wk + ' going this week</div>');
     var tabs = document.createElement('div'); tabs.className = 'ap-chips';
     var T = [['going','Going'],['hearted','Hearted'],['stubs','Stubs']], cur2 = 'going';
@@ -18869,7 +19156,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     paint();
     // Hearted fills in after a second request; keep its count in step.
     if(by.hearted) new MutationObserver(paint).observe(by.hearted, { childList: true });
-    if(!me){ var act = page.querySelector('.pf-actions'); if(act && ids) ids.appendChild(act); return; }
+    if(!me){ var act = page.querySelector('.pf-actions'); if(act) head.appendChild(act); return; }
     // Phone alerts: what the app sends, and the switch that matters (iOS permission).
     var al = document.createElement('section'); al.className = 'ap-alerts';
     var kinds = ['New shows from bands you follow','Messages and mentions','Free tickets (Miracles)','People who follow you'];
@@ -19110,7 +19397,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
   // Signed out (Dec 14 2026, App Store review browses signed out): the account tabs say what an account
   // is for and offer Sign in / Create account, with Terms and Privacy, instead of an empty list.
   function guestCard(wrap, title, line){
-    wrap.innerHTML = '<div class="ap-guest"><h2>' + e(title) + '</h2><p>' + e(line) + '</p>'
+    setPageClass();
+    wrap.innerHTML = '<div class="ap-guest">' + rpDrop() + '<h2>' + e(title) + '</h2><p>' + e(line) + '</p>'
       + '<p class="sub">Browsing shows, venues and bands works without an account.</p>'
       + '<div class="ap-btns"><button type="button" class="ap-btn solid" data-ap-signin>Sign in</button>'
       + '<button type="button" class="ap-btn out" data-ap-signup>Create account</button></div>'
@@ -19123,7 +19411,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     var _rmr = renderMessagesRoute;
     renderMessagesRoute = async function(){
       var r = await _rmr.apply(this, arguments);
-      try{ if(!state._signedIn && parseRoute().type === 'dms'){ var gw = document.getElementById('results'); guestCard(gw, 'Messages', 'Sign in to message the people you follow, and the people going to the same shows.'); if(typeof rosBoardSeg === 'function') gw.insertAdjacentHTML('afterbegin', rosBoardSeg('direct')); } }catch(_){}
+      try{ if(!state._signedIn && parseRoute().type === 'dms'){ var gw = document.getElementById('results'); guestCard(gw, 'Messages', 'Sign in to message the people you follow, and the people going to the same shows.'); if(typeof rosBoardSeg === 'function') gw.insertAdjacentHTML('afterbegin', rpTop('Messages', rosBoardSeg('direct'))); } }catch(_){}
       unveil();
       return r;
     };

@@ -655,15 +655,24 @@ def tripledoor_urls(today):
     """One page a month (Dec 31 2026: the reader never opened the next month, so January's 25 nights, Los Lobos
     among them, were missing as December ran out)."""
     base = "https://thetripledoor.net/mainstage-calendar"
-    return [base] + [f"{base}?month={m}&year={y}" for y, m in _months(today, 7)[1:]]
+    # This month by its address too: on the morning of Jan 1 2027 the bare page was still December.
+    return [f"{base}?month={m}&year={y}" for y, m in _months(today, 7)]
 
 
 def littleredhen_urls(today):
     """This month is cal.html; the page's own "Next month" link is cal_jan27.html (Dec 31 2026; it was read as
     cal_next.html, which is not where they post it)."""
-    y, m = _months(today, 2)[1]
-    mon = "jan feb mar apr may jun jul aug sep oct nov dec".split()[m - 1]
-    return ["http://www.littleredhen.com/pages/cal.html", f"http://www.littleredhen.com/pages/cal_{mon}{y % 100:02d}.html"]
+    return ["http://www.littleredhen.com/pages/cal.html", _lrh_page(*_months(today, 2)[1])]
+
+
+def _lrh_page(y, m):
+    return f"http://www.littleredhen.com/pages/cal_{'jan feb mar apr may jun jul aug sep oct nov dec'.split()[m - 1]}{y % 100:02d}.html"
+
+
+def littleredhen_backup(today):
+    """Jan 1 2027: cal.html was still December on the 1st (they update it on Tuesdays), so the new month was only at
+    the "Next month" address. Opened when the two pages above gave nothing."""
+    return [_lrh_page(*_months(today, 1)[0])]
 
 
 def parse_tripledoor(text, today):
@@ -1219,7 +1228,7 @@ SOURCES = [
     {"name": "Kremwerk (Squarespace events)", "parser": lambda t, d: _sv()._sqs_json_rows(t, d, "Kremwerk", "https://www.kremwerk.com"),
      "urls": ["https://www.kremwerk.com/upcoming?format=json"]},
     {"name": "Little Red Hen (calendar)", "parser": parse_littleredhen,
-     "urls": littleredhen_urls, "optional_urls": lambda today: littleredhen_urls(today)[1:]},
+     "urls": littleredhen_urls, "optional_urls": lambda today: littleredhen_urls(today)[1:], "fallback_urls": littleredhen_backup},
     {"name": "Town Hall Seattle (Tribe REST)", "parser": parse_townhall,
      "urls": ["https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=100"]},
     {"name": "Nectar Lounge + Hidden Hall (calendar JSON-LD)", "parser": parse_nectar,

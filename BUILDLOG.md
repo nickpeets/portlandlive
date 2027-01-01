@@ -4,6 +4,38 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Elephant Room's next December back; Donn's Depot waits for its calendar
+Second pass on PR 94, after its builds. The year rule took nine real nights off Austin's Elephant Room (Nov 1 to Dec 14, 2027): its calendar types no
+year but lists only what is ahead, a year out, so those dates are always the next ones (`_day(..., ahead=True)`). Donn's Depot still read January only:
+on the build machine the next month was still loading when the page was read and the arrow pressed again. The browser now waits for the loading
+placeholder to go (`"busy"`). The Triple Door's current month is asked for by its own address, since the bare page was still December that morning.
+
+### fd9c6e33a2 — Last December's shows came back as next December; four rooms read past page one
+**2027-01-01** (daily auto-repair, Friday). On New Year's Day, 32 nights in Portland and 3 in Austin that had just happened (New Year's Eve at LaVerne's,
+Mohawk, Vulcan, all of Beach Hut's and Spare Room's December) were listed again for December 2027: those pages type no year, and "December" in January was
+read as the next one. A date with no year that lands ten or more months ahead is now last year's (not McMenamins, whose list only looks ahead), and the saved copies were cleared so the
+safety net can't put them back. Seattle's Little Red Hen read zero because its "this month" page was still December on the 1st; its January
+address is now the fallback. Checking the "short" rooms on their own sites found three that were cut off: Austin's Cactus Cafe (its page shows ten, the
+student union's list has 24, to March 26), Donn's Depot (only the current month; the browser now presses for five more) and Newberg's Wolves & People
+(Eventbrite shows 12 of 14). Olsen Run's 403 moves it to the TLS tier. Checked and marked fine: Batch, Broken Spoke, Stoller Newberg; nothing posted
+yet: The Cazadero, Evangeline Cafe.
+
+### 2027-01-01 -- December isn't next December; "A x B x C" is three bands
+The daily sorting check found 34 shows that had already happened listed again for December 2027 (Mohawk's "NYE: Wolf Parade", Beach Hut Deli's
+and Spare Room's Decembers): those pages print no year, and on New Year's Day their old rows read as eleven months off.
+`drop_last_year_rows` drops a row that is exactly a year after an archived show from the last 60 days at the same room, in every city.
+McMenamins is exempt: its event pages print the year, and its Dec 2027 nights are real. Spare Room's and Kenton's readers also no longer
+move a December page forward a year. Band names: Tractor Tavern writes bills as "Swindler x Buzz Brump x CHONK", which was one long name;
+three or more are split now. Also "Landline 5pm", "Bootleg Ridge-No Cover", and "X ~ show name ~ ... with Y & DJ Z". Sahara Lounge's booking notes
+("also asked ...", "sent text ...") stay out. Savior Complex (Funhouse Lounge) and Jack Grady are comedy; Kremwerk's T4T drag night is not music.
+"Sarah Julia 2027 Tour" folds into "Sarah Julia".
+
+### 2027-01-01 -- Jester Brown's band page, set up by hand
+Nick claimed it and asked: "go ahead and set the page up for me". band_profiles.json holds what a band has published about itself (photo,
+bio, members, links, videos, older shows, the verified mark), keyed by act key; `bandProfileHtml` draws it on the website's band page and
+the app's. Bands without an entry look as before. A band with a video gets Watch instead of Listen, which could have found another act with
+a similar name (Jester J Brown). Everything came from the band's Facebook Page and jesterbrown.com, which that Page links to.
+
 ### 2027-01-01 -- The app's tab bar wears the city's color
 Nick, on Swipe: "the bottom nav could be better or a color to distinguish the two sets of buttons". The tab bar was the same cream as the
 round buttons above it. It now uses the header's color (`--water-dd`: green, purple, burnt orange), with the open tab on a cream pill. Same

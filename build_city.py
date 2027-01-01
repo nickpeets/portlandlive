@@ -270,7 +270,8 @@ def run_sources(city, today, zero=None, flagged=None):
         may_be_missing = src.get("optional_urls") or ()
         urls = src["urls"](today) if callable(src["urls"]) else src["urls"]
         optional = may_be_missing(today) if callable(may_be_missing) else may_be_missing
-        backup = list(src.get("fallback_urls") or ())   # the old door: opened only when the main one gave nothing
+        backup = src.get("fallback_urls") or ()
+        backup = list(backup(today) if callable(backup) else backup)   # the old door: opened only when the main one gave nothing
         for url in list(urls) + backup:
             if url in backup and got:
                 break
@@ -742,7 +743,7 @@ def build(key):
         finally:
             bs._sv().VENUE_INFO = saved
         print(f"  Ticketmaster: {len(events)} events -> {m} matched to venue rows, {a} added")
-    rows = bs.drop_wrong_rows(rows) + hand_rows(out_dir)
+    rows = bs.drop_last_year_rows(bs.drop_wrong_rows(rows), os.path.join(out_dir, "archive.json"), today) + hand_rows(out_dir)
     n = same_names.own_addresses(rows, info)   # a room's address is this city's, whatever its name is elsewhere
     if n:
         print(f"  Addresses: {n} show(s) had another room's address; set to {city.LABEL}'s")
