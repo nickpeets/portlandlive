@@ -457,7 +457,7 @@ def _as_city(place):
     g = globals()
     new = dict(TIERS=place["rooms"], VENUE_IG=place.get("ig") or {}, VENUE_FB=list(place.get("fb") or []),
                RUST=tuple(place["color"]), FOREST=tuple(place["back"]), FOOT_SITE=("rainorshows.com" + place["base"]).upper(),
-               SCENE=place.get("scene"))
+               SCENE=place.get("scene"), FB_PICTURE=bool(place.get("scene")))
     old = {k: g[k] for k in new}
     g.update(new)
     try:
@@ -663,7 +663,7 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
                 print(f"WARN tonight ig card {day}: {e}")
         # Seattle, Austin and later cities: Facebook gets the same redrawn picture as Instagram (Nick, Dec 31 2026:
         # "the format is not as we had agreed upon"). Portland keeps the link preview.
-        if s and SCENE:
+        if s and FB_PICTURE:
             try:
                 make_card(s, entry["act"], os.path.join(here, folder, f"{day}.jpg"), fetch=fetch)
                 entry["image"] = f"{SITE}/{folder}/{day}.jpg"
@@ -709,7 +709,8 @@ def build(shows, make_slug, here, today=None, days=8, fetch=_http_get, api_fetch
 FOREST, RUST, CREAM, INK = (47, 69, 57), (181, 86, 43), (239, 226, 196), (74, 53, 38)
 FOOT_SITE = "RAINORSHOWS.COM"
 REPO = os.path.dirname(os.path.abspath(__file__))
-SCENE = None   # another city: (key, label, accent), and its pictures use city_card()
+SCENE = ("portland", "Portland", (233, 160, 102))   # key, label, accent: every city's pictures use city_card() (Nick, Dec 31 2026: Portland's was "the old format")
+FB_PICTURE = False   # Portland's Facebook posts the show link, never a picture (Nick, Dec 1 2026); other cities attach theirs
 
 
 def _font(size):
@@ -770,8 +771,7 @@ def _raindrop(size):
 
 
 def city_card(show, act, path, fetch=None):
-    """1080x1350 for Seattle, Austin and later cities (Nick, Dec 31 2026: "revisit the design on that"): the On This Day
-    family instead of Portland's poster. The city's rainy background, the band's photo as a taped print, the city's
+    """1080x1350, every city (Nick, Dec 31 2026: "revisit the design on that"): the On This Day family. The city's rainy background, the band's photo as a taped print, the city's
     raindrop, a calm "Tonight in <city>", the name, and the room, day and time on a ticket."""
     from io import BytesIO
     from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
@@ -798,13 +798,13 @@ def city_card(show, act, path, fetch=None):
     room = bottom - top - text_h - 44
     y = top
     if photo:
-        pw, ph = 880, int(photo.height * 880 / photo.width)
+        # the whole poster, never trimmed (Dec 31 2026: the old picture cut "Bridge City Sinners" off at the side)
+        pw = 944 if photo.width > photo.height * 1.4 else 880
+        ph = int(photo.height * pw / photo.width)
         if ph > room - 32:
             ph = room - 32
             pw = int(photo.width * ph / photo.height)
-        elif ph < 560:   # a wide picture: trim the sides a little, never more than a sixth
-            ph = min(room - 32, 560, int(ph * 1.2))
-        photo = ImageOps.fit(photo, (pw * S, ph * S), Image.LANCZOS, centering=(0.5, 0.35))
+        photo = photo.resize((pw * S, ph * S), Image.LANCZOS)
         y += max(0, (room - ph - 32) // 2)
         paper = Image.new("RGBA", ((pw + 32) * S, (ph + 32) * S), (248, 241, 224, 255))
         paper.paste(photo, (16 * S, 16 * S))
@@ -821,7 +821,7 @@ def city_card(show, act, path, fetch=None):
         tape = tape.resize((tape.width // S, tape.height // S), Image.LANCZOS)
         im.paste(tape, ((W - tape.width) // 2, y - 22), tape)
         g = drop.resize((132, int(drop.height * 132 / drop.width)), Image.LANCZOS)   # the city's drop on the print's corner
-        im.paste(g, ((W + pw) // 2 - 92, y + ph + 32 - g.height + 38), g)
+        im.paste(g, (min((W + pw) // 2 - 92, W - 150), y + ph + 32 - g.height + 38), g)
         y += ph + 32 + 44
     else:   # no picture on file: the city's own scene is the picture
         dh = min(620, room)
