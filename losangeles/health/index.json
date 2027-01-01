@@ -1,22 +1,57 @@
 {
- "captured": "2027-01-01T23:38Z",
+ "captured": "2027-01-01T23:49Z",
  "sources": [
   {
-   "source": "Laugh Factory (calendar)",
-   "note": "ChallengeError: challenge status 403 from https://www.laughfactory.com/hollywood",
+   "source": "The Comedy Store (calendar)",
+   "note": "ChallengeError: challenge signature 'One moment' from https://thecomedystore.com/calendar/by-month/2027-02",
    "file": ""
   },
   {
    "source": "UCB Theatre (calendar)",
    "note": "HTTPError: 520 Server Error: <none> for url: https://ucbcomedy.com/shows/los-angeles/",
    "file": "ucb-theatre-calendar.html",
-   "bytes": 7339
+   "bytes": 7335
   },
   {
-   "source": "Troubadour (calendar)",
-   "note": "",
-   "file": "troubadour-calendar.html",
-   "bytes": 8139
+   "source": "Westside Comedy Theater (coverage)",
+   "note": "coverage: short -- 20 rows, furthest 2027-01-15; source Westside Comedy Theater (calendar)",
+   "file": "westside-comedy-theater-coverage.html",
+   "bytes": 281630
+  },
+  {
+   "source": "Zebulon (coverage)",
+   "note": "coverage: short -- 72 rows, furthest 2027-07-16; source Zebulon (DICE)",
+   "file": "zebulon-coverage.html",
+   "bytes": 1035246
+  },
+  {
+   "source": "Sid The Cat Auditorium (coverage)",
+   "note": "coverage: short -- 31 rows, furthest 2027-05-20; source Sid The Cat Auditorium (DICE)",
+   "file": "sid-the-cat-auditorium-coverage.html",
+   "bytes": 864897
+  },
+  {
+   "source": "Permanent Records Roadhouse (calendar)",
+   "note": "ChallengeError: challenge signature 'One moment' from http://roadhouse.permanentrecordsla.com/",
+   "file": ""
+  },
+  {
+   "source": "The Mint (coverage)",
+   "note": "coverage: short -- 17 rows, furthest 2027-01-24; source The Mint (calendar)",
+   "file": "the-mint-coverage.html",
+   "bytes": 156437
+  },
+  {
+   "source": "Sam First (coverage)",
+   "note": "coverage: short -- 18 rows, furthest 2027-01-28; source Sam First (calendar)",
+   "file": "sam-first-coverage.html",
+   "bytes": 1271697
+  },
+  {
+   "source": "Redwood Bar (coverage)",
+   "note": "coverage: short -- 19 rows, furthest 2027-01-30; source Redwood Bar (month)",
+   "file": "redwood-bar-coverage.html",
+   "bytes": 74791
   }
  ]
 }
