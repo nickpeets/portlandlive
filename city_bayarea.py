@@ -105,7 +105,168 @@ def neighborhood(name, address="", city="", postal=""):
     return ZIP_HOODS.get((postal or "")[:5], LABEL) if c.lower() in (LABEL.lower(), "") else c
 
 
+# ---- shared helpers (Austin's: dates, clocks, rows) ----
+def _a():
+    import city_austin
+    return city_austin
+
+
+_SKIP = _re.compile(r"(?i)\bkaraoke\b|\btrivia\b|\bbingo\b|\bclosed\b|private (?:event|party)|\bworkshop\b|\bclass(?:es)?\b|open to close|gift card")
+
+
+def _out(items, today, comedy=False):
+    a = _a()
+    rows = a._rows([i for i in items if i[3] and not _SKIP.search(i[3])], today)
+    far = str(today.replace(year=today.year + 1))[:10]          # last night's row read as next year's
+    rows = [r for r in rows if r["date"] < str(int(far[:4])) + "-" + far[5:] and not (r["date"][5:] >= "12-30" and today.month == 1)]
+    return a._comedy(rows) if comedy else rows
+
+
+def seetickets(room):
+    """A See Tickets list on the room's own page (Great American, The Chapel, Hotel Utah)."""
+    def read(text, today):
+        a, items = _a(), []
+        for c in a._soup(text).select(".seetickets-list-event-container"):
+            link, im = c.select_one(".event-title a[href], .title a[href]"), c.select_one("img.seetickets-list-view-event-image")
+            if not link:
+                continue
+            title, sup = a._txt(link), _re.sub(r"(?i)^(supporting talent:|with|w/)\s*", "", a._txt(c.select_one(".supporting-talent")))
+            if sup and sup.lower() not in title.lower():
+                title += f" (w/ {sup})"
+            ages = a._txt(c.select_one(".ages-price, .ages"))
+            price = _re.search(r"\$\d+(?:\.\d\d)?(?:\s*-\s*\$\d+(?:\.\d\d)?)?", ages)
+            items.append((room, a._day(a._txt(c.select_one(".event-date, .date")), today),
+                          a._clock(a._txt(c.select_one(".see-showtime"))) or a._clock(a._txt(c.select_one(".see-doortime"))),
+                          title, link["href"], (im.get("src") or "") if im else "", a._sv()._norm_age(ages), price.group(0) if price else "", link["href"]))
+        return _out(items, today)
+    return read
+
+
+def parse_yoshis(text, today):
+    """Yoshi's: one row a run; "Sat 1.2 to Sun 1.3" is a show every night of it. Times of a run are on the show's own page."""
+    import datetime as _dt
+    a, items = _a(), []
+    for c in a._soup(text).select("li.event-indv"):
+        link, when, im = c.select_one("h3 a[href]"), a._txt(c.select_one(".edate")), c.select_one("img[src]")
+        label = (link.get("aria-label") or "") if link else ""
+        first = a._day(label, today)
+        if not first:
+            continue
+        days, m = [first], _re.search(r"\bto\b.*?(\d{1,2})\.(\d{1,2})", when)
+        if m:
+            last = _dt.date(first.year + (int(m.group(1)) < first.month), int(m.group(1)), int(m.group(2)))
+            days = [first + _dt.timedelta(days=n) for n in range(min((last - first).days, 10) + 1)]
+        tix = c.select_one(".etix a[href]")
+        for d in days:
+            items.append(("Yoshi's", d, a._clock(label) if len(days) == 1 else "", a._txt(link), link["href"],
+                          "https://yoshis.com" + im["src"].replace("/thumb_", "/") if im else "", "", a._txt(c.select_one(".price")), tix["href"] if tix else ""))
+    return _out(items, today)
+
+
+def parse_guild(text, today):
+    a, items = _a(), []
+    for c in a._soup(text).select(".w-dyn-item"):
+        link, mon = c.select_one('a[href^="/shows/"]'), c.select_one("[class*=event-month]")
+        heads = [a._txt(h) for h in c.select("h3") if a._txt(h)]
+        if not link or not mon or not heads:
+            continue
+        tm = _re.findall(r"(?i)\d{1,2}:\d{2}\s*[ap]m", a._txt(c.select_one(".doors-start")))
+        im = c.select_one("img[src]")
+        items.append(("The Guild Theatre", a._day(a._txt(mon) + " " + a._txt(c.select_one("[class*=event-day]")), today), a._clock(tm[-1]) if tm else "",
+                      heads[0] + (f" (w/ {heads[1]})" if len(heads) > 1 and heads[1].lower() not in heads[0].lower() else ""),
+                      "https://www.guildtheatre.com" + link["href"], im["src"] if im else "", "", "", ""))
+    return _out(items, today)
+
+
+def parse_uctheatre(text, today):
+    a, items = _a(), []
+    for c in a._soup(text).select(".shows-collection-item"):
+        link, name, when = c.select_one('a[href^="/shows/"]'), a._txt(c.select_one(".name-listing")), a._txt(c.select_one(".date-div"))
+        bg = _re.search(r'url\("?([^")]+)', (link.get("style") or "") if link else "")
+        tm = _re.search(r"(?i)show:\s*(\d{1,2}:\d{2}\s*[ap]m)", a._txt(c))
+        if link and name:
+            items.append(("The UC Theatre", a._day(when, today), a._clock(tm.group(1)) if tm else "", name, "https://theuctheatre.org" + link["href"], bg.group(1) if bg else "", "", "", ""))
+    return _out(items, today)
+
+
+def parse_midway(text, today):
+    """The Midway also sells other rooms' nights (Pier 80, The Mint); those rows say where, so only its own stay."""
+    a, items = _a(), []
+    for c in a._soup(text).select(".event-row__body"):
+        link, stamp = c.select_one(".event-row__name a[href]"), a._txt(c.select_one(".event-row__stamp"))
+        where = stamp.split("/")[0].strip()
+        if link and _re.search(r"(?i)midway|888 garage|888 marin", where):
+            title = _re.sub(r"(?i)\s*@\s*(888 garage|the midway).*$", "", a._txt(link))
+            items.append(("The Midway", a._day(a._txt(c.select_one("time")), today), a._clock(stamp), title, "https://themidwaysf.com" + link["href"], "", a._sv()._norm_age(stamp), "", ""))
+    return _out(items, today)
+
+
+def parse_lostchurch(text, today):
+    """The Lost Church (San Francisco): name and date; its ticket page holds the time."""
+    a, items = _a(), []
+    for h in a._soup(text).select("h1.title"):
+        box = h.find_parent(class_="grid-container")
+        if not box:
+            continue
+        link, cal = box.select_one("a[href*='/instances/']"), box.select_one(".calendar")
+        im = _re.search(r"url\(([^)\"]+)", (box.select_one("[style*=background]") or {}).get("style", ""))
+        title = _re.sub(r"(?i)\s*[\u2013-]\s*(san francisco|sf)\s*$", "", a._txt(h))
+        when = " ".join(a._txt(cal.select_one(x)) for x in (".month", ".day")) + ", " + a._txt(cal.select_one(".year")) if cal else ""
+        if link:
+            items.append(("The Lost Church", a._day(when, today), "", title, link["href"], im.group(1).replace("&amp;", "&") if im else "", "", "", link["href"]))
+    return _out(items, today)
+
+
+_FOX_DAY = _re.compile(r"(?i)^(?:mon|tues?|wed(?:nes)?|thurs?|fri|satur|sun)[a-z]*day\s+([a-z]+ \d{1,2})(?:st|nd|rd|th)$|^(?:mon|tues|wednes|thurs|fri|satur|sun)day ([a-z]+ \d{1,2})(?:st|nd|rd|th)$")
+
+
+def parse_clubfox(text, today):
+    """Club Fox (Redwood City): one typed list, "Friday January 8th / POP FICTION / Doors 7PM / Show 8PM"."""
+    a, items, day, acts = _a(), [], None, []
+    for line in a._soup(text).get_text("\n", strip=True).split("\n"):
+        line = _re.sub(r"\s+", " ", line).strip()
+        m = _FOX_DAY.match(line)
+        if m:
+            day, acts = a._day(m.group(1) or m.group(2), today), []
+            continue
+        if not day:
+            continue
+        if _re.search(r"(?i)\bdoors\b", line):
+            tm = _re.search(r"(?i)show\s*(\d{1,2}(?::\d{2})?\s*[ap]m)|(\d{1,2}(?::\d{2})?\s*[ap]m)\s*show", line)
+            lead = [x for x in acts if not _re.search(r"(?i)^(club fox )?first thursday|presents$|^bay area tributes$|^grateful thursdays$|^celebrating|^a beatles", x)]
+            if lead:
+                t = lead[0]
+                items.append(("Club Fox", day, a._clock((tm.group(1) or tm.group(2)) if tm else ""), t.title() if t.isupper() else t, "https://clubfoxrwc.com/", "", "", "", ""))
+            day = None
+        else:
+            acts.append(line)
+    return _out(items, today)
+
+
+def parse_donttell(text, today):
+    """Don't Tell Comedy: pop-up shows, the address sent to ticket holders; the part of town is public. Sonoma's stay out."""
+    a, items = _a(), []
+    for l in a._soup(text).select('a.show-card-link[href^="/shows/"]'):
+        t = a._txt(l.parent)
+        m = _re.match(r"[A-Z][a-z]+day, ([A-Z][a-z]+ \d{1,2}) (?:San Francisco - |[A-Z][\w ]+ County - )(.+?) (?:\d\d\+|Indoor|Outdoor)", t)
+        tm = _re.search(r"(\d{1,2}:\d{2} [AP]M) Tickets", t)
+        if m and "sonoma" not in l["href"]:
+            place = _re.sub(r", CA\b", "", m.group(2)).strip()
+            items.append(("Don't Tell Comedy", a._day(m.group(1), today), tm.group(1) if tm else "", f"Don't Tell Comedy: {place}", "https://www.donttellcomedy.com" + l["href"], "", "21+" if "21+" in t else "", "", ""))
+    return _out(items, today, True)
+
+
 SOURCES = [
+    {"name": "Great American Music Hall (See Tickets)", "parser": seetickets("Great American Music Hall"), "urls": ["https://gamh.com/calendar/"]},
+    {"name": "The Chapel (See Tickets)", "parser": seetickets("The Chapel"), "urls": ["https://thechapelsf.com/music/"]},
+    {"name": "Hotel Utah Saloon (See Tickets)", "parser": seetickets("Hotel Utah Saloon"), "urls": ["https://www.hotelutah.com/calendar/"]},
+    {"name": "Yoshi's (calendar)", "parser": parse_yoshis, "urls": ["https://yoshis.com/events/calendar"]},
+    {"name": "The Guild Theatre (calendar)", "parser": parse_guild, "urls": ["https://www.guildtheatre.com/"]},
+    {"name": "The UC Theatre (calendar)", "parser": parse_uctheatre, "urls": ["https://theuctheatre.org/events"]},
+    {"name": "The Midway (calendar)", "parser": parse_midway, "urls": ["https://themidwaysf.com/events/"]},
+    {"name": "The Lost Church (calendar)", "parser": parse_lostchurch, "urls": ["https://thelostchurch.org/san-francisco/"]},
+    {"name": "Club Fox (calendar)", "parser": parse_clubfox, "urls": ["https://clubfoxrwc.com/"]},
+    {"name": "Don't Tell Comedy (calendar)", "parser": parse_donttell, "urls": ["https://www.donttellcomedy.com/cities/san-francisco/"]},
 ]
 
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
