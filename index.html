@@ -17,7 +17,7 @@
   // Every city but Portland lives under its own path (Dec 17 2026, Nick: "same every new city"). Add a city
   // here and in CITIES below. Show and venue pages are prebuilt per city (<base>/show/<slug>/), so clean
   // addresses stay clean; band pages and the giveaway still ride the hash.
-  var CITY_PATHS = ['seattle','austin','bayarea'];
+  var CITY_PATHS = ['seattle','austin','bayarea','denver'];
   var mc = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), cb = mc && CITY_PATHS.indexOf(mc[1]) >= 0 ? '/' + mc[1] : '';
   if(!cb) return;
   var mine = new RegExp('^' + cb + '(\\/|$|[?#])');
@@ -43,14 +43,25 @@
   document.documentElement.classList.add('ros-city-path');
 }catch(_){}})();
 </script>
+<script>/* A new install opens on its own city (Jan 1 2027, Nick, on a post that said "tap PDX, then Denver": "it should already be on Denver").
+   The stores don't say which link someone came from, so the phone's clock decides where only one city fits: Mountain time is Denver,
+   Central is Austin. Pacific has three cities, so those phones (and any other) get one question, asked once: ros-pick, near "CITY SWITCH".
+   Phones that had the app before this are left as they are. */
+(function(){try{var h=document.documentElement,L=localStorage,k,i;if(!h.classList.contains('ros-app')||L.getItem('ros:city'))return;
+if(!L.getItem('ros:pick'))for(i=0;i<L.length;i++){k=L.key(i);if(/^(ros[:_]|pl_|sb-)/.test(k))return;}
+var c={'America/Denver':'den','America/Chicago':'aus'}[Intl.DateTimeFormat().resolvedOptions().timeZone];
+if(c){L.setItem('ros:city',c);return;}
+if(/^(#\/?)?$/.test(location.hash)){L.setItem('ros:pick','1');h.classList.add('ros-pick');}}catch(_){}})();</script>
 <script>/* Each city wears its own color (Dec 31 2026, Nick: Seattle purple, Austin burnt orange with teal buttons, Portland green). Set before
    anything is drawn: by the address on the website, by the chosen city in the app (which reloads on a switch). */
-(function(){try{var h=document.documentElement,p={seattle:'sea',austin:'aus',bayarea:'bay'},m=/^\/([a-z-]+)(\/|$)/.exec(location.pathname),c=m&&p[m[1]];
+(function(){try{var h=document.documentElement,p={seattle:'sea',austin:'aus',bayarea:'bay',denver:'den'},m=/^\/([a-z-]+)(\/|$)/.exec(location.pathname),c=m&&p[m[1]];
 if(!c&&h.classList.contains('ros-app'))c=localStorage.getItem('ros:city');
-var t={sea:'#4b2e83',aus:'#994400',bay:'#e3a72f'}[c];if(!t)return;h.setAttribute('data-city',c);
+var t={sea:'#4b2e83',aus:'#994400',bay:'#e3a72f',den:'#1b6ca8'}[c];if(!t)return;h.setAttribute('data-city',c);
 document.addEventListener('DOMContentLoaded',function(){var e=document.querySelector('meta[name="theme-color"]');if(e)e.content=t;});}catch(_){}})();</script>
 <style>
 html[data-city="bay"]{--forest:#0a3a66;--water:#2a6496;--water-d:#1d5482;--water-dd:#003262;--water-img:url('/water_bg-bayarea.png');--forest-rgb:10,58,102;--water-rgb:0,50,98;--forest-ink:#00284f;--forest-dk:#00284f;--forest-tint:#dfeaf3}
+html[data-city="den"]{--forest:#123f66;--water:#2d6f9f;--water-d:#245a82;--water-dd:#1b6ca8;--water-img:url('/water_bg-denver.png');--forest-rgb:18,63,102;--water-rgb:27,108,168;--forest-ink:#123f66;--forest-dk:#123f66;--forest-tint:#e2eef6;
+  --rust:#a63f26;--rust-deep:#7e2d1a;--rust-rgb:166,63,38;--rust-tint:#f6e3da;--rust-line:#d9a08c;--rust-text:#a63f26}
 html[data-city="sea"]{--forest:#3d2670;--water:#6b55a6;--water-d:#5a4396;--water-dd:#4b2e83;--water-img:url('/water_bg-seattle.png');--forest-rgb:61,38,112;--water-rgb:75,46,131;--forest-ink:#33206b;--forest-dk:#33206b;--forest-tint:#e8e2f3}
 html[data-city="aus"]{--forest:#5a2503;--water:#4a2c1a;--water-d:#3d2314;--water-dd:#994400;--water-img:url('/water_bg-austin.png?v=2');--forest-rgb:90,37,3;--water-rgb:153,68,0;--forest-ink:#5a2503;--forest-dk:#7a3300;--forest-tint:#f4e2d0;
   --rust:#17606d;--rust-deep:#0f4750;--rust-rgb:23,96,109;--rust-tint:#dcebeb;--rust-line:#7fb0b6;--rust-text:#17606d}
@@ -62,18 +73,18 @@ html[data-city="aus"]{--forest:#5a2503;--water:#4a2c1a;--water-d:#3d2314;--water
 (function(){try{
   var h = document.documentElement, mq = matchMedia('(max-width:600px)');
   if(h.classList.contains('ros-app')) return;
-  var m = /^\/(seattle|austin|bayarea)(\/|$)/.exec(location.pathname), city = m ? m[1].slice(0, 3) : 'pdx';
+  var m = /^\/(seattle|austin|bayarea|denver)(\/|$)/.exec(location.pathname), city = m ? m[1].slice(0, 3) : 'pdx';
   h.setAttribute('data-px', city);
   window.rosLook = function(){
     // A page about one member, venue or band lists its shows as photos on a computer too; the pages around them share the dark page.
-    var at = /^#\//.test(location.hash) ? location.hash.slice(1) : location.pathname.replace(/^\/(seattle|austin|bayarea)(?=\/)/, ''),
+    var at = /^#\//.test(location.hash) ? location.hash.slice(1) : location.pathname.replace(/^\/(seattle|austin|bayarea|denver)(?=\/)/, ''),
       me = /^\/(u|venue|band)\/./.test(at), wb = /^\/(board|messages)(\/|\?|$)/.test(at), page = me || wb || /^\/(venues|show|festivals?|about|privacy|terms|submit|giveaway|stories|story|history|newsletter|ghost|requests|review|unsubscribe)(\/|\?|$)/.test(at);
-    h.classList.toggle('ros-home', !at || /^\/((seattle|austin|bayarea)\/?)?(\?|$)/.test(at));   // the city's own front page (the Bay Area's sunset is gold only here)
+    h.classList.toggle('ros-home', !at || /^\/((seattle|austin|bayarea|denver)\/?)?(\?|$)/.test(at));   // the city's own front page (the Bay Area's sunset is gold only here)
     h.classList.toggle('ros-wb', wb);   // the Board and Messages: RAIN PAGES, near the end of the styles
     h.classList.toggle('px-bg', mq.matches || page);
     h.classList.toggle('px', mq.matches || me);
     var t = document.querySelector('meta[name="theme-color"]');
-    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400', bay: '#e3a72f' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400', bay: '#e3a72f' }[city];
+    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400', bay: '#e3a72f', den: '#1b6ca8' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400', bay: '#e3a72f', den: '#1b6ca8' }[city];
   };
   rosLook();
   // The top of the Board and Messages: the page's name with the city's raindrop beside it (the app has its own copy, rpTop).
@@ -415,6 +426,7 @@ a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:do
 .bp{margin-bottom:6px}
 .bp-hero{position:relative;height:340px;border-radius:9px;overflow:hidden;background:var(--forest) center 30%/cover no-repeat;box-shadow:0 6px 14px rgba(20,40,30,.25)}
 .bp-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(30,45,38,.94) 0%,rgba(30,45,38,.4) 45%,rgba(0,0,0,0) 72%)}
+html[data-city="den"] .bp-hero:after{background:linear-gradient(to top,rgba(74,36,27,.94) 0%,rgba(74,36,27,.4) 45%,rgba(0,0,0,0) 72%)}
 .bp-hero.bp-noimg{height:auto;min-height:170px}
 .bp-zoom{position:absolute;inset:0;z-index:1;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
 .bp-zoom span{position:absolute;right:12px;top:12px;background:rgba(20,30,25,.72);color:#fff;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
@@ -1146,6 +1158,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .nlb{--nl-bg:#2f4539;--nl-soft:#dfe5d3;--nl-dim:#b9c8b6;display:flex;background:var(--nl-bg);border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25);margin:14px 0;grid-column:1/-1}
   .nlb[data-city="sea"]{--nl-bg:#33206b;--nl-soft:#e4dcf3;--nl-dim:#c3b3e2}
   .nlb[data-city="bay"]{--nl-bg:#003262;--nl-soft:#dfeaf3;--nl-dim:#a9c6de}
+  .nlb[data-city="den"]{--nl-bg:#8a3722;--nl-soft:#f6e3da;--nl-dim:#ecc5b4}
   .nlb[data-city="aus"]{--nl-bg:#8f3f05;--nl-soft:#fbe6d0;--nl-dim:#f0c79c}
   .nlb-pic{flex:0 0 168px;position:relative}
   .nlb-pic i{position:absolute;left:50%;top:50%;width:1200px;height:420px;margin:-202px 0 0 -236px;clip-path:path('M236 18C236 18 99 160 99 250A137.5 137 0 0 0 374 250C374 160 236 18 236 18Z');transform-origin:236px 202px;transform:scale(.38)}
@@ -1545,6 +1558,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
    rosLook() at the top of the file turns them on. One listing per row, always (Nick). */
 html{--px-bg:#2f4539;--px-deep:#263a2f;--px-tk:#b5562b;--px-tape:rgba(235,155,95,.9)}
 html[data-px="bay"],html[data-city="bay"]{--px-bg:#0a2c4f;--px-deep:#003262;--px-tk:#c4472a;--px-tape:rgba(253,196,80,.9)}
+html[data-px="den"],html[data-city="den"]{--px-bg:#4a241b;--px-deep:#1b6ca8;--px-tk:#a63f26;--px-tape:rgba(245,205,110,.9)}
 html[data-px="sea"],html[data-city="sea"]{--px-bg:#3d2670;--px-deep:#2f1c58;--px-tk:#7a5bc4;--px-tape:rgba(196,178,236,.9)}
 html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:rgba(240,163,95,.9)}
 .s-tk,.s-go,.soon{display:none}
@@ -1563,6 +1577,7 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
 /* No picture, or it didn't load: the city's raindrop. */
 .px .list:not(.plain) .s-tile{background:url(/assets/drop-pdx.png?v=2) center/auto 86% no-repeat!important}
 .px[data-px="bay"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-bay.png)!important}
+.px[data-px="den"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-den.png)!important}
 .px[data-px="sea"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-sea.png?v=2)!important}
 .px[data-px="aus"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-aus.png?v=2)!important}
 .px .list:not(.plain) .s-tile-t{display:none}
@@ -1820,6 +1835,13 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .pill:not(.on):not(.activ
 html[data-city="bay"].ros-home:not(.ros-app) #results>.daygroup:first-of-type>.dayhead{color:var(--sun-ink);border-color:rgba(0,40,79,.5)}
 html[data-city="bay"].ros-home:not(.ros-app) #results>.daygroup:first-of-type>.dayhead .count{color:rgba(0,40,79,.9)}
 html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::placeholder{color:rgba(0,40,79,.82)}
+/* ===== DENVER'S CLEAR SKY (Jan 1 2027, Nick's pick: "Blue sky over red rock") ===== Blue header; the front page fades from a sunny sky
+   to red rock and stays there. Other pages start lower in the sky. */
+html[data-city="den"]{--sun-page:linear-gradient(180deg,#2a6591 0,#525968 260px,#673c31 520px,#4a241b 800px)}
+html[data-city="den"].ros-home:not(.ros-app){--sun-page:linear-gradient(180deg,#2f80b9 0,#457ba3 260px,#7f625c 560px,#763928 760px,#4a241b 1000px)}
+html[data-city="den"]{background:var(--sun-page) 0 0/100% 1000px no-repeat,#4a241b!important}
+html[data-city="den"] :is(body,.controls){background:none}
+html[data-city="den"] .results-wrap{background-color:transparent}html[data-city="den"]:not(.px-bg) .results-wrap{background-image:none}
 </style>
 </head>
 <body>
@@ -1848,7 +1870,7 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
       <button type="button" class="mast-city" id="mastCity" aria-haspopup="true" aria-expanded="false" hidden></button>
       <script>(function(){try{
         var app = document.documentElement.classList.contains('ros-app');
-        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17], austin: ['Austin', 61, 26, 27, 21], bayarea: ['Bay Area', 87, 26, 25, 21] };   // name, then width and height of the full and short lettering
+        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17], austin: ['Austin', 61, 26, 27, 21], bayarea: ['Bay Area', 87, 26, 25, 21], denver: ['Denver', 80, 26, 31, 21] };   // name, then width and height of the full and short lettering
         var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
         // The app's city button wears the same short lettering (Jan 1 2027, Nick: "stylized, like on the website"); the switch code below puts it in.
         if(app){ window.rosMast = MAST; return; }
@@ -1878,6 +1900,7 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
             <button type="button" class="city-opt" role="menuitemradio" data-city="sea" aria-checked="false"><span class="city-dot city-dot-sea" aria-hidden="true"></span><span class="city-txt"><b>Seattle</b><em>Washington</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="city-opt" role="menuitemradio" data-city="aus" aria-checked="false"><span class="city-dot city-dot-aus" aria-hidden="true"></span><span class="city-txt"><b>Austin</b><em>Texas</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="city-opt" role="menuitemradio" data-city="bay" aria-checked="false"><span class="city-dot city-dot-bay" aria-hidden="true"></span><span class="city-txt"><b>Bay Area</b><em>California</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="city-opt" role="menuitemradio" data-city="den" aria-checked="false"><span class="city-dot city-dot-den" aria-hidden="true"></span><span class="city-txt"><b>Denver</b><em>Colorado</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <div class="city-more">More cities coming. <a href="mailto:nick@rainorshows.com?subject=Rain%20Or%20Shows%20in%20my%20city">Want yours next?</a></div>
           </div>
         </div>
@@ -2134,7 +2157,7 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
   <div>Updated every morning. Check with the venue before you go.</div>
   <div class="foot-correct"><a href="#/submit">Send in a show</a> &middot; <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Report a mistake</a></div>
   <div class="foot-links foot-when"><a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">Venues</a></div>
-  <div class="foot-links foot-cities"><a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a> &middot; <a href="/bayarea/">Bay Area</a></div>
+  <div class="foot-links foot-cities"><a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a> &middot; <a href="/bayarea/">Bay Area</a> &middot; <a href="/denver/">Denver</a></div>
   <div class="foot-links foot-small"><a href="#/about">About &amp; FAQ</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
   <div class="foot-small">&copy; <span id="footYear">2027</span> Scholls Development LLC<script>document.getElementById("footYear").textContent = Math.max(2027, new Date().getFullYear());</script></div>
 </footer>
@@ -2194,6 +2217,10 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
         <!-- Google / Apple (Nov 6 2026). Each button stays hidden until that
              provider is switched on in Supabase, so turning one on in the
              dashboard is all it takes to show it. -->
+        <div class="auth-letter" id="authLetter" hidden>
+          <input type="checkbox" id="authLetterOn" checked>
+          <span><label for="authLetterOn">Email me the week&rsquo;s shows every Thursday for</label> <select id="authLetterCity" aria-label="Newsletter city"></select></span>
+        </div>
         <div class="auth-oauth" id="authOAuth" hidden>
           <button type="button" class="auth-oauth-btn auth-oauth-google" data-oauth="google" hidden>Continue with Google</button>
           <button type="button" class="auth-oauth-btn auth-oauth-apple" data-oauth="apple" hidden>Continue with Apple</button>
@@ -2231,7 +2258,7 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
     </div>
 
 <!-- Bump ?v= whenever sampler/artist-resolver.js changes, or browsers keep the old copy (Dec 11 2026). -->
-<script src="/sampler/artist-resolver.js?v=20270101a"></script>
+<script src="/sampler/artist-resolver.js?v=20270101b"></script>
 <script>
 // The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
 // no-poster pictures keep their birds and boats but not their own rain.
@@ -3466,7 +3493,8 @@ const CITIES = {
   pdx: { code: 'PDX', name: 'Portland', base: '', state: 'OR', region: 'Oregon', tz: 'America/Los_Angeles' },
   sea: { code: 'SEA', name: 'Seattle', base: '/seattle', state: 'WA', region: 'Washington', tz: 'America/Los_Angeles' },
   aus: { code: 'AUS', name: 'Austin', base: '/austin', state: 'TX', region: 'Texas', tz: 'America/Chicago' },
-  bay: { code: 'BAY', name: 'Bay Area', base: '/bayarea', state: 'CA', region: 'California', tz: 'America/Los_Angeles' }
+  bay: { code: 'BAY', name: 'Bay Area', base: '/bayarea', state: 'CA', region: 'California', tz: 'America/Los_Angeles' },
+  den: { code: 'DEN', name: 'Denver', base: '/denver', state: 'CO', region: 'Colorado', tz: 'America/Denver' }
 };
 // "in Seattle", but "in the Bay Area" (Jan 1 2027): use this after a small word, and .name alone everywhere else.
 function cityThe(c){ c = c || currentCity(); return (/\bArea$/.test(CITIES[c].name) ? 'the ' : '') + CITIES[c].name; }
@@ -3484,7 +3512,7 @@ function currentCity(){
 function cityBase(){ return CITIES[currentCity()].base; }
 // A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
 // with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
-const DROP_BG = { bay: '#0a2c4f', pdx: '#2f4539', sea: '#33206b', aus: '#4a2c1a' };
+const DROP_BG = { den: '#1f6698', bay: '#0a2c4f', pdx: '#2f4539', sea: '#33206b', aus: '#4a2c1a' };
 function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png?v=2) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
 // The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
 // from a setting, not the address).
@@ -3495,7 +3523,7 @@ function showBase(s){ return s && s._pdx ? '' : cityBase(); }
 // add a city's code at its launch and the app starts linking to it. Until then this returns '' (no link).
 // iPhone: a _blank link to our own address opens Safari. Android's app keeps our own address inside itself, so
 // there the link goes through the site's GitHub Pages address, which forwards to rainorshows.com in the browser.
-const WEB_CITIES = ['pdx', 'sea', 'aus', 'bay'];
+const WEB_CITIES = ['pdx', 'sea', 'aus', 'bay', 'den'];
 function appWebUrl(hash){
   const c = currentCity();
   if(WEB_CITIES.indexOf(c) < 0) return '';
@@ -6472,7 +6500,7 @@ async function renderUnsubscribeRoute(route){
 // The email box in the show list (Dec 31 2026, Nick picked it over a popup): the Thursday letter without an account.
 // After the third show, on the website only, for people not signed in. The address does nothing until its owner taps
 // the link we mail (supabase/schema-newsletter-signup.sql). A new city needs a line here and its header picture.
-const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin', bay: 'bayarea' };
+const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin', bay: 'bayarea', den: 'denver' };
 const NLB = { draft: '', sent: false };
 function nlBoxWanted(){
   try{
@@ -6565,20 +6593,19 @@ async function renderNewsletterRoute(){
   const res = await safeRpc(txClient().rpc('newsletter_cities_get'));
   if(!here()) return;
   if(res.error || !Array.isArray(res.data)){ page('<p class="sub-lead">Couldn\u2019t load your choice. Reload and try again.</p>'); return; }
-  page('<p class="sub-lead">Every Thursday, the week\u2019s music and comedy. Pick one city or more. Free-ticket alerts follow the same choice.</p>'
+  page('<p class="sub-lead">Every Thursday, the week\u2019s music and comedy. Pick the cities you want, or none. Free-ticket alerts follow the same choice.</p>'
     + '<div class="nl-cities">' + res.data.map(function(c){
         return '<label class="nl-city"><input type="checkbox" value="' + esc(c.city) + '"' + (c.on ? ' checked' : '') + '><span>' + esc(c.name) + '</span></label>'; }).join('')
     + '</div><p class="sub-lead nl-msg" role="status"></p>');
   const boxes = Array.from(wrap.querySelectorAll('.nl-city input')), msg = wrap.querySelector('.nl-msg');
   boxes.forEach(function(b){ b.addEventListener('change', async function(){
     const on = boxes.filter(function(x){ return x.checked; });
-    if(!on.length){ b.checked = true; msg.textContent = 'Keep at least one city. To stop the emails, use Unsubscribe at the bottom of any newsletter.'; return; }
     boxes.forEach(function(x){ x.disabled = true; });
     msg.textContent = 'Saving\u2026';
     const r = await safeRpc(txClient().rpc('newsletter_cities_set', { p_cities: on.map(function(x){ return x.value; }) }));
     boxes.forEach(function(x){ x.disabled = false; });
     if(r.error || r.data !== true){ b.checked = !b.checked; msg.textContent = 'Couldn\u2019t save. Try again.'; return; }
-    msg.textContent = 'Saved. You get ' + on.map(function(x){ return x.nextElementSibling.textContent; }).join(' and ') + '.';
+    msg.textContent = !on.length ? 'Saved. No newsletter or free-ticket emails.' : 'Saved. You get ' + on.map(function(x){ return x.nextElementSibling.textContent; }).join(' and ') + '.';
   }); });
 }
 
@@ -6866,16 +6893,32 @@ function renderPeopleSearch(q){
   }, 220);
 }
 
-// The city a new member signed up in decides which newsletter they get (Dec 31 2026). The server only takes it for
-// an account made in the last day that hasn't chosen; asked once per account on each device.
+// The city a new member joined from decides which newsletter they get (Dec 31 2026; the checked box in the sign-up sheet,
+// Jan 1 2027). An email sign-up carries it; this is for Google and Apple. The server only takes it for an account made in
+// the last week with no city on file. Someone who never saw the box (Google on the Sign In tab) is told, with a way out.
 function reportSignupCity(){
   try{
     const sb = window.__plAuth, key = 'ros:nlcity:' + state._uid;
     if(!sb || !state._signedIn || !state._uid || localStorage.getItem(key)) return;
-    Promise.resolve(sb.rpc('newsletter_city_signup', { p_city: currentCity() }))
-      .then(function(r){ if(r && !r.error){ try{ localStorage.setItem(key, '1'); }catch(_){} } })
+    let j = null; try{ j = JSON.parse(localStorage.getItem('ros:join') || 'null'); }catch(_){}
+    if(!j || !CITIES[j.city] || Date.now() - j.at > 36e5) j = null;
+    const city = j ? j.city : currentCity(), letter = j ? j.letter !== false : true;
+    Promise.resolve(sb.rpc('newsletter_city_signup', { p_city: city, p_letter: letter }))
+      .then(function(r){
+        if(!r || r.error) return;
+        try{ localStorage.setItem(key, '1'); localStorage.removeItem('ros:join'); }catch(_){}
+        if(r.data === true && letter) joinedNote(city);
+      })
       .catch(function(){});
   }catch(_){}
+}
+function joinedNote(city){
+  const n = document.createElement('div');
+  n.className = 'nl-joined'; n.setAttribute('role', 'status');
+  n.innerHTML = '<span>' + esc(cityThe(city).replace(/^the /, 'The ')) + '\u2019s shows will come by email every Thursday.</span> <a href="#/newsletter">Change</a> <button type="button" aria-label="Close">&times;</button>';
+  n.addEventListener('click', function(e){ if(e.target.closest('a,button')) n.remove(); });
+  document.body.appendChild(n);
+  setTimeout(function(){ n.remove(); }, 12000);
 }
 
 // Report the ?ref= a new member arrived with, once (Sep 22 2026). The server
@@ -13640,6 +13683,22 @@ $('#browseSelect').addEventListener('change', e => {
   });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !menu.hidden){ close(); if(web) pill.focus(); } });
   if(web) addEventListener('scroll', function(){ if(!menu.hidden) close(); }, { passive: true });
+  // First open of a new install where the clock can't tell the city (ros-pick, set at the top of the page).
+  if(!web && document.documentElement.classList.contains('ros-pick')){
+    var pk = document.createElement('div');
+    pk.className = 'city-first'; pk.setAttribute('role', 'dialog'); pk.setAttribute('aria-modal', 'true'); pk.setAttribute('aria-labelledby', 'cityFirstH');
+    pk.innerHTML = '<div class="cf-in"><img src="/logo_raindrop.svg" alt="" width="56" height="56"><h2 id="cityFirstH">Where do you go to shows?</h2><div class="cf-list"></div><p>You can switch any time.</p></div>';
+    menu.querySelectorAll('.city-opt').forEach(function(o){ if(o.hidden) return; var n = o.cloneNode(true); n.removeAttribute('role'); n.removeAttribute('aria-checked'); var tk = n.querySelector('.city-tick'); if(tk) tk.remove(); pk.querySelector('.cf-list').appendChild(n); });
+    pk.addEventListener('click', function(e){
+      var o = e.target.closest('.city-opt'); if(!o) return;
+      var c = o.getAttribute('data-city');
+      try{ localStorage.setItem('ros:city', c); localStorage.removeItem('ros:pick'); }catch(_){}
+      if(c === cur){ document.documentElement.classList.remove('ros-pick'); pk.remove(); return; }
+      location.replace('/' + location.search);
+    });
+    document.body.appendChild(pk);
+    pk.querySelector('.city-opt').focus({ preventScroll: true });
+  }
 })();
 
 // ===== "WE'RE AN APP" POPUP =====
@@ -14738,6 +14797,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .hs-new{max-width:960px;--tk:var(--rust)}
 .hs-new[data-city="seattle"]{--tk:#6a4bb8}
 .hs-new[data-city="bayarea"]{--tk:#c4472a}
+.hs-new[data-city="denver"]{--tk:#a63f26}
 .hs-new[data-city="austin"]{--tk:#bf5700}
 .hs-ticket{position:relative;display:flex;color:var(--ink);background:radial-gradient(circle at calc(100% - 210px) 0,transparent 15px,var(--cream) 15.5px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 210px) 100%,transparent 15px,var(--cream) 15.5px) bottom/100% 50% no-repeat;border-radius:12px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18));margin:4px 0 28px}
 .hs-tk-main{flex:1;min-width:0;margin:12px 26px 12px 12px;border:2px solid var(--forest);border-radius:6px;text-align:center;display:flex;flex-direction:column}
@@ -15436,6 +15496,13 @@ html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
 .auth-or{display:flex;align-items:center;gap:10px;margin:6px 0 8px;font-size:12.5px;color:var(--forest);opacity:.8}
 .auth-or::before,.auth-or::after{content:'';flex:1;height:1px;background:currentColor;opacity:.35}
 .auth-field{margin-bottom:14px}
+.auth-letter{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(74,53,38,.07);font-size:15px;line-height:1.6;color:var(--ink);text-align:left}
+.nl-joined{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box;padding:12px 14px;border-radius:12px;background:#2b2b2b;color:#fff;font-size:15px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.nl-joined a{color:#ffd36b;font-weight:700}
+.nl-joined button{border:0;background:none;color:#fff;font-size:22px;line-height:1;padding:4px;cursor:pointer}
+.auth-letter[hidden]{display:none}
+.auth-letter input{flex:0 0 auto;width:20px;height:20px;margin:3px 0 0;accent-color:var(--rust)}
+.auth-letter select{font:inherit;font-weight:700;font-size:16px;color:inherit;background:#fff;border:1px solid rgba(74,53,38,.3);border-radius:8px;padding:3px 6px;max-width:100%}
 .auth-label{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(74,53,38,.62);margin:0 0 6px}
 .auth-hint{font-family:'Bitter',Georgia,serif;font-size:11.5px;line-height:1.4;color:#7c6a55;margin-top:6px}
 .auth-field input{width:100%;box-sizing:border-box;font-family:'Bitter',Georgia,serif;font-size:15px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:10px;padding:12px}
@@ -15602,7 +15669,7 @@ html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
 })();
 </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-    <script src="/auth.js?v=20261231n" defer></script>
+    <script src="/auth.js?v=20270101n" defer></script>
 <script>
 // ===== DID YOU MAKE IT? from your going marks (Sep 18 2026) =====
 // The shows you marked "I'm going" whose date has passed and that have no
@@ -16913,6 +16980,12 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-pill.is-mast{height:44px;padding:0 8px;border:0;background:none}.city-pill.is-mast span,.city-pill.is-mast img{display:block}
 .city-menu{position:fixed;top:calc(56px + var(--sat,0px) + 4px);right:10px;width:272px;background:#fbf5e8;color:#4a3526;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.3);padding:8px;display:flex;flex-direction:column;gap:4px;z-index:2000}
 .city-menu[hidden]{display:none}
+.city-first{position:fixed;inset:0;z-index:2100;overflow:auto;display:flex;background:var(--water-dd);color:#f3ead7;padding:calc(20px + var(--sat,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.cf-in{margin:auto;width:100%;max-width:360px;text-align:center}
+.cf-in h2{font-family:'Alfa Slab One','Bitter',serif;font-weight:400;font-size:27px;line-height:1.15;margin:14px 0 18px;color:#f3ead7;text-wrap:balance}
+.cf-list{display:flex;flex-direction:column;gap:10px}
+.cf-list .city-opt{background:#fbf5e8;min-height:64px}
+.city-first p{font-family:'Bitter',serif;font-size:16px;margin:18px 0 0;color:#f3ead7}
 .city-menu-head{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b5444;padding:8px 12px 4px}
 .city-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border:0;border-radius:12px;background:transparent;text-align:left;cursor:pointer;color:#4a3526}
 .city-opt[aria-checked="true"]{background:#efe3c8}
@@ -16920,6 +16993,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-dot-sea{background-color:#4b2e83}
 .city-dot-aus{background-color:#bf5700}
 .city-dot-bay{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%2300284f'/%3E%3C/svg%3E") center/12px 15px no-repeat,linear-gradient(#e3a72f 55%,#a2604a)}
+.city-dot-den{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f0cf86'/%3E%3C/svg%3E") center/12px 15px no-repeat,#1b6ca8}
 .city-txt{flex:1 1 auto;display:flex;flex-direction:column}
 .city-txt b{font-family:'Bitter',serif;font-weight:700;font-size:17px}
 .city-txt em{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}
@@ -17513,7 +17587,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
    The app's Following, Board, Messages and profile pages. htmlhtml.ros-app.ros-rp is on only while one of them is showing (rainPage() in the
    app script): the city's dark color with rain behind, its moving raindrop at the top, shows as tickets, bands as photos, Board posts as
    paper notes. The only tape is on your own picture (Nick, Jan 1 2027: "cool, but it's being used a lot", and "weird on the board"). Colors come from --px-* (one line per city, by PHOTO LISTINGS above). */
-html{--rp-tk:#a84d25}html[data-city="sea"]{--rp-tk:#6a4bb8}html[data-city="aus"]{--rp-tk:#17606d}
+html{--rp-tk:#a84d25}html[data-city="sea"]{--rp-tk:#6a4bb8}html[data-city="aus"]{--rp-tk:#17606d}html[data-city="den"]{--rp-tk:#a63f26}
 html.ros-app.ros-rp,html.ros-app.ros-rp.raining{background:var(--px-bg)}
 html.ros-app.ros-rp :is(body,.controls,.results-wrap){background:none}
 .rp-top{display:flex;align-items:center;gap:10px;padding:16px 0 2px;color:#f6ecd6}
@@ -17659,7 +17733,7 @@ html.ros-app .sw-ov{background:var(--px-bg);overflow:hidden}
 /* Falling rain behind the cards (Jan 1 2027, Nick: "is the background supposed to be in motion?"). The same rain as on a card with no poster
    (assets/live-drop.js: its color, slant, speeds and thickness), so the two read as one shower. Two tiles slide down, far and near, moved by the
    phone's graphics chip only, so swiping stays smooth. */
-html{--rp-rain:#6f9482}html[data-city="sea"]{--rp-rain:#7a5cc0}html[data-city="aus"]{--rp-rain:#8a5230}
+html{--rp-rain:#6f9482}html[data-city="sea"]{--rp-rain:#7a5cc0}html[data-city="aus"]{--rp-rain:#8a5230}html[data-city="den"]{--rp-rain:#9a7468}
 html.ros-app .sw-ov::before,html.ros-app .sw-ov::after{content:"";position:absolute;z-index:-1;inset:-640px -40% -25%;pointer-events:none;rotate:15deg;background:var(--rp-rain);--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23000' stroke-opacity='0.5' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M123 107v13M372 492v14M82 70v11M13 564v14M151 62v17M116 551v15M187 178v13M57 221v13M16 268v17M142 170v12M161 383v13M47 347v17M346 520v14M130 255v12M245 93v13M283 309v17M6 588v13M363 522v13M102 435v14M309 443v13M234 240v12M159 46v13M44 475v11M323 533v13M276 484v16M361 150v13M347 70v12M214 453v12M144 366v12M226 330v16M327 205v15M168 65v11M365 286v12M301 245v15M65 183v13M151 28v14M24 86v13M149 336v16M12 297v13M167 422v12M320 81v16M153 198v15M230 141v13M131 164v14M172 11v15M189 467v11M89 373v13M151 101v15M227 436v12M109 62v11M34 174v11M307 155v16M313 561v11M254 257v15M167 127v11M273 421v13M336 491v12M106 451v12M213 39v14M115 456v14M130 440v16M113 194v14M19 262v11M132 540v12M109 239v17M216 269v17M75 54v13M164 121v15M294 43v14M256 97v14M223 588v12M87 305v13M339 324v14M218 222v15M338 276v17M176 510v14M41 288v17M324 197v16M25 132v14M140 63v16'/%3E%3C/svg%3E");-webkit-mask:var(--t);mask:var(--t);animation:swRain 4s linear infinite}
 html.ros-app .sw-ov::after{--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23000' stroke-opacity='0.75' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M88 477v23M294 415v21M202 5v19M111 15v19M315 120v20M205 392v24M116 56v22M106 340v19M290 484v24M272 29v21M43 117v18M253 265v22M314 144v24M24 83v20M270 306v18M180 78v24M46 466v22M198 320v19M201 500v19M207 81v18M61 376v22M265 427v21M367 456v24M37 202v23M329 492v20M219 573v18M88 168v20M93 154v23M170 348v21M135 6v22M366 7v19M334 125v20M282 500v18M369 497v22M272 535v18M128 302v21M185 186v19M323 56v18M315 559v20M242 583v24M159 520v24M228 454v22M203 259v19M308 350v20M71 86v21M313 183v19M149 204v20M297 360v24M348 97v22M42 185v21M171 382v23M170 309v19M14 22v22M271 92v24M186 102v24M84 509v19M341 80v22M62 492v19M348 229v23M319 312v24M355 245v21M253 228v23M161 237v20M384 552v20M323 464v22M207 412v22M163 450v20M213 15v22M131 555v19M237 576v23M317 375v24M209 30v21M82 71v22M237 357v23M312 321v24'/%3E%3C/svg%3E");animation-duration:2.8s}
 html.ros-app .sw-ov:not(.on)::before,html.ros-app .sw-ov:not(.on)::after{animation:none}

@@ -3050,6 +3050,64 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def denver_check():
+    """Jan 1 2027: Denver's own readers, against pages saved that day; then its title rules and venue names."""
+    import datetime as _dt
+    import city_denver as cd
+    T = _dt.date(2027, 1, 1)
+    rooms = {"comedyworks": cd.parse_comedyworks, "oriental": cd.parse_oriental, "hq": cd.holdmyticket("HQ", "https://www.hqdenver.com/"), "nissis": cd.parse_nissis,
+             "buffalorose": cd.parse_buffalorose, "lonetree": cd.parse_lonetree, "z2": cd.parse_z2,
+             "comedyworks-month": cd.comedyworks_month, "federal": cd.parse_federal, "caribou": cd._sq_page("The Caribou Room", "https://www.thecaribouroom.com"),
+             "blackbox": cd.parse_blackbox, "seventhcircle": cd.parse_seventhcircle, "velvetelk": cd.parse_velvetelk, "swallowhill": cd.parse_swallowhill, "dcl": cd.parse_dcl}
+    want = {
+        'comedyworks': (4, '2027-01-02', '', 'Mike Finoia'),
+        'oriental': (3, '2027-01-01', '7:00 PM', 'Unholy Matrimony (w/ Draghoria, Condemned to Burn, Matt WiddlyWah, and Awake In Ashes)'),
+        'hq': (3, '2027-01-01', '7:00 PM', 'Anti Omega (w/ Night Terrors + Mood Swinger)'),
+        'nissis': (3, '2027-01-02', '', 'Rubber Souls: Celebrating the music of The Beatles'),
+        'buffalorose': (3, '2027-01-02', '7:00 PM', 'Hillbilly Demons & Williams Brothers Band'),
+        'lonetree': (3, '2027-01-08', '7:30 PM', "Gerald Albright's Lone Tree Sessions: Fred Wesley and the New JBs"),
+        'z2': (2, '2027-01-02', '8:00 PM', 'Pickin on the Dead ft Special Guests Andy Reiner & Bill McKay with Bouldergrass'),
+        'comedyworks-month': (4, '2027-01-02', '', 'Mike Finoia'),
+        'federal': (5, '2027-01-08', '7:00 PM', 'Tributes to Soundgarden & Audioslave and Pearl Jam'),
+        'caribou': (2, '2027-01-16', '7:00 PM', 'The B-Line Tour FEAT 3420 & pheel'),
+        'blackbox': (2, '2027-01-01', '9:00 PM', "The Widdler w/ ChefWamp, Sub.mission Residents (New Year's Day)"),
+        'seventhcircle': (3, '2027-01-01', '8:00 PM', 'KID SENSAI, RAIS SCUDWORTH, ITZIA, GODSDRUNKESTDRIVER, KIWI, MOCHA'),
+        'velvetelk': (3, '2027-01-02', '', 'The Good Kind'),
+        'swallowhill': (3, '2027-01-08', '', 'Taylor Sims Band & Something To Say'),
+        'dcl': (3, '2027-01-02', '6:00 PM', 'Saturday Early Show'),
+    }
+    bad = []
+    for n, f in rooms.items():
+        rows = f(open(os.path.join(FIX, f"denver-{n}.html"), encoding="utf-8").read(), T)
+        got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
+        bad += [(n, got)] if got != want[n] else []
+        bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cd.VENUES][:1]
+    t = cd.tidy([{"title": x, "venue": "x", "date": "2027-02-%02d" % (i + 1), "time": "8:00 PM"} for i, x in enumerate(
+        ["Laszewo (16 and Over)", "Patema - Ages 16+", "Broadway Rave - 18+", "Emo Night Karaoke"])])
+    if [(r["title"], r.get("age", "")) for r in t] != [("Laszewo", "16+"), ("Patema", "16+"), ("Broadway Rave", "18+")]:
+        bad.append(("titles", t))
+    for a, b in (("Paramount Theatre", "Paramount Theatre Denver"), ("Fox Theatre & Cafe", "Fox Theatre Boulder"), ("The Basement at Club Vinyl", "Club Vinyl")):
+        if cd.clean_tm_venue(a) != b or b not in cd.VENUES:
+            bad.append(("names", a, cd.clean_tm_venue(a)))
+    import json as _json
+    import build_city as _bc
+    _bc.set_clock(cd)
+    sq = _json.dumps({"website": {"timeZone": "America/New_York"}, "upcoming": [{"title": "The Munchies", "startDate": 1798857000593, "fullUrl": "/a"}]})
+    got = [(r["date"], r["time"]) for r in cd._sq("Herb's", "https://www.herbsbar.com/x")(sq, T)]
+    if got != [("2027-01-01", "9:30 PM")]:
+        bad.append(("Squarespace clock", got))
+    _bc.set_clock(type("P", (), {"TZ": "America/Los_Angeles"}))
+    if cd._page_times("<p>Saturday, Jan 02 2027 6:30PM</p><p>Saturday, Jan 02 2027 8:45PM</p><p>Friday, Jan 01 2027 7:00PM</p>", "2027-01-02") != ["6:30 PM", "8:45 PM"]:
+        bad.append(("two shows a night",))
+    if not cd.ADD_ON.search("Paramount Theatre Club Seating: David Spade") or cd.ADD_ON.search("David Spade: I Got A Feel For It"):
+        bad.append(("club seats",))
+    if bad:
+        print(f"  FAIL denver                        {bad}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   denver                        {len(rooms)} readers, titles and venue names")
+
+
 def bayarea_check():
     """Jan 1 2027: the Bay Area's own readers, against pages saved that day; then its title rules and room names."""
     import datetime as _dt
@@ -3688,6 +3746,7 @@ if __name__ == "__main__":
     austin_check()
     austin_comedy_check()
     bayarea_check()
+    denver_check()
     posters_check()
     last_year_rows_check()
     sorting_pins_check()

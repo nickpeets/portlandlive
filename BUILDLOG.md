@@ -15,6 +15,13 @@ The High Limit Room's ticket list (Afton) answered our build with a bot check (s
 report was silent: the safety net only knows venues that have read at least once. `unread_reports()` now names any source that would not open when its
 venue has no show from anywhere else. Test: in `venue_hunt_portland_check`.
 
+### 2027-01-01 -- Band names hidden by a weekday, a release party, or "w/Name"
+Deepest Darkest's page said 0 shows though their album release is Jan 15 at the Spare Room ("Friday Night - Deepest Darkest w/ Album Release Party for
+..."). The resolver took the title for a themed night. Now a weekday in front, a "w/ Album Release Party" and a bare "Release show" are set aside first, and
+the Spare Room's dashless "Friday Night <band>" is read too. Running all 12,465 titles before and after turned up a bigger one: a bill typed "w/Name",
+with no space, lost every opener (Tispur, Sush 28, The Vesuvians). Also: Den Tapes is a label, not a band, and a Feinstein's brunch is not a band
+called "Show at 12:45 PM". Listing titles and addresses are untouched. 14 new cases in sampler/bill-cases.json.
+
 ### 2027-01-01 -- Austin: Batch, Mayfair and Little Longhorn were two hours early
 Python loads scrape_venues twice: build_shows keeps a private copy, the city files use the plain import. `set_clock()` gave Austin's zone only to the
 first, so readers the Austin file borrows turned UTC stamps into Pacific time. Batch, Mayfair (Squarespace) and Little Longhorn Saloon (Google Calendar)
