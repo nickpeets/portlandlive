@@ -1571,6 +1571,28 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
   .px .list:not(.plain) .s-foot:has(.promo-x){padding:12px 24px 0}
   .px .list:not(.plain) .s-foot .heart{right:auto;left:242px}
 }
+/* A phone: one show at a time (Dec 31 2026, Nick: "why does it work so well on the apps?", then picked this over the cards by scrolling
+   both). The poster fills the screen like the app's Swipe card, the name sits on it, and a tap anywhere but the heart opens the show.
+   A gold (paid) spot stays a card. A sideways poster is shown whole over a blurred copy of itself (.s-wide, set as it loads). */
+@media(max-width:600px){
+  html.px{scroll-snap-type:y proximity;scroll-padding-top:120px}
+  .px .list:not(.plain){gap:26px}
+  .px .list:not(.plain) .scard:not(.promo){position:relative;display:block;height:calc(100vh - 210px);height:calc(100svh - 210px);min-height:430px;max-height:640px;background:#20130c;border-radius:18px;scroll-snap-align:start}
+  .px .list:not(.plain) .scard:not(.promo) .s-media{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+  .px .list:not(.plain) .scard:not(.promo) .s-img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .px .list:not(.plain) .scard:not(.promo) .s-wide .s-img{object-fit:contain;object-position:50% 22%}
+  .px .list:not(.plain) .scard:not(.promo) .s-wide .s-tile{background:var(--pic) center/cover!important;filter:blur(22px) brightness(.55);transform:scale(1.15)}
+  .px .list:not(.plain) .scard:not(.promo) .s-media:not(:has(.s-img:not(.s-img--broken))) .s-tile{background-position:50% 18%!important;background-size:auto 66%!important}
+  .px .list:not(.plain) .scard:not(.promo) .s-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,8,.95) 0,rgba(20,12,8,.8) 24%,rgba(20,12,8,0) 52%)}
+  .px .list:not(.plain) .scard:not(.promo) .s-under{display:block}
+  .px .list:not(.plain) .scard:not(.promo) .s-body{position:absolute;left:0;right:0;bottom:0;z-index:3;background:none;padding:0 20px 22px;pointer-events:none}
+  .px .list:not(.plain) .scard:not(.promo) .s-title{font-size:32px;line-height:1.08}
+  .px .list:not(.plain) .scard:not(.promo) .s-title .rtitle{color:#f8f1e0}
+  .px .list:not(.plain) .scard:not(.promo) :is(.s-tk,.s-tally,.s-tally .t-you,.s-sub .follow-reason){color:#f3ead7}
+  .px .list:not(.plain) .scard:not(.promo) .s-tk{font-size:18px}
+  .px .list:not(.plain) .scard:not(.promo) .s-sub .s-sold{background:#f3ead7;color:#3a2a10}
+  .px .list:not(.plain) .scard:not(.promo) .s-go{display:none}
+}
 /* The member's page itself */
 .px-bg .pf-head{position:relative;background:#f8f1e0;border-radius:6px;padding:20px 18px;margin:24px 0 36px;color:var(--ink);box-shadow:0 7px 14px rgba(0,0,0,.35)}
 .px-bg .pf-head::before{content:"";position:absolute;top:-11px;left:calc(50% - 46px);width:92px;height:22px;background:var(--px-tape);transform:rotate(-2deg)}
@@ -2076,7 +2098,13 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
 
 <!-- Bump ?v= whenever sampler/artist-resolver.js changes, or browsers keep the old copy (Dec 11 2026). -->
 <script src="/sampler/artist-resolver.js?v=20261231a"></script>
-<script src="/assets/live-drop.js?v=20261231a" defer></script>
+<script>
+// The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
+// no-poster pictures keep their birds and boats but not their own rain.
+if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
+  (function(s){ s.src = '/assets/page-rain.js?v=20261231a'; s.setAttribute('data-on', '.scard'); document.head.appendChild(s); })(document.createElement('script')); }
+</script>
+<script src="/assets/live-drop.js?v=20261231c" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -3318,8 +3346,8 @@ function currentCity(){
 function cityBase(){ return CITIES[currentCity()].base; }
 // A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
 // with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
-const DROP_BG = { pdx: '#2f4539', sea: '#3d2670', aus: '#5a2503' };
-function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
+const DROP_BG = { pdx: '#2f4539', sea: '#33206b', aus: '#8f3f05' };
+function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png?v=2) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
 // The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
 // from a setting, not the address).
 function homePath(){ return document.documentElement.classList.contains('ros-city-path') ? cityBase() + '/' : '/'; }
@@ -5373,6 +5401,12 @@ function followReasonChips(s, followSet){
   return chips.join('');
 }
 
+// A sideways poster on a phone: keep its whole width, over a blurred copy of itself (the CSS for .s-wide).
+document.addEventListener('load', function(e){
+  const i = e.target; if(!i.classList || !i.classList.contains('s-img')) return;
+  const w = i.naturalWidth > i.naturalHeight * 1.05; i.parentNode.classList.toggle('s-wide', w);
+  if(w) i.parentNode.style.setProperty('--pic', 'url("' + i.src.replace(/["\\\n]/g, encodeURIComponent) + '")');
+}, true);
 const PX_CARDS = !document.documentElement.classList.contains('ros-app');
 function pxDay(d){
   const x = new Date(d + 'T12:00:00'); if(isNaN(x)) return '';
