@@ -25,9 +25,14 @@ AMBER, DARK = (233, 160, 102), (32, 49, 40)
 NAVY, BLUE, SKY = (15, 47, 92), (26, 95, 180), (156, 192, 236)
 # ticket colors: around the ticket, its shadow, frame and venue, artist, year
 TICKET = {"PORTLAND": (RUST, (120, 50, 22), FOREST, RUST, RUST), "SEATTLE": ((51, 32, 107), (30, 18, 66), (75, 46, 131), (51, 32, 107), RUST),
+          "BAY AREA": ((10, 44, 79), (5, 26, 50), (0, 50, 98), (0, 50, 98), (185, 63, 36)),
           "AUSTIN": ((74, 44, 26), (44, 24, 12), (153, 68, 0), (90, 37, 3), (23, 96, 109))}
 F = lambda n: tp._font(int(n * S)); B = lambda n: tp._sans(int(n * S))
 BAR = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), int(n * S))
+
+NAMES = {"bayarea": "Bay Area"}   # cities whose name isn't their address
+def name(city): return NAMES.get(city.lower(), city.title())
+def the(t): return "the " + t if t.lower().endswith(" area") else t   # "in the Bay Area"
 
 def info(e, city):
     ls = e["body"].split("\n"); m, d, y = map(int, ls[1].split("."))
@@ -35,7 +40,7 @@ def info(e, city):
     acts = [a.strip() for a in re.split(r"\s*/\s*|,\s+", ls[0])]
     art = re.sub(r"\s*\(.*?\)", "", e["artist"])
     others = [a for a in acts if a.lower() not in e["artist"].lower()] if any(a.lower() in e["artist"].lower() for a in acts) else []
-    return dict(line=(e.get("line") or "").strip(), city=city.upper(), artist=art, others=others, venue=re.split(r"\s*\(|,", ls[2])[0].strip(), date=dt.date(y, m, d), ago=ty - y)
+    return dict(line=(e.get("line") or "").strip(), city=name(city).upper(), artist=art, others=others, venue=re.split(r"\s*\(|,", ls[2])[0].strip(), date=dt.date(y, m, d), ago=ty - y)
 
 class C:
     def __init__(s, bg): s.im = Image.new("RGB", (W*S, H*S), bg); s.d = ImageDraw.Draw(s.im)
@@ -74,7 +79,7 @@ def poster(i, p):
         a, b = math.radians(k*7.5), math.radians((k+1)*7.5)
         c.d.polygon([(cx, cy), (cx+R*math.cos(a), cy+R*math.sin(a)), (cx+R*math.cos(b), cy+R*math.sin(b))], fill=(56, 81, 67))
     c.d = ImageDraw.Draw(c.im)
-    c.t(W/2, 74, f"ON THIS DAY IN {i['city']}", F(50), CREAM, DARK, 4, "c")
+    c.t(W/2, 74, f"ON THIS DAY IN {the(i['city']).upper()}", F(50), CREAM, DARK, 4, "c")
     o = withline(c, i["others"], B(30), 1080)
     c.put(i["artist"], W/2, 252 if o else 275, 1090, 270, 250, CREAM, RUST, "c", 8)
     if o: c.t(W/2, 418, o, B(30), CREAM, None, 0, "c")
@@ -104,7 +109,7 @@ def ticket(i, p):   # the band as wide as it goes and a line from the story, so 
     for y in range(y0+44, y1-36, 24): c.rr((px-2.5, y, px+2.5, y+12), 2, fill=bg)
     top, rule = y0+80, 462; room = rule - top
     c.d.rectangle([v*S for v in (L, y0+18, R, top)], fill=frame); c.rr((L, y0+18, R, y1-18), 8, outline=frame, width=4*S)
-    t = f"ON THIS DAY IN {i['city']}"; c.t(mx, y0+50, t, F(c.fit(t, F, mw, 38)), CREAM, None, 0, "c")
+    t = f"ON THIS DAY IN {the(i['city']).upper()}"; c.t(mx, y0+50, t, F(c.fit(t, F, mw, 38)), CREAM, None, 0, "c")
     # name, openers and story line, each as big as fits, with equal gaps between them
     o = withline(c, i["others"], B(20), mw); on = c.fit(o, B, mw, 28) if o else 0
     names, n = c.name(i["artist"], mw, room*(.5 if i["line"] else .8) - on*(.3 if i["line"] else 1.2), 240)
@@ -140,6 +145,7 @@ def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and 
     PAPER, PEN = (248, 241, 224), (43, 36, 32)
     looks = {"PORTLAND": ("assets/raindrop-portland.png", (233, 160, 102), RUST, (47, 69, 57)),   # picture, accent, ticket, background
                          "SEATTLE": ("og/seattle/raindrop-bg.jpg", (230, 207, 154), (106, 75, 184), (51, 32, 107)),
+                         "BAY AREA": ("og/bayarea/raindrop-bg.jpg", (255, 211, 107), (196, 71, 42), (10, 44, 79)),   # the Golden Gate Bridge in the fog
                          "AUSTIN": ("og/austin/raindrop-bg.jpg", (255, 207, 143), (168, 74, 8), (74, 44, 26))}   # the bats and the Congress Avenue bridge
     if i["city"] not in looks: raise SystemExit(f"{i['city'].title()} needs its own raindrop first: a 1080x1350 picture with a local scene in the drop, and its colors, in raindrop(). See history/MEDIA.md")
     art, AMB, TIX, BG = looks[i["city"]]
@@ -149,7 +155,7 @@ def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and 
     def line(t, y, mk, n, fill, mw=920):
         while n > 20 and d.textlength(t, font=mk(n)) > mw: n -= 1
         d.text((540, y), t, font=mk(n), fill=fill, anchor="ms")
-    line(f"On this day in {i['city'].title()}", 564, bar, 42, AMB)
+    line(f"On this day in {the(i['city'].title())}", 564, bar, 42, AMB)
     ws = i["artist"].split()
     if d.textlength(i["artist"], font=tp._font(64)) > 936 and len(ws) > 1:
         k = min(range(1, len(ws)), key=lambda k: max(d.textlength(" ".join(q), font=tp._font(60)) for q in (ws[:k], ws[k:])))
@@ -212,7 +218,7 @@ def year(i, p):
     for k, h in enumerate((y[:2], y[2:])): c.t(L/2, 252+k*172, h, F(c.fit(h, F, 300, 190)), CREAM, (120, 50, 22), 8, "c")
     c.t(L/2, 570, f"{i['ago']} YEARS AGO TODAY" if i["ago"] > 1 else "ONE YEAR AGO TODAY", B(28), CREAM, None, 0, "c")
     x, mw = L+50, W-L-100
-    t = f"ON THIS DAY IN {i['city']}"; c.t(x, 84, t, F(c.fit(t, F, mw, 40)), AMBER)
+    t = f"ON THIS DAY IN {the(i['city']).upper()}"; c.t(x, 84, t, F(c.fit(t, F, mw, 40)), AMBER)
     o = withline(c, i["others"], B(23), mw)
     c.put(i["artist"], x, 240, mw, 230, 210, CREAM, DARK, "l", 6)
     if o: c.t(x, 385, o, B(c.fit(o, B, mw, 28)), CREAM)
@@ -259,7 +265,7 @@ def make(city, date, root=REPO):
     DESIGNS[DESIGN](i, os.path.join(out, "card.jpg"))
     raindrop(e, i, os.path.join(out, "instagram.jpg"))   # committed, so Chrome can load it from the site for posting
     esc = lambda s: html.escape(s, quote=True); d = i["date"]
-    page = SHELL.format(t=esc(f"On This Day in {city.title()}: {i['artist']}, {i['venue']}, {d.year}"),
+    page = SHELL.format(t=esc(f"On This Day in {the(name(city))}: {i['artist']}, {i['venue']}, {d.year}"),
         d=esc(f"{d:%B} {d.day}, {d.year}. The show, the setlist and the story. GO SEE LIVE MUSIC!"),
         u=f"{SITE}/{rel}", go=("/" if city == "portland" else f"/{city}/") + f"#/history/{date}")
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)

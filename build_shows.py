@@ -1314,6 +1314,7 @@ def _tm_normalize(ev, venue_info):
 # dropped before the archive so they leave the past too. Add a line, run the
 # workflow; remove the line once the source has caught up.
 DROP_SHOWS = [
+    ("The Guild Theatre", "2027-01-09", "la guns"),   # the same night as "L.A. Guns (w/ Red Voodoo)", 8 PM
     ("Keller Auditorium", "2026-09-19", "beck"),   # moved to Nov 10 2026; the evenue list kept the old date
 ]
 
@@ -2739,7 +2740,8 @@ def _festival_row(f, l):
             "venueUrl": l.get("url") or f.get("url") or "",
             "imageUrl": l.get("imageUrl") or f.get("imageUrl") or "",
             "age": l.get("age") or f.get("age") or "", "festival": f["slug"], "_hand": True,
-            **({"price": l["price"]} if l.get("price") else {})}
+            **({"price": l["price"]} if l.get("price") else {}),
+            **({"contentType": f["contentType"]} if f.get("contentType") else {})}   # a comedy festival's sets
 
 
 def festival_apply(shows):
@@ -2771,6 +2773,8 @@ def festival_apply(shows):
                     break
             if hit is not None:
                 hit["festival"] = f["slug"]
+                if f.get("contentType") and not hit.get("contentType"):
+                    hit["contentType"] = f["contentType"]
                 if f["name"].lower() not in (hit.get("title") or "").lower():
                     hit["title"] = f"{hit['title']} \u2014 {f['name']}"
                 if not hit.get("time") and l.get("time"):

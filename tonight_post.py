@@ -829,7 +829,7 @@ def city_card(show, act, path, fetch=None):
         y += (room - dh) // 2
         im.paste(g, ((W - g.width) // 2, y), g)
         y += dh + 44
-    d.text((W / 2, y + 36), f"Tonight in {label}", font=bar(50), fill=accent, anchor="ms")
+    d.text((W / 2, y + 36), f"Tonight in {'the ' if label.endswith(' Area') else ''}{label}", font=bar(50), fill=accent, anchor="ms")
     y += 62
     for ln in names:
         d.text((W / 2, y + n * .84), ln, font=_font(n), fill=CREAM, anchor="ms")
