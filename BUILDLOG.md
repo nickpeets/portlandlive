@@ -4,10 +4,12 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
-### 2026-12-31 -- Portland's TONIGHT picture in the new look; posters never trimmed
-Nick, about Portland's Instagram post: "This is the old format". The day's redraw covered only Seattle and Austin. Portland now uses the
-same picture (`city_card`) in its own green, with og/portland/drop.png and tonight-bg.jpg (drawn by og/portland/raindrop_scene.js from the
-site's own raindrop). In every city a wide poster is shown whole; the old picture cut its sides off. Portland's Facebook stays a link.
+### 2027-01-01 -- The flick, working in Safari; the name on two lines
+Nick: "Swipe isn't working on Safari." assets/flick.js moved the page itself, and Safari cancelled the first quick flicks. It's gone;
+the phone's own snapping does it again, without the two things that spoiled it before (the search row that grew the header mid-flick,
+and the day headings). Tried in real Safari 26 on an iPhone simulator: a GitHub macOS job serves the repo, and a small XCUITest flicks
+Safari and logs where the page rests. Use that for any change to scrolling; Chrome's phone mode hid this. On phones the name is always
+Rain Or over Shows (Nick: "almost better than the one line").
 
 ### 2027-01-01 -- Phone listings: one flick, one show, one look
 Nick, on an iPhone: "The scrolling was weird ... It should probably just be a flick up to go to the next show", and "I'm kind of
