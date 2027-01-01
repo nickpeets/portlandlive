@@ -33,9 +33,12 @@ Bay Area: build for 2027-01-01
   The Castro Theatre (music): 35 shows
   note: The Warfield (calendar): second try worked (HTTPError on the first)
   The Warfield (calendar): 20 shows
+  note: Paramount Theatre Oakland (calendar): second try worked (HTTPError on the first)
   Paramount Theatre Oakland (calendar): 4 shows
   Rancho Nicasio (Tribe): 30 shows
   Bankhead Theater (calendar): 25 shows
+  HopMonk Tavern Novato (Eventim): 3 shows
+  Presidio Theatre (calendar): 18 shows
   Keys Jazz Bistro (tickets): 14 shows
   Cheaper Than Therapy (calendar): 14 shows
   Tommy T's (SeatEngine): 76 shows
@@ -45,13 +48,13 @@ Bay Area: build for 2027-01-01
   note: Ticketmaster says 2027-02-05 but The Guild Theatre lists 2027-02-20 -- 'Sol Horizon'; keeping the venue's date
   Ticketmaster: 1 skipped as rescheduled (venue date kept), 15 skipped as cancelled/offsale
   Ticketmaster: 1174 events -> 271 matched to venue rows, 798 added
-  Tidied titles: 1810 rows -> 1711
+  Tidied titles: 1831 rows -> 1732
   Not shows: 4 row(s) dropped
       - Madrone Art Bar: 🏈 NFL Divisional Round Playoffs
       - Cornerstone: Bingo Loco (21 and Over, ID Required)
       - Uptown Theatre Napa: MOVIE NIGHT KILL BILL 1
       - Uptown Theatre Napa: MOVIE NIGHT KILL BILL 2
-  Show kinds: {'other': 19, 'comedy': 13, 'music': 4}
+  Show kinds: {'other': 19, 'comedy': 14, 'music': 4}
   Ticketmaster: 98 resale-only links replaced with the venue's own page
   Multi-show nights: 31 row(s) carry more than one show time (early + late)
   dawn time: 'LIVE CUBAN SALSA DANCE PARTY' @ Boom Boom Room 2027-02-28 7:30 AM -> 7:30 PM
@@ -92,50 +95,64 @@ Bay Area: build for 2027-01-01
   Address kept: 2027-01-14-boom-boom-room-robby-d-the-efg-s -> 2027-01-14-boom-boom-room-robby-d-the-efg-s-no-cover-charge
   Address kept: 2027-01-14-brick-mortar-music-hall-qozy-kiori-housewarmers -> 2027-01-14-brick-and-mortar-music-hall-qozy-kiori-housewarmers
   Address kept: 2027-01-14-punch-line-san-francisco-sf-sketchfest-presents-facial-recognition-comedy -> 2027-01-14-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-facial-recognition-comedy
+  Address kept: 2027-01-14-the-lost-church-sf-sketchfest-2027 -> 2027-01-14-the-lost-church-sketchfest-2027
   Address kept: 2027-01-15-brick-mortar-music-hall-shot-of-grace-zeromind-tired-grandfather -> 2027-01-15-brick-and-mortar-music-hall-shot-of-grace-zeromind-tired-grandfather
   Address kept: 2027-01-15-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-15-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
   Address kept: 2027-01-15-the-castro-theatre-sts9 -> 2027-01-15-the-castro-theatre-sts9-1-15-18
   Address kept: 2027-01-15-the-chapel-book-of-love-40th-anniversary-tour-w-dj-shindog-new-wave-city -> 2027-01-15-the-chapel-book-of-love
+  Address kept: 2027-01-15-the-lost-church-sf-sketchfest-2027 -> 2027-01-15-the-lost-church-sketchfest-2027
   Address kept: 2027-01-15-the-uc-theatre-pepper -> 2027-01-15-the-uc-theatre-pepper-w-bumpin-uglies
   Address kept: 2027-01-16-brick-mortar-music-hall-la-reezy-skiddle-bandana-tour -> 2027-01-16-brick-and-mortar-music-hall-la-reezy-skiddle-bandana-tour
   Address kept: 2027-01-16-punch-line-san-francisco-sf-sketchfest-presents-personal-appearances-podcast-with-todd-barry -> 2027-01-16-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-personal-appearances-podcast-with-todd-barry
   Address kept: 2027-01-16-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-16-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
   Address kept: 2027-01-16-the-castro-theatre-sts9 -> 2027-01-16-the-castro-theatre-sts9-1-16-18
   Address kept: 2027-01-16-the-chapel-book-of-love-40th-anniversary-tour-w-dj-omar-perez-popscene -> 2027-01-16-the-chapel-book-of-love
+  Address kept: 2027-01-16-the-lost-church-sf-sketchfest-2027 -> 2027-01-16-the-lost-church-sketchfest-2027
   Address kept: 2027-01-17-boom-boom-room-boom-boom-mixtape-lounge -> 2027-01-17-boom-boom-room-boom-boom-mixtape-lounge-no-cover
   Address kept: 2027-01-17-punch-line-san-francisco-s-f-comedy-showcase -> 2027-01-17-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
   Address kept: 2027-01-17-punch-line-san-francisco-your-next-comic-a-new-faces-showcase -> 2027-01-17-punch-line-comedy-club-san-francisco-your-next-comic-a-new-faces-showcase
+  Address kept: 2027-01-17-the-lost-church-sf-sketchfest-2027 -> 2027-01-17-the-lost-church-sketchfest-2027
   Address kept: 2027-01-19-punch-line-san-francisco-sf-sketchfest-presents-desi-comedy-fest -> 2027-01-19-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-desi-comedy-fest
+  Address kept: 2027-01-19-the-lost-church-sf-sketchfest-2027 -> 2027-01-19-the-lost-church-sketchfest-2027
   Address kept: 2027-01-20-boom-boom-room-boom-boom-s-comedy-showcase -> 2027-01-20-boom-boom-room-boom-boom-s-comedy-showcase-no-cover-charge
   Address kept: 2027-01-20-punch-line-san-francisco-sf-sketchfest-presents-in-a-nutshell-storytelling -> 2027-01-20-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-in-a-nutshell-storytelling
   Address kept: 2027-01-20-the-castro-theatre-dj-meredith-marks -> 2027-01-20-the-castro-theatre-dj-meredith-marks-you-can-dance-tour
+  Address kept: 2027-01-20-the-lost-church-sf-sketchfest-2027 -> 2027-01-20-the-lost-church-sketchfest-2027
   Address kept: 2027-01-20-yoshi-s-andy-mckee -> 2027-01-20-yoshi-s-oakland-andy-mckee
   Address kept: 2027-01-21-boom-boom-room-william-johnston-s-extravagant-superband -> 2027-01-21-boom-boom-room-william-johnston-s-extravagant-superband-no-cover-charge
   Address kept: 2027-01-21-brick-mortar-music-hall-april-day-cosmica-ockham -> 2027-01-21-brick-and-mortar-music-hall-april-day-cosmica-ockham
   Address kept: 2027-01-21-punch-line-san-francisco-sf-sketchfest-presents-amy-miller -> 2027-01-21-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-amy-miller
+  Address kept: 2027-01-21-the-lost-church-sf-sketchfest-2027 -> 2027-01-21-the-lost-church-sketchfest-2027
   Address kept: 2027-01-22-brick-mortar-music-hall-lightris-w-big-frank-sunny-low -> 2027-01-22-brick-and-mortar-music-hall-lightris-w-big-frank-sunny-low
   Address kept: 2027-01-22-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-22-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
   Address kept: 2027-01-22-the-chapel-fruition-w-rainbow-girls -> 2027-01-22-the-chapel-fruition
+  Address kept: 2027-01-22-the-lost-church-sf-sketchfest-2027 -> 2027-01-22-the-lost-church-sketchfest-2027
   Address kept: 2027-01-22-the-regency-ballroom-swimming-paul -> 2027-01-22-the-regency-ballroom-swimming-paul-18-and-over
   Address kept: 2027-01-23-bill-graham-civic-auditorium-tape-b -> 2027-01-23-bill-graham-civic-auditorium-tape-b-18
   Address kept: 2027-01-23-brick-mortar-music-hall-44phantom -> 2027-01-23-brick-and-mortar-music-hall-44phantom
   Address kept: 2027-01-23-punch-line-san-francisco-sf-sketchfest-presents-doug-loves-movies -> 2027-01-23-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-doug-loves-movies
   Address kept: 2027-01-23-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-23-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
   Address kept: 2027-01-23-the-castro-theatre-portugal-the-man -> 2027-01-23-the-castro-theatre-portugal-the-man-in-the-mountain-in-the-cloud-15-year-anniversary
+  Address kept: 2027-01-23-the-lost-church-sf-sketchfest-2027 -> 2027-01-23-the-lost-church-sketchfest-2027
   Address kept: 2027-01-23-the-regency-ballroom-club-90-s-presents-glee-night -> 2027-01-23-the-regency-ballroom-club-90-s-presents-glee-night-18-and-over
   Address kept: 2027-01-23-the-warfield-fakemink -> 2027-01-23-warfield-fakemink
   Address kept: 2027-01-24-boom-boom-room-boom-boom-mixtape-lounge -> 2027-01-24-boom-boom-room-boom-boom-mixtape-lounge-no-cover
   Address kept: 2027-01-24-golden-gate-theatre-the-legend-of-korra-in-concert -> 2027-01-24-golden-gate-theater-the-legend-of-korra-in-concert-no-children-under-5-allowed
   Address kept: 2027-01-24-punch-line-san-francisco-s-f-comedy-showcase -> 2027-01-24-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-01-24-the-lost-church-sf-sketchfest-2027 -> 2027-01-24-the-lost-church-sketchfest-2027
   Address kept: 2027-01-24-the-midway-klangkarussell-live-americas-2027-tour -> 2027-01-24-the-midway-klangkarussell-live-americas-2027-tour-ages-21
   Address kept: 2027-01-26-punch-line-san-francisco-sf-sketchfest-presents-am-i-the-a-hole-courtroom-comedy-show -> 2027-01-26-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-am-i-the-a-hole-courtroom-comedy-show
+  Address kept: 2027-01-26-the-lost-church-sf-sketchfest-2027 -> 2027-01-26-the-lost-church-sketchfest-2027
   Address kept: 2027-01-27-punch-line-san-francisco-sf-sketchfest-presents-paco-romane-returns-to-the-bay -> 2027-01-27-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-paco-romane-returns-to-the-bay
+  Address kept: 2027-01-27-the-lost-church-sf-sketchfest-2027 -> 2027-01-27-the-lost-church-sketchfest-2027
   Address kept: 2027-01-28-boom-boom-room-teapot-logic -> 2027-01-28-boom-boom-room-teapot-logic-no-cover
   Address kept: 2027-01-28-punch-line-san-francisco-sf-sketchfest-presents-marie-faustin -> 2027-01-28-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-marie-faustin
+  Address kept: 2027-01-28-the-lost-church-sf-sketchfest-2027 -> 2027-01-28-the-lost-church-sketchfest-2027
   Address kept: 2027-01-29-brick-mortar-music-hall-baby-jane-winter-forever-tour -> 2027-01-29-brick-and-mortar-music-hall-baby-jane-winter-forever-tour
   Address kept: 2027-01-29-golden-gate-theatre-the-piano-guys -> 2027-01-29-golden-gate-theater-the-piano-guys-no-children-under-5-allowed
   Address kept: 2027-01-29-mystic-theatre-brandy-clark -> 2027-01-29-mystic-theatre-brandy-clark-21
   Address kept: 2027-01-29-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-29-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
+  Address kept: 2027-01-29-the-lost-church-sf-sketchfest-2027 -> 2027-01-29-the-lost-church-sketchfest-2027
   Address kept: 2027-01-29-the-regency-ballroom-dumb-nathan-fielder-rave -> 2027-01-29-the-regency-ballroom-dumb-nathan-fielder-rave-18-and-over
   Address kept: 2027-01-30-brick-mortar-music-hall-savage-machiine -> 2027-01-30-brick-and-mortar-music-hall-savage-machiine
   Address kept: 2027-01-30-punch-line-san-francisco-sf-sketchfest-presents-the-passion-of-mr-cardboard -> 2027-01-30-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-the-passion-of-mr-cardboard
@@ -282,6 +299,7 @@ Bay Area: build for 2027-01-01
   Address kept: 2027-04-16-august-hall-destroy-boys-with-support-by-illuminati-hotties-and-the-rat-utopia-experiment -> 2027-04-16-august-hall-destroy-boys
   Address kept: 2027-04-16-punch-line-san-francisco-raanan-hershberg -> 2027-04-16-punch-line-comedy-club-san-francisco-raanan-hershberg
   Address kept: 2027-04-17-punch-line-san-francisco-raanan-hershberg -> 2027-04-17-punch-line-comedy-club-san-francisco-raanan-hershberg
+  Address kept: 2027-04-18-august-hall-sim-hooman-world-tour-with-support-by-zero-9-36 -> 2027-04-18-august-hall-sim-hooman-after-all-world-tour
   Address kept: 2027-04-18-punch-line-san-francisco-s-f-comedy-showcase -> 2027-04-18-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
   Address kept: 2027-04-18-punch-line-san-francisco-your-next-comic-a-new-faces-showcase -> 2027-04-18-punch-line-comedy-club-san-francisco-your-next-comic-a-new-faces-showcase
   Address kept: 2027-04-20-the-warfield-the-warning-w-wilt -> 2027-04-20-warfield-the-warning-w-wilt
@@ -323,25 +341,10 @@ Bay Area: build for 2027-01-01
   Address kept: 2027-09-05-greek-theatre-berkeley-earth-wind-fire -> 2027-09-05-greek-theatre-u-c-berkeley-earth-wind-fire
   Address kept: 2027-09-07-golden-gate-theatre-roger-waters-presents-legacy-a-pink-floyd-show -> 2027-09-07-golden-gate-theater-roger-waters-presents-legacy-a-pink-floyd-show
   Address kept: 2027-09-07-greek-theatre-berkeley-sienna-spiro-my-house-tour-extended -> 2027-09-07-greek-theatre-u-c-berkeley-sienna-spiro-my-house-tour-extended
-  Address kept: 2027-01-14-the-lost-church-sf-sketchfest-2027 -> 2027-01-14-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-15-the-lost-church-sf-sketchfest-2027 -> 2027-01-15-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-16-the-lost-church-sf-sketchfest-2027 -> 2027-01-16-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-17-the-lost-church-sf-sketchfest-2027 -> 2027-01-17-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-19-the-lost-church-sf-sketchfest-2027 -> 2027-01-19-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-20-the-lost-church-sf-sketchfest-2027 -> 2027-01-20-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-21-the-lost-church-sf-sketchfest-2027 -> 2027-01-21-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-22-the-lost-church-sf-sketchfest-2027 -> 2027-01-22-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-23-the-lost-church-sf-sketchfest-2027 -> 2027-01-23-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-24-the-lost-church-sf-sketchfest-2027 -> 2027-01-24-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-26-the-lost-church-sf-sketchfest-2027 -> 2027-01-26-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-27-the-lost-church-sf-sketchfest-2027 -> 2027-01-27-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-28-the-lost-church-sf-sketchfest-2027 -> 2027-01-28-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-29-the-lost-church-sf-sketchfest-2027 -> 2027-01-29-the-lost-church-sketchfest-2027
-  Address kept: 2027-04-18-august-hall-sim-hooman-world-tour-with-support-by-zero-9-36 -> 2027-04-18-august-hall-sim-hooman-after-all-world-tour
   Addresses kept: 281 show(s) whose title changed since the last feed
-  Vivid: 1288 catalog nights at our rooms -> 771 resale links
-  Vivid venues we don't carry (top): San Francisco Playhouse 228; American Conservatory Theater - Toni Rembe Theater 72; War Memorial Opera House 71; Coastal Repertory Theatre 57; Hillbarn Theatre 51; Lesher Center for the Arts - Margaret Lesher Theatre 44; Klein Field At Sunken Diamond 35; American Conservatory Theater - The Strand Theater 34; Zellerbach Hall 32; Lesher Center for the Arts - Hofmann Theatre 30; Cardinal Softball Stadium 29; Fox Theatre Redwood City 29; Herbst Theatre 28; Presidio Theatre Performing Arts Center 25; Weill Hall at Sonoma State University 24; Maples Pavilion 23; Marin Theatre Company 22; Hopmonk Tavern - Novato 17; War Memorial Gymnasium 17; Haas Pavilion 16; Berkeley Playhouse 16; Audio 15; The Event at Graton Resort and Casino 15; SF Jazz Center - Miner Auditorium 15; Temple Emanu-El San Francisco 14; Stanford Bing Concert Hall 11; Public Works 11; Contra Costa Civic Theatre 10; Sydney Goldstein Theater 9; Berkeley Repertory - Peets Theatre 9
-  Affiliate links: 555 Ticketmaster, 771 Vivid resale, of 1667 shows
+  Vivid: 1305 catalog nights at our rooms -> 774 resale links
+  Vivid venues we don't carry (top): San Francisco Playhouse 228; American Conservatory Theater - Toni Rembe Theater 72; War Memorial Opera House 71; Coastal Repertory Theatre 57; Hillbarn Theatre 51; Lesher Center for the Arts - Margaret Lesher Theatre 44; Klein Field At Sunken Diamond 35; American Conservatory Theater - The Strand Theater 34; Zellerbach Hall 32; Lesher Center for the Arts - Hofmann Theatre 30; Cardinal Softball Stadium 29; Fox Theatre Redwood City 29; Herbst Theatre 28; Presidio Theatre Performing Arts Center 25; Weill Hall at Sonoma State University 24; Maples Pavilion 23; Marin Theatre Company 22; War Memorial Gymnasium 17; Haas Pavilion 16; Berkeley Playhouse 16; Audio 15; The Event at Graton Resort and Casino 15; SF Jazz Center - Miner Auditorium 15; Temple Emanu-El San Francisco 14; Stanford Bing Concert Hall 11; Public Works 11; Contra Costa Civic Theatre 10; Sydney Goldstein Theater 9; Berkeley Repertory - Peets Theatre 9; Contra Costa County Event Center 8
+  Affiliate links: 555 Ticketmaster, 774 Vivid resale, of 1688 shows
   Affiliate audit: 555 tracked link(s); 0 need a look
   HEALTH: venue The Function, kind empty, why fetched OK but the reader found no events
   HEALTH: venue Cheaper Than Therapy, kind short, scraped 14, furthest 2027-01-14, days 13
@@ -351,17 +354,17 @@ Bay Area: build for 2027-01-01
   HEALTH: venue Madrone Art Bar, kind short, scraped 44, furthest 2027-01-26, days 25
   HEALTH: venue The Lost Church, kind short, scraped 20, furthest 2027-01-29, days 28
   band edits: 5
-  Act keys: 1469 rows with acts, 52 first seen today (52 upcoming)
-  note: posters: ci.ovationtix.com: ChallengeError: challenge status 403 from https://ci.ovationtix.com/35892/performance/11889363
+  Act keys: 1486 rows with acts, 17 first seen today (17 upcoming)
   note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/sts9-the-independent-tickets/14287
   note: posters: www.dnalounge.com: Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See
-  Posters: 104 show(s) had none, 88 still do; 41 page(s) opened; {"the show's own page": 44, "the act's own photo": 2, 'the same show on another night': 1}
+  Posters: 104 show(s) had none, 88 still do; 40 page(s) opened; {"the show's own page": 44, "the act's own photo": 2, 'the same show on another night': 1}
   Posters still missing: DNA Lounge 52, Club Fox 16, Keys Jazz Bistro 12, Madrone Art Bar 7, Make-Out Room 1
   Picks: 10 candidates, 7 with a Deezer match; top buzz: Jodeci - 35th Anniversary To (147,650); ILLENIUM (131,025); CAKE - United for Ukraine (105,659); CAKE - United for Ukraine (105,659); AJ McLean presents Alexander (19,973)
-  Map: 87 of 87 rooms have a spot
+  Map: 87 of 88 rooms have a spot; none for: Presidio Theatre
+  News: 1 new line(s): 2 new venues on the calendar: Presidio Theatre and HopMonk Tavern Novato.
 Archive: +0 new past show(s), 14 total in archive.json
-  Pages: 1667 show pages, 87 venue pages; 0 festival pages; hubs tonight 14, week 99, weekend 49 (/bayarea)
-Wrote 1667 Bay Area shows across 74 venues ({'ticketmaster': 725, 'venue feed': 942}); 87 rooms in venues.json
+  Pages: 1688 show pages, 88 venue pages; 0 festival pages; hubs tonight 14, week 99, weekend 49 (/bayarea)
+Wrote 1688 Bay Area shows across 76 venues ({'ticketmaster': 725, 'venue feed': 963}); 88 rooms in venues.json
      115  Punch Line San Francisco
      113  Cobb's Comedy Club
       91  The Independent
@@ -391,6 +394,7 @@ Wrote 1667 Bay Area shows across 74 venues ({'ticketmaster': 725, 'venue feed': 
       20  The Lost Church
       20  The Sound Room
       19  The Regency Ballroom
+      18  Presidio Theatre
       18  The UC Theatre
       17  Napa Music Hall
       17  Feinstein's at the Nikko
@@ -401,4 +405,3 @@ Wrote 1667 Bay Area shows across 74 venues ({'ticketmaster': 725, 'venue feed': 
       15  Palace of Fine Arts
       14  Great American Music Hall
       14  Cornerstone
-      14  Firehouse Arts Center
