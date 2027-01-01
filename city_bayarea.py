@@ -87,6 +87,7 @@ VENUES = {
     "Madrone Art Bar": ("NoPa", "500 Divisadero St, San Francisco, CA 94117", "https://www.madroneartbar.com/"),
     "The Lab": ("Mission", "2948 16th St, San Francisco, CA 94103", "https://www.thelab.org/"),
     "HopMonk Tavern Novato": ("Novato", "224 Vintage Way, Novato, CA 94945", "https://www.hopmonk.com/novato"),
+    "Presidio Theatre": ("Presidio", "99 Moraga Ave, San Francisco, CA 94129", "https://www.presidiotheatre.org/"),
     "Rancho Nicasio": ("Nicasio", "1 Old Rancheria Rd, Nicasio, CA 94946", "https://ranchonicasio.com/"),
     "Tommy T's": ("Pleasanton", "5104 Hopyard Rd, Pleasanton, CA 94588", "https://tommyts.com/"),
     "Firehouse Arts Center": ("Pleasanton", "4444 Railroad Ave, Pleasanton, CA 94566", "https://www.firehousearts.org/"),
@@ -398,6 +399,47 @@ def parse_cheaper(text, today):
     return _out(items, today, True)
 
 
+def parse_hopmonk(text, today):
+    """HopMonk Novato's ticket page (Eventim): bands only, not its open mic, line dancing or science talks."""
+    a, items = _a(), []
+    for c in a._soup(text).select("div.search-event"):
+        link, im, title = c.select_one("a[href*='/event/']"), c.select_one("img[src]"), a._txt(c.select_one(".hover-name"))
+        if link and not _re.search(r"(?i)open mic|line danc|^wonderfest", title):
+            url = "https://wl.eventim.us" + link["href"]
+            items.append(("HopMonk Tavern Novato", a._day(a._txt(c.select_one(".hover-date")).split(", ", 1)[-1], today), "", _re.sub(r"\s*\|\s*Sunday Matinee Series$", "", title), url, im["src"] if im else "", "", "", url))
+    return _out(items, today)
+
+
+def parse_presidio(text, today):
+    """Presidio Theatre: what it files under Music or Comedy. The page's own data has every date and time."""
+    import datetime as _dt
+    import json as _json
+    a, items = _a(), []
+    page = a._soup(text)
+    kinds = {}
+    for c in page.select(".home-listing-item"):
+        link, im = c.select_one("a[href*='/show-details/']"), c.select_one("img[alt]")
+        if link and im:
+            kinds[" ".join(im["alt"].split())] = (a._txt(c.select_one(".show-cat")).upper(), link["href"])
+    for s in page.select('script[type="application/ld+json"]'):
+        try:
+            shows = _json.loads(s.string or "", strict=False).get("itemListElement") or []
+        except (ValueError, AttributeError):
+            continue
+        for e in shows:
+            title = " ".join((e.get("name") or "").split())
+            kind, link = kinds.get(title, ("", ""))
+            if not _re.search("MUSIC|COMEDY", kind):
+                continue
+            for o in e.get("offers") or []:
+                try:
+                    t = _dt.datetime.strptime(o.get("validFrom") or "", "%Y-%m-%d %H:%M:%S")
+                except ValueError:
+                    continue
+                items.append(("Presidio Theatre", a._day(f"{t:%B} {t.day}, {t.year}", today), f"{t.hour % 12 or 12}:{t:%M %p}", title, link, e.get("image") or "", "", "", o.get("url") or link))
+    return _out(items, today)
+
+
 def venuepilot(rooms, page):
     """VenuePilot's public list, as the room's own page asks for it (Ivy Room, Ashkenaz). Classes stay out."""
     def read(text, today):
@@ -506,6 +548,8 @@ SOURCES = [
     {"name": "Paramount Theatre Oakland (calendar)", "parser": parse_paramount_oakland, "urls": ["https://www.paramountoakland.org/events"]},
     {"name": "Rancho Nicasio (Tribe)", "parser": parse_rancho, "urls": ["https://ranchonicasio.com/", "https://ranchonicasio.com/events/list/page/2/?shortcode=f0b1cb7d"]},
     {"name": "Bankhead Theater (calendar)", "parser": parse_bankhead, "urls": ["https://livermorearts.org/event-list/"]},
+    {"name": "HopMonk Tavern Novato (Eventim)", "parser": parse_hopmonk, "urls": ["https://wl.eventim.us/HopMonkNovato"] + ["https://wl.eventim.us/wafform.aspx?_act=Search&_tab=Event&_sea=WhiteLabelEventSearchNdV3&_sft=0&ProfileID=5852065&WhiteLabelKey=HopMonkNovato&IsProfilePage=1&IsWhiteLabelPage=1&CurrentTab=all&_lfv=%d" % n for n in (12, 24, 36)]},
+    {"name": "Presidio Theatre (calendar)", "parser": parse_presidio, "urls": ["https://www.presidiotheatre.org/shows/"]},
     {"name": "Keys Jazz Bistro (tickets)", "parser": parse_keys, "urls": ["https://keysjazzbistro.com/upcoming-shows/"]},
     {"name": "Cheaper Than Therapy (calendar)", "parser": parse_cheaper, "urls": ["https://tickets.cttcomedy.com/events/"]},
     {"name": "Tommy T's (SeatEngine)", "parser": readers.seatengine("Tommy T's", "https://tommyts-com.seatengine.com/events", TZ), "urls": ["https://tommyts-com.seatengine.com/events"]},
@@ -518,11 +562,6 @@ SOURCES = [
 CAPTURE = [             # pages to look at while writing a room's reader (saved to bayarea/captures)
     ("sweetwater-list", "https://sweetwatermusichall.org/events/?view=list"),
     ("guild-calendar", "https://www.guildtheatre.com/calendar"),
-    ("hopmonk-eventim", "https://wl.eventim.us/HopMonkNovato"),
-    ("kilowatt-dice", "https://dice.fm/event/ekoyq2-disco-dive-dj-night-30th-dec-kilowatt-san-francisco-tickets"),
-    ("knockout-page", "https://theknockoutsf.com/"),
-    ("presidio", "https://www.presidiotheatre.org/shows/"),
-    ("gilman-page", "https://www.924gilman.org/"),
     ("sketchfest", "https://www.sfsketchfest.com/"),
     ("sketchfest-sched", "https://sfsketchfest2027.sched.com/"),
     ("outsidelands", "https://sfoutsidelands.com/info/"),

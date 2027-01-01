@@ -3021,7 +3021,8 @@ def bayarea_check():
     rooms = {"gamh": cb.seetickets("Great American Music Hall"), "hotelutah": cb.seetickets("Hotel Utah Saloon"), "yoshis": cb.parse_yoshis, "guild": cb.parse_guild,
              "uctheatre": cb.parse_uctheatre, "midway": cb.parse_midway, "lostchurch": cb.parse_lostchurch, "brickmortar": cb.ticketweb("Brick & Mortar Music Hall"),
              "bimbos": cb.ticketweb("Bimbo's 365 Club"), "augusthall": cb.ticketweb("August Hall"), "warfield": cb.parse_warfield, "paramountoakland": cb.parse_paramount_oakland,
-             "ranchonicasio": cb.parse_rancho, "bankhead": cb.parse_bankhead, "keysjazz": cb.parse_keys, "clubfox": cb.parse_clubfox, "makeoutroom": cb.parse_makeout, "cheaper": cb.parse_cheaper}
+             "ranchonicasio": cb.parse_rancho, "bankhead": cb.parse_bankhead, "keysjazz": cb.parse_keys, "clubfox": cb.parse_clubfox, "makeoutroom": cb.parse_makeout, "cheaper": cb.parse_cheaper,
+             "hopmonk": cb.parse_hopmonk, "presidio": cb.parse_presidio}
     want = {
         'gamh': (2, '2027-01-02', '7:30 PM', 'Greyhound, POS (w/ Civic Joy Fucks, Blood Compact, Godstomper)'),
         'hotelutah': (3, '2027-01-01', '8:00 PM', 'Uromastyx, Nekron 99, Nomezee'),
@@ -3041,6 +3042,8 @@ def bayarea_check():
         'clubfox': (16, '2027-01-07', '7:30 PM', 'Kirk Fletcher'),
         'makeoutroom': (1, '2027-01-02', '6:30 PM', 'Acme Rocket Quintet + Stoo Odom & Roger Kunkel'),
         'cheaper': (7, '2027-01-01', '7:45 PM', 'Cheaper Than Therapy: Stand-Up Comedy'),
+        'hopmonk': (3, '2027-01-08', '', "Starman SF - David Bowie's 80th Birthday Celebration"),
+        'presidio': (18, '2027-01-15', '7:30 PM', 'Gary Gulman\u2019s 7th Hour: An All-New Standup Show'),
     }
     bad = []
     for n, f in rooms.items():
