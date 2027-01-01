@@ -128,10 +128,10 @@ function art(c, px){   // the still layers, painted once per size and shared by 
   return A;
 }
 // w, h: css px. o: { cx, cy, h } where the drop sits (0-1 of the box, h = its height); for social videos also
-// rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ.
+// clear (nothing behind the drop), rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ.
 function paint(g, city, w, h, o, t, r, A){
   var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
-  g.fillStyle = C.bg; g.fillRect(0, 0, w, h);
+  if(o.clear) g.clearRect(0, 0, w, h); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
   g.strokeStyle = g.fillStyle = C.rain; g.lineCap = 'round';
   for(i = 0; i < n; i++){
     var z = rr(), l = (11 + z * 13) * S, v = (120 + z * 130) * S, run = h + 90; if(o.loop) v = Math.max(1, Math.round(v * o.loop / run)) * run / o.loop; var d = mod(rr() * run + t * v, run), x0 = rr() * (w + h * .3), y = d - 40, x = x0 - y * .27;
@@ -149,7 +149,8 @@ function paint(g, city, w, h, o, t, r, A){
 }
 
 /* ---- the ones on the page ---- */
-var KINDS = [['.px .list:not(.plain) .s-tile', { cx: .5, cy: .5, h: .86 }], ['.sw-art.is-drop', { cx: .5, cy: .37, h: .56 }], ['.ad-drop', { cx: .5, cy: .5, h: .9 }]];
+var KINDS = [['.px .list:not(.plain) .s-tile', { cx: .5, cy: .5, h: .86 }], ['.sw-art.is-drop', { cx: .5, cy: .37, h: .56 }], ['.ad-drop', { cx: .5, cy: .5, h: .9 }],
+  ['.sp-drop', { cx: .5, cy: .5, h: .84, clear: 1, rain: 0 }]];
 var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false }, on = new Map(), raf = 0, last = 0, t0 = performance.now();
 function city(){ var c = 'pdx'; try{ c = currentCity(); }catch(_){} return CITY[c] ? c : null; }
 function covered(el){ var im = el.parentNode && el.parentNode.querySelector('img'); return !!(im && !im.classList.contains('s-img--broken')); }
@@ -160,11 +161,12 @@ function start(el){
   var o = el._drop, dpr = Math.min(2, window.devicePixelRatio || 1), cv = document.createElement('canvas'), g = cv.getContext('2d'); if(!g) return;
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.className = 'live-drop'; cv.setAttribute('aria-hidden', 'true'); g.scale(cv.width / w, cv.height / h);
   var s = { cv: cv, g: g, w: w, h: h, o: o, c: c, seed: el._seed, A: art(c, Math.round(h * o.h / 658 * dpr * 20) / 20 || .05), done: 0 }; on.set(el, s);
+  if(o.clear){ var k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(); el._edge = function(x){ var y = E[Math.round((x - ox) / k / 4) * 4]; return y === undefined || y > 560 ? 1e9 : y * k + oy; }; }   // the page's rain lands on its shoulders
   s.A.wait.then(function(){ if(on.get(el) !== s) return; el.appendChild(cv); draw(el, s, now()); el.classList.add('has-drop'); go(); }).catch(function(){ on.delete(el); });
 }
 function stop(el){ var s = on.get(el); if(!s) return; on.delete(el); s.cv.remove(); s.cv.width = 0; el.classList.remove('has-drop'); }
 function now(){ return (performance.now() - t0) / 1000; }
-function draw(el, s, t){ paint(s.g, s.c, s.w, s.h, document.documentElement.getAttribute('data-drop-rain') === 'off' ? { cx: s.o.cx, cy: s.o.cy, h: s.o.h, rain: 0 } : s.o, t + s.seed % 40 * (s.c === 'sea' ? 0 : 1), s.seed, s.A); s.done = 1; }
+function draw(el, s, t){ paint(s.g, s.c, s.w, s.h, document.documentElement.getAttribute('data-drop-rain') === 'off' ? Object.assign({}, s.o, { rain: 0 }) : s.o, t + s.seed % 40 * (s.c === 'sea' ? 0 : 1), s.seed, s.A); s.done = 1; }
 function go(){ if(!raf && !document.hidden) raf = requestAnimationFrame(tick); }
 function tick(ts){
   raf = 0; var any = false, due = ts - last > 31; if(due) last = ts;
