@@ -1054,7 +1054,7 @@
     if (!FROM_CONFIRM || !session || !session.user || typeof CITIES === "undefined") return false;
     const c = (session.user.user_metadata || {}).city;
     if (!CITIES[c] || c === currentCity()) return false;
-    if (document.documentElement.classList.contains("ros-app")) { try { localStorage.setItem("ros:city", c); } catch (_) {} }
+    if (document.documentElement.classList.contains("ros-app")) setHomeCity(c);
     location.replace((document.documentElement.classList.contains("ros-app") ? "" : CITIES[c].base) + "/");
     return true;
   }

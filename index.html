@@ -51,11 +51,11 @@
 if(!L.getItem('ros:pick'))for(i=0;i<L.length;i++){k=L.key(i);if(/^(ros[:_]|pl_|sb-)/.test(k))return;}
 var c={'America/Denver':'den','America/Chicago':'aus'}[Intl.DateTimeFormat().resolvedOptions().timeZone];
 if(c){L.setItem('ros:city',c);return;}
-if(/^(#\/?)?$/.test(location.hash)){L.setItem('ros:pick','1');h.classList.add('ros-pick');}}catch(_){}})();</script>
+L.setItem('ros:pick','1');if(/^(#\/?)?$/.test(location.hash))h.classList.add('ros-pick');}catch(_){}})();</script>
 <script>/* Each city wears its own color (Dec 31 2026, Nick: Seattle purple, Austin burnt orange with teal buttons, Portland green). Set before
    anything is drawn: by the address on the website, by the chosen city in the app (which reloads on a switch). */
 (function(){try{var h=document.documentElement,p={seattle:'sea',austin:'aus',bayarea:'bay',denver:'den'},m=/^\/([a-z-]+)(\/|$)/.exec(location.pathname),c=m&&p[m[1]];
-if(!c&&h.classList.contains('ros-app'))c=localStorage.getItem('ros:city');
+if(!c&&h.classList.contains('ros-app'))c=sessionStorage.getItem('ros:look')||localStorage.getItem('ros:city');
 var t={sea:'#4b2e83',aus:'#994400',bay:'#e3a72f',den:'#1b6ca8'}[c];if(!t)return;h.setAttribute('data-city',c);
 document.addEventListener('DOMContentLoaded',function(){var e=document.querySelector('meta[name="theme-color"]');if(e)e.content=t;});}catch(_){}})();</script>
 <style>
@@ -3506,9 +3506,14 @@ function currentCity(){
     // <base>/...: the full site on that city's feed (any city but Portland; Seattle unlisted for now)
     for(const k in CITIES){ const b = CITIES[k].base; if(b && (location.pathname === b || location.pathname.indexOf(b + '/') === 0)) return k; }
     if(!document.documentElement.classList.contains('ros-app')) return 'pdx';
-    const c = localStorage.getItem('ros:city'); return CITIES[c] ? c : 'pdx';
-  }catch(_){ return 'pdx'; }
+    const c = sessionStorage.getItem('ros:look'); return CITIES[c] ? c : homeCity();
+  }catch(_){ return homeCity(); }
 }
+// The app has a home city (ros:city) and, while someone looks around, another one (ros:look). Closing the app forgets ros:look,
+// so it always reopens at home (Jan 1 2027, Nick). Home only changes in the city menu, the first question, or on joining.
+function homeCity(){ try{ const c = localStorage.getItem('ros:city'); return CITIES[c] ? c : 'pdx'; }catch(_){ return 'pdx'; } }
+function lookAtCity(c){ try{ if(c === homeCity()) sessionStorage.removeItem('ros:look'); else sessionStorage.setItem('ros:look', c); }catch(_){} }
+function setHomeCity(c){ try{ localStorage.setItem('ros:city', c); localStorage.removeItem('ros:pick'); sessionStorage.removeItem('ros:look'); }catch(_){} }
 function cityBase(){ return CITIES[currentCity()].base; }
 // A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
 // with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
@@ -6281,7 +6286,7 @@ async function cityWithShow(slug){
 // Open a show in another city: the app switches city and reloads, the website goes to that city's page.
 function goCityShow(slug, k){
   if(!document.documentElement.classList.contains('ros-app')){ location.assign(CITIES[k].base + '/show/' + encodeURIComponent(slug) + '/'); return; }
-  try{ localStorage.setItem('ros:city', k); }catch(_){}
+  lookAtCity(k);
   const u = '/' + location.search + '#/show/' + encodeURIComponent(slug);
   if(location.pathname !== '/') location.replace(u);
   else { history.replaceState(null, '', u); location.reload(); }   // same page, only the hash differs: reload by hand
@@ -8074,7 +8079,7 @@ function giveawayElsewhere(wrap){
     + '<p><a class="gw-showlink" href="#/giveaway" data-gw-switch>Switch to ' + esc(home.name) + ' &rarr;</a></p></div>';
   wrap.querySelector('[data-gw-switch]').addEventListener('click', function(ev){
     ev.preventDefault();
-    try{ localStorage.setItem('ros:city', GIVEAWAY_CITY); }catch(_){}
+    lookAtCity(GIVEAWAY_CITY);
     location.reload();
   });
 }
@@ -13678,9 +13683,31 @@ $('#browseSelect').addEventListener('change', e => {
     var c = b.getAttribute('data-city');
     if(c === cur){ close(); return; }
     if(web){ location.assign(CITIES[c].base + '/'); return; }
-    try{ localStorage.setItem('ros:city', c); }catch(_){}
+    lookAtCity(c);
     location.replace('/' + location.search);
   });
+  // The app: which city is yours, and the one place to change it.
+  if(!web){
+    var mine = document.createElement('button');
+    mine.type = 'button'; mine.className = 'city-mine'; menu.insertBefore(mine, menu.querySelector('.city-more'));
+    var paintHome = function(){
+      var h = homeCity();
+      menu.querySelectorAll('.city-opt').forEach(function(b){
+        var t = b.querySelector('.city-home');
+        if(b.getAttribute('data-city') !== h){ if(t) t.remove(); return; }
+        if(!t){ t = document.createElement('span'); t.className = 'city-home'; t.textContent = 'Your city'; b.querySelector('.city-txt').after(t); }
+      });
+      mine.hidden = h === cur; mine.textContent = 'Make ' + cityThe(cur) + ' my city';
+    };
+    mine.addEventListener('click', function(){ setHomeCity(cur); paintHome(); var o = menu.querySelector('.city-opt[data-city="' + cur + '"]'); if(o) o.focus({ preventScroll: true }); });
+    paintHome();
+    // Left in the background for hours counts as closed: back to your own city.
+    var left = 0;
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ left = Date.now(); return; }
+      if(left && Date.now() - left > 6 * 36e5 && cur !== homeCity()){ lookAtCity(homeCity()); location.replace('/' + location.search); }
+    });
+  }
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !menu.hidden){ close(); if(web) pill.focus(); } });
   if(web) addEventListener('scroll', function(){ if(!menu.hidden) close(); }, { passive: true });
   // First open of a new install where the clock can't tell the city (ros-pick, set at the top of the page).
@@ -13688,11 +13715,11 @@ $('#browseSelect').addEventListener('change', e => {
     var pk = document.createElement('div');
     pk.className = 'city-first'; pk.setAttribute('role', 'dialog'); pk.setAttribute('aria-modal', 'true'); pk.setAttribute('aria-labelledby', 'cityFirstH');
     pk.innerHTML = '<div class="cf-in"><img src="/logo_raindrop.svg" alt="" width="56" height="56"><h2 id="cityFirstH">Where do you go to shows?</h2><div class="cf-list"></div><p>You can switch any time.</p></div>';
-    menu.querySelectorAll('.city-opt').forEach(function(o){ if(o.hidden) return; var n = o.cloneNode(true); n.removeAttribute('role'); n.removeAttribute('aria-checked'); var tk = n.querySelector('.city-tick'); if(tk) tk.remove(); pk.querySelector('.cf-list').appendChild(n); });
+    menu.querySelectorAll('.city-opt').forEach(function(o){ if(o.hidden) return; var n = o.cloneNode(true); n.removeAttribute('role'); n.removeAttribute('aria-checked'); n.querySelectorAll('.city-tick,.city-home').forEach(function(x){ x.remove(); }); pk.querySelector('.cf-list').appendChild(n); });
     pk.addEventListener('click', function(e){
       var o = e.target.closest('.city-opt'); if(!o) return;
       var c = o.getAttribute('data-city');
-      try{ localStorage.setItem('ros:city', c); localStorage.removeItem('ros:pick'); }catch(_){}
+      setHomeCity(c);
       if(c === cur){ document.documentElement.classList.remove('ros-pick'); pk.remove(); return; }
       location.replace('/' + location.search);
     });
@@ -16997,6 +17024,8 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-txt{flex:1 1 auto;display:flex;flex-direction:column}
 .city-txt b{font-family:'Bitter',serif;font-weight:700;font-size:17px}
 .city-txt em{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}
+.city-home{flex:0 0 auto;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}
+.city-mine{min-height:44px;margin:6px 4px 4px;padding:8px 12px;border:0;border-radius:12px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;cursor:pointer}.city-mine[hidden]{display:none}
 .city-tick{visibility:hidden}.city-opt[aria-checked="true"] .city-tick{visibility:visible}
 .city-more{border-top:1px solid #e6dbc3;margin:4px 8px 0;padding:10px 4px 6px;font-family:'Bitter',serif;font-size:13px;color:#6b5444}
 .city-more a{color:var(--rust-text)}
