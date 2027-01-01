@@ -1619,6 +1619,14 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
   .px .list:not(.plain) .s-foot:has(.promo-x){padding:12px 24px 0}
   .px .list:not(.plain) .s-foot .heart{right:auto;left:242px}
 }
+/* "In a band?" on the website's list (Jan 1 2027): one quiet note after the tenth show. The app has its own card in Swipe (sw-note). */
+.bn{border:1.5px solid rgba(243,234,215,.5);border-radius:14px;padding:20px;margin:14px 0;background:var(--px-deep,#24382f);color:#f3ead7;grid-column:1/-1}
+.bn h3{margin:0 0 7px;font:400 24px/1.15 'Alfa Slab One',serif;color:#f3ead7}
+.bn p{margin:0 0 15px;font:400 17px/1.45 'Bitter',Georgia,serif}
+.bn div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.bn button{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:#f3ead7;color:#3a2a10;font:600 16px 'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.bn a{display:inline-flex;align-items:center;min-height:46px;color:#f3ead7;font:400 17px 'Bitter',Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.px .list>.bn{margin:0}}
 /* A phone: one show at a time (Dec 31 2026, Nick: "why does it work so well on the apps?", then picked this over the cards by scrolling
    both). The poster fills the screen like the app's Swipe card, the name sits on it, and a tap anywhere but the heart opens the show.
    A gold (paid) spot stays a card. A sideways poster is shown whole over a blurred copy of itself (.s-wide, set as it loads). */
@@ -1634,7 +1642,7 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
   .px #results>:is(.bp,.bp-past,.bp-fix){scroll-snap-align:start}
   .px #results>.bp{scroll-margin-top:60px}
   html.px:has(#results>.bp) .controls{scroll-snap-align:start}   /* never the footer: Safari held on to it while the page filled in, and opened at the bottom */
-  .px .list:not(.plain)>.scard,.px .nlb,.px .feed-extra{scroll-snap-align:start;scroll-snap-stop:always}
+  .px .list:not(.plain)>.scard,.px .nlb,.px .bn,.px .feed-extra{scroll-snap-align:start;scroll-snap-stop:always}
   .px .list:not(.plain)>.scard.promo{scroll-margin-top:30px}   /* its golden ticket sticks out above it */
   html.px:has(#results>:is(.daygroup,.list)) .controls{scroll-snap-align:start}
   html.px:has(#results>:is(.daygroup,.list)) .foot-bar{scroll-snap-align:end}
@@ -4003,6 +4011,19 @@ function promoPick(list){
 function promoWhen(s){
   return new Date(s.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + (s.time ? ' \u00b7 ' + showTimes(s) : '');
 }
+// "In a band?" (Jan 1 2027, Nick: musicians should know it's for them too, but fans "don't want to be bombarded"). Once, after the
+// tenth show of the plain list, website only. Everything it offers works today: search, the band page's claim form, Send us a show.
+function mountBandNote(wrap){
+  if(document.documentElement.classList.contains('ros-app')) return;
+  const cards = wrap.querySelectorAll('.list > .scard'), at = cards[Math.min(9, cards.length - 1)]; if(!at || cards.length < 5) return;
+  const box = document.createElement('section'); box.className = 'bn'; box.setAttribute('aria-label', 'For bands');
+  box.innerHTML = '<h3>In a band?</h3><p>You may already have a page here. Claiming it is free.</p><div><button type="button">Find my band</button><a href="#/submit">Send us a show</a></div>';
+  box.querySelector('button').addEventListener('click', function(){
+    const i = document.getElementById('searchInput'); if(!i) return;
+    window.scrollTo({ top: 0, behavior: 'instant' }); i.focus({ preventScroll: true });
+  });
+  at.after(box);
+}
 async function mountPromo(wrap){
   if(document.documentElement.classList.contains('ros-app')) return;
   const first = wrap.querySelector('.scard');
@@ -4323,7 +4344,7 @@ function render(){
       if(_nlBox){ _nlBox = false; mountNlBox(g); }
       return g;
     });
-    if(plainHome) mountPromo(wrap);
+    if(plainHome){ mountBandNote(wrap); mountPromo(wrap); }
     if(PX_CARDS && matchMedia('(max-width:600px)').matches) firstShowUp(wrap);
     paintDayJumps(days.map(function(x){ return x[0]; }));
   } else {
@@ -17044,6 +17065,21 @@ html.ros-app .ad-sheet .tx.tx-live .tx-head .ad-txsub{color:#3a2a10;font-weight:
 html.ros-app.ros-veil .results-wrap{visibility:hidden}
 /* 2. Swipe card: the cream "more" button from PosterCover. */
 html.ros-app .sw-more{width:40px;height:40px;border:0;background:#f3ead7;color:#4a3526}
+/* The "In a band?" card (Jan 1 2027, Nick: "it should fill the area... slightly different than the no poster card"). Paper instead of
+   the dark page, and it grows over the round buttons, which have nothing to do on it. --grow is their height (paintNote). */
+html.ros-app .sw-card.sw-note{background:#f6ecd6;color:#3a2a10;box-shadow:0 8px 24px rgba(20,14,10,.35)}
+html.ros-app[data-city="sea"] .sw-card.sw-note{background:#ddd2f1}   /* Seattle's pale sky disappears on paper */
+html.ros-app .sw-note.is-top{bottom:calc(-1*var(--grow,0px));animation:swNote .22s ease-out}
+@keyframes swNote{from{bottom:0}}
+html.ros-app .sw-note .sw-nb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 24px 24px;box-sizing:border-box}
+html.ros-app .sw-note .rp-drop{flex:1 1 0;min-height:90px;width:100%;height:auto}
+html.ros-app .sw-note h2{margin:14px 0 8px;font:400 38px/1.05 'Alfa Slab One',serif;color:var(--rust-deep)}
+html.ros-app .sw-note p{margin:0 0 18px;max-width:17em;font:400 19px/1.4 'Bitter',Georgia,serif;color:#3a2a10}
+html.ros-app .sw-note .sw-find{width:100%;min-height:54px;border:0;border-radius:27px;background:var(--rust);color:#fff;font:600 18px 'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+html.ros-app .sw-note small{margin-top:14px;font:400 16px/1.3 'Bitter',Georgia,serif;color:#5a4636}
+html.ros-app .sw-note .sw-tag{z-index:3}
+@media(max-height:700px){html.ros-app .sw-note h2{font-size:31px;margin-top:8px}html.ros-app .sw-note p{font-size:17px;margin-bottom:12px}html.ros-app .sw-note .sw-nb{padding:14px 20px 16px}html.ros-app .sw-note small{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){html.ros-app .sw-note.is-top{animation:none}}
 html.ros-app .sw-info{padding:70px 64px 18px 18px;background:linear-gradient(180deg,rgba(20,14,10,0) 0%,rgba(20,14,10,.78) 45%,rgba(20,14,10,.92) 100%)}
 html.ros-app .sw-title{font-size:25px}
 html.ros-app .sw-venue{color:#e6dcc4}
@@ -17912,6 +17948,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     return im;
   }
   function fillPics(el, shows){   // shows[i] is the show on the i-th card in el
+    shows = shows.filter(function(s){ return !s._note; });   // its card has no .sw-pic
     el.querySelectorAll('.sw-pic').forEach(function(box, i){
       var u = box.getAttribute('data-pic'), s = shows[i]; if(!u) return;
       var im = picImg(u), fail = function(){ im.remove(); if(!box.querySelector('.sw-art')) box.insertAdjacentHTML('afterbegin', art(s)); };
@@ -17942,7 +17979,42 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     return bits.join(' · ');
   }
   function paintTally(){ var t = deck.querySelector('.sw-card.is-top .sw-tally'); if(t) t.textContent = tallyTxt(cur()); }
+  // ---- "In a band?" (Jan 1 2027, Nick: musicians should see it's for them too, without fans feeling advertised at) ----
+  // One card after the sixth show on a plain day list, never in a section, a search or on the map. It comes up on at most three
+  // different days on a phone, once a day, and never again once its button is pressed. It sits in SW.list as an item with _note
+  // and no show behind it, so anything that reads cur() as a show has to step around it.
+  var NOTE = { _note: 1, _slug: '~in-a-band', title: '', venue: '', date: '' }, NOTE_AT = 6, NOTE_MIN = 9, NOTE_DAYS = 3, noteIn = '';
+  function noteMem(){ try{ return JSON.parse(localStorage.getItem('ros_band_note') || '') || {}; }catch(_){ return {}; } }
+  function noteSave(m){ try{ localStorage.setItem('ros_band_note', JSON.stringify(m)); }catch(_){} }
+  function withNote(list){
+    if(!root.classList.contains('ros-app') || MAP.on || sectionOn() || list.length < NOTE_MIN) return list;
+    var m = noteMem(), here = todayISO() + SW.mode;   // noteIn: the day and list it was seen on this time, where it stays put
+    if(m.done || (noteIn ? noteIn !== here : m.day === todayISO() || (m.n | 0) >= NOTE_DAYS)) return list;
+    return list.slice(0, NOTE_AT).concat(NOTE, list.slice(NOTE_AT));
+  }
+  function noteSeen(){
+    if(noteIn) return;
+    var m = noteMem(); noteIn = todayISO() + SW.mode; noteSave({ day: todayISO(), n: (m.n | 0) + 1 });
+  }
+  function noteFind(){
+    var m = noteMem(); m.done = 1; noteSave(m); noteIn = '';
+    document.getElementById('swSearch').click();
+  }
+  // The card holds the pointer from the first touch, so a swipe can start on the button too; a tap is told by where it landed.
+  function onFind(ev){
+    if(ev.target.closest('[data-sw-find]')) return true;
+    var b = deck.querySelector('.is-top [data-sw-find]'), q = b && b.getBoundingClientRect();
+    return !!(q && ev.clientX >= q.left && ev.clientX <= q.right && ev.clientY >= q.top && ev.clientY <= q.bottom);
+  }
+  function noteCard(i){
+    return '<div class="sw-card sw-note' + (i === 0 ? ' is-top' : '') + '" style="--i:' + i + '"><div class="sw-nb">'
+      + '<div class="rp-drop" aria-hidden="true" style="--still:url(/assets/drop-' + currentCity() + '.png?v=2)"></div>'
+      + '<h2>In a band?</h2><p>You may already have a page here. Claiming it is free.</p>'
+      + '<button type="button" class="sw-find" data-sw-find>Find my band</button><small>Just here for the shows? Keep swiping.</small></div>'
+      + '<div class="sw-tag l">\u2190 BACK</div><div class="sw-tag r">NEXT \u2192</div></div>';
+  }
   function card(s, i){
+    if(s._note) return noteCard(i);
     var chips = '';
     var age = (s.age || '').toString().trim();
     if(age) chips += '<span class="sw-chip">' + e(/all/i.test(age) ? 'All ages' : age) + '</span>';
@@ -18024,10 +18096,12 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
       document.getElementById('swActs').style.visibility = 'hidden';
       return;
     }
-    document.getElementById('swActs').style.visibility = '';
     if(SW.idx >= n) SW.idx = 0;
+    var acts = document.getElementById('swActs'), note = cur()._note, at = SW.list.indexOf(NOTE), ns = at < 0 ? n : n - 1;   // ns: real shows
+    acts.style.visibility = note ? 'hidden' : '';
+    if(note){ deck.style.setProperty('--grow', Math.max(0, acts.offsetHeight - 10) + 'px'); noteSeen(); }
     var w = modeInfo(SW.mode)[3];
-    document.getElementById('swCount').innerHTML = (SW.idx + 1) + ' of ' + n + (w ? '<span class="sw-cw"> ' + w + '</span>' : '');
+    document.getElementById('swCount').innerHTML = note ? '' : (SW.idx + (at >= 0 && SW.idx > at ? 0 : 1)) + ' of ' + ns + (w ? '<span class="sw-cw"> ' + w + '</span>' : '');
     // Round 5 (cold-launch "sputter"): every data load (tallies, session, follows) re-ran draw() and rebuilt
     // the cards, so the poster <img> was re-made and re-decoded each time. If the same shows, in the same
     // order, with the same posters and titles, are already on screen, patch the numbers and keep the DOM.
@@ -18046,14 +18120,14 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     coach(top);
     if(top){
       top.addEventListener('pointerdown', dragStart);
-      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; details(); });   // Dec 29 2026 (Nick): a tap always opens the show page; the poster opens from there
+      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; if(note){ if(onFind(ev)) noteFind(); return; } details(); });   // Dec 29 2026 (Nick): a tap always opens the show page; the poster opens from there
       var more = top.querySelector('[data-sw-more]');
       if(more){ more.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); }); more.addEventListener('click', function(ev){ ev.stopPropagation(); details(); }); }
     }
     paintActs();
   }
   function paintActs(){
-    var s = cur(); if(!s) return;
+    var s = cur(); if(!s || s._note) return;
     var on = state.favorites && state.favorites.has(favKey(s));
     var hb = document.getElementById('swHeart');
     hb.parentNode.classList.toggle('on', !!on);
@@ -18274,7 +18348,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
   document.getElementById('swLightGo').addEventListener('click', function(){ lightboxClose(); });
   var FROM_DECK = '';   // the show page opened from the deck (the deck is what sits behind it)
   function details(){
-    var s = cur(); if(!s) return;
+    var s = cur(); if(!s || s._note) return;
     SW.resume = true; FROM_DECK = slugOf(s); hide();
     location.hash = '#/show/' + encodeURIComponent(slugOf(s));
   }
@@ -18335,9 +18409,9 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     var list = showList() ? listFor(SW.mode) : [];
     var sig = SW.mode + '|' + list.length + '|' + (list[0] ? slugOf(list[0]) : '') + '|' + ctxLabel();
     var keepSlug = keep && cur() ? slugOf(cur()) : null;
-    SW.list = list;
+    SW.list = withNote(list);
     if(sig !== SW.sig){ SW.idx = 0; SW.sig = sig; }
-    if(keepSlug){ for(var i = 0; i < list.length; i++){ if(slugOf(list[i]) === keepSlug){ SW.idx = i; break; } } }
+    if(keepSlug){ for(var i = 0; i < SW.list.length; i++){ if(slugOf(SW.list[i]) === keepSlug){ SW.idx = i; break; } } }
     draw();
   }
   function show(keep){
@@ -18409,7 +18483,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
   document.addEventListener('ros:pickmod', function(){ if(SW.open) paintPick(); });
   function paintPick(){
     var box = document.getElementById('swPick'), s = SW.list.length ? cur() : null;
-    if(!PICK_MOD || !s){ box.hidden = true; return; }
+    if(!PICK_MOD || !s || s._note){ box.hidden = true; return; }
     var pinned = PICK_PINS[slugOf(s)] === 'in';
     box.innerHTML = '<button type="button" data-sw-pin>' + (pinned ? 'Unpin' : '\ud83d\udccc Pin') + '</button>' + (state.picks ? '<button type="button" class="drop" data-sw-drop>\u00d7 Drop</button>' : '');
     box.hidden = false;
@@ -18581,7 +18655,8 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     if(f !== MAP.fitSig){ MAP.fitSig = f; mapFit(false, true); }
   }
   function mapShow(on){
-    MAP.on = on; ov.classList.toggle('is-map', on); mapEl.hidden = !on;
+    MAP.on = on; var na = SW.list.indexOf(NOTE); if(on && na >= 0){ SW.list = SW.list.filter(function(s){ return !s._note; }); if(SW.idx > na) SW.idx--; }   // the map is shows only
+    ov.classList.toggle('is-map', on); mapEl.hidden = !on;
     mapBtn.setAttribute('aria-label', on ? 'Back to the swipe cards' : 'See these shows on a map');
     if(!on){ SW.drawnSig = ''; draw(); return; }
     closeMenu(); mapSay('Loading the map\u2026');
