@@ -138,6 +138,31 @@ begin
 end; $$;
 revoke all on function public.newsletter_city_add(text, text, text, text, int) from public, anon, authenticated;
 
+-- The free plan stops at 1,000 people over all cities. Nick (Jan 1 2027): "be cognizant of when we're reaching 1,000
+-- that we're going to have to make some moves, and we have no income coming in." One email at 500, 750 and 900.
+create or replace function public._newsletter_people()
+returns bigint language sql stable security definer set search_path = public as $$
+  select count(*) from (select lower(email) from auth.users where coalesce(email, '') <> ''
+                        union select email from public.newsletter_subs where confirmed_at is not null) x;
+$$;
+revoke all on function public._newsletter_people() from public, anon, authenticated;
+create table if not exists public.newsletter_marks (people int primary key, told_at timestamptz not null default now());
+alter table public.newsletter_marks enable row level security;
+revoke all on public.newsletter_marks from anon, authenticated;
+create or replace function public.newsletter_people_watch()
+returns void language plpgsql security definer set search_path = public as $$
+declare v_n bigint := public._newsletter_people(); v_mark int;
+begin
+  select max(m) into v_mark from unnest(array[500, 750, 900]) m where m <= v_n;
+  if v_mark is null or exists (select 1 from public.newsletter_marks where people >= v_mark) then return; end if;
+  insert into public.newsletter_marks (people) values (v_mark);
+  perform public._fb_alert('Rain Or Shows newsletter: ' || v_n || ' people of 1,000 free',
+    'The free plan covers 1,000 people over all cities, and you have ' || v_n || E'.\n\nBefore it fills: take people who never open the letter off the list, '
+    || 'compare other free services, or have the newsletter pay for itself. Ask Claude to bring you the options.');
+end; $$;
+revoke all on function public.newsletter_people_watch() from public, anon, authenticated;
+select cron.schedule('newsletter-people-watch', '17 18 * * *', 'select public.newsletter_people_watch()');
+
 -- Austin first: once others share its list, its letter must carry a Topic.
 select public.newsletter_city_add('aus', 'Austin', '/austin', 'austin', 3);
 select public.newsletter_city_add('bay', 'Bay Area', '/bayarea', 'bayarea', 4);
