@@ -3,6 +3,7 @@
    circle by the mountain, Seattle's ferry crosses. Loaded by index.html. The still picture (assets/drop-<city>.png) stays underneath,
    so if this file fails nothing is lost.
    It draws only what is on screen, 30 frames a second, and stops when the page is hidden or the phone asks for less motion.
+   When the page itself rains (assets/page-rain.js), <html data-drop-rain="off"> keeps the scene moving but takes the rain out of it.
    A new city: add its colors and scene to CITY below (scenes are in 1080x1350 units, the drop is D).
    Scenes match og/austin/raindrop_scene.js and the Instagram cards. */
 (function(){
@@ -129,7 +130,7 @@ function art(c, px){   // the still layers, painted once per size and shared by 
 // w, h: css px. o: { cx, cy, h } where the drop sits (0-1 of the box, h = its height); for social videos also
 // rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ.
 function paint(g, city, w, h, o, t, r, A){
-  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
+  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
   g.fillStyle = C.bg; g.fillRect(0, 0, w, h);
   g.strokeStyle = g.fillStyle = C.rain; g.lineCap = 'round';
   for(i = 0; i < n; i++){
@@ -163,7 +164,7 @@ function start(el){
 }
 function stop(el){ var s = on.get(el); if(!s) return; on.delete(el); s.cv.remove(); s.cv.width = 0; el.classList.remove('has-drop'); }
 function now(){ return (performance.now() - t0) / 1000; }
-function draw(el, s, t){ paint(s.g, s.c, s.w, s.h, s.o, t + s.seed % 40 * (s.c === 'sea' ? 0 : 1), s.seed, s.A); s.done = 1; }
+function draw(el, s, t){ paint(s.g, s.c, s.w, s.h, document.documentElement.getAttribute('data-drop-rain') === 'off' ? { cx: s.o.cx, cy: s.o.cy, h: s.o.h, rain: 0 } : s.o, t + s.seed % 40 * (s.c === 'sea' ? 0 : 1), s.seed, s.A); s.done = 1; }
 function go(){ if(!raf && !document.hidden) raf = requestAnimationFrame(tick); }
 function tick(ts){
   raf = 0; var any = false, due = ts - last > 31; if(due) last = ts;

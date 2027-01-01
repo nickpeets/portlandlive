@@ -45,4 +45,19 @@ assert bs.FESTIVALS_FILE == before and bs.load_festivals(); ok += 1
 for c in ("seattle", "austin"):   # the lists themselves
     for f in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), c, "festivals.json")))["festivals"]:
         assert f["slug"] and f["start"] <= f["end"] and f["url"].startswith("https://"), f; ok += 1
+# Venue pages (Dec 31 2026): only the venue's own address is called its website; each city's colors; Tomatoes' own top
+import seo_pages as sp
+u = lambda *a: [{"venueUrl": x} for x in a]
+assert sp.venue_site("Helium Comedy Club", u("https://portland.heliumcomedy.com/shows/1")) == "https://portland.heliumcomedy.com/"
+assert not any(sp.venue_site(n, u(x)) for n, x in [("Doug Fir Lounge", "https://monqui.com/a"), ("Moody Center", "https://www.ticketmaster.com/moody"),
+    ("The Crocodile", "https://calendar.thecrocodile.com/x"), ("Nowhere", "")]); ok += 2
+os.makedirs(os.path.join(d, "v"))
+P = sp.Pages(os.path.join(d, "s"), os.path.join(d, "v"), bs.make_slug, bs._venue_slug, bs.clean_title, base="/seattle", city="Seattle", region="WA")
+row = lambda v, i: {"title": f"Band {i} <b>", "venue": v, "date": f"2027-0{1 + i // 10}-{1 + i % 10:02d}", "time": "8:00 PM", "imageUrl": f"https://x.test/{i}.jpg"}
+P.venue_page({"name": "Neumos", "address": "925 E Pike St", "neighborhood": "Capitol Hill"}, [row("Neumos", i) for i in range(20)], "https://x.test/0.jpg")
+h = open(os.path.join(d, "v", "neumos", "index.html"), encoding="utf-8").read()
+assert 'data-px="sea"' in h and h.count('class="ph"') == 12 and h.count('<span class="t">') == 8 and "Band 0 <b>" not in h and 'href="/seattle/show/' in h; ok += 1
+assert h.count("<ul") == h.count("</ul>") and h.count("<h2>") == 2 and h.count("<h1") == 1, h.count("<h2>"); ok += 1
+P.venue_page({"name": "Tomatoes"}, [row("Tomatoes", 1)], ""); h = open(os.path.join(d, "v", "tomatoes", "index.html"), encoding="utf-8").read()
+assert "apps.apple.com/us/app/throw-tomatoes/id6845709118" in h and h.count("<h1") == 1 and "Directions" not in h; ok += 1
 print(f"test_city_extras: {ok} ok, ALL PASS")

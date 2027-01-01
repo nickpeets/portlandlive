@@ -4,6 +4,23 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Header on one line, one button
+Nick's iPhone dropped Sign in and the bookmark to a second line ("The wrap looks no good"), and "why would you need a bookmark icon
+and a sign-in?" Signed out, the website header now shows only Sign in; signed in, only the menu, with a person instead of a bookmark.
+Nothing is saved for signed-out visitors, so nobody loses anything; Add to home screen still has its own bar. The name keeps its size and stacks on two lines when it is tight.
+
+### Venue pages, and one look for every kind of page
+
+**2026-12-31** (Nick: "The Tomatoes venue page needs to have the link to the apps and all the stuff ... let's style out venue pages ... styling is considered with every page type."). A venue page opens like a band page: a wall of its next posters (or the photo a moderator set), Follow, Directions and the venue's own website, then its calendar by month, 30 shows at a time. On a computer, venue and band pages use the photo listings, and show, festival and venue-list pages share the dark page. The venue list is a tidy grid. Tomatoes brings its own top, `assets/venues/tomatoes.html`, used by the website, both apps and the search page: Watch free, the iPhone app, how a show works, comics' sign-up. Add its Google Play button there once Google approves the Android app. The pages Google visitors land on (`seo_pages.py`: venue, show, tonight, week, weekend, festival) got the same look in each city's colors, with Rain Or Shows' own app links in the footer.
+
+**Phone website next to the app** (Nick: "I need to see what it looks like on a mobile website versus the app"). Recording every page both ways turned up five things, now fixed: Back from a show lands on the row you tapped on venue, band, festival and member pages (`pageRestore`; it used to go to the top); a venue link no longer opens the home page when sign-in finishes before the listings load (`reRenderCurrentView` waits); the app's venue page has the same picture as the website's (`venueWall`, `mountVenuePhoto`); a show's page on a phone has thumb-sized buttons; Tomatoes' next-show time fits on one line. Known difference: the app's venue page counts comedy at music rooms, the website's doesn't.
+
+**Calmer listings** (Nick: "it's kind of a lot", "hard to figure out what to click on"). A photo listing is one cream card: photo, name, one plain line with date, time and venue. All of it opens the show; only the heart is separate. One button, "See the show", says so (Nick: "which one do you click on to get into the show page?"), and on phones a photo in the short list opens the show too.
+
+**One show at a time** (Nick: "why does it work so well on the apps?"; picked it over the cards after scrolling both on a private copy of the site). On a phone each listing fills the screen like the app's Swipe card: poster, name, one line, and a tap opens the show. One flick up lands on the next show. Computers keep the cards on venue, band and member pages. The short list switch stays. The giveaway, photos and people strips sit below the sixth show.
+
+**Went out together with PR 58:** gold promoted shows (/promoted.json, empty until one is sold), the FAQ on the About page (its promoter answer is on the website only) and the photo listings. It now rains behind the whole website (assets/page-rain.js), not in the apps. The ticket shape, the pills, Listen and Who's in left the listing; Listen joined the show page's buttons. The gold spot and the Google pages (`pic()`) match.
+
 ### 2026-12-31 -- The living raindrop
 Nick: "Is it possible to put some movement in those moments?" In the app, a show with no picture now gets its city's raindrop,
 moving (assets/live-drop.js): rain splashing off the drop, bats in Austin, swifts in Portland, the ferry in Seattle. The show page

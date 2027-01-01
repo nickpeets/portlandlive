@@ -39,6 +39,9 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
 - The moving raindrop on shows with no picture: the city's colors and scene in `CITY` in assets/live-drop.js, its color in `DROP_BG`
   in index.html, and the still drop, assets/drop-<key>.png. Without them the app keeps its plain colored stand-in.
 - Swap the dot color in `.city-dot-<code>` to match.
+- Photo listings (phones and member pages): the city's dark color, ticket and tape in the `html[data-px=...]` lines of index.html,
+  its name in the city list and `theme-color` map of `rosLook` at the top of index.html, and assets/drop-<key>.png (og/<key>/drop.png,
+  248 px wide), used when a show has no picture. The same colors go in `CSS`, `PX` and `theme-color` in seo_pages.py (the search pages). Without them the city gets Portland's green.
 - The whole site and app wear the city's color (Nick, Dec 31 2026: the best-known university's color; Seattle purple, Austin burnt orange). Add the code to
   the color script and an `html[data-city="<code>"]` line at the top of index.html, a tinted `water_bg-<key>.png`, a line in `CSS` and `THEME` in seo_pages.py,
   and the bar color in <key>/index.html. Never write a fixed green or orange in new CSS: use --forest, --water-dd, --rust and the rest. If the color is close to

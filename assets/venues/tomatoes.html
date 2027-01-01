@@ -1,0 +1,65 @@
+<!-- The top of the Tomatoes venue page: website, phone apps and search-engine page all show this file (Dec 31 2026).
+     Google Play: when the Android app is approved, add its button beside the App Store one and drop the .tm-droid line. -->
+<style>
+.tm{background:#1b1714;color:#f3ead7;border-radius:9px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.3);font:16px/1.5 Bitter,Georgia,serif;margin:0 0 14px}
+.tm *{box-sizing:border-box}
+.tm-art{display:block;width:100%;height:auto;aspect-ratio:1024/500;object-fit:cover;background:#ede3d0}
+.tm-in{padding:20px 18px 22px}
+.tm .tm-kick{font:500 14px/1.3 Oswald,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f0a79c}
+.tm .tm-name{font:400 32px/1.1 'Alfa Slab One',Bevan,Georgia,serif;color:#f3ead7;margin:4px 0 10px}
+.tm p{margin:0;color:#f3ead7}
+.tm-btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
+.tm-btns a{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:24px;font:600 16px/1 Oswald,Arial,sans-serif;letter-spacing:.03em;text-decoration:none;color:#fff;background:#c9301f}
+.tm-btns a.tm-app{background:#f3ead7;color:#1b1714}
+.tm-btns svg{width:19px;height:19px;flex:none}
+.tm [data-follow]{display:contents}
+.tm [data-follow] button{min-height:48px;padding:0 20px;border-radius:24px;background:none;border:1.5px solid rgba(243,234,215,.55);color:#f3ead7;font:600 16px/1 Oswald,Arial,sans-serif;letter-spacing:.03em;text-transform:none;cursor:pointer}
+.tm .tm-note{font-size:15px;color:#d9cdb8}
+.tm h3{font:400 21px/1.2 'Alfa Slab One',Bevan,Georgia,serif;color:#f3ead7;margin:26px 0 12px;border:0;padding:0;letter-spacing:0;text-transform:none}
+.tm ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tm li{display:grid;grid-template-columns:34px 1fr;gap:12px}
+.tm li>i{width:34px;height:34px;border-radius:50%;background:#c9301f;color:#fff;display:flex;align-items:center;justify-content:center;font:600 17px/1 Oswald,Arial,sans-serif}
+.tm li b{display:block;font:600 17px/1.3 Oswald,Arial,sans-serif;letter-spacing:.02em}
+.tm-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0}
+.tm-shots img{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;border:2px solid #f3ead7}
+.tm-more{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:20px}
+.tm-more a{display:inline-flex;align-items:center;min-height:44px;color:#f7bdb4;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:700px){
+  .tm-in{padding:28px 30px 30px}.tm .tm-name{font-size:40px}
+  .tm-how{display:grid;grid-template-columns:1fr 330px;gap:0 34px;align-items:start}
+  .tm-shots{margin-top:26px}
+  .tm-art{aspect-ratio:auto;height:300px;object-fit:contain}
+}
+html.ros-app .tm{margin:0 -16px;border-radius:0;box-shadow:none}
+.tm [data-next] .bp-next{margin:18px 0 0}
+</style>
+<div class="tm">
+  <img class="tm-art" src="/assets/venues/tomatoes.webp" width="1024" height="500" alt="Tomatoes. Live comedy. Kill or splat.">
+  <div class="tm-in">
+    <div class="tm-kick">Venue &middot; Online, watch from home</div>
+    <h2 class="tm-name">Tomatoes</h2>
+    <p>Live stand-up you can heckle. Four comics, one minute each. You laugh or throw a tomato, then vote on who stays.</p>
+    <div class="tm-btns">
+      <a href="https://throwtomatoes.lol/" target="_blank" rel="noopener">Watch free</a>
+      <a class="tm-app" href="https://apps.apple.com/us/app/throw-tomatoes/id6845709118" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.9-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.3c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.7zM14.1 5.9c.6-.8 1.1-1.9 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.2 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Get the iPhone app</a>
+      <span data-follow></span>
+    </div>
+    <p class="tm-note">18 and over. Watching is free with a free account. <span class="tm-droid">On Android, watch in your phone&rsquo;s browser for now.</span></p>
+    <div data-next></div>
+    <div class="tm-how">
+      <div>
+        <h3>How a show works</h3>
+        <ol>
+          <li><i>1</i><span><b>Material</b>Every comic does their best minute. The crowd keeps three.</span></li>
+          <li><i>2</i><span><b>The Riff</b>A surprise topic, sixty seconds, no notes. The crowd keeps two.</span></li>
+          <li><i>3</i><span><b>The Final</b>A roast battle, head to head. The room picks who wins the Hot Mic.</span></li>
+        </ol>
+        <div class="tm-more"><a href="https://throwtomatoes.lol/?perform" target="_blank" rel="noopener">Comics: get on the show</a><a href="https://www.instagram.com/throwtomatoes.lol/" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+      <div class="tm-shots">
+        <img src="/assets/venues/tomatoes-mic.webp" width="540" height="960" loading="lazy" alt="A comic on the mic in the Tomatoes app, with Laugh and Throw buttons">
+        <img src="/assets/venues/tomatoes-vote.webp" width="540" height="960" loading="lazy" alt="The room votes on which three of four comics to keep">
+      </div>
+    </div>
+  </div>
+</div>

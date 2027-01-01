@@ -54,6 +54,38 @@ html[data-city="sea"]{--forest:#3d2670;--water:#6b55a6;--water-d:#5a4396;--water
 html[data-city="aus"]{--forest:#5a2503;--water:#4a2c1a;--water-d:#3d2314;--water-dd:#994400;--water-img:url('/water_bg-austin.png?v=2');--forest-rgb:90,37,3;--water-rgb:153,68,0;--forest-ink:#5a2503;--forest-dk:#7a3300;--forest-tint:#f4e2d0;
   --rust:#17606d;--rust-deep:#0f4750;--rust-rgb:23,96,109;--rust-tint:#dcebeb;--rust-line:#7fb0b6;--rust-text:#17606d}
 </style>
+<script>
+/* The website's listing look (Dec 31 2026, Nick): on a phone every show is one big taped photo with a dated ticket, in the
+   city's own dark color, like our social pictures. A switch gives the short rows back (saved as ros:look). A computer
+   keeps its rows, except on a member's page. The apps are untouched. px-bg = the dark page, px = the photo listings. */
+(function(){try{
+  var h = document.documentElement, mq = matchMedia('(max-width:600px)');
+  if(h.classList.contains('ros-app')) return;
+  var m = /^\/(seattle|austin)(\/|$)/.exec(location.pathname), city = m ? m[1].slice(0, 3) : 'pdx';
+  h.setAttribute('data-px', city);
+  window.rosLook = function(set, box){
+    if(set) try{ localStorage.setItem('ros:look', set); }catch(_){}
+    // A page about one member, venue or band lists its shows as photos on a computer too; the pages around them share the dark page.
+    var rows = false, at = /^#\//.test(location.hash) ? location.hash.slice(1) : location.pathname.replace(/^\/(seattle|austin)(?=\/)/, ''),
+      me = /^\/(u|venue|band)\/./.test(at), page = me || /^\/(venues|show|festivals?)(\/|\?|$)/.test(at);
+    try{ rows = localStorage.getItem('ros:look') === 'rows'; }catch(_){}
+    h.classList.toggle('px-bg', mq.matches || page);
+    h.classList.toggle('px', mq.matches ? !rows : me);
+    var t = document.querySelector('meta[name="theme-color"]');
+    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400' }[city];
+    var b = (box || document).querySelectorAll('.look-sw button,button[data-look]');
+    for(var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String((b[i].getAttribute('data-look') === 'rows') === rows));
+  };
+  rosLook();
+  window.addEventListener('hashchange', function(){ rosLook(); });
+  window.addEventListener('popstate', function(){ rosLook(); });
+  document.addEventListener('DOMContentLoaded', function(){ rosLook(); });
+  if(mq.addEventListener) mq.addEventListener('change', function(){ rosLook(); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.look-sw button'); if(b) rosLook(b.getAttribute('data-look'));
+  });
+}catch(_){}})();
+</script>
 <style>html.ros-app .foot-cities{display:none}</style>
 <style>html.ros-boot{background:var(--water-dd,#3f6555) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f3ead7'/%3E%3C/svg%3E") center 45%/44px 55px no-repeat;height:100%;overflow:hidden}html.ros-boot body{visibility:hidden}</style>
 <!-- Impact.com publisher verification: proves ownership of the domain for the affiliate
@@ -907,7 +939,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
     .controls-inner .ctl-row + .ctl-row{display:none}
     .controls-inner .phone-browse{display:inline-flex;position:relative;flex:0 0 auto;min-height:44px;box-sizing:border-box;padding:0;align-items:center}
     .controls-inner .phone-browse svg{position:absolute;left:12px;pointer-events:none}
-    .controls-inner .phone-browse select{height:44px;box-sizing:border-box;padding:0 4px 0 30px;margin:0;cursor:pointer;width:106px}
+    .controls-inner .phone-browse select{height:44px;box-sizing:border-box;padding:0 4px 0 30px;margin:0;cursor:pointer;width:106px;-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23f3ead7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 11px center/13px no-repeat}
     .controls-inner .phone-browse svg{left:9px}
     /* Pull the feed up under the search row (Sep 22 2026, Nick). */
     .controls{padding-bottom:10px}
@@ -1109,6 +1141,9 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   @media(max-width:600px){.nlb{margin:12px 0}.nlb-pic{flex-basis:86px}.nlb-pic i{transform:scale(.235);margin-left:-232px}.nlb-b{padding:15px 15px 15px 4px}.nlb h3{font-size:19px}.nlb p{font-size:14.5px;margin-bottom:11px}.nlb form{flex-direction:column}.nlb button,.nlb input{width:100%;flex:none}}
   .static-body{font-family:'Bitter',Georgia,serif;font-size:16px;line-height:1.6;color:var(--cream)}
   .static-body p{margin:0 0 14px}
+  .static-body .faq-h{font-family:'Alfa Slab One',serif;font-weight:400;font-size:23px;margin:30px 0 14px}
+  .static-body h3{font-family:'Bitter',Georgia,serif;font-weight:700;font-size:17px;line-height:1.35;margin:20px 0 4px}
+  html.ros-app .faq-promo{display:none}
   .static-body a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
   .foot-links{margin-top:18px;font-size:14px}
   .foot-links + .foot-links{margin-top:9px}
@@ -1468,6 +1503,205 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .cmt-signin-btn{margin-left:0}
 }
 </style>
+<style>
+/* ===== PHOTO LISTINGS (Dec 31 2026, Nick) ===== html.px = one cream card per show, photo on top (Nick, same day: the taped photo with a ticket and pills was "kind of a lot" and "hard to figure out what to click on"; now the whole card opens the show, only the heart is separate); html.px-bg = the city's dark, rainy page.
+   rosLook() at the top of the file turns them on. One listing per row, always (Nick). */
+html{--px-bg:#2f4539;--px-deep:#263a2f;--px-tk:#b5562b;--px-tape:rgba(235,155,95,.9)}
+html[data-px="sea"]{--px-bg:#3d2670;--px-deep:#2f1c58;--px-tk:#7a5bc4;--px-tape:rgba(196,178,236,.9)}
+html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:rgba(240,163,95,.9)}
+.s-tk,.s-go,.soon,.look-sw{display:none}
+.px .list:not(.plain) .scard{cursor:pointer}
+.px-bg body,.px-bg .foot-bar{background:var(--px-bg)}
+.px-bg .masthead{background:var(--px-deep)}
+.px-bg .results-wrap .venue-most-k{color:var(--cream);opacity:.85}
+.px-bg .controls{background:var(--px-bg);border-top-color:transparent}
+.px-bg .results-wrap{background:var(--px-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23fff' stroke-opacity='.13' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M28 40l-6 21M120 96l-7 25M214 30l-5 18M330 74l-7 24M372 180l-5 19M64 214l-6 22M176 268l-7 24M288 236l-5 19M20 356l-5 18M142 402l-7 25M250 380l-6 20M352 344l-7 24M84 512l-6 21M206 540l-5 18M310 494l-7 25M380 566l-6 20'/%3E%3C/svg%3E")}
+@media(max-width:600px){
+  .px-bg .look-sw{display:flex;justify-content:flex-end;gap:0;margin:14px 0 -8px}
+  .px-bg .pf-page .look-sw{margin:-10px 0 16px}
+  .look-sw button{min-height:40px;padding:0 15px;border:1px solid rgba(243,234,215,.45);background:none;color:var(--cream);font:500 14px 'Oswald',sans-serif;letter-spacing:.03em;cursor:pointer}
+  .dayhead:has(.look-sw){display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding-bottom:10px}
+  .dh-day{grid-column:1/-1;grid-row:1}
+  .dayhead .heat-btn{grid-column:2;grid-row:1;justify-self:end;margin:0}
+  .dayhead .count{grid-column:1}
+  .px-bg .dayhead .look-sw{grid-column:2;grid-row:2;margin:0;text-shadow:none}
+  .look-sw button:first-child{border-radius:20px 0 0 20px}
+  .look-sw button:last-child{border-radius:0 20px 20px 0;border-left:0}
+  .look-sw button[aria-pressed="true"]{background:var(--cream);color:var(--ink);font-weight:600}
+}
+.px .list:not(.plain){display:flex;flex-direction:column;gap:22px;padding:6px 0 8px}
+.px .list:not(.plain) .scard{display:flex;flex-direction:column;min-height:0;background:#f8f1e0;color:var(--ink);border:0;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.35);overflow:hidden;isolation:isolate}
+.px .list:not(.plain) .scard:hover{transform:none}
+.px .list:not(.plain) .s-media{display:block;align-self:stretch;width:auto;aspect-ratio:5/4;min-height:0;background:var(--px-bg);border-radius:0}
+.px .list:not(.plain) .s-img{object-position:50% 28%}
+.px .list:not(.plain) .s-scrim{background:none}
+/* No picture, or it didn't load: the city's raindrop. */
+.px .list:not(.plain) .s-tile{background:url(/assets/drop-pdx.png?v=2) center/auto 86% no-repeat!important}
+.px[data-px="sea"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-sea.png?v=2)!important}
+.px[data-px="aus"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-aus.png?v=2)!important}
+.px .list:not(.plain) .s-tile-t{display:none}
+.px .list:not(.plain) .s-under{display:contents}
+.px .list:not(.plain) .s-body{align-self:stretch;flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:14px 16px 17px;text-align:left}
+.px .list:not(.plain) .s-title{margin:0;font-size:26px;line-height:1.12;text-wrap:balance}
+.px .list:not(.plain) .s-title .rtitle{color:var(--ink)}
+.px .list:not(.plain) .s-when,.px .list:not(.plain) .s-sub>:is(.s-time,.s-date,.s-venue,.rdot,.s-brk){display:none}
+.px .list:not(.plain) .s-sub{order:3;justify-content:flex-start;gap:6px 8px}
+.px .list:not(.plain) .s-sub :is(.s-nb,.s-age:not(.s-sold,.s-miracle)){display:none}
+.px .list:not(.plain) .s-sub:not(:has(.s-sold,.s-miracle,.follow-reason)){display:none}
+.px .list:not(.plain) .s-sub .follow-reason{color:#5a4636;background:none;padding:0;font-size:14px}
+.px .list:not(.plain) .s-sub .s-sold{background:var(--ink);color:var(--cream);font-size:13px;padding:4px 10px}
+.px .list:not(.plain) .s-sub .s-miracle{background:#e3b23c;color:#3a2a10}
+.px .list:not(.plain) .s-tk{order:2;display:block;color:#5a4636;font:400 17px/1.4 'Bitter',Georgia,serif}
+.px .s-tk-d{white-space:nowrap}
+.px .list:not(.plain) .s-go{order:5;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;margin-top:9px;padding:0 20px;border-radius:22px;background:var(--rust);color:#fff;font:600 16px 'Oswald',sans-serif;letter-spacing:.02em;text-decoration:none}
+.px .list:not(.plain) .s-go::after{content:"";width:7px;height:7px;margin-left:10px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.px .s-tk-v{overflow-wrap:anywhere}
+.px .list:not(.plain) .scard:hover .rtitle{text-decoration:underline;text-underline-offset:4px}
+.px .list:not(.plain) .s-tally{order:4;margin:0;color:#5a4636;opacity:1;font-size:15px}
+.px .list:not(.plain) .s-tally .t-you{color:var(--rust-deep)}
+.px .list:not(.plain) .s-tally .av{vertical-align:middle}
+.px .list:not(.plain) .s-foot{align-self:stretch;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;padding:0}
+.px .list:not(.plain) .s-foot:has(.promo-x){padding:0 16px 17px}
+.px .list:not(.plain) .s-foot :is(.listen,.plan-btn,.promo-x){order:0;align-self:center;min-height:38px;box-sizing:border-box;padding:0 16px;font-size:12.5px;display:inline-flex;align-items:center}
+.px .list:not(.plain) .s-foot :is(.listen,.plan-btn){display:none}
+.px .list:not(.plain) .s-foot .heart{position:absolute;z-index:4;top:14px;right:14px;order:0;margin:0;min-width:44px;height:44px;box-sizing:border-box;padding:0 10px;justify-content:center;border-radius:22px;background:rgba(248,241,224,.95);color:var(--ink);opacity:1}
+.px .list:not(.plain) .s-foot .heart.on{color:var(--rust)}
+.px .list:not(.plain) .pick-mod-feed{left:14px;top:14px;bottom:auto;padding:0;z-index:4}
+/* A computer: a member's page, still one show per row, photo beside the words. */
+@media(min-width:601px){
+  .px .list:not(.plain) .scard{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr}
+  .px .list:not(.plain) .s-media{grid-column:1;grid-row:1/-1}
+  .px .list:not(.plain) .s-body{grid-column:2;grid-row:2;padding:0 24px}
+  .px .list:not(.plain) .s-foot{grid-column:2;grid-row:3}
+  .px .list:not(.plain) .s-foot:has(.promo-x){padding:12px 24px 0}
+  .px .list:not(.plain) .s-foot .heart{right:auto;left:242px}
+}
+/* A phone: one show at a time (Dec 31 2026, Nick: "why does it work so well on the apps?", then picked this over the cards by scrolling
+   both). The poster fills the screen like the app's Swipe card, the name sits on it, and a tap anywhere but the heart opens the show.
+   A gold (paid) spot stays a card. A sideways poster is shown whole over a blurred copy of itself (.s-wide, set as it loads). */
+@media(max-width:600px){
+  html.px{scroll-snap-type:y proximity;scroll-padding-top:120px}
+  /* One flick up = one show (Jan 1 2027, Nick: "you should kind of flick it up ... like kind of a modified scroll"). On the home feed
+     every stop is firm; pages with more on them (a venue's top, a member's) keep the gentler pull. */
+  html.px:has(#results>.daygroup){scroll-snap-type:y mandatory}
+  html.px:has(#results>.daygroup) :is(.controls,.nlb,.feed-extra,.scard.promo){scroll-snap-align:start}   /* .controls: the top of the page */
+  html.px:has(#results>.daygroup) .foot-bar{scroll-snap-align:end}
+  .px .dayhead+.list>.scard:first-child{scroll-margin-top:64px}   /* a new day's date stays in sight */
+  .px .list:not(.plain){gap:26px}
+  html:not(.ros-app) .controls{padding:12px 0 8px}
+  html:not(.ros-app) .results-wrap{padding-top:4px}
+  .px .list:not(.plain) .scard:not(.promo){position:relative;display:block;height:calc(100vh - 210px);height:calc(100svh - 210px);min-height:430px;max-height:640px;background:#20130c;border-radius:18px;scroll-snap-align:start;scroll-snap-stop:always}
+  /* The very first show is already on screen at the top of the page: it fits whole there, and is no second stop. */
+  .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child{scroll-snap-align:none;height:calc(100svh - 285px);min-height:340px}
+  .px .list:not(.plain) .scard:not(.promo) .s-media{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+  .px .list:not(.plain) .scard:not(.promo) .s-img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .px .list:not(.plain) .scard:not(.promo) .s-wide .s-img{object-fit:contain;object-position:50% 22%}
+  .px .list:not(.plain) .scard:not(.promo) .s-wide .s-tile{background:var(--pic) center/cover!important;filter:blur(22px) brightness(.55);transform:scale(1.15)}
+  .px .list:not(.plain) .scard:not(.promo) .s-media:not(:has(.s-img:not(.s-img--broken))) .s-tile{background-position:50% 18%!important;background-size:auto 66%!important}
+  .px .list:not(.plain) .scard:not(.promo) .s-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,8,.95) 0,rgba(20,12,8,.8) 24%,rgba(20,12,8,0) 52%)}
+  .px .list:not(.plain) .scard:not(.promo) .s-img--broken~.s-scrim{display:none}
+  .px .list:not(.plain) .scard:not(.promo) .s-under{display:block}
+  .px .list:not(.plain) .scard:not(.promo) .s-body{position:absolute;left:0;right:0;bottom:0;z-index:3;background:none;padding:0 20px 22px;pointer-events:none}
+  .px .list:not(.plain) .scard:not(.promo):not(:has(.s-img:not(.s-img--broken))) .s-body{padding-top:70px;background:linear-gradient(to top,rgba(20,12,8,.82) 0,rgba(20,12,8,.62) 60%,rgba(20,12,8,0) 100%);border-radius:0 0 18px 18px}
+  .px .list:not(.plain) .scard:not(.promo) .s-title{font-size:32px;line-height:1.08}
+  .px .list:not(.plain) .scard:not(.promo) .s-title .rtitle{color:#f8f1e0}
+  .px .list:not(.plain) .scard:not(.promo) :is(.s-tk,.s-tally,.s-tally .t-you,.s-sub .follow-reason){color:#f3ead7}
+  .px .list:not(.plain) .scard:not(.promo) .s-tk{font-size:18px}
+  .px .list:not(.plain) .scard:not(.promo) .s-sub .s-sold{background:#f3ead7;color:#3a2a10}
+  .px .list:not(.plain) .scard:not(.promo) .s-go{display:none}
+}
+/* The member's page itself */
+.px-bg .pf-head{position:relative;background:#f8f1e0;border-radius:6px;padding:20px 18px;margin:24px 0 36px;color:var(--ink);box-shadow:0 7px 14px rgba(0,0,0,.35)}
+.px-bg .pf-head::before{content:"";position:absolute;top:-11px;left:calc(50% - 46px);width:92px;height:22px;background:var(--px-tape);transform:rotate(-2deg)}
+.px-bg .pf-head :is(.pf-handle,.pf-you,.pf-meta,.pf-counts,.pf-count){color:#5a4636;opacity:1}
+.px-bg .pf-head .pf-handle,.px-bg .pf-head .pf-meta,.px-bg .pf-head .pf-counts{font-size:15px}
+.px-bg .pf-counts .pf-count{margin-left:0;text-decoration-color:rgba(74,53,38,.45)}
+.px-bg .pf-head .pf-follow{border-color:var(--rust);color:var(--rust-deep)}
+.px-bg .pf-head .pf-follow:not(.is-following):not(.is-requested):not(.pf-message){background:var(--rust);color:#fff}
+.px-bg .pf-head :is(.pf-blocked,.blk-more){color:var(--ink)}
+.px-bg .pf-section{margin-bottom:46px}
+.px-bg .pf-section-head{font:400 21px/1.2 'Alfa Slab One',serif;letter-spacing:0;text-transform:none;opacity:1;margin-bottom:14px}
+.px-bg .pf-section-head :is(.count,.pf-count){font:500 16px 'Oswald',sans-serif;opacity:.8;margin-left:6px}
+.px-bg .pf-prize,.px-bg .pf-stub-how{font-size:15px;opacity:.95}
+.px-bg .pf-stubs{background:none;padding:0}
+@media(min-width:601px){.px-bg .pf-head{padding:24px 28px}.px-bg .pf-name{font-size:32px}.px-bg .pf-section-head{font-size:25px}}
+
+/* A venue's page (Dec 31 2026): band-page top, then its calendar by month. The room's name and neighborhood are said once, up top. */
+.vp-addr{font-size:15px;margin:-6px 0 12px;opacity:.92}
+.vp .bp-b{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+.vp .bp-nt{line-height:1.2;margin:2px 0}
+.vp .bp-hero:after{background:linear-gradient(to top,rgba(18,24,24,.97) 0%,rgba(18,24,24,.86) 45%,rgba(18,24,24,.6) 65%,rgba(18,24,24,.12) 100%)}
+.vp-wall{position:absolute;inset:-14px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:5px;transform:rotate(-2deg) scale(1.04)}
+.vp-wall i{background:var(--px-deep,#24382f) center 25%/cover}
+.vp .bp-hero{background-color:var(--px-deep)}.vp .bp-kick,.vp-addr{text-shadow:0 1px 3px rgba(0,0,0,.8)}.vp .bp-kick{font-size:14px;opacity:1}
+.vp-wall.n1{grid-template-columns:1fr;inset:0;transform:none}.vp-wall.n2{grid-template-columns:1fr 1fr}.vp-wall.n3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:600px){.vp-wall.n4{grid-template-columns:1fr 1fr}.vp-wall.n8{grid-template-columns:repeat(3,1fr)}.vp-wall.n8 i:nth-child(n+7){display:none}}
+.vp .venue-tabs{margin:20px 0 4px}
+.vp .venue-tab{min-height:44px;padding:6px 18px;font-size:14px}
+.vp-list .bp-sec{font-size:23px;margin:30px 0 12px}
+.vp-list :is(.s-nb,.s-venue,.s-tk-v,.s-tk-s){display:none!important}
+.bp-seeall{min-height:44px}
+.vp-dir{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px!important}
+.vp-dir .venue-chip-wrap,.vp-dir .venue-chip{display:flex!important;width:100%}
+.vp-dir .venue-chip{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px!important;min-height:62px;align-items:center;box-sizing:border-box}
+.vp-dir .vc-name{font-size:16px!important;line-height:1.25}
+.vp-dir .vc-hood{grid-row:2;font-size:12.5px!important}
+.vp-dir .vc-count{grid-column:2;grid-row:1/3}
+
+/* A show's page on a phone (Dec 31 2026): the photo, then one full-width ticket button and three even ones, sized for a thumb. */
+@media(max-width:600px){
+  .px-bg .show-detail-card{display:block;border-top:0;overflow:hidden}
+  .px-bg .show-detail-card .show-actions{display:grid;grid-template-columns:46px repeat(3,auto);gap:8px}
+  .px-bg .show-detail-card .show-actions>*{min-height:46px;box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:center;font-size:14px;padding:0 6px;border-radius:23px}
+  .px-bg .show-detail-card .show-actions>:is(.tix,.iwt-btn){grid-column:1/-1;min-height:50px;font-size:17px;border-radius:25px}
+  .px-bg .show-detail-card .show-actions .listen{background:none;color:var(--rust);border:1.5px solid var(--rust)}
+  .px-bg .show-detail-card .show-actions .heart{width:46px;border:1.5px solid rgba(181,86,43,.45)}
+  .px-bg .show-detail-card .resale-btn{display:flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;border-radius:23px;font-size:15px}
+}
+
+/* ===== PROMOTED SHOW OR VENUE (Dec 31 2026, Nick) ===== A normal listing in a gold skin, a small Ad line by the name, and
+   the golden ticket tucked behind the photo. */
+.scard.promo{overflow:visible;isolation:isolate;border-top-color:#e3b23c;background:#fdf0c4;box-shadow:0 0 0 3px #e3b23c,0 6px 14px rgba(20,40,30,.3);margin-top:20px}
+.promo .s-media{border-radius:5px 0 0 9px}
+.promo-ad{font:500 13px/1.3 'Oswald',sans-serif;letter-spacing:.03em;color:var(--ink)}
+.promo-ad b{display:inline-block;border:1px solid;border-radius:3px;padding:0 5px;margin-right:6px;font-weight:600}
+.promo a.promo-x{display:inline-flex;align-items:center;justify-content:center;background:var(--rust);color:#fff;border-radius:999px;padding:6px 12px;font:600 11px 'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.promo-r{display:block;padding:7px 0;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3}
+.promo-r span{display:block;font:600 13.5px/1.3 'Oswald',sans-serif;color:var(--rust-deep)}
+.promo-r:hover,.promo .promo-all:hover{text-decoration:underline;text-underline-offset:3px}
+.promo-shade{position:absolute;inset:0;z-index:4;border-radius:6px;background:rgba(20,14,10,.6);opacity:0;transition:opacity .35s;pointer-events:none}
+.promo-shade.on{opacity:1;pointer-events:auto}
+.promo-gt{position:absolute;z-index:1;box-sizing:border-box;right:28px;top:-27px;width:140px;height:23px;padding:0;border:0;border-radius:7px 7px 0 0;cursor:pointer;text-align:center;color:#3a2a10;background:linear-gradient(100deg,#d9a02a,#f6dc8a 45%,#e3b23c 75%,#c98f1f);box-shadow:0 3px 9px rgba(0,0,0,.35);
+  transition:right .6s cubic-bezier(.2,.9,.3,1.1),top .6s cubic-bezier(.2,.9,.3,1.1),width .5s,height .5s,transform .6s}
+.promo-gt::before{content:"";position:absolute;inset:5px 5px 0;border:2px dashed rgba(58,42,16,.45);border-bottom:0;border-radius:4px 4px 0 0}
+.promo-gt::after{content:"";position:absolute;inset:-16px -12px 0}   /* easier to tap than it looks */
+.promo-gt>*{display:none}
+.promo-gt strong{margin:22px 16px 0;font:400 23px/1.15 'Alfa Slab One',serif}
+.promo-gt span{margin:5px 16px 11px;font:500 15px/1.35 'Bitter',Georgia,serif}
+.promo-gt em{position:relative;z-index:1;padding:14px 22px;border-radius:7px;background:#3a2a10;color:#f6dc8a;font:600 16px/1 'Oswald',sans-serif}
+/* The twitch that catches the eye (Nick: "I like that it kind of glitches"). */
+.promo-gt:not(.out){animation:promoPeek 5s 1.5s infinite}
+@keyframes promoPeek{0%,86%,100%{translate:0 0;rotate:0deg}89%{translate:-3px -8px;rotate:-3deg}92%{translate:1px 0;rotate:1deg}95%{translate:-2px -6px;rotate:-2deg}}
+.promo-gt.out{z-index:5;width:min(280px,92%);height:166px;right:calc(50% - min(140px,46%));top:calc(50% - 83px);border-radius:9px;transform:rotate(-3deg);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.promo-gt.out::before{inset:7px;border-bottom:2px dashed rgba(58,42,16,.45);border-radius:5px}
+.promo-gt.out::after{display:none}
+.promo-gt.out>*{display:block;animation:promoIn .3s .2s both}
+.promo-gt.out em{display:inline-block}
+@keyframes promoIn{from{opacity:0}to{opacity:1}}
+.promo-gt:focus-visible,.promo a:focus-visible{outline:3px solid #f3b560;outline-offset:2px}
+.px .list:not(.plain) .scard.promo{margin-top:12px}
+.px .list:not(.plain) .scard.promo{background:#fdf0c4;overflow:visible;box-shadow:0 0 0 3px #e3b23c,0 5px 14px rgba(0,0,0,.35)}
+.px .list:not(.plain) .promo .s-media{border-radius:12px 12px 0 0;overflow:hidden}
+.px .promo-ad{color:var(--ink);font-size:14px}
+.px .promo .soon{display:none;font:600 18px/1.25 'Oswald',sans-serif;color:var(--rust-deep);letter-spacing:.02em}
+.px .promo .promo-list{order:1;align-self:stretch}
+.px .promo-r{font-size:17px;padding:9px 0}.px .promo-r span{font-size:15px}
+.px .promo-gt:not(.out){top:-28px;width:150px;height:74px;border-radius:7px;transform:rotate(8deg)}
+.px .promo-gt:not(.out)::before{inset:5px;border-bottom:2px dashed rgba(58,42,16,.45)}
+@media(max-width:600px){.px .promo-gt.out{top:36px}.px .promo-shade{bottom:auto;aspect-ratio:5/4;border-radius:12px 12px 0 0}}
+@media(min-width:601px){.px .list:not(.plain) .promo .s-media{border-radius:12px 0 0 12px}}
+@media(prefers-reduced-motion:reduce){.promo-gt,.promo-gt>*,.promo-shade{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -1573,7 +1807,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
         <button type="button" class="mast-join" id="mastJoinBtn" hidden><span class="mj-long">Sign up / Sign in</span><span class="mj-short">Sign up / in</span><span class="mj-app">Sign in</span></button>
         <div class="quick-menu" id="quickMenu">
           <button class="auth-pill quick-menu-btn" id="quickMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
             <span class="quick-menu-caret">&#9662;</span>
           </button>
           <div class="quick-menu-list" id="quickMenuList" hidden>
@@ -1784,7 +2018,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   <div class="foot-correct"><a href="#/submit">Send in a show</a> &middot; <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Report a mistake</a></div>
   <div class="foot-links foot-when"><a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">Venues</a></div>
   <div class="foot-links foot-cities"><a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a></div>
-  <div class="foot-links foot-small"><a href="#/about">About</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
+  <div class="foot-links foot-small"><a href="#/about">About &amp; FAQ</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
   <div class="foot-small">&copy; 2026 Scholls Development LLC</div>
 </footer>
 <!-- GoatCounter: visit counts, no cookies, no identification. The code is
@@ -1881,6 +2115,12 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 
 <!-- Bump ?v= whenever sampler/artist-resolver.js changes, or browsers keep the old copy (Dec 11 2026). -->
 <script src="/sampler/artist-resolver.js?v=20261231a"></script>
+<script>
+// The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
+// no-poster pictures keep their birds and boats but not their own rain.
+if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
+  (function(s){ s.src = '/assets/page-rain.js?v=20261231a'; s.setAttribute('data-on', '.scard'); document.head.appendChild(s); })(document.createElement('script')); }
+</script>
 <script src="/assets/live-drop.js?v=20270101a" defer></script>
 <script>
     const SHOW_IMAGES = true;
@@ -3629,6 +3869,100 @@ function drawDaysInPieces(wrap, days, drawDay){
   };
 }
 
+// ===== PROMOTED SHOWS AND VENUES (Dec 31 2026, Nick) =====
+// One paid spot in the plain list, after the eighth show (the fifth big photo on a phone), read from /promoted.json. It
+// runs from the day it's paid for until the show, so it always says its own date. Nick's rules: only shows and venues we
+// already list, a normal listing in a gold skin with a small "Ad" line (the FTC wants it said), and every one brings the
+// fan a deal: a golden ticket tucked behind the photo twitches, a tap slides it out. Everyone who finds it gets the same code, so nothing is
+// won by chance. Website only: the apps need a way to report an ad first (Apple 2.5.18).
+// An entry: {"id","city":"pdx","show":"<slug>" or "venue":"<name>","paidBy","deal":"$5 off","how":"Use code RAIN at
+// checkout","code":"RAIN","tickets":"<where the code works>","from":"2027-01-20","to":"2027-01-28","draft":true}.
+// A draft shows only at ?promo=<id>, so the promoter can approve it. No deal, a past or sold-out show: no box.
+const PROMO_AFTER = 8, PROMO_AFTER_PHOTOS = 5, PROMO_FOUND = new Set(), PROMO_COUNTED = new Set();
+let PROMO_P = null;
+function promoLoad(){
+  if(!PROMO_P) PROMO_P = fetch('/promoted.json?v=' + Math.floor(Date.now() / 600000)).then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(a){ return Array.isArray(a) ? a : []; }).catch(function(){ return []; });
+  return PROMO_P;
+}
+function promoCount(id, what){
+  const path = 'promo/' + id + '/' + what;
+  if(PROMO_COUNTED.has(path)) return;
+  PROMO_COUNTED.add(path);
+  try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: 'Promoted: ' + what, event: true }); }catch(_){}
+}
+function promoShows(p){
+  const today = cityToday();
+  return state.shows.filter(function(s){ return s.date >= today && !s.soldOut && (p.show ? s._slug === p.show : s.venue === p.venue); })
+    .sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+}
+function promoPick(list){
+  const today = cityToday(), city = currentCity(), want = new URLSearchParams(location.search).get('promo');
+  const ok = list.filter(function(p){
+    return p && p.id && p.city === city && p.paidBy && p.deal && p.how && p.code && (!!p.show !== !!p.venue)
+      && (want ? p.id === want : !p.draft && p.from <= today && today <= p.to) && promoShows(p).length;
+  });
+  return ok[0] || null;
+}
+function promoWhen(s){
+  return new Date(s.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + (s.time ? ' \u00b7 ' + showTimes(s) : '');
+}
+async function mountPromo(wrap){
+  if(document.documentElement.classList.contains('ros-app')) return;
+  const first = wrap.querySelector('.scard');
+  const p = promoPick(await promoLoad());
+  if(!p || !first || !first.isConnected || wrap.querySelector('.promo')) return;
+  const after = document.documentElement.classList.contains('px') ? PROMO_AFTER_PHOTOS : PROMO_AFTER;
+  const cards = wrap.querySelectorAll('.scard'), at = cards[Math.min(after, cards.length) - 1];
+  const shows = promoShows(p), s = shows[0], out = PROMO_FOUND.has(p.id);
+  const web = function(u){ return /^https:\/\//.test(u || '') ? u : ''; };
+  const tix = web(p.tickets) || web(s.venueUrl);
+  // The listing everyone else gets (listOf), dressed in gold. It carries no id or slug of its own: those belong to the
+  // show's normal listing, which stays where it is on its own day.
+  const box = listOf([s], true).firstElementChild;
+  box.classList.add('promo'); box.removeAttribute('id'); delete box.dataset.showid; delete box.dataset.slug;
+  box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Ad, paid for by ' + p.paidBy);
+  const title = box.querySelector('.s-title');
+  title.insertAdjacentHTML('beforebegin', '<div class="promo-ad"><b>Ad</b>Paid for by ' + esc(p.paidBy) + '</div>');
+  if(p.show){
+    title.insertAdjacentHTML('afterend', '<div class="soon">' + (s.date === cityToday() ? 'Tonight' : 'Coming up ' + new Date(s.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + '</div>');
+  } else {
+    title.innerHTML = '<a class="rtitle promo-all" href="#/venue/' + encodeURIComponent(venueSlug(p.venue)) + '" data-venue="' + esc(p.venue) + '">' + esc(p.venue) + '</a>';
+    box.querySelectorAll('.s-tk,.s-go,.s-sub,.s-tally,.s-foot').forEach(function(x){ x.remove(); });
+    title.insertAdjacentHTML('afterend', '<div class="promo-list">' + shows.slice(0, 3).map(function(x){
+      return '<a class="promo-r" href="#/show/' + encodeURIComponent(x._slug) + '"><span>' + esc(promoWhen(x)) + '</span>' + esc(x.title) + '</a>'; }).join('') + '</div>');
+  }
+  const foot = box.querySelector('.s-foot');
+  if(foot && tix) foot.firstElementChild.insertAdjacentHTML('afterend', '<a class="promo-x" href="' + esc(tix) + '" target="_blank" rel="noopener sponsored">Tickets</a>');
+  box.insertAdjacentHTML('beforeend', '<div class="promo-shade' + (out ? ' on' : '') + '"></div><button type="button" class="promo-gt' + (out ? ' out' : '') + '" aria-label="' + (out ? 'Copy code ' + esc(p.code) : 'Golden ticket') + '">'
+    + '<strong>You found it: ' + esc(p.deal) + '</strong><span>' + esc(p.how) + '</span><em>Copy code</em></button>');
+  const gt = box.querySelector('.promo-gt'), em = gt.querySelector('em'), shade = box.querySelector('.promo-shade');
+  box.addEventListener('click', function(e){
+    if(e.target.closest('a,button,.promo-shade')) return;
+    if(p.show) location.hash = '#/show/' + encodeURIComponent(s._slug); else openVenue(p.venue);   // a short row's photo opens the picture and never gets here
+  });
+  gt.addEventListener('click', async function(){
+    if(!gt.classList.contains('out')){
+      gt.classList.add('out'); shade.classList.add('on');
+      gt.setAttribute('aria-label', 'You found it: ' + p.deal + '. ' + p.how + '. Copy code ' + p.code);
+      PROMO_FOUND.add(p.id); promoCount(p.id, 'found'); return;
+    }
+    promoCount(p.id, 'copied');
+    try{ await navigator.clipboard.writeText(p.code); em.textContent = 'Copied'; }catch(_){ em.textContent = 'Code: ' + p.code; }
+  });
+  // A tap beside the ticket tucks it back, so the listing can be seen again.
+  shade.addEventListener('click', function(){
+    gt.classList.remove('out'); shade.classList.remove('on'); em.textContent = 'Copy code';
+    gt.setAttribute('aria-label', 'Golden ticket'); PROMO_FOUND.delete(p.id);
+  });
+  const x = box.querySelector('.promo-x'); if(x) x.addEventListener('click', function(){ promoCount(p.id, 'tickets'); });
+  at.insertAdjacentElement('afterend', box);
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); promoCount(p.id, 'seen'); } }, { threshold: .5 });
+    io.observe(box);
+  }
+}
+
 function syncFollowingPill(){
   const p = document.getElementById('followingPill'); if(!p) return;
   p.hidden = !state._signedIn;
@@ -3852,6 +4186,8 @@ function render(){
   { const bc = bandMatchChips(); if(bc) wrap.appendChild(bc); }
   { const vc = venueMatchChips(); if(vc) wrap.appendChild(vc); }
 
+  if(PX_CARDS) wrap.appendChild(lookSwitch());
+
   if(state.byHood && !state.picks){
     // DAY-first, NEIGHBORHOOD-second: day headers in date order, each containing
     // alphabetical neighborhood sub-headers with that day's shows beneath.
@@ -3893,6 +4229,8 @@ function render(){
       if(_nlBox){ _nlBox = false; mountNlBox(g); }
       return g;
     });
+    if(plainHome) mountPromo(wrap);
+    if(PX_CARDS && matchMedia('(max-width:600px)').matches) firstShowUp(wrap);
   } else {
     wrap.appendChild(listOf(list, true));
   }
@@ -4756,6 +5094,61 @@ function timeKey(t){
   return `${String(h).padStart(2,'0')}:${m[2]||'00'}`;
 }
 
+// A venue's own website: the address its listings link to, only when that address carries the venue's own name, so a
+// promoter's or ticket seller's site is never called the venue's. Same rule as venue_site() in seo_pages.py.
+function venueSite(name, rows){
+  const n = {};
+  (rows || []).forEach(function(s){ try{ const h = new URL(s.venueUrl).hostname.toLowerCase(); n[h] = (n[h] || 0) + 1; }catch(_){} });
+  const host = Object.keys(n).sort(function(a, b){ return n[b] - n[a]; })[0];
+  if(!host || n[host] * 2 < rows.length || /^(tickets?|\w*cal(endar)?|shows|events?|app)\./.test(host)) return '';
+  const own = (host.split('.').slice(-2)[0] || '').replace(/[^a-z0-9]/g, '');
+  const words = String(name || '').toLowerCase().replace(/['\u2019]/g, '').match(/[a-z0-9]{4,}/g) || [];
+  const plain = /^(theat(er|re)|hall|lounge|room|club|music|comedy|house|public|tavern|center|centre|cafe|station|live|saloon|studios?|arts?|portland|seattle|austin|street|brewing|brewery|jazz|amphitheat(er|re)|ballroom|auditorium|wine|beer|garden|market|park|with|from|north|south|east|west)$/;
+  return words.some(function(w){ return !plain.test(w) && own.indexOf(w) >= 0; }) ? 'https://' + host + '/' : '';
+}
+// Some venues bring their own top (Tomatoes: a show you watch at home). It lives in /assets/venues/<slug>.html, and the
+// search-engine page (seo_pages.py) and the app show the same file.
+const VENUE_OWN = {};
+function venueOwnTop(name){
+  const k = venueSlug(name);
+  if(!VENUE_OWN[k]) VENUE_OWN[k] = fetch('/assets/venues/' + k + '.html').then(function(r){ return r.ok ? r.text() : ''; })
+    .then(function(h){   // no App Store button on an Android phone
+      if(!/Android/i.test(navigator.userAgent)) return h;
+      const d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll('.tm-app').forEach(function(x){ x.remove(); }); return d.innerHTML;
+    }).catch(function(){ delete VENUE_OWN[k]; return ''; });
+  return VENUE_OWN[k];
+}
+// A venue's shows by month, 30 at a time: some rooms have 200 on the books.
+function venueCalendar(host, rows){
+  const box = document.createElement('div'); box.className = 'vp-list'; host.appendChild(box);
+  const more = document.createElement('button'); more.type = 'button'; more.className = 'bp-seeall';
+  let shown = 0, month = '', list = null;
+  function batch(){
+    const chunk = rows.slice(shown, shown + 30); shown += chunk.length;
+    for(let i = 0; i < chunk.length;){
+      const m = chunk[i].date.slice(0, 7); let j = i;
+      while(j < chunk.length && chunk[j].date.slice(0, 7) === m) j++;
+      const part = listOf(chunk.slice(i, j), true);
+      if(m === month && list) while(part.firstChild) list.appendChild(part.firstChild);
+      else {
+        const h = document.createElement('h3'); h.className = 'bp-sec';
+        h.textContent = new Date(m + '-15T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        box.appendChild(h); box.appendChild(part); list = part; month = m;
+      }
+      i = j;
+    }
+    more.textContent = 'Show more (' + (rows.length - shown) + ')';
+    if(shown >= rows.length) more.remove();
+  }
+  batch();
+  if(shown < rows.length){ more.addEventListener('click', batch); host.appendChild(more); }
+}
+// The picture behind a venue's name, website and app: a wall of its next posters.
+function venueWall(rows){
+  const p = [...new Set(rows.map(s => s.imageUrl).filter(u => /^https?:/.test(u || '')))].slice(0, 8);
+  if(p.length < 8 && p.length > 4) p.length = 4;
+  return p.length ? '<div class="vp-wall n' + p.length + '" aria-hidden="true">' + p.map(u => '<i style="background-image:url(\'' + esc(u).replace(/'/g, '%27') + '\')"></i>').join('') + '</div>' : '';
+}
 function renderVenues(){
   const wrap = $('#results');
   wrap.innerHTML = "";
@@ -4797,21 +5190,48 @@ function renderVenues(){
     const first = vshows[0] || { neighborhood: vinfo.neighborhood || '', address: vinfo.address || '' };
     $('#resultCount').textContent = vshows.length ? `${vshows.length} show${vshows.length>1?'s':''} found` : "No upcoming shows";
     const head = document.createElement('div');
-    head.className = 'venue-header';
-    head.innerHTML = `<h2 class="venue-name">${esc(state.selectedVenue)}${heartFav(venueFavKey(state.selectedVenue), state.selectedVenue, 'venue')}</h2>`
-      + `<div class="venue-info">${esc(first.neighborhood||'')}</div>`
-      + (mapsHref(first.address, state.selectedVenue)
-          ? `<div class="venue-info venue-addr">${first.address ? esc(first.address)+' ' : ''}<a class="venue-dir" href="${mapsHref(first.address, state.selectedVenue)}" target="_blank" rel="noopener">Directions</a></div>`
-          : '');
+    head.className = 'venue-header bp vp';
+    // The top of a venue page (Dec 31 2026, Nick: "let's style out venue pages"): the same shape as a band page. The
+    // picture is the venue photo a moderator set, else a wall of its next posters.
+    const vfk = venueFavKey(state.selectedVenue), vdir = mapsHref(first.address, state.selectedVenue);
+    const vweb = venueSite(state.selectedVenue, state.shows.filter(s => s.venue === state.selectedVenue));
+    const wall = venueWall(vshows);
+    const vfol = () => '<button type="button" class="bp-b bp-fol' + (state.favorites.has(vfk) ? ' on' : '') + '" data-vfollow>' + (state.favorites.has(vfk) ? 'Following' : 'Follow') + '</button>';
+    head.innerHTML = '<div class="vp-top"><div class="bp-hero' + (wall ? '' : ' bp-noimg') + '">'
+      + wall
+      + '<div class="bp-in">'
+      + '<div class="bp-kick">Venue' + (first.neighborhood ? ' \u00b7 ' + esc(first.neighborhood) : '') + '</div>'
+      + '<h2 class="bp-name">' + esc(state.selectedVenue) + '</h2>'
+      + (first.address ? '<div class="vp-addr">' + esc(first.address) + '</div>' : '')
+      + '<div class="bp-btns">' + vfol()
+      + (vdir ? '<a class="bp-b bp-web" href="' + vdir + '" target="_blank" rel="noopener">Directions</a>' : '')
+      + (vweb ? '<a class="bp-b bp-web" href="' + esc(vweb) + '" target="_blank" rel="noopener">Website</a>' : '')
+      + '</div></div></div></div>';
+    head.addEventListener('click', function(e){
+      const f = e.target.closest('[data-vfollow]'); if(!f) return;
+      e.preventDefault(); e.stopPropagation();
+      if(!state._signedIn){ const b = document.getElementById('authSignInBtn'); if(b) b.click(); return; }
+      toggleFavKey(vfk);
+      f.outerHTML = vfol();
+    });
+    if(isOnlineVenue(state.selectedVenue)) venueOwnTop(state.selectedVenue).then(function(h){
+      if(!h || !head.isConnected) return;
+      const top = head.querySelector('.vp-top'); top.innerHTML = h;
+      const slot = top.querySelector('[data-follow]'); if(slot) slot.innerHTML = vfol();
+      const nx = top.querySelector('[data-next]'), n = vshows[0];
+      if(nx && n) nx.innerHTML = '<a class="bp-next" href="#/show/' + encodeURIComponent(n._slug || makeSlug(n)) + '">'
+        + '<div><div class="bp-lab">Next show \u00b7 ' + esc(n.date === todayPacific ? 'Tonight' : fmtShort(n.date)) + (n.time ? ' \u00b7 ' + esc(showTimes(n).replace(/:00/g, '')) : '') + '</div>'
+        + '<div class="bp-nt">' + esc(n.title) + '</div></div><span class="bp-go">Details \u2192</span></a>';
+    });
     // Upcoming | Past tabs (Sep 24 2026, Nick: "gotta be easier to see past
     // shows from a venue page" -- they sat below every upcoming show, 145
     // cards down at Helium). The Past tab swaps the list in place.
     const vname = state.selectedVenue;
     const pastMode = !q && state.venuePast === vname;
     if(!q){
-      head.innerHTML += '<div class="venue-tabs" role="tablist">'
+      head.insertAdjacentHTML('beforeend', '<div class="venue-tabs" role="tablist">'
         + '<button type="button" role="tab" class="venue-tab' + (pastMode ? '' : ' on') + '" data-vtab="up">Upcoming <span>' + vshows.length + '</span></button>'
-        + '<button type="button" role="tab" class="venue-tab' + (pastMode ? ' on' : '') + '" data-vtab="past">Past shows <span data-vpast-n></span></button></div>';
+        + '<button type="button" role="tab" class="venue-tab' + (pastMode ? ' on' : '') + '" data-vtab="past">Past shows <span data-vpast-n></span></button></div>');
       head.addEventListener('click', function(e){
         const t = e.target.closest('[data-vtab]'); if(!t) return;
         const want = t.getAttribute('data-vtab') === 'past' ? vname : null;
@@ -4823,10 +5243,11 @@ function renderVenues(){
     }
     if(!q) head.insertAdjacentHTML('beforeend', '<div class="venue-most" data-vmost hidden></div>');
     wrap.appendChild(head);
-    mountVenuePhoto(head, vname);
+    if(!isOnlineVenue(vname)) mountVenuePhoto(head, vname);
+    if(PX_CARDS) wrap.appendChild(lookSwitch());
     if(!pastMode){
       if(vshows.length){
-        wrap.appendChild(listOf(vshows, true));
+        venueCalendar(wrap, vshows);
       } else {
         const em=document.createElement('div'); em.className='empty';
         em.innerHTML='<h2>Nothing on the calendar right now.</h2><p>Know a show here we\u2019re missing? <a href="#/submit">Send it in</a>.</p>';
@@ -4851,17 +5272,8 @@ function renderVenues(){
         if(most){ const t = venueMostPlayed(rows.concat(vshows)); if(t){ most.innerHTML = t; most.hidden = false; } }
         if(!pastMode || !past.isConnected) return;
         if(!rows.length){ past.innerHTML += '<div class="pf-empty">No past shows on record yet.</div>'; return; }
-        let shown = 0;
-        const list = document.createElement('div'); past.appendChild(list);
-        const more = document.createElement('button'); more.type = 'button'; more.className = 'inbox-more'; more.textContent = 'Show more';
-        function batch(){
-          const chunk = rows.slice(shown, shown + 30); shown += chunk.length;
-          chunk.forEach(function(x){ x._slug = x._slug || makeSlug(x); });
-          list.appendChild(listOf(chunk, true));
-          if(shown >= rows.length) more.remove();
-        }
-        batch();
-        if(shown < rows.length){ more.addEventListener('click', batch); past.appendChild(more); }
+        rows.forEach(function(x){ x._slug = x._slug || makeSlug(x); });
+        venueCalendar(past, rows);
       }).catch(function(){ past.innerHTML += '<div class="pf-empty">Past shows unavailable right now.</div>'; });
       // Claim this venue (Dec 29 2026): website only; the app's venue page has its own link here.
       if(!document.documentElement.classList.contains('ros-app')){
@@ -4899,7 +5311,7 @@ function renderVenues(){
     dhead.innerHTML = `<h2 class=\"venue-name\">All Venues</h2><div class=\"venue-info\">${dlist.length} venue${dlist.length>1?"s":""} \u00b7 ${withShows} with upcoming shows \u00b7 tap a venue to view its page</div>`;
     wrap.appendChild(dhead);
     if(dlist.length){
-      const box=document.createElement("div"); box.className="venue-chips";
+      const box=document.createElement("div"); box.className="venue-chips vp-dir";
       box.innerHTML = dlist.map(v=>`<span class=\"venue-chip-wrap\"><button type=\"button\" class=\"venue-chip\" data-venue=\"${esc(v.name)}\" title=\"View ${esc(v.name)} venue page\"><span class=\"vc-name\">${esc(v.name)}</span>${v.neighborhood?`<span class=\"vc-hood\">${esc(v.neighborhood)}</span>`:""}<span class=\"vc-count${v.count?'':' vc-quiet'}\">${v.count ? v.count+' show'+(v.count>1?'s':'') : 'no upcoming shows'}</span></button></span>`).join("");
       wrap.appendChild(box);
     } else {
@@ -5007,6 +5419,40 @@ function followReasonChips(s, followSet){
   return chips.join('');
 }
 
+// A sideways poster on a phone: keep its whole width, over a blurred copy of itself (the CSS for .s-wide).
+document.addEventListener('load', function(e){
+  const i = e.target; if(!i.classList || !i.classList.contains('s-img')) return;
+  const w = i.naturalWidth > i.naturalHeight * 1.05; i.parentNode.classList.toggle('s-wide', w);
+  if(w) i.parentNode.style.setProperty('--pic', 'url("' + i.src.replace(/["\\\n]/g, encodeURIComponent) + '")');
+}, true);
+const PX_CARDS = !document.documentElement.classList.contains('ros-app');
+function pxDay(d){
+  const x = new Date(d + 'T12:00:00'); if(isNaN(x)) return '';
+  return x.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + x.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+// On a phone the first show comes right after the date (Jan 1 2027, Nick's iPhone had five things above it): the switch sits in the
+// date's own row, and the giveaway, photos and people strips wait a few shows down.
+function firstShowUp(wrap){
+  const head = wrap.querySelector('.daygroup .dayhead'), sw = wrap.querySelector(':scope > .look-sw');
+  if(head && sw){
+    const d = document.createElement('span'); d.className = 'dh-day';
+    [].slice.call(head.childNodes).forEach(function(x){ if(x.nodeType === 3) d.appendChild(x); });
+    head.prepend(d); head.appendChild(sw);
+  }
+  const list = wrap.querySelector('.daygroup .list'); if(!list) return;
+  const cards = list.querySelectorAll(':scope > .scard'), at = cards[Math.min(5, cards.length - 1)]; if(!at) return;
+  const box = document.createElement('div'); box.className = 'feed-extra';
+  wrap.querySelectorAll(':scope > :is(.gw-banner,.ph-strip,.pymk)').forEach(function(x){ box.appendChild(x); });
+  if(box.firstChild) at.after(box);
+}
+// Photos or a short list: the switch over the listings (phones only, see rosLook).
+function lookSwitch(){
+  const d = document.createElement('div');
+  d.className = 'look-sw'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'How shows are listed');
+  d.innerHTML = '<button type="button" data-look="photos">Photos</button><button type="button" data-look="rows">Short list</button>';
+  if(window.rosLook) rosLook(null, d);   // it isn't on the page yet
+  return d;
+}
 function listOf(items, showDate){
   const l=document.createElement('div');
   const eff = (state.picks && isFeedRoute(parseRoute().type)) ? 'b' : state.cardLayout;   // big Picks cards only in the Picks feed, not on a profile you open from it (Sep 23 2026)
@@ -5051,6 +5497,11 @@ function listOf(items, showDate){
     // 🔥 sits right after the title (Sep 24 2026, Nick's card format).
     const heatBit = (heatLive() && HEAT_SET.has(s._slug) && !state.heating) ? ` <button type="button" class="s-heat" data-heat-on title="Heating up \u2014 see what's hot in the next 2 weeks">\ud83d\udd25</button>` : '';
 
+    // The dated ticket of the photo listings (Dec 31 2026): drawn on the website only, shown only when html.px is on.
+    const tk = PX_CARDS ? `<div class="s-tk"><span class="s-tk-d">${esc(pxDay(s.date))}${s.time ? ', ' + esc(showTimes(s).replace(/:00/g, '')) : ''}</span><span class="s-tk-s"> \u00b7 </span><span class="s-tk-v">${esc(s.venue)}</span></div>` : '';
+    // One button that says where a tap goes (Nick, Dec 31 2026: "which one do you click on to get into the show page?").
+    const go = PX_CARDS ? `<a class="s-go" href="#/show/${encodeURIComponent(s._slug || makeSlug(s))}" tabindex="-1" aria-hidden="true">See the show</a>` : '';
+
     if(eff === 'b'){
       // VERTICAL: the big image on top; below it, the same row the main list
       // uses -- text on the left, vertically centred, actions stacked on
@@ -5061,8 +5512,9 @@ function listOf(items, showDate){
         +   `<div class="s-body">`
         +     `<div class="s-when">${dateBit||''}${(dateBit&&timeBit)?' \u00b7 ':''}${timeBit||''}</div>`
         +     `<div class="s-title">${titleHtml}${heatBit}</div>`
+        +     tk
         +     `<div class="s-sub">${venueLink}${nb}${ageBit}${reasonChip}</div>`
-        +     tallyHtml(s)
+        +     tallyHtml(s) + go
         +   `</div>`
         +   `<div class="s-foot">${heartBtn(s).replace('</button>', heartCountBit(s) + '</button>')}${listenBtn(s.title, s.venue)}${planBtn(s)}</div>`
         + `</div>`;
@@ -5074,8 +5526,9 @@ function listOf(items, showDate){
       c.innerHTML = media
         + `<div class="s-body">`
         +   `<div class="s-title">${titleHtml}${heatBit}</div>`
+        +   tk
         +   `<div class="s-sub">${timeBit}${sep1}${dateBit}${dateBit?'<span class="s-brk s-brk-dt"></span>':''}${(dateBit||timeBit)?`<span class="rdot rdot-v">\u00b7</span>`:''}${venueLink}${(nb||ageBit||reasonChip)?'<span class="s-brk s-brk-ch"></span>':''}${nb}${ageBit}${reasonChip}</div>`
-        +   tallyHtml(s)
+        +   tallyHtml(s) + go
         + `</div>`
         + `<div class="s-foot">${heartBtn(s).replace('</button>', heartCountBit(s) + '</button>')}${listenBtn(s.title, s.venue)}${planBtn(s)}</div>`;
     }
@@ -5275,6 +5728,9 @@ function reRenderCurrentView(){
   // Sign-in refreshes -- which also fire on their own about once an hour --
   // were re-opening the editor from the last SAVED copy.
   if(t === 'storyedit') return;
+  // Sign-in can finish before the listings load. Redrawing then sent a venue link to the home page now and then (Dec 31
+  // 2026), because the page had not been opened yet. The first load draws it.
+  if(!state.shows.length) return;
   if(isFeedRoute(t)){ render(); } else { router(); }
 }
 
@@ -5312,6 +5768,7 @@ function syncSharePath(route){
     // /show/<slug>/ address (which the server answers with the static page)
     // comes straight back in here. Crawlers never carry it.
     try{ localStorage.setItem('ros_app', '1'); }catch(_){}
+    if(window.rosLook) rosLook();   // the address now says which page this is
   }catch(_){}
 }
 // ===== Back to where you were (Sep 24 2026, Nick) =====
@@ -5344,7 +5801,9 @@ window.addEventListener('scroll', function(){
   if(_faT) return;
   _faT = setTimeout(function(){ _faT = 0; if(Date.now() >= FEED_ANCHOR_HOLD){ const a = feedAnchorNow(); if(a) FEED_ANCHOR = a; } }, 150);
 }, { passive: true });
+let PAGE_Y = null;              // where the last tap happened on a page that is not the feed
 document.addEventListener('click', function(){
+  if(Date.now() >= FEED_ANCHOR_HOLD) PAGE_Y = { hash: appHash(), y: window.scrollY };
   const a = feedAnchorNow();
   if(a){ FEED_ANCHOR = a; FEED_ANCHOR_HOLD = Date.now() + 1000; }
 }, true);
@@ -5357,9 +5816,27 @@ function navNote(){
   if(!fresh && NAV.length >= 2 && NAV[NAV.length - 2].hash === h){ NAV.pop(); return NAV[NAV.length - 1]; }
   // Leaving the feed for a page: keep where you were on the feed entry.
   if(top && (top.hash === '' || top.hash === '#' || top.hash === '#/') && FEED_ANCHOR) top.anchor = FEED_ANCHOR;
+  if(top && PAGE_Y && PAGE_Y.hash === top.hash) top.y = PAGE_Y.y;
   NAV.push({ hash: h, anchor: null });
   if(NAV.length > 60) NAV.shift();
   return null;
+}
+// The same for a venue, band, festival or member page and the venue list (Dec 31 2026): Back from a show lands on the
+// row you tapped. These pages draw in steps, so wait until the page is tall enough, and stop once you've moved.
+function pageRestore(y, h){
+  let moved = false, n = 0;
+  const evs = ['wheel', 'touchstart', 'keydown', 'mousedown'], mark = function(){ moved = true; };
+  evs.forEach(function(ev){ window.addEventListener(ev, mark, { once: true, passive: true }); });
+  const go = function(){
+    if(!moved && appHash() === h && n++ < 12){
+      const more = document.querySelector('.vp-list + .bp-seeall');
+      if(more && document.documentElement.scrollHeight - window.innerHeight < y) more.click();
+      if(Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: 'instant' });
+      setTimeout(go, n < 3 ? 50 : 150); return;
+    }
+    evs.forEach(function(ev){ window.removeEventListener(ev, mark); });
+  };
+  setTimeout(go, 0);
 }
 function feedRestore(a){
   if(a.snap) FEED_SNAP_KEYS.forEach(function(k){ state[k] = a.snap[k]; });
@@ -5389,6 +5866,7 @@ async function router(){
   syncSharePath(route);
   _routedHref = location.href;
   if(route.type === 'feed' && _back && _back.anchor){ feedRestore(_back.anchor); return; }
+  if(_back && _back.y > 0) pageRestore(_back.y, appHash());
   // A page you navigate INTO opens at its top (Sep 20 2026, Nick): a show
   // tapped halfway down the feed used to open still scrolled halfway down.
   if(route.type === 'show' || route.type === 'profile' || route.type === 'festival' || route.type === 'venue' || route.type === 'band'){
@@ -5526,11 +6004,23 @@ function renderShowNotFound(wrap, slug){
 // Two short pages a real site has. Plain words, no legalese. The privacy
 // page is also what affiliate reviewers look for.
 const STATIC_PAGES = {
-  about: {title: 'About', html:
+  about: {title: 'About & FAQ', html:
     '<p>Rain Or Shows is a guide to live music in ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].region + '. Every night, every room we can find \u2014 arenas to dive bars \u2014 in one place, updated every morning from the venues\u2019 own calendars.</p>'
   + '<p>Listings are pulled from public venue calendars and Ticketmaster, then checked for duplicates, rescheduled dates and cancellations. Times, ages and prices come from the venue. Always confirm with the venue before heading out \u2014 things change.</p>'
   + '<p><strong>Miracles</strong> are spare tickets given away free, never sold. <strong>Nick\u2019s Picks</strong> are shows Nick thinks are worth your night. <strong>Stubs</strong> are your own record of where you\u2019ve been.</p>'
-  + '<p>Missing a show? <a href="#/submit">Send it in.</a> Something wrong? <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know.</a> Run a venue and want your calendar handled a certain way? Same address.</p>'
+  // FAQ (Dec 31 2026, Nick: promoted shows should be findable "wherever we have FAQs", never asked for in the listings).
+  // .faq-promo is website only: buying an ad that shows in the iPhone app from inside that app needs Apple's own payments.
+  + '<h2 class="faq-h">Questions</h2>'
+  + '<h3>A show is missing or wrong. What do I do?</h3>'
+  + '<p>Missing? <a href="#/submit">Send it in.</a> Wrong? <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Let us know.</a></p>'
+  + '<h3>Does it cost anything to be listed?</h3>'
+  + '<p>No. Every show we can find is listed free.</p>'
+  + '<h3>I run a venue. Can you handle my calendar a certain way?</h3>'
+  + '<p>Yes. <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Venue%20calendar">Tell us how</a>.</p>'
+  + '<div class="faq-promo"><h3>I\u2019m a promoter or a venue. Can I promote a show?</h3>'
+  + '<p>Yes, if you bring something for the fans: a deal on tickets, open to everyone who uses Rain Or Shows. Your show or venue gets a bigger spot in the listings, with the deal tucked inside.</p>'
+  + '<p>It\u2019s always marked as an ad, and it has to be a show or venue we already list. Paying doesn\u2019t change the order of the other shows, and it can\u2019t buy a Nick\u2019s Pick. What you pay keeps Rain Or Shows free and helps us build more of it.</p>'
+  + '<p><a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Promote%20a%20show&body=Show%20or%20venue%3A%0ADate%3A%0ATicket%20link%3A%0AWhat%20fans%20get%3A%0A">Email us about promoting a show</a> with the show, the date, the ticket link and what fans get.</p></div>'
   + '<p class="sub-lead" style="margin-top:18px"><a href="#/privacy">Privacy</a></p>'},
   privacy: {title: 'Privacy', html:
     '<p>Short version: we keep as little as possible, and we don\u2019t sell any of it.</p>'
@@ -5540,7 +6030,7 @@ const STATIC_PAGES = {
   + '<p><strong>Photos.</strong> If you add photos to a show you attended, they appear on that show\u2019s page for anyone to see, with your display name. You can delete your own at any time, and anyone can report a photo; a reported photo is hidden while we look. Don\u2019t post photos of people who wouldn\u2019t want to be there.</p>'
   + '<p><strong>When you submit a show</strong>, we keep the submission and the email you gave so we can tell you whether it went up. We don\u2019t use that email for anything else.</p>'
   + '<p><strong>Ticket links.</strong> The Tickets button goes to the venue or its ticket seller. Where a show page offers resale tickets, that link goes through an affiliate program and the site may earn a small commission if you buy \u2014 it costs you nothing extra, and it\u2019s marked where it appears. Miracles are never affiliated.</p>'
-  + '<p><strong>Third parties.</strong> Accounts run on Supabase, the site is hosted on GitHub Pages, email is sent through Resend. Each has its own privacy policy. We don\u2019t run ads.</p>'
+  + '<p><strong>Third parties.</strong> Accounts run on Supabase, the site is hosted on GitHub Pages, email is sent through Resend. Each has its own privacy policy. We don\u2019t use ad networks.</p>'
   + '<p>Questions: <a href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Privacy">corrections@rainorshows.com</a>.</p>'
   + '<p>See also the <a href="#/terms">Terms of Use</a>.</p>'
   + '<p class="sub-lead" style="margin-top:18px">Last updated December 2026.</p>'},
@@ -6175,8 +6665,10 @@ async function mountVenuePhoto(head, vname){
   }
   if(!head.isConnected) return;
   function paint(){
+    const hero = head.querySelector('.bp-hero,.ap-band');
     let ph = head.querySelector('.venue-photo');
-    if(url){
+    if(hero){ const wall = hero.querySelector('.vp-wall'); if(url){ if(wall) wall.remove(); hero.classList.remove('bp-noimg'); if(hero.matches('.ap-band')) hero.classList.add('ap-walled'); hero.style.backgroundImage = "url('" + url.replace(/'/g, '%27') + "')"; } }
+    else if(url){
       if(!ph){ ph = document.createElement('div'); ph.className = 'venue-photo'; head.insertBefore(ph, head.firstChild); }
       ph.style.backgroundImage = "url('" + url.replace(/'/g, '%27') + "')";
     } else if(ph){ ph.remove(); }
@@ -6562,7 +7054,7 @@ function srMountShows(root){
   root.querySelectorAll('[data-sr-show]').forEach(function(host){
     const slug = host.getAttribute('data-sr-show');
     const s = state.shows.find(function(x){ return x._slug === slug; });
-    if(s){ host.appendChild(listOf([s], true)); }
+    if(s){ const l = listOf([s], true); l.classList.add('plain'); host.appendChild(l); }
     else { host.innerHTML = '<a class="sr-showlink" href="#/show/' + esc(slug) + '">Open the show \u2192</a>'; }
   });
 }
@@ -7676,6 +8168,7 @@ async function renderProfileRoute(handle){
   // viewer may see it. An empty list and "not allowed" look the same on the
   // wire by design; upcoming_visibility (public in the header row) is what
   // lets the page word the difference.
+  if(PX_CARDS) page.appendChild(lookSwitch());
   var up = document.createElement('section');
   up.className = 'pf-section';
   up.innerHTML = '<h3 class="pf-section-head">Upcoming shows</h3>';
@@ -7942,6 +8435,7 @@ function renderShowDetail(wrap, show, kind){
       // Reserve by email (Bernese Mountain Series, Oct 17 2026).
       + ((!show.affiliateUrl && !show.venueUrl && show.reserveEmail) ? '<button type="button" class="tix tix-reserve">More info</button>' : '')
       + heartBtn(show)
+      + listenBtn(show.title, show.venue)
       + planBtn(show)
       + '<button type="button" class="share-btn" data-share-show aria-label="Share this show">Share</button>'
       + '</div>'
@@ -7972,7 +8466,7 @@ function renderShowDetail(wrap, show, kind){
   })();
 
   const listWrap = document.createElement('div');
-  listWrap.className = 'list list--b';
+  listWrap.className = 'list list--b plain';
   listWrap.appendChild(card);
   // Hearts / going / people you follow sit right under the ticket card
   // (Sep 24 2026, Nick), above everything else on the page.
@@ -14649,6 +15143,18 @@ html.ros-app .fest-set{background:#fffaf0}
   .header-utility .auth-pill{padding:0 7px;min-width:32px;min-height:32px}
 }
 
+/* One button, not two (Jan 1 2027, Nick: "why would you need a bookmark icon and a sign-in?"): signed out the header shows Sign in
+   and the menu, which only leads to signing in, stays away; signed in the menu comes back and Sign in goes. */
+html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
+/* One line on every phone (same day, Nick's iPhone wrapped it): the name is always the same size (Nick: "I don't like the way it
+   looks when it squeezes") and stacks as Rain Or / Shows when the line is tight. Only the search box may drop to a second line. */
+@media(max-width:600px){
+  html:not(.ros-app) .masthead-brand{flex:1 1 0;max-width:204px;container-type:inline-size}
+  html:not(.ros-app) .masthead-word{font-size:14.5px}
+  @container (max-width:200px){html:not(.ros-app) .masthead-word{white-space:normal;width:86px;line-height:1.08}}
+  @container (max-width:120px){html:not(.ros-app) .masthead-word{display:none}}
+}
+
 .auth-overlay{position:fixed;inset:0;background:rgba(36,26,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:80}
 .auth-overlay.open{display:flex}
 .auth-sheet{position:relative;background:var(--cream);width:100%;max-width:420px;border-radius:18px 18px 0 0;padding:28px 22px calc(env(safe-area-inset-bottom) + 22px);max-height:92vh;overflow-y:auto;box-shadow:0 -8px 38px rgba(0,0,0,.25)}
@@ -14820,6 +15326,11 @@ html.ros-app .fest-set{background:#fffaf0}
       // The gradient .s-scrim sits above the img, so clicks land on it, not the img.
       // Resolve to the enclosing .s-media and use its artwork img (if any).
       var media = e.target && e.target.closest ? e.target.closest(".s-media") : null;
+      // In the photo listings the photo is most of the listing, so it opens the show like the rest of it (Nick,
+      // Dec 31 2026). The show page has the whole picture.
+      if(media && media.closest(".px .list:not(.plain)")) return;
+      // The short list on a phone too: a tap anywhere in a listing opens the show.
+      if(media && !media.closest(".show-detail-card") && media.closest("html:not(.ros-app) .scard") && matchMedia("(max-width:600px)").matches) return;
       var zi = media ? media.querySelector('img.s-img--zoom[data-lb="1"]') : null;
       if(zi){
         var src = zi.getAttribute("src");
@@ -16295,6 +16806,11 @@ html.ros-app #appTabs button.on{color:var(--rust-text)}
 .ap-k{font-size:15px;letter-spacing:1.2px;color:var(--forest-ink);font-weight:500;margin:22px 0 12px}
 .ap-empty{font-size:16px;color:#5a4636}
 .ap-band{padding:18px 16px 20px}
+.ap-walled{background:var(--px-deep,#24382f) center 30%/cover;position:relative;overflow:hidden;padding-top:104px}
+.ap-walled>*{position:relative;z-index:1}
+.ap-walled>.vp-wall{position:absolute;z-index:0}
+.ap-walled::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,38,31,.97) 0%,rgba(24,38,31,.9) 50%,rgba(24,38,31,.55) 74%,rgba(24,38,31,.08) 100%)}
+.ap-walled :is(h2,.ap-kick,.ap-sub){text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .ap-band h2{font-size:28px}
 .ap-band .ap-sub{font-size:16px;color:#e6efe9;line-height:1.4}
 .ap-band .ap-kick{font-size:14px;color:#dbe8df}
@@ -16438,6 +16954,9 @@ html.ros-app .pf-page .bdg-s{font-size:13px}
 html.ros-app .sub-page{color:#3a2a1e;padding:18px 0 8px}
 html.ros-app .sub-title{font-family:'Alfa Slab One',serif;font-weight:400;font-size:28px;color:#3a2a1e}
 html.ros-app .static-body p,html.ros-app .static-body li{font-size:16px;line-height:1.55;color:#3a2a1e}
+html.ros-app .static-body a,html.ros-app .sub-page a{color:#a14a23}
+html.ros-app .static-body strong{color:#2f4a3e}
+html.ros-app .static-body h2,html.ros-app .static-body h3{color:#2f4a3e}
 html.ros-app .static-body a,html.ros-app .sub-page a{color:var(--rust-text)}
 html.ros-app .static-body strong{color:var(--forest-ink)}
 html.ros-app .static-body .sub-lead{color:#5a4636}
@@ -18121,17 +18640,28 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     var mh = typeof mapsHref === 'function' ? mapsHref(addr, name) : '';
     var ages = {}; up.forEach(function(s){ if(s.age) ages[/all/i.test(s.age) ? 'All ages' : s.age] = 1; });
     var meta = [String(addr).replace(new RegExp(',\\s*' + CITIES[currentCity()].name + ',?\\s*' + CITIES[currentCity()].state + '\\b.*$', 'i'), '')].concat(Object.keys(ages).length === 1 ? Object.keys(ages) : []).filter(Boolean).join(' · ');
-    var html = '<div class="ap-band"><div class="ap-kick">Venue' + (hd ? ' · ' + e(hd) : '') + '</div><h2>' + e(name) + '</h2>'
+    var web = venueSite(name, up);
+    var wall = venueWall(up);
+    var html = '<div data-ap-vtop><div class="ap-band' + (wall ? ' ap-walled' : '') + '">' + wall + '<div class="ap-kick">Venue' + (hd ? ' · ' + e(hd) : '') + '</div><h2>' + e(name) + '</h2>'
       + (meta ? '<div class="ap-sub">' + e(meta) + '</div>' : '')
       + '<div class="ap-btns"><button type="button" class="ap-btn' + (on ? ' solid' : '') + '" data-ap-vfav>' + (on ? ICON.smHeart + ' Following' : 'Follow') + '</button>'
       + (mh ? '<a class="ap-btn" href="' + mh + '" target="_blank" rel="noopener">Directions</a>' : '')
-      + '</div></div>'
+      + (web ? '<a class="ap-btn" href="' + e(web) + '" target="_blank" rel="noopener">Website</a>' : '')
+      + '</div></div></div>'
       + '<div class="ap-k">Coming up · ' + up.length + (up.length === 1 ? ' show' : ' shows') + '</div>'
       + (up.length ? up.slice(0, 200).map(function(s){ return appRow(s, { noVenue: true, extra: chipsOf(s).join(' · ') }); }).join('') : '<div class="ap-empty">Nothing on the calendar right now. Know a show here we’re missing? <a href="#/submit">Send it in</a>.</div>')
       + '<div class="ap-k">Past shows</div><div class="ap-past" data-ap-vpast>Loading…</div>'
       + appClaimLink('venue', venueSlug(name));
     wrap.innerHTML = html;
-    wrap.querySelector('[data-ap-vfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appVenue(); });
+    var vfav = function(){ wrap.querySelector('[data-ap-vfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appVenue(); }); };
+    vfav();
+    if(isOnlineVenue(name)) venueOwnTop(name).then(function(h){
+      var top = wrap.querySelector('[data-ap-vtop]'); if(!h || !top || state.selectedVenue !== name) return;
+      var btn = top.querySelector('[data-ap-vfav]'); top.innerHTML = h;
+      var slot = top.querySelector('[data-follow]'); if(slot) slot.appendChild(btn);
+      var nx = top.querySelector('[data-next]'); if(nx && up[0]) nx.innerHTML = '<div style="margin-top:18px">' + appRow(up[0], { noVenue: true, extra: chipsOf(up[0]).join(' · ') }) + '</div>';
+    });
+    else if(typeof mountVenuePhoto === 'function') mountVenuePhoto(wrap.querySelector('[data-ap-vtop]'), name);
     // The venue page's Swipe button is gone (Nick, Dec 15 2026: "doesn't work, and we don't need it").
     Promise.resolve(typeof loadArchive === 'function' ? loadArchive() : null).then(function(a){
       var box = wrap.querySelector('[data-ap-vpast]'); if(!box || state.selectedVenue !== name) return;
