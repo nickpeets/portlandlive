@@ -11,7 +11,7 @@ LABEL = "Denver"
 TZ = "America/Denver"
 BASE = "/denver"
 REGION = "CO"
-LISTED = False              # new_city.py open turns this on
+LISTED = True           # open to search engines
 VIVID_ZIPS = ('800', '801', '802', '803', '804')   # resale links: ticket catalog rows in these ZIP areas
 VIVID_ALIASES = {          # the ticket catalog's spelling -> ours, from the build log
     "Marquis Theater - CO": "Marquis Theater", "Fillmore Auditorium Denver": "Fillmore Auditorium Denver", "Oriental Theater Denver": "Oriental Theater", "HQ Denver": "HQ",
