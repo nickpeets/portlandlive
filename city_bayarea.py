@@ -126,7 +126,7 @@ TM_ALIASES = {              # Ticketmaster's spelling -> the name above
 ZIP_HOODS = {"94102": "Civic Center", "94103": "SoMa", "94107": "SoMa", "94108": "Nob Hill", "94109": "Polk Gulch", "94110": "Mission", "94111": "Financial District",
              "94114": "Castro", "94115": "Fillmore", "94117": "Haight", "94118": "Richmond", "94121": "Richmond", "94122": "Sunset", "94123": "Marina",
              "94124": "Bayview", "94133": "North Beach", "94158": "Mission Bay"}   # ZIP -> neighborhood, for San Francisco rooms not in VENUES
-EXCLUDE_VENUE = None        # a regex of rooms to leave out (casinos out of town, say)
+EXCLUDE_VENUE = _re.compile(r"(?i)war memorial opera house|^red devil lounge")   # ballet and opera; a room closed for years that Ticketmaster still names
 AEG_IDS = {}
 
 
@@ -517,7 +517,9 @@ CAPTURE = [             # pages to look at while writing a room's reader (saved 
     ("knockout-page", "https://theknockoutsf.com/"),
     ("presidio", "https://www.presidiotheatre.org/shows/"),
     ("gilman-page", "https://www.924gilman.org/"),
-    ("ivyroom-vp", "https://www.ivyroom.com/shows"),
+    ("sketchfest", "https://www.sfsketchfest.com/"),
+    ("sketchfest-sched", "https://sfsketchfest2027.sched.com/"),
+    ("outsidelands", "https://sfoutsidelands.com/info/"),
 ]
 
 
@@ -530,12 +532,15 @@ def tidy(rows):
     keep = []
     for r in rows:
         t, m = r.get("title") or "", None
-        if _EXTRA.search(t) or _re.search(r"(?i)\bkaraoke\b|\btrivia night\b|\bprivate event\b", t):
+        if _EXTRA.search(t) or _re.search(r"(?i)\bkaraoke\b|\btrivia night\b|\bprivate event\b|\bballet\b|\bPYTC\b|\bthe musical\b|\bgame night\b|nutcracker", t):
             continue
         t = _re.sub(r"\*([^*]+)\*", r"\1", t)
+        t = _re.sub(r"(?i)\s*-?\s*\((?:no children|nye only|no cover)[^)]*\)|\s+-\s+\d{1,2}:\d\d [ap]m \|.*$", "", t).strip()
+        t = _re.sub(r"^(.{8,}?)(?: \1)+$", r"\1", t)
         m = _AGE.search(t)
         if m and m.start() > 0:
             t, r["age"] = t[:m.start()], r.get("age") or m.group(1) + "+"
+        t = _re.sub(r"^Sketchfest 2027$", "SF Sketchfest 2027", t)
         r["title"] = _re.sub(r"\s+-\s+\d{1,2}/\d{1,2}$", "", t).strip()
         keep.append(r)
     return _a().tidy(keep)
