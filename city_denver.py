@@ -104,6 +104,7 @@ TM_ALIASES = {              # Ticketmaster's spelling -> the name above
 ZIP_HOODS = {"80202": "Downtown", "80203": "Capitol Hill", "80204": "Lincoln Park", "80205": "Five Points", "80206": "City Park", "80209": "Baker", "80210": "University",
              "80211": "Highland", "80212": "Berkeley", "80216": "RiNo", "80218": "Capitol Hill", "80223": "Ruby Hill", "80238": "Central Park"}   # for rooms not in VENUES
 EXCLUDE_VENUE = _re.compile(r"(?i)^la rumba$")   # a dance club: Ticketmaster lists its weekly dance nights, 211 of them, not shows
+ADD_ON = _re.compile(r"(?i)club seating")   # "Paramount Theatre Club Seating: David Spade" is the same night, sold twice
 AEG_IDS = {}
 
 
