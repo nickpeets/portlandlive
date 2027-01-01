@@ -136,6 +136,7 @@ CASES = [
     ("cascade-cuthbert-amphitheater.html", sv.parse_cuthbert,    2, {"time": 2},                         "Cascade Tickets RHP page, season's tail (captured 2026-09-21)"),
     ("cascade-mcmenamins-lolas-room.html", sv.parse_lolasroom,   5, {"time": 5, "age": 5},               "Cascade Tickets RHP page (captured 2026-09-21)"),
     ("wowhall-tribe.json",      sv.parse_wowhall,        23, {"time": 23, "imageUrl": 23},       "Tribe REST; classes, meetings and talks dropped (captured 2026-09-21)"),
+    ("olsenrun-products.json",  sv.parse_olsenrun,       12, {"time": 12, "imageUrl": 12, "contentType": 10, "price": 12, "age": 5}, "Shopify products: one row per date and time; gift card out; tribute band left to the classifier (trimmed from the live list, 2027-01-01)"),
     ("lavernes.html",           sv.parse_lavernes,        5, {"time": 5, "age": 5, "imageUrl": 5},  "hand-typed Squarespace page (past rows returned too since Sep 25 2026; the loop drops them): h2 title + 'Day, Month Nth | 8pm | 21+ | $' line; poster in the neighbouring image block; TICKETS button link (captured 2026-09-19)"),
     ("helium.html",             sv.parse_helium, 255, {"time": 255, "imageUrl": 255, "contentType": 255}, "JSON-LD Place.Events on the homepage; UTC -> Pacific; Special Event/Helium Presents prefixes dropped; Neon Room sets tagged; all comedy (captured 2026-09-18)"),
     ("haymaker.html",           sv.parse_haymaker,      20, {"time": 20, "imageUrl": 20}, "Squarespace event list (shared reader with No Fun); comedy nights kept for the comedy bin"),
@@ -422,6 +423,16 @@ def main():
     else:
         fails += 1
         print(f"  FAIL drink-only ages               {_bad}")
+    # Olsen Run (Jan 1 2027): a set is sold out only when every ticket for it is gone.
+    _ol = {(r["title"], r["date"], r["time"]): r for r in sv.parse_olsenrun(load("olsenrun-products.json"), TODAY)}
+    _sold = sorted(k[1:] for k, r in _ol.items() if r.get("soldOut"))
+    if (_sold == [("2027-02-26", "6:00 PM"), ("2027-02-27", "6:00 PM"), ("2027-02-27", "8:30 PM")]
+            and _ol[("Emily Catalano", "2027-03-19", "8:30 PM")]["price"] == "$45"
+            and ("T.J. Miller", "2027-03-25", "6:00 PM") in _ol and sv._olsen_title("KEVIN O'BRIEN") == "Kevin O'Brien"):
+        print("  ok   Olsen Run                     sold-out sets, cheapest open ticket, name capitals")
+    else:
+        fails += 1
+        print(f"  FAIL Olsen Run                     sold out {_sold}")
     # Stumptown Music Hall (Dec 7 2026): AEG's per-venue JSON. Read as of
     # Apr 1 2027 so the opening run is inside the horizon: 6 active rows,
     # the hidden one dropped; 00:00 = time not set (blank); "All Ages to
