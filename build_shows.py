@@ -1314,6 +1314,7 @@ def _tm_normalize(ev, venue_info):
 # dropped before the archive so they leave the past too. Add a line, run the
 # workflow; remove the line once the source has caught up.
 DROP_SHOWS = [
+    ("The Guild Theatre", "2027-01-09", "la guns"),   # the same night as "L.A. Guns (w/ Red Voodoo)", 8 PM
     ("Keller Auditorium", "2026-09-19", "beck"),   # moved to Nov 10 2026; the evenue list kept the old date
 ]
 

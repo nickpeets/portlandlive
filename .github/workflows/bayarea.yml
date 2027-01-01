@@ -6,7 +6,7 @@ name: Bay Area listings
     - cron: '48 11 * * *'
   workflow_dispatch:
   push:
-    branches: [main, claude/project-thread-2sgf43]
+    branches: [main]
     paths:
       - build_city.py
       - city_bayarea.py

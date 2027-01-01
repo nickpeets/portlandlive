@@ -13,7 +13,7 @@ LABEL = "Bay Area"
 TZ = "America/Los_Angeles"
 BASE = "/bayarea"
 REGION = "CA"
-LISTED = False              # new_city.py open turns this on
+LISTED = True           # open to search engines
 VIVID_ZIPS = ('940', '941', '943', '944', '945', '946', '947', '948', '949')   # resale links: ticket catalog rows in these ZIP areas
 VIVID_ALIASES = {          # the ticket catalog's spelling -> ours, from the build log
     "Bankhead Theater - Livermore Valley PAC": "Bankhead Theater", "Fillmore San Francisco": "The Fillmore", "Yoshis Jazz Club - Oakland": "Yoshi's",
@@ -320,6 +320,8 @@ def castro(comedy):
             seen.add(link["href"])
             sup = a._txt(box.select_one(".support"))
             tix = box.select_one("a.buy-ticket[href]")
+            if comedy and tix and "ticketweb.com" in tix["href"]:
+                continue        # its films (2001, the Chicago sing-along) sell on TicketWeb; live comedy is on Ticketmaster
             items.append(("The Castro Theatre", a._day(d["content"], today), a._clock(a._txt(box.select_one(".event__start-time")) or d["content"]), a._txt(name) + (f" (w/ {_re.sub(r'(?i)^(?:with|w/) *', '', sup)})" if _re.match(r"(?i)(with|w/) ", sup) else ""),
                           link["href"], im["src"] if im else "", "", "", tix["href"] if tix else ""))
         return _out(items, today, comedy)
@@ -562,7 +564,6 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # bayarea/captures/, and `python3 new_city.py readers bayarea` says which reader fits.
 CAPTURE = [             # pages to look at while writing a room's reader (saved to bayarea/captures)
-    ("sweetwater-list", "https://sweetwatermusichall.org/events/?view=list"),
     ("sketchfest-sched", "https://sfsketchfest2027.sched.com/"),
 ]
 
