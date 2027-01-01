@@ -6244,7 +6244,8 @@ async function renderUnsubscribeRoute(route){
 // The email box in the show list (Dec 31 2026, Nick picked it over a popup): the Thursday letter without an account.
 // After the third show, on the website only, for people not signed in. The address does nothing until its owner taps
 // the link we mail (supabase/schema-newsletter-signup.sql). A new city needs a line here and its header picture.
-const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin', bay: 'bayarea' };
+// The Bay Area (bay: 'bayarea') joins once it has its own mailing list (Jan 1 2027).
+const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin' };
 const NLB = { draft: '', sent: false };
 function nlBoxWanted(){
   try{
