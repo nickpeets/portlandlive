@@ -230,9 +230,10 @@ def _clock(t):
     return f"{int(m.group(1)) % 12 or 12}:{m.group(2) or '00'} {m.group(3).upper()}M" if m else ""
 
 
-def _day(txt, today):
+def _day(txt, today, ahead=False):
     """'Thu Dec 31' / 'Saturday, January 2, 2027' -> date; a date with no year is the next one due, or last month's
-    when that is ten months off (New Year's Eve, still on the page on Jan 1 2027, came back as Dec 31 2027)."""
+    when that is ten months off (New Year's Eve, still on the page on Jan 1 2027, came back as Dec 31 2027).
+    ahead: the page lists only what is still to come, so it is always the next one due."""
     import datetime as _dt
     m = _re.search(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?\b", txt or "")
     if not m:
@@ -242,7 +243,7 @@ def _day(txt, today):
         if m.group(3):
             return _dt.date(int(m.group(3)), mon, int(m.group(2)))
         d = _dt.date(today.year, mon, int(m.group(2)))
-        if (d - today).days > 303:
+        if (d - today).days > 303 and not ahead:
             return d.replace(year=today.year - 1)
         return d if d >= today - _dt.timedelta(days=30) else d.replace(year=today.year + 1)
     except ValueError:
@@ -331,7 +332,7 @@ def _bandzoogle(text, today, venue, origin, age=""):
             im = c.select_one(".event-image img")
             img = (im.get("src") or "") if im else ""
             url = a["href"].split("?")[0]
-            items.append((venue, _day(_txt(when), today), _clock(_txt(when.select_one(".time"))), title,
+            items.append((venue, _day(_txt(when), today, ahead=True), _clock(_txt(when.select_one(".time"))), title,   # a year of nights, none past
                           url if url.startswith("http") else origin.rstrip("/") + "/calendar",
                           "https:" + img if img.startswith("//") else img, age, "", ""))
     return _rows(items, today)
@@ -1237,7 +1238,7 @@ SOURCES = [
     {"name": "Cactus Cafe (UT events)", "parser": parse_cactus,
      "urls": ["https://universityunions.utexas.edu/events?location=40&page=%d" % n for n in range(5)], "fallback_urls": ["https://cactuscafe.org/events"]},
     {"name": "Vulcan Gas Company", "parser": parse_vulcan, "urls": ["https://www.vulcanatx.com/"]},
-    {"name": "Donn's Depot (EventON)", "parser": parse_donns, "browser": {"settle_s": 6, "click_next": "#evcal_next", "times": 5},
+    {"name": "Donn's Depot (EventON)", "parser": parse_donns, "browser": {"settle_s": 6, "click_next": "#evcal_next", "times": 5, "busy": ".evo_loading_bar_holder"},
      "urls": ["https://donnsdepot.com/event-schedule/"], "fallback_urls": ["https://donnsdepot.com/"]},
     {"name": "Still Austin Whiskey", "parser": parse_stillaustin, "urls": ["https://www.stillaustin.com/live-music"]},
     {"name": "Jester King Brewery", "parser": parse_jesterking, "urls": ["https://jesterkingbrewery.com/events-calendar"]},

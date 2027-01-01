@@ -4,6 +4,12 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Elephant Room's next December back; Donn's Depot waits for its calendar
+Second pass on PR 94, after its builds. The year rule took nine real nights off Austin's Elephant Room (Nov 1 to Dec 14, 2027): its calendar types no
+year but lists only what is ahead, a year out, so those dates are always the next ones (`_day(..., ahead=True)`). Donn's Depot still read January only:
+on the build machine the next month was still loading when the page was read and the arrow pressed again. The browser now waits for the loading
+placeholder to go (`"busy"`). The Triple Door's current month is asked for by its own address, since the bare page was still December that morning.
+
 ### fd9c6e33a2 — Last December's shows came back as next December; four rooms read past page one
 **2027-01-01** (daily auto-repair, Friday). On New Year's Day, 32 nights in Portland and 3 in Austin that had just happened (New Year's Eve at LaVerne's,
 Mohawk, Vulcan, all of Beach Hut's and Spare Room's December) were listed again for December 2027: those pages type no year, and "December" in January was
