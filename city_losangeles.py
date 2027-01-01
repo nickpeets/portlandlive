@@ -14,7 +14,7 @@ BASE = "/losangeles"
 REGION = "CA"
 LISTED = False              # new_city.py open turns this on
 VIVID_ZIPS = ('900', '902', '903', '904', '905', '906', '907', '908', '910', '911', '912', '913', '914', '915', '916', '917', '918')   # resale links: ticket catalog rows in these ZIP areas
-VIVID_ALIASES = {}          # the catalog's spelling -> ours, from the build log's "Vivid venues we don't carry"
+VIVID_ALIASES = {"Belasco Theater Los Angeles": "The Belasco", "Long Beach Convention Center - Long Beach Arena": "Long Beach Arena"}          # the catalog's spelling -> ours, from the build log's "Vivid venues we don't carry"
 PICK_ROOMS = {"Hollywood Bowl", "Greek Theatre Los Angeles", "Kia Forum", "Crypto.com Arena", "Intuit Dome", "SoFi Stadium", "Rose Bowl", "YouTube Theater", "The Wiltern",
               "Hollywood Palladium", "The Fonda Theatre", "Troubadour", "The Belasco", "El Rey Theatre", "The Bellwether", "Shrine Auditorium", "Orpheum Theatre Los Angeles",
               "The Novo", "Roxy Theatre", "Walt Disney Concert Hall", "The Comedy Store", "Hollywood Improv", "Blue Note Los Angeles", "Dolby Theatre"}          # the big rooms, for Nick's Picks
@@ -30,7 +30,7 @@ FAR_ROOMS = {"Gaslamp Long Beach", "Terrace Theater", "Long Beach Arena", "The Q
 FAR_NEAR = set()           # small rooms 20+ miles out that are already in the feed
 CENTER = "34.0522,-118.2437"
 RADIUS = 17                 # Santa Monica, Inglewood, Pasadena, Burbank, North Hollywood; never Orange County
-MIN_SHOWS = 100             # the feed alarm's floor: raise to about half a normal night once the rooms are in
+MIN_SHOWS = 1100             # the feed alarm's floor: raise to about half a normal night once the rooms are in
 
 # name -> (neighborhood, address, home page)
 VENUES = {
@@ -66,7 +66,6 @@ VENUES = {
     "Greek Theatre Los Angeles": ("Griffith Park", "2700 N Vermont Ave, Los Angeles, CA 90027", "https://www.lagreektheatre.com/"),
     "The Groundlings": ("Melrose", "7307 Melrose Ave, Los Angeles, CA 90046", "https://groundlings.com/"),
     "HaHa Comedy Club": ("North Hollywood", "4712 Lankershim Blvd, North Hollywood, CA 91602", "https://hahacomedyclub.com/"),
-    "Hamburger Mary's West Hollywood": ("West Hollywood", "8288 Santa Monica Blvd, West Hollywood, CA 90046", ""),
     "Harvelle's": ("Santa Monica", "1432 4th St, Santa Monica, CA 90401", "https://santamonica.harvelles.com/"),
     "Hollywood Bowl": ("Hollywood Hills", "2301 N Highland Ave, Los Angeles, CA 90068", "https://www.hollywoodbowl.com/"),
     "Hollywood Forever": ("Hollywood", "6000 Santa Monica Blvd, Los Angeles, CA 90038", "https://hollywoodforever.com/"),
@@ -129,14 +128,14 @@ TM_ALIASES = {              # Ticketmaster's spelling -> the name above
     "Academy Nightclub": "Academy LA", "Whisky A Go GO": "Whisky A Go Go", "Whisky a Go Go": "Whisky A Go Go", "Comedy Store": "The Comedy Store",
     "Hollywood Forever Cemetary": "Hollywood Forever", "Hollywood Forever Cemetery": "Hollywood Forever", "The Masonic Lodge at Hollywood Forever": "Masonic Lodge at Hollywood Forever",
     "Ace * Mission Studios": "Ace Mission Studios", "Queen Mary": "The Queen Mary", "Hollywood Improv (The Main Room)": "Hollywood Improv", "Greek Theatre": "Greek Theatre Los Angeles",
-    "Orpheum Theatre": "Orpheum Theatre Los Angeles", "The Novo by Microsoft": "The Novo", "Hamburger Mary's - West Hollywood": "Hamburger Mary's West Hollywood",
+    "Orpheum Theatre": "Orpheum Theatre Los Angeles", "The Novo by Microsoft": "The Novo",
     "F&M Bank Amphitheater of Long Beach": "F&M Bank Amphitheater", "Long Beach Arena-Long Beach Convention and Entertainment Center": "Long Beach Arena",
     "Terrace Theater - Long Beach Convention and Entertainment Center": "Terrace Theater", "The Paramount": "The Paramount Boyle Heights",
 }
 ZIP_HOODS = {"90012": "Chinatown", "90013": "Downtown", "90014": "Downtown", "90015": "Downtown", "90021": "Downtown", "90017": "Westlake", "90026": "Echo Park", "90027": "Los Feliz",
              "90028": "Hollywood", "90038": "Hollywood", "90039": "Silver Lake", "90042": "Highland Park", "90033": "Boyle Heights", "90036": "Miracle Mile", "90046": "Hollywood",
              "90068": "Hollywood Hills", "90069": "West Hollywood", "90024": "Westwood", "90291": "Venice", "90007": "University Park", "90037": "Exposition Park"}   # for rooms not in VENUES
-EXCLUDE_VENUE = _re.compile(r"(?i)^brea improv|anaheim|^gil cates theater|^dirt dog compound")   # Orange County is its own place; the Geffen Playhouse is plays
+EXCLUDE_VENUE = _re.compile(r"(?i)^brea improv|hamburger mary|anaheim|^gil cates theater|^dirt dog compound")   # Orange County is its own place; the Geffen Playhouse is plays
 AEG_IDS = {}
 
 
@@ -185,7 +184,7 @@ def parse_comedystore(text, today):
         title = a._txt(link) + (f" (w/ {', '.join(names)})" if names else "")
         pic = (im.get("src") or "") if im else ""
         t = _dt.datetime(2000, 1, 1, int(m.group(2)), int(m.group(3)))
-        items.append(("The Comedy Store", _dt.date.fromisoformat(m.group(1)), a._clock(t.strftime("%I:%M %p")), title, "https://thecomedystore.com" + link["href"],
+        items.append(("The Comedy Store", _dt.date.fromisoformat(m.group(1)), a._clock(t.strftime("%I:%M %p")), _re.sub(r"(?i)\bpotluck\b", "Comedy Potluck", title), "https://thecomedystore.com" + link["href"],
                       "https:" + pic if pic.startswith("//") else pic, "21+", "", ""))
     return _out(items, today, True)
 
@@ -593,6 +592,9 @@ def _tock_url(cal):
     return [f"https://tockify.com/api/ngevent?max=200&calname={cal}&startms={int(_time.time()) // 86400 * 86400 * 1000}"]
 
 
+_MORE = {"settle_s": 4, "click_next": "button.dice_load-more", "times": 5}   # DICE lists 24 shows, then a "Load more" button
+
+
 SOURCES = [
     {"name": "The Comedy Store (calendar)", "parser": parse_comedystore, "urls": _next_months("https://thecomedystore.com/calendar/by-month/", 2)},
     {"name": "Laugh Factory (calendar)", "parser": parse_laughfactory, "urls": ["https://www.laughfactory.com/hollywood"]},
@@ -606,11 +608,11 @@ SOURCES = [
     {"name": "The Crow (Eventbrite)", "parser": parse_crow, "urls": ["https://www.eventbrite.com/cc/live-at-the-crow-4859420"], "may_be_empty": True},
     {"name": "Westside Comedy Theater (calendar)", "parser": parse_westside, "urls": ["https://westsidecomedy.com/tickets/"]},
     {"name": "Lodge Room (calendar)", "parser": parse_lodgeroom, "urls": ["https://www.lodgeroomhlp.com/"]},
-    {"name": "Zebulon (DICE)", "parser": dice("Zebulon", "zebulon"), "browser": True, "urls": ["https://zebulon.la/"]},
-    {"name": "Sid The Cat Auditorium (DICE)", "parser": _sid, "browser": True, "urls": ["https://www.sidthecat.com/"]},
+    {"name": "Zebulon (DICE)", "parser": dice("Zebulon", "zebulon"), "browser": _MORE, "urls": ["https://zebulon.la/"]},
+    {"name": "Sid The Cat Auditorium (DICE)", "parser": _sid, "browser": _MORE, "urls": ["https://www.sidthecat.com/"]},
     {"name": "Gold-Diggers (calendar)", "parser": parse_golddiggers, "urls": ["https://events.gold-diggers.com/"]},
     {"name": "Permanent Records Roadhouse (calendar)", "parser": parse_roadhouse, "urls": ["http://roadhouse.permanentrecordsla.com/"]},
-    {"name": "The Mint (calendar)", "parser": parse_mint, "browser": True, "urls": ["https://themintla.com/events/"]},
+    {"name": "The Mint (calendar)", "parser": parse_mint, "browser": {"settle_s": 6}, "urls": ["https://themintla.com/events/"]},
     {"name": "McCabe's Guitar Shop (calendar)", "parser": parse_mccabes, "urls": ["https://www.mccabes.com/concerts-landing/"]},
     {"name": "Sam First (calendar)", "parser": parse_samfirst, "urls": ["https://www.samfirstbar.com/upcoming-shows"]},
     {"name": "Vibrato Grill Jazz (calendar)", "parser": readers.squarespace("Vibrato Grill Jazz", "https://www.vibratogrilljazz.com/music"), "urls": ["https://www.vibratogrilljazz.com/music?format=json"]},
@@ -618,13 +620,12 @@ SOURCES = [
     {"name": "Harvelle's (calendar)", "parser": parse_harvelles, "urls": ["https://santamonica.harvelles.com/events"]},
     {"name": "Redwood Bar (calendar)", "parser": parse_redwood, "urls": ["https://www.theredwoodbar.com/"]},
     {"name": "Redwood Bar (month)", "parser": parse_redwood_month, "urls": ["https://theredwoodbar.com/calendar"]},
-    {"name": "1720 (RHP)", "parser": readers.rhp("1720", "1720"), "urls": ["https://1720.la/events/"]},
+    {"name": "1720 (RHP)", "parser": lambda t, d: [r for r in readers.rhp("1720", "1720")(t, d) if r["date"] >= d.isoformat()], "urls": ["https://1720.la/events/"]},
     {"name": "The Bellwether (calendar)", "parser": parse_bellwether, "urls": ["https://thebellwetherla.com/"]},
     {"name": "Whisky A Go Go (TicketWeb)", "parser": _tw("Whisky A Go Go"), "urls": ["https://whiskyagogo.com/", "https://whiskyagogo.com/page/2/", "https://whiskyagogo.com/page/3/"]},
-    {"name": "Catch One (DICE)", "parser": dice("Catch One", "."), "browser": True, "urls": ["https://www.catch.one/events"]},
-    {"name": "The Paramount Boyle Heights (DICE)", "parser": dice("The Paramount Boyle Heights", "paramount"), "browser": True, "urls": ["https://www.paramountla.com/events/"], "may_be_empty": True},
-    {"name": "The Goldfish (DICE)", "parser": dice("The Goldfish", "goldfish"), "browser": True, "urls": ["https://www.thegoldfishla.com/events"], "may_be_empty": True},
-    {"name": "Troubadour (calendar)", "parser": parse_troubadour, "urls": ["https://www.troubadour.com/events"]},
+    {"name": "Catch One (DICE)", "parser": dice("Catch One", "."), "browser": _MORE, "urls": ["https://www.catch.one/events"]},
+    {"name": "The Paramount Boyle Heights (DICE)", "parser": dice("The Paramount Boyle Heights", "paramount"), "browser": _MORE, "urls": ["https://www.paramountla.com/events/"], "may_be_empty": True},
+    {"name": "The Goldfish (DICE)", "parser": dice("The Goldfish", "goldfish"), "browser": _MORE, "urls": ["https://www.thegoldfishla.com/events"], "may_be_empty": True},
 ]
 
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
@@ -633,7 +634,7 @@ CAPTURE = [
 ]
 
 
-_EXTRA = _re.compile(r"(?i)\bballet\b|\bthe musical\b|nutcracker|meet (?:&|and) greet|\bparking\b|suites?$|club (?:level )?seating|vip (?:upgrade|package)|monster jam|wwe\b|\blakers\b|\bclippers\b|\bkings vs")
+_EXTRA = _re.compile(r"(?i)\bballet\b|\bthe musical\b|nutcracker|meet (?:&|and) greet|\bparking\b|suites?$|club (?:level )?seating|vip (?:upgrade|package)|monster jam|wwe\b|wrestling|dancing with the stars|livestream bundle|\blakers\b|\bclippers\b|\bkings vs")
 
 
 def tidy(rows):
