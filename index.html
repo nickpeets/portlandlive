@@ -6626,12 +6626,18 @@ function venueMostPlayed(rows){
 // The venue's photo across the top of its page, set by a moderator (Set /
 // Remove under the header). Stored in the posters bucket under venues/.
 const VENUE_PHOTO_CACHE = {};
+// Two cities can have a room of the same name (Jan 1 2027: Austin's and Seattle's Paramount Theatre wore Portland's photo). Portland's
+// photos keep the bare name; any other city's are kept as "austin/Paramount Theatre". VENUE_ONE_ROOM: names that are one
+// place listed in two cities, so they share a photo (same list as ONE_ROOM in same_names.py).
+const VENUE_ONE_ROOM = ["Gorge Amphitheatre"];
+function venuePhotoKey(vname){ const b = cityBase().slice(1); return !b || VENUE_ONE_ROOM.indexOf(vname) >= 0 ? vname : b + '/' + vname; }
 async function mountVenuePhoto(head, vname){
   const sb = window.__plAuth; if(!sb || !head) return;
-  let url = VENUE_PHOTO_CACHE[vname];
+  const pkey = venuePhotoKey(vname);
+  let url = VENUE_PHOTO_CACHE[pkey];
   if(url === undefined){
-    try{ const r = await sb.rpc('venue_photo', { p_venue: vname }); url = (r && !r.error && typeof r.data === 'string') ? r.data : ''; }catch(_){ url = ''; }
-    VENUE_PHOTO_CACHE[vname] = url;
+    try{ const r = await sb.rpc('venue_photo', { p_venue: pkey }); url = (r && !r.error && typeof r.data === 'string') ? r.data : ''; }catch(_){ url = ''; }
+    VENUE_PHOTO_CACHE[pkey] = url;
   }
   if(!head.isConnected) return;
   function paint(){
@@ -6653,15 +6659,15 @@ async function mountVenuePhoto(head, vname){
     + '<span class="poster-edit-note" data-vp-note></span>';
   head.appendChild(box);
   const note = box.querySelector('[data-vp-note]');
-  const path = 'venues/' + venueSlug(vname).slice(0, 150) + '.jpg';
+  const path = 'venues/' + venueSlug(pkey).slice(0, 150) + '.jpg';
   box.addEventListener('click', async function(e){
     if(e.target.closest('[data-vp-pick]')){ box.querySelector('[data-vp-file]').click(); return; }
     if(e.target.closest('[data-vp-clear]')){
       if(!confirm('Remove this venue\u2019s photo?')) return;
-      const r = await sb.rpc('set_venue_photo', { p_venue: vname, p_image_url: null });
+      const r = await sb.rpc('set_venue_photo', { p_venue: pkey, p_image_url: null });
       if(r.error){ note.textContent = 'Couldn\u2019t remove: ' + r.error.message; return; }
       try{ await sb.storage.from('posters').remove([path]); }catch(_){}
-      url = ''; VENUE_PHOTO_CACHE[vname] = ''; paint();
+      url = ''; VENUE_PHOTO_CACHE[pkey] = ''; paint();
       box.querySelector('[data-vp-clear]').hidden = true;
       box.querySelector('[data-vp-pick]').innerHTML = '&#128444; Set venue photo';
       note.textContent = 'Removed.';
@@ -6675,9 +6681,9 @@ async function mountVenuePhoto(head, vname){
       const up = await sb.storage.from('posters').upload(path, out.blob, { contentType: 'image/jpeg', upsert: true });
       if(up.error){ note.textContent = 'Upload failed: ' + up.error.message; return; }
       const u = sb.storage.from('posters').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
-      const r = await sb.rpc('set_venue_photo', { p_venue: vname, p_image_url: u });
+      const r = await sb.rpc('set_venue_photo', { p_venue: pkey, p_image_url: u });
       if(r.error){ note.textContent = 'Couldn\u2019t save: ' + r.error.message; return; }
-      url = u; VENUE_PHOTO_CACHE[vname] = u; paint();
+      url = u; VENUE_PHOTO_CACHE[pkey] = u; paint();
       box.querySelector('[data-vp-clear]').hidden = false;
       box.querySelector('[data-vp-pick]').innerHTML = '&#128444; Change venue photo';
       note.textContent = 'Saved. It\u2019s the venue\u2019s share picture from the next build.';
