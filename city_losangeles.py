@@ -67,6 +67,7 @@ VENUES = {
     "The Groundlings": ("Melrose", "7307 Melrose Ave, Los Angeles, CA 90046", "https://groundlings.com/"),
     "HaHa Comedy Club": ("North Hollywood", "4712 Lankershim Blvd, North Hollywood, CA 91602", "https://hahacomedyclub.com/"),
     "Hamburger Mary's West Hollywood": ("West Hollywood", "8288 Santa Monica Blvd, West Hollywood, CA 90046", ""),
+    "Harvelle's": ("Santa Monica", "1432 4th St, Santa Monica, CA 90401", "https://santamonica.harvelles.com/"),
     "Hollywood Bowl": ("Hollywood Hills", "2301 N Highland Ave, Los Angeles, CA 90068", "https://www.hollywoodbowl.com/"),
     "Hollywood Forever": ("Hollywood", "6000 Santa Monica Blvd, Los Angeles, CA 90038", "https://hollywoodforever.com/"),
     "Hollywood Improv": ("Melrose", "8162 Melrose Ave, Los Angeles, CA 90046", "https://improv.com/hollywood/"),
@@ -225,7 +226,7 @@ def parse_ucb(text, today):
         if not link or "LA" not in a._txt(c.select_one(".ucb-event-post-location")):
             continue
         day, _, clock = when.partition("@")
-        items.append(("UCB Franklin" if "FRANKLIN" in a._txt(c.select_one(".ucb-event-post-location")).upper() else "UCB Annex",
+        items.append(("UCB Theatre" if "FRANKLIN" in a._txt(c.select_one(".ucb-event-post-location")).upper() else "UCB Annex",
                       a._day(_re.sub(r"^\w+day, ", "", day.strip()), today), a._clock(clock), a._txt(link), link["href"], im["src"] if im else "", "", "", ""))
     return _out(items, today, True)
 
@@ -258,7 +259,7 @@ def parse_redwood(text, today):
         if m and im:
             pic = im.get("src") or ""
             price = _re.search(r"\$\d+", line)
-            items.append(("The Redwood Bar", a._day(m.group(1), today), a._clock(m.group(2)), im["alt"], "https://theredwoodbar.com" + link["href"],
+            items.append(("Redwood Bar", a._day(m.group(1), today), a._clock(m.group(2)), im["alt"], "https://theredwoodbar.com" + link["href"],
                           "https://theredwoodbar.com" + pic.split("?")[0] if pic.startswith("/") else pic, a._sv()._norm_age(line), price.group(0) if price else "", ""))
     return _out(items, today)
 
@@ -434,6 +435,78 @@ def parse_roadhouse(text, today):
     return _out(items, today)
 
 
+def parse_chateau(text, today):
+    """The Comedy Chateau, North Hollywood: the month comes as data inside the page's scripts. The line-up is in its notes."""
+    import datetime as _dt
+    a, items = _a(), []
+    t = text.replace('\\"', '"').replace("\\u003c", "<").replace("\\u003e", ">").replace("\\u0026", "&").replace("\\\\", "\\")
+    for m in _re.finditer(r'"venue":"Comedy Chateau","ticket_link":"([^"]*)".{0,200}?"datetime":"([\dT:-]{19})".{0,60}?"metadata_text":(?:null|"(.*?)"),"vip_ticket_link".{0,120}?"title":"([^"]+)","tixologi_event_id":"[^"]*","poster_img":(?:null|"([^"]*)")', t):
+        when = _dt.datetime.fromisoformat(m.group(2))
+        who = _re.search(r"HEADLINER:\s*([^<]{3,60})<", m.group(3) or "")
+        items.append(("The Comedy Chateau", when.date(), a._clock(when.strftime("%I:%M %p")), m.group(4) + (f" (w/ {who.group(1).strip()})" if who else ""),
+                      m.group(1) or "https://www.thecomedychateau.com/calendar", m.group(5) or "", "", "", m.group(1)))
+    return _out(items, today, True)
+
+
+def parse_harvelles(text, today):
+    """Harvelle's, Santa Monica (SeatEngine): every night in the page's own data, its time in UTC."""
+    import datetime as _dt
+    import json as _json
+    from zoneinfo import ZoneInfo
+    a, items = _a(), []
+    for x in a._soup(text).select('script[type="application/ld+json"]'):
+        try:
+            got = _json.loads(x.string or "", strict=False)
+        except ValueError:
+            continue
+        for e in (got.get("Events") or []) if isinstance(got, dict) else []:
+            t = _dt.datetime.fromisoformat(e["startDate"].replace("Z", "+00:00")).astimezone(ZoneInfo(TZ))
+            items.append(("Harvelle's", t.date(), a._clock(t.strftime("%I:%M %p")), _html.unescape(e.get("name") or "").strip(), e.get("url") or "https://santamonica.harvelles.com/events",
+                          e.get("image") or "", "21+", "", ""))
+    return [r for r in _out(items, today) if not _re.search(r"(?i)burlesque|\btease\b|toledo show", r["title"])]
+
+
+def parse_elysian(text, today):
+    import datetime as _dt
+    a, items = _a(), []
+    for sec in a._soup(text).select("section.month[data-month]"):
+        y, mon = map(int, sec["data-month"].split("-"))
+        for cell in sec.select(".cell--has"):
+            for e in cell.select("a.ev[href]"):
+                title = _re.sub(r"(?i)^\W*sold out\W*", "", a._txt(e.select_one(".ev__title")))
+                items.append(("The Elysian", _dt.date(y, mon, int(a._txt(cell.select_one(".cell__num")))), a._clock(a._txt(e.select_one(".ev__time"))), title, e["href"], "", "", "", ""))
+    return _out(items, today, True)
+
+
+def parse_golddiggers(text, today):
+    a, items = _a(), []
+    for c in a._soup(text).select("article.ev"):
+        link, im, meta = c.select_one(".ev-title a[href]"), c.select_one(".ev-img img[src]"), " ".join(a._txt(x) for x in c.select(".ev-meta"))
+        d, tm, price = _re.search(r"[A-Z][a-z]{2} \d{1,2}$", a._txt(c.select_one(".ev-date"))), _re.search(r"Show (\S+m)", meta), _re.search(r"\$\d+(?:\.\d\d)?|FREE", meta)
+        if link and d:
+            items.append(("Gold-Diggers", a._day(d.group(0), today), a._clock(tm.group(1)) if tm else "", a._txt(link), link["href"].split("?")[0], im["src"] if im else "",
+                          "21+" if "21+" in meta else "", (price.group(0).replace("FREE", "Free")) if price else "", link["href"].split("?")[0]))
+    return _out(items, today)
+
+
+def parse_redwood_month(text, today):
+    """Redwood Bar's month page: every bill by its full name (the picture's), no hours. tidy() joins it to the home page's, which has them."""
+    import datetime as _dt
+    a, items = _a(), []
+    page = a._soup(text)
+    m = _re.search(r"(" + "|".join(_MONTHS) + r") (\d{4})", page.get_text(" ", strip=True))
+    for c in page.select(".cal-cell") if m else []:
+        n = a._txt(c.select_one(".cal-daynum"))
+        for link in c.select("a[href^='/shows/']") if n else []:
+            im = link.select_one("img[alt]")
+            if im:
+                items.append(("Redwood Bar", _dt.date(int(m.group(2)), _MONTHS.index(m.group(1)) + 1, int(n)), "", im["alt"], "https://theredwoodbar.com" + link["href"], "https://theredwoodbar.com" + im["src"].split("?")[0], "", "", ""))
+    return _out(items, today)
+
+
+_STAGE = _re.compile(r"(?i)workshop|art of |drum circle|rhythms and beats")   # lessons, not shows
+
+
 def dice(room, names):
     """DICE's widget on a room's own page writes each show as data: one script a show, its time in UTC."""
     def read(text, today):
@@ -464,23 +537,105 @@ def dice(room, names):
     return read
 
 
+def _sid(text, today):
+    """The Auditorium's own shows. Most early evenings are its bar with a DJ, which isn't a show."""
+    return [r for r in dice("Sid The Cat Auditorium", "sid the cat")(text, today) if not (_re.search(r"\bDJ\b", r["title"]) and r["time"] == "5:00 PM")]
+
+
+def parse_crow(text, today):
+    """The Crow, Santa Monica: its Eventbrite page lists the shows as data, at the local hour."""
+    import datetime as _dt
+    import json as _json
+    a, items = _a(), []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("startDate") and "eventbrite.com/e/" in (x.get("url") or "") and "Event" in str(x.get("@type")):
+                when = _dt.datetime.fromisoformat(x["startDate"][:19])
+                img = x.get("image") or ""
+                items.append(("The Crow", when.date(), a._clock(when.strftime("%I:%M %p")) if "T" in x["startDate"] else "", _html.unescape(x.get("name") or "").strip(), x["url"],
+                              img if isinstance(img, str) else "", "", "", x["url"]))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    for x in a._soup(text).select('script[type="application/ld+json"]'):
+        try:
+            walk(_json.loads(x.string or "", strict=False))
+        except ValueError:
+            continue
+    return _out(items, today, True)
+
+
+def _next_months(url, n, fmt="{y}-{m:02d}"):
+    return [url + fmt.format(y=y, m=m) for m, y in _month_pairs(n)]
+
+
+def _b():
+    import city_bayarea
+    return city_bayarea
+
+
+def _stage(text, today):
+    return [r for r in _b().tockify("The World Stage", "the.world.stage", "https://www.theworldstage.org/")(text, today) if not _STAGE.search(r["title"])]
+
+
+def _ice(text, today):
+    rows = _b().tockify("The Ice House", "theicehouse", "https://icehousecomedy.com/")(text, today)
+    for r in rows:
+        r["contentType"] = "comedy"
+    return [r for r in rows if not _SKIP.search(r["title"])]
+
+
+def _tock_url(cal):
+    import time as _time
+    return [f"https://tockify.com/api/ngevent?max=200&calname={cal}&startms={int(_time.time()) // 86400 * 86400 * 1000}"]
+
+
 SOURCES = [
+    {"name": "The Comedy Store (calendar)", "parser": parse_comedystore, "urls": _next_months("https://thecomedystore.com/calendar/by-month/", 2)},
+    {"name": "Laugh Factory (calendar)", "parser": parse_laughfactory, "urls": ["https://www.laughfactory.com/hollywood"]},
+    {"name": "UCB Theatre (calendar)", "parser": parse_ucb, "urls": ["https://ucbcomedy.com/shows/los-angeles/"]},
+    {"name": "Dynasty Typewriter (calendar)", "parser": parse_dynasty, "urls": ["https://calendar.dynastytypewriter.com/"]},
+    {"name": "Flappers (calendar)", "parser": parse_flappers, "urls": _next_months("https://www.flapperscomedy.com/site/calendar_test_2025.php?", 2, "month={m}&year={y}")},
+    {"name": "HaHa Comedy Club (calendar)", "parser": parse_haha, "urls": ["https://hahacomedyclub.com/calendar"]},
+    {"name": "The Ice House (Tockify)", "parser": _ice, "urls": _tock_url("theicehouse")},
+    {"name": "The Elysian (calendar)", "parser": parse_elysian, "urls": ["https://calendar.elysiantheater.com/calendar/"]},
+    {"name": "The Comedy Chateau (calendar)", "parser": parse_chateau, "urls": ["https://www.thecomedychateau.com/calendar"]},
+    {"name": "The Crow (Eventbrite)", "parser": parse_crow, "urls": ["https://www.eventbrite.com/cc/live-at-the-crow-4859420"], "may_be_empty": True},
+    {"name": "Westside Comedy Theater (calendar)", "parser": parse_westside, "urls": ["https://westsidecomedy.com/tickets/"]},
+    {"name": "Lodge Room (calendar)", "parser": parse_lodgeroom, "urls": ["https://www.lodgeroomhlp.com/"]},
+    {"name": "Zebulon (DICE)", "parser": dice("Zebulon", "zebulon"), "browser": True, "urls": ["https://zebulon.la/"]},
+    {"name": "Sid The Cat Auditorium (DICE)", "parser": _sid, "browser": True, "urls": ["https://www.sidthecat.com/"]},
+    {"name": "Gold-Diggers (calendar)", "parser": parse_golddiggers, "urls": ["https://events.gold-diggers.com/"]},
+    {"name": "Permanent Records Roadhouse (calendar)", "parser": parse_roadhouse, "urls": ["http://roadhouse.permanentrecordsla.com/"]},
+    {"name": "The Mint (calendar)", "parser": parse_mint, "browser": True, "urls": ["https://themintla.com/events/"]},
+    {"name": "McCabe's Guitar Shop (calendar)", "parser": parse_mccabes, "urls": ["https://www.mccabes.com/concerts-landing/"]},
+    {"name": "Sam First (calendar)", "parser": parse_samfirst, "urls": ["https://www.samfirstbar.com/upcoming-shows"]},
+    {"name": "Vibrato Grill Jazz (calendar)", "parser": readers.squarespace("Vibrato Grill Jazz", "https://www.vibratogrilljazz.com/music"), "urls": ["https://www.vibratogrilljazz.com/music?format=json"]},
+    {"name": "The World Stage (Tockify)", "parser": _stage, "urls": _tock_url("the.world.stage")},
+    {"name": "Harvelle's (calendar)", "parser": parse_harvelles, "urls": ["https://santamonica.harvelles.com/events"]},
+    {"name": "Redwood Bar (calendar)", "parser": parse_redwood, "urls": ["https://www.theredwoodbar.com/"]},
+    {"name": "Redwood Bar (month)", "parser": parse_redwood_month, "urls": ["https://theredwoodbar.com/calendar"]},
+    {"name": "1720 (RHP)", "parser": readers.rhp("1720", "1720"), "urls": ["https://1720.la/events/"]},
+    {"name": "The Bellwether (calendar)", "parser": parse_bellwether, "urls": ["https://thebellwetherla.com/"]},
+    {"name": "Whisky A Go Go (TicketWeb)", "parser": _tw("Whisky A Go Go"), "urls": ["https://whiskyagogo.com/", "https://whiskyagogo.com/page/2/", "https://whiskyagogo.com/page/3/"]},
+    {"name": "Catch One (DICE)", "parser": dice("Catch One", "."), "browser": True, "urls": ["https://www.catch.one/events"]},
+    {"name": "The Paramount Boyle Heights (DICE)", "parser": dice("The Paramount Boyle Heights", "paramount"), "browser": True, "urls": ["https://www.paramountla.com/events/"], "may_be_empty": True},
+    {"name": "The Goldfish (DICE)", "parser": dice("The Goldfish", "goldfish"), "browser": True, "urls": ["https://www.thegoldfishla.com/events"], "may_be_empty": True},
+    {"name": "Troubadour (calendar)", "parser": parse_troubadour, "urls": ["https://www.troubadour.com/events"]},
 ]
 
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # losangeles/captures/, and `python3 new_city.py readers losangeles` says which reader fits.
 CAPTURE = [
-    ("store-month", "https://thecomedystore.com/calendar/by-month/"), ("store-week", "https://thecomedystore.com/calendar/by-week/"),
-    ("elysian", "https://calendar.elysiantheater.com/calendar/"), ("gold-diggers", "https://events.gold-diggers.com/"),
-    ("flappers-feb", "https://www.flapperscomedy.com/site/calendar_test_2025.php?month=2&year=2027"),
-    ("ice-house", "https://tockify.com/api/ngevent?max=200&calname=theicehouse&startms=1798761600000"),
-    ("world-stage", "https://tockify.com/api/ngevent?max=200&calname=the.world.stage&startms=1798761600000"),
-    ("groundlings-list", "https://purchase.groundlings.com/events?view=list"), ("groundlings-joe", "https://purchase.groundlings.com/events?kid=110&view=list"),
-    ("ucb-2", "https://ucbcomedy.com/shows/los-angeles/?_page=2"), ("chateau", "https://www.thecomedychateau.com/calendar"),
-    ("crow-eb", "https://www.eventbrite.com/cc/live-at-the-crow-4859420"), ("lyric-eb", "https://www.lyrichyperion.com/"),
-    ("troubadour-all", "https://www.troubadour.com/events"), ("harvard-feb", "https://harvardandstone.com/events/"),
-    ("baked-potato", "http://www.thebakedpotato.com/"), ("dice-silverlake", "https://dice.fm/venue/silverlake-lounge-l8e3"),
-    ("redwood-cal", "https://theredwoodbar.com/calendar"), ("vermont-api", "https://www.vermonthollywood.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("harvelles", "https://santamonica.harvelles.com/events"), ("lab", "https://improv.com/hollywood/calendar/feb-2027/"),
-    ("store-day", "https://thecomedystore.com/calendar/day/2027-01-09"), ("sid-2", "https://sidthecat.com/auditorium/"), ("bonanza", "https://www.thesilverlakelounge.com/calendar"),
 ]
+
+
+_EXTRA = _re.compile(r"(?i)\bballet\b|\bthe musical\b|nutcracker|meet (?:&|and) greet|\bparking\b|suites?$|club (?:level )?seating|vip (?:upgrade|package)|monster jam|wwe\b|\blakers\b|\bclippers\b|\bkings vs")
+
+
+def tidy(rows):
+    """What isn't a music or comedy show out, then Austin's rule: one show listed by two sources joined."""
+    return _a().tidy([r for r in rows if not _EXTRA.search(r.get("title") or "")])
