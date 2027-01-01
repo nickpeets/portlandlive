@@ -1520,6 +1520,8 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 .px[data-px="sea"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-sea.png?v=2)!important}
 .px[data-px="aus"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-aus.png?v=2)!important}
 .px .list:not(.plain) .s-tile-t{display:none}
+/* A show that has a poster never shows its no-poster picture while the poster loads, only if the poster fails (Jan 1 2027). */
+.px .list:not(.plain) .s-media:not(.s-wide):has(>.s-img:not(.s-img--broken))>.s-tile{background:none!important}
 .px .list:not(.plain) .s-under{display:contents}
 .px .list:not(.plain) .s-body{align-self:stretch;flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:14px 16px 17px;text-align:left}
 .px .list:not(.plain) .s-title{margin:0;font-size:26px;line-height:1.12;text-wrap:balance}
@@ -1560,8 +1562,22 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
    both). The poster fills the screen like the app's Swipe card, the name sits on it, and a tap anywhere but the heart opens the show.
    A gold (paid) spot stays a card. A sideways poster is shown whole over a blurred copy of itself (.s-wide, set as it loads). */
 @media(max-width:600px){
-  /* One flick up = one show: assets/flick.js moves the page. No day heading, every show says its own date (Nick, Jan 1 2027: "hung up
-     on the date display"); Browse jumps to another day. */
+  /* One flick up = one show, with the phone's own snapping: a script that moved the page missed quick flicks in Safari (Nick, Dec 31
+     2026). Nothing may change the page's height mid-flick. Pages with more on them (a venue, a member) get the gentler pull.
+     Check it in real Safari, never only in Chrome: see BUILDLOG. No day heading, every show says its own date (Nick: "hung up on the
+     date display"); Browse jumps to another day. */
+  html.px{scroll-snap-type:y proximity;scroll-padding-top:116px}   /* 116: the header and its search row */
+  html.px:has(#results>:is(.daygroup,.list)){scroll-snap-type:y mandatory}
+  /* A venue or band page: its top, its past shows and its last box are stops too; one taller than the screen scrolls freely inside. */
+  html.px:has(#results>.bp){scroll-snap-type:y mandatory}
+  .px #results>:is(.bp,.bp-past,.bp-fix){scroll-snap-align:start}
+  .px #results>.bp{scroll-margin-top:60px}
+  html.px:has(#results>.bp) .controls{scroll-snap-align:start}   /* never the footer: Safari held on to it while the page filled in, and opened at the bottom */
+  .px .list:not(.plain)>.scard,.px .nlb,.px .feed-extra{scroll-snap-align:start;scroll-snap-stop:always}
+  .px .list:not(.plain)>.scard.promo{scroll-margin-top:30px}   /* its golden ticket sticks out above it */
+  html.px:has(#results>:is(.daygroup,.list)) .controls{scroll-snap-align:start}
+  html.px:has(#results>:is(.daygroup,.list)) .foot-bar{scroll-snap-align:end}
+  .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:first-child{scroll-snap-align:none}   /* already whole at the top */
   .px #results>.daygroup>.dayhead{display:none}
   /* The search row hangs under the header instead of making it taller: that used to shove the page 56px in the middle of a flick. */
   html:not(.ros-app) #siteHeader .mast-search:not([hidden]){position:absolute;left:0;right:0;top:100%;margin:0;padding:0 16px 10px;box-sizing:border-box;background:var(--px-deep)}
@@ -1627,6 +1643,64 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 .vp-dir .vc-hood{grid-row:2;font-size:12.5px!important}
 .vp-dir .vc-count{grid-column:2;grid-row:1/3}
 
+/* The website's show page (Jan 1 2027): .sp-pic = the poster or the raindrop, .sp-sheet = everything to read and press. */
+.sp .show-detail-card,.sp .show-detail-card:hover{display:block;background:none;border:0;box-shadow:none;transform:none;min-height:0;overflow:visible;border-radius:0}
+.sp .show-detail-card>.s-media{display:none}
+.sp .sp-sheet .list{margin:0;padding:0;display:block}.sp .show-detail-card .s-body{padding:0}
+.sp-pic{position:relative;display:flex;align-items:center;justify-content:center}
+.sp-poster{position:relative;width:min(100%,calc(var(--ph) * var(--ar,1)));aspect-ratio:var(--ar,1);border-radius:6px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.45);opacity:0;transform:translateY(18px) scale(.975)}
+.sp-poster.in{opacity:1;transform:none;transition:opacity .35s,transform .7s cubic-bezier(.2,.9,.3,1.1)}
+.sp-poster img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.sp-glow{position:absolute;inset:4% 2%;background:center/cover;filter:blur(46px) saturate(1.35);opacity:.5;animation:spGlow 9s ease-in-out infinite alternate}
+@keyframes spGlow{from{opacity:.34;transform:scale(.94)}to{opacity:.6;transform:scale(1.05)}}
+.sp-drop{position:relative;width:100%;height:var(--ph);background:var(--still) 50% 50%/auto 84% no-repeat}.sp-drop.has-drop{background:none}
+.sp-sheet{position:relative;box-sizing:border-box;background:#f8f1e0;color:var(--ink);border-radius:20px;padding:24px 20px 22px;box-shadow:0 -6px 26px rgba(0,0,0,.28)}
+.sp-sheet .venue-header{margin:0 0 20px;padding:0;border:0;color:var(--ink)}
+.sp-sheet .venue-name{margin:0 0 12px!important;font-size:30px!important;line-height:1.08;color:var(--ink);text-wrap:balance}
+.sp-sheet .venue-info{font-size:16px!important;line-height:1.45;margin:0 0 5px;color:var(--ink);opacity:1}
+.sp-sheet .venue-when{font:600 18px/1.35 'Oswald',sans-serif!important;color:var(--rust-deep)}
+.sp-sheet :is(.venue-info,.venue-header) a:not(.bill-act){color:var(--ink);text-decoration-color:rgba(74,53,38,.45)}
+.sp-more{position:relative;box-sizing:border-box;background:#f8f1e0;color:var(--ink);border-radius:16px;padding:20px}
+.sp-more .bill-acts{margin:0}.sp-more .bill-acts .venue-most-k{color:#6d5845!important;opacity:1}
+.sp-more .bill-act{background:none;border:1.5px solid rgba(74,53,38,.35);color:var(--ink);min-height:38px;display:inline-flex;align-items:center}
+.sp-more .venue-addr{font-size:15px!important;line-height:1.45;margin:0;color:var(--ink);opacity:1}
+.sp-more>*+*{margin-top:18px!important}
+.sp .show-side .plan-btn{width:100%;min-height:48px;box-sizing:border-box;margin:14px 0 0;border-radius:24px;border:1.5px solid rgba(243,234,215,.5);background:none;color:var(--cream);font-size:15px}
+@media(min-width:900px){.sp .mir-chip{display:none}}
+.sp-sheet .show-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0}
+.sp-sheet .show-actions>*{flex:1 1 0;min-width:0;white-space:nowrap;min-height:48px;box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0 6px;border-radius:24px}
+.sp-sheet .show-actions>:is(.tix,.iwt-btn){flex:1 0 100%;min-height:54px;font-size:18px;border-radius:27px}
+.sp-sheet .show-actions .heart{flex:0 0 50px;border:1.5px solid rgba(74,53,38,.35)}
+.sp-sheet .show-actions :is(.listen,.plan-btn,.share-btn){background:none;color:var(--ink);border:1.5px solid rgba(74,53,38,.35)}
+.sp-more .act-about{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}.sp-more .act-about>*{color:var(--ink)!important;opacity:1}.sp-more .act-about p{font-size:16px;line-height:1.5}.sp-more .act-about-more{min-height:44px;padding-left:0}
+.sp-sheet .show-detail-card .show-actions.show-actions{display:flex;gap:9px}
+/* Moderator tools, written for a dark page, on the cream card. */
+.sp-sheet .poster-edit,.sp-sheet :is(.kind-label,.kind-msg,.se-hint,.se-form label,.poster-edit-note){color:#5e4a38;opacity:1}
+.sp-sheet .poster-edit{margin-top:12px}
+.sp-sheet .poster-edit-btn{color:var(--ink);background:none;border-color:rgba(74,53,38,.4);min-height:36px}.sp-sheet .poster-edit-btn:hover{background:rgba(74,53,38,.1)}
+.sp-sheet .poster-edit-btn.kind-on{background:var(--ink);color:#f8f1e0;border-color:var(--ink)}
+.sp-sheet .se-form :is(input,select,textarea){background:#fff;color:var(--ink);border-color:rgba(74,53,38,.4)}
+.sp-sheet .show-tally{display:none}.sp .show-side>.wg{margin-top:26px}
+.sp>:is(.show-side,.cmts,.ph-section,.mod-panel){position:relative}
+@media(max-width:899px){
+  .sp{--ph:45svh}.sp-drop{--ph:43svh}
+  .results-inner:has(>.sp){padding-top:0}
+  .sp-pic{position:sticky;top:72px;padding:20px 0 26px;min-height:200px}
+  .sp-sheet{margin:0 -16px;padding-left:20px;padding-right:20px}
+  .sp>.show-side{margin-top:26px}.sp>.sp-more{margin-top:26px}
+}
+@media(max-width:600px){html:has(.sp) .controls{display:none}}
+@media(min-width:900px){
+  .results-inner:has(>.sp){padding-top:12px}
+  .sp.show-grid{--ph:min(74vh,720px);grid-template-columns:minmax(0,1fr) 390px;gap:34px 40px}
+  .sp>.sp-top{display:contents}
+  .sp .sp-pic{grid-column:1;grid-row:1/9;position:sticky;top:96px;align-self:start;align-items:flex-start}
+  .sp-drop{--ph:min(66vh,600px)}
+  .sp>.sp-top>.sp-sheet{grid-column:2;padding:30px 28px 26px}
+  .sp.show-grid>:is(.show-side,.sp-more,.cmts,.ph-section,.mod-panel){grid-column:2;grid-row:auto}
+  .sp-sheet .venue-name{font-size:33px!important}
+}
+@media(prefers-reduced-motion:reduce){.sp-glow{animation:none}.sp-poster,.sp-poster.in{transition:none;transform:none}}
 /* A show's page on a phone (Dec 31 2026): the photo, then one full-width ticket button and three even ones, sized for a thumb. */
 @media(max-width:600px){
   .px-bg .show-detail-card{display:block;border-top:0;overflow:hidden}
@@ -2100,11 +2174,10 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 // The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
 // no-poster pictures keep their birds and boats but not their own rain.
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
-  (function(s){ s.src = '/assets/page-rain.js?v=20261231a'; s.setAttribute('data-on', '.scard'); document.head.appendChild(s); })(document.createElement('script'));
-  // Off on iPhones until it works in Safari (Nick, Dec 31 2026: "Swipe isn't working on Safari"); ?flick=1 turns it on to test.
-  if(!/iP(hone|ad|od)/.test(navigator.userAgent) || /[?&]flick=1/.test(location.search)) (function(s){ s.src = '/assets/flick.js?v=20270101b'; document.head.appendChild(s); })(document.createElement('script')); }   // one flick, one show
+  (function(s){ s.src = '/assets/page-rain.js?v=20270101b'; s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more'); document.head.appendChild(s); })(document.createElement('script'));
+}
 </script>
-<script src="/assets/live-drop.js?v=20270101a" defer></script>
+<script src="/assets/live-drop.js?v=20270101b" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -8358,6 +8431,38 @@ function cardTail(card){
   const n = card.nextElementSibling;
   return (n && n.classList.contains('show-tally')) ? n : card;
 }
+// The website's show page (Jan 1 2027, Nick: "what a show page would look like with a poster, without a poster"): the whole poster
+// hangs in the rain, or the city's raindrop does, and everything to read or press is on one cream sheet. The apps have their own.
+function showPicHtml(show){
+  const drop = '<div class="sp-drop" style="--still:url(/assets/drop-' + currentCity() + '.png)"></div>';
+  if(!(SHOW_IMAGES && show.imageUrl)) return drop;
+  return '<i class="sp-glow" style="background-image:url(&quot;' + esc(show.imageUrl).replace(/\(/g, '%28').replace(/\)/g, '%29') + '&quot;)"></i>'
+    + '<div class="sp-poster"><img class="s-img--zoom" data-lb="1" alt="Poster for ' + esc(show.title || '') + '" src="' + esc(show.imageUrl) + '"></div>';
+}
+function showPageTop(grid, show){
+  if(document.documentElement.classList.contains('ros-app')) return;
+  const top = document.createElement('div'), pic = document.createElement('div'), sheet = document.createElement('div');
+  top.className = 'sp-top'; pic.className = 'sp-pic'; sheet.className = 'sp-sheet'; grid.classList.add('sp');
+  while(grid.firstChild) sheet.appendChild(grid.firstChild);
+  // Name, when, where and the buttons only (Nick: "a little bit too much information there"). Miracles and Who's Going come next,
+  // then one quiet card with the bill, the story and the street address.
+  const more = document.createElement('div'); more.className = 'sp-more';
+  const bill = sheet.querySelector('.bill-acts'), about = sheet.querySelector('.act-about'), addr = sheet.querySelector('.venue-addr'), where = sheet.querySelector('.venue-where');
+  const dir = addr && addr.querySelector('.venue-dir');
+  if(dir && where) where.append(' \u00b7 ', dir);
+  [bill, about, show.address && addr].forEach(function(x){ if(x) more.appendChild(x); });
+  if(addr && !show.address && where) addr.remove();
+  if(more.firstChild) grid._more = more;
+  const plan = sheet.querySelector('.plan-btn'); if(plan){ plan.textContent = 'Ask friends who\u2019s in'; plan.remove(); grid._plan = plan; }
+  top.append(pic, sheet); grid.appendChild(top);
+  const fill = function(){
+    pic.innerHTML = showPicHtml(show);
+    const im = pic.querySelector('img'); if(!im) return;
+    const fit = function(){ if(im.naturalWidth) im.parentNode.style.setProperty('--ar', (im.naturalWidth / im.naturalHeight).toFixed(3)); im.parentNode.classList.add('in'); };
+    im.onload = fit; im.onerror = function(){ pic.innerHTML = showPicHtml({ title: show.title }); }; if(im.complete && im.naturalWidth) fit();
+  };
+  fill(); grid._fillPic = fill;
+}
 function renderShowDetail(wrap, show, kind){
   { const _sl = show._slug || show.slug || makeSlug(show); if(SHOW_EDITS[_sl]) seApply(show, SHOW_EDITS[_sl], _sl); }
   $('#resultCount').textContent = kind === 'past' ? 'Past show' : 'Upcoming show';
@@ -8453,6 +8558,7 @@ function renderShowDetail(wrap, show, kind){
   grid.className = 'show-grid';
   grid.innerHTML = head;
   grid.appendChild(listWrap);
+  showPageTop(grid, show);
   wrap.innerHTML = '';
   wrap.appendChild(grid);
   const _slug = show._slug || show.slug || makeSlug(show);
@@ -8516,6 +8622,8 @@ function renderShowDetail(wrap, show, kind){
   // exchange -- so, like Miracles, this only shows on upcoming shows. A past
   // show gets comments (recaps) but no Who's Going.
   if(kind === 'upcoming') mountWhosGoing(side, _slug);
+  if(grid._plan) side.appendChild(grid._plan);
+  if(grid._more) grid.appendChild(grid._more);
   // A past show lists who has its stub (Sep 20 2026, Nick), the people the
   // viewer is allowed to see, in the same slot Who's Going used.
   if(kind === 'past') mountWasThere(side, show);
@@ -11926,6 +12034,7 @@ function swapPoster(card, url){
   if(!show) return;
   const old = card.querySelector('.s-media');
   if(old) old.remove();
+  { const g = card.closest('.show-grid'); if(g && g._fillPic) g._fillPic(); }
   const html = smediaFor(show);
   if(html){ card.insertAdjacentHTML('afterbegin', html); card.classList.remove('no-media'); }
   else { card.classList.add('no-media'); }
@@ -15130,11 +15239,10 @@ html.ros-app .fest-set{background:#fffaf0}
    and the menu, which only leads to signing in, stays away; signed in the menu comes back and Sign in goes. */
 html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
 /* One line on every phone (same day, Nick's iPhone wrapped it): the name is always the same size (Nick: "I don't like the way it
-   looks when it squeezes") and stacks as Rain Or / Shows when the line is tight. Only the search box may drop to a second line. */
+   looks when it squeezes") and always stacks as Rain Or / Shows (Nick: "almost better than the one line"). Only the search box may drop to a second line. */
 @media(max-width:600px){
-  html:not(.ros-app) .masthead-brand{flex:1 1 0;max-width:204px;container-type:inline-size}
-  html:not(.ros-app) .masthead-word{font-size:14.5px}
-  @container (max-width:200px){html:not(.ros-app) .masthead-word{white-space:normal;width:86px;line-height:1.08}}
+  html:not(.ros-app) .masthead-brand{flex:1 1 0;max-width:none;container-type:inline-size}
+  html:not(.ros-app) .masthead-word{font-size:14.5px;white-space:normal;width:86px;line-height:1.08}
   @container (max-width:120px){html:not(.ros-app) .masthead-word{display:none}}
 }
 
@@ -16289,7 +16397,8 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 /* The poster IS the card (Dec 13 2026, Nick: "like profiles on Tinder, and the phone is built for poster-sized display"):
    full-bleed, object-fit cover; the show's info sits on a dark scrim over the bottom of it. */
 .sw-pic{position:absolute;inset:0;overflow:hidden;background:#2f3e46}
-.sw-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.sw-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;transition:opacity .18s}
+.sw-pic img.wait{opacity:0}
 .sw-art{position:absolute;inset:0;overflow:hidden}
 .sw-art .sun{position:absolute;width:250px;height:250px;border-radius:50%;right:-60px}
 .sw-art .band{position:absolute;left:0;right:0;bottom:32%;height:64px;opacity:.18}
@@ -17231,9 +17340,46 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
       + (small ? '<span class="s">' + e(small) + '</span>' : '') + '</div></div>';
   }
   function pic(s){
-    var h = art(s);
-    if(s.imageUrl) h += '<img src="' + e(s.imageUrl) + '" alt="" loading="eager" onerror="this.remove()">';
-    return '<div class="sw-pic">' + h + '<div class="sw-tag l">← BACK</div><div class="sw-tag r">NEXT →</div></div>';
+    return '<div class="sw-pic"' + (s.imageUrl ? ' data-pic="' + e(s.imageUrl) + '">' : '>' + art(s)) + '<div class="sw-tag l">← BACK</div><div class="sw-tag r">NEXT →</div></div>';
+  }
+  // Jan 1 2027 (Nick, swiping in Austin: "sometimes you'll see the blank show poster card before the other one lands"). The stand-in
+  // used to sit under every poster, and each swipe made every <img> again, so it showed until the poster was fetched or decoded.
+  // Now a show that has a poster never gets the stand-in unless the poster really fails, each poster is one <img> that moves from
+  // card to card already decoded, and the next seven are fetched ahead.
+  var PICS = new Map(), PIC_KEEP = 14, warmRun = 0, warmed = false;
+  function picImg(u){
+    var im = PICS.get(u);
+    if(im && im._bad && Date.now() - im._bad > 60000) im = null;   // it failed a while ago: try again
+    if(im && !im._bad && deck.contains(im)) return im.cloneNode();  // two shows on the deck share a poster
+    if(!im){
+      im = new Image(); im.alt = ''; im.decoding = 'sync';
+      im._done = new Promise(function(ok){ im.onload = function(){ (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); }; im.onerror = function(){ im._bad = Date.now(); ok(); }; });
+      im.src = u;
+    }
+    PICS.delete(u); PICS.set(u, im);
+    PICS.forEach(function(x, k){ if(PICS.size > PIC_KEEP && !deck.contains(x) && x !== im) PICS.delete(k); });
+    return im;
+  }
+  function fillPics(el, shows){   // shows[i] is the show on the i-th card in el
+    el.querySelectorAll('.sw-pic').forEach(function(box, i){
+      var u = box.getAttribute('data-pic'), s = shows[i]; if(!u) return;
+      var im = picImg(u), fail = function(){ im.remove(); if(!box.querySelector('.sw-art')) box.insertAdjacentHTML('afterbegin', art(s)); };
+      if(im._bad){ fail(); return; }
+      box.insertBefore(im, box.firstChild); im.classList.remove('wait');
+      if(im.complete && im.naturalWidth) return;
+      im.classList.add('wait');
+      im.addEventListener('error', function(){ im.classList.remove('wait'); if(im.parentNode === box) fail(); }, { once: true });
+      im.addEventListener('load', function(){ im.classList.remove('wait'); }, { once: true });
+    });
+  }
+  // The top poster gets the line to itself the first time; after that the next seven are always on their way.
+  function warmPics(){
+    var run = ++warmRun, n = SW.list.length, s = SW.list[SW.idx], rest = function(){
+      if(run !== warmRun) return; warmed = true;
+      for(var k = 1; k <= 7 && k < n; k++){ var x = SW.list[(SW.idx + k) % n]; if(x && x.imageUrl && !PICS.has(x.imageUrl)) picImg(x.imageUrl); }
+    };
+    if(warmed || !s || !s.imageUrl){ rest(); return; }
+    (PICS.get(s.imageUrl) || picImg(s.imageUrl))._done.then(rest); setTimeout(rest, 1000);
   }
   // Real counts from the site's own tallies (show_tallies RPC): hearts by favKey, "I'm going" by slug.
   function tallyTxt(s){
@@ -17341,10 +17487,10 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     }
     SW.drawnSig = dsig;
     // Three cards deep, drawn back to front so the top card is last in the DOM.
-    var html = '', depth = Math.min(3, n);
-    for(var i = depth - 1; i >= 0; i--) html += card(SW.list[(SW.idx + i) % n], i);
+    var html = '', depth = Math.min(3, n), on = [];
+    for(var i = depth - 1; i >= 0; i--){ var si = SW.list[(SW.idx + i) % n]; on.push(si); html += card(si, i); }
     deck.innerHTML = html;
-    for(var j = 1; j <= 2; j++){ var nx = SW.list[(SW.idx + j) % n]; if(nx && nx.imageUrl){ var im = new Image(); im.src = nx.imageUrl; } }
+    fillPics(deck, on); warmPics();
     var top = deck.querySelector('.sw-card.is-top');
     coach(top);
     if(top){
@@ -17390,7 +17536,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
   function backCard(c){
     var n = SW.list.length; if(n < 2) return null;
     var b = deck.querySelector('.sw-card.sw-prev');
-    if(!b){ var t = document.createElement('div'); t.innerHTML = card(SW.list[(SW.idx - 1 + n) % n], 1); b = t.firstChild; b.classList.add('sw-prev'); c.parentNode.insertBefore(b, c); }
+    if(!b){ var t = document.createElement('div'); var ps = SW.list[(SW.idx - 1 + n) % n]; t.innerHTML = card(ps, 1); fillPics(t, [ps]); b = t.firstChild; b.classList.add('sw-prev'); c.parentNode.insertBefore(b, c); }
     return b;
   }
   function under(c, back){
@@ -18314,8 +18460,8 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     var fb = /(^|\.)facebook\.com$/i.test((function(){ try{ return new URL(s.venueUrl).hostname; }catch(_){ return ''; } })());
     var tier = (typeof smTier === 'function') ? smTier(s.title, s.venue) : null;
     hd.innerHTML = '<div class="ad-hero' + (s.imageUrl ? ' has-img' : '') + '" style="background:' + (drop ? drop.split(' ')[0] : p[0]) + '">'
-        + (drop ? '<div class="ad-drop" style="background:' + drop + '"></div>' : '<div class="sun" style="background:' + p[2] + '"></div>')
-        + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" onerror="this.parentNode.classList.remove(\'has-img\');this.nextSibling.remove();this.remove()"><div class="shade"></div>' : '')
+        + (drop ? (s.imageUrl ? '' : '<div class="ad-drop" style="background:' + drop + '"></div>') : '<div class="sun" style="background:' + p[2] + '"></div>')
+        + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" decoding="sync"><div class="shade"></div>' : '')
         + '<button type="button" class="ad-back" aria-label="Back">' + ICON.down + '</button>'
         + '<button type="button" class="ad-share" aria-label="Share this show"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>'
         + (drop ? '' : '<div class="txt"' + ' style="--hink:' + p[1] + '"' + '><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div>') + '</div>'
@@ -18373,6 +18519,9 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     hd.querySelector('.ad-back').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); leave(hd, sl); });
     hd.querySelector('.ad-share').addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); rosShareShow(s); });
     var hero = hd.querySelector('.ad-hero');
+    { var him = hero.querySelector('img'), gone = function(){ if(!him.isConnected && him.parentNode !== hero) return; hero.classList.remove('has-img'); him.nextSibling.remove(); him.remove();
+        if(drop) hero.insertAdjacentHTML('afterbegin', '<div class="ad-drop" style="background:' + drop + '"></div>'); };   // the raindrop only when the poster really fails
+      if(him){ him.addEventListener('error', gone, { once: true }); if(him.complete && !him.naturalWidth) setTimeout(function(){ if(him.parentNode && him.complete && !him.naturalWidth) gone(); }, 0); } }
     hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back') || ev.target.closest('.ad-share')) return; if(s.imageUrl) lightbox(s); });
     hd.querySelector('[data-ad-listen]').addEventListener('click', function(ev){ ev.stopPropagation(); if(this.classList.contains('off')) return; if(typeof openSample === 'function') openSample(s.title, s.venue || ''); });
     hd.querySelector('[data-ad-heart]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(favKey(s)); paintBar(); paintActs(); });

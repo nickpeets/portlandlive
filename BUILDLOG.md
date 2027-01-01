@@ -4,6 +4,33 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- The website's show page: the poster first, one card to act on
+Nick asked what a show page would look like "with a poster, without a poster", found the first version "a little bit too much information",
+and picked this one over the old page. The whole poster (or the city's moving raindrop) hangs in the rain. Beside it, or sliding over it on
+a phone, one cream card has the name, when, where and the buttons. Miracles and Who's Going come next; the bill, story and street address
+are last. `showPageTop` builds it from the same parts as before. The apps keep their own show page.
+
+### 2027-01-01 -- The flick, working in Safari; the name on two lines
+Nick: "Swipe isn't working on Safari." assets/flick.js moved the page itself, and Safari cancelled the first quick flicks. It's gone;
+the phone's own snapping does it again, without the two things that spoiled it before (the search row that grew the header mid-flick,
+and the day headings). Tried in real Safari 26 on an iPhone simulator: a GitHub macOS job serves the repo, and a small XCUITest flicks
+Safari and logs where the page rests. Use that for any change to scrolling; Chrome's phone mode hid this. On phones the name is always
+Rain Or over Shows (Nick: "almost better than the one line").
+Venue and band pages flick the same way; a part taller than the screen (Tomatoes' pitch) scrolls freely inside.
+
+### 2026-12-31 -- Portland's TONIGHT picture in the new look; posters never trimmed
+Nick, about Portland's Instagram post: "This is the old format". The day's redraw covered only Seattle and Austin. Portland now uses the
+same picture (`city_card`) in its own green, with og/portland/drop.png and tonight-bg.jpg (drawn by og/portland/raindrop_scene.js from the
+site's own raindrop). In every city a wide poster is shown whole; the old picture cut its sides off. Portland's Facebook stays a link.
+
+### 2027-01-01 -- A show with a poster never shows the no-poster card first
+Nick, swiping in the app: "sometimes you'll see the blank show poster card before the other one lands", in every city. The no-poster
+picture sat under every poster, and each swipe made the card's <img> again, so the raindrop showed until the poster arrived. Now the
+raindrop goes on a card only when the show has no poster or its poster fails. Each poster is one <img> that moves from card to card
+already decoded, and the next seven are fetched ahead (`picImg`, `fillPics`, `warmPics`). Until a slow poster lands the card is plain
+dark with the show's name, and the poster fades in. Same rule on the app's show page and the website's phone listings. Checked in
+WebKit (Safari's engine, WebKitGTK) with posters slowed to 2.5 seconds, old against new.
+
 ### 2027-01-01 -- Phone listings: one flick, one show, one look
 Nick, on an iPhone: "The scrolling was weird ... It should probably just be a flick up to go to the next show", and "I'm kind of
 hung up on the date display and the toggle ... we've just got to prescribe how it's going to look." On the phone website a flick, hard

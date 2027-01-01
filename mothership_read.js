@@ -12,7 +12,12 @@ for (let i = 1; i < 12; i++) {
     if (!titles.includes(t)) { titles.push(t); art.push(''); }
     const pic = decodeURIComponent(c.querySelector('img')?.getAttribute('src') || '').match(/api\/file\/(\w+)/);
     if (pic && !art[titles.indexOf(t)]) art[titles.indexOf(t)] = pic[1];
-    const d = new Date(c.querySelector('.h6').textContent), li = [...c.querySelectorAll('li')].map(x => x.textContent);
+    // The club leaves the year off dates in its current year ("Friday, Jan 1"), which a browser reads as 2001. Everything
+    // it lists is still to come, so a date with no year is the next one, counting from yesterday (found Jan 1 2027).
+    let when = c.querySelector('.h6').textContent;
+    if (!/\d{4}/.test(when)) { const y = new Date().getFullYear();
+      when += ', ' + [y - 1, y, y + 1].find(n => new Date(when + ', ' + n) > Date.now() - 2 * 864e5); }
+    const d = new Date(when), li = [...c.querySelectorAll('li')].map(x => x.textContent);
     const m = li[0].match(/(\d+):(\d+) (.)M/), id = c.querySelector('a[href*="/shows/"]').getAttribute('href').match(/shows\/(\d+)/)[1];
     rows.push([String(d.getFullYear() % 100) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'),
       m[1] + m[2] + m[3], li[1][0], titles.indexOf(t), id].join(',') + (/sold out/i.test(c.textContent) ? 's' : ''));
