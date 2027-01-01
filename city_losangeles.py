@@ -639,4 +639,6 @@ _EXTRA = _re.compile(r"(?i)\bballet\b|\bthe musical\b|nutcracker|meet (?:&|and) 
 
 def tidy(rows):
     """What isn't a music or comedy show out, then Austin's rule: one show listed by two sources joined."""
+    for r in rows:   # Ticketmaster sometimes sends an apostrophe as ???
+        r["title"] = _re.sub(r"\?{3,}(?=\s|$)", "", r.get("title") or "").strip() or r.get("title")
     return _a().tidy([r for r in rows if not _EXTRA.search(r.get("title") or "")])
