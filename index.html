@@ -1905,7 +1905,8 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
              Hidden entirely when signed out. -->
         <div class="inbox" id="inbox" hidden>
           <button class="auth-pill inbox-btn" id="inboxBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Messages">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14.5" rx="2"/><path d="M3 7l9 6.5L21 7"/></svg>
+            <span class="tb-w">Messages</span>
             <span class="inbox-badge" id="inboxBadge" hidden>0</span>
           </button>
           <div class="inbox-list" id="inboxList" hidden>
@@ -1915,6 +1916,7 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
         <div class="inbox" id="notif" hidden>
           <button class="auth-pill inbox-btn" id="notifBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Notifications">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="tb-w">Notifications</span>
             <span class="inbox-badge" id="notifBadge" hidden>0</span>
           </button>
           <div class="inbox-list" id="notifList" hidden>
@@ -1929,9 +1931,13 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
         <div class="quick-menu" id="quickMenu">
           <button class="auth-pill quick-menu-btn" id="quickMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <span class="tb-me" id="tbMe"></span><span class="tb-w" id="tbName"></span>
             <span class="quick-menu-caret">&#9662;</span>
           </button>
           <div class="quick-menu-list" id="quickMenuList" hidden>
+            <!-- The website's account menu (Jan 1 2027): who you are, then short rows. The boxes you fill in
+                 sit behind Settings (.qm-set). The app keeps its own You page and sees none of this. -->
+            <div class="qm-web" id="qmWeb" hidden></div>
             <div class="quick-menu-account" id="quickMenuAccount">Signed in as <span id="authDisplayName"></span> <span class="quick-menu-handle" id="authHandle"></span></div>
             <div id="avEditor" hidden></div>
             <div id="nameEditor" hidden></div>
@@ -2229,7 +2235,7 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
 // The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
 // no-poster pictures keep their birds and boats but not their own rain.
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
-  (function(s){ s.src = '/assets/page-rain.js?v=20270101b'; s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more,.bd-card,.bd-write,.dm-card,.dm-msg,.pf-head,.fest-card,.sub-form'); document.head.appendChild(s); })(document.createElement('script'));
+  (function(s){ s.src = '/assets/page-rain.js?v=20270101b'; s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more,.bd-card,.bd-write,.dm-card,.dm-msg,.wy-ph,.wy-stats,.wy-t,.fest-card,.sub-form'); document.head.appendChild(s); })(document.createElement('script'));
 }
 </script>
 <script src="/assets/live-drop.js?v=20270101c" defer></script>
@@ -8389,7 +8395,7 @@ async function renderProfileRoute(handle){
     if(r && r.error){ console.warn('[profile] unfollow failed:', r.error.message || r.error); btn.disabled = false; return; }
     var wrapRow = btn.closest('.people-row-wrap'); if(wrapRow) wrapRow.remove();
     var cnt = page.querySelector('[data-pf-following]');
-    if(cnt){ var n = Math.max(0, (parseInt(cnt.textContent, 10) || 1) - 1); cnt.textContent = n + ' following'; }
+    if(cnt){ var n = Math.max(0, (parseInt(cnt.textContent, 10) || 1) - 1); cnt.textContent = n + ' following'; if(window.webStat) webStat('following', n); }
     var pc = peoplePanel.querySelector('.pf-people-head .count'); if(pc) pc.textContent = String(Math.max(0, (parseInt(pc.textContent, 10) || 1) - 1));
     if(!peoplePanel.querySelector('.people-row-wrap')){ var l = peoplePanel.querySelector('.people-list'); if(l) l.outerHTML = '<div class="pf-empty">Not following anyone yet.</div>'; }
   });
@@ -8402,7 +8408,7 @@ async function renderProfileRoute(handle){
     if(r && r.error){ console.warn('[profile] remove follower failed:', r.error.message || r.error); btn.disabled = false; return; }
     var wrapRow = btn.closest('.people-row-wrap'); if(wrapRow) wrapRow.remove();
     var cnt = page.querySelector('[data-pf-followers]');
-    if(cnt){ var n = Math.max(0, (parseInt(cnt.textContent, 10) || 1) - 1); cnt.textContent = n + (n === 1 ? ' follower' : ' followers'); }
+    if(cnt){ var n = Math.max(0, (parseInt(cnt.textContent, 10) || 1) - 1); cnt.textContent = n + (n === 1 ? ' follower' : ' followers'); if(window.webStat) webStat('followers', n); }
     var pc = peoplePanel.querySelector('.pf-people-head .count'); if(pc) pc.textContent = String(Math.max(0, (parseInt(pc.textContent,10)||1) - 1));
     if(!peoplePanel.querySelector('.people-row-wrap')){ var l = peoplePanel.querySelector('.people-list'); if(l) l.outerHTML = '<div class="pf-empty">No followers yet.</div>'; }
   });
@@ -8418,7 +8424,7 @@ async function renderProfileRoute(handle){
     var bySlug = {};
     state.shows.forEach(function(s){ if(s._slug) bySlug[s._slug] = s; });
     var shows = sortShows(going.map(function(r){ return bySlug[r.show_slug]; }).filter(Boolean));
-    if(shows.length){ up.appendChild(listOf(shows, true)); }
+    if(shows.length){ up.appendChild((window.webTickets || listOf)(shows, true)); }
     else { up.innerHTML += '<div class="pf-empty">No upcoming shows.</div>'; }
   } else if(!isMe && (p.upcoming_visibility === 'followers' || p.upcoming_visibility === 'private')){
     up.innerHTML += '<div class="pf-empty">' + esc(p.display_name || 'This person')
@@ -8445,7 +8451,7 @@ async function renderProfileRoute(handle){
     if(parseRoute().handle !== handle) return;                 // navigated away
     var keys = new Set(((r && r.data) || []).map(function(x){ return x.fav_key; }));
     var saved = sortShows(state.shows.filter(function(s){ return keys.has(favKey(s)); }));
-    if(saved.length){ hop.appendChild(listOf(saved, true)); }
+    if(saved.length){ hop.appendChild((window.webTickets || listOf)(saved, true)); }
     else if(withheld('saved shows')){
       hop.innerHTML += '<div class="pf-empty">' + withheld('saved shows') + '</div>';
     } else {
@@ -8551,6 +8557,7 @@ async function renderProfileRoute(handle){
     page.querySelector('.pf-head').insertAdjacentElement('afterend', dymAt);
     renderDidYouMakeIt(dymAt);
   }catch(e){ console.warn('[profile] did you make it:', e); }
+  if(window.webProfile) try{ webProfile(page, p, isMe, going); }catch(e){ console.warn('[profile] website look:', e); }
 }
 
 // Directions link. Uses Google's universal maps URL, which hands off to the
@@ -19668,6 +19675,290 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
   };
   // Same for a venue page drawn before this ran.
   if(state.shows && state.shows.length && state.view === 'venues' && state.selectedVenue) render();
+})();
+</script>
+<style>
+/* ===== WEBSITE TOP BAR AND PROFILE (Jan 1 2027, Nick: "a better profile page and notification and messaging ... at the nav bar at the
+   very top"). Signed in on the website only: html.tb-on. The apps have their own tabs and You page. Code: the script right below. */
+.tb-w,.tb-me{display:none}
+.qm-web{display:none}
+html.tb-on #headerUtility{gap:4px;align-items:center}
+html.tb-on #headerUtility :is(.inbox-btn,.quick-menu-btn){display:flex;align-items:center;gap:8px;height:44px;min-height:44px;margin:-5px 0;box-sizing:border-box;padding:0 12px;border:0;border-radius:23px;background:none;color:var(--sun-ink,var(--cream))}   /* --sun-ink: the Bay Area's gold bar takes navy */
+html.tb-on #headerUtility :is(.inbox-btn,.quick-menu-btn):hover{background:rgba(255,255,255,.12)}
+html.tb-on #headerUtility :is(.inbox-btn,.quick-menu-btn)[aria-expanded="true"]{background:var(--cream);color:#2b2420}
+html.tb-on #headerUtility .inbox-btn.here{box-shadow:inset 0 0 0 2px var(--sun-ink,var(--cream))}
+html.tb-on #headerUtility .inbox-btn svg{width:23px;height:23px;flex:0 0 auto}
+html.tb-on .tb-w{display:inline;font:500 16px/1 'Oswald',sans-serif;letter-spacing:.2px;text-transform:none}
+html.tb-on #headerUtility .quick-menu-btn{padding:0 10px 0 5px}
+html.tb-on .quick-menu-btn>svg{display:none}
+html.tb-on .tb-me{display:block;width:36px;height:36px;flex:0 0 auto}
+html.tb-on .tb-me .av{width:36px;height:36px;min-width:36px;margin:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 17px/1 'Oswald',sans-serif;color:#fff;object-fit:cover;box-sizing:border-box;border:2px solid var(--cream)}
+html.tb-on .tb-me span.av{background:var(--rp-tk)!important}
+html.tb-on #tbName{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+html.tb-on .inbox-badge{top:-1px;left:22px;right:auto;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;font-size:12.5px;line-height:20px;box-shadow:0 0 0 2px var(--px-deep);background:#c8401f;color:#fff}
+/* the panels: bigger words */
+html.tb-on .inbox-list{width:410px}
+html.tb-on .inbox-title{font-size:20px}html.tb-on .inbox-tab{font-size:13px;padding:6px 12px;min-height:30px}
+html.tb-on #notifList .inbox-head{flex-wrap:nowrap}html.tb-on #notifList .inbox-tab{padding:6px 10px}
+html.tb-on .inbox-go{padding:12px 14px;gap:8px;flex-wrap:nowrap}
+html.tb-on .inbox-go a{font-size:14px;letter-spacing:.2px;text-transform:none;padding:10px 6px;white-space:nowrap}
+html.tb-on .inbox-sec{font-size:13px;letter-spacing:.08em;color:#5a4636;padding-top:14px}
+html.tb-on .inbox-list .inbox-item{padding-top:12px;padding-bottom:12px}
+html.tb-on .inbox-item-who{font-size:16px;letter-spacing:0;text-transform:none;color:#2b2420}
+html.tb-on .inbox-item-show{font-size:15px;letter-spacing:0;text-transform:none;color:#3a2a1e;font-weight:400}
+html.tb-on .inbox-item-snip{font-size:15px;opacity:1;color:#5a4636}
+html.tb-on .ib-when{font-size:13.5px;color:#6b5444;opacity:1}
+html.tb-on .inbox-state{font-size:16px;line-height:1.45;color:#3a2a1e;opacity:1;padding:28px 22px}
+html.tb-on .inbox-more{font-size:14px;min-height:44px}
+html.tb-on .inbox-fr-acts button{min-height:38px;padding:0 20px;border-radius:19px;font-size:15px;letter-spacing:.2px;text-transform:none;border:2px solid var(--rp-tk);background:var(--rp-tk);color:#fff}
+html.tb-on .inbox-fr-acts [data-fr-act="decline"]{background:none;color:#4a3526;border-color:rgba(74,53,38,.4)}
+/* the account menu */
+html.tb-on .quick-menu-list{width:320px;min-width:0;max-width:calc(100vw - 20px);padding:0;border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.3)}
+html.tb-on .qm-web:not([hidden]){display:block}
+html.tb-on .quick-menu-list>:not(.qm-web):not(#tickerEditor){display:none}
+html.tb-on .quick-menu-list>#tickerEditor:not([hidden]){margin:0 8px 8px}
+html.tb-on .quick-menu-list.qm-set>#tickerEditor{display:none}
+html.tb-on .quick-menu-list.qm-set>:is(#avEditor,#nameEditor,#handleEditor,#visibilityEditor):not([hidden]){display:block;padding-left:8px;padding-right:8px}
+html.tb-on .quick-menu-list.qm-set>:is(#acctTermsLink,#acctDeleteBtn):not([hidden]){display:block;width:auto;margin:0 8px;font-size:15px;text-transform:none;letter-spacing:.2px;padding:12px 10px;min-height:44px;box-sizing:border-box}
+html.tb-on .quick-menu-list.qm-set>#acctDeleteBtn{margin-bottom:8px}
+html.tb-on .qm-set :is(.av-edit-note,.handle-edit-msg){font-size:15px;line-height:1.4;color:#4a3526;opacity:1}
+html.tb-on .qm-set .av-edit-btn{font-size:15px;text-transform:none;letter-spacing:.2px}
+html.tb-on .qm-set :is(input[type=text],select){font-size:16px;min-height:42px}
+html.tb-on .qm-set label.av-edit-note:has(input[type=checkbox]){min-height:36px}
+html.tb-on .qm-set input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:var(--rp-tk)}
+.qm-who{display:flex;align-items:center;gap:14px;padding:18px 18px 16px;background:var(--px-bg);color:#f6ecd6;text-decoration:none}
+.qm-who:hover b{text-decoration:underline;text-underline-offset:3px}
+.qm-who .av{width:58px;height:58px;min-width:58px;border-radius:0;display:flex;align-items:center;justify-content:center;font:400 27px 'Alfa Slab One',serif;color:#fff;object-fit:cover;border:4px solid #fffdf6;box-sizing:border-box;transform:rotate(-3deg);margin:0}
+.qm-who span.av{background:var(--rp-tk)!important}
+.qm-who b{display:block;font:400 20px/1.15 'Alfa Slab One',serif;overflow-wrap:anywhere}
+.qm-who em{display:block;font:400 16px/1.3 'Oswald',sans-serif;margin-top:4px}
+.qm-rows{padding:8px}
+.qm-rows :is(a,button){display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:48px;padding:0 12px;border:0;border-radius:9px;background:none;color:#2b2420;font:500 17px/1.2 'Oswald',sans-serif;letter-spacing:.2px;text-align:left;text-decoration:none;cursor:pointer}
+.qm-rows :is(a,button):hover{background:rgba(74,53,38,.09)}
+.qm-rows svg{width:22px;height:22px;flex:0 0 auto;color:var(--rp-tk)}
+.qm-rows hr{border:0;border-top:2px dashed rgba(74,53,38,.25);margin:6px 12px}
+.qm-back{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 16px;border:0;background:var(--px-bg);color:#f6ecd6;font:400 19px 'Alfa Slab One',serif;cursor:pointer;text-align:left}
+.qm-back svg{width:22px;height:22px}
+@media(max-width:1000px) and (min-width:601px){html.tb-on .inbox-btn .tb-w{display:none}}
+@media(max-width:760px){html.tb-on #tbName,html.tb-on .quick-menu-caret{display:none}html.tb-on #headerUtility .quick-menu-btn{padding:0 5px}}
+@media(max-width:600px){
+  html.tb-on .tb-w{display:none}
+  html.tb-on #headerUtility{gap:0}
+  html.tb-on #headerUtility .inbox-btn{width:42px;padding:0;justify-content:center}
+  html.tb-on #headerUtility .quick-menu-btn{padding:0 0 0 4px}
+  html.tb-on .inbox-badge{left:auto;right:-1px;top:0;min-width:18px;height:18px;line-height:18px;font-size:12px}
+}
+/* the profile page */
+.px-bg .pf-page.wy .pf-head{display:grid;grid-template-columns:auto 1fr auto;gap:0 30px;align-items:center;margin:26px 0 0;padding:0;background:none;box-shadow:none;color:#f6ecd6}
+.wy-ph{position:relative;padding:10px 10px 34px;background:#fffdf6;box-shadow:0 8px 20px rgba(0,0,0,.34);transform:rotate(-3deg);border:0;font:inherit;display:block}
+.wy-ph::before{content:"";position:absolute;z-index:1;top:-12px;left:50%;width:74px;height:25px;margin-left:-37px;background:var(--px-tape);transform:rotate(4deg)}
+.wy .wy-ph>.av{display:flex;width:156px;height:156px;min-width:0;margin:0;border:0;border-radius:0;align-items:center;justify-content:center;font:400 72px 'Alfa Slab One',serif;color:#fff;object-fit:cover}
+.wy .wy-ph>span.av{background:var(--rp-tk)!important}
+button.wy-ph{cursor:pointer}
+.wy-add{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 15px/1 'Permanent Marker','Bitter',cursive;color:#2b2420}
+.px-bg .pf-page.wy .pf-name{font-size:44px;line-height:1.05;color:#f6ecd6}
+.px-bg .pf-page.wy .pf-head :is(.pf-handle,.pf-meta,.wy-wk){font-size:18px;color:#f6ecd6;opacity:1;margin-top:8px}
+.px-bg .pf-page.wy .pf-head .pf-meta{font-size:16px;opacity:.88}
+.wy .pf-you,.wy .pf-counts{display:none}
+.wy .wy-drop{width:132px;height:166px}
+.px-bg .pf-page.wy .pf-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;flex-basis:auto}
+.px-bg .pf-page.wy .pf-actions .pf-follow{flex:0 0 auto;min-height:44px;padding:0 22px;border-radius:22px;border:2px solid rgba(246,236,214,.65);background:none!important;color:#f6ecd6;font:600 16px 'Oswald',sans-serif;letter-spacing:.3px;text-transform:none}
+.px-bg .pf-page.wy .pf-actions .pf-follow:hover{background:rgba(246,236,214,.14)!important}
+.px-bg .pf-page.wy .pf-actions .pf-follow[data-pf-follow="follow"]{background:#f6ecd6!important;border-color:#f6ecd6;color:#2b2420}
+.px-bg .pf-page.wy .pf-actions :is(.pf-blocked,.blk-more){color:#f6ecd6}
+.px-bg .pf-page.wy .pf-actions>*{margin-left:0}
+.wy .bdg-n{font-size:16px}.wy .bdg-how{font-size:15px;opacity:1}
+.wy-stats{display:flex;margin:30px 0 0;background:#fbf3e0;border-radius:8px;overflow:hidden}
+.wy-stats button{flex:1 1 0;min-width:0;padding:14px 4px 13px;border:0;background:none;color:#2b2420;text-align:center;cursor:pointer}
+.wy-stats button+button{border-left:2px dashed rgba(43,36,32,.3)}
+.wy-stats button:hover{background:#fffdf6}
+.wy-stats b{display:block;font:400 29px/1.1 'Alfa Slab One',serif}
+.wy-stats span{display:block;font:500 16px/1.2 'Oswald',sans-serif;color:#5a4636;margin-top:3px}
+.px-bg .pf-page.wy .pf-people{margin:14px 0 0;background:rgba(0,0,0,.2);padding:14px 16px}
+.wy-tabs{display:flex;gap:10px;margin:30px 0 20px;overflow-x:auto;scrollbar-width:none}
+.wy-tabs button{flex:0 0 auto;min-height:46px;padding:0 22px;border:2px solid rgba(246,236,214,.5);border-radius:23px;background:none;color:#f6ecd6;font:600 17px 'Oswald',sans-serif;letter-spacing:.3px;cursor:pointer}
+.wy-tabs button:hover{background:rgba(246,236,214,.12)}
+.wy-tabs button[aria-selected="true"]{background:#f6ecd6;border-color:#f6ecd6;color:#2b2420}
+.wy-tabs i{font-style:normal;font-weight:400;opacity:.85;margin-left:2px}
+.wy .pf-section[hidden]{display:none}
+.wy .pf-section{margin-bottom:28px}
+.wy .pf-section.solo>.pf-section-head{display:none}
+.wy .pf-empty{font-size:18px;line-height:1.5;opacity:1;color:#f6ecd6;padding:10px 0}
+.wy .pf-prize,.wy .pf-stub-how{display:block;margin:0 0 14px;font-size:17px;line-height:1.5;color:#f6ecd6;opacity:1}
+.wy-find{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;margin:10px 0 0;border-radius:23px;background:#f6ecd6;color:#2b2420;font:600 17px 'Oswald',sans-serif;text-decoration:none}
+/* shows: tickets, the date on the stub */
+.wy-t{--stub:112px;position:relative;display:flex;align-items:center;gap:20px;min-height:132px;box-sizing:border-box;padding:12px calc(var(--stub) + 16px) 12px 12px;margin:0 0 14px;border-radius:8px;background:#fbf3e0;color:#2b2420;text-decoration:none;
+  -webkit-mask:radial-gradient(circle 11px at calc(100% - var(--stub)) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - var(--stub)) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 11px at calc(100% - var(--stub)) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - var(--stub)) 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
+.wy-t:hover{background:#fffdf6}
+.wy-t .th{position:relative;flex:0 0 auto;width:92px;height:108px;border-radius:4px;overflow:hidden;background:var(--px-bg)}
+.wy-t .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wy-t .m{min-width:0;flex:1}
+.wy-t .n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:400 23px/1.18 'Alfa Slab One',serif;overflow-wrap:anywhere}
+.wy-t .v{display:block;margin-top:6px;font:400 17px/1.3 'Bitter',Georgia,serif;color:#3a2a1e}
+.wy-t .s{position:absolute;right:0;top:0;bottom:0;width:var(--stub);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:36px;background:var(--rp-tk);color:#fff7e6;border-left:2px dashed rgba(255,247,230,.6);font:600 16px/1.15 'Oswald',sans-serif;letter-spacing:.3px;text-align:center}
+.wy-t .s b{font:400 32px/1.05 'Alfa Slab One',serif;letter-spacing:0}
+.wy-t.now .s{background:#f3b65c;color:#2b2420}
+.wy-t .heart{position:absolute;z-index:1;right:0;bottom:0;width:var(--stub);height:46px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border:0;background:none;box-shadow:none;color:#fff7e6}
+.wy-t.now .heart{color:#2b2420}
+@media(max-width:600px){
+  .px-bg .pf-page.wy .pf-head{grid-template-columns:auto 1fr auto;gap:0 16px;margin-top:22px;padding-left:4px}
+  .wy-ph{padding:7px 7px 26px}.wy-ph::before{width:56px;height:20px;margin-left:-28px;top:-10px}
+  .wy .wy-ph>.av{width:94px;height:94px;font-size:44px}.wy-add{font-size:13px;bottom:7px}
+  .px-bg .pf-page.wy .pf-name{font-size:26px}
+  .px-bg .pf-page.wy .pf-head :is(.pf-handle,.wy-wk){font-size:17px;margin-top:5px}.px-bg .pf-page.wy .pf-head .pf-meta{display:none}
+  .wy .wy-drop{width:76px;height:96px}
+  .px-bg .pf-page.wy .pf-actions{grid-column:1/-1;margin-top:20px}.px-bg .pf-page.wy .pf-actions .pf-follow{flex:1 1 0;text-align:center}
+  .wy-stats{margin-top:20px}.wy-stats b{font-size:25px}
+  .wy-tabs{gap:8px;margin:22px 0 16px}.wy-tabs button{flex:1 1 auto;padding:0 6px;font-size:16px;letter-spacing:0}
+  @media(max-width:359px){html.tb-on #headerUtility .inbox-btn{width:34px}html.tb-on #headerUtility .quick-menu-btn{padding:0 0 0 2px}html.tb-on .tb-me,html.tb-on .tb-me .av{width:32px;height:32px;min-width:32px}.wy .wy-drop{display:none}.px-bg .pf-page.wy .pf-actions .pf-follow{padding:0 8px;font-size:15px}.wy-tabs{gap:5px}.wy-tabs button{font-size:14.5px;padding:0 3px}}
+  .wy-t{--stub:76px;gap:13px;min-height:114px;padding:10px calc(var(--stub) + 10px) 10px 10px}
+  .wy-t .th{width:70px;height:94px}.wy-t .n{font-size:18px}.wy-t .v{font-size:16px;margin-top:4px}.wy-t .s{font-size:15px;padding-bottom:32px}.wy-t .s b{font-size:27px}
+}
+</style>
+<script>
+/* Website top bar and profile (Jan 1 2027). Signed in, the bar at the top says Messages, Notifications and you, with your picture;
+   the account menu is short, with the boxes you fill in behind Settings; and a profile is laid out like the app's You page. */
+(function(){
+  var root = document.documentElement; if(root.classList.contains('ros-app')) return;
+  var $i = function(id){ return document.getElementById(id); };
+  var signIn = $i('authSignInBtn'), list = $i('quickMenuList'), web = $i('qmWeb'), nameEl = $i('authDisplayName'), handleEl = $i('authHandle');
+  if(!signIn || !list || !web) return;
+  var svg = function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var I = {
+    tix: svg('<path d="M3 7h18v3.5a1.8 1.8 0 0 0 0 3.5V17H3v-3a1.8 1.8 0 0 0 0-3.5z"/><path d="M15 7v10" stroke-dasharray="2 2.4"/>'),
+    star: svg('<path d="m12 3.5 2.6 5.5 6 .8-4.4 4.1 1.1 6L12 17l-5.300 2.900 1.100-6L3.400 9.800l6-.8z"/>'),
+    board: svg('<path d="M4 5h16v11H10l-5 4v-4H4z"/>'),
+    gear: svg('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/>'),
+    out: svg('<path d="M14 4H5v16h9M10 12h11M17.500 8.500 21 12l-3.500 3.500"/>'),
+    phone: svg('<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'),
+    back: svg('<path d="M15 5l-7 7 7 7"/>')
+  };
+  var meId = null, SETTINGS = false;
+  function myHandle(){ return ((handleEl && handleEl.textContent) || '').replace(/^@/, '').trim(); }
+  function myName(){ return ((nameEl && nameEl.textContent) || '').trim(); }
+  function myPic(){ var c = meId && typeof AV_CACHE !== 'undefined' && AV_CACHE[meId]; return avImg(meId || 'me', (c && c.display_name) || myName()); }
+  function put(el, h){ if(el && el.__h !== h){ el.__h = h; el.innerHTML = h; } }
+  function paint(){
+    var on = signIn.hidden;
+    root.classList.toggle('tb-on', on);
+    web.hidden = !on; if(!on){ meId = null; return; }
+    var nm = myName(), h = myHandle(), pic = myPic();
+    put($i('tbMe'), pic); var t = $i('tbName'); if(t) t.textContent = nm.split(/\s+/)[0] || 'You';
+    $i('quickMenuBtn').setAttribute('aria-label', 'Your account');
+    list.classList.toggle('qm-set', SETTINGS);
+    var a2 = $i('a2hsBtn');
+    put(web, SETTINGS
+      ? '<button type="button" class="qm-back" data-qm="back">' + I.back + 'Settings</button>'
+      : '<a class="qm-who" href="' + (h ? '#/u/' + encodeURIComponent(h) : '#') + '" data-qm="me">' + pic + '<span><b>' + esc(nm) + '</b><em>See your page</em></span></a>'
+        + '<div class="qm-rows"><button type="button" data-qm="following">' + I.star + 'Shows from who you follow</button>'
+        + '<a href="#/board" data-qm="go">' + I.board + 'The Board</a>'
+        + (a2 && !a2.hidden ? '<button type="button" data-qm="a2hs">' + I.phone + esc(a2.textContent.trim()) + '</button>' : '')
+        + '<button type="button" data-qm="settings">' + I.gear + 'Settings</button><hr>'
+        + '<button type="button" data-qm="out">' + I.out + 'Log out</button></div>');
+  }
+  var loading = false;
+  async function loadMe(){
+    if(!signIn.hidden || meId || loading) return paint();
+    loading = true;
+    try{ var sb = window.__plAuth, s = sb && (await sb.auth.getSession()).data.session; if(s && s.user){ meId = s.user.id; await avLoad([meId]); } }catch(_){}
+    loading = false; paint();
+  }
+  function openSettings(){ SETTINGS = true; paint(); if(list.hidden) $i('quickMenuBtn').click(); list.scrollTop = 0; }
+  web.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-qm]'); if(!b) return;
+    var k = b.getAttribute('data-qm');
+    ev.stopPropagation();   // the row may be redrawn by its own press; the menu's click-outside would then shut it
+    if(k === 'settings' || k === 'back'){ SETTINGS = k === 'settings'; paint(); list.scrollTop = 0; return; }
+    if(k === 'me'){ ev.preventDefault(); $i('myShowsToggle').click(); return; }
+    if(window.quickMenuClose) quickMenuClose();
+    if(k === 'following'){ if(!state.following) $i('followingToggle').click(); window.scrollTo(0, 0); }
+    if(k === 'a2hs') $i('a2hsBtn').click();
+    if(k === 'out') $i('authLogoutBtn').click();
+  });
+  // A new @handle can be picked once, right after joining with Google or Apple: that opens this menu by itself, so open it on Settings.
+  $i('quickMenuBtn').addEventListener('click', function(ev){ if(!ev.isTrusted && !SETTINGS && $i('handleEditor') && !$i('handleEditor').hidden){ SETTINGS = true; } paint(); });
+  new MutationObserver(function(){ if(list.hidden && SETTINGS){ SETTINGS = false; paint(); } }).observe(list, { attributes: true, attributeFilter: ['hidden'] });
+  var mo = new MutationObserver(loadMe);
+  mo.observe(signIn, { attributes: true, attributeFilter: ['hidden'] });
+  [nameEl, handleEl, $i('avEditor')].forEach(function(x){ if(x) mo.observe(x, { childList: true, characterData: true, subtree: true }); });
+  function here(){
+    var at = location.hash; $i('inboxBtn').classList.toggle('here', /^#\/(messages|board)(\/|\?|$)/.test(at));
+  }
+  window.addEventListener('hashchange', here); window.addEventListener('popstate', here); here(); loadMe();
+
+  // ----- the profile page -----
+  var D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function ticket(s){
+    var d = String(s.date || '').split('-').map(Number), now = s.date === pacificTodayISO();
+    var tm = String(s.time || '').replace(/:00(?=\s)/, '').trim().replace(/ /g, '\u00a0');
+    return '<a class="wy-t' + (now ? ' now' : '') + '" href="' + esc(slugHref(s._slug || makeSlug(s))) + '">'
+      + '<span class="th" style="background:' + (dropStill(8, 84) || '') + '">' + (s.imageUrl ? '<img src="' + esc(s.imageUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>'
+      + '<span class="m"><span class="n">' + esc(soldStrip(s.title || '')) + '</span><span class="v">' + esc([s.venue, tm].filter(Boolean).join(' \u00b7 ')) + '</span></span>'
+      + '<span class="s">' + (now ? 'Tonight' : d.length === 3 ? D[new Date(d[0], d[1] - 1, d[2]).getDay()] + ' ' + M[d[1] - 1] + '<b>' + d[2] + '</b>' : '') + '</span>'
+      + (typeof heartBtn === 'function' ? heartBtn(s) : '') + '</a>';
+  }
+  window.webTickets = function(shows){ var d = document.createElement('div'); d.className = 'wy-list'; d.innerHTML = shows.map(ticket).join(''); return d; };
+  window.webStat = function(k, n){ var b = document.querySelector('.wy-stats [data-wy="' + k + '"]'); if(!b) return; b.firstChild.textContent = n; if(k === 'followers') b.lastChild.textContent = n === 1 ? 'Follower' : 'Followers'; };
+  window.webProfile = function(page, p, me){
+    page.classList.add('wy');
+    var head = page.querySelector('.pf-head'), av = head.querySelector(':scope>.av'), id = head.querySelector('.pf-id'), acts = head.querySelector('.pf-actions');
+    var ph = document.createElement(me ? 'button' : 'div'); ph.className = 'wy-ph'; head.insertBefore(ph, av); ph.appendChild(av);
+    var bare = me && !p.avatar_url;
+    if(me){ ph.type = 'button'; ph.setAttribute('aria-label', bare ? 'Add a photo' : 'Change your photo'); if(bare) ph.insertAdjacentHTML('beforeend', '<span class="wy-add">Add a photo</span>');
+      ph.addEventListener('click', function(ev){ ev.stopPropagation(); openSettings(); }); }
+    head.insertAdjacentHTML('beforeend', '<div class="rp-drop wy-drop" aria-hidden="true" style="--still:url(/assets/drop-' + currentCity() + '.png?v=2)"></div>');
+    if(me){
+      acts = document.createElement('div'); acts.className = 'pf-actions';
+      acts.innerHTML = '<button type="button" class="pf-follow" data-wy-edit>Edit your page</button><button type="button" class="pf-follow" data-wy-share>Share your page</button>';
+      acts.querySelector('[data-wy-edit]').addEventListener('click', function(ev){ ev.stopPropagation(); openSettings(); });
+      acts.querySelector('[data-wy-share]').addEventListener('click', async function(){
+        var url = location.origin + homePath() + '#/u/' + encodeURIComponent(p.handle);
+        if(navigator.share && matchMedia('(hover:none)').matches){ try{ await navigator.share({ title: (p.display_name || p.handle) + ' on Rain Or Shows', url: url }); }catch(_){} return; }
+        try{ await navigator.clipboard.writeText(url); flashStub('Link to your page copied'); }catch(_){ flashStub(url); }
+      });
+    }
+    // The buttons sit under the name on a computer and across the page on a phone.
+    if(acts){ var mq = matchMedia('(max-width:600px)'), place = function(){ (mq.matches ? head : id).appendChild(acts); }; place(); if(mq.addEventListener) mq.addEventListener('change', place); }
+    var by = {};
+    page.querySelectorAll(':scope>.pf-section').forEach(function(s){
+      var h = s.querySelector('.pf-section-head'), t = h ? h.textContent : '';
+      var k = /^Upcoming/.test(t) ? 'going' : /^Hoping/.test(t) ? 'hearted' : /^Stubs/.test(t) ? 'stubs' : (s.classList.contains('pf-badges') || s.classList.contains('pf-eggs')) ? 'badges' : '';
+      if(k){ (by[k] = by[k] || []).push(s); if(k !== 'badges') s.classList.add('solo'); }
+    });
+    var n = function(k){
+      if(k === 'stubs') return parseInt((by.stubs[0].querySelector('.pf-count') || {}).textContent, 10) || 0;
+      if(k === 'badges'){ var c = page.querySelector('.pf-badges .pf-count'); return c ? parseInt(c.textContent, 10) || 0 : 0; }
+      return by[k] ? by[k][0].querySelectorAll('.wy-t').length : 0;
+    };
+    var num = function(sel){ return parseInt((page.querySelector(sel) || {}).textContent, 10) || 0; }, nf = num('[data-pf-followers]'), ns = n('stubs');
+    var prize = by.stubs[0].querySelector('.pf-prize'); if(prize) by.stubs[0].insertBefore(prize, by.stubs[0].querySelector('.pf-section-head').nextSibling);
+    var st = document.createElement('div'); st.className = 'wy-stats';
+    st.innerHTML = '<button type="button" data-wy="followers"><b>' + nf + '</b><span>' + (nf === 1 ? 'Follower' : 'Followers') + '</span></button>'
+      + '<button type="button" data-wy="following"><b>' + num('[data-pf-following]') + '</b><span>Following</span></button>'
+      + '<button type="button" data-wy="stubs"><b>' + ns + '</b><span>' + (ns === 1 ? 'Stub' : 'Stubs') + '</span></button>';
+    head.insertAdjacentElement('afterend', st);
+    st.addEventListener('click', function(ev){ var b = ev.target.closest('[data-wy]'); if(!b) return; var k = b.getAttribute('data-wy');
+      if(k === 'stubs'){ cur = 'stubs'; paintTabs(); tabs.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else page.querySelector('[data-pf-list="' + k + '"]').click(); });
+    if(me) ['going', 'hearted'].forEach(function(k){ by[k][0].insertAdjacentHTML('beforeend', '<a class="wy-find" href="' + homePath() + '" hidden>Find a show</a>'); by[k][0].lastChild.addEventListener('click', function(ev){ ev.preventDefault(); ($i('mastBrand') || document.querySelector('.masthead-brand')).click(); }); });
+    var wkEnd = new Date(Date.parse(pacificTodayISO() + 'T12:00:00Z') + 6048e5).toISOString().slice(0, 10), slugs = {};
+    by.going[0].querySelectorAll('.wy-t').forEach(function(a){ slugs[a.getAttribute('href')] = 1; });
+    var wk = state.shows.filter(function(s){ return s.date <= wkEnd && slugs[slugHref(s._slug || makeSlug(s))]; }).length;
+    if(wk) id.querySelector('.pf-meta').insertAdjacentHTML('beforebegin', '<div class="wy-wk">' + wk + (wk === 1 ? ' show' : ' shows') + ' this week</div>');
+    var tabs = document.createElement('div'); tabs.className = 'wy-tabs'; tabs.setAttribute('role', 'tablist');
+    var T = [['going', 'Going'], ['hearted', 'Hearted'], ['stubs', 'Stubs'], ['badges', 'Badges']].filter(function(x){ return by[x[0]]; });
+    var cur = !n('going') && ns ? 'stubs' : 'going';
+    function paintTabs(){
+      put(tabs, T.map(function(x){ var c = n(x[0]); return '<button type="button" role="tab" data-k="' + x[0] + '" aria-selected="' + (cur === x[0]) + '">' + x[1] + (c ? ' <i>' + c + '</i>' : '') + '</button>'; }).join(''));
+      T.forEach(function(x){ by[x[0]].forEach(function(s){ s.hidden = cur !== x[0]; }); });
+      if(me) ['going', 'hearted'].forEach(function(k){ var f = by[k][0].querySelector('.wy-find'); if(f) f.hidden = !by[k][0].querySelector('.pf-empty'); });
+    }
+    tabs.addEventListener('click', function(ev){ var b = ev.target.closest('[data-k]'); if(b){ cur = b.getAttribute('data-k'); paintTabs(); } });
+    by.going[0].insertAdjacentElement('beforebegin', tabs);
+    paintTabs();
+    // Hearted fills in after a second request.
+    new MutationObserver(function(){ var f = by.hearted[0].querySelector('.wy-find'), l = by.hearted[0].lastChild; if(f && f !== l) by.hearted[0].appendChild(f); else paintTabs(); }).observe(by.hearted[0], { childList: true });
+  };
 })();
 </script>
 </body>
