@@ -4,6 +4,26 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### fd9c6e33a2 — Last December's shows came back as next December; four rooms read past page one
+**2027-01-01** (daily auto-repair, Friday). On New Year's Day, 32 nights in Portland and 3 in Austin that had just happened (New Year's Eve at LaVerne's,
+Mohawk, Vulcan, all of Beach Hut's and Spare Room's December) were listed again for December 2027: those pages type no year, and "December" in January was
+read as the next one. A date with no year that lands ten or more months ahead is now last year's (not McMenamins, whose list only looks ahead), and the saved copies were cleared so the
+safety net can't put them back. Seattle's Little Red Hen read zero because its "this month" page was still December on the 1st; its January
+address is now the fallback. Checking the "short" rooms on their own sites found three that were cut off: Austin's Cactus Cafe (its page shows ten, the
+student union's list has 24, to March 26), Donn's Depot (only the current month; the browser now presses for five more) and Newberg's Wolves & People
+(Eventbrite shows 12 of 14). Olsen Run's 403 moves it to the TLS tier. Checked and marked fine: Batch, Broken Spoke, Stoller Newberg; nothing posted
+yet: The Cazadero, Evangeline Cafe.
+
+### 2027-01-01 -- December isn't next December; "A x B x C" is three bands
+The daily sorting check found 34 shows that had already happened listed again for December 2027 (Mohawk's "NYE: Wolf Parade", Beach Hut Deli's
+and Spare Room's Decembers): those pages print no year, and on New Year's Day their old rows read as eleven months off.
+`drop_last_year_rows` drops a row that is exactly a year after an archived show from the last 60 days at the same room, in every city.
+McMenamins is exempt: its event pages print the year, and its Dec 2027 nights are real. Spare Room's and Kenton's readers also no longer
+move a December page forward a year. Band names: Tractor Tavern writes bills as "Swindler x Buzz Brump x CHONK", which was one long name;
+three or more are split now. Also "Landline 5pm", "Bootleg Ridge-No Cover", and "X ~ show name ~ ... with Y & DJ Z". Sahara Lounge's booking notes
+("also asked ...", "sent text ...") stay out. Savior Complex (Funhouse Lounge) and Jack Grady are comedy; Kremwerk's T4T drag night is not music.
+"Sarah Julia 2027 Tour" folds into "Sarah Julia".
+
 ### 2027-01-01 -- Jester Brown's band page, set up by hand
 Nick claimed it and asked: "go ahead and set the page up for me". band_profiles.json holds what a band has published about itself (photo,
 bio, members, links, videos, older shows, the verified mark), keyed by act key; `bandProfileHtml` draws it on the website's band page and
