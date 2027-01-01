@@ -460,13 +460,14 @@ html.ros-app .bph-ask{color:#3a2a1e;font-size:15px}
 .bp-claim:hover{background:#fff}
 button.bp-claim{border:0;cursor:pointer}button.bp-claim:disabled{opacity:.6}
 .cl-form{max-width:460px;margin:0 auto;display:grid;gap:12px}
-.cl-form input{width:100%;box-sizing:border-box;padding:14px 16px;border:2px solid transparent;border-radius:12px;background:#fff;color:var(--ink);font:400 17px 'Bitter',Georgia,serif}
-.cl-form input::placeholder{color:#6d5b4b}.cl-form input:focus-visible{outline:3px solid #ffff00;outline-offset:1px}
-.cl-h{font-family:'Alfa Slab One',serif;font-size:20px;margin-top:10px}
+.cl-form input{width:100%;box-sizing:border-box;padding:13px 16px;border:2px solid #cbbb9c;border-radius:12px;background:#fff;color:#3a2a1e;font:400 17px 'Bitter',Georgia,serif}
+.cl-form input::placeholder{color:#6d5b4b}.cl-form input:focus-visible{outline:3px solid #1a5fb4;outline-offset:1px}
+.cl-h{font-family:'Alfa Slab One',serif;font-size:20px;margin-top:8px}
 .cl-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cl-pick{min-height:52px;border:2px solid currentColor;border-radius:12px;background:none;color:inherit;font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;cursor:pointer}
-.cl-pick[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--forest)}
-.cl-form .bp-claim{justify-content:center;margin-top:8px;padding:15px 24px;font-size:18px}
+.mi-card .cl-pick{height:52px;border-radius:12px;font-size:18px;text-transform:none;letter-spacing:0;color:#4a3526}
+.mi-card .cl-pick[aria-pressed=true]{background:#2f453a;border-color:#2f453a;color:#f3ead7}
+.sub-page .cl-form .bp-claim{justify-content:center;margin-top:8px;padding:15px 24px;font-size:18px}
 .cl-msg{font-size:16px;min-height:1.3em}
 .mw-card .mw-sizes{display:flex;gap:8px;margin:18px 0}
 .mi-card.mw-card .mw-sizes button{flex:1;height:56px;border:2px solid #4a3526;border-radius:12px;background:none;color:#4a3526;font-size:20px;padding:0}
@@ -4813,11 +4814,15 @@ async function renderBandRoute(slug){
   const mail = function(subj, body){ return 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] ' + subj + ': ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n'); };
   const fx = document.createElement('div'); fx.className = 'bp-fix';
   // Claim is the big one (Nick: "make the claim this page stand out more").
-  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : claimFormHtml()
+  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : '<button type="button" class="bp-claim" data-claim>' + verDrop(18) + ' Claim this page</button>'
     + '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>';
   if(!ver && CLAIM_FOR === 'band:' + slug){ fx.classList.add('bp-fix-top'); wrap.prepend(fx); }
   else wrap.appendChild(fx);
-  bindClaimForm(fx, name, slug);
+  { const cb = fx.querySelector('[data-claim]');
+    if(cb){
+      cb.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); claimPop(name, slug); });
+      if(CLAIM_FOR === 'band:' + slug && !CLAIM_OPENED){ CLAIM_OPENED = true; claimPop(name, slug); }   // the app's "Claim it on our website" link
+    } }
   bandAdminPanel(wrap, slug, name, all);
 }
 // Fan photos on a band page (Dec 30 2026, Nick: "not a stockpile, but maybe a mention"): the newest few photos and
@@ -4886,14 +4891,28 @@ function claimBoxHtml(type, name, url){
 // right after I'm going. Fans pay at the merch table; nothing is sold here. supabase/schema-band-claims.sql.
 const MERCH_KINDS = [['shirts', 'Shirts'], ['records', 'Vinyl, CDs'], ['posters', 'Posters'], ['', 'Not yet']];
 const MERCH_SIZES = ['S', 'M', 'L', 'XL', '2X'];
-let CLAIM_DRAFT = null;   // {slug, v: [name, email, proof], merch: null | []}: the page can redraw while someone types
+let CLAIM_OPENED = false;
+let CLAIM_DRAFT = null;   // {slug, v: [name, email, proof], merch: null | []}: kept if the popup is closed half filled in
 function claimFormHtml(){
   const inp = (n, type, label, max, ac) => '<input name="' + n + '" type="' + type + '" maxlength="' + max + '" autocomplete="' + ac + '" placeholder="' + label + '" aria-label="' + label + '" required>';
-  return '<form class="cl-form" novalidate><div class="bp-claim-q">Is this your band?</div>'
+  return '<form class="cl-form" novalidate><h3 id="clT">Is this your band?</h3>'
     + inp('who', 'text', 'Your name', 80, 'name') + inp('email', 'email', 'Your email', 254, 'email') + inp('proof', 'text', 'Your band\u2019s Facebook or website', 300, 'off')
     + '<div class="cl-h" id="clMerch">Got merch?</div><div class="cl-items" role="group" aria-labelledby="clMerch">'
     + MERCH_KINDS.map(k => '<button type="button" class="cl-pick" data-cl="' + k[0] + '" aria-pressed="false">' + k[1] + '</button>').join('') + '</div>'
-    + '<button type="submit" class="bp-claim">' + verDrop(18) + ' Claim this page</button><div class="cl-msg" role="status"></div></form>';
+    + '<div class="cl-msg" role="status"></div><button type="submit" class="mi-yes">Claim this page</button></form><button type="button" class="mi-later" data-x>Not now</button>';
+}
+// The page shows only the Claim button; the form opens over it (Jan 1 2027, Nick).
+function claimPop(name, slug){
+  if(document.querySelector('.mi-ov')) return;
+  const back = document.activeElement, ov = document.createElement('div'); ov.className = 'mi-ov';
+  ov.innerHTML = '<div class="mi-card" role="dialog" aria-modal="true" aria-labelledby="clT" tabindex="-1">' + claimFormHtml() + '</div>';
+  document.body.appendChild(ov);
+  const key = function(e){ if(e.key === 'Escape') close(); };
+  const close = function(){ document.removeEventListener('keydown', key); window.removeEventListener('popstate', close); ov.remove(); try{ if(back && back.isConnected) back.focus({preventScroll: true}); }catch(_){} };
+  document.addEventListener('keydown', key); window.addEventListener('popstate', close);
+  ov.addEventListener('click', function(e){ e.stopPropagation(); if(e.target === ov || e.target.closest('[data-x]')) close(); });
+  bindClaimForm(ov, name, slug);
+  ov.querySelector('.mi-card').focus({preventScroll: true});
 }
 function bindClaimForm(host, name, slug){
   const f = host.querySelector('.cl-form'); if(!f) return;
@@ -4924,7 +4943,8 @@ function bindClaimForm(host, name, slug){
       return;
     }
     CLAIM_DRAFT = null;
-    f.outerHTML = '<div role="status"><div class="bp-claim-q">Got it, thanks!</div><div class="bp-claim-sub" style="font-size:17px">We check each one by hand, then email you at ' + esc(v[1]) + '.</div></div>';
+    f.outerHTML = '<div role="status"><h3 id="clT">Got it, thanks!</h3><div class="mi-w" style="font-size:18px;margin-bottom:14px;overflow-wrap:anywhere">We check each one by hand, then email you at ' + esc(v[1]) + '.</div></div>';
+    host.querySelector('[data-x]').textContent = 'Close';
   });
 }
 // Waits for the database client, which loads after this script; null if it never comes.
