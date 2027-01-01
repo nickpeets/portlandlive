@@ -3362,6 +3362,12 @@ def jan1_repair_check():
     got = [f(x) for f in (lambda md: sv._next_date(T, *md), lambda md: ca._day(D(2000, *md).strftime("%b %d"), T)) for x in ((12, 31), (1, 5), (9, 3))]
     if got != [D(2026, 12, 31), D(2027, 1, 5), D(2027, 9, 3)] * 2 or ca._day("Fri, December 31, 2027", T) != D(2027, 12, 31):
         bad.append(f"next date {got}")
+    # a calendar that lists only what's ahead (Elephant Room) keeps next December
+    bz = '<table><tr><td class="event-when">Tue, Dec 14 <span class="time">9:00PM</span></td><td class="event-name"><a href="/event/1">Boss Street Brass Band</a></td></tr></table>'
+    if [(r["date"], r["time"]) for r in ca._bandzoogle(bz, T, "Elephant Room", "https://www.elephantroom.com")] != [("2027-12-14", "9:00 PM")]:
+        bad.append("elephant room's next December")
+    if not cs.tripledoor_urls(T)[0].endswith("?month=1&year=2027"):
+        bad.append("triple door's own month")
     # Little Red Hen: this month's own address is opened only when the two usual pages gave nothing
     if cs.littleredhen_urls(T)[1][-10:] != "feb27.html" or cs.littleredhen_backup(T)[0][-14:] != "cal_jan27.html":
         bad.append("red hen urls")

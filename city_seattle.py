@@ -655,7 +655,8 @@ def tripledoor_urls(today):
     """One page a month (Dec 31 2026: the reader never opened the next month, so January's 25 nights, Los Lobos
     among them, were missing as December ran out)."""
     base = "https://thetripledoor.net/mainstage-calendar"
-    return [base] + [f"{base}?month={m}&year={y}" for y, m in _months(today, 7)[1:]]
+    # This month by its address too: on the morning of Jan 1 2027 the bare page was still December.
+    return [f"{base}?month={m}&year={y}" for y, m in _months(today, 7)]
 
 
 def littleredhen_urls(today):
