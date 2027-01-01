@@ -1,24 +1,14 @@
 {
-  "generated": "2027-01-01T10:59:27+00:00",
+  "generated": "2027-01-01T11:29:45+00:00",
   "city": "Austin",
   "source": "Ticketmaster + venue feeds",
   "counts": {
     "ticketmaster": 249,
-    "venue feed": 2992
+    "venue feed": 2991
   },
   "health": {
     "checked": "2027-01-01",
     "items": [
-      {
-        "venue": "Donn's Depot",
-        "kind": "zero",
-        "scraped": 0,
-        "shown": 25,
-        "since": "2027-01-01",
-        "drops": "2027-01-09",
-        "days": 0,
-        "why": "HTTPError: 520 Server Error: <none> for url: https://donnsdepot.com/"
-      },
       {
         "venue": "Evangeline Cafe",
         "kind": "empty",
@@ -44,6 +34,13 @@
         "scraped": 10,
         "furthest": "2027-01-29",
         "days": 28
+      },
+      {
+        "venue": "Donn's Depot",
+        "kind": "short",
+        "scraped": 25,
+        "furthest": "2027-01-30",
+        "days": 29
       }
     ]
   },
@@ -61050,23 +61047,6 @@
       "firstSeen": "2027-01-01"
     },
     {
-      "title": "DJ Tennis & Mano Le Tough (NYE)",
-      "venue": "Kingdom",
-      "neighborhood": "Downtown",
-      "address": "505 E 7th St, Austin, TX 78701",
-      "date": "2027-12-31",
-      "time": "10:00 PM",
-      "venueUrl": "https://kingdomnightclub.com/event/dj-tennis-mano-le-tough-nye/kingdom-nightclub/austin-texas/",
-      "imageUrl": "https://kingdomnightclub.com/wp-content/uploads/2026/12/dj-tennis-mano-le-tough-nye.jpeg",
-      "age": "18+",
-      "ticketer": null,
-      "id": 3203,
-      "ak": [
-        "mano le tough"
-      ],
-      "firstSeen": "2027-01-01"
-    },
-    {
       "title": "Jake Penrod",
       "venue": "Little Longhorn Saloon",
       "neighborhood": "North Austin",
@@ -61077,7 +61057,7 @@
       "imageUrl": "https://jakepenrodmusic.com/assets/images/28fd27a299e981d3e664c039f4d9048c.png",
       "age": "",
       "ticketer": null,
-      "id": 3204,
+      "id": 3203,
       "ak": [
         "jake penrod"
       ],
@@ -61094,7 +61074,7 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 3205,
+      "id": 3204,
       "ak": [
         "matt mouton band"
       ],
@@ -61112,7 +61092,7 @@
       "age": "",
       "ticketUrl": "https://www.etix.com/ticket/p/43904234/wolf-paradenew-years-eve-austin-resound-presents",
       "ticketer": "etix",
-      "id": 3206,
+      "id": 3205,
       "firstSeen": "2027-01-01"
     },
     {
@@ -61128,7 +61108,7 @@
       "ticketUrl": "https://posh.vip/e/new-years-eve-party-77",
       "contentType": "other",
       "ticketer": null,
-      "id": 3207,
+      "id": 3206,
       "firstSeen": "2027-01-01"
     },
     {
