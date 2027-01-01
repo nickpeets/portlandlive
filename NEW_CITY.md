@@ -104,7 +104,10 @@ to have a presence." Every city gets one, and Nick approves it as one batch.
 ## 6. Open it (only after Nick says yes)
 
 1. `python3 new_city.py open <key>` on the branch: search engines, footer, app links, sitemap line.
-2. Squash-merge the branch into main (the saved pages would bloat its history).
+2. Just before the merge, add the city to the Thursday email (the newsletter_city_add line in section 7). A new member
+   starts on the city they joined from, already ticked, only if that city has its row; without it they land on Portland's.
+   Nobody who is already a member is added (Nick, Jan 1 2027). Then squash-merge the branch into main (the saved pages
+   would bloat its history).
 3. Run supabase/schema-band-alerts-<key>.sql in Supabase.
 4. Run the city's listings job once, then repeat the hand check on the real site.
 5. On This Day: the first stories in history/<key>.json (rules: history/MEDIA.md), then a daily task like Seattle's (section 7).
