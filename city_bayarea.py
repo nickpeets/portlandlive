@@ -562,9 +562,7 @@ SOURCES = [
 CAPTURE = [             # pages to look at while writing a room's reader (saved to bayarea/captures)
     ("sweetwater-list", "https://sweetwatermusichall.org/events/?view=list"),
     ("guild-calendar", "https://www.guildtheatre.com/calendar"),
-    ("sketchfest", "https://www.sfsketchfest.com/"),
     ("sketchfest-sched", "https://sfsketchfest2027.sched.com/"),
-    ("outsidelands", "https://sfoutsidelands.com/info/"),
 ]
 
 
