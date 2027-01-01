@@ -939,7 +939,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
     .controls-inner .ctl-row + .ctl-row{display:none}
     .controls-inner .phone-browse{display:inline-flex;position:relative;flex:0 0 auto;min-height:44px;box-sizing:border-box;padding:0;align-items:center}
     .controls-inner .phone-browse svg{position:absolute;left:12px;pointer-events:none}
-    .controls-inner .phone-browse select{height:44px;box-sizing:border-box;padding:0 4px 0 30px;margin:0;cursor:pointer;width:106px}
+    .controls-inner .phone-browse select{height:44px;box-sizing:border-box;padding:0 4px 0 30px;margin:0;cursor:pointer;width:106px;-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23f3ead7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 11px center/13px no-repeat}
     .controls-inner .phone-browse svg{left:9px}
     /* Pull the feed up under the search row (Sep 22 2026, Nick). */
     .controls{padding-bottom:10px}
@@ -1520,6 +1520,10 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
   .px-bg .look-sw{display:flex;justify-content:flex-end;gap:0;margin:14px 0 -8px}
   .px-bg .pf-page .look-sw{margin:-10px 0 16px}
   .look-sw button{min-height:40px;padding:0 15px;border:1px solid rgba(243,234,215,.45);background:none;color:var(--cream);font:500 14px 'Oswald',sans-serif;letter-spacing:.03em;cursor:pointer}
+  .dayhead:has(.look-sw){display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding-bottom:10px}
+  .dayhead .heat-btn{grid-column:2;grid-row:1}
+  .dayhead .count{grid-column:1}
+  .px-bg .dayhead .look-sw{grid-column:2;grid-row:2;margin:0;text-shadow:none}
   .look-sw button:first-child{border-radius:20px 0 0 20px}
   .look-sw button:last-child{border-radius:0 20px 20px 0;border-left:0}
   .look-sw button[aria-pressed="true"]{background:var(--cream);color:var(--ink);font-weight:600}
@@ -1531,9 +1535,9 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
 .px .list:not(.plain) .s-img{object-position:50% 28%}
 .px .list:not(.plain) .s-scrim{background:none}
 /* No picture, or it didn't load: the city's raindrop. */
-.px .list:not(.plain) .s-tile{background:url(/assets/drop-pdx.png) center/auto 86% no-repeat!important}
-.px[data-px="sea"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-sea.png)!important}
-.px[data-px="aus"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-aus.png)!important}
+.px .list:not(.plain) .s-tile{background:url(/assets/drop-pdx.png?v=2) center/auto 86% no-repeat!important}
+.px[data-px="sea"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-sea.png?v=2)!important}
+.px[data-px="aus"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-aus.png?v=2)!important}
 .px .list:not(.plain) .s-tile-t{display:none}
 .px .list:not(.plain) .s-under{display:contents}
 .px .list:not(.plain) .s-body{align-self:stretch;flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:14px 16px 17px;text-align:left}
@@ -1577,6 +1581,8 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
 @media(max-width:600px){
   html.px{scroll-snap-type:y proximity;scroll-padding-top:120px}
   .px .list:not(.plain){gap:26px}
+  html:not(.ros-app) .controls{padding:12px 0 8px}
+  html:not(.ros-app) .results-wrap{padding-top:4px}
   .px .list:not(.plain) .scard:not(.promo){position:relative;display:block;height:calc(100vh - 210px);height:calc(100svh - 210px);min-height:430px;max-height:640px;background:#20130c;border-radius:18px;scroll-snap-align:start}
   .px .list:not(.plain) .scard:not(.promo) .s-media{position:absolute;inset:0;height:100%;aspect-ratio:auto}
   .px .list:not(.plain) .scard:not(.promo) .s-img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -1790,7 +1796,7 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
         <button type="button" class="mast-join" id="mastJoinBtn" hidden><span class="mj-long">Sign up / Sign in</span><span class="mj-short">Sign up / in</span><span class="mj-app">Sign in</span></button>
         <div class="quick-menu" id="quickMenu">
           <button class="auth-pill quick-menu-btn" id="quickMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
             <span class="quick-menu-caret">&#9662;</span>
           </button>
           <div class="quick-menu-list" id="quickMenuList" hidden>
@@ -4213,6 +4219,7 @@ function render(){
       return g;
     });
     if(plainHome) mountPromo(wrap);
+    if(PX_CARDS && matchMedia('(max-width:600px)').matches) firstShowUp(wrap);
   } else {
     wrap.appendChild(listOf(list, true));
   }
@@ -5411,6 +5418,17 @@ const PX_CARDS = !document.documentElement.classList.contains('ros-app');
 function pxDay(d){
   const x = new Date(d + 'T12:00:00'); if(isNaN(x)) return '';
   return x.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + x.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+// On a phone the first show comes right after the date (Jan 1 2027, Nick's iPhone had five things above it): the switch sits in the
+// date's own row, and the giveaway, photos and people strips wait a few shows down.
+function firstShowUp(wrap){
+  const head = wrap.querySelector('.daygroup .dayhead'), sw = wrap.querySelector(':scope > .look-sw');
+  if(head && sw) head.appendChild(sw);
+  const list = wrap.querySelector('.daygroup .list'); if(!list) return;
+  const cards = list.querySelectorAll(':scope > .scard'), at = cards[Math.min(5, cards.length - 1)]; if(!at) return;
+  const box = document.createElement('div'); box.className = 'feed-extra';
+  wrap.querySelectorAll(':scope > :is(.gw-banner,.ph-strip,.pymk)').forEach(function(x){ box.appendChild(x); });
+  if(box.firstChild) at.after(box);
 }
 // Photos or a short list: the switch over the listings (phones only, see rosLook).
 function lookSwitch(){
@@ -15108,6 +15126,17 @@ html.ros-app .fest-set{background:#fffaf0}
   html:not(.ros-app) .masthead-inner{gap:6px}
   html:not(.ros-app) .header-utility{gap:4px}
   .header-utility .auth-pill{padding:0 7px;min-width:32px;min-height:32px}
+}
+
+/* One button, not two (Jan 1 2027, Nick: "why would you need a bookmark icon and a sign-in?"): signed out the header shows Sign in
+   and the menu, which only leads to signing in, stays away; signed in the menu comes back and Sign in goes. */
+html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
+/* One line on every phone (same day, Nick's iPhone wrapped it): the name takes the room that is left and sizes itself to it. Only the
+   search box may drop to a second line. */
+@media(max-width:600px){
+  html:not(.ros-app) .masthead-brand{flex:1 1 0;max-width:204px;container-type:inline-size}
+  html:not(.ros-app) .masthead-word{font-size:min(15px,calc((100cqw - 41px) / 11.2))}
+  @container (max-width:136px){html:not(.ros-app) .masthead-word{display:none}}
 }
 
 .auth-overlay{position:fixed;inset:0;background:rgba(36,26,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:80}

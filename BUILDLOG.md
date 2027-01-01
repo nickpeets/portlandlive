@@ -4,6 +4,11 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Header on one line, one button
+Nick's iPhone dropped Sign in and the bookmark to a second line ("The wrap looks no good"), and "why would you need a bookmark icon
+and a sign-in?" Signed out, the website header now shows only Sign in; signed in, only the menu, with a person instead of a bookmark.
+Nothing is saved for signed-out visitors, so nobody loses anything; Add to home screen still has its own bar. The name shrinks to fit.
+
 ### Venue pages, and one look for every kind of page
 
 **2026-12-31** (Nick: "The Tomatoes venue page needs to have the link to the apps and all the stuff ... let's style out venue pages ... styling is considered with every page type."). A venue page opens like a band page: a wall of its next posters (or the photo a moderator set), Follow, Directions and the venue's own website, then its calendar by month, 30 shows at a time. On a computer, venue and band pages use the photo listings, and show, festival and venue-list pages share the dark page. The venue list is a tidy grid. Tomatoes brings its own top, `assets/venues/tomatoes.html`, used by the website, both apps and the search page: Watch free, the iPhone app, how a show works, comics' sign-up. Add its Google Play button there once Google approves the Android app. The pages Google visitors land on (`seo_pages.py`: venue, show, tonight, week, weekend, festival) got the same look in each city's colors, with Rain Or Shows' own app links in the footer.
