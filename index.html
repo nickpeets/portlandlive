@@ -17189,7 +17189,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
 /* ===== RAIN PAGES (Jan 1 2027, Nick: "following, board and you sections need work", next to the raindrops, tickets and taped photos) =====
    The app's Following, Board, Messages list and profile pages. htmlhtml.ros-app.ros-rp is on only while one of them is showing (rainPage() in the
    app script): the city's dark color with rain behind, its moving raindrop at the top, shows as tickets, bands as photos, Board posts as
-   paper notes. Tape is used once a screen at most (Nick, Jan 1 2027: "cool, but it's being used a lot"): the Board's "Write something" and your own picture. Colors come from --px-* (one line per city, by PHOTO LISTINGS above). */
+   paper notes. The only tape is on your own picture (Nick, Jan 1 2027: "cool, but it's being used a lot", and "weird on the board"). Colors come from --px-* (one line per city, by PHOTO LISTINGS above). */
 html{--rp-tk:#a84d25}html[data-city="sea"]{--rp-tk:#6a4bb8}html[data-city="aus"]{--rp-tk:#17606d}
 html.ros-app.ros-rp,html.ros-app.ros-rp.raining{background:var(--px-bg)}
 html.ros-app.ros-rp :is(body,.controls,.results-wrap){background:none}
@@ -17241,9 +17241,8 @@ html.ros-app.ros-rp #results .bd-fsel{display:block;margin:0 0 6px auto;height:3
 html.ros-app.ros-rp #results .bd-fsel.on{background:#f6ecd6;color:#2b2420}
 html.ros-app.ros-rp #results .bd-wrap>.bd-chips{display:none}
 html.ros-app.ros-rp #results :is(.bd-card,.bd-write,.bd-pin:not(.closed),.ap-alerts,.egg-panel,.dm-card){position:relative;background:#fffdf6;border:0;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-html.ros-app.ros-rp #results .bd-write::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:22px;margin-left:-46px;background:var(--px-tape);transform:rotate(-2deg);pointer-events:none}
 html.ros-app.ros-rp #results .bd-card{margin:0 0 14px;padding:16px 16px 12px}
-html.ros-app.ros-rp #results .bd-write{margin:0 0 16px;padding:18px 14px 12px}
+html.ros-app.ros-rp #results .bd-write{margin:0 0 14px;padding:14px 14px 10px}
 html.ros-app.ros-rp #results .bd-new{margin:0;padding:0 0 10px;border:0;border-radius:0;background:none;font:400 19px 'Permanent Marker','Bitter',cursive;color:#5a4636;border-bottom:1.5px solid #d9cdb4}
 html.ros-app.ros-rp #results .bd-quick{margin:8px 0 0}html.ros-app.ros-rp #results .bd-quick button{background:none;height:38px}
 html.ros-app.ros-rp #results .bd-title{font:400 21px/1.22 'Permanent Marker','Bitter',cursive;color:#2b2420;margin-top:12px}
