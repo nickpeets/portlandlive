@@ -37,6 +37,7 @@ the safety net added the rest back. That one room's entry was cleared from seatt
 
 ### Seattle and Austin: the tonight map, festival pages and Further Out
 
+- Dec 31 2026, later: Austin's page and post backgrounds went from burnt orange to deep brown (#4a2c1a), with orange kept for the header, tickets and accents (Nick: "That's a lot of burnt orange"). Check new city colors on a full-width desktop, not only a phone.
 **2026-12-31 (city colors).** Nick picked, from mockups, each city's best-known university color: Seattle purple with gold, Austin burnt orange with teal buttons, Portland stays green. Until now every city's site and app were green. html[data-city] at the top of index.html sets the colors by address (or by the app's chosen city); fixed greens and oranges in the CSS became variables, so Portland is unchanged. Also redrawn: seo_pages site.css, mastheads, TONIGHT and On This Day art, link previews, newsletter colors and headers, campaign pictures.
 
 **2026-12-31** (Nick: "we should have the same operating structure in any city."). Each city's build finds its rooms' spots

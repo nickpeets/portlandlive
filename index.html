@@ -51,7 +51,7 @@ var t={sea:'#4b2e83',aus:'#994400'}[c];if(!t)return;h.setAttribute('data-city',c
 document.addEventListener('DOMContentLoaded',function(){var e=document.querySelector('meta[name="theme-color"]');if(e)e.content=t;});}catch(_){}})();</script>
 <style>
 html[data-city="sea"]{--forest:#3d2670;--water:#6b55a6;--water-d:#5a4396;--water-dd:#4b2e83;--water-img:url('/water_bg-seattle.png');--forest-rgb:61,38,112;--water-rgb:75,46,131;--forest-ink:#33206b;--forest-dk:#33206b;--forest-tint:#e8e2f3}
-html[data-city="aus"]{--forest:#5a2503;--water:#bd6420;--water-d:#a85212;--water-dd:#994400;--water-img:url('/water_bg-austin.png');--forest-rgb:90,37,3;--water-rgb:153,68,0;--forest-ink:#5a2503;--forest-dk:#7a3300;--forest-tint:#f4e2d0;
+html[data-city="aus"]{--forest:#5a2503;--water:#4a2c1a;--water-d:#3d2314;--water-dd:#994400;--water-img:url('/water_bg-austin.png?v=2');--forest-rgb:90,37,3;--water-rgb:153,68,0;--forest-ink:#5a2503;--forest-dk:#7a3300;--forest-tint:#f4e2d0;
   --rust:#17606d;--rust-deep:#0f4750;--rust-rgb:23,96,109;--rust-tint:#dcebeb;--rust-line:#7fb0b6;--rust-text:#17606d}
 </style>
 <script>
@@ -72,7 +72,7 @@ html[data-city="aus"]{--forest:#5a2503;--water:#bd6420;--water-d:#a85212;--water
     h.classList.toggle('px-bg', mq.matches || page);
     h.classList.toggle('px', mq.matches ? !rows : me);
     var t = document.querySelector('meta[name="theme-color"]');
-    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#461c02' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400' }[city];
+    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400' }[city];
     var b = (box || document).querySelectorAll('.look-sw button,button[data-look]');
     for(var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String((b[i].getAttribute('data-look') === 'rows') === rows));
   };
@@ -1508,7 +1508,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
    rosLook() at the top of the file turns them on. One listing per row, always (Nick). */
 html{--px-bg:#2f4539;--px-deep:#263a2f;--px-tk:#b5562b;--px-tape:rgba(235,155,95,.9)}
 html[data-px="sea"]{--px-bg:#3d2670;--px-deep:#2f1c58;--px-tk:#7a5bc4;--px-tape:rgba(196,178,236,.9)}
-html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:rgba(240,163,95,.9)}
+html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:rgba(240,163,95,.9)}
 .s-tk,.s-go,.soon,.look-sw{display:none}
 .px .list:not(.plain) .scard{cursor:pointer}
 .px-bg body,.px-bg .foot-bar{background:var(--px-bg)}
@@ -1602,6 +1602,7 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
   .px .list:not(.plain) .scard:not(.promo) .s-img--broken~.s-scrim{display:none}
   .px .list:not(.plain) .scard:not(.promo) .s-under{display:block}
   .px .list:not(.plain) .scard:not(.promo) .s-body{position:absolute;left:0;right:0;bottom:0;z-index:3;background:none;padding:0 20px 22px;pointer-events:none}
+  .px .list:not(.plain) .scard:not(.promo):not(:has(.s-img:not(.s-img--broken))) .s-body{padding-top:70px;background:linear-gradient(to top,rgba(20,12,8,.82) 0,rgba(20,12,8,.62) 60%,rgba(20,12,8,0) 100%);border-radius:0 0 18px 18px}
   .px .list:not(.plain) .scard:not(.promo) .s-title{font-size:32px;line-height:1.08}
   .px .list:not(.plain) .scard:not(.promo) .s-title .rtitle{color:#f8f1e0}
   .px .list:not(.plain) .scard:not(.promo) :is(.s-tk,.s-tally,.s-tally .t-you,.s-sub .follow-reason){color:#f3ead7}
@@ -2120,7 +2121,7 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
   (function(s){ s.src = '/assets/page-rain.js?v=20261231a'; s.setAttribute('data-on', '.scard'); document.head.appendChild(s); })(document.createElement('script')); }
 </script>
-<script src="/assets/live-drop.js?v=20261231c" defer></script>
+<script src="/assets/live-drop.js?v=20270101a" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -3362,7 +3363,7 @@ function currentCity(){
 function cityBase(){ return CITIES[currentCity()].base; }
 // A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
 // with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
-const DROP_BG = { pdx: '#2f4539', sea: '#33206b', aus: '#8f3f05' };
+const DROP_BG = { pdx: '#2f4539', sea: '#33206b', aus: '#4a2c1a' };
 function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png?v=2) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
 // The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
 // from a setting, not the address).
