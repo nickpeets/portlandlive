@@ -1,5 +1,5 @@
 {
- "captured": "2027-01-01T10:01Z",
+ "captured": "2027-01-01T10:55Z",
  "sources": [
   {
    "source": "Evangeline Cafe (browser)",
@@ -12,6 +12,24 @@
    "note": "coverage: short -- 10 rows, furthest 2027-01-29; source Cactus Cafe (UT events)",
    "file": "cactus-cafe-coverage.html",
    "bytes": 78195
+  },
+  {
+   "source": "Donn's Depot (EventON)",
+   "note": "HTTPError: 520 Server Error: <none> for url: https://donnsdepot.com/",
+   "file": "donn-s-depot-eventon.html",
+   "bytes": 56584
+  },
+  {
+   "source": "Batch (coverage)",
+   "note": "coverage: short -- 25 rows, furthest 2027-01-30; source Batch (Squarespace)",
+   "file": "batch-coverage.html",
+   "bytes": 233514
+  },
+  {
+   "source": "Broken Spoke (coverage)",
+   "note": "coverage: short -- 35 rows, furthest 2027-01-30; source Broken Spoke (typed list)",
+   "file": "broken-spoke-coverage.html",
+   "bytes": 830212
   }
  ]
 }
