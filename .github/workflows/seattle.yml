@@ -25,6 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The branch as it is now, not as it was when this build was queued: a build that waited behind
+          # another one started from the old listings and could not push (Jan 1 2027).
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
