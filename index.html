@@ -2135,7 +2135,7 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
   <div class="foot-links foot-when"><a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">Venues</a></div>
   <div class="foot-links foot-cities"><a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a> &middot; <a href="/bayarea/">Bay Area</a></div>
   <div class="foot-links foot-small"><a href="#/about">About &amp; FAQ</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
-  <div class="foot-small">&copy; 2026 Scholls Development LLC</div>
+  <div class="foot-small">&copy; <span id="footYear">2027</span> Scholls Development LLC<script>document.getElementById("footYear").textContent = Math.max(2027, new Date().getFullYear());</script></div>
 </footer>
 <!-- GoatCounter: visit counts, no cookies, no identification. The code is
      Nick's site code from goatcounter.com. -->
@@ -5945,6 +5945,8 @@ function parseRoute(){
   if(m) return {type:'merch', token:m[1]};
   m = /^#\/newsletter\/confirm\/([0-9a-f-]{36})\/?$/.exec(h);
   if(m) return {type:'newsletterconfirm', token:m[1]};
+  m = /^#\/newsletter\/stop\/([0-9a-f-]{36})\/?$/.exec(h);
+  if(m) return {type:'newsletterstop', token:m[1]};
   return {type:'feed'};
 }
 
@@ -6144,6 +6146,7 @@ async function router(){
   if(route.type === 'claim'){ await renderClaimRoute(route); return; }
   if(route.type === 'merch'){ await renderMerchRoute(route.token); return; }
   if(route.type === 'newsletterconfirm'){ await renderNewsletterConfirm(route.token); return; }
+  if(route.type === 'newsletterstop'){ await renderNewsletterStop(route.token); return; }
   if(route.type === 'giveaway'){ await renderGiveawayRoute(); return; }
   if(route.type === 'requests'){
     // From the follow-request email (Sep 23 2026): land on the feed with the
@@ -6452,8 +6455,7 @@ async function renderUnsubscribeRoute(route){
 // The email box in the show list (Dec 31 2026, Nick picked it over a popup): the Thursday letter without an account.
 // After the third show, on the website only, for people not signed in. The address does nothing until its owner taps
 // the link we mail (supabase/schema-newsletter-signup.sql). A new city needs a line here and its header picture.
-// The Bay Area (bay: 'bayarea') joins once it has its own mailing list (Jan 1 2027).
-const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin' };
+const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin', bay: 'bayarea' };
 const NLB = { draft: '', sent: false };
 function nlBoxWanted(){
   try{
@@ -6526,6 +6528,22 @@ async function renderNewsletterConfirm(token){
   let base = '';
   for(const k in CITIES){ if(CITIES[k].name === res.data) base = CITIES[k].base; }
   page('You\u2019re on the list', esc(/\bArea$/.test(res.data) ? 'The ' + res.data : res.data) + '\u2019s shows will arrive Thursday mornings. <a href="' + base + '/">See what\u2019s on tonight</a>');
+}
+
+// Unsubscribe in a letter sent without a Resend list: #/newsletter/stop/<token> (supabase/schema-newsletter-direct.sql).
+async function renderNewsletterStop(token){
+  const wrap = $('#results');
+  const page = function(t, p){ wrap.innerHTML = '<div class="sub-page"><h1 class="sub-title">' + t + '</h1><p class="sub-lead">' + p + '</p></div>'; };
+  $('#resultCount').textContent = '';
+  clearTogglePills();
+  page('One moment\u2026', '');
+  let sb = txClient();
+  for(let i = 0; !sb && i < 25; i++){ await new Promise(function(r){ setTimeout(r, 200); }); sb = txClient(); }
+  const res = sb ? await safeRpc(sb.rpc('newsletter_stop', { p_token: token })) : { error: true };
+  if(parseRoute().type !== 'newsletterstop') return;
+  if(res.error){ page('Couldn\u2019t reach the server', 'Reload and try the link again.'); return; }
+  if(!res.data){ page('That link didn\u2019t work', 'Use the Unsubscribe link in the newest email from us.'); return; }
+  page('You\u2019re unsubscribed', 'No more ' + esc(res.data) + ' emails. Changed your mind? Members can tick it again at <a href="#/newsletter">Newsletter city</a>; otherwise use the email box in the show list.');
 }
 
 // #/newsletter (Dec 31 2026): which cities' newsletter and free-ticket emails a member gets. Linked from every
