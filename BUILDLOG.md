@@ -4,6 +4,12 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Record stores with in-store shows: Easy Street (Seattle) and Waterloo (Austin)
+Nick asked about Music Millennium; it was already listed and its 8 in-stores match its page. Looking at record stores in the other cities found
+**Easy Street Records** (West Seattle; 2 free in-stores posted) and **Waterloo Records** (about 100 in-stores a year, none posted for 2027 yet).
+Both readers were written from the pages' text, not raw HTML: check their counts on the first build. Verdicts: `sorting/venues.json`.
+Test: `record_stores_check`.
+
 ### 2027-01-01 -- Feed health names a venue that never opened
 The High Limit Room's ticket list (Afton) answered our build with a bot check (status 202) on its first build, so it showed nothing, and the health
 report was silent: the safety net only knows venues that have read at least once. `unread_reports()` now names any source that would not open when its

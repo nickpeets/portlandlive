@@ -73,6 +73,7 @@ VENUES = {
     "Parker Jazz Club": ("Downtown", "117 W 4th St, Austin, TX 78701", "https://www.parkerjazzclub.com/"),
     "Flamingo Cantina": ("Downtown", "515 E 6th St, Austin, TX 78701", "https://www.flamingocantina.com/"),
     "Kingdom": ("Downtown", "505 E 7th St, Austin, TX 78701", "https://www.kingdomnightclub.com/"),
+    "Waterloo Records": ("Clarksville", "1105 N Lamar Blvd, Austin, TX 78703", "https://waterloorecords.com/"),
     "Continental Club": ("South Congress", "1315 S Congress Ave, Austin, TX 78704", "https://continentalclub.com/austin"),
     "Continental Club Gallery": ("South Congress", "1315 S Congress Ave, Austin, TX 78704", "https://continentalclub.com/austin"),
     "C-Boy's Heart & Soul": ("South Congress", "2008 S Congress Ave, Austin, TX 78704", "https://www.cboys.com/"),
@@ -1219,6 +1220,34 @@ def _gcal(venue, url):
     return lambda t, d: _sv()._gcal_venue(t, d, venue, url, skip=_NOT_SHOW, repeat_days=45)
 
 
+# Waterloo Records: its store-events blog, read from the blog's own feed. A title says it all: "THE WELL In-Store
+# Performance & Record Signing at Waterloo: Thursday, October 1st at 5:00pm". The date has no year; the post's own
+# date settles it. Signings with no playing, broadcasts and trivia are left out.
+_WATERLOO = _re.compile(r"(?i)^(.+?)\s+(?:live\s+)?at waterloo(?: records)?\s*[:,-]?\s*((?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+[a-z]+\s+\d{1,2})(?:st|nd|rd|th)?\b(.*)$")
+
+
+def parse_waterloo(text, today):
+    import datetime as _dt
+    items = []
+    for e in _soup(_re.sub(r"^\s*<\?xml[^>]*>", "", text or "")).find_all("entry"):
+        m = _WATERLOO.match(_txt(e.find("title")))
+        if not m:
+            continue
+        name = m.group(1).strip(" -:")
+        if _re.search(r"(?i)\b(broadcast|trivia|bingo|cancell?ed|postponed)\b", name) or (
+                _re.search(r"(?i)\bsigning\b", name) and not _re.search(r"(?i)\bperform|\blive\b|\bplay", name)):
+            continue
+        try:
+            posted = _dt.date.fromisoformat(_txt(e.find("published"))[:10])
+        except ValueError:
+            posted = today
+        ln = e.find("link")
+        pic = _re.search(r"https://cdn\.shopify\.com/[^\s\"'<>&]+?\.(?:jpe?g|png|webp)", str(e.find("content") or ""))
+        items.append(("Waterloo Records", _day(m.group(2), posted), _clock(m.group(3)), name,
+                      (ln.get("href") if ln else "") or "https://waterloorecords.com/blogs/store-events", pic.group(0) if pic else "", "", "", ""))
+    return _rows(items, today)
+
+
 SOURCES = [
     {"name": "Banger's (browser)", "parser": parse_bangers, "browser": True, "urls": ["https://www.bangersaustin.com/pages/event-calendar"]},
     {"name": "The ABGB (SpotHopper)", "parser": _spothopper("The ABGB"), "urls": ["https://www.spothopperapp.com/api/spots/60189/events"]},
@@ -1244,6 +1273,7 @@ SOURCES = [
     {"name": "Jester King Brewery", "parser": parse_jesterking, "urls": ["https://jesterkingbrewery.com/events-calendar"]},
     {"name": "The Far Out Lounge (browser)", "parser": parse_farout, "browser": True, "urls": ["https://www.thefaroutaustin.com/events.html"]},
     {"name": "Meanwhile Brewing", "parser": parse_meanwhile, "may_be_empty": True, "urls": ["https://www.meanwhilebeer.com/events"]},
+    {"name": "Waterloo Records (store-events feed)", "parser": parse_waterloo, "may_be_empty": True, "urls": ["https://waterloorecords.com/blogs/store-events.atom"]},
     {"name": "Kick Butt Coffee", "parser": parse_kickbutt, "urls": ["https://kickbuttcoffee.com/"]},
     {"name": "The Hideout Theatre", "parser": parse_hideout,
      "urls": ["https://www.hideouttheatre.com/calendar"] + ["https://www.hideouttheatre.com/calendar/?mo=%d&yr=%s" % (int(m[5:7]), m[:4]) for m in _months(2)[1:]]},
