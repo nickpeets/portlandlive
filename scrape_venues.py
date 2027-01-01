@@ -2177,7 +2177,7 @@ def _ics_events(text):
         sm = re.search(r"^SUMMARY:(.*)$", blk, re.M)
         if not (ds and sm):
             continue
-        yield ds.group(1).strip(), clean(sm.group(1)), ("RRULE:" in blk)
+        yield ds.group(1).strip(), clean(_ics_unescape(sm.group(1))), ("RRULE:" in blk)
 
 
 def _ics_unescape(v):
@@ -2207,7 +2207,7 @@ def _sb_extras(text):
             if m:
                 img = f"https://drive.google.com/thumbnail?id={m.group(1)}&sz=w1000"
                 break
-        out[(ds.group(1).strip(), clean(sm.group(1)))] = {
+        out[(ds.group(1).strip(), clean(_ics_unescape(sm.group(1))))] = {
             "desc": desc, "imageUrl": img, "recurrence": "RECURRENCE-ID" in blk}
     return out
 
@@ -6742,7 +6742,7 @@ def _wh_events(text):
             continue
         de = re.search(r"^DESCRIPTION:(.*)$", blk, re.M)
         desc = (de.group(1) if de else "").replace("\\,", ",").replace("\\;", ";").replace("\\n", " ")
-        yield ds.group(1).strip(), clean(sm.group(1)), ("RRULE:" in blk), desc
+        yield ds.group(1).strip(), clean(_ics_unescape(sm.group(1))), ("RRULE:" in blk), desc
 
 
 def parse_wildhare(text, today):

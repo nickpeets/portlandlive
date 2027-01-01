@@ -478,6 +478,9 @@ SLUG_SEED = {
     "2026-12-04-hawthorne-theatre-unkle-w-small-skies": ("2026-12-04-hawthorne-theatre-unkle", None),
     "2026-12-06-switchback-saloon-secret-show-shhh": ("2026-12-06-switchback-saloon-secret-show", None),
     "2026-12-18-kickstand-comedy-the-astrolo-show-winter-solstice": ("2026-12-18-kickstand-comedy-the-astrolo-show", None),
+    # Same address, but its name lost a stray backslash (Jan 1 2027): hearts stay under the old name.
+    "2027-01-02-switchback-saloon-mike-coykendall-janis-carper-and-nina-yates":
+        ("2027-01-02-switchback-saloon-mike-coykendall-janis-carper-and-nina-yates", "Mike Coykendall\\, Janis Carper and Nina Yates"),
 }
 _STOP = set("the a an and w with feat ft featuring special guest guests presents present tour live at of in on for by tba support plus x".split())
 

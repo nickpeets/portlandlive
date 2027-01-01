@@ -1561,6 +1561,17 @@ def switchback_crlf_check():
         print(f"  FAIL switchback crlf            rows {len(rows)} posters {n_img} about {n_about}")
         print("GATE FAILURE")
         sys.exit(1)
+    # Calendars write a comma as "\\,"; the name must come out without the backslash (Jan 1 2027).
+    ev = ("BEGIN:VEVENT\r\nDTSTART:20261212T033000Z\r\nSUMMARY:Mike Coykendall\\, Janis Carper and Nina Yates\r\n"
+          "DESCRIPTION:Free admission\\, all ages. A night of songs.\r\nEND:VEVENT\r\n")
+    cal = "BEGIN:VCALENDAR\r\nX-WR-CALNAME:Music Calendar\r\n" + ev + "END:VCALENDAR\r\n"
+    got = sv.parse_switchback(cal, _dt.date(2026, 11, 8))
+    wh = [e[1] for e in sv._wh_events(ev)]
+    if ([r["title"] for r in got] != ["Mike Coykendall, Janis Carper and Nina Yates"] or not got[0].get("age")
+            or wh != ["Mike Coykendall, Janis Carper and Nina Yates"]):
+        print(f"  FAIL ics comma                  {got} {wh}")
+        print("GATE FAILURE")
+        sys.exit(1)
     print("  ok   switchback crlf            raw CRLF iCal -> 50 rows, 13 Drive posters, 21 blurbs")
 
 
