@@ -1,4 +1,6 @@
 Los Angeles: build for 2027-01-01
+  WARN: Ticketmaster: fetch failed on page 0: HTTPError: HTTP Error 429: Too Many Requests
+  WARN: Ticketmaster losangeles|music: got 875 events (last good: 1171) -- kept 298 from the last good pull (2027-01-01)
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 11 skipped as cancelled/offsale
   Ticketmaster: 1403 events -> 45 matched to venue rows, 1244 added
   Not shows: 5 row(s) dropped
@@ -7,12 +9,13 @@ Los Angeles: build for 2027-01-01
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
-  Show kinds: {'other': 16, 'music': 6}
+  Show kinds: {'other': 17, 'music': 6}
   Ticketmaster: 2 resale-only links replaced with the venue's own page
   Vivid: 1104 catalog nights at our rooms -> 535 resale links
   Vivid venues we don't carry (top): Pantages Theatre - CA 250; Los Angeles Convention Center 96; La Mirada Theatre for the Performing Arts 88; Ahmanson Theatre 88; Santa Anita Park 82; Pasadena Playhouse 81; Morongo Field 66; ONT Field 65; Geffen Playhouse - Gil Cates Theater 63; Long Beach Convention Center - Long Beach Arena 60; The Hotel Cafe 58; Dignity Health Sports Park 57; Bank Of America Performing Arts Center - Fred Kavli Theatre 50; Toyota Arena - CA 50; Blair Field 49; Galen Center 49; Mark Taper Forum 47; Dorothy Chandler Pavilion 40; Alamitos Beach 39; A Noise Within 36; Kirk Douglas Theatre 34; Long Beach Aquatics Center 32; Belasco Theater Los Angeles 31; Lewis Family Playhouse 29; Pomona Fairplex 28; Exposition Park 27; 6007 Telegraph Road 27; Peacock Theater 27; Bank Of America Performing Arts Center - Scherr Forum 23; Lisa Smith Wengler Center For The Arts - Smothers Theatre 22
   Affiliate links: 623 Ticketmaster, 535 Vivid resale, of 1237 shows
   Affiliate audit: 623 tracked link(s); 0 need a look
+  HEALTH: venue Ticketmaster losangeles|music, kind tm, scraped 875, usual 1171, added 298, since 2027-01-01
   band edits: 5
   Act keys: 1160 rows with acts, 0 first seen today (0 upcoming)
   note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/tonight-at-the-improv-ft-hollywood

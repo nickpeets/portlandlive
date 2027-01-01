@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T23:13:45+00:00",
+  "at": "2027-01-01T23:26:20+00:00",
   "center": "34.0522,-118.2437",
   "radius": {
     "15": {
@@ -267,155 +267,107 @@
   },
   "aeg_ids": [],
   "captures": {
-    "comedy-store": {
-      "url": "https://thecomedystore.com/calendar/2027-01",
-      "bytes": 153126,
+    "store-month": {
+      "url": "https://thecomedystore.com/calendar/by-month/",
+      "bytes": 631021,
+      "via": "plain",
+      "hints": [
+        "crowdwork",
+        "showclix",
+        "crowdwork",
+        "showclix"
+      ],
+      "aeg_ids": []
+    },
+    "store-week": {
+      "url": "https://thecomedystore.com/calendar/by-week/",
+      "bytes": 149041,
       "via": "plain",
       "hints": [
         "showclix"
       ],
       "aeg_ids": []
     },
-    "comedy-store-day": {
-      "url": "https://thecomedystore.com/calendar/day/2027-01-09",
-      "bytes": 130734,
-      "via": "plain",
-      "hints": [
-        "showclix"
-      ],
-      "aeg_ids": []
-    },
-    "laugh-factory": {
-      "url": "https://www.laughfactory.com/clubs/hollywood/shows",
-      "bytes": 573977,
-      "via": "tls",
-      "hints": [
-        "eventbrite.com",
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "ucb-month": {
-      "url": "https://ucbcomedy.com/shows/los-angeles/la-month-view/",
-      "bytes": 241246,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "groundlings-cal": {
-      "url": "https://purchase.groundlings.com/events",
-      "bytes": 20456,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "groundlings": {
-      "url": "https://www.groundlings.com/shows",
-      "bytes": 53479,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "dynasty": {
-      "url": "https://www.dynastytypewriter.com/calendar-opendate",
-      "bytes": 179845,
-      "via": "browser",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "opendate.io",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "dynasty-cal": {
-      "url": "https://calendar.dynastytypewriter.com/",
-      "bytes": 106618,
+    "elysian": {
+      "url": "https://calendar.elysiantheater.com/calendar/",
+      "bytes": 187395,
       "via": "plain",
       "hints": [
         "opendate.io"
       ],
       "aeg_ids": []
     },
-    "elysian-cal": {
-      "url": "https://www.elysiantheater.com/calendar",
-      "bytes": 522003,
-      "via": "browser",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "opendate.io",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "elysian-json": {
-      "url": "https://www.elysiantheater.com/calendar?format=json",
-      "bytes": 21058,
+    "gold-diggers": {
+      "url": "https://events.gold-diggers.com/",
+      "bytes": 44083,
       "via": "plain",
       "hints": [
-        "squarespace"
+        "opendate.io"
       ],
       "aeg_ids": []
     },
-    "lyric-hyperion": {
-      "url": "https://www.lyrichyperion.com/tickets",
-      "bytes": 462255,
-      "via": "browser",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "eventbrite.com",
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "flappers": {
-      "url": "https://www.flapperscomedy.com/site/calendar_test_2025.php",
-      "bytes": 40557,
+    "flappers-feb": {
+      "url": "https://www.flapperscomedy.com/site/calendar_test_2025.php?month=2&year=2027",
+      "bytes": 37627,
       "via": "plain",
       "hints": [],
-      "aeg_ids": []
-    },
-    "haha": {
-      "url": "https://hahacomedyclub.com/calendar",
-      "bytes": 66445,
-      "via": "plain",
-      "hints": [
-        "tixr.com"
-      ],
       "aeg_ids": []
     },
     "ice-house": {
-      "url": "https://icehousecomedy.com/",
-      "bytes": 301355,
-      "via": "browser",
-      "hints": [
-        "tockify"
-      ],
-      "aeg_ids": []
-    },
-    "comedy-chateau": {
-      "url": "https://www.thecomedychateau.com/calendar",
-      "bytes": 202055,
+      "url": "https://tockify.com/api/ngevent?max=200&calname=theicehouse&startms=1798761600000",
+      "bytes": 163954,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "westside": {
-      "url": "https://westsidecomedy.com/tickets/",
-      "bytes": 281630,
+    "world-stage": {
+      "url": "https://tockify.com/api/ngevent?max=200&calname=the.world.stage&startms=1798761600000",
+      "bytes": 280611,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "groundlings-list": {
+      "url": "https://purchase.groundlings.com/events?view=list",
+      "bytes": 20470,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "groundlings-joe": {
+      "url": "https://purchase.groundlings.com/events?kid=110&view=list",
+      "bytes": 20483,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "ucb-2": {
+      "url": "https://ucbcomedy.com/shows/los-angeles/?_page=2",
+      "bytes": 255451,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "chateau": {
+      "url": "https://www.thecomedychateau.com/calendar",
+      "bytes": 190884,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "crow-eb": {
+      "url": "https://www.eventbrite.com/cc/live-at-the-crow-4859420",
+      "bytes": 289788,
       "via": "plain",
       "hints": [
         "eventbrite.com"
       ],
       "aeg_ids": []
     },
-    "crow": {
-      "url": "https://www.crowcomedy.com/showsandtickets",
-      "bytes": 551734,
-      "via": "browser",
+    "lyric-eb": {
+      "url": "https://www.lyrichyperion.com/",
+      "bytes": 257846,
+      "via": "plain",
       "hints": [
         "squarespace",
         "squarespace",
@@ -423,168 +375,32 @@
       ],
       "aeg_ids": []
     },
-    "pack": {
-      "url": "https://packtheater.com/shows",
-      "bytes": 219097,
-      "via": "browser",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "largo": {
-      "url": "https://www.largo-la.com/",
-      "error": "ChallengeError: challenge status 403 from https://www.largo-la.com/"
-    },
-    "baby-battista": {
-      "url": "https://www.babybattista.la/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.babybattista.la (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
-    },
-    "zebulon": {
-      "url": "https://zebulon.la/",
-      "bytes": 140290,
-      "via": "browser",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
-    },
-    "gold-diggers": {
-      "url": "https://gold-diggers.com/pages/events",
-      "bytes": 264821,
-      "via": "browser",
-      "hints": [
-        "opendate.io"
-      ],
-      "aeg_ids": []
-    },
-    "permanent-records": {
-      "url": "http://roadhouse.permanentrecordsla.com/",
-      "bytes": 37646,
-      "via": "plain",
-      "hints": [
-        "dice.fm",
-        "opendate.io"
-      ],
-      "aeg_ids": []
-    },
-    "troubadour": {
-      "url": "https://troubadour.com/",
-      "bytes": 50818,
-      "via": "plain",
+    "troubadour-all": {
+      "url": "https://www.troubadour.com/events",
+      "bytes": 44490,
+      "via": "tls",
       "hints": [
         "axs.com",
         "ticketweb.com"
       ],
       "aeg_ids": []
     },
-    "sid-the-cat": {
-      "url": "https://www.sidthecat.com/",
-      "bytes": 216138,
-      "via": "browser",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "dice.fm",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "alexs-bar": {
-      "url": "https://www.alexsbar.com/pages/shows",
-      "bytes": 862464,
-      "via": "browser",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
-    },
-    "world-stage": {
-      "url": "https://www.theworldstage.org/events.html",
-      "bytes": 3981,
+    "harvard-feb": {
+      "url": "https://harvardandstone.com/events/",
+      "bytes": 55231,
       "via": "plain",
-      "hints": [
-        "tockify"
-      ],
+      "hints": [],
       "aeg_ids": []
     },
-    "vibrato": {
-      "url": "https://www.vibratogrilljazz.com/music?format=json",
-      "bytes": 334074,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
+    "baked-potato": {
+      "url": "http://www.thebakedpotato.com/",
+      "error": "Timeout: Failed to perform, curl: (28) Operation timed out after 30003 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
     },
-    "mint": {
-      "url": "https://themintla.com/events/",
-      "bytes": 156434,
-      "via": "browser",
-      "hints": [
-        "dice.fm",
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
+    "dice-silverlake": {
+      "url": "https://dice.fm/venue/silverlake-lounge-l8e3",
+      "error": "TLSHTTPError: HTTP 404 from https://dice.fm/venue/silverlake-lounge-l8e3"
     },
-    "genghis-cohen": {
-      "url": "https://www.genghiscohen.com/events",
-      "bytes": 87384,
-      "via": "browser",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "goldfish": {
-      "url": "https://www.thegoldfishla.com/events",
-      "bytes": 441996,
-      "via": "browser",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "dice.fm",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "goldfish-json": {
-      "url": "https://www.thegoldfishla.com/events?format=json",
-      "bytes": 21013,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "el-cid": {
-      "url": "https://www.elcidsunset.com/events?format=json",
-      "bytes": 21891,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "catch-one": {
-      "url": "https://www.catch.one/events",
-      "bytes": 230654,
-      "via": "browser",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "dice.fm",
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "redwood": {
+    "redwood-cal": {
       "url": "https://theredwoodbar.com/calendar",
       "bytes": 74791,
       "via": "plain",
@@ -593,192 +409,50 @@
       ],
       "aeg_ids": []
     },
-    "harvard-stone": {
-      "url": "https://harvardandstone.com/calendar/",
-      "bytes": 323699,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "viper": {
-      "url": "https://www.viperroom.com/calendar.php",
-      "bytes": 6294,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "2220": {
-      "url": "https://2220arts.org/events",
-      "bytes": 118454,
-      "via": "browser",
-      "hints": [
-        "dice.fm",
-        "google.com/calendar"
-      ],
-      "aeg_ids": []
-    },
-    "paramount": {
-      "url": "https://www.paramountla.com/events/",
-      "bytes": 267993,
-      "via": "browser",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
-    },
-    "1720": {
-      "url": "https://1720.la/events/",
-      "bytes": 270112,
+    "vermont-api": {
+      "url": "https://www.vermonthollywood.com/wp-json/tribe/events/v1/events?per_page=50",
+      "bytes": 53514,
       "via": "plain",
       "hints": [
-        "etix.com",
-        "rhp-event"
-      ],
-      "aeg_ids": []
-    },
-    "sam-first": {
-      "url": "https://www.samfirstbar.com/upcoming-shows",
-      "bytes": 1271309,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "mccabes": {
-      "url": "https://www.mccabes.com/concerts-landing/",
-      "bytes": 104165,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "bellwether": {
-      "url": "https://thebellwetherla.com/calendar/",
-      "bytes": 190736,
-      "via": "plain",
-      "hints": [
-        "eventim",
-        "ticketmaster.com",
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "bourbon-room": {
-      "url": "https://bourbonroomhollywood.com/",
-      "bytes": 67718,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "greek": {
-      "url": "https://www.lagreektheatre.com/events-tickets/",
-      "bytes": 222475,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "hollywood-bowl": {
-      "url": "https://www.hollywoodbowl.com/tickets-and-events/calendar",
-      "bytes": 501224,
-      "via": "browser",
-      "hints": [
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "ford": {
-      "url": "https://www.theford.com/tickets-and-events/calendar",
-      "bytes": 457407,
-      "via": "browser",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "catalina": {
-      "url": "https://catalinajazzclub.com/calendar/",
-      "bytes": 346806,
-      "via": "plain",
-      "hints": [
-        "tribe-events"
-      ],
-      "aeg_ids": []
-    },
-    "avalon": {
-      "url": "https://avalonhollywood.com/events",
-      "bytes": 159967,
-      "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "vermont": {
-      "url": "https://www.vermonthollywood.com/upcoming-events/",
-      "bytes": 283743,
-      "via": "plain",
-      "hints": [
-        "dice.fm",
         "eventbrite.com",
-        "google.com/calendar",
-        "tribe-events",
-        "universe.com",
-        "wp-json/tribe"
+        "universe.com"
       ],
       "aeg_ids": []
     },
-    "moroccan": {
-      "url": "https://themoroccan.com/calendar/",
-      "bytes": 266155,
+    "harvelles": {
+      "url": "https://santamonica.harvelles.com/events",
+      "bytes": 119670,
       "via": "plain",
       "hints": [
-        "ticketmaster.com"
+        "eventbrite.com"
       ],
       "aeg_ids": []
     },
-    "baked-potato": {
-      "url": "https://www.thebakedpotato.com/events-calendar/",
-      "error": "Timeout: Failed to perform, curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
-    },
-    "silverlake-lounge": {
-      "url": "https://thesilverlakelounge.com/",
-      "bytes": 22791,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "levitt": {
-      "url": "https://levittlosangeles.org/",
-      "bytes": 318678,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "airliner": {
-      "url": "https://theairlinerla.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: theairlinerla.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
-    },
-    "hollywood-forever": {
-      "url": "https://hollywoodforever.com/culture/",
-      "bytes": 472304,
+    "lab": {
+      "url": "https://improv.com/hollywood/calendar/feb-2027/",
+      "bytes": 97950,
       "via": "plain",
       "hints": [
-        "ticketweb.com",
-        "wp-json/tribe"
+        "ticketweb.com"
       ],
       "aeg_ids": []
     },
-    "alex-theatre": {
-      "url": "https://www.alextheatre.org/",
-      "bytes": 74216,
-      "via": "browser",
-      "hints": [],
+    "store-day": {
+      "url": "https://thecomedystore.com/calendar/day/2027-01-09",
+      "bytes": 130734,
+      "via": "plain",
+      "hints": [
+        "showclix"
+      ],
       "aeg_ids": []
     },
-    "broad-stage": {
-      "url": "https://broadstage.org/tickets-shows/calendar/",
-      "bytes": 39157,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+    "sid-2": {
+      "url": "https://sidthecat.com/auditorium/",
+      "error": "TLSHTTPError: HTTP 404 from https://sidthecat.com/auditorium/"
+    },
+    "bonanza": {
+      "url": "https://www.thesilverlakelounge.com/calendar",
+      "error": "TLSHTTPError: HTTP 522 from https://www.thesilverlakelounge.com/calendar"
     }
   }
 }
