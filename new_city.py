@@ -204,7 +204,7 @@ def open_city(key):
         wr(rd("robots.txt").rstrip("\n") + "\n" + line + "\n", "robots.txt")
     # the pages already built say noindex until the next nightly build rewrites them
     n = 0
-    for top in ("show", "venue"):
+    for top in ("show", "venue", "festival"):
         for d, _, fs in os.walk(P(key, top)):
             for f in fs:
                 if f == "index.html":

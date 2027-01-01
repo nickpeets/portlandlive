@@ -18,6 +18,9 @@ others.forEach(k => shows(k).forEach(s => { if (s.venue && s.venue.length > 7 &&
 const festsOf = d => ((read(d + 'festivals.json') || {}).festivals || []).map(f => f.name), myFests = new Set(festsOf(C.base ? C.base.slice(1) + '/' : ''));
 const fests = [...new Set(others.flatMap(k => festsOf(CITY[k].base ? CITY[k].base.slice(1) + '/' : '')))].filter(n => !myFests.has(n));
 const words = others.flatMap(k => [CITY[k].name, CITY[k].region, CITY[k].code]).filter(w => w !== C.region);
+// Our own room can hold another city's room name ("Paramount Theatre Oakland"); take ours out before looking.
+const own = [...mine].filter(v => [...rooms].some(r => v !== r && v.includes(r))), OWN = own.length ? new RegExp(own.sort((a, b) => b.length - a.length).map(esc).join('|'), 'g') : null;
+const clean = t => OWN ? t.replace(OWN, ' ') : t;
 const RX = new RegExp('(^|[^\\w])(' + [...words, ...fests, ...rooms].map(esc).join('|') + ')(?![\\w])', 'g');
 // Allowed: Board posts shown under the heading "More from <city>" while a new city's Board is quiet, each tagged with its
 // city (the Board's own design); the page that sends a giveaway's visitors to its city; the list of cities itself, the company's home state in the terms, a band's own name or home town on a bill.
@@ -58,7 +61,7 @@ const PILLS = ['picksToggle', 'comedyToggle', 'festivalsToggle', 'allAgesToggle'
         return { txt, link, title: document.title };
       }, { SKIP, base: C.base });
       got.txt.push(got.title);
-      for (const t of got.txt.filter(t => !OK.test(t.replace(/\s+/g, ' ')) && !(where === '#/board' && others.some(k => t === CITY[k].name)))) for (const m of t.matchAll(RX)) say(mode, where, m[2], t.replace(/\s+/g, ' ').slice(Math.max(0, m.index - 50), m.index + 90));
+      for (const t of got.txt.filter(t => !OK.test(t.replace(/\s+/g, ' ')) && !(where === '#/board' && others.some(k => t === CITY[k].name)))) for (const m of clean(t).matchAll(RX)) say(mode, where, m[2], t.replace(/\s+/g, ' ').slice(Math.max(0, m.index - 50), m.index + 90));
       got.link.forEach(l => say(mode, where, 'link', l));
       if (out) { fs.mkdirSync(out, { recursive: true }); await p.screenshot({ path: path.join(out, `${mode}-${where.replace(/\W+/g, '-')}.png`) }); }
     };
@@ -86,7 +89,7 @@ const PILLS = ['picksToggle', 'comedyToggle', 'festivalsToggle', 'allAgesToggle'
   for (const f of [C.base ? 'index.html' : null, 'show/tonight/index.html', 'show/this-week/index.html', 'show/this-weekend/index.html', 'venue/index.html'].filter(Boolean)) {
     if (!fs.existsSync(path.join(dir, f))) { say('page', f, 'missing', ''); continue; }
     const t = fs.readFileSync(path.join(dir, f), 'utf8').replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '');
-    const heads = (t.match(/<title>[^<]*|<h1[^>]*>[^<]*|content="[^"]*"|<p[^>]*>[^<]*/g) || []).join('\n');
+    const heads = (t.match(/<title>[^<]*|<h1[^>]*>[^<]*|content="[^"]*"|<p[^>]*>[^<]*/g) || []).map(clean).join('\n');
     for (const m of heads.matchAll(RX)) say('page', f, m[2], heads.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, ' '));
   }
   found.sort().forEach(x => console.log(x));

@@ -3015,6 +3015,62 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def bayarea_check():
+    """Jan 1 2027: the Bay Area's own readers, against pages saved that day; then its title rules and room names."""
+    import datetime as _dt
+    import city_bayarea as cb
+    T = _dt.date(2027, 1, 1)
+    rooms = {"gamh": cb.seetickets("Great American Music Hall"), "hotelutah": cb.seetickets("Hotel Utah Saloon"), "yoshis": cb.parse_yoshis, "guild": cb.parse_guild,
+             "uctheatre": cb.parse_uctheatre, "midway": cb.parse_midway, "lostchurch": cb.parse_lostchurch, "brickmortar": cb.ticketweb("Brick & Mortar Music Hall"),
+             "bimbos": cb.ticketweb("Bimbo's 365 Club"), "augusthall": cb.ticketweb("August Hall"), "warfield": cb.parse_warfield, "paramountoakland": cb.parse_paramount_oakland,
+             "ranchonicasio": cb.parse_rancho, "bankhead": cb.parse_bankhead, "keysjazz": cb.parse_keys, "clubfox": cb.parse_clubfox, "makeoutroom": cb.parse_makeout, "cheaper": cb.parse_cheaper,
+             "hopmonk": cb.parse_hopmonk, "presidio": cb.parse_presidio}
+    want = {
+        'gamh': (2, '2027-01-02', '7:30 PM', 'Greyhound, POS (w/ Civic Joy Fucks, Blood Compact, Godstomper)'),
+        'hotelutah': (3, '2027-01-01', '8:00 PM', 'Uromastyx, Nekron 99, Nomezee'),
+        'yoshis': (5, '2027-01-02', '', 'PACIFIC MAMBO ORCHESTRA'),
+        'guild': (8, '2027-01-09', '8:00 PM', 'L.A. Guns (w/ Red Voodoo)'),
+        'uctheatre': (3, '2027-01-15', '8:00 PM', 'Pepper'),
+        'midway': (2, '2027-01-02', '2:00 PM', 'Fresh Start with Teletech'),
+        'lostchurch': (20, '2027-01-02', '', 'The Setup'),
+        'brickmortar': (3, '2027-01-08', '7:30 PM', 'Full Circle Boys – Day 1 Tour Experience'),
+        'bimbos': (3, '2027-01-16', '7:00 PM', 'Magic Lemonade Productions Presents Karlous Miller: Live Comedy Special Taping'),
+        'augusthall': (3, '2027-01-13', '', 'AJ McLean presents Alexander James: The Better Man Tour'),
+        'warfield': (3, '2027-01-21', '8:00 PM', 'ALLEYCVT (w/ Sippy, MACHAKI, SHRIKE!)'),
+        'paramountoakland': (3, '2027-01-17', '4:00 PM', '23rd Annual IN THE NAME OF LOVE: TRIBUTE TO DR. MARTIN LUTHER KING JR.'),
+        'ranchonicasio': (2, '2027-01-02', '', 'COMPLETE UNKNOWNS- A TRIBUTE TO BOB DYLAN'),
+        'bankhead': (2, '2027-01-02', '8:00 PM', "Mads Tolling & John R. Burr Ramblin' AND Matt Finders & Friends"),
+        'keysjazz': (3, '2027-01-06', '7:00 PM', 'Jules Broussard'),
+        'clubfox': (16, '2027-01-07', '7:30 PM', 'Kirk Fletcher'),
+        'makeoutroom': (1, '2027-01-02', '6:30 PM', 'Acme Rocket Quintet + Stoo Odom & Roger Kunkel'),
+        'cheaper': (7, '2027-01-01', '7:45 PM', 'Cheaper Than Therapy: Stand-Up Comedy'),
+        'hopmonk': (3, '2027-01-08', '', "Starman SF - David Bowie's 80th Birthday Celebration"),
+        'presidio': (18, '2027-01-15', '7:30 PM', 'Gary Gulman\u2019s 7th Hour: An All-New Standup Show'),
+    }
+    bad = []
+    for n, f in rooms.items():
+        rows = f(open(os.path.join(FIX, f"bayarea-{n}.html"), encoding="utf-8").read(), T)
+        got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
+        bad += [(n, got)] if got != want[n] else []
+        bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cb.VENUES][:1]
+    t = cb.tidy([{"title": x, "venue": "x", "date": "2027-02-%02d" % (i + 1), "time": "8:00 PM"} for i, x in enumerate(
+        ["Nora En Pure (21 and Over)", "Chris Tucker - Ages 18+", "STS9 - 1/15 (18+)", "Joe Torry - (NYE only is a Special Event)", "KARAOKE TUESDAYS", "21 Savage"])])
+    if [(r["title"], r.get("age", "")) for r in t] != [("Nora En Pure", "21+"), ("Chris Tucker", "18+"), ("STS9", "18+"), ("Joe Torry", ""), ("21 Savage", "")]:
+        bad.append(("titles", t))
+    if (cb.clean_tm_venue("Warfield"), cb.clean_tm_venue("Paramount Theatre")) != ("The Warfield", "Paramount Theatre Oakland"):
+        bad.append(("names",))
+    for a, b in (("Mike Dillon (w/ genre - soul, punk)", "Mike Dillon"), ("FANGS (w/ DJ L (BESTIAL) - BDAY SHOW (genre - darkwave))", "FANGS (w/ DJ L (BESTIAL) - BDAY SHOW)"),
+                 ("The Genre Benders (w/ Cobra)", "The Genre Benders (w/ Cobra)")):
+        bad += [(a, cb.no_genre(a))] if cb.no_genre(a) != b else []
+    for a, b in (("hailo ($15 - $20)", ("hailo", "$15 - $20")), ("JAM! (FREE)", ("JAM!", "Free")), ("Slosh ($5 Cover)", ("Slosh", "$5")), ("MANGO! 2-8pm!", ("MANGO! 2-8pm!", ""))):
+        bad += [(a, cb.door_price(a))] if cb.door_price(a) != b else []
+    if bad:
+        print(f"  FAIL bay area                      {bad}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   bay area                      {len(rooms)} readers, titles and room names")
+
+
 def austin_comedy_check():
     """Dec 31 2026 (Nick, on Austin's comedy: "Everything"): the clubs that had no reader, against pages saved that day."""
     import datetime as _dt
@@ -3487,6 +3543,7 @@ if __name__ == "__main__":
     show_kinds_check()
     austin_check()
     austin_comedy_check()
+    bayarea_check()
     posters_check()
     last_year_rows_check()
     sorting_pins_check()

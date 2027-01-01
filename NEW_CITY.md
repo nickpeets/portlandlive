@@ -36,6 +36,7 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
 
 - Masthead: `python3 new_city.py lettering <key> font.ttf "#color"`. Tall, thin, a different style per city, never script
   or western. Show Nick before it goes live.
+- Search pages (`/<key>/show/`, `/<key>/venue/`) share one stylesheet, `show/assets/site.css`, which only Portland's build writes. After adding the city's line to CSS in seo_pages.py run `python3 -c "import seo_pages as s; open('show/assets/site.css','w').write(s.CSS)"`, or the new city's venue pages come up in Portland's green with Portland's raindrop (Bay Area, Jan 1 2027).
 - Link picture: `python3 new_city.py cards <key>`, then put the best-known rooms in og/<key>/make_cards.py and run it again.
 - Raindrop scene for On This Day: copy og/austin/raindrop_scene.js, draw the city's own scene (no trademarked landmarks),
   save it as og/<key>/raindrop-bg.jpg, and add the city's colors to `TICKET` and `looks` in history/day_page.py and to

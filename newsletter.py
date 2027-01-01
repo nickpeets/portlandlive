@@ -27,6 +27,7 @@ ADDRESS = "4822 SW Scholls Ferry Rd, Portland, OR 97225"
 LOOKS = {
     "portland": {"page": "#f3ead7", "main": "#2f4539", "accent": "#b5562b", "soft": "#f7f1e3", "line": "#eadfc8", "date": "#f0b35e"},
     "seattle": {"page": "#ece7f6", "main": "#33206b", "accent": "#4b2e83", "soft": "#f4f0fb", "line": "#ddd4ef", "date": "#e6cf9a"},
+    "bayarea": {"page": "#e6eef5", "main": "#003262", "accent": "#b93f24", "soft": "#f1f6fa", "line": "#cfdfeb", "date": "#ffd36b"},
     "austin": {"page": "#f8ebdd", "main": "#4a2c1a", "accent": "#17606d", "soft": "#fdf4ea", "line": "#ecd8c2", "date": "#ffcf8f"},
 }
 INK, GREY = "#2b2b2b", "#666666"
@@ -221,7 +222,7 @@ def build(shows, make_slug, here, stories=None, today=None, key="portland", labe
     rng = f"{days[0].strftime('%b %-d')} \u2013 {days[-1].strftime('%b %-d')}"
     names = [_act(s) for _, s in feat[:2]] + [_act(s) for _, _, s in comedy[:1]]
     subject = f"{label} this week: {', '.join(names)}" if names else f"{label} shows this week ({rng})"
-    teaser = f"{kinds} in {label}, {rng}."
+    teaser = f"{kinds} in {"the " if label.endswith(" Area") else ""}{label}, {rng}."
 
     def price(s):
         """The resale line, only where it helps: a sold-out show with a resale link."""
