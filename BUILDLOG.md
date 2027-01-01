@@ -1847,3 +1847,6 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 
 
 - 2027-01-01: Bands claim their page with a short form, and fans can have a shirt saved (Nick: "the save one is brilliant", "in conjunction with the I'm going", "overkill unless we know the band has merch"). The form asks name, email, a page that proves it, and "Got merch?"; Nick gets an email with Approve / Not them (opening the link changes nothing), and the band is emailed either way. For a band that sells shirts, I'm going is followed by "Want a shirt?" and a size; fans pay at the show. The band's private link (#/merch/<token>) shows how many of each size per show, never who, and turns the question off or on. A band verified by hand gets its link from "Merch table" in the Admin box. Venue claims are still an email. SQL: supabase/schema-band-claims.sql, run before the site code.
+
+
+- 2027-01-01: The band claim form opens in a popup; the page shows only the Claim this page button (Nick: "this should be in the popup, only the claim pill should show on the page"). Closing it keeps what was typed. The app's "Claim it on our website" link opens the popup by itself.
