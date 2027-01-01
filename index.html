@@ -2668,7 +2668,7 @@ const PICK_WATCH = new MutationObserver(function(){
 // buttons away.
 async function pickModSync(){
   const ask = ++PICK_MOD_ASK;
-  const mod = await rpIsModerator();
+  const mod = await modToolsShown();
   if(ask !== PICK_MOD_ASK) return;
   PICK_MOD = mod;
   PICK_WATCH.disconnect();
@@ -2741,7 +2741,7 @@ function applyShowEdits(tries){
   }).catch(function(){});
 }
 async function mountShowEditor(card, show, slug){
-  if(!slug || typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!slug || !(await modToolsShown())) return;
   if(!card.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit show-edit';
@@ -2806,7 +2806,7 @@ async function mountShowEditor(card, show, slug){
   }
 }
 async function mountKindControl(card, show, slug){
-  if(!slug || typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!slug || !(await modToolsShown())) return;
   if(!card.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit kind-edit';
@@ -2838,7 +2838,7 @@ async function mountKindControl(card, show, slug){
 }
 // "Pin to Picks" on a show page, moderators only.
 async function mountPickPin(card, show, slug){
-  if(!slug || typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!slug || !(await modToolsShown())) return;
   if(!card.isConnected || (show.date || '') < pacificTodayISO()) return;
   const box = document.createElement('div');
   box.className = 'poster-edit';
@@ -4687,7 +4687,7 @@ async function renderBandRoute(slug){
     const em = document.createElement('div'); em.className = 'empty';
     em.innerHTML = '<h2>No shows on record for this act yet.</h2><p><a href="#/">Tonight’s shows</a></p>';
     wrap.appendChild(em);
-    if(ed && ed.hidden && await rpIsModerator()){
+    if(ed && ed.hidden && await modToolsShown()){
       const u = document.createElement('div'); u.className = 'bp-admin';
       u.innerHTML = '<div class="bp-admin-h">Admin</div><p>\u201c' + esc(key) + '\u201d is hidden as not a band.</p><button type="button" class="bp-ab">Undo</button>';
       u.querySelector('button').addEventListener('click', async function(){ if(await bandEditSave(key, '', false)) renderBandRoute(slug); });
@@ -5119,7 +5119,7 @@ async function bandEditSave(key, newName, hidden){
 // act uses merges them), "not a band", and the edits feeding this page with
 // an Undo each.
 async function bandAdminPanel(wrap, slug, name, all){
-  if(!(await rpIsModerator())) return;
+  if(!(await modToolsShown())) return;
   if(parseRoute().type !== 'band' || parseRoute().slug !== slug) return;
   const key = slug.replace(/-/g, ' ');
   const edits = ArtistResolver.getEdits ? ArtistResolver.getEdits() : {};
@@ -6999,7 +6999,7 @@ async function mountVenuePhoto(head, vname){
     } else if(ph){ ph.remove(); }
   }
   paint();
-  if(typeof rpIsModerator !== 'function' || !(await rpIsModerator()) || !head.isConnected) return;
+  if(!(await modToolsShown()) || !head.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit venue-photo-edit';
   box.innerHTML = '<button type="button" class="poster-edit-btn" data-vp-pick>&#128444; ' + (url ? 'Change' : 'Set') + ' venue photo</button>'
@@ -10103,6 +10103,24 @@ async function rpIsModerator(){
   return RP_IS_MOD;
 }
 
+// Moderator tools switch (Jan 1 2027, Nick: "my moderator tools are kind of
+// getting in the way of me understanding what the site's doing"). Pins on
+// every listing made rows taller and uneven, so a moderator never saw the page
+// a visitor sees. Now they do by default, and one switch in the account menu
+// (auth.js) brings every tool back, remembered on that device. Anything new
+// that only a moderator sees must ask modToolsShown(), not rpIsModerator().
+// Reports in the inbox and @followers on the Board don't depend on it.
+function modToolsOn(){ try{ return localStorage.getItem('ros:modtools') === '1'; }catch(_){ return !!window.__modTools; } }
+async function modToolsShown(){ return modToolsOn() && await rpIsModerator(); }
+function setModTools(on){
+  window.__modTools = on;
+  try{ if(on) localStorage.setItem('ros:modtools', '1'); else localStorage.removeItem('ros:modtools'); }catch(_){}
+  pickModSync();
+  const y = window.scrollY;
+  if(!on) document.querySelectorAll('.poster-edit,.bp-admin,.mod-panel').forEach(function(x){ x.remove(); });
+  else if(/^(show|band|venue)$/.test(parseRoute().type)){ router(); window.scrollTo(0, y); }
+}
+
 // The control itself. Nothing is offered to signed-out viewers (the insert
 // would fail on the trigger anyway) or on your own content -- deleting is the
 // right verb for that, and it already exists.
@@ -10190,7 +10208,7 @@ function rpAskReason(){
 async function mountModPanel(wrap){
   const sb = rpClient();
   if(!sb || !wrap) return;
-  if(!(await rpIsModerator())) return;
+  if(!(await modToolsShown())) return;   // a report still lands in the inbox with the tools off
 
   let rows = [];
   try{
@@ -12270,7 +12288,7 @@ async function mountPosterEditor(card, show, slug){
     const url = r && !r.error && typeof r.data === 'string' ? r.data : null;
     if(url && url !== show.imageUrl){ show.imageUrl = url; swapPoster(card, url); }
   }catch(e){}
-  if(typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!(await modToolsShown())) return;
   if(!card.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit';
@@ -15180,6 +15198,17 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .handle-edit-msg{font-family:'Bitter',Georgia,serif;font-size:10.5px;color:#7c6a55;min-height:1.1em;margin-top:4px}
 .ticker-edit input[type="text"],.ticker-edit input[type="date"],.ticker-edit select{width:100%;box-sizing:border-box;font-family:'Bitter',Georgia,serif;font-size:13px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:8px;padding:6px 8px;margin-top:4px}
 .ticker-edit-row{display:flex;align-items:center;gap:6px;margin-top:4px}
+/* Moderator tools switch: with it off, only the switch shows. */
+#tickerEditor:not(.mod-on)>:not(.mod-sw){display:none}
+.mod-sw{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:48px;padding:6px 12px;border:0;border-radius:9px;background:none;color:#2b2420;text-align:left;cursor:pointer}
+.mod-sw:hover{background:rgba(74,53,38,.09)}
+.mod-sw span{flex:1;min-width:0}
+.mod-sw b{display:block;font:500 17px/1.2 'Oswald',sans-serif;letter-spacing:.2px}
+.mod-sw em{display:block;font:400 14px/1.35 'Bitter',Georgia,serif;color:#5a4636;margin-top:2px}
+.mod-sw i{flex:0 0 46px;height:28px;border-radius:14px;background:rgba(74,53,38,.3);position:relative;transition:background .15s}
+.mod-sw i::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.mod-sw[aria-checked="true"] i{background:var(--forest)}
+.mod-sw[aria-checked="true"] i::after{transform:translateX(18px)}
 .ticker-head{display:flex;justify-content:space-between;align-items:center}
 .ticker-caret{opacity:.7}
 .ticker-usage{margin:4px 8px 2px}
@@ -17118,8 +17147,11 @@ html.ros-app.ros-peek .sw-ov{display:flex;pointer-events:none}
 .ad-hero .k{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f3ead7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ad-hero .b{font-family:'Alfa Slab One',serif;font-size:40px;line-height:1;color:#f3ead7;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .ad-hero.has-img .b,.ad-hero.has-img .k{text-shadow:0 2px 8px rgba(0,0,0,.5)}
-.ad-share{position:absolute;right:12px;top:calc(12px + var(--sat));z-index:2;width:44px;height:44px;border-radius:22px;border:0;background:rgba(243,234,215,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.ad-back{position:absolute;left:12px;top:calc(12px + var(--sat));z-index:2;width:44px;height:44px;border-radius:22px;border:0;background:rgba(243,234,215,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+/* A long ticket label (resale with a price, small phone) drops Share to its own full row instead of wrapping inside the button. */
+.ad-go{display:flex;flex-wrap:wrap;gap:10px}
+.ad-go .ad-tix{flex:1000 0 auto;margin:0;padding:0 14px;white-space:nowrap}
+.ad-share{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 18px;border-radius:25px;border:2px solid var(--water-dd);background:#fbf6ea;color:var(--water-dd);font-family:'Oswald',sans-serif;font-weight:600;font-size:17px;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;box-sizing:border-box}
+.ad-back{position:absolute;left:12px;top:calc(12px + var(--sat));z-index:2;height:44px;border-radius:22px;border:0;background:rgba(243,234,215,.92);display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0 16px 0 10px;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-transform:uppercase;color:#4a3526}
 .ad-sheet{position:relative;margin-top:-20px;border-radius:20px 20px 0 0;background:#f3ead7;padding:10px 20px 8px;display:flex;flex-direction:column;gap:14px;min-height:50vh}
 .ad-grab{width:40px;height:5px;border-radius:3px;background:#c9b994;margin:0 auto 0}
 .ad-top{display:flex;flex-direction:column;gap:6px}
@@ -18844,7 +18876,8 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
   function veil(){ root.classList.add('ros-veil'); clearTimeout(VEIL_T); VEIL_T = setTimeout(unveil, 2500); }
   function unveil(){ clearTimeout(VEIL_T); root.classList.remove('ros-veil'); }
   var ICON = {
-    down: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
+    share: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
     pin: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3ead7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
     play: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="var(--water-dd)"/></svg>',
     heart: function(on){ return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C1 8 3.2 4.5 6.8 4.5c2.2 0 3.9 1.3 5.2 3 1.3-1.7 3-3 5.2-3 3.6 0 5.8 3.5 4.4 6.8-2.1 4.6-9.6 9.2-9.6 9.2z" fill="' + (on ? '#fbf6ea' : 'none') + '" stroke="' + (on ? '#fbf6ea' : 'var(--rust)') + '" stroke-width="2" stroke-linejoin="round"/></svg>'; },
@@ -19049,16 +19082,18 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     hd.innerHTML = '<div class="ad-hero' + (s.imageUrl ? ' has-img' : '') + '" style="background:' + (drop ? drop.split(' ')[0] : p[0]) + '">'
         + (drop ? (s.imageUrl ? '' : '<div class="ad-drop" style="background:' + drop + '"></div>') : '<div class="sun" style="background:' + p[2] + '"></div>')
         + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" decoding="sync"><div class="shade"></div>' : '')
-        + '<button type="button" class="ad-back" aria-label="Back">' + ICON.down + '</button>'
-        + '<button type="button" class="ad-share" aria-label="Share this show"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>'
+        + '<button type="button" class="ad-back" aria-label="Back to shows">' + ICON.back + '<span>Back</span></button>'
         + (drop ? '' : '<div class="txt"' + ' style="--hink:' + p[1] + '"' + '><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div>') + '</div>'
       + '<div class="ad-sheet"><div class="ad-grab"></div>'
         + '<div class="ad-top" data-pick-slug="' + e(sl) + '"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
           + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'
           + '<div class="ad-when"><b>' + e(dl + (s.time ? ' · ' + (typeof showTimes === 'function' ? showTimes(s) : s.time) : '')) + '</b>' + chips + '</div></div>'
         // Tickets live on the page, not the bottom bar (Nick, Dec 15 2026): the bar is Listen / Heart / I'm going.
+        // Share sits by the tickets, in words (Jan 1 2027, Nick: "a little teeny button at the very top of the screen. It should be down below where the information is").
+        + '<div class="ad-go">'
         + (kind === 'upcoming' && resaleIsMain(s) ? '<a class="ad-tix" href="' + e(s.resaleUrl) + '" target="_blank" rel="noopener sponsored">' + e(resaleBtnText(s)) + ' <span aria-hidden="true">↗</span></a>'
           : kind === 'upcoming' && url ? '<a class="ad-tix" href="' + e(url) + '" target="_blank" rel="' + (s.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">' + (fb ? 'More info' : s.soldOut ? 'Sold out · venue page' : isOnlineVenue(s.venue) ? 'Watch free' : 'Get tickets') + ' <span aria-hidden="true">↗</span></a>' : '')
+        + '<button type="button" class="ad-share" aria-label="Share this show">' + ICON.share + '<span>Share</span></button></div>'
         + '<div class="ad-slot-about"></div>'
         + (mh ? '<a class="ad-dir" href="' + mh + '" target="_blank" rel="noopener">' + ICON.pin + '<span class="m"><span>' + e(s.venue || 'Directions') + '</span><span>' + e(s.address || hood(s) || 'Open in Maps') + '</span></span><span class="go">Directions</span></a>' : '')
         + '<div class="ad-slot-bill"></div>'
@@ -19111,7 +19146,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     { var him = hero.querySelector('img'), gone = function(){ if(!him.isConnected && him.parentNode !== hero) return; hero.classList.remove('has-img'); him.nextSibling.remove(); him.remove();
         if(drop) hero.insertAdjacentHTML('afterbegin', '<div class="ad-drop" style="background:' + drop + '"></div>'); };   // the raindrop only when the poster really fails
       if(him){ him.addEventListener('error', gone, { once: true }); if(him.complete && !him.naturalWidth) setTimeout(function(){ if(him.parentNode && him.complete && !him.naturalWidth) gone(); }, 0); } }
-    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back') || ev.target.closest('.ad-share')) return; if(s.imageUrl) lightbox(s); });
+    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back')) return; if(s.imageUrl) lightbox(s); });
     hd.querySelector('[data-ad-listen]').addEventListener('click', function(ev){ ev.stopPropagation(); if(this.classList.contains('off')) return; if(typeof openSample === 'function') openSample(s.title, s.venue || ''); });
     hd.querySelector('[data-ad-heart]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(favKey(s)); paintBar(); paintActs(); });
     var gb = hd.querySelector('[data-ad-going]'); if(gb) gb.addEventListener('click', function(ev){ ev.stopPropagation(); toggleGoing(s, this); });
