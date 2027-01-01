@@ -1568,6 +1568,11 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
      date display"); Browse jumps to another day. */
   html.px{scroll-snap-type:y proximity;scroll-padding-top:116px}   /* 116: the header and its search row */
   html.px:has(#results>:is(.daygroup,.list)){scroll-snap-type:y mandatory}
+  /* A venue or band page: its top, its past shows and its last box are stops too; one taller than the screen scrolls freely inside. */
+  html.px:has(#results>.bp){scroll-snap-type:y mandatory}
+  .px #results>:is(.bp,.bp-past,.bp-fix){scroll-snap-align:start}
+  .px #results>.bp{scroll-margin-top:60px}
+  html.px:has(#results>.bp) .controls{scroll-snap-align:start}   /* never the footer: Safari held on to it while the page filled in, and opened at the bottom */
   .px .list:not(.plain)>.scard,.px .nlb,.px .feed-extra{scroll-snap-align:start;scroll-snap-stop:always}
   .px .list:not(.plain)>.scard.promo{scroll-margin-top:30px}   /* its golden ticket sticks out above it */
   html.px:has(#results>:is(.daygroup,.list)) .controls{scroll-snap-align:start}

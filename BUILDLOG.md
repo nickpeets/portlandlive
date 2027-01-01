@@ -10,6 +10,12 @@ the phone's own snapping does it again, without the two things that spoiled it b
 and the day headings). Tried in real Safari 26 on an iPhone simulator: a GitHub macOS job serves the repo, and a small XCUITest flicks
 Safari and logs where the page rests. Use that for any change to scrolling; Chrome's phone mode hid this. On phones the name is always
 Rain Or over Shows (Nick: "almost better than the one line").
+Venue and band pages flick the same way; a part taller than the screen (Tomatoes' pitch) scrolls freely inside.
+
+### 2026-12-31 -- Portland's TONIGHT picture in the new look; posters never trimmed
+Nick, about Portland's Instagram post: "This is the old format". The day's redraw covered only Seattle and Austin. Portland now uses the
+same picture (`city_card`) in its own green, with og/portland/drop.png and tonight-bg.jpg (drawn by og/portland/raindrop_scene.js from the
+site's own raindrop). In every city a wide poster is shown whole; the old picture cut its sides off. Portland's Facebook stays a link.
 
 ### 2027-01-01 -- A show with a poster never shows the no-poster card first
 Nick, swiping in the app: "sometimes you'll see the blank show poster card before the other one lands", in every city. The no-poster
