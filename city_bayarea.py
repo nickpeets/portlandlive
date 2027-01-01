@@ -48,7 +48,7 @@ VENUES = {
     "Bill Graham Civic Auditorium": ("Civic Center", "99 Grove St, San Francisco, CA 94102", "https://billgrahamcivic.com/"),
     "Chase Center": ("Mission Bay", "1 Warriors Way, San Francisco, CA 94158", "https://chasecenter.com/"),
     "The Castro Theatre": ("Castro", "429 Castro St, San Francisco, CA 94114", "https://thecastro.com/"),
-    "Palace of Fine Arts": ("Marina", "3601 Lyon St, San Francisco, CA 94123", "https://palaceoffinearts.com/"),
+    "Palace of Fine Arts": ("Marina", "3301 Lyon St, San Francisco, CA 94123", "https://palaceoffinearts.com/"),
     "SFJAZZ Center": ("Hayes Valley", "201 Franklin St, San Francisco, CA 94102", "https://www.sfjazz.org/"),
     "Rickshaw Stop": ("Hayes Valley", "155 Fell St, San Francisco, CA 94102", "https://rickshawstop.com/"),
     "Cafe du Nord": ("Castro", "2174 Market St, San Francisco, CA 94114", "https://cafedunord.com/"),
@@ -65,11 +65,21 @@ VENUES = {
     "Boom Boom Room": ("Fillmore", "1601 Fillmore St, San Francisco, CA 94115", "https://boomboomroom.com/"),
     "Thee Parkside": ("Potrero Hill", "1600 17th St, San Francisco, CA 94107", "https://www.theeparkside.com/"),
     "Bottom of the Hill": ("Potrero Hill", "1233 17th St, San Francisco, CA 94107", "https://www.bottomofthehill.com/"),
+    "The Lost Church": ("North Beach", "988 Columbus Ave, San Francisco, CA 94133", "https://thelostchurch.org/san-francisco/"),
+    "Keys Jazz Bistro": ("North Beach", "498 Broadway, San Francisco, CA 94133", "https://keysjazzbistro.com/"),
+    "Biscuits & Blues": ("Union Square", "401 Mason St, San Francisco, CA 94102", "https://www.biscuitsandblues.com/"),
+    "Dawn Club": ("SoMa", "10 Annie St, San Francisco, CA 94105", "https://www.dawnclub.com/"),
+    "Feinstein's at the Nikko": ("Union Square", "222 Mason St, San Francisco, CA 94102", "https://www.feinsteinssf.com/"),
+    "Benders Bar": ("Mission", "806 S Van Ness Ave, San Francisco, CA 94110", "https://www.bendersbar.com/"),
+    "The Midway": ("Dogpatch", "900 Marin St, San Francisco, CA 94124", "https://themidwaysf.com/"),
+    "The Function": ("Mid-Market", "1414 Market St, San Francisco, CA 94102", "https://the-function.seatengine-sites.com/"),
+    "Cheaper Than Therapy": ("Union Square", "533 Sutter St, San Francisco, CA 94102", "https://cttcomedy.com/"),
     "Cobb's Comedy Club": ("North Beach", "915 Columbus Ave, San Francisco, CA 94133", "https://www.cobbscomedy.com/"),
     "Punch Line San Francisco": ("Financial District", "444 Battery St, San Francisco, CA 94111", "https://www.punchlinecomedyclub.com/"),
     "Fox Theater Oakland": ("Uptown Oakland", "1807 Telegraph Ave, Oakland, CA 94612", "https://thefoxoakland.com/"),
     "Paramount Theatre Oakland": ("Uptown Oakland", "2025 Broadway, Oakland, CA 94612", "https://www.paramountoakland.org/"),
     "Yoshi's": ("Jack London Square", "510 Embarcadero West, Oakland, CA 94607", "https://yoshis.com/"),
+    "The Sound Room": ("Uptown Oakland", "3022 Broadway, Oakland, CA 94611", "https://www.soundroom.org/"),
     "Oakland Arena": ("East Oakland", "7000 Coliseum Way, Oakland, CA 94621", "https://www.theoaklandarena.com/"),
     "Thee Stork Club": ("Uptown Oakland", "2330 Telegraph Ave, Oakland, CA 94612", "https://theestorkclub.com/"),
     "The New Parish": ("Uptown Oakland", "1743 San Pablo Ave, Oakland, CA 94612", "https://www.thenewparish.com/"),
@@ -80,13 +90,29 @@ VENUES = {
     "The Starry Plough": ("Berkeley", "3101 Shattuck Ave, Berkeley, CA 94705", "https://www.thestarryplough.com/"),
     "Ashkenaz": ("Berkeley", "1317 San Pablo Ave, Berkeley, CA 94702", "https://www.ashkenaz.com/"),
     "924 Gilman": ("Berkeley", "924 Gilman St, Berkeley, CA 94710", "https://www.924gilman.org/"),
+    "The Back Room": ("Berkeley", "1984 Bonita Ave, Berkeley, CA 94704", "https://backroommusic.com/"),
+    "Alameda Comedy Club": ("Alameda", "2431 Central Ave, Alameda, CA 94501", "https://www.alamedacomedy.com/"),
+    "Lesher Center for the Arts": ("Walnut Creek", "1601 Civic Dr, Walnut Creek, CA 94596", "https://www.lesherartscenter.org/"),
+    "Club Fox": ("Redwood City", "2209 Broadway, Redwood City, CA 94063", "https://clubfoxrwc.com/"),
     "Ivy Room": ("Albany", "860 San Pablo Ave, Albany, CA 94706", "https://www.ivyroom.com/"),
     "Sweetwater Music Hall": ("Mill Valley", "19 Corte Madera Ave, Mill Valley, CA 94941", "https://sweetwatermusichall.com/"),
     "The Guild Theatre": ("Menlo Park", "949 El Camino Real, Menlo Park, CA 94025", "https://www.guildtheatre.com/"),
     "Toyota Pavilion at Concord": ("Concord", "2000 Kirker Pass Rd, Concord, CA 94521", "https://www.concordamp.com/"),
 }
-TM_ALIASES = {}             # Ticketmaster's spelling -> the name above
-ZIP_HOODS = {}              # ZIP -> neighborhood, for rooms not in VENUES
+TM_ALIASES = {              # Ticketmaster's spelling -> the name above
+    "Punch Line Comedy Club - San Francisco": "Punch Line San Francisco", "Cobb's Comedy Club - San Francisco": "Cobb's Comedy Club",
+    "Brick and Mortar Music Hall": "Brick & Mortar Music Hall", "Cafe Du Nord": "Cafe du Nord", "Caf\u00e9 du Nord": "Cafe du Nord",
+    "Fox Theater - Oakland": "Fox Theater Oakland", "Fox Theater": "Fox Theater Oakland", "Warfield": "The Warfield", "Fillmore": "The Fillmore",
+    "Greek Theatre-U.C. Berkeley": "Greek Theatre Berkeley", "Greek Theatre": "Greek Theatre Berkeley", "Paramount Theatre": "Paramount Theatre Oakland",
+    "The Theater at Bill Graham Civic Auditorium": "Bill Graham Civic Auditorium", "Golden Gate Theater": "Golden Gate Theatre",
+    "Orpheum Theatre-San Francisco": "Orpheum Theatre San Francisco", "Orpheum Theatre": "Orpheum Theatre San Francisco",
+    "Pier 80 - San Francisco": "Pier 80", "888 Garage": "The Midway", "Yoshi's Oakland": "Yoshi's", "Feinstein's at The Nikko": "Feinstein's at the Nikko",
+    "Concord Pavilion": "Toyota Pavilion at Concord", "Historic BAL Theatre": "Historic Bal Theatre",
+    "Bankhead Theater - Livermore Valley PAC": "Bankhead Theater", "Mystic Theatre (Petaluma)": "Mystic Theatre", "The Club at Napa Music Hall": "Napa Music Hall",
+}
+ZIP_HOODS = {"94102": "Civic Center", "94103": "SoMa", "94107": "SoMa", "94108": "Nob Hill", "94109": "Polk Gulch", "94110": "Mission", "94111": "Financial District",
+             "94114": "Castro", "94115": "Fillmore", "94117": "Haight", "94118": "Richmond", "94121": "Richmond", "94122": "Sunset", "94123": "Marina",
+             "94124": "Bayview", "94133": "North Beach", "94158": "Mission Bay"}   # ZIP -> neighborhood, for San Francisco rooms not in VENUES
 EXCLUDE_VENUE = None        # a regex of rooms to leave out (casinos out of town, say)
 AEG_IDS = {}
 
@@ -102,7 +128,7 @@ def neighborhood(name, address="", city="", postal=""):
     if name in VENUES:
         return VENUES[name][0]
     c = (city or "").strip()
-    return ZIP_HOODS.get((postal or "")[:5], LABEL) if c.lower() in (LABEL.lower(), "") else c
+    return ZIP_HOODS.get((postal or "")[:5], c or LABEL) if c.lower() in ("san francisco", LABEL.lower(), "") else c
 
 
 # ---- shared helpers (Austin's: dates, clocks, rows) ----
@@ -267,6 +293,17 @@ SOURCES = [
     {"name": "The Lost Church (calendar)", "parser": parse_lostchurch, "urls": ["https://thelostchurch.org/san-francisco/"]},
     {"name": "Club Fox (calendar)", "parser": parse_clubfox, "urls": ["https://clubfoxrwc.com/"]},
     {"name": "Don't Tell Comedy (calendar)", "parser": parse_donttell, "urls": ["https://www.donttellcomedy.com/cities/san-francisco/"]},
+    {"name": "Sweetwater Music Hall (RHP)", "parser": readers.rhp("Sweetwater Music Hall", "sweetwater-music-hall"), "urls": ["https://sweetwatermusichall.com/events/"]},
+    {"name": "The Starry Plough (RHP)", "parser": readers.rhp("The Starry Plough", "the-starry-plough-pub"), "urls": ["https://thestarryplough.com/calendar/"]},
+    {"name": "Boom Boom Room (RHP)", "parser": readers.rhp("Boom Boom Room", "client-club-demo"), "urls": ["https://boomboomroom.com/events/"]},
+    {"name": "The Function (SeatEngine)", "parser": readers.seatengine("The Function", "https://the-function.seatengine-sites.com/events", TZ), "urls": ["https://the-function.seatengine-sites.com/events"]},
+    {"name": "Alameda Comedy Club (SeatEngine)", "parser": readers.seatengine("Alameda Comedy Club", "https://www.alamedacomedy.com/events", TZ), "urls": ["https://www.alamedacomedy.com/events"]},
+    {"name": "Biscuits & Blues (Squarespace)", "parser": readers.squarespace("Biscuits & Blues", "https://www.biscuitsandblues.com/find-a-show"), "urls": ["https://www.biscuitsandblues.com/find-a-show?format=json"]},
+    {"name": "Dawn Club (Squarespace)", "parser": readers.squarespace("Dawn Club", "https://www.dawnclub.com/music"), "urls": ["https://www.dawnclub.com/music?format=json"]},
+    {"name": "The Knockout (Squarespace)", "parser": readers.squarespace("The Knockout", "https://theknockoutsf.com/calendar2"), "urls": ["https://theknockoutsf.com/calendar2?format=json"]},
+    {"name": "Benders Bar (Squarespace)", "parser": readers.squarespace("Benders Bar", "https://www.bendersbar.com/liveshows"), "urls": ["https://www.bendersbar.com/liveshows?format=json"]},
+    {"name": "Thee Parkside (Squarespace)", "parser": readers.squarespace("Thee Parkside", "https://www.theeparkside.com/shows"), "urls": ["https://www.theeparkside.com/shows?format=json"]},
+    {"name": "The Sound Room (Squarespace)", "parser": readers.squarespace("The Sound Room", "https://www.soundroom.org/events"), "urls": ["https://www.soundroom.org/events?format=json"]},
 ]
 
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
@@ -316,3 +353,23 @@ CAPTURE = [
     ("bluenotenapa", "https://www.bluenotenapa.com/"),
     ("marincenter", "https://tickets.marincenter.org/events"),
 ]
+
+
+_AGE = _re.compile(r"(?i)\s*[-\u2013]?\s*\(?\s*(?:ages?\s*)?(18|21)\s*(?:\+|and over|& over)(?: (?:recommended|event|only))?\s*\)?\s*$")
+_EXTRA = _re.compile(r"(?i)\btour experience\b|\bparking\b|\bvip (?:upgrade|package)|\bupgrade\b|\bpremier parking\b|club access|season tickets?\b|^suite\b")
+
+
+def tidy(rows):
+    """Ages off the end of a title, add-on tickets out, and one show listed twice by two sources joined (Austin's rule)."""
+    keep = []
+    for r in rows:
+        t, m = r.get("title") or "", None
+        if _EXTRA.search(t) or _re.search(r"(?i)\bkaraoke\b|\btrivia night\b|\bprivate event\b", t):
+            continue
+        t = _re.sub(r"\*([^*]+)\*", r"\1", t)
+        m = _AGE.search(t)
+        if m and m.start() > 0:
+            t, r["age"] = t[:m.start()], r.get("age") or m.group(1) + "+"
+        r["title"] = _re.sub(r"\s+-\s+\d{1,2}/\d{1,2}$", "", t).strip()
+        keep.append(r)
+    return _a().tidy(keep)

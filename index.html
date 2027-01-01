@@ -6202,13 +6202,13 @@ function mountNlBox(group){
   box.querySelector('i').style.background = 'url(/og/newsletter/header-' + NL_BOX[city] + '.jpg)';
   const body = box.querySelector('.nlb-b');
   function done(focus){
-    body.innerHTML = '<h3 tabindex="-1">Check your email</h3><p>Tap the link we just sent, and ' + esc(name) + '\u2019s shows will arrive every Thursday morning.</p>'
+    body.innerHTML = '<h3 tabindex="-1">Check your email</h3><p>Tap the link we just sent, and ' + esc(cityThe(city)) + '\u2019s shows will arrive every Thursday morning.</p>'
       + '<small>Nothing there after a few minutes? Look in spam.</small>';
     if(focus) body.querySelector('h3').focus({ preventScroll: true });
   }
   if(NLB.sent) done(false);
   else {
-    body.innerHTML = '<h3>' + esc(name) + '\u2019s shows, every Thursday</h3><p>The week\u2019s music and comedy, plus free-ticket alerts.</p>'
+    body.innerHTML = '<h3>' + esc(cityThe(city).replace(/^the /, 'The ')) + '\u2019s shows, every Thursday</h3><p>The week\u2019s music and comedy, plus free-ticket alerts.</p>'
       + '<form novalidate><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Your email" aria-label="Your email"><button type="submit">Email me</button></form>'
       + '<small role="status">No account needed. Unsubscribe any time.</small>';
     const f = body.querySelector('form'), inp = f.querySelector('input'), btn = f.querySelector('button'), note = body.querySelector('small');
@@ -6251,7 +6251,7 @@ async function renderNewsletterConfirm(token){
   try{ localStorage.setItem('ros:nlbox', '1'); }catch(_){}
   let base = '';
   for(const k in CITIES){ if(CITIES[k].name === res.data) base = CITIES[k].base; }
-  page('You\u2019re on the list', esc(res.data) + '\u2019s shows will arrive Thursday mornings. <a href="' + base + '/">See what\u2019s on tonight</a>');
+  page('You\u2019re on the list', esc(/\bArea$/.test(res.data) ? 'The ' + res.data : res.data) + '\u2019s shows will arrive Thursday mornings. <a href="' + base + '/">See what\u2019s on tonight</a>');
 }
 
 // #/newsletter (Dec 31 2026): which cities' newsletter and free-ticket emails a member gets. Linked from every
