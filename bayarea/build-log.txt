@@ -1,102 +1,384 @@
 Bay Area: build for 2027-01-01
-  Further Out: 67 Ticketmaster events; rooms we don't carry: Bankhead Theater - Livermore Valley PAC (Livermore) 5; The Club at Napa Music Hall (Napa) 2
-  Ticketmaster: 0 skipped as rescheduled (venue date kept), 15 skipped as cancelled/offsale
-  Ticketmaster: 1168 events -> 29 matched to venue rows, 1030 added
-  Not shows: 56 row(s) dropped
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
+  Great American Music Hall (See Tickets): 11 shows
+  The Chapel (See Tickets): 14 shows
+  Hotel Utah Saloon (See Tickets): 11 shows
+  Yoshi's (calendar): 70 shows
+  The Guild Theatre (calendar): 12 shows
+  The UC Theatre (calendar): 19 shows
+  The Midway (calendar): 6 shows
+  The Lost Church (calendar): 20 shows
+  Club Fox (calendar): 16 shows
+  WARN: Don't Tell Comedy (calendar): ChallengeError: challenge status 403 from https://www.donttellcomedy.com/cities/san-francisco/ (https://www.donttellcomedy.com/cities/san-francisco/)
+  Don't Tell Comedy (calendar): 0 shows
+  Sweetwater Music Hall (RHP): 4 shows
+  The Starry Plough (RHP): 0 shows
+  Boom Boom Room (RHP): 25 shows
+  The Function (SeatEngine): 0 shows
+  Alameda Comedy Club (SeatEngine): 7 shows
+  Biscuits & Blues (Squarespace): 45 shows
+  Dawn Club (Squarespace): 21 shows
+  The Knockout (Squarespace): 0 shows
+  Benders Bar (Squarespace): 0 shows
+  The Sound Room (Squarespace): 20 shows
+  El Rio (Squarespace): 0 shows
+  Ivy Room (Squarespace): 0 shows
+  Ashkenaz (Squarespace): 0 shows
+  The Lab (Squarespace): 5 shows
+  Piedmont Piano Company (Squarespace): 7 shows
+  HopMonk Tavern Novato (Squarespace): 0 shows
+  Kilowatt (Squarespace): 0 shows
+  Brick & Mortar Music Hall (TicketWeb): 21 shows
+  Neck of the Woods (TicketWeb): 6 shows
+  August Hall (TicketWeb): 20 shows
+  Bimbo's 365 Club (TicketWeb): 10 shows
+  Uptown Theatre Napa (TicketWeb): 13 shows
+  The Castro Theatre (comedy): 12 shows
+  The Castro Theatre (music): 35 shows
+  The Warfield (calendar): 20 shows
+  note: Paramount Theatre Oakland (calendar): second try worked (HTTPError on the first)
+  Paramount Theatre Oakland (calendar): 4 shows
+  Rancho Nicasio (Tribe): 29 shows
+  Bankhead Theater (calendar): 25 shows
+  Keys Jazz Bistro (tickets): 14 shows
+  Cheaper Than Therapy (calendar): 14 shows
+  Tommy T's (SeatEngine): 76 shows
+  Madrone Art Bar (Tribe): 44 shows
+  Firehouse Arts Center (Tribe): 31 shows
+  Further Out: 74 Ticketmaster events; rooms we don't carry: 
+  note: Ticketmaster says 2027-02-05 but The Guild Theatre lists 2027-02-20 -- 'Sol Horizon'; keeping the venue's date
+  Ticketmaster: 1 skipped as rescheduled (venue date kept), 15 skipped as cancelled/offsale
+  Ticketmaster: 1175 events -> 191 matched to venue rows, 876 added
+  Tidied titles: 1563 rows -> 1492
+  Not shows: 4 row(s) dropped
+      - Madrone Art Bar: 🏈 NFL Divisional Round Playoffs
       - Cornerstone: Bingo Loco (21 and Over, ID Required)
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-      - Neck of the Woods: Karaoke Tuesday
-  Show kinds: {'music': 3, 'other': 5}
-  Ticketmaster: 115 resale-only links replaced with the venue's own page
-  Further Out: 62 show(s) at 4 rooms
-  Vivid: 1040 catalog nights at our rooms -> 504 resale links
-  Vivid venues we don't carry (top): San Francisco Playhouse 228; Punch Line San Francisco 134; American Conservatory Theater - Toni Rembe Theater 72; Coastal Repertory Theatre 57; Hillbarn Theatre 51; Bankhead Theater - Livermore Valley PAC 48; Fillmore San Francisco 46; Lesher Center for the Arts - Margaret Lesher Theatre 44; Yoshis Jazz Club - Oakland 42; Klein Field At Sunken Diamond 35; The Midway - San Francisco 34; American Conservatory Theater - The Strand Theater 34; Zellerbach Hall 32; Lesher Center for the Arts - Hofmann Theatre 30; Cafe Du Nord at Swedish American Hall 29; Cardinal Softball Stadium 29; Fox Theatre Redwood City 29; Herbst Theatre 28; SF Masonic Auditorium 28; Presidio Theatre Performing Arts Center 25; Weill Hall at Sonoma State University 24; Maples Pavilion 23; Marin Theatre Company 22; Hopmonk Tavern - Novato 17; War Memorial Gymnasium 17; Haas Pavilion 16; Berkeley Playhouse 16; Audio 15; The Event at Graton Resort and Casino 15; SF Jazz Center - Miner Auditorium 15
-  Affiliate links: 553 Ticketmaster, 504 Vivid resale, of 974 shows
-  Affiliate audit: 553 tracked link(s); 0 need a look
+      - Uptown Theatre Napa: MOVIE NIGHT KILL BILL 1
+      - Uptown Theatre Napa: MOVIE NIGHT KILL BILL 2
+  Show kinds: {'other': 12, 'comedy': 11, 'music': 4}
+  Ticketmaster: 98 resale-only links replaced with the venue's own page
+  Multi-show nights: 29 row(s) carry more than one show time (early + late)
+  dawn time: 'LIVE CUBAN SALSA DANCE PARTY (no cover charge show! w/ Guajiron Band 7:30pm -11:30pm)' @ Boom Boom Room 2027-02-28 7:30 AM -> 7:30 PM
+  Further Out: 91 show(s) at 5 rooms
+  Address kept: 2027-01-01-1015-folsom-ayybo -> 2027-01-01-1015-folsom-ayybo-ages-21
+  Address kept: 2027-01-01-bill-graham-civic-auditorium-illenium -> 2027-01-01-bill-graham-civic-auditorium-illenium-18
+  Address kept: 2027-01-01-pier-48-beltran -> 2027-01-01-pier-48-beltran-ages-21
+  Address kept: 2027-01-02-pier-48-four-tet-club-darc-season-2-nye-week -> 2027-01-02-pier-48-four-tet-club-darc-season-2-nye-week-ages-21
+  Address kept: 2027-01-03-the-midway-nora-en-pure -> 2027-01-03-the-midway-nora-en-pure-21-and-over
+  Address kept: 2027-01-07-the-chapel-the-loved-ones-latest-hits-record-release-w-the-vesuvians-karina-denik-russell-quan -> 2027-01-07-the-chapel-the-loved-ones-latest-hits-record-release
+  Address kept: 2027-01-08-cornerstone-house-of-heavy-nu-metal-metalcore-dj-night -> 2027-01-08-cornerstone-house-of-heavy-nu-metal-metalcore-dj-night-ages-18
+  Address kept: 2027-01-08-the-chapel-western-standard-time-ska-orchestra-ft-karina-denik-nofx-w-the-tectonics-the-singapore-selector-sir-rudy-blackout -> 2027-01-08-the-chapel-western-standard-time-ska-orchestra-ft-karina-denik-nofx
+  Address kept: 2027-01-09-great-american-music-hall-anna-von-hausswolff-w-katzpascale -> 2027-01-09-great-american-music-hall-anna-von-hausswolff
+  Address kept: 2027-01-09-the-chapel-swirlies-w-seko-visuals-by-zack-rodell-dj-andy-cabic -> 2027-01-09-the-chapel-swirlies
+  Address kept: 2027-01-09-uptown-theatre-napa-ana-popovic-with-special-guest-sebastian-st-james -> 2027-01-09-uptown-theatre-napa-ana-popovic
+  Address kept: 2027-01-10-the-chapel-nora-brown-with-stephanie-coleman-w-hannah-lee-thompson -> 2027-01-10-the-chapel-nora-brown-with-stephanie-coleman
+  Address kept: 2027-01-12-fox-theater-oakland-cake-united-for-ukraine -> 2027-01-12-fox-theater-oakland-cake-united-for-ukraine-1-12
+  Address kept: 2027-01-13-fox-theater-oakland-cake-united-for-ukraine -> 2027-01-13-fox-theater-oakland-cake-united-for-ukraine-1-13
+  Address kept: 2027-01-15-the-castro-theatre-sts9 -> 2027-01-15-the-castro-theatre-sts9-1-15-18
+  Address kept: 2027-01-15-the-chapel-book-of-love-40th-anniversary-tour-w-dj-shindog-new-wave-city -> 2027-01-15-the-chapel-book-of-love
+  Address kept: 2027-01-15-the-uc-theatre-pepper -> 2027-01-15-the-uc-theatre-pepper-w-bumpin-uglies
+  Address kept: 2027-01-16-the-castro-theatre-sts9 -> 2027-01-16-the-castro-theatre-sts9-1-16-18
+  Address kept: 2027-01-16-the-chapel-book-of-love-40th-anniversary-tour-w-dj-omar-perez-popscene -> 2027-01-16-the-chapel-book-of-love
+  Address kept: 2027-01-20-the-castro-theatre-dj-meredith-marks -> 2027-01-20-the-castro-theatre-dj-meredith-marks-you-can-dance-tour
+  Address kept: 2027-01-22-the-chapel-fruition-w-rainbow-girls -> 2027-01-22-the-chapel-fruition
+  Address kept: 2027-01-22-the-regency-ballroom-swimming-paul -> 2027-01-22-the-regency-ballroom-swimming-paul-18-and-over
+  Address kept: 2027-01-23-bill-graham-civic-auditorium-tape-b -> 2027-01-23-bill-graham-civic-auditorium-tape-b-18
+  Address kept: 2027-01-23-the-castro-theatre-portugal-the-man -> 2027-01-23-the-castro-theatre-portugal-the-man-in-the-mountain-in-the-cloud-15-year-anniversary
+  Address kept: 2027-01-23-the-regency-ballroom-club-90-s-presents-glee-night -> 2027-01-23-the-regency-ballroom-club-90-s-presents-glee-night-18-and-over
+  Address kept: 2027-01-24-the-midway-klangkarussell-live-americas-2027-tour -> 2027-01-24-the-midway-klangkarussell-live-americas-2027-tour-ages-21
+  Address kept: 2027-01-29-mystic-theatre-brandy-clark -> 2027-01-29-mystic-theatre-brandy-clark-21
+  Address kept: 2027-01-29-the-regency-ballroom-dumb-nathan-fielder-rave -> 2027-01-29-the-regency-ballroom-dumb-nathan-fielder-rave-18-and-over
+  Address kept: 2027-01-30-the-castro-theatre-stamptown-with-zach-zucker -> 2027-01-30-the-castro-theatre-stamptown-with-zach-zucker-18-recommended
+  Address kept: 2027-02-01-bimbo-s-365-club-vansire-eliza-mclamb-with-eliza-mclamb -> 2027-02-01-bimbo-s-365-club-vansire-eliza-mclamb
+  Address kept: 2027-02-05-bimbo-s-365-club-galdive-x-rum-gold-a-friend-tour-with-galdive -> 2027-02-05-bimbo-s-365-club-galdive-x-rum-gold-a-friend-tour
+  Address kept: 2027-02-05-the-castro-theatre-fleetmac-wood -> 2027-02-05-the-castro-theatre-fleetmac-wood-presents-rumours-rave-50-years-of-rotation
+  Address kept: 2027-02-05-the-regency-ballroom-twinsick -> 2027-02-05-the-regency-ballroom-twinsick-ages-18
+  Address kept: 2027-02-06-cow-palace-mau-p -> 2027-02-06-cow-palace-mau-p-21
+  Address kept: 2027-02-06-the-regency-ballroom-camoufly -> 2027-02-06-the-regency-ballroom-camoufly-18-and-over
+  Address kept: 2027-02-12-fox-theater-oakland-dark-star-orchestra -> 2027-02-12-fox-theater-oakland-dark-star-orchestra-2-12
+  Address kept: 2027-02-12-the-guild-theatre-strangelove-the-depeche-mode-experience -> 2027-02-12-the-guild-theatre-strangelove
+  Address kept: 2027-02-13-fox-theater-oakland-dark-star-orchestra -> 2027-02-13-fox-theater-oakland-dark-star-orchestra-2-13
+  Address kept: 2027-02-13-the-guild-theatre-strangelove-the-depeche-mode-experience -> 2027-02-13-the-guild-theatre-strangelove
+  Address kept: 2027-02-13-the-regency-ballroom-interplanetary-criminal -> 2027-02-13-the-regency-ballroom-interplanetary-criminal-18-and-over
+  Address kept: 2027-02-20-the-castro-theatre-la-roux -> 2027-02-20-the-castro-theatre-la-roux-the-old-flames-tour
+  Address kept: 2027-02-26-the-castro-theatre-ashe -> 2027-02-26-the-castro-theatre-ashe-the-girl-of-your-dreams-tour
+  Address kept: 2027-02-26-the-midway-daily-bread-with-know-good -> 2027-02-26-the-midway-daily-bread-with-know-good-21-and-over
+  Address kept: 2027-02-27-bill-graham-civic-auditorium-sullivan-king -> 2027-02-27-bill-graham-civic-auditorium-sullivan-king-18
+  Address kept: 2027-02-27-the-castro-theatre-caroline-rose -> 2027-02-27-the-castro-theatre-caroline-rose-uncle-carol-s-world-of-fun-tour
+  Address kept: 2027-02-27-the-midway-kream -> 2027-02-27-the-midway-kream-21-event
+  Address kept: 2027-03-01-bimbo-s-365-club-marian-hill-act-two-the-tour-with-terror-jr -> 2027-03-01-bimbo-s-365-club-marian-hill-act-two-the-tour
+  Address kept: 2027-03-02-the-castro-theatre-wasia-project -> 2027-03-02-the-castro-theatre-wasia-project-nocturne-live-2027
+  Address kept: 2027-03-03-the-castro-theatre-blondshell -> 2027-03-03-the-castro-theatre-blondshell-scaring-strangers-tour
+  Address kept: 2027-03-05-the-uc-theatre-fey-forever-17-tour -> 2027-03-05-the-uc-theatre-fey
+  Address kept: 2027-03-09-the-castro-theatre-strongboi -> 2027-03-09-the-castro-theatre-strongboi-moved-from-the-independent
+  Address kept: 2027-03-12-the-chapel-gwenifer-raymond-w-beefheart-mcquinn -> 2027-03-12-the-chapel-gwenifer-raymond
+  Address kept: 2027-03-13-cornerstone-cursive -> 2027-03-13-cornerstone-cursive-21-and-over
+  Address kept: 2027-03-19-the-castro-theatre-david-kushner -> 2027-03-19-the-castro-theatre-david-kushner-world-tour
+  Address kept: 2027-03-31-mystic-theatre-rising-appalachia -> 2027-03-31-mystic-theatre-rising-appalachia-21
+  Address kept: 2027-04-03-the-castro-theatre-boy-throb -> 2027-04-03-the-castro-theatre-boy-throb-s-real-tour
+  Address kept: 2027-04-07-the-uc-theatre-the-chats-us-tour -> 2027-04-07-the-uc-theatre-the-chats
+  Address kept: 2027-04-08-the-castro-theatre-chris-fleming-live -> 2027-04-08-the-castro-theatre-chris-fleming-live-4-8
+  Address kept: 2027-04-09-the-midway-hippie-sabotage -> 2027-04-09-the-midway-hippie-sabotage-ages-21
+  Address kept: 2027-04-23-the-castro-theatre-klangphonics -> 2027-04-23-the-castro-theatre-klangphonics-the-zest-tour
+  Address kept: 2027-05-08-the-castro-theatre-goldie-boutilier -> 2027-05-08-the-castro-theatre-goldie-boutilier-the-godmother-tour
+  Address kept: 2027-05-19-fox-theater-oakland-eric-andre-subtle -> 2027-05-19-fox-theater-oakland-eric-andre-subtle-18
+  Address kept: 2027-07-10-the-castro-theatre-marsh -> 2027-07-10-the-castro-theatre-marsh-18
+  Address kept: 2027-07-21-the-midway-all-time-low -> 2027-07-21-the-midway-all-time-low-18-and-over
+  Address kept: 2027-01-02-the-chapel-the-dirty-dozen-brass-band -> 2027-01-02-the-chapel-dirty-dozen-brass-band
+  Address kept: 2027-02-04-the-guild-theatre-fred-tackett-scott-sharrard-from-little-feat -> 2027-02-04-the-guild-theatre-fred-tackett-w-scott-sharrard
+  Address kept: 2027-02-13-the-uc-theatre-rocky-horror-picture-show -> 2027-02-13-the-uc-theatre-the-rocky-horror-picture-show
+  Address kept: 2027-02-17-the-uc-theatre-the-bouncing-souls-born-to-be-tour-with-the-suicide-machines -> 2027-02-17-the-uc-theatre-bouncing-souls-w-the-suicide-machines
+  Address kept: 2027-02-25-the-uc-theatre-spin-doctors -> 2027-02-25-the-uc-theatre-moved-to-uc-theatre-spin-doctors-35th-anniversary-tour
+  Address kept: 2027-03-06-the-uc-theatre-frank-turner-and-the-sleeping-souls-last-evenings-world-tour -> 2027-03-06-the-uc-theatre-frank-turner-the-sleeping-souls-last-evenings-world-tour
+  Address kept: 2027-03-20-the-castro-theatre-aaron-chen-technology -> 2027-03-20-the-castro-theatre-aaron-chen-technology-3-20-7pm
+  Address kept: 2027-04-09-the-castro-theatre-chris-fleming-live -> 2027-04-09-the-castro-theatre-chris-fleming-live-4-9-7pm
+  Address kept: 2027-05-02-the-castro-theatre-conor-oberst -> 2027-05-02-the-castro-theatre-an-alleged-evening-with-conor-oberst-5-2
+  Address kept: 2027-05-21-the-castro-theatre-whitney-w-tyler-ballgame -> 2027-05-21-the-castro-theatre-whitney-light-upon-the-lake-10th-anniversary-tour-w-tyler-ballgame
+  Address kept: 2027-01-02-punch-line-san-francisco-comedy-allstars -> 2027-01-02-punch-line-comedy-club-san-francisco-comedy-allstars
+  Address kept: 2027-01-03-punch-line-san-francisco-s-f-comedy-showcase -> 2027-01-03-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-01-04-punch-line-san-francisco-dave-chappelle -> 2027-01-04-punch-line-comedy-club-san-francisco-dave-chappelle
+  Address kept: 2027-01-05-punch-line-san-francisco-dave-chappelle -> 2027-01-05-punch-line-comedy-club-san-francisco-dave-chappelle
+  Address kept: 2027-01-06-punch-line-san-francisco-dave-chappelle -> 2027-01-06-punch-line-comedy-club-san-francisco-dave-chappelle
+  Address kept: 2027-01-07-punch-line-san-francisco-tom-rhodes -> 2027-01-07-punch-line-comedy-club-san-francisco-tom-rhodes
+  Address kept: 2027-01-08-punch-line-san-francisco-tom-rhodes -> 2027-01-08-punch-line-comedy-club-san-francisco-tom-rhodes
+  Address kept: 2027-01-09-punch-line-san-francisco-tom-rhodes -> 2027-01-09-punch-line-comedy-club-san-francisco-tom-rhodes
+  Address kept: 2027-01-10-punch-line-san-francisco-s-f-comedy-showcase -> 2027-01-10-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-01-11-punch-line-san-francisco-lewis-belt-weekday-laughs -> 2027-01-11-punch-line-comedy-club-san-francisco-lewis-belt-weekday-laughs
+  Address kept: 2027-01-12-punch-line-san-francisco-jerrod-carmichael-on-stage-in-san-francisco -> 2027-01-12-punch-line-comedy-club-san-francisco-jerrod-carmichael-on-stage-in-san-francisco
+  Address kept: 2027-01-13-punch-line-san-francisco-jerrod-carmichael-on-stage-in-san-francisco -> 2027-01-13-punch-line-comedy-club-san-francisco-jerrod-carmichael-on-stage-in-san-francisco
+  Address kept: 2027-01-14-brick-mortar-music-hall-qozy-kiori-housewarmers -> 2027-01-14-brick-and-mortar-music-hall-qozy-kiori-housewarmers
+  Address kept: 2027-01-14-punch-line-san-francisco-sf-sketchfest-presents-facial-recognition-comedy -> 2027-01-14-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-facial-recognition-comedy
+  Address kept: 2027-01-15-brick-mortar-music-hall-shot-of-grace-zeromind-tired-grandfather -> 2027-01-15-brick-and-mortar-music-hall-shot-of-grace-zeromind-tired-grandfather
+  Address kept: 2027-01-15-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-15-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
+  Address kept: 2027-01-16-brick-mortar-music-hall-la-reezy-skiddle-bandana-tour -> 2027-01-16-brick-and-mortar-music-hall-la-reezy-skiddle-bandana-tour
+  Address kept: 2027-01-16-punch-line-san-francisco-sf-sketchfest-presents-personal-appearances-podcast-with-todd-barry -> 2027-01-16-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-personal-appearances-podcast-with-todd-barry
+  Address kept: 2027-01-16-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-16-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
+  Address kept: 2027-01-17-punch-line-san-francisco-s-f-comedy-showcase -> 2027-01-17-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-01-17-punch-line-san-francisco-your-next-comic-a-new-faces-showcase -> 2027-01-17-punch-line-comedy-club-san-francisco-your-next-comic-a-new-faces-showcase
+  Address kept: 2027-01-19-punch-line-san-francisco-sf-sketchfest-presents-desi-comedy-fest -> 2027-01-19-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-desi-comedy-fest
+  Address kept: 2027-01-20-punch-line-san-francisco-sf-sketchfest-presents-in-a-nutshell-storytelling -> 2027-01-20-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-in-a-nutshell-storytelling
+  Address kept: 2027-01-20-yoshi-s-andy-mckee -> 2027-01-20-yoshi-s-oakland-andy-mckee
+  Address kept: 2027-01-21-brick-mortar-music-hall-april-day-cosmica-ockham -> 2027-01-21-brick-and-mortar-music-hall-april-day-cosmica-ockham
+  Address kept: 2027-01-21-punch-line-san-francisco-sf-sketchfest-presents-amy-miller -> 2027-01-21-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-amy-miller
+  Address kept: 2027-01-22-brick-mortar-music-hall-lightris-w-big-frank-sunny-low -> 2027-01-22-brick-and-mortar-music-hall-lightris-w-big-frank-sunny-low
+  Address kept: 2027-01-22-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-22-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
+  Address kept: 2027-01-23-brick-mortar-music-hall-44phantom -> 2027-01-23-brick-and-mortar-music-hall-44phantom
+  Address kept: 2027-01-23-punch-line-san-francisco-sf-sketchfest-presents-doug-loves-movies -> 2027-01-23-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-doug-loves-movies
+  Address kept: 2027-01-23-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-23-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
+  Address kept: 2027-01-23-the-warfield-fakemink -> 2027-01-23-warfield-fakemink
+  Address kept: 2027-01-24-golden-gate-theatre-the-legend-of-korra-in-concert-no-children-under-5-allowed -> 2027-01-24-golden-gate-theater-the-legend-of-korra-in-concert-no-children-under-5-allowed
+  Address kept: 2027-01-24-punch-line-san-francisco-s-f-comedy-showcase -> 2027-01-24-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-01-26-punch-line-san-francisco-sf-sketchfest-presents-am-i-the-a-hole-courtroom-comedy-show -> 2027-01-26-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-am-i-the-a-hole-courtroom-comedy-show
+  Address kept: 2027-01-27-punch-line-san-francisco-sf-sketchfest-presents-paco-romane-returns-to-the-bay -> 2027-01-27-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-paco-romane-returns-to-the-bay
+  Address kept: 2027-01-28-punch-line-san-francisco-sf-sketchfest-presents-marie-faustin -> 2027-01-28-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-marie-faustin
+  Address kept: 2027-01-29-brick-mortar-music-hall-baby-jane-winter-forever-tour -> 2027-01-29-brick-and-mortar-music-hall-baby-jane-winter-forever-tour
+  Address kept: 2027-01-29-golden-gate-theatre-the-piano-guys-no-children-under-5-allowed -> 2027-01-29-golden-gate-theater-the-piano-guys-no-children-under-5-allowed
+  Address kept: 2027-01-29-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-29-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
+  Address kept: 2027-01-30-brick-mortar-music-hall-savage-machiine -> 2027-01-30-brick-and-mortar-music-hall-savage-machiine
+  Address kept: 2027-01-30-punch-line-san-francisco-sf-sketchfest-presents-the-passion-of-mr-cardboard -> 2027-01-30-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-the-passion-of-mr-cardboard
+  Address kept: 2027-01-30-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-30-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
+  Address kept: 2027-01-31-brick-mortar-music-hall-tony-jupiter-chicano-mosh -> 2027-01-31-brick-and-mortar-music-hall-tony-jupiter-chicano-mosh
+  Address kept: 2027-01-31-punch-line-san-francisco-s-f-comedy-showcase -> 2027-01-31-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-01-31-punch-line-san-francisco-sf-sketchfest-presents-free-with-ads -> 2027-01-31-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-free-with-ads
+  Address kept: 2027-01-31-punch-line-san-francisco-sf-sketchfest-presents-the-business-casual-podcast -> 2027-01-31-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-the-business-casual-podcast
+  Address kept: 2027-02-02-punch-line-san-francisco-comedy-allstars -> 2027-02-02-punch-line-comedy-club-san-francisco-comedy-allstars
+  Address kept: 2027-02-03-punch-line-san-francisco-sf-comedy-kings-an-old-school-blowout -> 2027-02-03-punch-line-comedy-club-san-francisco-sf-comedy-kings-an-old-school-blowout
+  Address kept: 2027-02-04-punch-line-san-francisco-jay-larson -> 2027-02-04-punch-line-comedy-club-san-francisco-jay-larson
+  Address kept: 2027-02-05-punch-line-san-francisco-jay-larson -> 2027-02-05-punch-line-comedy-club-san-francisco-jay-larson
+  Address kept: 2027-02-06-brick-mortar-music-hall-pratt-moody -> 2027-02-06-brick-and-mortar-music-hall-pratt-moody
+  Address kept: 2027-02-06-punch-line-san-francisco-jay-larson -> 2027-02-06-punch-line-comedy-club-san-francisco-jay-larson
+  Address kept: 2027-02-07-punch-line-san-francisco-s-f-comedy-showcase -> 2027-02-07-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-02-08-punch-line-san-francisco-lewis-belt-weekday-laughs -> 2027-02-08-punch-line-comedy-club-san-francisco-lewis-belt-weekday-laughs
+  Address kept: 2027-02-09-punch-line-san-francisco-alistair-ogden -> 2027-02-09-punch-line-comedy-club-san-francisco-alistair-ogden
+  Address kept: 2027-02-10-brick-mortar-music-hall-3l3d3p -> 2027-02-10-brick-and-mortar-music-hall-3l3d3p
+  Address kept: 2027-02-10-punch-line-san-francisco-comedy-allstars -> 2027-02-10-punch-line-comedy-club-san-francisco-comedy-allstars
+  Address kept: 2027-02-11-punch-line-san-francisco-gina-brillon -> 2027-02-11-punch-line-comedy-club-san-francisco-gina-brillon
+  Address kept: 2027-02-12-brick-mortar-music-hall-jackzebra-zhuang-zhuang-2026-tour -> 2027-02-12-brick-and-mortar-music-hall-jackzebra-zhuang-zhuang-2026-tour
+  Address kept: 2027-02-12-punch-line-san-francisco-gina-brillon -> 2027-02-12-punch-line-comedy-club-san-francisco-gina-brillon
+  Address kept: 2027-02-13-brick-mortar-music-hall-forever-grey-a-silence-like-eternity-tour -> 2027-02-13-brick-and-mortar-music-hall-forever-grey-a-silence-like-eternity-tour
+  Address kept: 2027-02-13-punch-line-san-francisco-gina-brillon -> 2027-02-13-punch-line-comedy-club-san-francisco-gina-brillon
+  Address kept: 2027-02-14-brick-mortar-music-hall-computer-kill-future-nobodies -> 2027-02-14-brick-and-mortar-music-hall-computer-kill-future-nobodies
+  Address kept: 2027-02-14-punch-line-san-francisco-s-f-comedy-showcase -> 2027-02-14-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-02-16-punch-line-san-francisco-chris-higgins -> 2027-02-16-punch-line-comedy-club-san-francisco-chris-higgins
+  Address kept: 2027-02-17-punch-line-san-francisco-chris-higgins -> 2027-02-17-punch-line-comedy-club-san-francisco-chris-higgins
+  Address kept: 2027-02-18-punch-line-san-francisco-greg-warren -> 2027-02-18-punch-line-comedy-club-san-francisco-greg-warren
+  Address kept: 2027-02-19-punch-line-san-francisco-comedy-allstars -> 2027-02-19-punch-line-comedy-club-san-francisco-comedy-allstars
+  Address kept: 2027-02-19-punch-line-san-francisco-greg-warren -> 2027-02-19-punch-line-comedy-club-san-francisco-greg-warren
+  Address kept: 2027-02-20-brick-mortar-music-hall-powerplant-faze -> 2027-02-20-brick-and-mortar-music-hall-powerplant-faze
+  Address kept: 2027-02-20-punch-line-san-francisco-greg-warren -> 2027-02-20-punch-line-comedy-club-san-francisco-greg-warren
+  Address kept: 2027-02-21-punch-line-san-francisco-s-f-comedy-showcase -> 2027-02-21-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-02-21-punch-line-san-francisco-your-next-comic-a-new-faces-showcase -> 2027-02-21-punch-line-comedy-club-san-francisco-your-next-comic-a-new-faces-showcase
+  Address kept: 2027-02-23-brick-mortar-music-hall-westwood-pryme -> 2027-02-23-brick-and-mortar-music-hall-westwood-pryme
+  Address kept: 2027-02-23-punch-line-san-francisco-natasha-muse -> 2027-02-23-punch-line-comedy-club-san-francisco-natasha-muse
+  Address kept: 2027-02-24-punch-line-san-francisco-matt-fulchiron -> 2027-02-24-punch-line-comedy-club-san-francisco-matt-fulchiron
+  Address kept: 2027-02-25-punch-line-san-francisco-leslie-liao -> 2027-02-25-punch-line-comedy-club-san-francisco-leslie-liao
+  Address kept: 2027-02-26-brick-mortar-music-hall-capyac -> 2027-02-26-brick-and-mortar-music-hall-capyac
+  Address kept: 2027-02-26-punch-line-san-francisco-leslie-liao -> 2027-02-26-punch-line-comedy-club-san-francisco-leslie-liao
+  Address kept: 2027-02-27-brick-mortar-music-hall-claud-evil-adeline -> 2027-02-27-brick-and-mortar-music-hall-claud-evil-adeline
+  Address kept: 2027-02-27-punch-line-san-francisco-leslie-liao -> 2027-02-27-punch-line-comedy-club-san-francisco-leslie-liao
+  Address kept: 2027-02-28-brick-mortar-music-hall-carpool-tunnel -> 2027-02-28-brick-and-mortar-music-hall-carpool-tunnel
+  Address kept: 2027-02-28-punch-line-san-francisco-s-f-comedy-showcase -> 2027-02-28-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-03-02-bill-graham-civic-auditorium-westlife-25-the-anniversary-north-american-tour -> 2027-03-02-the-theater-at-bill-graham-civic-auditorium-westlife-25-the-anniversary-north-american-tour
+  Address kept: 2027-03-02-brick-mortar-music-hall-under-the-rug -> 2027-03-02-brick-and-mortar-music-hall-under-the-rug
+  Address kept: 2027-03-02-punch-line-san-francisco-carmen-christopher -> 2027-03-02-punch-line-comedy-club-san-francisco-carmen-christopher
+  Address kept: 2027-03-03-punch-line-san-francisco-comedy-allstars -> 2027-03-03-punch-line-comedy-club-san-francisco-comedy-allstars
+  Address kept: 2027-03-04-punch-line-san-francisco-conor-janda -> 2027-03-04-punch-line-comedy-club-san-francisco-conor-janda
+  Address kept: 2027-03-05-punch-line-san-francisco-conor-janda -> 2027-03-05-punch-line-comedy-club-san-francisco-conor-janda
+  Address kept: 2027-03-06-punch-line-san-francisco-conor-janda -> 2027-03-06-punch-line-comedy-club-san-francisco-conor-janda
+  Address kept: 2027-03-07-punch-line-san-francisco-s-f-comedy-showcase -> 2027-03-07-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-03-08-brick-mortar-music-hall-quickly-quickly -> 2027-03-08-brick-and-mortar-music-hall-quickly-quickly
+  Address kept: 2027-03-08-punch-line-san-francisco-lewis-belt-weekday-laughs -> 2027-03-08-punch-line-comedy-club-san-francisco-lewis-belt-weekday-laughs
+  Address kept: 2027-03-09-punch-line-san-francisco-comedy-allstars -> 2027-03-09-punch-line-comedy-club-san-francisco-comedy-allstars
+  Address kept: 2027-03-10-brick-mortar-music-hall-golden-cats -> 2027-03-10-brick-and-mortar-music-hall-golden-cats
+  Address kept: 2027-03-10-punch-line-san-francisco-phil-griffiths -> 2027-03-10-punch-line-comedy-club-san-francisco-phil-griffiths
+  Address kept: 2027-03-11-brick-mortar-music-hall-rebounder-the-downtown-people-tour -> 2027-03-11-brick-and-mortar-music-hall-rebounder-the-downtown-people-tour
+  Address kept: 2027-03-11-punch-line-san-francisco-charles-mcbee -> 2027-03-11-punch-line-comedy-club-san-francisco-charles-mcbee
+  Address kept: 2027-03-12-punch-line-san-francisco-charles-mcbee -> 2027-03-12-punch-line-comedy-club-san-francisco-charles-mcbee
+  Address kept: 2027-03-13-punch-line-san-francisco-charles-mcbee -> 2027-03-13-punch-line-comedy-club-san-francisco-charles-mcbee
+  Address kept: 2027-03-14-punch-line-san-francisco-s-f-comedy-showcase -> 2027-03-14-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-03-17-punch-line-san-francisco-a-holi-comedy-show-with-abhay-nadkarni -> 2027-03-17-punch-line-comedy-club-san-francisco-a-holi-comedy-show-with-abhay-nadkarni
+  Address kept: 2027-03-17-the-warfield-noga-erez -> 2027-03-17-warfield-noga-erez
+  Address kept: 2027-03-18-punch-line-san-francisco-erica-rhodes -> 2027-03-18-punch-line-comedy-club-san-francisco-erica-rhodes
+  Address kept: 2027-03-19-brick-mortar-music-hall-bungalow-collect -> 2027-03-19-brick-and-mortar-music-hall-bungalow-collect
+  Address kept: 2027-03-19-punch-line-san-francisco-erica-rhodes -> 2027-03-19-punch-line-comedy-club-san-francisco-erica-rhodes
+  Address kept: 2027-03-20-punch-line-san-francisco-erica-rhodes -> 2027-03-20-punch-line-comedy-club-san-francisco-erica-rhodes
+  Address kept: 2027-03-21-brick-mortar-music-hall-islandman -> 2027-03-21-brick-and-mortar-music-hall-islandman
+  Address kept: 2027-03-21-punch-line-san-francisco-s-f-comedy-showcase -> 2027-03-21-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-03-21-punch-line-san-francisco-your-next-comic-a-new-faces-showcase -> 2027-03-21-punch-line-comedy-club-san-francisco-your-next-comic-a-new-faces-showcase
+  Address kept: 2027-03-22-brick-mortar-music-hall-knats -> 2027-03-22-brick-and-mortar-music-hall-knats
+  Address kept: 2027-03-23-punch-line-san-francisco-comedy-allstars -> 2027-03-23-punch-line-comedy-club-san-francisco-comedy-allstars
+  Address kept: 2027-03-23-the-warfield-vacations-w-twen -> 2027-03-23-warfield-vacations-w-twen
+  Address kept: 2027-03-24-punch-line-san-francisco-mandal -> 2027-03-24-punch-line-comedy-club-san-francisco-mandal
+  Address kept: 2027-03-25-brick-mortar-music-hall-delivery-zone-3-album-tour -> 2027-03-25-brick-and-mortar-music-hall-delivery-zone-3-album-tour
+  Address kept: 2027-03-25-punch-line-san-francisco-mandal -> 2027-03-25-punch-line-comedy-club-san-francisco-mandal
+  Address kept: 2027-03-26-brick-mortar-music-hall-caiola-pr-xima-parada-nico-solo -> 2027-03-26-brick-and-mortar-music-hall-caiola-pr-xima-parada-nico-solo
+  Address kept: 2027-03-26-punch-line-san-francisco-mandal -> 2027-03-26-punch-line-comedy-club-san-francisco-mandal
+  Address kept: 2027-03-27-brick-mortar-music-hall-susannah-joffe -> 2027-03-27-brick-and-mortar-music-hall-susannah-joffe
+  Address kept: 2027-03-27-punch-line-san-francisco-mandal -> 2027-03-27-punch-line-comedy-club-san-francisco-mandal
+  Address kept: 2027-03-28-brick-mortar-music-hall-hotel-fiction -> 2027-03-28-brick-and-mortar-music-hall-hotel-fiction
+  Address kept: 2027-03-28-punch-line-san-francisco-s-f-comedy-showcase -> 2027-03-28-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-03-31-brick-mortar-music-hall-martin-luke-brown -> 2027-03-31-brick-and-mortar-music-hall-martin-luke-brown
+  Address kept: 2027-03-31-punch-line-san-francisco-forrest-shaw -> 2027-03-31-punch-line-comedy-club-san-francisco-forrest-shaw
+  Address kept: 2027-04-01-punch-line-san-francisco-rosebud-baker -> 2027-04-01-punch-line-comedy-club-san-francisco-rosebud-baker
+  Address kept: 2027-04-02-punch-line-san-francisco-rosebud-baker -> 2027-04-02-punch-line-comedy-club-san-francisco-rosebud-baker
+  Address kept: 2027-04-03-punch-line-san-francisco-rosebud-baker -> 2027-04-03-punch-line-comedy-club-san-francisco-rosebud-baker
+  Address kept: 2027-04-04-punch-line-san-francisco-s-f-comedy-showcase -> 2027-04-04-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-04-07-brick-mortar-music-hall-rocco-the-comedy-romantic-tour-pt-1 -> 2027-04-07-brick-and-mortar-music-hall-rocco-the-comedy-romantic-tour-pt-1
+  Address kept: 2027-04-07-punch-line-san-francisco-bo-johnson -> 2027-04-07-punch-line-comedy-club-san-francisco-bo-johnson
+  Address kept: 2027-04-08-punch-line-san-francisco-bo-johnson -> 2027-04-08-punch-line-comedy-club-san-francisco-bo-johnson
+  Address kept: 2027-04-08-the-warfield-lucky-daye -> 2027-04-08-warfield-lucky-daye
+  Address kept: 2027-04-09-brick-mortar-music-hall-almost-a-m-moony -> 2027-04-09-brick-and-mortar-music-hall-almost-a-m-moony
+  Address kept: 2027-04-09-punch-line-san-francisco-bo-johnson -> 2027-04-09-punch-line-comedy-club-san-francisco-bo-johnson
+  Address kept: 2027-04-10-punch-line-san-francisco-bo-johnson -> 2027-04-10-punch-line-comedy-club-san-francisco-bo-johnson
+  Address kept: 2027-04-11-punch-line-san-francisco-s-f-comedy-showcase -> 2027-04-11-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-04-13-the-warfield-adela-6-and-over -> 2027-04-13-warfield-adela-6-and-over
+  Address kept: 2027-04-14-punch-line-san-francisco-raanan-hershberg -> 2027-04-14-punch-line-comedy-club-san-francisco-raanan-hershberg
+  Address kept: 2027-04-14-the-warfield-adela-6-and-over -> 2027-04-14-warfield-adela-6-and-over
+  Address kept: 2027-04-15-greek-theatre-berkeley-tove-lo-estrus-tour -> 2027-04-15-greek-theatre-u-c-berkeley-tove-lo-estrus-tour
+  Address kept: 2027-04-15-punch-line-san-francisco-raanan-hershberg -> 2027-04-15-punch-line-comedy-club-san-francisco-raanan-hershberg
+  Address kept: 2027-04-16-punch-line-san-francisco-raanan-hershberg -> 2027-04-16-punch-line-comedy-club-san-francisco-raanan-hershberg
+  Address kept: 2027-04-17-punch-line-san-francisco-raanan-hershberg -> 2027-04-17-punch-line-comedy-club-san-francisco-raanan-hershberg
+  Address kept: 2027-04-18-punch-line-san-francisco-s-f-comedy-showcase -> 2027-04-18-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-04-18-punch-line-san-francisco-your-next-comic-a-new-faces-showcase -> 2027-04-18-punch-line-comedy-club-san-francisco-your-next-comic-a-new-faces-showcase
+  Address kept: 2027-04-20-the-warfield-the-warning-w-wilt -> 2027-04-20-warfield-the-warning-w-wilt
+  Address kept: 2027-04-22-brick-mortar-music-hall-syndey-ross-mitchell-the-veil-is-thinner-on-tour -> 2027-04-22-brick-and-mortar-music-hall-syndey-ross-mitchell-the-veil-is-thinner-on-tour
+  Address kept: 2027-04-22-punch-line-san-francisco-ian-edwards -> 2027-04-22-punch-line-comedy-club-san-francisco-ian-edwards
+  Address kept: 2027-04-22-the-warfield-charley-crockett -> 2027-04-22-warfield-charley-crockett
+  Address kept: 2027-04-23-brick-mortar-music-hall-rec-hall -> 2027-04-23-brick-and-mortar-music-hall-rec-hall
+  Address kept: 2027-04-23-punch-line-san-francisco-ian-edwards -> 2027-04-23-punch-line-comedy-club-san-francisco-ian-edwards
+  Address kept: 2027-04-24-punch-line-san-francisco-ian-edwards -> 2027-04-24-punch-line-comedy-club-san-francisco-ian-edwards
+  Address kept: 2027-04-25-punch-line-san-francisco-s-f-comedy-showcase -> 2027-04-25-punch-line-comedy-club-san-francisco-s-f-comedy-showcase
+  Address kept: 2027-04-26-bill-graham-civic-auditorium-2026-27-taemin-world-tour-in-san-francisco -> 2027-04-26-the-theater-at-bill-graham-civic-auditorium-2026-27-taemin-world-tour-in-san-francisco
+  Address kept: 2027-04-28-punch-line-san-francisco-eagle-witt -> 2027-04-28-punch-line-comedy-club-san-francisco-eagle-witt
+  Address kept: 2027-04-29-punch-line-san-francisco-ricky-velez -> 2027-04-29-punch-line-comedy-club-san-francisco-ricky-velez
+  Address kept: 2027-04-30-greek-theatre-berkeley-remi-wolf-the-mud-tour -> 2027-04-30-greek-theatre-u-c-berkeley-remi-wolf-the-mud-tour
+  Address kept: 2027-04-30-punch-line-san-francisco-ricky-velez -> 2027-04-30-punch-line-comedy-club-san-francisco-ricky-velez
+  Address kept: 2027-05-01-punch-line-san-francisco-ricky-velez -> 2027-05-01-punch-line-comedy-club-san-francisco-ricky-velez
+  Address kept: 2027-05-04-punch-line-san-francisco-colum-tyrrell -> 2027-05-04-punch-line-comedy-club-san-francisco-colum-tyrrell
+  Address kept: 2027-05-06-punch-line-san-francisco-dustin-nickerson -> 2027-05-06-punch-line-comedy-club-san-francisco-dustin-nickerson
+  Address kept: 2027-05-07-punch-line-san-francisco-dustin-nickerson -> 2027-05-07-punch-line-comedy-club-san-francisco-dustin-nickerson
+  Address kept: 2027-05-08-punch-line-san-francisco-dustin-nickerson -> 2027-05-08-punch-line-comedy-club-san-francisco-dustin-nickerson
+  Address kept: 2027-05-14-brick-mortar-music-hall-haiden-henderson-the-dumblond-tour -> 2027-05-14-brick-and-mortar-music-hall-haiden-henderson-the-dumblond-tour
+  Address kept: 2027-05-14-golden-gate-theatre-gary-owen -> 2027-05-14-golden-gate-theater-gary-owen
+  Address kept: 2027-05-20-brick-mortar-music-hall-zouz -> 2027-05-20-brick-and-mortar-music-hall-zouz
+  Address kept: 2027-06-15-punch-line-san-francisco-dan-carney -> 2027-06-15-punch-line-comedy-club-san-francisco-dan-carney
+  Address kept: 2027-06-26-golden-gate-theatre-bianca-del-rio -> 2027-06-26-golden-gate-theater-bianca-del-rio
+  Address kept: 2027-07-15-greek-theatre-berkeley-durand-jones-the-indications-and-the-teskey-brothers -> 2027-07-15-greek-theatre-u-c-berkeley-durand-jones-the-indications-and-the-teskey-brothers
+  Address kept: 2027-07-18-the-warfield-hum -> 2027-07-18-warfield-hum
+  Address kept: 2027-08-12-greek-theatre-berkeley-the-red-clay-strays -> 2027-08-12-greek-theatre-u-c-berkeley-the-red-clay-strays
+  Address kept: 2027-08-29-greek-theatre-berkeley-jason-isbell-and-the-400-unit-drive-by-truckers -> 2027-08-29-greek-theatre-u-c-berkeley-jason-isbell-and-the-400-unit-drive-by-truckers
+  Address kept: 2027-09-05-greek-theatre-berkeley-earth-wind-fire -> 2027-09-05-greek-theatre-u-c-berkeley-earth-wind-fire
+  Address kept: 2027-09-07-golden-gate-theatre-roger-waters-presents-legacy-a-pink-floyd-show -> 2027-09-07-golden-gate-theater-roger-waters-presents-legacy-a-pink-floyd-show
+  Address kept: 2027-09-07-greek-theatre-berkeley-sienna-spiro-my-house-tour-extended -> 2027-09-07-greek-theatre-u-c-berkeley-sienna-spiro-my-house-tour-extended
+  Addresses kept: 250 show(s) whose title changed since the last feed
+  Vivid: 1143 catalog nights at our rooms -> 638 resale links
+  Vivid venues we don't carry (top): San Francisco Playhouse 228; American Conservatory Theater - Toni Rembe Theater 72; Coastal Repertory Theatre 57; Hillbarn Theatre 51; Bankhead Theater - Livermore Valley PAC 48; Fillmore San Francisco 46; Lesher Center for the Arts - Margaret Lesher Theatre 44; Yoshis Jazz Club - Oakland 42; Klein Field At Sunken Diamond 35; The Midway - San Francisco 34; American Conservatory Theater - The Strand Theater 34; Zellerbach Hall 32; Lesher Center for the Arts - Hofmann Theatre 30; Cafe Du Nord at Swedish American Hall 29; Cardinal Softball Stadium 29; Fox Theatre Redwood City 29; Herbst Theatre 28; SF Masonic Auditorium 28; Presidio Theatre Performing Arts Center 25; Weill Hall at Sonoma State University 24; Maples Pavilion 23; Marin Theatre Company 22; Hopmonk Tavern - Novato 17; War Memorial Gymnasium 17; Haas Pavilion 16; Berkeley Playhouse 16; Audio 15; The Event at Graton Resort and Casino 15; SF Jazz Center - Miner Auditorium 15; Temple Emanu-El San Francisco 14
+  Affiliate links: 555 Ticketmaster, 638 Vivid resale, of 1458 shows
+  Affiliate audit: 555 tracked link(s); 0 need a look
+  HEALTH: venue The Starry Plough, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue The Function, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue The Knockout, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue Benders Bar, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue El Rio, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue Ivy Room, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue Ashkenaz, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue HopMonk Tavern Novato, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue Kilowatt, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue Cheaper Than Therapy, kind short, scraped 14, furthest 2027-01-14, days 13
+  HEALTH: venue Dawn Club, kind short, scraped 21, furthest 2027-01-29, days 28
+  HEALTH: venue Great American Music Hall, kind short, scraped 11, furthest 2027-01-22, days 21
+  HEALTH: venue Keys Jazz Bistro, kind short, scraped 14, furthest 2027-01-22, days 21
+  HEALTH: venue Madrone Art Bar, kind short, scraped 44, furthest 2027-01-26, days 25
+  HEALTH: venue The Lost Church, kind short, scraped 20, furthest 2027-01-29, days 28
+  HEALTH: venue Uptown Theatre Napa, kind short, scraped 13, furthest 2027-01-29, days 28
+  HEALTH: venue Don't Tell Comedy, kind note, text its page could not be read today (ChallengeError: challenge status 403 from https://www.donttellcomedy.com/cities/san-francisco/)
   band edits: 5
-  Act keys: 889 rows with acts, 84 first seen today (84 upcoming)
-  note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/full-circle-boys-brick-and-mortar-
-  Posters: 0 show(s) had none, 0 still do; 24 page(s) opened; {"the show's own page": 56, "the act's own photo": 2}
-  Picks: 7 candidates, 5 with a Deezer match; top buzz: Jodeci - 35th Anniversary To (147,650); ILLENIUM (18+) (131,023); AJ McLean presents Alexander (19,973); Pepper w/ Bumpin Uglies (17,967); STS9 - 1/15 (18+) (3,457)
-  Map: 78 of 79 rooms have a spot; none for: Greek Theatre Berkeley
-  News: 2 new line(s): 3 new venues on the calendar: The Guild Theatre, Shoreline Amphitheatre and Toyota Pavilion at Concord.; Further Out: Uptown Theatre Napa, Napa Music Hall, Mystic Theatre and 1 more — new on the calendar. Tap Further Out.
-Archive: +0 new past show(s), 4 total in archive.json
-  Pages: 974 show pages, 79 venue pages; 0 festival pages; hubs tonight 4, week 24, weekend 15 (/bayarea)
-Wrote 974 Bay Area shows across 55 venues ({'ticketmaster': 974}); 79 rooms in venues.json
-     115  Punch Line Comedy Club - San Francisco
+  Act keys: 1269 rows with acts, 645 first seen today (645 upcoming)
+  note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/sts9-the-independent-tickets/14287
+  Posters: 50 show(s) had none, 35 still do; 46 page(s) opened; {"the show's own page": 46, "the act's own photo": 2}
+  Posters still missing: Club Fox 16, Keys Jazz Bistro 12, Madrone Art Bar 7
+  Picks: 10 candidates, 7 with a Deezer match; top buzz: Jodeci - 35th Anniversary To (147,650); ILLENIUM (131,023); CAKE - United for Ukraine (105,658); CAKE - United for Ukraine (105,658); AJ McLean presents Alexander (19,973)
+  Map: 89 of 89 rooms have a spot
+  News: 2 new line(s): 28 new venues on the calendar: Punch Line San Francisco, Yoshi's, Tommy T's and 25 more.; Further Out: Bankhead Theater — new on the calendar. Tap Further Out.
+Archive: +7 new past show(s), 11 total in archive.json
+  Pages: 1458 show pages, 89 venue pages; 0 festival pages; hubs tonight 11, week 82, weekend 42 (/bayarea)
+Wrote 1458 Bay Area shows across 70 venues ({'ticketmaster': 819, 'venue feed': 639}); 89 rooms in venues.json
+     115  Punch Line San Francisco
      113  Cobb's Comedy Club
       91  The Independent
-      45  The Fillmore
-      44  August Hall
-      41  Brick and Mortar Music Hall
-      41  The Castro Theatre
-      40  Uptown Theatre Napa
-      38  Cafe Du Nord
-      34  The Chapel
-      25  Fox Theater - Oakland
+      69  Yoshi's
+      51  Tommy T's
+      45  Biscuits & Blues
+      45  August Hall
+      44  The Castro Theatre
+      44  The Fillmore
+      43  Madrone Art Bar
+      41  Uptown Theatre Napa
+      40  Brick & Mortar Music Hall
+      38  The Chapel
+      38  Cafe du Nord
+      31  Firehouse Arts Center
+      29  Rancho Nicasio
+      29  The Guild Theatre
+      26  Bankhead Theater
+      25  Fox Theater Oakland
       23  The Masonic
-      23  The Guild Theatre
+      23  The Warfield
+      21  Dawn Club
+      20  The Lost Church
+      20  The Sound Room
+      19  The UC Theatre
       19  The Regency Ballroom
-      17  Feinstein's at The Nikko
-      17  Warfield
-      16  Historic BAL Theatre
+      17  Napa Music Hall
+      17  Feinstein's at the Nikko
+      16  Boom Boom Room
+      16  Club Fox
+      16  Historic Bal Theatre
       16  Oakland Arena
-      15  Napa Music Hall
+      15  Great American Music Hall
       15  Palace of Fine Arts
       14  Cornerstone
       14  War Memorial Opera House
-      12  Bimbo's 365 Club
-      10  The UC Theatre
-      10  Swedish American Hall
-      10  Rickshaw Stop
-       9  Bill Graham Civic Auditorium
-       9  Neck of the Woods
-       8  Davies Symphony Hall
-       8  Chase Center
-       7  The Midway
-       7  Great American Music Hall
-       7  Curran Theatre
-       7  Greek Theatre-U.C. Berkeley
-       7  Shoreline Amphitheatre
-       6  Golden Gate Theater
-       4  Brick & Mortar Music Hall
-       4  Mystic Theatre
-       4  Golden Gate Park
-       3  Zellerbach Auditorium
+      13  The Midway
+      13  Bimbo's 365 Club
+      12  Keys Jazz Bistro
+      11  Bill Graham Civic Auditorium

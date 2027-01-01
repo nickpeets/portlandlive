@@ -1,17 +1,11 @@
 {
-  "generated": "2027-01-01T11:03:31+00:00",
+  "generated": "2027-01-01T11:08:32+00:00",
   "city": "Bay Area",
   "venues": [
     {
       "name": "1015 Folsom",
-      "neighborhood": "San Francisco",
+      "neighborhood": "SoMa",
       "address": "1015 Folsom Street, San Francisco, CA 94103",
-      "shows": 1
-    },
-    {
-      "name": "888 Garage",
-      "neighborhood": "San Francisco",
-      "address": "888 Marin St, San Francisco, CA 94124",
       "shows": 1
     },
     {
@@ -19,6 +13,12 @@
       "neighborhood": "Berkeley",
       "address": "924 Gilman St, Berkeley, CA 94710",
       "shows": 0
+    },
+    {
+      "name": "Alameda Comedy Club",
+      "neighborhood": "Alameda",
+      "address": "2431 Central Ave, Alameda, CA 94501",
+      "shows": 7
     },
     {
       "name": "Ashkenaz",
@@ -30,25 +30,43 @@
       "name": "August Hall",
       "neighborhood": "Union Square",
       "address": "420 Mason St, San Francisco, CA 94102",
-      "shows": 44
+      "shows": 45
+    },
+    {
+      "name": "Bankhead Theater",
+      "neighborhood": "Livermore",
+      "address": "2400 First St, Livermore, CA 94550",
+      "shows": 26
+    },
+    {
+      "name": "Benders Bar",
+      "neighborhood": "Mission",
+      "address": "806 S Van Ness Ave, San Francisco, CA 94110",
+      "shows": 0
     },
     {
       "name": "Bill Graham Civic Auditorium",
       "neighborhood": "Civic Center",
       "address": "99 Grove St, San Francisco, CA 94102",
-      "shows": 9
+      "shows": 11
     },
     {
       "name": "Bimbo's 365 Club",
       "neighborhood": "North Beach",
       "address": "1025 Columbus Ave, San Francisco, CA 94133",
-      "shows": 12
+      "shows": 13
+    },
+    {
+      "name": "Biscuits & Blues",
+      "neighborhood": "Union Square",
+      "address": "401 Mason St, San Francisco, CA 94102",
+      "shows": 45
     },
     {
       "name": "Boom Boom Room",
       "neighborhood": "Fillmore",
       "address": "1601 Fillmore St, San Francisco, CA 94115",
-      "shows": 0
+      "shows": 16
     },
     {
       "name": "Bottom of the Hill",
@@ -60,24 +78,12 @@
       "name": "Brick & Mortar Music Hall",
       "neighborhood": "Mission",
       "address": "1710 Mission St, San Francisco, CA 94103",
-      "shows": 4
-    },
-    {
-      "name": "Brick and Mortar Music Hall",
-      "neighborhood": "San Francisco",
-      "address": "1710 Mission Street , San Francisco, CA 94103",
-      "shows": 41
+      "shows": 40
     },
     {
       "name": "Cafe du Nord",
       "neighborhood": "Castro",
       "address": "2174 Market St, San Francisco, CA 94114",
-      "shows": 0
-    },
-    {
-      "name": "Cafe Du Nord",
-      "neighborhood": "San Francisco",
-      "address": "2174 Market St., San Francisco, CA 94114",
       "shows": 38
     },
     {
@@ -85,6 +91,18 @@
       "neighborhood": "Mission Bay",
       "address": "1 Warriors Way, San Francisco, CA 94158",
       "shows": 8
+    },
+    {
+      "name": "Cheaper Than Therapy",
+      "neighborhood": "Union Square",
+      "address": "533 Sutter St, San Francisco, CA 94102",
+      "shows": 10
+    },
+    {
+      "name": "Club Fox",
+      "neighborhood": "Redwood City",
+      "address": "2209 Broadway, Redwood City, CA 94063",
+      "shows": 16
     },
     {
       "name": "Cobb's Comedy Club",
@@ -106,15 +124,21 @@
     },
     {
       "name": "Curran Theatre",
-      "neighborhood": "San Francisco",
+      "neighborhood": "Civic Center",
       "address": "445 Geary St, San Francisco, CA 94102",
       "shows": 7
     },
     {
       "name": "Davies Symphony Hall",
-      "neighborhood": "San Francisco",
+      "neighborhood": "Civic Center",
       "address": "201 Van Ness Ave., San Francisco, CA 94102",
       "shows": 8
+    },
+    {
+      "name": "Dawn Club",
+      "neighborhood": "SoMa",
+      "address": "10 Annie St, San Francisco, CA 94105",
+      "shows": 21
     },
     {
       "name": "DNA Lounge",
@@ -129,22 +153,22 @@
       "shows": 0
     },
     {
-      "name": "Feinstein's at The Nikko",
-      "neighborhood": "San Francisco",
-      "address": "222 Mason Street, San Francisco, CA 94102",
+      "name": "Feinstein's at the Nikko",
+      "neighborhood": "Union Square",
+      "address": "222 Mason St, San Francisco, CA 94102",
       "shows": 17
     },
     {
-      "name": "Fox Theater - Oakland",
-      "neighborhood": "Oakland",
-      "address": "1807 Telegraph Ave, Oakland, CA 94612",
-      "shows": 25
+      "name": "Firehouse Arts Center",
+      "neighborhood": "Pleasanton",
+      "address": "4444 Railroad Ave, Pleasanton, CA 94566",
+      "shows": 31
     },
     {
       "name": "Fox Theater Oakland",
       "neighborhood": "Uptown Oakland",
       "address": "1807 Telegraph Ave, Oakland, CA 94612",
-      "shows": 0
+      "shows": 25
     },
     {
       "name": "Freight & Salvage",
@@ -154,13 +178,13 @@
     },
     {
       "name": "Golden Gate Park",
-      "neighborhood": "San Francisco",
+      "neighborhood": "Civic Center",
       "address": "Golden Gate Park, San Francisco, CA 94102",
       "shows": 4
     },
     {
-      "name": "Golden Gate Theater",
-      "neighborhood": "San Francisco",
+      "name": "Golden Gate Theatre",
+      "neighborhood": "Civic Center",
       "address": "1 Taylor St., San Francisco, CA 94102",
       "shows": 6
     },
@@ -168,31 +192,31 @@
       "name": "Great American Music Hall",
       "neighborhood": "Tenderloin",
       "address": "859 O'Farrell St, San Francisco, CA 94109",
-      "shows": 7
+      "shows": 15
     },
     {
       "name": "Greek Theatre Berkeley",
       "neighborhood": "Berkeley",
       "address": "2001 Gayley Rd, Berkeley, CA 94720",
-      "shows": 0
-    },
-    {
-      "name": "Greek Theatre-U.C. Berkeley",
-      "neighborhood": "Berkeley",
-      "address": "2001 Gayley Road, Berkeley, CA 94720",
       "shows": 7
     },
     {
-      "name": "Historic BAL Theatre",
+      "name": "Historic Bal Theatre",
       "neighborhood": "San Leandro",
       "address": "14808 E 14th Street, San Leandro, CA 94578",
       "shows": 16
     },
     {
+      "name": "HopMonk Tavern Novato",
+      "neighborhood": "Novato",
+      "address": "224 Vintage Way, Novato, CA 94945",
+      "shows": 0
+    },
+    {
       "name": "Hotel Utah Saloon",
       "neighborhood": "SoMa",
       "address": "500 4th St, San Francisco, CA 94107",
-      "shows": 0
+      "shows": 11
     },
     {
       "name": "Ivy Room",
@@ -201,10 +225,28 @@
       "shows": 0
     },
     {
+      "name": "Keys Jazz Bistro",
+      "neighborhood": "North Beach",
+      "address": "498 Broadway, San Francisco, CA 94133",
+      "shows": 12
+    },
+    {
       "name": "Kilowatt",
       "neighborhood": "Mission",
       "address": "3160 16th St, San Francisco, CA 94103",
       "shows": 0
+    },
+    {
+      "name": "Lesher Center for the Arts",
+      "neighborhood": "Walnut Creek",
+      "address": "1601 Civic Dr, Walnut Creek, CA 94596",
+      "shows": 0
+    },
+    {
+      "name": "Madrone Art Bar",
+      "neighborhood": "NoPa",
+      "address": "500 Divisadero St, San Francisco, CA 94117",
+      "shows": 43
     },
     {
       "name": "Make-Out Room",
@@ -214,7 +256,7 @@
     },
     {
       "name": "Marines' Memorial Theatre",
-      "neighborhood": "San Francisco",
+      "neighborhood": "Civic Center",
       "address": "609 Sutter Street, San Francisco, CA 94102",
       "shows": 1
     },
@@ -228,7 +270,7 @@
       "name": "Napa Music Hall",
       "neighborhood": "Napa",
       "address": "1030 Main Street, Napa, CA 94559",
-      "shows": 15
+      "shows": 17
     },
     {
       "name": "Napa Valley Expo",
@@ -240,7 +282,7 @@
       "name": "Neck of the Woods",
       "neighborhood": "Inner Richmond",
       "address": "406 Clement St, San Francisco, CA 94118",
-      "shows": 9
+      "shows": 10
     },
     {
       "name": "Oakland Arena",
@@ -250,55 +292,61 @@
     },
     {
       "name": "Oracle Park",
-      "neighborhood": "San Francisco",
+      "neighborhood": "SoMa",
       "address": "24 Willie Mays Plaza, San Francisco, CA 94107",
       "shows": 1
     },
     {
-      "name": "Orpheum Theatre-San Francisco",
-      "neighborhood": "San Francisco",
+      "name": "Orpheum Theatre San Francisco",
+      "neighborhood": "Civic Center",
       "address": "1192 Market St., San Francisco, CA 94102",
       "shows": 2
     },
     {
       "name": "Palace of Fine Arts",
       "neighborhood": "Marina",
-      "address": "3601 Lyon St, San Francisco, CA 94123",
+      "address": "3301 Lyon St, San Francisco, CA 94123",
       "shows": 15
     },
     {
       "name": "Paramount Theatre Oakland",
       "neighborhood": "Uptown Oakland",
       "address": "2025 Broadway, Oakland, CA 94612",
-      "shows": 3
+      "shows": 4
+    },
+    {
+      "name": "Piedmont Piano Company",
+      "neighborhood": "Uptown Oakland",
+      "address": "1728 San Pablo Ave, Oakland, CA 94612",
+      "shows": 7
     },
     {
       "name": "Pier 48",
-      "neighborhood": "San Francisco",
+      "neighborhood": "Mission Bay",
       "address": "Pier 48, Shed A, San Francisco, CA 94158",
       "shows": 2
     },
     {
-      "name": "Pier 80 - San Francisco",
-      "neighborhood": "San Francisco",
+      "name": "Pier 80",
+      "neighborhood": "Bayview",
       "address": "401 Cesar Chavez, San Francisco, CA 94124",
       "shows": 2
-    },
-    {
-      "name": "Punch Line Comedy Club - San Francisco",
-      "neighborhood": "San Francisco",
-      "address": "444 Battery Street, San Francisco, CA 94111",
-      "shows": 115
     },
     {
       "name": "Punch Line San Francisco",
       "neighborhood": "Financial District",
       "address": "444 Battery St, San Francisco, CA 94111",
-      "shows": 0
+      "shows": 115
+    },
+    {
+      "name": "Rancho Nicasio",
+      "neighborhood": "Nicasio",
+      "address": "1 Old Rancheria Rd, Nicasio, CA 94946",
+      "shows": 29
     },
     {
       "name": "Red Devil Lounge",
-      "neighborhood": "San Francisco",
+      "neighborhood": "Polk Gulch",
       "address": "1695 Polk Street, San Francisco, CA 94109",
       "shows": 2
     },
@@ -317,7 +365,7 @@
     {
       "name": "Shoreline Amphitheatre",
       "neighborhood": "Mountain View",
-      "address": "One Amphitheatre Parkway, Mountain View, CA 94043",
+      "address": "1 Amphitheatre Pkwy, Mountain View, CA 94043",
       "shows": 7
     },
     {
@@ -336,31 +384,43 @@
       "name": "Sweetwater Music Hall",
       "neighborhood": "Mill Valley",
       "address": "19 Corte Madera Ave, Mill Valley, CA 94941",
+      "shows": 4
+    },
+    {
+      "name": "The Back Room",
+      "neighborhood": "Berkeley",
+      "address": "1984 Bonita Ave, Berkeley, CA 94704",
       "shows": 0
     },
     {
       "name": "The Castro Theatre",
       "neighborhood": "Castro",
       "address": "429 Castro St, San Francisco, CA 94114",
-      "shows": 41
+      "shows": 44
     },
     {
       "name": "The Chapel",
       "neighborhood": "Mission",
       "address": "777 Valencia St, San Francisco, CA 94110",
-      "shows": 34
+      "shows": 38
     },
     {
       "name": "The Fillmore",
       "neighborhood": "Fillmore",
       "address": "1805 Geary Blvd, San Francisco, CA 94115",
-      "shows": 45
+      "shows": 44
+    },
+    {
+      "name": "The Function",
+      "neighborhood": "Mid-Market",
+      "address": "1414 Market St, San Francisco, CA 94102",
+      "shows": 0
     },
     {
       "name": "The Guild Theatre",
       "neighborhood": "Menlo Park",
       "address": "949 El Camino Real, Menlo Park, CA 94025",
-      "shows": 23
+      "shows": 29
     },
     {
       "name": "The Independent",
@@ -375,6 +435,18 @@
       "shows": 0
     },
     {
+      "name": "The Lab",
+      "neighborhood": "Mission",
+      "address": "2948 16th St, San Francisco, CA 94103",
+      "shows": 5
+    },
+    {
+      "name": "The Lost Church",
+      "neighborhood": "North Beach",
+      "address": "988 Columbus Ave, San Francisco, CA 94133",
+      "shows": 20
+    },
+    {
       "name": "The Masonic",
       "neighborhood": "Nob Hill",
       "address": "1111 California St, San Francisco, CA 94108",
@@ -382,9 +454,9 @@
     },
     {
       "name": "The Midway",
-      "neighborhood": "San Francisco",
+      "neighborhood": "Dogpatch",
       "address": "900 Marin St, San Francisco, CA 94124",
-      "shows": 7
+      "shows": 13
     },
     {
       "name": "The New Parish",
@@ -399,40 +471,40 @@
       "shows": 19
     },
     {
+      "name": "The Sound Room",
+      "neighborhood": "Uptown Oakland",
+      "address": "3022 Broadway, Oakland, CA 94611",
+      "shows": 20
+    },
+    {
       "name": "The Starry Plough",
       "neighborhood": "Berkeley",
       "address": "3101 Shattuck Ave, Berkeley, CA 94705",
       "shows": 0
     },
     {
-      "name": "The Theater at Bill Graham Civic Auditorium",
-      "neighborhood": "San Francisco",
-      "address": "99 Grove Street, San Francisco, CA 94102",
-      "shows": 2
-    },
-    {
       "name": "The UC Theatre",
       "neighborhood": "Berkeley",
       "address": "2036 University Ave, Berkeley, CA 94704",
-      "shows": 10
+      "shows": 19
     },
     {
       "name": "The Warfield",
       "neighborhood": "Mid-Market",
       "address": "982 Market St, San Francisco, CA 94102",
-      "shows": 0
-    },
-    {
-      "name": "Thee Parkside",
-      "neighborhood": "Potrero Hill",
-      "address": "1600 17th St, San Francisco, CA 94107",
-      "shows": 0
+      "shows": 23
     },
     {
       "name": "Thee Stork Club",
       "neighborhood": "Uptown Oakland",
       "address": "2330 Telegraph Ave, Oakland, CA 94612",
       "shows": 0
+    },
+    {
+      "name": "Tommy T's",
+      "neighborhood": "Pleasanton",
+      "address": "5104 Hopyard Rd, Pleasanton, CA 94588",
+      "shows": 51
     },
     {
       "name": "Toyota Pavilion at Concord",
@@ -444,31 +516,19 @@
       "name": "Uptown Theatre Napa",
       "neighborhood": "Napa",
       "address": "1350 3rd St, Napa, CA 94559",
-      "shows": 40
+      "shows": 41
     },
     {
       "name": "War Memorial Opera House",
-      "neighborhood": "San Francisco",
+      "neighborhood": "Civic Center",
       "address": "301 Van Ness Avenue, San Francisco, CA 94102",
       "shows": 14
-    },
-    {
-      "name": "Warfield",
-      "neighborhood": "San Francisco",
-      "address": "982 Market St., San Francisco, CA 94102",
-      "shows": 17
     },
     {
       "name": "Yoshi's",
       "neighborhood": "Jack London Square",
       "address": "510 Embarcadero West, Oakland, CA 94607",
-      "shows": 0
-    },
-    {
-      "name": "Yoshi's Oakland",
-      "neighborhood": "Oakland",
-      "address": "510 Embarcadero West, Oakland, CA 94621",
-      "shows": 1
+      "shows": 69
     },
     {
       "name": "Zellerbach Auditorium",
