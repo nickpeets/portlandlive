@@ -4,6 +4,11 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- No stray backslash in show names; Edit details in the app
+Nick: "there is a \ in the show listing i cant edit". Google calendars write a comma as `\,`, and the Switchback and Wild Hare readers kept the
+backslash in the show's name. They read it properly now (a check in test_parsers.py holds it), and the one listing it had reached is fixed.
+The app's show page had no Edit details button: it sits in the part of the website's page that the app hides. Moderators get it there now.
+
 ### 2027-01-01 -- The website's show page: the poster first, one card to act on
 Nick asked what a show page would look like "with a poster, without a poster", found the first version "a little bit too much information",
 and picked this one over the old page. The whole poster (or the city's moving raindrop) hangs in the rain. Beside it, or sliding over it on
