@@ -79,7 +79,7 @@ def build(r):
               "If there&rsquo;s a show you&rsquo;d like to push, I&rsquo;d be glad to set one up.</p>") if giveaway else ""
 
     text = (f"{hi}\n\n"
-            f"I'm Nick. I run Rain Or Shows (rainorshows.com), {what} pulled nightly from the venues' own calendars. {where_t}\n\n"
+            f"I'm Nick. I run Rain Or Shows (rainorshows.com), {what}. {where_t}\n\n"
             "A few things, no strings attached:\n"
             "- It's free, and always will be for venues. No listing fees, no ads.\n"
             "- If anything's wrong (a time, a poster, a cancelled show), reply here or write corrections@rainorshows.com and we'll fix it.\n"
@@ -89,8 +89,8 @@ def build(r):
             "If you'd rather not hear from me again, just reply \"no thanks.\"\n")
     body = ("<div style=\"font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;color:#222;max-width:600px\">"
             f"<p>{html.escape(hi)}</p>"
-            f"<p>I&rsquo;m Nick. I run Rain Or Shows (<a href=\"https://rainorshows.com\">rainorshows.com</a>), {html.escape(what)} "
-            f"pulled nightly from the venues&rsquo; own calendars. {where_h}</p>"
+            f"<p>I&rsquo;m Nick. I run Rain Or Shows (<a href=\"https://rainorshows.com\">rainorshows.com</a>), {html.escape(what)}. "
+            f"{where_h}</p>"
             "<p>A few things, no strings attached:</p><ul style=\"padding-left:20px\">"
             "<li><strong>It&rsquo;s free, and always will be for venues.</strong> No listing fees, no ads.</li>"
             "<li><strong>If anything&rsquo;s wrong</strong> (a time, a poster, a cancelled show), reply here or write "
