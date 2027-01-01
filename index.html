@@ -16598,7 +16598,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-more{border-top:1px solid #e6dbc3;margin:4px 8px 0;padding:10px 4px 6px;font-family:'Bitter',serif;font-size:13px;color:#6b5444}
 .city-more a{color:var(--rust-text)}
 .city-scrim{position:fixed;inset:0;background:rgba(36,26,18,.45);z-index:1999}.city-scrim.is-web{background:transparent}   /* the right end of the header is kept for the city switch */
-#appTabs .tab-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;line-height:18px;text-align:center;letter-spacing:0}
+#appTabs .tab-badge{position:absolute;top:calc(50% - 25px);left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;line-height:18px;text-align:center;letter-spacing:0}
 #appTabs .tab-badge[hidden]{display:none}
 /* The feed-top folds (Latest photos, People you may know) were drawn for the green site: white-on-cream ghosts here. */
 html.ros-app .ph-strip-head{background:#fffaf0;border:1px solid #e4d8bd;color:#3a2a1e;border-radius:14px}
@@ -16619,7 +16619,7 @@ html.ros-app .sw-when{color:#f3b07c}
 html.ros-app .sw-chip{font-size:12px;padding:2px 8px;border-color:rgba(243,234,215,.7)}
 html.ros-app .sw-tally{color:#d9cdb4}
 html.ros-app .sw-more{right:18px;bottom:18px}
-html.ros-app .sw-acts{padding:12px 16px 10px}
+html.ros-app .sw-acts{padding:12px 16px}
 html.ros-app .sw-card{box-shadow:0 8px 24px rgba(74,53,38,.28)}
 
 /* ---- App list rows (Following / Venue / Band / You): date block, poster thumb, title, venue + time ---- */
@@ -16833,10 +16833,11 @@ html.ros-app .pf-page{color:#4a3526}
    Body text 16px+, titles 19px+, darker inks on cream. */
 html.ros-app.ros-inset{--sat:0px !important;--sab:0px !important;--tabpad:6px !important;--tabbar:56px !important}
 /* Tab bar: 58pt of icons + labels, then only the home-indicator inset. */
-html.ros-app #appTabs{align-items:flex-start}
+/* Icon and label sit in the middle of the whole bar, nudged up a hair for the home indicator, so the space above and below matches. */
+html.ros-app #appTabs{align-items:stretch;padding-bottom:calc(var(--tabpad) * .2)}
 /* Jan 1 2027 (Nick: "a color to distinguish the two sets of buttons"): the bar wears the city's header color, so it
    never reads as one group with Swipe's round buttons. The open tab's icon sits on a cream pill. */
-html.ros-app #appTabs button{height:50px;min-height:50px;font-size:11.5px;gap:1px;color:rgba(251,246,234,.88);padding-top:3px}
+html.ros-app #appTabs button{height:auto;min-height:0;font-size:11.5px;line-height:15px;gap:2px;color:rgba(251,246,234,.88)}
 html.ros-app #appTabs button.on{color:#fbf6ea}
 html.ros-app #appTabs button.on svg{background:#fbf6ea;color:var(--water-dd)}
 html.ros-app #appTabs .tab-badge{box-shadow:0 0 0 1.5px #fbf6ea}
