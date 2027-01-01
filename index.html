@@ -458,6 +458,29 @@ html.ros-app .bph-ask{color:#3a2a1e;font-size:15px}
 .bp-claim-q{font-family:'Alfa Slab One',serif;font-size:20px;margin-bottom:10px}
 .bp-claim{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--forest);border-radius:999px;padding:11px 24px;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;box-shadow:0 3px 10px rgba(20,40,30,.25)}
 .bp-claim:hover{background:#fff}
+button.bp-claim{border:0;cursor:pointer}button.bp-claim:disabled{opacity:.6}
+.cl-form{max-width:460px;margin:0 auto;display:grid;gap:12px}
+.cl-form input{width:100%;box-sizing:border-box;padding:14px 16px;border:2px solid transparent;border-radius:12px;background:#fff;color:var(--ink);font:400 17px 'Bitter',Georgia,serif}
+.cl-form input::placeholder{color:#6d5b4b}.cl-form input:focus-visible{outline:3px solid #ffff00;outline-offset:1px}
+.cl-h{font-family:'Alfa Slab One',serif;font-size:20px;margin-top:10px}
+.cl-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cl-pick{min-height:52px;border:2px solid currentColor;border-radius:12px;background:none;color:inherit;font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;cursor:pointer}
+.cl-pick[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--forest)}
+.cl-form .bp-claim{justify-content:center;margin-top:8px;padding:15px 24px;font-size:18px}
+.cl-msg{font-size:16px;min-height:1.3em}
+.mw-card .mw-sizes{display:flex;gap:8px;margin:18px 0}
+.mi-card.mw-card .mw-sizes button{flex:1;height:56px;border:2px solid #4a3526;border-radius:12px;background:none;color:#4a3526;font-size:20px;padding:0}
+.mi-card.mw-card .mw-sizes button[aria-pressed=true]{background:#2f453a;border-color:#2f453a;color:#f3ead7}
+.mi-card .mi-yes:disabled{opacity:.5}
+.mw-line{color:var(--cream);margin:12px 0;font-family:'Bitter',Georgia,serif;font-size:16px}
+.mw-line button{border:0;background:none;padding:6px 0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html.ros-app .mw-line{color:#3a2a1e}
+.sub-page .cl-pick{color:var(--cream)}
+.mt-show{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+.mt-when{font-family:'Oswald',sans-serif;font-size:16px;color:var(--rust)}
+.mt-n{font-family:'Alfa Slab One',serif;font-size:26px;margin:2px 0 12px}
+.mt-row{display:grid;grid-template-columns:34px 1fr 34px;gap:12px;align-items:center;font:600 18px 'Oswald',sans-serif;margin-top:8px}
+.mt-row i{display:block;height:22px;border-radius:6px;background:var(--rust)}.mt-row span:last-child{text-align:right}
 .bp-claim-sub{margin-top:10px;font-size:14px;opacity:.85}
 .bp-fix-top{margin:8px 0 26px;border-top:0;border:1px solid rgba(243,234,215,.4);border-radius:14px}
 .bp-fixline{margin-top:16px;font-size:13px;opacity:.75}.bp-fixline a{color:var(--cream);text-decoration:underline}
@@ -4767,9 +4790,7 @@ async function renderBandRoute(slug){
   if(!document.documentElement.classList.contains('ros-app')) mountBandPhotos(wrap, past);
   if(past.length){
     const ps = document.createElement('section'); ps.className = 'bp-past';
-    const more0 = (prof && prof.past || []).map(x => ({date: x[0], t: '<span class="bp-tk" title="' + esc(x[1] + ', ' + x[2]) + '"><b>' + esc(bpShortDate(x[0])) + '</b>' + esc(x[1]) + '</span>'}));
-    const chips = past.map(s => ({date: s.date, t: '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>'}))
-      .concat(more0).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).map(x => x.t);
+    const chips = past.slice().reverse().map(s => '<a class="bp-tk" href="#/show/' + encodeURIComponent(s._slug) + '"><b>' + esc(bpShortDate(s.date)) + '</b>' + esc(bpShortVenue(s.venue)) + '</a>');
     const keep = 14, hidden = Math.max(0, chips.length - keep);
     ps.innerHTML = '<h3 class="bp-sec">The run so far <small>' + chips.length + ' past show' + (chips.length === 1 ? '' : 's') + '</small></h3>'
       + '<div class="bp-tl">' + (hidden ? '<button type="button" class="bp-tk bp-more"><b>+' + hidden + '</b>earlier</button>' : '') + chips.slice(hidden).join('') + '</div>';
@@ -4786,10 +4807,11 @@ async function renderBandRoute(slug){
   const mail = function(subj, body){ return 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] ' + subj + ': ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n'); };
   const fx = document.createElement('div'); fx.className = 'bp-fix';
   // Claim is the big one (Nick: "make the claim this page stand out more").
-  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : claimBoxHtml('band', name, url)
+  fx.innerHTML = ver ? '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>' : claimFormHtml()
     + '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail('Band page fix', 'What should change (name, a show that isn\u2019t theirs, a missing show):\n')) + '">Tell us</a></div>';
   if(!ver && CLAIM_FOR === 'band:' + slug){ fx.classList.add('bp-fix-top'); wrap.prepend(fx); }
   else wrap.appendChild(fx);
+  bindClaimForm(fx, name, slug);
   bandAdminPanel(wrap, slug, name, all);
 }
 // Fan photos on a band page (Dec 30 2026, Nick: "not a stockpile, but maybe a mention"): the newest few photos and
@@ -4833,7 +4855,8 @@ async function mountBandPhotos(wrap, past){
 }
 // Claiming a band or venue page happens on the website only (Dec 29 2026, Nick). The app shows one small link
 // here (appClaimLink) ending in ?claim=1, which puts the claim box at the top of that page instead of the bottom.
-// No sign-in: a claim is an email, and the address is written out for anyone without a mail app.
+// No sign-in. A band fills in a short form (Jan 1 2027, claimFormHtml); a venue's claim is still an email, with the
+// address written out for anyone without a mail app.
 const CLAIM_FOR = (function(){
   try{
     if(!/[?&]claim=1(&|$)/.test(location.hash) && !/[?&]claim=1(&|$)/.test(location.search)) return '';
@@ -4844,19 +4867,186 @@ function appClaimLink(type, slug){
   const u = appWebUrl('#/' + type + '/' + encodeURIComponent(slug) + '?claim=1');
   return u ? '<a class="ap-claim" href="' + esc(u) + '" target="_blank" rel="noopener">Is this ' + (type === 'venue' ? 'your venue' : 'you') + '? Claim it on our website <span aria-hidden="true">\u2197</span></a>' : '';
 }
-function claimMail(type, name, url){
-  const body = type === 'venue'
-    ? 'I work at this venue. My name and role:\n\nBest way to confirm it\u2019s us (a venue email address, or a website or Instagram that lists this one):\n'
-    : 'I\u2019m in this band. My name and role:\n\nBest way to confirm it\u2019s us (website, Bandcamp or Instagram that lists this email):\n';
-  return 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] Claim ' + type + ' page: ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n');
-}
 function claimBoxHtml(type, name, url){
-  const v = type === 'venue';
+  const body = 'I work at this venue. My name and role:\n\nBest way to confirm it\u2019s us (a venue email address, or a website or Instagram that lists this one):\n';
+  const mail = 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] Claim ' + type + ' page: ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n');
   return '<div class="bp-claim-q">Is this your ' + type + '?</div>'
-    + '<a class="bp-claim" href="' + esc(claimMail(type, name, url)) + '">' + (v ? '' : verDrop(16) + ' ') + 'Claim this page</a>'
-    + '<div class="bp-claim-sub">' + (v ? 'Tell us who you are and help keep your calendar right.' : 'Get the verified mark and help keep your shows right.') + '</div>'
+    + '<a class="bp-claim" href="' + esc(mail) + '">Claim this page</a>'
+    + '<div class="bp-claim-sub">Tell us who you are and help keep your calendar right.</div>'
     + '<div class="bp-claim-sub">The button opens an email to us. No mail app? Write to <b>corrections@rainorshows.com</b>.</div>';
 }
+// ===== BAND CLAIMS AND SAVED SHIRTS (Jan 1 2027) =====
+// Nick: ask about merch "when we are verifying the band", then "do you plan on buying merch? Let the band know"
+// right after I'm going. Fans pay at the merch table; nothing is sold here. supabase/schema-band-claims.sql.
+const MERCH_KINDS = [['shirts', 'Shirts'], ['records', 'Vinyl, CDs'], ['posters', 'Posters'], ['', 'Not yet']];
+const MERCH_SIZES = ['S', 'M', 'L', 'XL', '2X'];
+let CLAIM_DRAFT = null;   // {slug, v: [name, email, proof], merch: null | []}: the page can redraw while someone types
+function claimFormHtml(){
+  const inp = (n, type, label, max, ac) => '<input name="' + n + '" type="' + type + '" maxlength="' + max + '" autocomplete="' + ac + '" placeholder="' + label + '" aria-label="' + label + '" required>';
+  return '<form class="cl-form" novalidate><div class="bp-claim-q">Is this your band?</div>'
+    + inp('who', 'text', 'Your name', 80, 'name') + inp('email', 'email', 'Your email', 254, 'email') + inp('proof', 'text', 'Your band\u2019s Facebook or website', 300, 'off')
+    + '<div class="cl-h" id="clMerch">Got merch?</div><div class="cl-items" role="group" aria-labelledby="clMerch">'
+    + MERCH_KINDS.map(k => '<button type="button" class="cl-pick" data-cl="' + k[0] + '" aria-pressed="false">' + k[1] + '</button>').join('') + '</div>'
+    + '<button type="submit" class="bp-claim">' + verDrop(18) + ' Claim this page</button><div class="cl-msg" role="status"></div></form>';
+}
+function bindClaimForm(host, name, slug){
+  const f = host.querySelector('.cl-form'); if(!f) return;
+  if(!CLAIM_DRAFT || CLAIM_DRAFT.slug !== slug) CLAIM_DRAFT = {slug: slug, v: ['', '', ''], merch: null};
+  const d = CLAIM_DRAFT, ins = [f.elements.who, f.elements.email, f.elements.proof], say = f.querySelector('.cl-msg');
+  const paint = () => f.querySelectorAll('[data-cl]').forEach(b => { const k = b.getAttribute('data-cl'); b.setAttribute('aria-pressed', String(!!d.merch && (k ? d.merch.includes(k) : !d.merch.length))); });
+  ins.forEach((el, i) => { el.value = d.v[i]; el.addEventListener('input', () => { d.v[i] = el.value; }); });
+  paint();
+  f.addEventListener('click', function(e){
+    const b = e.target.closest('[data-cl]'); if(!b) return;
+    const k = b.getAttribute('data-cl'), was = d.merch || [];
+    d.merch = !k ? [] : was.includes(k) ? was.filter(x => x !== k) : was.concat(k);
+    if(k && !d.merch.length) d.merch = null;   // last one untapped: unanswered, not "Not yet"
+    paint();
+  });
+  f.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const v = ins.map(el => el.value.trim());
+    const miss = !v[0] ? [0, 'Add your name.'] : !/^\S+@\S+\.[a-z]{2,}$/i.test(v[1]) ? [1, 'Check your email address.'] : v[2].length < 3 ? [2, 'Add a page that shows it\u2019s your band.'] : null;
+    if(miss){ say.textContent = miss[1]; ins[miss[0]].focus(); return; }
+    if(!d.merch){ say.textContent = 'Got merch? Pick one, or Not yet.'; return; }
+    const sb = txClient(), btn = f.querySelector('[type=submit]');
+    btn.disabled = true; say.textContent = 'Sending\u2026';
+    const r = sb ? await safeRpc(sb.rpc('band_claim_send', { p_key: ArtistResolver.actKey(name), p_band: name, p_slug: slug, p_base: cityBase(), p_name: v[0], p_email: v[1], p_proof: v[2], p_merch: d.merch })) : {error: true};
+    btn.disabled = false;
+    if(r.error || r.data !== 'ok'){
+      say.textContent = r.data === 'bad' ? 'Check your email address and try again.' : 'That didn\u2019t go through. Write to corrections@rainorshows.com and we\u2019ll sort it out.';
+      return;
+    }
+    CLAIM_DRAFT = null;
+    f.outerHTML = '<div role="status"><div class="bp-claim-q">Got it, thanks!</div><div class="bp-claim-sub" style="font-size:17px">We check each one by hand, then email you at ' + esc(v[1]) + '.</div></div>';
+  });
+}
+// Waits for the database client, which loads after this script; null if it never comes.
+async function laterClient(){
+  let sb = txClient();
+  for(let i = 0; !sb && i < 25; i++){ await new Promise(function(r){ setTimeout(r, 200); }); sb = txClient(); }
+  return sb;
+}
+function subPage(title, html){
+  $('#resultCount').textContent = ''; clearTogglePills();
+  $('#results').innerHTML = '<div class="sub-page"><h1 class="sub-title">' + title + '</h1>' + html + '</div>';
+}
+// #/claim/<id>/<token>: the link in Nick's email. Nothing changes until a button is pressed, so a mail scanner that
+// opens links can't verify a band.
+async function renderClaimRoute(route){
+  subPage('One moment\u2026', '');
+  const sb = await laterClient(), r = sb ? await safeRpc(sb.rpc('band_claim_get', { p_id: route.id, p_token: route.token })) : {error: true};
+  if(parseRoute().type !== 'claim') return;
+  if(r.error){ subPage('Couldn\u2019t reach the server', '<p class="sub-lead">Reload and try the link again.</p>'); return; }
+  const c = r.data && r.data[0];
+  if(!c){ subPage('That link didn\u2019t work', '<p class="sub-lead">It isn\u2019t for a claim we know.</p>'); return; }
+  const page = '<a href="' + esc(c.base + '/#/band/' + encodeURIComponent(c.slug)) + '" style="color:inherit">See the page</a>';
+  const done = st => subPage(st === 'approved' ? esc(c.band_name) + ' is verified ' + verDrop(26) : 'You said no to this one', '<p class="sub-lead">We emailed ' + esc(c.contact_name) + '. ' + page + '</p>');
+  if(c.status !== 'pending'){ done(c.status); return; }
+  const kinds = MERCH_KINDS.filter(k => k[0] && (c.merch || []).includes(k[0])).map(k => k[1]).join(', ');
+  const proof = /^https?:\/\/\S+$/i.test(c.proof) ? c.proof : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(c.proof) ? 'https://' + c.proof : '';
+  subPage(esc(c.band_name), '<div class="mt-show" style="font:400 18px/1.6 \'Bitter\',Georgia,serif;overflow-wrap:anywhere"><b>' + esc(c.contact_name) + '</b><br>' + esc(c.email) + '<br>'
+    + (proof ? '<a href="' + esc(proof) + '" target="_blank" rel="noopener noreferrer" style="color:var(--rust)">' + esc(c.proof) + '</a>' : esc(c.proof)) + '<br>Merch: ' + (kinds || 'not yet') + '</div>'
+    + '<div class="cl-form" style="margin:0"><button type="button" class="bp-claim" data-yes="1">' + verDrop(18) + ' Approve</button><button type="button" class="cl-pick" data-yes="">Not them</button><div class="cl-msg sub-lead" role="status"></div></div><p class="sub-lead">' + page + '</p>');
+  const box = $('#results .cl-form');
+  box.addEventListener('click', async function(e){
+    const b = e.target.closest('[data-yes]'); if(!b) return;
+    box.querySelectorAll('button').forEach(x => { x.disabled = true; });
+    const q = await safeRpc(sb.rpc('band_claim_review', { p_id: route.id, p_token: route.token, p_yes: !!b.getAttribute('data-yes') }));
+    if(q.error || !q.data){ box.querySelectorAll('button').forEach(x => { x.disabled = false; }); box.querySelector('.cl-msg').textContent = 'That didn\u2019t save. Try again.'; return; }
+    await loadBandEdits(); if(parseRoute().type === 'claim') done(q.data);
+  });
+}
+// #/merch/<token>: a band's private page. How many of each size, per show; never who.
+async function renderMerchRoute(token){
+  subPage('One moment\u2026', '');
+  const sb = await laterClient(), r = sb ? await safeRpc(sb.rpc('merch_table', { p_token: token })) : {error: true};
+  if(parseRoute().type !== 'merch') return;
+  if(r.error){ subPage('Couldn\u2019t reach the server', '<p class="sub-lead">Reload and try the link again.</p>'); return; }
+  const m = r.data;
+  if(!m){ subPage('That link didn\u2019t work', '<p class="sub-lead">Use the one in the email that said you\u2019re verified.</p>'); return; }
+  const on = (m.items || []).includes('shirts'), by = {}, t = cityToday();
+  (m.wants || []).forEach(w => { if(w.slug.slice(0, 10) >= t) (by[w.slug] = by[w.slug] || {})[w.size] = w.n; });
+  // Their dates: this city's are loaded, the other cities' are fetched.
+  const mine = s => (s.date || '') >= t && showActs(s).some(n => ArtistResolver.actKey(n) === m.key);
+  const far = await Promise.all(Object.keys(CITIES).filter(k => k !== currentCity()).map(k => fetch(CITIES[k].base + '/shows.json').then(x => x.json()).then(x => x.shows || []).catch(() => [])));
+  if(parseRoute().type !== 'merch') return;
+  const shows = sortShows([].concat.apply(state.shows, far).filter(mine));
+  subPage(esc(m.band), '<p class="sub-lead" style="font-size:18px">' + (on ? 'Fans who tap I\u2019m going tell you their size. They pay at your table.' : 'The shirt question is off.') + '</p>'
+    + (!on ? '' : shows.length ? shows.map(function(s){
+        const c = by[s._slug || makeSlug(s)] || {}, tot = MERCH_SIZES.reduce((a, z) => a + (c[z] || 0), 0), top = Math.max(1, ...MERCH_SIZES.map(z => c[z] || 0));
+        return '<div class="mt-show"><div class="mt-when">' + esc(bpShortDate(s.date)) + ' \u00b7 ' + esc(s.venue || '') + '</div><div class="mt-n">' + (tot ? tot + (tot === 1 ? ' wants a shirt' : ' want a shirt') : 'No shirts yet') + '</div>'
+          + (tot ? MERCH_SIZES.map(z => '<div class="mt-row"><span>' + z + '</span><i style="width:' + Math.round((c[z] || 0) / top * 100) + '%"></i><span>' + (c[z] || 0) + '</span></div>').join('') : '') + '</div>';
+      }).join('') : '<p class="sub-lead">No shows coming up yet. Counts show here once one is listed.</p>')
+    + '<button type="button" class="cl-pick" style="padding:0 22px" data-mt>' + (on ? 'Stop asking about shirts' : 'Ask fans about shirts') + '</button><div class="cl-msg sub-lead" role="status"></div>');
+  $('#results [data-mt]').addEventListener('click', async function(e){
+    e.target.disabled = true;
+    const q = await safeRpc(sb.rpc('merch_table_shirts', { p_token: token, p_on: !on }));
+    if(q.error || !q.data){ e.target.disabled = false; $('#results .cl-msg').textContent = 'That didn\u2019t save. Try again.'; return; }
+    MERCH_BANDS = null; if(parseRoute().type === 'merch') renderMerchRoute(token);
+  });
+}
+let MERCH_BANDS = null;
+function merchBands(){
+  const sb = txClient(); if(!sb) return Promise.resolve(new Set());
+  if(!MERCH_BANDS) MERCH_BANDS = safeRpc(sb.rpc('merch_bands')).then(function(r){
+    if(r.error || !Array.isArray(r.data)){ MERCH_BANDS = null; return new Set(); }
+    return new Set(r.data.map(x => x.act_key));
+  });
+  return MERCH_BANDS;
+}
+// The bands on this show that sell shirts, with the size you already picked: [{key, name, size}]. Upcoming shows only.
+async function merchForShow(slug){
+  const s = state.shows.find(x => (x._slug || makeSlug(x)) === slug);
+  if(!s || (s.date || '') < cityToday()) return [];
+  const set = await merchBands(), out = showActs(s).map(n => ({key: ArtistResolver.actKey(n), name: n, size: ''})).filter(a => set.has(a.key));
+  if(!out.length) return out;
+  const r = await safeRpc(txClient().rpc('merch_want_mine', { p_slug: slug }));
+  (!r.error && r.data || []).forEach(w => out.forEach(a => { if(a.key === w.act_key) a.size = w.size; }));
+  return out;
+}
+// Asked once, right after I'm going; each band on the bill in turn. The line in Who's Going changes it later.
+async function merchAsk(slug){
+  for(const a of await merchForShow(slug)) if(!a.size) await merchPop(slug, a);
+}
+function merchPop(slug, a){
+  return new Promise(function(done){
+    if(document.querySelector('.mi-ov')){ done(); return; }
+    const back = document.activeElement, ov = document.createElement('div'); ov.className = 'mi-ov';
+    ov.innerHTML = '<div class="mi-card mw-card" role="dialog" aria-modal="true" aria-labelledby="mwT" tabindex="-1"><h3 id="mwT">Want a shirt?</h3><div class="mi-w" style="font-size:18px">We\u2019ll let ' + esc(a.name) + ' know. Pay at the show.</div>'
+      + '<div class="mw-sizes" role="group" aria-label="Size">' + MERCH_SIZES.map(z => '<button type="button" data-z="' + z + '" aria-pressed="' + (z === a.size) + '">' + z + '</button>').join('') + '</div>'
+      + '<button type="button" class="mi-yes"' + (a.size ? '' : ' disabled') + '>Save me one</button><button type="button" class="mi-later" style="font-size:17px">' + (a.size ? 'Never mind the shirt' : 'Just the music') + '</button><div class="cl-msg" role="status"></div></div>';
+    document.body.appendChild(ov);
+    let size = a.size; const yes = ov.querySelector('.mi-yes'), msg = ov.querySelector('.cl-msg');
+    const key = function(e){ if(e.key === 'Escape') close(); };
+    const close = function(){ document.removeEventListener('keydown', key); ov.remove(); try{ if(back && back.isConnected) back.focus({preventScroll: true}); }catch(_){} done(); };
+    const save = async function(z){
+      ov.querySelectorAll('button').forEach(b => { b.disabled = true; });
+      const r = await safeRpc(txClient().rpc('merch_want_set', { p_slug: slug, p_key: a.key, p_size: z }));
+      if(r.error || r.data !== true){ ov.querySelectorAll('button').forEach(b => { b.disabled = false; }); msg.textContent = 'That didn\u2019t save. Try again.'; return; }
+      a.size = z || ''; close(); merchLines(slug);
+    };
+    document.addEventListener('keydown', key);
+    ov.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(e.target === ov){ close(); return; }
+      const b = e.target.closest('button'); if(!b) return;
+      if(b.hasAttribute('data-z')){ size = b.getAttribute('data-z'); yes.disabled = false; ov.querySelectorAll('[data-z]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+      else if(b === yes) save(size);
+      else if(a.size) save(null);
+      else close();
+    });
+    ov.querySelector('.mi-card').focus({preventScroll: true});
+  });
+}
+// One line per band in Who's Going, for someone who's going: what they asked for, or a way to ask.
+async function merchLines(slug){
+  const host = document.querySelector('.wg [data-mw="' + CSS.escape(slug) + '"]'); if(!host) return;
+  const list = await merchForShow(slug); if(!host.isConnected) return;
+  host.innerHTML = list.map((a, i) => '<div class="mw-line">' + (a.size ? esc(a.name) + ' knows you want a shirt, size ' + a.size + '. <button type="button" data-i="' + i + '">Change</button>' : '<button type="button" data-i="' + i + '">Want a ' + esc(a.name) + ' shirt?</button>') + '</div>').join('');
+  host.onclick = function(e){ const b = e.target.closest('[data-i]'); if(b){ e.preventDefault(); e.stopPropagation(); merchPop(slug, list[+b.getAttribute('data-i')]); } };
+}
+// ===== END BAND CLAIMS AND SAVED SHIRTS =====
 // Save one edit (moderators only; the RPC refuses anyone else), then reload
 // the edits so every page agrees.
 async function bandEditSave(key, newName, hidden){
@@ -4889,6 +5079,7 @@ async function bandAdminPanel(wrap, slug, name, all){
     + '<label class="bp-al">Show as <input type="text" class="bp-ai" maxlength="120" value="' + esc(name) + '"></label>'
     + '<div class="bp-arow"><button type="button" class="bp-ab" data-a="name">Save name</button>'
     + '<button type="button" class="bp-ab" data-a="ver">' + ((edits[key] && edits[key].verified) ? 'Remove verified mark' : 'Verify this band') + '</button>'
+    + ((edits[key] && edits[key].verified) ? '<button type="button" class="bp-ab" data-a="merch">Merch table</button>' : '')
     + '<button type="button" class="bp-ab bp-ab-x" data-a="hide">Not a band \u2014 hide</button></div>'
     + '<p class="bp-anote">Type another band\u2019s name to fold this one into theirs (a sideman\u2019s name, a role like \u201copening\u201d). Two bands in one name? Put a + between them: Willy Vlautin + Wonderly.</p>'
     + (Object.keys(raw).length > 1 ? '<p class="bp-anote">Billed here as: ' + Object.keys(raw).map(function(k){ return esc(raw[k]); }).join(' \u00b7 ') + '</p>' : '')
@@ -4907,6 +5098,11 @@ async function bandAdminPanel(wrap, slug, name, all){
       const r = await window.__plAuth.rpc('set_band_verified', { p_key: key, p_on: on });
       if(r && r.error){ alert('Couldn\u2019t save: ' + r.error.message); return; }
       await loadBandEdits(); renderBandRoute(slug); return;
+    }
+    if(b.getAttribute('data-a') === 'merch'){   // the band's private link, for one verified by hand
+      const r = await window.__plAuth.rpc('merch_table_link', { p_key: ArtistResolver.actKey(name), p_name: name });
+      if(r.error || !r.data){ alert('Couldn\u2019t open it: ' + ((r.error && r.error.message) || 'try again')); return; }
+      location.hash = '#/merch/' + r.data; return;
     }
     if(b.getAttribute('data-a') === 'hide'){
       if(!confirm('Hide \u201c' + name + '\u201d everywhere? It loses its page and its On the bill chip.')) return;
@@ -5737,6 +5933,10 @@ function parseRoute(){
   m = /^#\/unsubscribe\/([0-9a-f-]{36})\/?$/.exec(h);
   if(m) return {type:'unsubscribe', token:m[1]};
   if(/^#\/newsletter\/?$/.test(h)) return {type:'newsletter'};
+  m = /^#\/claim\/([0-9a-f-]{36})\/([0-9a-f-]{36})\/?$/.exec(h);
+  if(m) return {type:'claim', id:m[1], token:m[2]};
+  m = /^#\/merch\/([0-9a-f-]{36})\/?$/.exec(h);
+  if(m) return {type:'merch', token:m[1]};
   m = /^#\/newsletter\/confirm\/([0-9a-f-]{36})\/?$/.exec(h);
   if(m) return {type:'newsletterconfirm', token:m[1]};
   return {type:'feed'};
@@ -5935,6 +6135,8 @@ async function router(){
   if(route.type === 'review'){ await renderReviewRoute(route); return; }
   if(route.type === 'unsubscribe'){ await renderUnsubscribeRoute(route); return; }
   if(route.type === 'newsletter'){ await renderNewsletterRoute(); return; }
+  if(route.type === 'claim'){ await renderClaimRoute(route); return; }
+  if(route.type === 'merch'){ await renderMerchRoute(route.token); return; }
   if(route.type === 'newsletterconfirm'){ await renderNewsletterConfirm(route.token); return; }
   if(route.type === 'giveaway'){ await renderGiveawayRoute(); return; }
   if(route.type === 'requests'){
@@ -11110,7 +11312,7 @@ async function renderWhosGoing(host, slug){
 
   if(myUserId){
     html += iAmGoing
-      ? '<button type="button" class="tx-cancel" data-wg-leave>I\u2019m not going anymore</button>'
+      ? '<div data-mw="' + esc(slug) + '"></div><button type="button" class="tx-cancel" data-wg-leave>I\u2019m not going anymore</button>'
       : '<button type="button" class="tx-submit" data-wg-join>I\u2019m going</button>';
   } else {
     html += '<div class="tx-signin">'
@@ -11121,6 +11323,7 @@ async function renderWhosGoing(host, slug){
 
   host.innerHTML = html;
   bindWhosGoing(host, slug);
+  if(iAmGoing) merchLines(slug);
 }
 
 function wgRow(r, myUserId, iAmGoing){
@@ -11292,6 +11495,7 @@ function bindWhosGoing(host, slug){
       tallyBump('g', slug, 1);
       wgClearSay();
       await renderWhosGoing(host, slug);
+      merchAsk(slug);
     });
   }
 
@@ -18678,6 +18882,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     try{ if(typeof tallyBump === 'function') tallyBump('g', sl, was ? -1 : 1); }catch(_){}
     try{ var wg = document.querySelector('.ad-sheet .wg'); if(wg && typeof renderWhosGoing === 'function') renderWhosGoing(wg, sl); }catch(_){}
     if(typeof flashStub === 'function') flashStub(was ? 'Not going' : 'You’re going — ' + (s.title || 'show'));
+    if(!was) merchAsk(sl);
   }
 
   // ---- 3. Show details (Detail.dc.html) ----

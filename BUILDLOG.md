@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Jester Brown's July 10 date opens a show page
+Nick clicked Jul 10 on the band page and nothing opened: that date was a label without a link. The show is now in archive.json with its
+poster and its own page, like every other past show, and band_profiles.json no longer takes shows.
+
 ### 2027-01-01 -- Elephant Room's next December back; Donn's Depot waits for its calendar
 Second pass on PR 94, after its builds. The year rule took nine real nights off Austin's Elephant Room (Nov 1 to Dec 14, 2027): its calendar types no
 year but lists only what is ahead, a year out, so those dates are always the next ones (`_day(..., ahead=True)`). Donn's Depot still read January only:
@@ -1827,3 +1831,6 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 - 2027-01-01: Olsen Run Comedy Club, Eugene (Nick: "just booked Dave Attell. So I think you probably need that venue"). Read from the club's own shop list (olsenrun.com, Shopify): one row per showtime with price and per-show sold out. Further Out, like the other Eugene rooms. Tribute bands there stay music.
 
 - 2027-01-01: The bottom bar offers the app (Nick: "you could put download the app in there as well, or instead of"). "Add ROS to your home screen" is gone, with its instructions sheet. iPhone and Android go to their own store; a narrow window on a computer opens the app popup with both. Only on a visit after the popup's; closing or tapping it retires it. Counted as app-bar-shown / app-bar-click.
+
+
+- 2027-01-01: Bands claim their page with a short form, and fans can have a shirt saved (Nick: "the save one is brilliant", "in conjunction with the I'm going", "overkill unless we know the band has merch"). The form asks name, email, a page that proves it, and "Got merch?"; Nick gets an email with Approve / Not them (opening the link changes nothing), and the band is emailed either way. For a band that sells shirts, I'm going is followed by "Want a shirt?" and a size; fans pay at the show. The band's private link (#/merch/<token>) shows how many of each size per show, never who, and turns the question off or on. A band verified by hand gets its link from "Merch table" in the Admin box. Venue claims are still an email. SQL: supabase/schema-band-claims.sql, run before the site code.
