@@ -309,7 +309,7 @@ class Pages:
 
     def footer(self):
         return ("<footer><p>Rain Or Shows lists every night of live music in §CITY§, §REGION§ &mdash; big rooms, bars "
-                "and basements &mdash; pulled every morning from the venues&rsquo; own calendars. Always confirm with "
+                "and basements. Always confirm with "
                 "the venue before heading out.</p><p style=\"margin-top:8px\"><a href=\"/\">Open the full listings</a> &middot; "
                 "<a href=\"/show/tonight/\">Tonight</a> &middot; <a href=\"/show/this-week/\">This week</a> &middot; "
                 "<a href=\"/show/this-weekend/\">This weekend</a> &middot; <a href=\"/venue/\">Venues</a> &middot; "
