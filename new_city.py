@@ -345,6 +345,9 @@ def state_of(key):
     import cities
     add(n >= cities.min_shows(key, HERE), True, f"listings: {n:,} shows at {rooms} rooms")
     add(resale and tm, True, f"paid ticket links: {tm} Ticketmaster, {resale} resale")
+    import same_names
+    bad = [f"{n} {what}" for _c, n, what in same_names.wrong_city(same_names.rooms(HERE), only=key)]
+    add(not bad and same_names.one_room_matches(HERE), True, "rooms that share a name with another city's have their own address" + "".join("; " + b for b in bad))
     add(has(key, "archive.json"), True, "past shows kept")
     add(re.search(r"(?m)^MIN_SHOWS\s*=", rd(f"city_{key}.py")), True, "feed alarm floor (MIN_SHOWS)")
     add(re.search(r'SOURCES = \[\n\s+[^\s\]]', rd(f"city_{key}.py")), True, "rooms' own calendars (SOURCES)")

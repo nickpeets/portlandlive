@@ -60,4 +60,18 @@ assert 'data-px="sea"' in h and h.count('class="ph"') == 12 and h.count('<span c
 assert h.count("<ul") == h.count("</ul>") and h.count("<h2>") == 2 and h.count("<h1") == 1, h.count("<h2>"); ok += 1
 P.venue_page({"name": "Tomatoes"}, [row("Tomatoes", 1)], ""); h = open(os.path.join(d, "v", "tomatoes", "index.html"), encoding="utf-8").read()
 assert "apps.apple.com/us/app/throw-tomatoes/id6845709118" in h and h.count("<h1") == 1 and "Directions" not in h; ok += 1
+# Rooms that share a name in two cities (Jan 1 2027): each keeps its own address, one real place is fine, photos are per city
+import same_names as sn, city_austin, datetime
+R = {"portland": {"Paramount Theatre": {"911 SW Salmon St"}, "Gorge Amphitheatre": {"754 Silica Rd NW"}},
+     "austin": {"The Paramount Theater": {"713 Congress Ave, Austin, TX", "911 SW Salmon St"}}, "seattle": {"Gorge Amphitheatre": {"754 Silica Rd NW"}}}
+assert [k for k, _ in sn.shared(R)] == ["gorge amphitheatre", "paramount theatre"]; ok += 1
+assert [b[1] for b in sn.wrong_city(R, only="austin")] == ["The Paramount Theater"] and not sn.wrong_city(R, only="seattle"); ok += 1
+R["austin"]["The Paramount Theater"] = {"713 Congress Ave, Austin, TX"}; assert not sn.wrong_city(R); ok += 1
+R["austin"]["The Paramount Theater"] = {"911 SW Salmon St, Austin"}; assert sn.wrong_city(R, only="austin"); ok += 1
+with bc.city_tables(city_austin):
+    r = city_austin.parse_paramount(json.dumps({"rows": ["270911~8:00PM~P~1/2~Welcome to Night Vale~a.jpg"]}), datetime.date(2027, 1, 1))
+assert r[0]["address"].startswith("713 Congress") and bs._sv().VENUE_INFO["Paramount Theatre"][1] == "911 SW Salmon St"; ok += 1
+held = [{"venue": "Paramount Theatre", "address": "911 SW Salmon St", "neighborhood": "Downtown"}, {"venue": "Pop-up", "address": "1 A St"}]
+assert sn.own_addresses(held, city_austin.VENUES) == 1 and held[0]["address"].startswith("713") and held[1]["address"] == "1 A St"; ok += 1
+assert sn.one_room_matches(); ok += 1
 print(f"test_city_extras: {ok} ok, ALL PASS")

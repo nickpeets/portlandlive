@@ -35,6 +35,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import same_names          # noqa: E402
 import build_shows as bs   # noqa: E402  (main() only runs as a script)
 
 
@@ -148,7 +149,7 @@ def aeg_rows(text, today, ids):
 def city_tables(city):
     """The health code is Portland's (scrape_venues.py). For this block its tables are the city's own: the rooms
     checked and found fine (SHORT_HORIZON_OK, STALE_OK, SEASONAL_VENUES in the city file) and the folder that keeps
-    the pages of rooms that need a look, <city>/health/."""
+    the pages of rooms that need a look, <city>/health/. VENUE_INFO too: Austin's Paramount got Portland's address."""
     sv = bs._sv()
     mine = {"SHORT_HORIZON_OK": getattr(city, "SHORT_HORIZON_OK", {}), "STALE_OK": getattr(city, "STALE_OK", {}),
             "SEASONAL_VENUES": getattr(city, "SEASONAL_VENUES", set()), "LAST_NEW_SEED": {}, "SNAPSHOT_NOTES": {},
@@ -157,9 +158,17 @@ def city_tables(city):
     saved = {k: getattr(sv, k) for k in mine}
     for k, v in mine.items():
         setattr(sv, k, v)
+    # The readers look a room's address up by name: here only in the city's own table, never Portland's (Jan 1 2027,
+    # Austin's Paramount). The city files import their own copy of scrape_venues, so both are swapped.
+    import scrape_venues
+    tables = [(m, m.VENUE_INFO) for m in (sv, scrape_venues)]
+    for m, _ in tables:
+        m.VENUE_INFO = {n: (v[0], v[1]) for n, v in getattr(city, "VENUES", {}).items()}
     try:
         yield sv
     finally:
+        for m, t in tables:
+            m.VENUE_INFO = t
         for k, v in saved.items():
             setattr(sv, k, v)
 
@@ -539,6 +548,22 @@ def link_check(city, shows):
     return warn
 
 
+def name_check(city, shows, info):
+    """Rooms that share a name with one in another city and still carry its address (same_names.py), for the health report."""
+    try:
+        every = same_names.rooms(HERE)
+        mine = {n: {v[1]} if v[1] else set() for n, v in info.items()}
+        for s in shows:
+            mine.setdefault(s.get("venue") or "", set()).update({s["address"]} if s.get("address") else ())
+        every[city.KEY] = mine
+        bad = same_names.wrong_city(every, only=city.KEY)
+    except Exception as e:   # noqa: BLE001
+        return [{"venue": "Same-name rooms", "kind": "note", "text": f"check did not run ({type(e).__name__}: {e})"}]
+    for _c, n, what in bad:
+        print(f"::warning::{city.LABEL}: {n} {what}")
+    return [{"venue": n, "kind": "note", "text": what} for _c, n, what in bad]
+
+
 def far_events(city, today, have, cache):
     """Ticketmaster in the towns past the city's radius (FAR_AREAS), only at the rooms its file names (FAR_ROOMS,
     FAR_MAIN); the rest are printed, which is the list to pick the next rooms from. have: event ids already read."""
@@ -718,6 +743,9 @@ def build(key):
             bs._sv().VENUE_INFO = saved
         print(f"  Ticketmaster: {len(events)} events -> {m} matched to venue rows, {a} added")
     rows = bs.drop_wrong_rows(rows) + hand_rows(out_dir)
+    n = same_names.own_addresses(rows, info)   # a room's address is this city's, whatever its name is elsewhere
+    if n:
+        print(f"  Addresses: {n} show(s) had another room's address; set to {city.LABEL}'s")
     if hasattr(city, "tidy"):   # a new city's own title rules, before slugs exist
         n0 = len(rows)
         rows = city.tidy(rows)
@@ -794,6 +822,7 @@ def build(key):
             bs.mark_pick_candidates(pub, today, rooms=city.PICK_ROOMS)
         except Exception as e:
             print(f"  Picks skipped ({type(e).__name__}: {e})")
+    health["items"] += name_check(city, pub, info)
     rooms = Counter(s.get("venue") for s in pub)
     venues = []
     for name in sorted(set(info) | set(rooms), key=str.lower):
