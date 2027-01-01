@@ -1648,6 +1648,64 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 .vp-dir .vc-hood{grid-row:2;font-size:12.5px!important}
 .vp-dir .vc-count{grid-column:2;grid-row:1/3}
 
+/* The website's show page (Jan 1 2027): .sp-pic = the poster or the raindrop, .sp-sheet = everything to read and press. */
+.sp .show-detail-card,.sp .show-detail-card:hover{display:block;background:none;border:0;box-shadow:none;transform:none;min-height:0;overflow:visible;border-radius:0}
+.sp .show-detail-card>.s-media{display:none}
+.sp .sp-sheet .list{margin:0;padding:0;display:block}.sp .show-detail-card .s-body{padding:0}
+.sp-pic{position:relative;display:flex;align-items:center;justify-content:center}
+.sp-poster{position:relative;width:min(100%,calc(var(--ph) * var(--ar,1)));aspect-ratio:var(--ar,1);border-radius:6px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.45);opacity:0;transform:translateY(18px) scale(.975)}
+.sp-poster.in{opacity:1;transform:none;transition:opacity .35s,transform .7s cubic-bezier(.2,.9,.3,1.1)}
+.sp-poster img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.sp-glow{position:absolute;inset:4% 2%;background:center/cover;filter:blur(46px) saturate(1.35);opacity:.5;animation:spGlow 9s ease-in-out infinite alternate}
+@keyframes spGlow{from{opacity:.34;transform:scale(.94)}to{opacity:.6;transform:scale(1.05)}}
+.sp-drop{position:relative;width:100%;height:var(--ph);background:var(--still) 50% 50%/auto 84% no-repeat}.sp-drop.has-drop{background:none}
+.sp-sheet{position:relative;box-sizing:border-box;background:#f8f1e0;color:var(--ink);border-radius:20px;padding:24px 20px 22px;box-shadow:0 -6px 26px rgba(0,0,0,.28)}
+.sp-sheet .venue-header{margin:0 0 20px;padding:0;border:0;color:var(--ink)}
+.sp-sheet .venue-name{margin:0 0 12px!important;font-size:30px!important;line-height:1.08;color:var(--ink);text-wrap:balance}
+.sp-sheet .venue-info{font-size:16px!important;line-height:1.45;margin:0 0 5px;color:var(--ink);opacity:1}
+.sp-sheet .venue-when{font:600 18px/1.35 'Oswald',sans-serif!important;color:var(--rust-deep)}
+.sp-sheet :is(.venue-info,.venue-header) a:not(.bill-act){color:var(--ink);text-decoration-color:rgba(74,53,38,.45)}
+.sp-more{position:relative;box-sizing:border-box;background:#f8f1e0;color:var(--ink);border-radius:16px;padding:20px}
+.sp-more .bill-acts{margin:0}.sp-more .bill-acts .venue-most-k{color:#6d5845!important;opacity:1}
+.sp-more .bill-act{background:none;border:1.5px solid rgba(74,53,38,.35);color:var(--ink);min-height:38px;display:inline-flex;align-items:center}
+.sp-more .venue-addr{font-size:15px!important;line-height:1.45;margin:0;color:var(--ink);opacity:1}
+.sp-more>*+*{margin-top:18px!important}
+.sp .show-side .plan-btn{width:100%;min-height:48px;box-sizing:border-box;margin:14px 0 0;border-radius:24px;border:1.5px solid rgba(243,234,215,.5);background:none;color:var(--cream);font-size:15px}
+@media(min-width:900px){.sp .mir-chip{display:none}}
+.sp-sheet .show-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0}
+.sp-sheet .show-actions>*{flex:1 1 0;min-width:0;white-space:nowrap;min-height:48px;box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0 6px;border-radius:24px}
+.sp-sheet .show-actions>:is(.tix,.iwt-btn){flex:1 0 100%;min-height:54px;font-size:18px;border-radius:27px}
+.sp-sheet .show-actions .heart{flex:0 0 50px;border:1.5px solid rgba(74,53,38,.35)}
+.sp-sheet .show-actions :is(.listen,.plan-btn,.share-btn){background:none;color:var(--ink);border:1.5px solid rgba(74,53,38,.35)}
+.sp-more .act-about{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}.sp-more .act-about>*{color:var(--ink)!important;opacity:1}.sp-more .act-about p{font-size:16px;line-height:1.5}.sp-more .act-about-more{min-height:44px;padding-left:0}
+.sp-sheet .show-detail-card .show-actions.show-actions{display:flex;gap:9px}
+/* Moderator tools, written for a dark page, on the cream card. */
+.sp-sheet .poster-edit,.sp-sheet :is(.kind-label,.kind-msg,.se-hint,.se-form label,.poster-edit-note){color:#5e4a38;opacity:1}
+.sp-sheet .poster-edit{margin-top:12px}
+.sp-sheet .poster-edit-btn{color:var(--ink);background:none;border-color:rgba(74,53,38,.4);min-height:36px}.sp-sheet .poster-edit-btn:hover{background:rgba(74,53,38,.1)}
+.sp-sheet .poster-edit-btn.kind-on{background:var(--ink);color:#f8f1e0;border-color:var(--ink)}
+.sp-sheet .se-form :is(input,select,textarea){background:#fff;color:var(--ink);border-color:rgba(74,53,38,.4)}
+.sp-sheet .show-tally{display:none}.sp .show-side>.wg{margin-top:26px}
+.sp>:is(.show-side,.cmts,.ph-section,.mod-panel){position:relative}
+@media(max-width:899px){
+  .sp{--ph:45svh}.sp-drop{--ph:43svh}
+  .results-inner:has(>.sp){padding-top:0}
+  .sp-pic{position:sticky;top:72px;padding:20px 0 26px;min-height:200px}
+  .sp-sheet{margin:0 -16px;padding-left:20px;padding-right:20px}
+  .sp>.show-side{margin-top:26px}.sp>.sp-more{margin-top:26px}
+}
+@media(max-width:600px){html:has(.sp) .controls{display:none}}
+@media(min-width:900px){
+  .results-inner:has(>.sp){padding-top:12px}
+  .sp.show-grid{--ph:min(74vh,720px);grid-template-columns:minmax(0,1fr) 390px;gap:34px 40px}
+  .sp>.sp-top{display:contents}
+  .sp .sp-pic{grid-column:1;grid-row:1/9;position:sticky;top:96px;align-self:start;align-items:flex-start}
+  .sp-drop{--ph:min(66vh,600px)}
+  .sp>.sp-top>.sp-sheet{grid-column:2;padding:30px 28px 26px}
+  .sp.show-grid>:is(.show-side,.sp-more,.cmts,.ph-section,.mod-panel){grid-column:2;grid-row:auto}
+  .sp-sheet .venue-name{font-size:33px!important}
+}
+@media(prefers-reduced-motion:reduce){.sp-glow{animation:none}.sp-poster,.sp-poster.in{transition:none;transform:none}}
 /* A show's page on a phone (Dec 31 2026): the photo, then one full-width ticket button and three even ones, sized for a thumb. */
 @media(max-width:600px){
   .px-bg .show-detail-card{display:block;border-top:0;overflow:hidden}
@@ -2121,10 +2179,10 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
 // The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
 // no-poster pictures keep their birds and boats but not their own rain.
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
-  (function(s){ s.src = '/assets/page-rain.js?v=20261231a'; s.setAttribute('data-on', '.scard'); document.head.appendChild(s); })(document.createElement('script'));
+  (function(s){ s.src = '/assets/page-rain.js?v=20270101b'; s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more'); document.head.appendChild(s); })(document.createElement('script'));
 }
 </script>
-<script src="/assets/live-drop.js?v=20270101a" defer></script>
+<script src="/assets/live-drop.js?v=20270101b" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -8405,6 +8463,38 @@ function cardTail(card){
   const n = card.nextElementSibling;
   return (n && n.classList.contains('show-tally')) ? n : card;
 }
+// The website's show page (Jan 1 2027, Nick: "what a show page would look like with a poster, without a poster"): the whole poster
+// hangs in the rain, or the city's raindrop does, and everything to read or press is on one cream sheet. The apps have their own.
+function showPicHtml(show){
+  const drop = '<div class="sp-drop" style="--still:url(/assets/drop-' + currentCity() + '.png)"></div>';
+  if(!(SHOW_IMAGES && show.imageUrl)) return drop;
+  return '<i class="sp-glow" style="background-image:url(&quot;' + esc(show.imageUrl).replace(/\(/g, '%28').replace(/\)/g, '%29') + '&quot;)"></i>'
+    + '<div class="sp-poster"><img class="s-img--zoom" data-lb="1" alt="Poster for ' + esc(show.title || '') + '" src="' + esc(show.imageUrl) + '"></div>';
+}
+function showPageTop(grid, show){
+  if(document.documentElement.classList.contains('ros-app')) return;
+  const top = document.createElement('div'), pic = document.createElement('div'), sheet = document.createElement('div');
+  top.className = 'sp-top'; pic.className = 'sp-pic'; sheet.className = 'sp-sheet'; grid.classList.add('sp');
+  while(grid.firstChild) sheet.appendChild(grid.firstChild);
+  // Name, when, where and the buttons only (Nick: "a little bit too much information there"). Miracles and Who's Going come next,
+  // then one quiet card with the bill, the story and the street address.
+  const more = document.createElement('div'); more.className = 'sp-more';
+  const bill = sheet.querySelector('.bill-acts'), about = sheet.querySelector('.act-about'), addr = sheet.querySelector('.venue-addr'), where = sheet.querySelector('.venue-where');
+  const dir = addr && addr.querySelector('.venue-dir');
+  if(dir && where) where.append(' \u00b7 ', dir);
+  [bill, about, show.address && addr].forEach(function(x){ if(x) more.appendChild(x); });
+  if(addr && !show.address && where) addr.remove();
+  if(more.firstChild) grid._more = more;
+  const plan = sheet.querySelector('.plan-btn'); if(plan){ plan.textContent = 'Ask friends who\u2019s in'; plan.remove(); grid._plan = plan; }
+  top.append(pic, sheet); grid.appendChild(top);
+  const fill = function(){
+    pic.innerHTML = showPicHtml(show);
+    const im = pic.querySelector('img'); if(!im) return;
+    const fit = function(){ if(im.naturalWidth) im.parentNode.style.setProperty('--ar', (im.naturalWidth / im.naturalHeight).toFixed(3)); im.parentNode.classList.add('in'); };
+    im.onload = fit; im.onerror = function(){ pic.innerHTML = showPicHtml({ title: show.title }); }; if(im.complete && im.naturalWidth) fit();
+  };
+  fill(); grid._fillPic = fill;
+}
 function renderShowDetail(wrap, show, kind){
   { const _sl = show._slug || show.slug || makeSlug(show); if(SHOW_EDITS[_sl]) seApply(show, SHOW_EDITS[_sl], _sl); }
   $('#resultCount').textContent = kind === 'past' ? 'Past show' : 'Upcoming show';
@@ -8500,6 +8590,7 @@ function renderShowDetail(wrap, show, kind){
   grid.className = 'show-grid';
   grid.innerHTML = head;
   grid.appendChild(listWrap);
+  showPageTop(grid, show);
   wrap.innerHTML = '';
   wrap.appendChild(grid);
   const _slug = show._slug || show.slug || makeSlug(show);
@@ -8563,6 +8654,8 @@ function renderShowDetail(wrap, show, kind){
   // exchange -- so, like Miracles, this only shows on upcoming shows. A past
   // show gets comments (recaps) but no Who's Going.
   if(kind === 'upcoming') mountWhosGoing(side, _slug);
+  if(grid._plan) side.appendChild(grid._plan);
+  if(grid._more) grid.appendChild(grid._more);
   // A past show lists who has its stub (Sep 20 2026, Nick), the people the
   // viewer is allowed to see, in the same slot Who's Going used.
   if(kind === 'past') mountWasThere(side, show);
@@ -11973,6 +12066,7 @@ function swapPoster(card, url){
   if(!show) return;
   const old = card.querySelector('.s-media');
   if(old) old.remove();
+  { const g = card.closest('.show-grid'); if(g && g._fillPic) g._fillPic(); }
   const html = smediaFor(show);
   if(html){ card.insertAdjacentHTML('afterbegin', html); card.classList.remove('no-media'); }
   else { card.classList.add('no-media'); }
