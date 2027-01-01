@@ -4,6 +4,12 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- "In a band?": a card in the app's Swipe, a note on the website's list
+Nick: musicians should see the site is for them too, without fans being "bombarded with ads"; picked the Swipe card, which "should fill the area" and be
+"slightly different than the no poster card". App: a paper card after the sixth show of a plain day list, grown over the round buttons. At most three different
+days per phone, once a day, never after its button is pressed, never on the map, in a section or a search. In `SW.list` it is an item with `_note` and no
+show behind it. Website: one note (`mountBandNote`) after the tenth show. Both lead to search, then the band page's claim form.
+
 ### 2027-01-01 -- Record stores with in-store shows: Easy Street (Seattle) and Waterloo (Austin)
 Nick asked about Music Millennium; it was already listed and its 8 in-stores match its page. Looking at record stores in the other cities found
 **Easy Street Records** (West Seattle; 2 free in-stores posted) and **Waterloo Records** (about 100 in-stores a year, none posted for 2027 yet).
