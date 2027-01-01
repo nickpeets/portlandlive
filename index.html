@@ -2668,7 +2668,7 @@ const PICK_WATCH = new MutationObserver(function(){
 // buttons away.
 async function pickModSync(){
   const ask = ++PICK_MOD_ASK;
-  const mod = await rpIsModerator();
+  const mod = await modToolsShown();
   if(ask !== PICK_MOD_ASK) return;
   PICK_MOD = mod;
   PICK_WATCH.disconnect();
@@ -2741,7 +2741,7 @@ function applyShowEdits(tries){
   }).catch(function(){});
 }
 async function mountShowEditor(card, show, slug){
-  if(!slug || typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!slug || !(await modToolsShown())) return;
   if(!card.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit show-edit';
@@ -2806,7 +2806,7 @@ async function mountShowEditor(card, show, slug){
   }
 }
 async function mountKindControl(card, show, slug){
-  if(!slug || typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!slug || !(await modToolsShown())) return;
   if(!card.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit kind-edit';
@@ -2838,7 +2838,7 @@ async function mountKindControl(card, show, slug){
 }
 // "Pin to Picks" on a show page, moderators only.
 async function mountPickPin(card, show, slug){
-  if(!slug || typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!slug || !(await modToolsShown())) return;
   if(!card.isConnected || (show.date || '') < pacificTodayISO()) return;
   const box = document.createElement('div');
   box.className = 'poster-edit';
@@ -4687,7 +4687,7 @@ async function renderBandRoute(slug){
     const em = document.createElement('div'); em.className = 'empty';
     em.innerHTML = '<h2>No shows on record for this act yet.</h2><p><a href="#/">Tonight’s shows</a></p>';
     wrap.appendChild(em);
-    if(ed && ed.hidden && await rpIsModerator()){
+    if(ed && ed.hidden && await modToolsShown()){
       const u = document.createElement('div'); u.className = 'bp-admin';
       u.innerHTML = '<div class="bp-admin-h">Admin</div><p>\u201c' + esc(key) + '\u201d is hidden as not a band.</p><button type="button" class="bp-ab">Undo</button>';
       u.querySelector('button').addEventListener('click', async function(){ if(await bandEditSave(key, '', false)) renderBandRoute(slug); });
@@ -5119,7 +5119,7 @@ async function bandEditSave(key, newName, hidden){
 // act uses merges them), "not a band", and the edits feeding this page with
 // an Undo each.
 async function bandAdminPanel(wrap, slug, name, all){
-  if(!(await rpIsModerator())) return;
+  if(!(await modToolsShown())) return;
   if(parseRoute().type !== 'band' || parseRoute().slug !== slug) return;
   const key = slug.replace(/-/g, ' ');
   const edits = ArtistResolver.getEdits ? ArtistResolver.getEdits() : {};
@@ -6999,7 +6999,7 @@ async function mountVenuePhoto(head, vname){
     } else if(ph){ ph.remove(); }
   }
   paint();
-  if(typeof rpIsModerator !== 'function' || !(await rpIsModerator()) || !head.isConnected) return;
+  if(!(await modToolsShown()) || !head.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit venue-photo-edit';
   box.innerHTML = '<button type="button" class="poster-edit-btn" data-vp-pick>&#128444; ' + (url ? 'Change' : 'Set') + ' venue photo</button>'
@@ -10103,6 +10103,24 @@ async function rpIsModerator(){
   return RP_IS_MOD;
 }
 
+// Moderator tools switch (Jan 1 2027, Nick: "my moderator tools are kind of
+// getting in the way of me understanding what the site's doing"). Pins on
+// every listing made rows taller and uneven, so a moderator never saw the page
+// a visitor sees. Now they do by default, and one switch in the account menu
+// (auth.js) brings every tool back, remembered on that device. Anything new
+// that only a moderator sees must ask modToolsShown(), not rpIsModerator().
+// Reports in the inbox and @followers on the Board don't depend on it.
+function modToolsOn(){ try{ return localStorage.getItem('ros:modtools') === '1'; }catch(_){ return !!window.__modTools; } }
+async function modToolsShown(){ return modToolsOn() && await rpIsModerator(); }
+function setModTools(on){
+  window.__modTools = on;
+  try{ if(on) localStorage.setItem('ros:modtools', '1'); else localStorage.removeItem('ros:modtools'); }catch(_){}
+  pickModSync();
+  const y = window.scrollY;
+  if(!on) document.querySelectorAll('.poster-edit,.bp-admin,.mod-panel').forEach(function(x){ x.remove(); });
+  else if(/^(show|band|venue)$/.test(parseRoute().type)){ router(); window.scrollTo(0, y); }
+}
+
 // The control itself. Nothing is offered to signed-out viewers (the insert
 // would fail on the trigger anyway) or on your own content -- deleting is the
 // right verb for that, and it already exists.
@@ -10190,7 +10208,7 @@ function rpAskReason(){
 async function mountModPanel(wrap){
   const sb = rpClient();
   if(!sb || !wrap) return;
-  if(!(await rpIsModerator())) return;
+  if(!(await modToolsShown())) return;   // a report still lands in the inbox with the tools off
 
   let rows = [];
   try{
@@ -12270,7 +12288,7 @@ async function mountPosterEditor(card, show, slug){
     const url = r && !r.error && typeof r.data === 'string' ? r.data : null;
     if(url && url !== show.imageUrl){ show.imageUrl = url; swapPoster(card, url); }
   }catch(e){}
-  if(typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!(await modToolsShown())) return;
   if(!card.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit';
@@ -15180,6 +15198,17 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .handle-edit-msg{font-family:'Bitter',Georgia,serif;font-size:10.5px;color:#7c6a55;min-height:1.1em;margin-top:4px}
 .ticker-edit input[type="text"],.ticker-edit input[type="date"],.ticker-edit select{width:100%;box-sizing:border-box;font-family:'Bitter',Georgia,serif;font-size:13px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:8px;padding:6px 8px;margin-top:4px}
 .ticker-edit-row{display:flex;align-items:center;gap:6px;margin-top:4px}
+/* Moderator tools switch: with it off, only the switch shows. */
+#tickerEditor:not(.mod-on)>:not(.mod-sw){display:none}
+.mod-sw{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:48px;padding:6px 12px;border:0;border-radius:9px;background:none;color:#2b2420;text-align:left;cursor:pointer}
+.mod-sw:hover{background:rgba(74,53,38,.09)}
+.mod-sw span{flex:1;min-width:0}
+.mod-sw b{display:block;font:500 17px/1.2 'Oswald',sans-serif;letter-spacing:.2px}
+.mod-sw em{display:block;font:400 14px/1.35 'Bitter',Georgia,serif;color:#5a4636;margin-top:2px}
+.mod-sw i{flex:0 0 46px;height:28px;border-radius:14px;background:rgba(74,53,38,.3);position:relative;transition:background .15s}
+.mod-sw i::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.mod-sw[aria-checked="true"] i{background:var(--forest)}
+.mod-sw[aria-checked="true"] i::after{transform:translateX(18px)}
 .ticker-head{display:flex;justify-content:space-between;align-items:center}
 .ticker-caret{opacity:.7}
 .ticker-usage{margin:4px 8px 2px}
