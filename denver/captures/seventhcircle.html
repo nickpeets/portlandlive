@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="theme-color" content="#ffffff"> 
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/assets/genres-97857ddebb33809d805b81445e907359a27746baa3898b45e989ca750a4366b4.css" media="all" />
+    <link rel="stylesheet" href="/assets/navbar-28859b1fa924490fd02ee8546a4fba6a3f0d0ff85cea2fbfa7194333ee8c3865.css" media="all" />
+    <link rel="stylesheet" href="/assets/date-overlay-8dda577056a9ae12114e52670aa0ed651708d37d84df03c3d066913c1aec6624.css" media="all" />
+    <link rel="stylesheet" href="/assets/post_show-321cb2518d62d4e3299557fc15d77c152b26fd4345b024b7a6e38cd76c76f7a2.css" media="all" />
+    <link rel="stylesheet" href="/assets/post_form-2dba76bf99eeecf8ac5ba533b53cbff43ffe632732536df53be83cda50e04638.css" media="all" />
+    <link rel="stylesheet" href="/assets/background-ff36b0594ac3d2a13fc02a45117150aac4f8c7e84bfa34ed6e2ac8bad7c2760a.css" media="all" />
+    <link rel="stylesheet" href="/assets/bands-49ca2922c969280a470c41915715421c3babe6ef7681d0ff27be7789a841e27f.css" media="all" />
+    <link rel="stylesheet" href="/assets/application-743812bbc94028f516d2068eee42fe1a665509549de85f580c14b7d52eabe2b8.css" data-turbo-track="reload" media="all" />
+    <link rel="stylesheet" href="/assets/user_list-a397390ee5f5915fa1d1b6406da4e985b47245cebbdf00a7f3e22063d12e1e3b.css" media="all" />
+
+    <!-- cloudflare -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" data-turbo-track="reload" defer="defer"></script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon-08f62bbf58f5e4412920a31d2353d4308306ac012345e8aff1b8b7d213afca7a.ico" />
+
+    <!-- Meta Tags -->
+    <title>Post</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="iy1LSsdnDMTNJTx-886QfUHBDXjdxm6RJs_bb6BLylHnS3CvCSVAJ3mXxLh0pfQ6Ym1Rm6_FPbGNy3SL_eUNow" />
+    
+
+    <!-- JavaScript and External Libraries -->
+    <script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "application": "/assets/application-55ea1622c4d9d218a73ea92be0f19bf830445eeb3d136a114df7675e4641d210.js",
+    "@hotwired/turbo-rails": "/assets/turbo.min-4cfe7c6aaeb9120821760aa53763dff54fbc561e500da6482fc43c54c7384929.js",
+    "@hotwired/stimulus": "https://cdn.jsdelivr.net/npm/@hotwired/stimulus@3.2.2/dist/stimulus.min.js",
+    "slim-select": "/assets/slim-select-a771d400ed1f574639c90e5bf4500eb93b003de605a7ca3471f8cbdbc6ac4758.js",
+    "controllers/application": "/assets/controllers/application-2db87efa523fbb3a9800771be60782e42050165de4530b426e12e6ece0931e8e.js",
+    "controllers/cloudflare_turnstile_controller": "/assets/controllers/cloudflare_turnstile_controller-8b92bfc5f7efb198ab17715c9d87296b340f22fb8c66cec702fed2fa9fb816c6.js",
+    "controllers/hello_controller": "/assets/controllers/hello_controller-549135e8e7c683a538c3d6d517339ba470fcfb79d62f738a0a089ba41851a554.js",
+    "controllers": "/assets/controllers/index-31a9bee606cbc5cdb1593881f388bbf4c345bf693ea24e124f84b6d5c98ab648.js",
+    "controllers/slim_controller": "/assets/controllers/slim_controller-d32434d086fc13f61e028b97922919245dc39800641b5560757ff625828f4679.js"
+  }
+}</script>
+<link rel="modulepreload" href="/assets/application-55ea1622c4d9d218a73ea92be0f19bf830445eeb3d136a114df7675e4641d210.js">
+<link rel="modulepreload" href="/assets/turbo.min-4cfe7c6aaeb9120821760aa53763dff54fbc561e500da6482fc43c54c7384929.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@hotwired/stimulus@3.2.2/dist/stimulus.min.js">
+<link rel="modulepreload" href="/assets/slim-select-a771d400ed1f574639c90e5bf4500eb93b003de605a7ca3471f8cbdbc6ac4758.js">
+<link rel="modulepreload" href="/assets/controllers/application-2db87efa523fbb3a9800771be60782e42050165de4530b426e12e6ece0931e8e.js">
+<link rel="modulepreload" href="/assets/controllers/cloudflare_turnstile_controller-8b92bfc5f7efb198ab17715c9d87296b340f22fb8c66cec702fed2fa9fb816c6.js">
+<link rel="modulepreload" href="/assets/controllers/hello_controller-549135e8e7c683a538c3d6d517339ba470fcfb79d62f738a0a089ba41851a554.js">
+<link rel="modulepreload" href="/assets/controllers/index-31a9bee606cbc5cdb1593881f388bbf4c345bf693ea24e124f84b6d5c98ab648.js">
+<link rel="modulepreload" href="/assets/controllers/slim_controller-d32434d086fc13f61e028b97922919245dc39800641b5560757ff625828f4679.js">
+<script type="module">import "application"</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/slim-select/1.26.0/slimselect.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slim-select/1.26.0/slimselect.min.js"></script>
+
+    <!-- Icons and Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/assets/7C Mammoth Vector-d0ebfe445e2cbfbe51f0c6a26f4e062c6d02724e0d2f94afee00e4b905b6bed4.png">
+
+    <!-- Navbar and Additional Head Content -->
+    <nav class="navbar">
+  <div class="navbar-container">
+    <!-- Navbar Links -->
+    <div class="navbar-links">
+      <ul>
+        <li><a href="/posts/">Shows</a></li>
+        <li><a href="/home/about">About</a></li>
+        <li><a href="/home/contact">Contact</a></li>
+        <li><a href="/home/visit">Visit</a></li>
+      </ul>
+    </div>
+    
+    <!-- Hamburger Icon for Mobile -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.querySelector('.hamburger');
+    const navbarLinks = document.querySelector('.navbar-links');
+
+    if (hamburger && navbarLinks) {
+      hamburger.addEventListener('click', function() {
+        navbarLinks.classList.toggle('active');
+      });
+    }
+  });
+</script>
+
+    
+  </head>
+
+  <body>
+    <!-- Main Content -->
+    <link rel="stylesheet" href="/assets/post-9fb8102a6e64ed52508ce5e91426d78135d11a1554cef8663fb7873fde880d86.css" />
+
+<div class="container">
+  <div class="main-header">
+    <img src="/assets/showspace-571505999ba1cddd235978ecc26fa5ec94cc2a0e0031c5f59eb211a8c74dcc66.jpg" alt="Top Image" class="top-page-image">
+    <h1>upcoming events</h1>
+  </div>
+</div>
+
+  <div id="posts" class="posts-grid">
+    
+
+
+      <div id="post_2500" class="post-container">
+
+  <a class="post-link" href="/posts/2500"></a> <!-- Ensure this link spans the container -->
+
+  <div class="post-image-container">
+      <img class="post-image" src="https://7thcirclemusiccollective.org/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzgyLCJwdXIiOiJibG9iX2lkIn19--2a0060d090f2edd3e0161b6ec0c3769527a27e73/SaveInta.com_957892380_18080010290753581_1212216989762770306_n_720.jpg" /> <!-- Use the first attached image -->
+  </div>
+
+<p class="event-title">
+  <strong>
+      KID SENSAI,&nbsp;
+      RAIS SCUDWORTH,&nbsp;
+      ITZIA,&nbsp;
+      GODSDRUNKESTDRIVER,&nbsp;
+      KIWI,&nbsp;
+      MOCHA&nbsp;
+  </strong>
+</p>
+
+
+  <p style="text-align: center; font-size: 14px; color:  grey;">
+  </p>
+
+  <div class="date-overlay">
+    <span class="day">Fri</span>
+    <span class="date">01</span>
+    <span class="month">Jan</span>
+  </div>
+
+  <div class="post-footer">
+    <p class="time">
+      8:00 PM
+    </p>
+    <p class="suggested-donation">
+      <strong></strong> 
+         + ($5 membership)
+    </p>
+  </div>
+
+
+
+
+
+  
+
+</div>
+
+
+
+
+      <div id="post_2501" class="post-container">
+
+  <a class="post-link" href="/posts/2501"></a> <!-- Ensure this link spans the container -->
+
+  <div class="post-image-container">
+      <img class="post-image" src="https://7thcirclemusiccollective.org/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6Mzc2LCJwdXIiOiJibG9iX2lkIn19--938650878ed6116a9e1c2d7f27cb0bd33ac7908b/1797377816720.publer.com.jpg" /> <!-- Use the first attached image -->
+  </div>
+
+<p class="event-title">
+  <strong>
+      Labrys House Benefit&nbsp;
+  </strong>
+</p>
+
+
+  <p style="text-align: center; font-size: 14px; color:  grey;">
+  </p>
+
+  <div class="date-overlay">
+    <span class="day">Sat</span>
+    <span class="date">02</span>
+    <span class="month">Jan</span>
+  </div>
+
+  <div class="post-footer">
+    <p class="time">
+      7:00 PM
+    </p>
+    <p class="suggested-donation">
+      <strong></strong> 
+         + ($5 membership)
+    </p>
+  </div>
+
+
+
+
+
+  
+
+</div>
+
+
+
+
+      <div id="post_2495" class="post-container">
+
+  <a class="post-link" href="/posts/2495"></a> <!-- Ensure this link spans the container -->
+
+  <div class="post-image-container">
+      <img class="post-image" src="https://7thcirclemusiccollective.org/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzYwLCJwdXIiOiJibG9iX2lkIn19--a3ddbe39b07e1d6ee069565058d5e82b5a4b1a2b/frontlinebooking-493136633-20261118_144714.webp" /> <!-- Use the first attached image -->
+  </div>
+
+<p class="event-title">
+  <strong>
+      Amnesia,&nbsp;
+      Vitriolic Withering,&nbsp;
+      Weeping Isopropyl&nbsp;
+  </strong>
+</p>
+
+
+  <p style="text-align: center; font-size: 14px; color:  grey;">
+  </p>
+
+  <div class="date-overlay">
+    <span class="day">Thu</span>
+    <span class="date">07</span>
+    <span class="month">Jan</span>
+  </div>
+
+  <div class="post-footer">
+    <p class="time">
+      7:00 PM
+    </p>
+    <p class="suggested-donation">
+      <strong></strong> 
+         + ($5 membership)
+    </p>
+  </div>
+
+
+
+
+
+  
+
+</div>
+
+
+
+
+      <div id="post_2502" class="post-container">
+
+  <a class="post-link" href="/posts/2502"></a> <!-- Ensure this link spans the container -->
+
+  <div class="post-image-container">
+      <img class="post-image" src="https://7thcirclemusiccollective.org/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6Mzc4LCJwdXIiOiJibG9iX2lkIn19--09c64b179e2474719eaf2e2d1094c9b1442d2c85/1797378518684.publer.com.jpg" /> <!-- Use the first attached image -->
+  </div>
+
+<p class="event-title">
+  <strong>
+      Queering the Scene-Rocker Roladex Release Show!&nbsp;
+  </strong>
+</p>
+
+
+  <p style="text-align: center; font-size: 14px; color:  grey;">
+  </p>
+
+  <div class="date-overlay">
+    <span class="day">Fri</span>
+    <span class="date">08</span>
+    <span class="month">Jan</span>
+  </div>
+
+  <div class="post-footer">
+    <p class="time">
+      8:00 PM
+    </p>
+    <p class="suggested-donation">
+      <strong></strong> 
+         + ($5 membership)
+    </p>
+  </div>
+
+
+
+
+
+  
+
+</div>
+
+
+
+
+      <div id="post_2504" class="post-container">
+
+  <a class="post-link" href="/posts/2504"></a> <!-- Ensure this link spans the container -->
+
+  <div class="post-image-container">
+      <img class="post-image" src="https://7thcirclemusiccollective.org/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6Mzc0LCJwdXIiOiJibG9iX2lkIn19--e3aaa4d6db6f0bc510c96044c5a28f5ebc973221/1797377758947.publer.com.jpg" /> <!-- Use the first attached image -->
+  </div>
+
+<p class="event-title">
+  <strong>
+      Red Lotus,&nbsp;
+      Kayla Rae,&nbsp;
+      Ko Kelly,&nbsp;
+      Ego and Friends&nbsp;
+  </strong>
+</p>
+
+
+  <p style="text-align: center; font-size: 14px; color:  grey;">
+  </p>
+
+  <div class="date-overlay">
+    <span class="day">Sun</span>
+    <span class="date">10</span>
+    <span class="month">Jan</span>
+  </div>
+
+  <div class="post-footer">
+    <p class="time">
+      7:00 PM
+    </p>
+    <p class="suggested-donation">
+      <strong></strong> 
+         + ($5 membership)
+    </p>
+  </div>
+
+
+
+
+
+  
+
+</div>
+
+
+
+
+      <div id="post_2505" class="post-container">
+
+  <a class="post-link" href="/posts/2505"></a> <!-- Ensure this link spans the container -->
+
+  <div class="post-image-container">
+      <img class="post-image" src="https://7thcirclemusiccollective.org/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzcwLCJwdXIiOiJibG9iX2lkIn19--c49d5717b51950392e7a2cddc85e1bf40d541900/1797377594688.publer.com.jpg" /> <!-- Use the first attached image -->
+  </div>
+
+<p class="event-title">
+  <strong>
+      LORRAINE,&nbsp;
+      Flak,&nbsp;
+      Hyper Acusis&nbsp;
+  </strong>
+</p>
+
+
+  <p style="text-align: center; font-size: 14px; color:  grey;">
+  </p>
+
+  <div class="date-overlay">
+    <span class="day">Thu</span>
+    <span class="date">14</span>
+    <span class="month">Jan</span>
+  </div>
+
+  <div class="post-footer">
+    <p class="time">
+      7:00 PM
+    </p>
+    <p class="suggested-donation">
+      <strong></strong> 
+         + ($5 membership)
+    </p>
+  </div>
+
+
+
+
+
+  
+
+</div>
+
+
+
+</div>
+
+<div class="action-buttons">
+    <div class="spacer"></div> <!-- Empty spacer to reserve space -->
+  <a class="past-shows-link" href="/posts/past">Past Shows</a>
+
+
+</div>
+
+
+
+    <!-- Notifications -->
+    <p class="notice"></p>
+    <p class="alert"></p>
+
+    <!-- Footer -->
+    <!-- app/views/layouts/_footer.html.erb -->
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "application": "/assets/application-55ea1622c4d9d218a73ea92be0f19bf830445eeb3d136a114df7675e4641d210.js",
+    "@hotwired/turbo-rails": "/assets/turbo.min-4cfe7c6aaeb9120821760aa53763dff54fbc561e500da6482fc43c54c7384929.js",
+    "@hotwired/stimulus": "https://cdn.jsdelivr.net/npm/@hotwired/stimulus@3.2.2/dist/stimulus.min.js",
+    "slim-select": "/assets/slim-select-a771d400ed1f574639c90e5bf4500eb93b003de605a7ca3471f8cbdbc6ac4758.js",
+    "controllers/application": "/assets/controllers/application-2db87efa523fbb3a9800771be60782e42050165de4530b426e12e6ece0931e8e.js",
+    "controllers/cloudflare_turnstile_controller": "/assets/controllers/cloudflare_turnstile_controller-8b92bfc5f7efb198ab17715c9d87296b340f22fb8c66cec702fed2fa9fb816c6.js",
+    "controllers/hello_controller": "/assets/controllers/hello_controller-549135e8e7c683a538c3d6d517339ba470fcfb79d62f738a0a089ba41851a554.js",
+    "controllers": "/assets/controllers/index-31a9bee606cbc5cdb1593881f388bbf4c345bf693ea24e124f84b6d5c98ab648.js",
+    "controllers/slim_controller": "/assets/controllers/slim_controller-d32434d086fc13f61e028b97922919245dc39800641b5560757ff625828f4679.js"
+  }
+}</script>
+<link rel="modulepreload" href="/assets/application-55ea1622c4d9d218a73ea92be0f19bf830445eeb3d136a114df7675e4641d210.js">
+<link rel="modulepreload" href="/assets/turbo.min-4cfe7c6aaeb9120821760aa53763dff54fbc561e500da6482fc43c54c7384929.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@hotwired/stimulus@3.2.2/dist/stimulus.min.js">
+<link rel="modulepreload" href="/assets/slim-select-a771d400ed1f574639c90e5bf4500eb93b003de605a7ca3471f8cbdbc6ac4758.js">
+<link rel="modulepreload" href="/assets/controllers/application-2db87efa523fbb3a9800771be60782e42050165de4530b426e12e6ece0931e8e.js">
+<link rel="modulepreload" href="/assets/controllers/cloudflare_turnstile_controller-8b92bfc5f7efb198ab17715c9d87296b340f22fb8c66cec702fed2fa9fb816c6.js">
+<link rel="modulepreload" href="/assets/controllers/hello_controller-549135e8e7c683a538c3d6d517339ba470fcfb79d62f738a0a089ba41851a554.js">
+<link rel="modulepreload" href="/assets/controllers/index-31a9bee606cbc5cdb1593881f388bbf4c345bf693ea24e124f84b6d5c98ab648.js">
+<link rel="modulepreload" href="/assets/controllers/slim_controller-d32434d086fc13f61e028b97922919245dc39800641b5560757ff625828f4679.js">
+<script type="module">import "application"</script>
+
+<footer class="footer-container">
+  <div class="description">
+    Seventh Circle Music Collective: All-ages DIY venue in Denver, fostering accessibility to the arts.
+  </div>
+
+  <div class="nav-links-custom">
+      <a class="nav-link-custom" href="/users/sign_in">Signin</a>
+  </div>
+
+  <div class="social-icons-custom">
+    <a href="https://discord.gg/8Ev6rBqfTA" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+    <a href="https://www.youtube.com/@seventhcircle4608" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="https://www.instagram.com/scmc_denver_diy/?hl=en" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.facebook.com/SCMCDenverDIY/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.patreon.com/7cmc/posts" target="_blank" aria-label="Patreon"><i class="fab fa-patreon"></i></a>
+    <a href="https://twitter.com/scmc_denver_diy?lang=en" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+  </div>
+</footer>
+
+  </body>
+</html>
+
