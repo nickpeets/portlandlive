@@ -199,6 +199,9 @@ def build(shows, make_slug, here, stories=None, today=None, key="portland", labe
     except Exception:  # noqa: BLE001
         fans = {}
 
+    # The moving header (og/newsletter/make_moving.js); a city without one yet gets the still picture.
+    header = f"header-{key}.gif" if os.path.exists(os.path.join(here, "og", "newsletter", f"header-{key}.gif")) else f"header-{key}.jpg"
+
     def link(s):
         return f"{home}show/{make_slug(s)}/?ref=newsletter"
 
@@ -246,7 +249,7 @@ def build(shows, make_slug, here, stories=None, today=None, key="portland", labe
     a(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{L["page"]}"><tr><td align="center" style="padding:16px 8px">')
     a(f'<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;font-family:{SERIF};color:{INK}">')
     a(f'<tr><td style="padding:0;background:{L["main"]}"><a href="{home}?ref=newsletter">'
-      f'<img src="{SITE}/og/newsletter/header-{key}.jpg" width="600" alt="Rain Or Shows {_e(label)}" '
+      f'<img src="{SITE}/og/newsletter/{header}" width="600" alt="Rain Or Shows {_e(label)}" '
       f'style="display:block;width:100%;height:auto;border:0;color:#efe2c4;font-size:28px;font-weight:bold"></a></td></tr>')
     a(f'<tr><td style="background:{L["main"]};padding:11px 24px 12px;text-align:center;font-family:{SANS};'
       f'color:{L["date"]};font-size:15px;font-weight:bold">{kinds}, {_e(rng)}</td></tr>')
