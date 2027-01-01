@@ -4,11 +4,11 @@ const {chromium}=require('playwright');const fs=require('fs');const R=require('p
 const b64=f=>fs.readFileSync(R+f).toString('base64');
 const CR='#efe2c4',BG='#170f33',SKY='linear-gradient(180deg,#d4568c 0,#a8428a 300px,#64317d 640px,#321f5c 960px,#170f33 1350px)',RAIN='#dbeaf3',INK=CR;
 // stars, not rain: they stay clear of the drop and the words
-const rain=()=>{let o='',sd=23;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
- for(let i=0;i<150;i++){const x=rnd()*1080,y=rnd()*1190,b=rnd(),c=i%5?'#fff':'#ffe2b0';if(y<190&&x<620)continue;const L=i%9?0:12+b*16;
+const rain=top=>{let o='',sd=23;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let i=0;i<150;i++){const x=rnd()*1080,y=rnd()*1190,b=rnd(),c=i%5?'#fff':'#ffe2b0';if((y<190&&x<620)||(y>top&&x>60&&x<1020))continue;const L=i%9?0:12+b*16;
   o+=L?`<path d="M${x} ${y-L}Q${x} ${y} ${x+L} ${y}Q${x} ${y} ${x} ${y+L}Q${x} ${y} ${x-L} ${y}Q${x} ${y} ${x} ${y-L}Z" fill="${c}" opacity="${.6+b*.4}"/>`:`<circle cx="${x}" cy="${y}" r="${1.6+b*2.6}" fill="${c}" opacity="${.35+b*.6}"/>`}return o};
 const page=(drop,k,cy)=>`<style>@font-face{font-family:A;src:url(data:font/ttf;base64,${b64('assets/AlfaSlabOne.ttf')})}@font-face{font-family:B;src:url(data:font/ttf;base64,${b64('assets/BarlowCondensed-SemiBold.ttf')})}body{margin:0;background:${SKY};color:${CR};font-family:B}.a{position:absolute}.s{font-family:A}</style>
-<svg class=a width=1080 height=1350>${rain()}</svg>${drop?`<svg class=a width=1080 height=1350><path d="M540 176C598 300 784 412 784 590A244 244 0 0 1 296 590C296 412 482 300 540 176Z" transform="translate(${540-540*k} ${cy-176*k}) scale(${k})" fill="none" stroke="none" stroke-width="${14/k}" stroke-linejoin="round"/></svg><img class=a src="${drop}" style="left:${540-246*k}px;top:${cy}px;width:${492*k}px">`:''}
+<svg class=a width=1080 height=1350>${rain(k==1?830:505)}</svg>${drop?`<svg class=a width=1080 height=1350><path d="M540 176C598 300 784 412 784 590A244 244 0 0 1 296 590C296 412 482 300 540 176Z" transform="translate(${540-540*k} ${cy-176*k}) scale(${k})" fill="none" stroke="none" stroke-width="${14/k}" stroke-linejoin="round"/></svg><img class=a src="${drop}" style="left:${540-246*k}px;top:${cy}px;width:${492*k}px">`:''}
 <img class=a src="data:image/png;base64,${b64('logo_raindrop.png')}" style="left:72px;top:72px;width:76px"><div class="a s" style="left:166px;top:88px;font-size:36px;color:${INK}">RAIN OR SHOWS</div>
 <div class="a s" style="left:72px;top:1226px;font-size:36px">GO SEE LIVE MUSIC!</div><div class=a style="right:72px;top:1232px;font-size:36px">rainorshows.com/losangeles</div>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});

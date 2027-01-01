@@ -1,5 +1,5 @@
 // Los Angeles' launch campaign (Jan 1 2027, a draft until Nick approves it). Recheck every show and count here the day before its post.
-module.exports={key:'losangeles',name:'Los Angeles',bg:'#2a1b54',accent:'#ffd0b0',drop:'og/losangeles/raindrop-bg.jpg',plain:'og/losangeles/tonight-bg.jpg',bigDrop:'og/losangeles/raindrop-big.jpg',posts:[
+module.exports={key:'losangeles',name:'Los Angeles',bg:'#2a1b54',footBg:'linear-gradient(180deg,#201541,#1d1239)',accent:'#ffd0b0',drop:'og/losangeles/raindrop-bg.jpg',plain:'og/losangeles/tonight-bg.jpg',bigDrop:'og/losangeles/raindrop-big.jpg',posts:[
  {file:'1-now-in-los-angeles',big:1,title:'Now in Los Angeles',size:66,sub:'Live music and comedy, every night',text:"Troubadour &nbsp;·&nbsp; The Wiltern &nbsp;·&nbsp; Hollywood Bowl<br>Comedy Store &nbsp;·&nbsp; Lodge Room &nbsp;·&nbsp; Zebulon<br>90+ venues in all",tsize:36},
  {file:'2-comedy',foot:'GO SEE COMEDY!',scene:'comedy',title:'LA comedy,|all in one place',size:64,text:"The Comedy Store<br>Hollywood Improv<br>The Ice House<br>Dynasty Typewriter<br>Flappers &nbsp;·&nbsp; The Elysian",tsize:46},
  {file:'3-los-angeles-in-the-app',phone:1,screen:'og/campaign/app-losangeles.png',title:'LA, in your pocket',size:66,sub:'Every show tonight, one swipe at a time',text:'Free on iPhone and Android',tsize:40},
