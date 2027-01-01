@@ -29,8 +29,8 @@ TONIGHT_ROOMS = [
     ["Bluebird Theater", "Cervantes' Masterpiece Ballroom", "Marquis Theater", "Oriental Theater", "Meow Wolf Denver", "Fox Theatre Boulder", "Comedy Works Downtown", "Dazzle", "Grizzly Rose"],
     ["HQ", "Larimer Lounge", "Lost Lake", "Globe Hall", "Cervantes' Other Side", "Skylark Lounge", "Ophelia's Electric Soapbox", "Swallow Hill Music", "Buffalo Rose", "Nissi's"],
 ]
-TONIGHT_COLORS = ((163, 40, 62), (43, 38, 41))   # a crimson ticket on dark stone
-TONIGHT_ACCENT = (240, 207, 134)
+TONIGHT_COLORS = ((166, 63, 38), (74, 36, 27))   # a red rock ticket, clear sky over red rock
+TONIGHT_ACCENT = (255, 214, 110)
 FAR_AREAS = [("Longmont", "40.1672,-105.1019", 6), ("Lyons", "40.2247,-105.2714", 5), ("Nederland", "39.9614,-105.5108", 6)]              # Further Out: (town, "lat,lon", miles), its own suburbs and nearby spots, never another big city (see city_seattle.py)
 FAR_ROOMS = {"The Caribou Room"}          # ...and the rooms there; the build log lists the ones we don't carry
 FAR_NEAR = set()           # small rooms 20+ miles out that are already in the feed
