@@ -1183,12 +1183,27 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .stub-tear-code{font-size:8px;letter-spacing:.12em;color:#6b6355}
   .stub-tear::after{content:"";position:absolute;top:0;right:0;bottom:0;width:7px;background:#EFE9DA;-webkit-clip-path:polygon(100% 0,0 6%,100% 13%,0 20%,100% 27%,0 34%,100% 41%,0 48%,100% 55%,0 62%,100% 69%,0 76%,100% 83%,0 90%,100% 97%,0 100%);clip-path:polygon(100% 0,0 6%,100% 13%,0 20%,100% 27%,0 34%,100% 41%,0 48%,100% 55%,0 62%,100% 69%,0 76%,100% 83%,0 90%,100% 97%,0 100%)}
   @media (max-width:560px){.stub-cols{flex-wrap:wrap}.stub-edge{display:none}.stub-title{font-size:15px}}
-    /* SAVED-VIEW LIFECYCLE: 'Did you make it?' group (STATE 2) + stub delete (STATE 3) */
-    .dym-group{margin:0 0 18px}
-    .dym-row{display:flex;flex-direction:column;gap:8px;padding:8px 0;border-bottom:1px solid rgba(243,234,215,.14)}
-    .dym-row:last-child{border-bottom:0}
-    .iwt-btn.dym-no{align-self:center;font-size:11px;color:rgba(243,234,215,.6);opacity:1;padding:2px 8px;text-decoration:underline;text-underline-offset:3px}
-    .iwt-btn.dym-no:hover{color:var(--cream)}
+    /* SAVED-VIEW LIFECYCLE: 'Did you make it?' (STATE 2) + stub delete (STATE 3) */
+    /* The card on your page and the pop-up it opens (Dec 31 2026) */
+    .dym-card{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:14px 0 4px;padding:14px;border-radius:14px;background:#fdf0e6;border:1.5px solid #e3b79a;color:#3a2a1e;text-align:left;font-family:'Bitter',Georgia,serif;cursor:pointer}
+    .dym-card .tk{font-size:26px;line-height:1}
+    .dym-card .m{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.35}
+    .dym-card b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:18px}
+    .dym-card .go{flex:none;padding:10px 16px;border-radius:20px;background:#b5562b;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.5px;text-transform:uppercase}
+    .mi-ov{position:fixed;inset:0;z-index:8900;background:rgba(20,14,10,.55);display:flex;align-items:flex-end;justify-content:center}
+    .mi-card{outline:none;position:relative;width:100%;max-width:460px;max-height:92vh;overflow-y:auto;box-sizing:border-box;background:#fbf6ea;color:#3a2a1e;border-radius:18px 18px 0 0;padding:22px 20px calc(16px + env(safe-area-inset-bottom,0px));font-family:'Bitter',Georgia,serif;text-align:center}
+    @media (min-width:600px){.mi-ov{align-items:center}.mi-card{border-radius:18px}}
+    .mi-card h3{font-family:'Alfa Slab One',serif;font-weight:400;font-size:26px;line-height:1.15;margin:0;color:#8f3f1f}
+    .mi-n{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;color:#5a4636;margin-top:4px}
+    .mi-pic{width:132px;height:132px;margin:16px auto 12px;border-radius:12px;background:#3f6555 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}
+    .mi-pic img{width:100%;height:100%;object-fit:cover;display:block}
+    .mi-t{font-family:'Alfa Slab One',serif;font-size:20px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .mi-w{font-size:16px;line-height:1.4;margin-top:6px}
+    .mi-why{font-size:15px;line-height:1.4;margin:10px 0 16px;color:#5a4636}
+    .mi-card button{display:block;width:100%;height:50px;border-radius:25px;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+    .mi-card .mi-yes{border:0;background:#b5562b;color:#fff}
+    .mi-card .mi-no{margin-top:10px;border:1.5px solid #3f6555;background:transparent;color:#2f4a3e}
+    .mi-card .mi-later{margin-top:4px;height:44px;border:0;background:none;color:#5a4636;font-size:15px;text-transform:none;letter-spacing:0;text-decoration:underline;text-underline-offset:3px}
     .iwt-btn.iwt-primary{align-self:stretch;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:'Alfa Slab One',serif;text-transform:uppercase;letter-spacing:.04em;font-size:15px;padding:12px 16px;border-radius:4px;background:var(--rust);color:var(--cream);opacity:1;text-decoration:none}
     .iwt-btn.iwt-primary:hover{filter:brightness(1.08);text-decoration:none}
     .iwt-btn.iwt-primary .iwt-tik{font-size:16px}
@@ -3671,56 +3686,21 @@ function auditPanelHtml(){
     // make it?" (listing + prominent claim button). STATE 3 claimed -> stub on shelf.
     function claimedStubIds(){ return new Set(loadStubs().map(s=>stubIdOf(s))); }
     // STATE 2 group: passed saved shows not yet claimed. Never auto-converts, never ages out.
+    // Drawn at once from what is loaded, then again if madeItPending() (below) finds more going marks.
+    // One card that opens the pop-up, on the app and the website.
     function renderDidYouMakeIt(wrap){
+      const host = document.createElement('div'); host.className = 'dym-host'; wrap.appendChild(host);
       const claimed = claimedStubIds();
-      const pending = pastSavedSnapshots().filter(ps => !claimed.has(stubIdOf(ps)));
-      // Going marks too (Sep 18 2026): they arrive a beat later, from the
-      // database, and get the same rows.
-      const sbg = window.__plAuth;
-      if(sbg && typeof window.myPastGoing === 'function' && !renderDidYouMakeIt._goingDone){
-        renderDidYouMakeIt._goingDone = true;
-        (async function(){
-          try{
-            const me = (await sbg.auth.getSession()).data.session; const uid = me && me.user ? me.user.id : null;
-            const going = await window.myPastGoing(sbg, uid);
-            const have = new Set(pending.map(ps => stubIdOf(ps)));
-            const extra = going.filter(s => !have.has(stubIdOf(s)));
-            if(extra.length && wrap.isConnected){ renderDidYouMakeIt._goingDone = false; renderDidYouMakeIt(wrap, extra); }
-          }catch(_){}
-        })();
-      }
-      if(arguments[1]) pending.push.apply(pending, arguments[1]);
+      const first = pastSavedSnapshots().filter(ps => !claimed.has(stubIdOf(ps)));
+      fillDidYouMakeIt(host, first);
+      madeItPending().then(function(all){ if(host.isConnected && all && all.length !== first.length) fillDidYouMakeIt(host, all); }).catch(function(){});
+    }
+    function fillDidYouMakeIt(host, pending){
+      host.innerHTML = '';
       if(!pending.length) return;
-      const sec = document.createElement('div'); sec.className='fav-group dym-group';
-      const h = document.createElement('div'); h.className='fav-group-head';
-      h.innerHTML = 'Did you make it? <span class="count">'+pending.length+'</span>';
-      sec.appendChild(h);
-      pending.forEach(ps=>{
-        const row = document.createElement('div'); row.className='dym-row';
-        row.appendChild(listOf([ps], true));
-        const btn = document.createElement('button');
-        btn.type='button'; btn.className='iwt-btn iwt-primary';
-        btn.setAttribute('data-iwt-title', ps.title||'');
-        btn.setAttribute('data-iwt-venue', ps.venue||'');
-        btn.setAttribute('data-iwt-neighborhood', ps.neighborhood||'');
-        btn.setAttribute('data-iwt-address', ps.address||'');
-        btn.setAttribute('data-iwt-date', ps.date||'');
-        btn.setAttribute('data-iwt-time', ps.time||'');
-        btn.innerHTML = '<span class="iwt-tik">\uD83C\uDF9F\uFE0F</span> I was there';
-        row.appendChild(btn);
-        // The other answer. A show is here because you saved it or said you
-        // were going and the date passed; "didn't make it" withdraws that --
-        // un-hearts it, clears an "I'm going" mark -- and the prompt is gone.
-        // Nothing new is stored; the question just stops being asked.
-        const no = document.createElement('button');
-        no.type='button'; no.className='iwt-btn dym-no';
-        no.setAttribute('data-dym-key', favKey(ps));
-        no.setAttribute('data-dym-slug', ps.slug || '');
-        no.textContent = 'Didn\u2019t make it';
-        row.appendChild(no);
-        sec.appendChild(row);
-      });
-      wrap.appendChild(sec);
+      host.innerHTML = '<button type="button" class="dym-card"><span class="tk" aria-hidden="true">\uD83C\uDF9F\uFE0F</span><span class="m"><b>Did you make it?</b><span>'
+        + (pending.length === 1 ? 'One past show to answer.' : pending.length + ' past shows to answer.') + ' Say yes and keep the stub.</span></span><span class="go">Answer</span></button>';
+      host.firstChild.addEventListener('click', function(ev){ ev.stopPropagation(); madeItOpen(); });
     }
     // Renders the two attendance sections: "Did you make it?" then the stub shelf.
     // Called from both empty and populated Saved states so the shelf always shows.
@@ -3737,31 +3717,6 @@ function auditPanelHtml(){
       }
       renderDidYouMakeIt(wrap);
       renderStubShelf(wrap);
-    }
-    // The private half of "you": upcoming hearts, follows, and the
-    // "Did you make it?" prompts. Rendered on your own profile page; kept
-    // callable from the old Saved view as a fallback when the handle is
-    // unknown. Stubs are NOT here -- they are the public record, on the
-    // profile proper, so they appear once.
-    function renderPrivateSections(wrap){
-      const bandNames = [...state.favorites].filter(k=>k.indexOf('band::')===0).map(k=>k.slice(6));
-      const venueNames = [...state.favorites].filter(k=>k.indexOf('venue::')===0).map(k=>k.slice(7));
-      const favShows = sortShows(state.shows.filter(s => state.favorites.has(favKey(s))));
-      if(favShows.length){
-        const sec=document.createElement('section'); sec.className='pf-section';
-        sec.innerHTML = `<h3 class="pf-section-head">Saved <span class="count">${favShows.length}</span></h3>`;
-        sec.appendChild(listOf(favShows, true));
-        wrap.appendChild(sec);
-      }
-      if(bandNames.length || venueNames.length){
-        const sec=document.createElement('section'); sec.className='pf-section';
-        sec.innerHTML = `<h3 class="pf-section-head">Following <span class="count">${bandNames.length+venueNames.length}</span></h3>`;
-        const row=document.createElement('div'); row.className='fav-chips';
-        bandNames.sort().forEach(n=>{ const c=document.createElement('span'); c.className='vc-chip'; c.innerHTML=`<span class="vc-name">${esc(n)}</span>`; row.appendChild(c); });
-        venueNames.sort().forEach(n=>{ const c=document.createElement('span'); c.className='vc-chip'; c.innerHTML=`<button type="button" class="vc-btn" data-venue="${esc(n)}"><span class="vc-name">${esc(n)}</span></button>`; row.appendChild(c); });
-        sec.appendChild(row); wrap.appendChild(sec);
-      }
-      renderDidYouMakeIt(wrap);
     }
     function renderFavorites(){
       const wrap = $('#results');
@@ -8170,15 +8125,6 @@ async function renderProfileRoute(handle){
     if(!peoplePanel.querySelector('.people-row-wrap')){ var l = peoplePanel.querySelector('.people-list'); if(l) l.outerHTML = '<div class="pf-empty">No followers yet.</div>'; }
   });
 
-  // Your own page is also your private workspace. Saved and Profile had
-  // grown to overlap -- both showed stubs and upcoming shows -- so the Saved
-  // view now lands here, and the sections it alone had (upcoming hearts,
-  // followed bands and venues, "Did you make it?") render first, only for
-  // you. Everyone else sees the public record below, unchanged.
-  if(isMe && typeof renderPrivateSections === 'function'){
-    try{ renderPrivateSections(wrap); }catch(e){ console.warn('[profile] private sections:', e); }
-  }
-
   // Upcoming shows, per D1: attendance_for_user returns nothing unless the
   // viewer may see it. An empty list and "not allowed" look the same on the
   // wire by design; upcoming_visibility (public in the header row) is what
@@ -8316,6 +8262,13 @@ async function renderProfileRoute(handle){
 
   wrap.innerHTML = '';
   wrap.appendChild(page);
+  // Your own unanswered "Did you make it?" shows, at the top of your page. This used to be drawn before the
+  // line above emptied the page, so only a late second copy survived, stranded under everything (Dec 31 2026).
+  if(isMe) try{
+    var dymAt = document.createElement('div');
+    page.querySelector('.pf-head').insertAdjacentElement('afterend', dymAt);
+    renderDidYouMakeIt(dymAt);
+  }catch(e){ console.warn('[profile] did you make it:', e); }
 }
 
 // Directions link. Uses Google's universal maps URL, which hands off to the
@@ -10265,23 +10218,25 @@ async function inboxLoad(){
       }
     }catch(e){ console.warn('[inbox] follow requests threw:', e); }
 
-    // ---- Did you make it? (Sep 18 2026) -----------------------------
-    // One per show you marked going that has passed with no stub. Opening it
-    // goes to the show page, where "I was there" is. It leaves the list on
-    // its own once the stub exists.
+    // ---- Did you make it? (Sep 18 2026; one row and a pop-up since Dec 31 2026) ----
+    // One row for every past show you hearted or marked going in the last 21
+    // days and haven't answered. Opening it asks about them one at a time.
     try{
-      const dy = await myPastGoing(sb, uid);
-      const seenNow = txSeenMap();
-      dy.forEach(function(s){
-        const key = 'dy:' + s._slug;
+      const seenNow = txSeenMap(), cleared = notifClearedAt();
+      const all = await madeItPending(21);
+      // 'mi:' marks a show the pop-up has asked about. The old bell rows were marked 'dy:', and "Clear" only tidies
+      // the bell, so neither one stops the pop-up asking once.
+      const fresh = all.filter(function(s){ return !seenNow['mi:' + s.slug]; });
+      if(fresh.length) madeItAuto(fresh);
+      const dy = all.filter(function(s){ return !cleared || s.date + 'T23:59:00' > cleared; });
+      if(dy.length){
         items.push({
-          kind: 'didyou', seenKey: key, slug: s._slug,
-          who: s.title || 'a show', handle: '',
-          kindLabel: 'Did you make it?',
-          snippet: (s.title || 'This show') + (s.venue ? ' at ' + s.venue : '') + ' \u2014 tap to collect your stub.',
-          at: (s.date || '') + 'T23:59:00', unread: !seenNow[key], empty: false
+          kind: 'didyou', seenKey: 'mi:' + dy[0].slug, slug: '', who: 'Did you make it?', handle: '', kindLabel: '',
+          snippet: dy.length === 1 ? dy[0].title + (dy[0].venue ? ' at ' + dy[0].venue : '') + '. Tap to answer.'
+            : dy.length + ' past shows you hearted or said you were going to. Tap to answer.',
+          at: dy[0].date + 'T23:59:00', unread: dy.some(function(s){ return !seenNow['mi:' + s.slug]; }), empty: false
         });
-      });
+      }
     }catch(e){ console.warn('[inbox] did-you-make-it threw:', e); }
 
     // ---- Direct messages (Sep 2026) ---------------------------------
@@ -10481,8 +10436,8 @@ function inboxGroupOf(at){
 }
 function inboxAvHtml(i){
   const k = IB_KIND[i.kind] || ['msg','•'];
-  const pic = i.kind === 'report' ? '<span class="av inbox-report-flag" aria-hidden="true">!</span>' : avImg(i.otherId, i.who);
-  return '<span class="ib-avw">' + pic + (i.kind === 'report' ? '' : '<span class="ib-kind ib-k-' + k[0] + '" aria-hidden="true">' + k[1] + '</span>') + '</span>';
+  const pic = i.kind === 'didyou' ? '<span class="av" style="background:#fdf0e6;font-size:20px" aria-hidden="true">\uD83C\uDF9F\uFE0F</span>' : i.kind === 'report' ? '<span class="av inbox-report-flag" aria-hidden="true">!</span>' : avImg(i.otherId, i.who);
+  return '<span class="ib-avw">' + pic + (i.kind === 'report' || i.kind === 'didyou' ? '' : '<span class="ib-kind ib-k-' + k[0] + '" aria-hidden="true">' + k[1] + '</span>') + '</span>';
 }
 function inboxBodyHtml(i){
   const ago = inboxAgo(i.at);
@@ -10525,7 +10480,7 @@ async function inboxOpenThread(idx){
   if(item.kind === 'follow'){ inboxOpenFollow(idx); return; }
   if(item.kind === 'followreq'){ inboxOpenFollowReq(idx); return; }
   if(item.kind === 'board'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); location.hash = '#/board/' + item.postId; return; }
-  if(item.kind === 'didyou'){ txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose(); location.hash = '#/show/' + item.slug; return; }
+  if(item.kind === 'didyou'){ item.unread = false; inboxRenderBadge(); inboxClose(); madeItOpen(21); return; }
   if(item.kind === 'photolike' || item.kind === 'commentlike' || item.kind === 'bandnew'){
     txMarkSeen(item.seenKey, item.at); item.unread = false; inboxRenderBadge(); inboxClose();
     // A band alert can be for another city's show (Dec 17 2026): switch the app to that city, or on the
@@ -12440,6 +12395,7 @@ function favKey(s){ return s.keyPin || ((s.venue||'') + '|' + (s.date||'') + '|'
 
       // Pulls both favorites and stubs for whoever is signed in now, and clears
       // them outright when signed out. Called on every auth transition.
+      let USERDATA_FOR = null;   // whose hearts and stubs are loaded: nobody is asked about a show before we know its stub
       async function plLoadUserData(){
         const sb = plUserClient();
         const uid = await plCurrentUserId();
@@ -12448,12 +12404,14 @@ function favKey(s){ return s.keyPin || ((s.venue||'') + '|' + (s.date||'') + '|'
           FAV_SHADOW = new Set();
           STUBS_CACHE = [];
           STUB_SHADOW = new Set();
+          ATTENDED_CACHE = []; USERDATA_FOR = null;
           return;
         }
+        let ok = true;
         try{
           const favRes = await sb.from('user_favorites').select('fav_key');
           if(favRes.error){
-            console.warn('[favorites] load failed:', favRes.error.message);
+            ok = false; console.warn('[favorites] load failed:', favRes.error.message);
           } else {
             state.favorites = new Set((favRes.data || []).map(function(r){ return r.fav_key; }));
             FAV_SHADOW = new Set(state.favorites);
@@ -12462,7 +12420,7 @@ function favKey(s){ return s.keyPin || ((s.venue||'') + '|' + (s.date||'') + '|'
             .select('stub_id,title,venue,neighborhood,address,date,time,created_at')
             .order('created_at', { ascending: false });
           if(stubRes.error){
-            console.warn('[stubs] load failed:', stubRes.error.message);
+            ok = false; console.warn('[stubs] load failed:', stubRes.error.message);
           } else {
             // mintedAt keeps the shelf's existing sort working unchanged.
             STUBS_CACHE = (stubRes.data || []).map(function(r){
@@ -12479,7 +12437,8 @@ function favKey(s){ return s.keyPin || ((s.venue||'') + '|' + (s.date||'') + '|'
             // it at the top and hands off to renderFavorites).
             if(ATTENDED_CACHE.length && state.myShows) reRenderCurrentView();
           });
-        }catch(e){ console.warn('[userdata] load threw:', e); }
+        }catch(e){ ok = false; console.warn('[userdata] load threw:', e); }
+        USERDATA_FOR = ok ? uid : null;
       }
     // ===== STUB SHELF: collectible "I was there" ticket stubs (self-contained) =====
     // Stubs are snapshots taken at mint time and stored separately from favorites.
@@ -12810,6 +12769,7 @@ function favKey(s){ return s.keyPin || ((s.venue||'') + '|' + (s.date||'') + '|'
         const live = state.shows.find(s=> favKey(s)===k);
         out.push(live ? {title:live.title,venue:live.venue,neighborhood:live.neighborhood,address:live.address,date:live.date,time:live.time}
                       : {title, venue, neighborhood:'', address:'', date, time:''});
+        const o = out[out.length-1]; o.favk = k; o.slug = (live && live._slug) || makeSlug(o);
       });
       // Union in past "I'm going" shows. Deduped by stub id so a show that was
       // both hearted and marked going offers one claim button, not two; the
@@ -12817,9 +12777,11 @@ function favKey(s){ return s.keyPin || ((s.venue||'') + '|' + (s.date||'') + '|'
       const seen = new Set(out.map(stubIdOf));
       ATTENDED_CACHE.forEach(function(a){
         const id = stubIdOf(a);
+        const same = out.find(function(o){ return o.slug === a.slug; });
+        if(same){ same.going = true; return; }
         if(seen.has(id)) return;
         seen.add(id);
-        out.push(a);
+        out.push(Object.assign({ going:true }, a));
       });
       return out.sort((a,b)=> String(b.date).localeCompare(String(a.date)));
     }
@@ -13017,7 +12979,7 @@ $('#byHoodToggle').addEventListener('click',()=>{const on=!state.byHood;leaveSec
       // "at <venue>" from titles), which the venue-link rule below also
       // matches -- so Listen opened the venue page (Sep 22 2026). Leave it
       // to the document-level Listen handler.
-      $('#results').addEventListener('click',e=>{if(e.target.closest('.listen')) return; const _del=e.target.closest('.stub-del'); if(_del){ e.preventDefault(); e.stopPropagation(); const id=_del.getAttribute('data-stubdel'); const kept=loadStubs().filter(s=>stubIdOf(s)!==id); saveStubs(kept); flashStub('Removed from your shelf'); reRenderCurrentView(); return; } const _no=e.target.closest('.dym-no'); if(_no){ e.preventDefault(); e.stopPropagation(); const k=_no.getAttribute('data-dym-key')||''; const sl=_no.getAttribute('data-dym-slug')||''; if(k && state.favorites.has(k)){ state.favorites.delete(k); saveFavorites(); } if(sl){ const sb=txClient(); if(sb){ sb.from('show_attendees').delete().eq('show_slug', sl).then(function(){}, function(){}); } ATTENDED_CACHE = ATTENDED_CACHE.filter(function(a){ return a.slug !== sl; }); } flashStub('Okay \u2014 next time'); reRenderCurrentView(); return; } const _iwt=e.target.closest('.iwt-btn'); if(_iwt){ e.preventDefault(); e.stopPropagation(); if(!_iwt.disabled){ const g=n=>_iwt.getAttribute('data-iwt-'+n)||''; const snap={title:g('title'),venue:g('venue'),neighborhood:g('neighborhood'),address:g('address'),date:g('date'),time:g('time')}; const r=mintStub(snap); if(r.ok){ flashStub('Stub added to your shelf \u2014 '+(snap.title||'show')); } else { flashStub('Already on your shelf'); } reRenderCurrentView(); } return; } const vlink=e.target.closest('[data-venue]');if(vlink){e.preventDefault();e.stopPropagation();openVenue(vlink.getAttribute('data-venue'));return;}const h=e.target.closest('.heart');if(h){e.preventDefault();e.stopPropagation();const _k=h.getAttribute('data-fav');toggleFavKey(_k);if(isFeedRoute(parseRoute().type)){reRenderCurrentView();}else{heartsRefresh(_k);}return;} const _interactive=e.target.closest('a, button'); if(_interactive) return; const _card=e.target.closest('.scard'); if(_card && _card.dataset.slug){ location.hash = '#/show/' + encodeURIComponent(_card.dataset.slug); }});
+      $('#results').addEventListener('click',e=>{if(e.target.closest('.listen')) return; const _del=e.target.closest('.stub-del'); if(_del){ e.preventDefault(); e.stopPropagation(); const id=_del.getAttribute('data-stubdel'); const kept=loadStubs().filter(s=>stubIdOf(s)!==id); saveStubs(kept); flashStub('Removed from your shelf'); reRenderCurrentView(); return; } const _iwt=e.target.closest('.iwt-btn'); if(_iwt){ e.preventDefault(); e.stopPropagation(); if(!_iwt.disabled){ const g=n=>_iwt.getAttribute('data-iwt-'+n)||''; const snap={title:g('title'),venue:g('venue'),neighborhood:g('neighborhood'),address:g('address'),date:g('date'),time:g('time')}; const r=mintStub(snap); if(r.ok){ flashStub('Stub added to your shelf \u2014 '+(snap.title||'show')); } else { flashStub('Already on your shelf'); } reRenderCurrentView(); } return; } const vlink=e.target.closest('[data-venue]');if(vlink){e.preventDefault();e.stopPropagation();openVenue(vlink.getAttribute('data-venue'));return;}const h=e.target.closest('.heart');if(h){e.preventDefault();e.stopPropagation();const _k=h.getAttribute('data-fav');toggleFavKey(_k);if(isFeedRoute(parseRoute().type)){reRenderCurrentView();}else{heartsRefresh(_k);}return;} const _interactive=e.target.closest('a, button'); if(_interactive) return; const _card=e.target.closest('.scard'); if(_card && _card.dataset.slug){ location.hash = '#/show/' + encodeURIComponent(_card.dataset.slug); }});
 // One section at a time. Comedy and All Ages used to stay lit while you
 // pressed Tonight, This Week or Venues -- reading like sort options layered
 // on top. Nick: "they should be stand alone." So every pill press first
@@ -15359,6 +15321,102 @@ async function myPastGoing(sb, uid){
 }
 window.myPastGoing = myPastGoing;
 
+// ===== DID YOU MAKE IT? as a pop-up (Dec 31 2026) =====
+// Nick, after signing back in on the app: the question about hearted shows "was a little unclear... needs to be
+// cleaned up as either a pop-up or something". One show at a time, says why it is asking, three plain answers.
+// The app opens it by itself once per show; the bell and the You page open it any time until it is answered.
+async function madeItPending(days){
+  const uid = USERDATA_FOR, sb = window.__plAuth;
+  if(!uid || !sb) return [];
+  const going = await myPastGoing(sb, uid);              // also fills ARCHIVE_ROWS when there are any
+  const list = pastSavedSnapshots(), bySlug = {};
+  list.forEach(function(o){ bySlug[o.slug] = o; });
+  going.forEach(function(s){
+    const sl = s._slug || makeSlug(s);
+    if(bySlug[sl]) bySlug[sl].going = true;
+    else list.push(bySlug[sl] = Object.assign({}, s, { slug: sl, going: true }));
+  });
+  if(!list.length) return [];
+  // A heart only keeps the name, room and date; the picture, address and time come from the archive.
+  let arc = [];
+  try{ arc = ((await loadArchive()) || {}).shows || []; }catch(e){}
+  if(USERDATA_FOR !== uid) return [];                    // signed out, or someone else signed in, meanwhile
+  arc.forEach(function(s){
+    const o = s.date && bySlug[s.slug || s._slug]; if(!o) return;
+    ['neighborhood','address','time','imageUrl'].forEach(function(k){ if(!o[k] && s[k]) o[k] = s[k]; });
+  });
+  const claimed = claimedStubIds();
+  let floor = '';
+  if(days){ const d = new Date(stubToday() + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - days); floor = d.toISOString().slice(0,10); }
+  return list.filter(function(o){ return o.date >= floor && !claimed.has(stubIdOf(o)); })
+    .sort(function(a, b){ return String(b.date).localeCompare(String(a.date)); });
+}
+// "Didn't make it" takes back the heart and the going mark, so the question is not asked again.
+function madeItNo(key, slug){
+  if(key && state.favorites.has(key)){ state.favorites.delete(key); saveFavorites(); }
+  if(!slug) return;
+  const sb = txClient();
+  if(sb && state._uid) sb.from('show_attendees').delete().eq('show_slug', slug).eq('user_id', state._uid).then(function(r){ if(r && r.error) console.warn('[made it] going mark:', r.error.message); }, function(){});
+  ATTENDED_CACHE = ATTENDED_CACHE.filter(function(a){ return a.slug !== slug; });
+}
+async function madeItOpen(days){
+  const list = await madeItPending(days);
+  if(list.length) madeItSheet(list);
+  else if(typeof flashStub === 'function') flashStub('Nothing to answer right now');
+}
+// Only in the app, only over the listings, and never on top of something else that is open. The bell's own
+// refresh calls this again, so a question that had to wait comes up a few seconds later.
+function madeItAuto(list){
+  if(!document.documentElement.classList.contains('ros-app') || document.hidden || !isFeedRoute(parseRoute().type)) return;
+  if(document.querySelector('.mi-ov, .gwt')) return;
+  const a = document.activeElement; if(a && /^(input|textarea|select)$/i.test(a.tagName)) return;
+  const mid = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2);
+  if(!mid || !mid.closest('.sw-ov, #results')) return;
+  madeItSheet(list);
+}
+function madeItSheet(list){
+  if(document.querySelector('.mi-ov')) return;
+  const uid = state._uid, back = document.activeElement;
+  const ov = document.createElement('div'); ov.className = 'mi-ov';
+  ov.innerHTML = '<div class="mi-card" role="dialog" aria-modal="true" aria-label="Did you make it?" tabindex="-1"></div>';
+  const card = ov.firstChild;
+  let i = 0, kept = 0, answered = 0;
+  // Opening it is seeing it, on every device: the app will not bring these up by itself again.
+  list.forEach(function(s){ txMarkSeen('mi:' + s.slug, s.date + 'T23:59:00'); });
+  function shut(){
+    document.removeEventListener('keydown', key); ov.remove();
+    if(back && back.isConnected && back.focus) try{ back.focus({ preventScroll: true }); }catch(e){}
+    if(kept) flashStub(kept === 1 ? 'Stub added to your stub wall' : kept + ' stubs added to your stub wall');
+    if(answered && !isFeedRoute(parseRoute().type)) reRenderCurrentView();
+    inboxLoad();
+  }
+  function key(ev){ if(ev.key === 'Escape') shut(); }
+  function draw(){
+    const s = list[i], when = new Date(s.date + 'T12:00:00').toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+    card.innerHTML = '<h3>Did you make it?</h3>' + (list.length > 1 ? '<div class="mi-n">' + (i + 1) + ' of ' + list.length + '</div>' : '')
+      + '<div class="mi-pic"><span aria-hidden="true">\uD83C\uDF9F\uFE0F</span></div>'
+      + '<div class="mi-t">' + esc(s.title) + '</div><div class="mi-w">' + esc(s.venue) + '<br>' + esc(when) + '</div>'
+      + '<p class="mi-why">' + (s.going ? 'You said you were going.' : 'You hearted this show.') + ' If you were there, you keep the ticket stub.</p>'
+      + '<button type="button" class="mi-yes">I was there</button><button type="button" class="mi-no">Didn\u2019t make it</button><button type="button" class="mi-later">Ask me later</button>';
+    if(s.imageUrl){
+      const im = new Image(); im.alt = ''; im.onload = function(){ const p = card.querySelector('.mi-pic'); if(p && list[i] === s) p.replaceChildren(im); }; im.src = s.imageUrl;
+    }
+    card.scrollTop = 0; card.focus({ preventScroll: true });
+  }
+  ov.addEventListener('click', function(ev){
+    ev.stopPropagation();
+    if(ev.target === ov || ev.target.closest('.mi-later')){ shut(); return; }
+    const yes = ev.target.closest('.mi-yes'), no = ev.target.closest('.mi-no'); if(!yes && !no) return;
+    if(!state._signedIn || state._uid !== uid){ shut(); return; }
+    const s = list[i];
+    if(yes){ if(mintStub(s).ok) kept++; } else madeItNo(s.favk || favKey(s), s.slug);
+    answered++; i++;
+    if(i < list.length) draw(); else shut();
+  });
+  document.addEventListener('keydown', key);
+  document.body.appendChild(ov); draw();
+}
+
 // ===== NEW-BUILD CHECK (Sep 18 2026) =====
 // Every push to index.html or auth.js needed a hard refresh on every device,
 // and nobody's friends know to do that. This asks the server for
@@ -17475,7 +17533,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     var g = GW.g, s = gwShow(), key = 'ros_gw_seen:' + g.slug;
     try{ if(localStorage.getItem(key) === '1') return; }catch(_){ return; }
     if(!REVEALED){ setTimeout(gwTicket, 300); return; }
-    if(!SW.open || MAP.on || document.querySelector('.gwt')) return;
+    if(!SW.open || MAP.on || document.querySelector('.gwt, .mi-ov')) return;
     try{ localStorage.setItem(key, '1'); }catch(_){}
     var n = gwMine(), d = document.createElement('div');
     var closes = new Date(g.ends_at).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'long', month: 'long', day: 'numeric' });
@@ -18784,6 +18842,7 @@ html.ros-app .ad-bar .iwt-btn:disabled{background:var(--water-dd);border-color:v
     if(by.stubs){ var sh = by.stubs.querySelector('.pf-section-head'); if(sh) sh.insertAdjacentHTML('beforebegin', '<div class="ap-k">Stub wall</div>'); }
     var bdg = page.querySelector('.pf-badges'); if(bdg && by.stubs) by.stubs.insertAdjacentElement('afterend', bdg);
     var head = page.querySelector('.pf-head'); head.insertAdjacentElement('afterend', tabs);
+    var dym = page.querySelector('.dym-host'); if(dym) head.insertAdjacentElement('afterend', dym.parentNode);
     paint();
     // Hearted fills in after a second request; keep its count in step.
     if(by.hearted) new MutationObserver(paint).observe(by.hearted, { childList: true });

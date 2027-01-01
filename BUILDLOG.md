@@ -74,6 +74,16 @@ Project's list, and Blue Moon's public Google Calendar (crafts, karaoke, bingo a
 Its first read took every weekly night through 2030 (403 rows). The trimmed read (93) then looked like a broken page and
 the safety net added the rest back. That one room's entry was cleared from seattle/last_good.json.
 
+### "Did you make it?" is one clear pop-up
+
+**2026-12-31** (Nick, after signing back in on the app: the question about hearted shows "was a little unclear ... needs to be
+cleaned up as either a pop-up or something. It didn't work right."). Cause: your page drew the question, then emptied itself,
+so only a late second copy survived, under "Delete account", with its heading and "Didn't make it" in cream on cream. The bell
+asked once per show, only about shows marked going, and could ask before your stubs had loaded. Now one pop-up asks about one
+show at a time, says whether you hearted it or said you were going, and takes I was there / Didn't make it / Ask me later. The
+app opens it by itself once per show (last 21 days); the bell has one row for it, and your page has a card at the top (app
+and website). "Didn't make it" takes back the heart and the going mark, as before.
+
 ### Seattle and Austin: the tonight map, festival pages and Further Out
 
 - Dec 31 2026, later: Austin's page and post backgrounds went from burnt orange to deep brown (#4a2c1a), with orange kept for the header, tickets and accents (Nick: "That's a lot of burnt orange"). Check new city colors on a full-width desktop, not only a phone.
