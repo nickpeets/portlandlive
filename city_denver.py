@@ -560,6 +560,7 @@ def tidy(rows):
         m = _AGE.search(t)
         if m and m.start() > 0:
             t, r["age"] = t[:m.start()], r.get("age") or m.group(1) + "+"
+        t = _re.sub(r"(?i)\(w/ (?:with|w/|ft\.?|feat\.?) ", "(w/ ", t)
         r["title"] = _re.sub(r"\s+", " ", t).strip()
         keep.append(r)
     return _a().tidy(keep)
