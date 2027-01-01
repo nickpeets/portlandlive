@@ -28,6 +28,18 @@ function austinArt(){
     + path('M280 640V570H318V540H346V584H372V512H402V566H420V548H446V590H470V498L484 480L498 498V590H530V556H566V584H590V520H622V574H648V536H682V580H706V552H738V590H800V640Z', '#bf5700')
     + path('M280 660V604Q400 580 540 600T800 592V702H280Z', '#7a3300') + rect(280, W, 520, 160, '#2f7480'), br ];
 }
+function denverArt(){   // the Front Range on a clear day between two leaning red rocks, downtown on the plain (Jan 2 2027); made-up rocks and plain towers, no named landmark
+  var CAP = '#ffffff', FAR = '#8fa9c4', MID = '#56759a', x = 0, sk = '', R1 = '#c2502f', R2 = '#8f3320', R3 = '#dd7a4c';
+  [[16,26],[14,44],[18,34],[12,62],[16,88],[14,58],[20,104],[14,74],[18,120],[16,66],[14,92],[18,54],[14,72],[16,40],[20,30],[14,20]].forEach(function(s){ sk += rect(412 + x, 668 - s[1], s[0] + .6, s[1] + 8, '#33405a'); x += s[0]; });
+  function slab(d, f){ return path(d, f); }
+  return [ rect(280, 160, 520, 700, '#a9d8f2') + '<circle cx="610" cy="440" r="54" fill="#ffd65c"/>'
+      + path('M270 640V520L318 482L352 500L398 430L424 452L470 372L500 404L522 392L566 462L592 448L640 494L676 456L706 482L748 440L810 500V640Z', FAR)
+      + path('M470 372L500 404L522 392L544 427L528 420L514 438L498 418L486 446L470 416L452 440L440 424ZM398 430L424 452L412 462L400 450L386 470L372 470ZM676 456L706 482L692 486L678 474L664 488L652 484ZM748 440L776 467L762 474L748 460L736 478L722 466Z', CAP),
+    path('M270 668V590Q330 548 384 578T500 566T620 584T730 560T810 592V668Z', MID) + sk + path('M270 664Q540 648 810 664V730H270Z', '#6f7f4e'),
+    slab('M262 742L280 470L330 452L352 486L372 498L440 742Z', R1) + slab('M330 452L352 486L372 498L440 742H396L338 520Z', R2) + path('M282 520L326 506L330 514L281 532ZM280 580L346 560L350 569L278 594ZM276 646L366 620L369 630L274 660Z', R3)
+      + slab('M824 742L806 520L756 498L734 530L716 538L640 742Z', R1) + slab('M756 498L734 530L716 538L640 742H688L750 566Z', R2) + path('M800 560L760 548L756 557L802 572ZM806 622L742 604L738 614L808 636ZM812 682L722 660L718 670L814 696Z', R3)
+      + path('M270 706Q400 690 540 712T810 704V860H270Z', '#4f6340') + path('M270 760Q420 738 560 762T810 752V860H270Z', '#3b4d33') ];
+}
 function bayArt(){   // the Golden Gate Bridge with the fog coming in (Jan 1 2027); no Transamerica Pyramid, its owners hold the trademark
   var OR = '#cf4a2c', DO = '#a5371f', W = 704, x, t, h = '', T = [[468, 322, 1], [694, 462, .56]];
   function deck(x){ return 646 - (x - 468) * .062; }
@@ -132,6 +144,10 @@ var CITY = {
     L(0); L(1); g.fillStyle = '#fff6e2'; g.globalAlpha = .7; cloud(g, 200 + mod(420 + t * 6, 660), 604, 1.5); cloud(g, 200 + mod(90 + t * 8, 660), 566, 1); g.globalAlpha = 1;
     L(2); g.fillStyle = '#fff6e2'; g.globalAlpha = .92; cloud(g, 180 + mod(40 + t * 9, 700), 684, 1.7); cloud(g, 180 + mod(330 + t * 9, 700), 692, 1.3); cloud(g, 180 + mod(560 + t * 9, 700), 680, 1.5); g.globalAlpha = 1;
     water(g, t, '#7fb0d3', [[500,744,84],[346,752,60],[660,756,70],[430,786,50],[560,796,90]]); } },
+  den: { bg: '#1f6698', rain: '#6fa9cf', out: '#d9ecf7', art: denverArt, draw: function(g, t, L, r){   // thin clouds along the peaks, two hawks turning on the warm air
+    L(0); clouds(g, t, '#fff6e6', .8); L(1); g.fillStyle = '#4a2018';
+    for(var i = 0; i < 2; i++){ var a = t * (.34 + i * .07) + i * 2.6; bird(g, 520 + i * 54 + cos(a) * 74, 318 + i * 44 + sin(a) * 20, 1.15 - i * .3, -sin(a) * .35, .25 + .12 * sin(t * 2 + i)); }
+    L(2); } },
   aus: { bg: '#4a2c1a', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
     L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } }
 };
