@@ -8,12 +8,8 @@ Seattle: build for 2027-01-01
   El Corazon + The Funhouse (calendar): 77 shows
   Neumos (events): 70 shows
   Barboza (events): 51 shows
-  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://centralsaloon.com/music-events/ (https://centralsaloon.com/music-events/)
-  note: Central Saloon (JSON-LD): nothing at its main address, trying https://www.centralsaloon.com/
-  WARN: Central Saloon (JSON-LD): ChallengeError: challenge status 202 from https://www.centralsaloon.com/ (https://www.centralsaloon.com/)
-  Central Saloon (JSON-LD): 0 shows
-  WARN: The Royal Room (calendar): ConnectTimeout: HTTPSConnectionPool(host='theroyalroomseattle.com', port=443): Max retries exceeded with url: /calendar/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='t (https://theroyalroomseattle.com/calendar/)
-  The Royal Room (calendar): 0 shows
+  Central Saloon (JSON-LD): 30 shows
+  The Royal Room (calendar): 46 shows
   Substation (event feed): 50 shows
   Dimitriou's Jazz Alley (calendar): 78 shows
   The Triple Door (mainstage calendar): 77 shows
@@ -21,8 +17,7 @@ Seattle: build for 2027-01-01
   Egan's Ballard Jam House (typed schedule): 23 shows
   Skylark Cafe (calendar): 6 shows
   Emerald City Comedy Club (SeatEngine): 121 shows
-  WARN: Laughs Comedy Club (Eventbrite list): ChallengeError: challenge signature 'One moment' from https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100 (https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100)
-  Laughs Comedy Club (Eventbrite list): 0 shows
+  Laughs Comedy Club (Eventbrite list): 91 shows
   Unexpected Productions (Tribe REST): 177 shows
   Tractor Tavern (Opendate list): 70 shows
   note: next-month button failed (TimeoutError); kept 2 month(s)
@@ -38,15 +33,12 @@ Seattle: build for 2027-01-01
   Slim's Last Chance (VenuePilot): 16 shows
   Blue Moon Tavern (Google Calendar): 27 shows
   The Rabbit Box (Squarespace): 22 shows
-  KEPT: Central Saloon -- scraped 0 today; showing 30 from the last good scrape (0 day(s) ago)
-  KEPT: Laughs Comedy Club -- scraped 0 today; showing 91 from the last good scrape (0 day(s) ago)
   KEPT: Little Red Hen -- scraped 0 today; showing 23 from the last good scrape (1 day(s) ago)
-  KEPT: The Royal Room -- scraped 0 today; showing 46 from the last good scrape (0 day(s) ago)
   Further Out: 52 Ticketmaster events; rooms we don't carry: Nate Jackson's Super Funny Comedy Club (Tacoma) 29; Tacoma Comedy Club - 6th and Proctor (Tacoma) 5; Tacoma Comedy Club (Tacoma) 2
   note: Ticketmaster says 2027-01-02 but Dimitriou's Jazz Alley lists 2027-01-01 -- 'Kenny G'; keeping the venue's date
   note: Ticketmaster says 2027-02-07 but El Corazon lists 2027-02-06 -- 'Haunt Me'; keeping the venue's date
   Ticketmaster: 2 skipped as rescheduled (venue date kept), 5 skipped as cancelled/offsale
-  Ticketmaster: 645 events -> 108 matched to venue rows, 506 added
+  Ticketmaster: 644 events -> 108 matched to venue rows, 506 added
   Tidied titles: 2087 rows -> 2082
   Not shows: 5 row(s) dropped
       - The Funhouse: KARAOKE
@@ -88,25 +80,19 @@ Seattle: build for 2027-01-01
   Address kept: 2027-04-15-the-rabbit-box-alberto-lombardi -> 2027-04-15-the-rabbit-box-alberto-lombardi-at-the-rabbit-box
   Address kept: 2027-05-06-clock-out-lounge-sex-mex-w-wimps-killbuzz -> 2027-05-06-clock-out-lounge-clock-out-lounge-presents-sex-mex-w-wimps-killbuzz
   Addresses kept: 26 show(s) whose title changed since the last feed
-  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
-  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
-  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
-  WARN: Vivid: catalog didn't come; 593 resale links kept from 2027-01-01
-  Affiliate links: 236 Ticketmaster, 593 Vivid resale, of 1979 shows
+  Vivid: 1101 catalog nights at our rooms -> 594 resale links
+  Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 88; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 47; ShoWare Center 28; Q Nightclub - Seattle 25; Town Toyota Center 18; Alaska Airlines Arena 18; Edmonds Center for the Arts 16; Arctic Club Hotel 16; Seattle University Redhawk Center 15; Tacoma Little Theatre 14; Numerica Performing Arts Center 13; Federal Way Performing Arts Center 13; Bagley Wright Theatre 12; Baba Yaga 11; National Nordic Museum 10; Muckleshoot Events Center 8; Nate Jacksons Super Funny Comedy Club 8; Suquamish Clearwater Casino 7; Starfire Sports Complex 7; Woodland Park Zoo 7; McMenamins Elks Temple 6; Seattle Public Library 6; The Skookum Creek Event Center 6; APEX Art and Culture Center 5; Emerald Queen Casino 5; Bainbridge Performing Arts 5; Seattle Repertory Theatre 5
+  Affiliate links: 236 Ticketmaster, 594 Vivid resale, of 1979 shows
   Affiliate audit: 236 tracked link(s); 0 need a look
-  HEALTH: venue Central Saloon, kind zero, scraped 0, shown 30, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge status 202 from https://www.centralsaloon.com/
-  HEALTH: venue Laughs Comedy Club, kind zero, scraped 0, shown 91, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge signature 'One moment' from https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100
   HEALTH: venue Little Red Hen, kind zero, scraped 0, shown 23, since 2026-12-31, drops 2027-01-08, days 1
-  HEALTH: venue The Royal Room, kind zero, scraped 0, shown 46, since 2027-01-01, drops 2027-01-09, days 0, why ConnectTimeout: HTTPSConnectionPool(host='theroyalroomseattle.com', port=443): Max retries exceeded with url: /calendar/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='t
-  HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 593 links kept from 2027-01-01, dropped after 3 days.
   band edits: 5
   Act keys: 1731 rows with acts, 0 first seen today (0 upcoming)
+  note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/ray-lau-neptune-theatre-tickets/14
   note: posters: www.unexpectedproductions.org: HTTPError: 404 Client Error: Not Found for url: https://www.eventbrite.com/e/2007932951510/
-  note: posters: www.ticketweb.com: ChallengeError: challenge status 403 from https://www.ticketweb.com/event/ray-lau-neptune-theatr
   note: posters: 7 show(s) left blank, the picture doesn't open: ['https://centralsaloon.com/events/bugs-eep-oop-the-disorderlies/', 'https://dakotapoorman.com/wp-content/uploads/2026/12/12.2026_ProfilePhoto.jpg', 'https://www.littleredhen.com/pages/poster/showcase.jpg']
   Posters: 228 show(s) had none, 80 still do; 10 page(s) opened; {"the show's own page": 244, "the band's own site": 9, "the room's page": 0, 'a band photo picked by hand': 11, 'the same show on another night': 1}
   Posters still missing: Little Red Hen 22, Egan's Ballard Jam House 18, Blue Moon Tavern 18, Darrell's Tavern 15, Unexpected Productions 5, Sea Monster Lounge 1, Central Saloon 1
-  Picks: 25 candidates, 19 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,973); Brandi Carlile: Burn The Set (52,973); Brandi Carlile: Burn The Set (52,973); Brandi Carlile: Burn The Set (52,973); High On Fire (18,646)
+  Picks: 25 candidates, 19 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,979); Brandi Carlile: Burn The Set (52,979); Brandi Carlile: Burn The Set (52,979); Brandi Carlile: Burn The Set (52,979); High On Fire (18,645)
   Map: 79 of 79 rooms have a spot
 Archive: +0 new past show(s), 188 total in archive.json
   SEO page skipped (name too long): show/2026-12-18-el-corazon-rain-city-doom-fest-2026-w-yob-king-woman-earthless-c...
