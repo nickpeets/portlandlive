@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T23:06:41+00:00",
+  "at": "2027-01-01T23:13:45+00:00",
   "center": "34.0522,-118.2437",
   "radius": {
     "15": {
@@ -267,128 +267,394 @@
   },
   "aeg_ids": [],
   "captures": {
-    "troubadour": {
-      "url": "https://troubadour.com/calendar/",
-      "error": "TLSHTTPError: HTTP 404 from https://troubadour.com/calendar/"
-    },
-    "el-rey": {
-      "url": "https://www.theelrey.com/events",
-      "error": "ChallengeError: challenge status 403 from https://www.theelrey.com/events"
-    },
-    "fonda": {
-      "url": "https://www.fondatheatre.com/events",
-      "error": "ChallengeError: challenge status 403 from https://www.fondatheatre.com/events"
-    },
-    "roxy": {
-      "url": "https://www.theroxy.com/events",
-      "error": "ChallengeError: challenge status 403 from https://www.theroxy.com/events"
-    },
-    "shrine": {
-      "url": "https://www.shrineauditorium.com/events",
-      "error": "ChallengeError: challenge status 403 from https://www.shrineauditorium.com/events"
-    },
-    "novo": {
-      "url": "https://www.thenovodtla.com/events",
-      "error": "ChallengeError: challenge status 403 from https://www.thenovodtla.com/events"
-    },
-    "greek": {
-      "url": "https://www.lagreektheatre.com/events",
-      "bytes": 222475,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "peacock": {
-      "url": "https://www.peacocktheater.com/events",
-      "bytes": 44882,
+    "comedy-store": {
+      "url": "https://thecomedystore.com/calendar/2027-01",
+      "bytes": 153126,
       "via": "plain",
       "hints": [
-        "axs.com"
+        "showclix"
       ],
       "aeg_ids": []
     },
-    "crypto": {
-      "url": "https://www.cryptoarena.com/events",
-      "bytes": 102286,
+    "comedy-store-day": {
+      "url": "https://thecomedystore.com/calendar/day/2027-01-09",
+      "bytes": 130734,
       "via": "plain",
       "hints": [
-        "axs.com",
+        "showclix"
+      ],
+      "aeg_ids": []
+    },
+    "laugh-factory": {
+      "url": "https://www.laughfactory.com/clubs/hollywood/shows",
+      "bytes": 573977,
+      "via": "tls",
+      "hints": [
+        "eventbrite.com",
         "ticketmaster.com"
       ],
       "aeg_ids": []
     },
-    "whisky": {
-      "url": "https://whiskyagogo.com/calendar/",
-      "bytes": 323838,
-      "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "viper-room": {
-      "url": "https://www.viperroom.com/",
-      "bytes": 13042,
+    "ucb-month": {
+      "url": "https://ucbcomedy.com/shows/los-angeles/la-month-view/",
+      "bytes": 241246,
       "via": "tls",
       "hints": [],
       "aeg_ids": []
     },
-    "lodge-room": {
-      "url": "https://www.lodgeroomhlp.com/",
-      "bytes": 263263,
+    "groundlings-cal": {
+      "url": "https://purchase.groundlings.com/events",
+      "bytes": 20456,
       "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "groundlings": {
+      "url": "https://www.groundlings.com/shows",
+      "bytes": 53479,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "dynasty": {
+      "url": "https://www.dynastytypewriter.com/calendar-opendate",
+      "bytes": 179845,
+      "via": "browser",
       "hints": [
-        "eventim"
+        "squarespace",
+        "squarespace",
+        "opendate.io",
+        "squarespace"
       ],
       "aeg_ids": []
     },
+    "dynasty-cal": {
+      "url": "https://calendar.dynastytypewriter.com/",
+      "bytes": 106618,
+      "via": "plain",
+      "hints": [
+        "opendate.io"
+      ],
+      "aeg_ids": []
+    },
+    "elysian-cal": {
+      "url": "https://www.elysiantheater.com/calendar",
+      "bytes": 522003,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "opendate.io",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "elysian-json": {
+      "url": "https://www.elysiantheater.com/calendar?format=json",
+      "bytes": 21058,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "lyric-hyperion": {
+      "url": "https://www.lyrichyperion.com/tickets",
+      "bytes": 462255,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "eventbrite.com",
+        "google.com/calendar",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "flappers": {
+      "url": "https://www.flapperscomedy.com/site/calendar_test_2025.php",
+      "bytes": 40557,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "haha": {
+      "url": "https://hahacomedyclub.com/calendar",
+      "bytes": 66445,
+      "via": "plain",
+      "hints": [
+        "tixr.com"
+      ],
+      "aeg_ids": []
+    },
+    "ice-house": {
+      "url": "https://icehousecomedy.com/",
+      "bytes": 301355,
+      "via": "browser",
+      "hints": [
+        "tockify"
+      ],
+      "aeg_ids": []
+    },
+    "comedy-chateau": {
+      "url": "https://www.thecomedychateau.com/calendar",
+      "bytes": 202055,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "westside": {
+      "url": "https://westsidecomedy.com/tickets/",
+      "bytes": 281630,
+      "via": "plain",
+      "hints": [
+        "eventbrite.com"
+      ],
+      "aeg_ids": []
+    },
+    "crow": {
+      "url": "https://www.crowcomedy.com/showsandtickets",
+      "bytes": 551734,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "pack": {
+      "url": "https://packtheater.com/shows",
+      "bytes": 219097,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "eventbrite.com",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "largo": {
+      "url": "https://www.largo-la.com/",
+      "error": "ChallengeError: challenge status 403 from https://www.largo-la.com/"
+    },
+    "baby-battista": {
+      "url": "https://www.babybattista.la/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.babybattista.la (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
+    },
     "zebulon": {
       "url": "https://zebulon.la/",
-      "bytes": 58378,
-      "via": "plain",
+      "bytes": 140290,
+      "via": "browser",
       "hints": [
         "dice.fm"
       ],
       "aeg_ids": []
     },
-    "permanent-records": {
-      "url": "https://www.permanentrecordsla.com/",
-      "bytes": 167370,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
     "gold-diggers": {
-      "url": "https://gold-diggers.com/",
-      "bytes": 95881,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "teragram": {
-      "url": "https://www.teragramballroom.com/",
-      "bytes": 303148,
-      "via": "plain",
+      "url": "https://gold-diggers.com/pages/events",
+      "bytes": 264821,
+      "via": "browser",
       "hints": [
-        "ticketmaster.com"
+        "opendate.io"
       ],
       "aeg_ids": []
     },
-    "moroccan": {
-      "url": "https://www.themoroccan.com/",
-      "error": "SSLError: Failed to perform, curl: (35) TLS connect error: error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE. See https://curl.se/libcurl/c/libcu"
+    "permanent-records": {
+      "url": "http://roadhouse.permanentrecordsla.com/",
+      "bytes": 37646,
+      "via": "plain",
+      "hints": [
+        "dice.fm",
+        "opendate.io"
+      ],
+      "aeg_ids": []
     },
-    "echo": {
-      "url": "https://www.theecho.com/",
-      "error": "ChallengeError: challenge status 429 from https://www.theecho.com/"
+    "troubadour": {
+      "url": "https://troubadour.com/",
+      "bytes": 50818,
+      "via": "plain",
+      "hints": [
+        "axs.com",
+        "ticketweb.com"
+      ],
+      "aeg_ids": []
     },
-    "regent": {
-      "url": "https://www.theregenttheater.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.spacelandpresents.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first "
+    "sid-the-cat": {
+      "url": "https://www.sidthecat.com/",
+      "bytes": 216138,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "dice.fm",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "alexs-bar": {
+      "url": "https://www.alexsbar.com/pages/shows",
+      "bytes": 862464,
+      "via": "browser",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
+    },
+    "world-stage": {
+      "url": "https://www.theworldstage.org/events.html",
+      "bytes": 3981,
+      "via": "plain",
+      "hints": [
+        "tockify"
+      ],
+      "aeg_ids": []
+    },
+    "vibrato": {
+      "url": "https://www.vibratogrilljazz.com/music?format=json",
+      "bytes": 334074,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "mint": {
+      "url": "https://themintla.com/events/",
+      "bytes": 156434,
+      "via": "browser",
+      "hints": [
+        "dice.fm",
+        "ticketweb.com"
+      ],
+      "aeg_ids": []
+    },
+    "genghis-cohen": {
+      "url": "https://www.genghiscohen.com/events",
+      "bytes": 87384,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "goldfish": {
+      "url": "https://www.thegoldfishla.com/events",
+      "bytes": 441996,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "dice.fm",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "goldfish-json": {
+      "url": "https://www.thegoldfishla.com/events?format=json",
+      "bytes": 21013,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "el-cid": {
+      "url": "https://www.elcidsunset.com/events?format=json",
+      "bytes": 21891,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "catch-one": {
+      "url": "https://www.catch.one/events",
+      "bytes": 230654,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "dice.fm",
+        "eventbrite.com",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "redwood": {
+      "url": "https://theredwoodbar.com/calendar",
+      "bytes": 74791,
+      "via": "plain",
+      "hints": [
+        "eventbrite.com"
+      ],
+      "aeg_ids": []
+    },
+    "harvard-stone": {
+      "url": "https://harvardandstone.com/calendar/",
+      "bytes": 323699,
+      "via": "browser",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "viper": {
+      "url": "https://www.viperroom.com/calendar.php",
+      "bytes": 6294,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "2220": {
+      "url": "https://2220arts.org/events",
+      "bytes": 118454,
+      "via": "browser",
+      "hints": [
+        "dice.fm",
+        "google.com/calendar"
+      ],
+      "aeg_ids": []
+    },
+    "paramount": {
+      "url": "https://www.paramountla.com/events/",
+      "bytes": 267993,
+      "via": "browser",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
+    },
+    "1720": {
+      "url": "https://1720.la/events/",
+      "bytes": 270112,
+      "via": "plain",
+      "hints": [
+        "etix.com",
+        "rhp-event"
+      ],
+      "aeg_ids": []
+    },
+    "sam-first": {
+      "url": "https://www.samfirstbar.com/upcoming-shows",
+      "bytes": 1271309,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "mccabes": {
+      "url": "https://www.mccabes.com/concerts-landing/",
+      "bytes": 104165,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
     "bellwether": {
-      "url": "https://www.thebellwetherla.com/",
-      "bytes": 218694,
+      "url": "https://thebellwetherla.com/calendar/",
+      "bytes": 190736,
       "via": "plain",
       "hints": [
         "eventim",
@@ -397,200 +663,57 @@
       ],
       "aeg_ids": []
     },
-    "catch-one": {
-      "url": "https://www.catch.one/",
-      "bytes": 257086,
+    "bourbon-room": {
+      "url": "https://bourbonroomhollywood.com/",
+      "bytes": 67718,
+      "via": "browser",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "greek": {
+      "url": "https://www.lagreektheatre.com/events-tickets/",
+      "bytes": 222475,
       "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "hollywood-bowl": {
+      "url": "https://www.hollywoodbowl.com/tickets-and-events/calendar",
+      "bytes": 501224,
+      "via": "browser",
       "hints": [
-        "squarespace",
-        "squarespace",
-        "dice.fm",
-        "squarespace"
+        "ticketmaster.com"
       ],
       "aeg_ids": []
     },
-    "baked-potato": {
-      "url": "https://www.thebakedpotato.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
-    },
-    "sam-first": {
-      "url": "https://www.samfirstbar.com/",
-      "bytes": 1419256,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
+    "ford": {
+      "url": "https://www.theford.com/tickets-and-events/calendar",
+      "bytes": 457407,
+      "via": "browser",
+      "hints": [],
       "aeg_ids": []
     },
     "catalina": {
-      "url": "https://www.catalinajazzclub.com/",
-      "bytes": 431952,
+      "url": "https://catalinajazzclub.com/calendar/",
+      "bytes": 346806,
       "via": "plain",
       "hints": [
-        "ticketweb.com",
         "tribe-events"
       ],
       "aeg_ids": []
     },
-    "vibrato": {
-      "url": "https://www.vibratogrilljazz.com/",
-      "bytes": 267428,
+    "avalon": {
+      "url": "https://avalonhollywood.com/events",
+      "bytes": 159967,
       "via": "plain",
       "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
+        "ticketweb.com"
       ],
       "aeg_ids": []
-    },
-    "world-stage": {
-      "url": "https://www.theworldstage.org/",
-      "bytes": 5662,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "silverlake-lounge": {
-      "url": "https://www.thesilverlakelounge.com/",
-      "error": "TLSHTTPError: HTTP 522 from https://www.thesilverlakelounge.com/"
-    },
-    "redwood": {
-      "url": "https://www.theredwoodbar.com/",
-      "bytes": 92748,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "harvard-stone": {
-      "url": "https://harvardandstone.com/",
-      "bytes": 52524,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "el-cid": {
-      "url": "https://www.elcidsunset.com/",
-      "bytes": 249270,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "resident": {
-      "url": "https://www.residentdtla.com/",
-      "bytes": 537976,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "2220": {
-      "url": "https://2220arts.org/",
-      "bytes": 151406,
-      "via": "plain",
-      "hints": [
-        "dice.fm",
-        "google.com/calendar"
-      ],
-      "aeg_ids": []
-    },
-    "paramount": {
-      "url": "https://www.paramountla.com/",
-      "bytes": 177561,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
-    },
-    "1720": {
-      "url": "https://www.1720.la/",
-      "bytes": 273872,
-      "via": "plain",
-      "hints": [
-        "etix.com",
-        "rhp-event"
-      ],
-      "aeg_ids": []
-    },
-    "genghis-cohen": {
-      "url": "https://www.genghiscohen.com/",
-      "bytes": 120420,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "largo": {
-      "url": "https://largo-la.com/",
-      "error": "ChallengeError: challenge status 403 from https://largo-la.com/"
-    },
-    "mccabes": {
-      "url": "https://www.mccabes.com/",
-      "bytes": 109625,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "harvelles": {
-      "url": "https://santamonica.harvelles.com/",
-      "bytes": 63799,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "mint": {
-      "url": "https://www.themintla.com/",
-      "bytes": 108089,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
-    },
-    "sid-the-cat": {
-      "url": "https://www.sidthecat.com/",
-      "bytes": 140510,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "dice.fm",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "scribble": {
-      "url": "https://www.scribble.la/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.scribble.la (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more d"
-    },
-    "airliner": {
-      "url": "https://www.theairlinerla.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.theairlinerla.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
-    },
-    "united-theater": {
-      "url": "https://www.unitedtheater.com/",
-      "bytes": 114,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "orpheum": {
-      "url": "https://www.laorpheum.com/events",
-      "error": "TLSHTTPError: HTTP 404 from https://www.laorpheum.com/events"
     },
     "vermont": {
-      "url": "https://www.vermonthollywood.com/",
-      "bytes": 381457,
+      "url": "https://www.vermonthollywood.com/upcoming-events/",
+      "bytes": 283743,
       "via": "plain",
       "hints": [
         "dice.fm",
@@ -602,86 +725,25 @@
       ],
       "aeg_ids": []
     },
-    "avalon": {
-      "url": "https://avalonhollywood.com/",
-      "bytes": 131858,
+    "moroccan": {
+      "url": "https://themoroccan.com/calendar/",
+      "bytes": 266155,
       "via": "plain",
       "hints": [
-        "ticketweb.com"
+        "ticketmaster.com"
       ],
       "aeg_ids": []
     },
-    "ford": {
-      "url": "https://www.theford.com/events",
-      "bytes": 480820,
+    "baked-potato": {
+      "url": "https://www.thebakedpotato.com/events-calendar/",
+      "error": "Timeout: Failed to perform, curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
+    },
+    "silverlake-lounge": {
+      "url": "https://thesilverlakelounge.com/",
+      "bytes": 22791,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
-    },
-    "hollywood-bowl": {
-      "url": "https://www.hollywoodbowl.com/events/performances",
-      "bytes": 493167,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "hollywood-forever": {
-      "url": "https://hollywoodforever.com/events/",
-      "error": "TLSHTTPError: HTTP 404 from https://hollywoodforever.com/events/"
-    },
-    "alex-theatre": {
-      "url": "https://www.alextheatre.org/events",
-      "bytes": 73946,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "broad-stage": {
-      "url": "https://broadstage.org/",
-      "bytes": 120494,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "goldfish": {
-      "url": "https://www.thegoldfishla.com/",
-      "bytes": 160825,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "bourbon-room": {
-      "url": "https://www.bourbonroomhollywood.com/",
-      "bytes": 61502,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "molly-malones": {
-      "url": "https://www.mollymalonesla.com/",
-      "bytes": 214056,
-      "via": "plain",
-      "hints": [
-        "seetickets.us",
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "federal-bar": {
-      "url": "https://www.thefederalbar.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.thefederalbar.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
-    },
-    "maui-sugar-mill": {
-      "url": "https://www.mauisugarmillsaloon.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.mauisugarmillsaloon.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html firs"
-    },
-    "pico-union": {
-      "url": "https://www.picounion.org/",
-      "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to www.picounion.org:443. S"
     },
     "levitt": {
       "url": "https://levittlosangeles.org/",
@@ -690,165 +752,33 @@
       "hints": [],
       "aeg_ids": []
     },
-    "alexs-bar": {
-      "url": "https://www.alexsbar.com/",
-      "bytes": 819018,
+    "airliner": {
+      "url": "https://theairlinerla.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: theairlinerla.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
+    },
+    "hollywood-forever": {
+      "url": "https://hollywoodforever.com/culture/",
+      "bytes": 472304,
       "via": "plain",
       "hints": [
-        "dice.fm"
+        "ticketweb.com",
+        "wp-json/tribe"
       ],
       "aeg_ids": []
     },
-    "old-towne-pub": {
-      "url": "https://www.theoldtownepub.com/",
-      "bytes": 1361117,
-      "via": "plain",
+    "alex-theatre": {
+      "url": "https://www.alextheatre.org/",
+      "bytes": 74216,
+      "via": "browser",
       "hints": [],
       "aeg_ids": []
     },
-    "comedy-store": {
-      "url": "https://thecomedystore.com/calendar",
-      "bytes": 153078,
-      "via": "plain",
-      "hints": [
-        "showclix"
-      ],
-      "aeg_ids": []
-    },
-    "laugh-factory": {
-      "url": "https://www.laughfactory.com/hollywood",
-      "bytes": 573977,
-      "via": "tls",
-      "hints": [
-        "eventbrite.com",
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "hollywood-improv": {
-      "url": "https://improv.com/hollywood/calendar/",
-      "bytes": 196642,
-      "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "dynasty-typewriter": {
-      "url": "https://www.dynastytypewriter.com/",
-      "bytes": 466062,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "opendate.io",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "elysian": {
-      "url": "https://www.elysiantheater.com/",
-      "bytes": 171455,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "lyric-hyperion": {
-      "url": "https://www.lyrichyperion.com/",
-      "bytes": 257846,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "ucb": {
-      "url": "https://ucbcomedy.com/shows/los-angeles/",
-      "bytes": 403312,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "groundlings": {
-      "url": "https://www.groundlings.com/shows",
-      "bytes": 53479,
+    "broad-stage": {
+      "url": "https://broadstage.org/tickets-shows/calendar/",
+      "bytes": 39157,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
-    },
-    "flappers": {
-      "url": "https://www.flapperscomedy.com/",
-      "bytes": 103527,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "haha": {
-      "url": "https://www.hahacomedyclub.com/",
-      "bytes": 51468,
-      "via": "plain",
-      "hints": [
-        "tixr.com"
-      ],
-      "aeg_ids": []
-    },
-    "ice-house": {
-      "url": "https://icehousecomedy.com/",
-      "bytes": 242895,
-      "via": "plain",
-      "hints": [
-        "tockify"
-      ],
-      "aeg_ids": []
-    },
-    "comedy-chateau": {
-      "url": "https://www.thecomedychateau.com/",
-      "bytes": 244741,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "westside": {
-      "url": "https://www.westsidecomedy.com/",
-      "bytes": 254804,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "crow": {
-      "url": "https://www.crowcomedy.com/",
-      "bytes": 596392,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "pack-theater": {
-      "url": "https://www.packtheater.com/",
-      "bytes": 332024,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "baby-battista": {
-      "url": "https://www.babybattista.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.babybattista.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for m"
     }
   }
 }
