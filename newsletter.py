@@ -27,7 +27,7 @@ ADDRESS = "4822 SW Scholls Ferry Rd, Portland, OR 97225"
 LOOKS = {
     "portland": {"page": "#f3ead7", "main": "#2f4539", "accent": "#b5562b", "soft": "#f7f1e3", "line": "#eadfc8", "date": "#f0b35e"},
     "seattle": {"page": "#ece7f6", "main": "#33206b", "accent": "#4b2e83", "soft": "#f4f0fb", "line": "#ddd4ef", "date": "#e6cf9a"},
-    "austin": {"page": "#f8ebdd", "main": "#8f3f05", "accent": "#17606d", "soft": "#fdf4ea", "line": "#ecd8c2", "date": "#ffcf8f"},
+    "austin": {"page": "#f8ebdd", "main": "#4a2c1a", "accent": "#17606d", "soft": "#fdf4ea", "line": "#ecd8c2", "date": "#ffcf8f"},
 }
 INK, GREY = "#2b2b2b", "#666666"
 SANS = "Arial,Helvetica,sans-serif"

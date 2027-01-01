@@ -45,7 +45,7 @@ TONIGHT_ROOMS = [
     ["Mohawk", "Antone's Nightclub", "3TEN ACL Live", "Continental Club", "The Parish", "Come and Take It Live"],
     ["C-Boy's Heart & Soul", "Saxon Pub", "Hotel Vegas", "Sagebrush", "Elephant Room", "Broken Spoke", "Cactus Cafe", "Hole in the Wall"],
 ]
-TONIGHT_COLORS = ((90, 37, 3), (143, 63, 5))   # Austin's burnt orange
+TONIGHT_COLORS = ((168, 74, 8), (74, 44, 26))   # Austin: a burnt orange ticket on deep brown (Nick, Dec 31 2026)
 TONIGHT_ACCENT = (255, 207, 143)
 CENTER = "30.2672,-97.7431"      # downtown Austin
 MIN_SHOWS = 1200                 # the feed canary's floor: about half a normal night's 2,429

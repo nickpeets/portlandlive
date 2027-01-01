@@ -4,14 +4,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import tonight_post as tp
 HERE = os.path.dirname(os.path.abspath(__file__))
 from PIL import Image, ImageDraw
-FOREST, RUST, CREAM = (143, 63, 5), (23, 96, 109), tp.CREAM   # the city's own colors (Dec 31 2026)
+FOREST, RUST, CREAM = (74, 44, 26), (168, 74, 8), tp.CREAM   # the city's own colors (Dec 31 2026)
 AMBER = (255, 207, 143)
 ROOMS = ["Mohawk", "Antone's", "Continental Club", "Stubb's", "Saxon Pub",
          "Hotel Vegas", "Emo's", "Broken Spoke", "Sam's Town Point", "C-Boy's"]
 
 def card(W, H, path, big, sub, rooms_rows, foot_line):
     im = Image.new("RGB", (W, H), FOREST)
-    faint = tp._logo(int(H * 0.9), (158, 76, 16))
+    faint = tp._logo(int(H * 0.9), (92, 56, 34))
     im.paste(faint, ((W - faint.width) // 2, (H - faint.height) // 2), faint)
     d = ImageDraw.Draw(im)
     s = W / 1080
