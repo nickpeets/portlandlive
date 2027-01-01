@@ -736,6 +736,9 @@ def build(key):
              (f"{city.KEY}|comedy", {"classification": "comedy", "latlong": city.CENTER, "radius": city.RADIUS})]
     events = bs.tm_fetch_guarded(today, pulls, os.path.join(out_dir, "tm_cache.json"), slim=_slim)
     events = events + far_events(city, today, {e.get("id") for e in events}, os.path.join(out_dir, "tm_cache_far.json"))
+    extra = getattr(city, "ADD_ON", None)   # a seat add-on sold as its own event, which would take the place of the show itself
+    if extra is not None:
+        events = [e for e in events if not extra.search(e.get("name") or "")]
     info = {n: (v[0], v[1]) for n, v in city.VENUES.items()}
     if events:
         info = tm_venue_info(city, events)

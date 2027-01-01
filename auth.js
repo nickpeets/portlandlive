@@ -17,6 +17,7 @@
 (function () {
   "use strict";
 
+  const FROM_CONFIRM = /[#&]type=signup(&|$)/.test(location.hash);
   const SUPABASE_URL = "https://mhdysfdqoqrohlltgsig.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1oZHlzZmRxb3Fyb2hsbHRnc2lnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczMjg4OTgsImV4cCI6MjEwMjkwNDg5OH0.8-U0mRC32n1oGL0JaK3iK54L3pJDoDhuXRmOXQih-h0";
 
@@ -88,6 +89,8 @@
     if (el.handleInput) el.handleInput.required = isSignUp;
     const oauthBox = document.getElementById("authOAuth");
     if (oauthBox) oauthBox.hidden = !oauthOn || isReset || isNewPass;
+    const nlBox = document.getElementById("authLetter");
+    if (nlBox) nlBox.hidden = !isSignUp;
     const emailField = el.emailInput.closest(".auth-field");
     const passField = el.passwordInput.closest(".auth-field");
     if (emailField) emailField.hidden = isNewPass;
@@ -113,9 +116,30 @@
     el.msg.classList.toggle("auth-msg-error", !!isError);
   }
 
+  // The city's newsletter, checked, above the sign-up buttons (Jan 1 2027, Nick): the city is the one being looked at,
+  // and the list lets someone who landed on the wrong one fix it. What it says when they join is kept for
+  // reportSignupCity (index.html), since Google and Apple can't carry it.
+  function letterFill() {
+    const sel = document.getElementById("authLetterCity"), on = document.getElementById("authLetterOn");
+    if (!sel || !on || typeof CITIES === "undefined") return;
+    sel.innerHTML = Object.keys(CITIES).map((k) => '<option value="' + k + '">' + CITIES[k].name + "</option>").join("");
+    sel.value = currentCity(); on.checked = true;
+    try { localStorage.removeItem("ros:join"); } catch (_) {}
+  }
+  function letterChoice() {
+    const sel = document.getElementById("authLetterCity"), on = document.getElementById("authLetterOn");
+    return { city: (sel && sel.value) || currentCity(), letter: !on || on.checked };
+  }
+  function letterKeep() {
+    const c = letterChoice(); c.at = Date.now();
+    try { localStorage.setItem("ros:join", JSON.stringify(c)); } catch (_) {}
+  }
+  ["authLetterCity", "authLetterOn"].forEach((id) => { const x = document.getElementById(id); if (x) x.addEventListener("change", letterKeep); });
+
   function openSheet(startMode) {
     setMode(startMode || "signin");
     el.form.reset();
+    letterFill();
     el.overlay.classList.add("open");
     el.overlay.setAttribute("aria-hidden", "false");
     (mode === "signup" ? el.displayNameInput : mode === "newpass" ? el.passwordInput : el.emailInput).focus();
@@ -736,7 +760,7 @@
         const { data, error } = await sb.auth.signUp({
           email: el.emailInput.value.trim(),
           password: el.passwordInput.value,
-          options: { data: { display_name: displayName, handle: handle } }
+          options: { data: Object.assign({ display_name: displayName, handle: handle }, letterChoice()) }
         });
         if (error) {
           // Backstop for the race between the check above and the insert:
@@ -840,7 +864,7 @@
     refreshAuthUI();
     // Arrived from a password-reset email: ask for the new password.
     if (_event === "PASSWORD_RECOVERY") setTimeout(() => openSheet("newpass"), 300);
-    if (_event === "SIGNED_IN" || _event === "INITIAL_SESSION") oauthLanded(_session);
+    if (_event === "SIGNED_IN" || _event === "INITIAL_SESSION") { if (!confirmLanded(_session)) oauthLanded(_session); }
   });
   // ---- Google / Apple sign-in (Nov 6 2026) ----
   // Ask Supabase which providers are switched on and show only those
@@ -1024,6 +1048,16 @@
       console.warn("[auth] oauth:", error.message);
     }
   }));
+  // The link in the confirmation email always opens rainorshows.com, which is Portland: take the new member on to the
+  // city they joined from (Jan 1 2027).
+  function confirmLanded(session) {
+    if (!FROM_CONFIRM || !session || !session.user || typeof CITIES === "undefined") return false;
+    const c = (session.user.user_metadata || {}).city;
+    if (!CITIES[c] || c === currentCity()) return false;
+    if (document.documentElement.classList.contains("ros-app")) { try { localStorage.setItem("ros:city", c); } catch (_) {} }
+    location.replace((document.documentElement.classList.contains("ros-app") ? "" : CITIES[c].base) + "/");
+    return true;
+  }
   function oauthLanded(session) {
     // Only acts with a session in hand, so an early signed-out event can't
     // use up the note; a note older than 15 minutes (sign-in abandoned) is

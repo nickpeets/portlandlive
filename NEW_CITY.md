@@ -82,6 +82,10 @@ comedy"). Leave the website link and the app line off until the city is open. Bi
 <City>, every night / <room> to <room>, N+ rooms / GO SEE LIVE MUSIC!" The website link goes on the
 accounts, and the first post goes out, only once the city is live.
 
+**New installs open on their own city** (Nick, Jan 1 2027: "it should already be on Denver"). The phone's clock picks it near the top of
+index.html ('America/Denver':'den'): add the city there if it is the only one in its time zone; if a second city opens in a zone, take
+that line out and those phones get the one question, "Where do you go to shows?". A launch post never says "tap PDX".
+
 ## 5b. The launch campaign, planned before the city opens
 
 Nick, Dec 31 2026: "whenever we open up a new city ... we need to schedule a marketing campaign full of social posts and
@@ -104,7 +108,10 @@ to have a presence." Every city gets one, and Nick approves it as one batch.
 ## 6. Open it (only after Nick says yes)
 
 1. `python3 new_city.py open <key>` on the branch: search engines, footer, app links, sitemap line.
-2. Squash-merge the branch into main (the saved pages would bloat its history).
+2. Just before the merge, add the city to the Thursday email (the newsletter_city_add line in section 7). A new member
+   starts on the city they joined from, already ticked, only if that city has its row; without it they land on Portland's.
+   Nobody who is already a member is added (Nick, Jan 1 2027). Then squash-merge the branch into main (the saved pages
+   would bloat its history).
 3. Run supabase/schema-band-alerts-<key>.sql in Supabase.
 4. Run the city's listings job once, then repeat the hand check on the real site.
 5. On This Day: the first stories in history/<key>.json (rules: history/MEDIA.md), then a daily task like Seattle's (section 7).
@@ -124,7 +131,7 @@ Set all of this up as part of opening. Don't ask Nick city by city whether to ha
 | Corrections and new-show emails | every 2 hours, 8 AM to 10 PM | by itself: TITLE_RENAMES and DROP_SHOWS in build_shows.py work in every city; a show added by hand goes in `<key>/hand_shows.json`; then run that city's workflow |
 | On This Day, Facebook and Instagram | daily | its own daily task, copied from Seattle's or Austin's. Facebook gets the raindrop card as a picture with no web address (see "Facebook's 8 links a month" below) |
 | TONIGHT post, Facebook and Instagram, with tags | daily | `TONIGHT_ROOMS` in city_<key>.py: the build writes `<key>/tonight/posts.json` and both pictures (`<date>.jpg` for Facebook, `<date>-ig.jpg` for Instagram; attach them, the same look on both). They need og/<key>/drop.png (the raindrop alone) and og/<key>/tonight-bg.jpg (the background without it). A daily task posts them; add the city to it. Check with `python3 postcheck.py --tonight --city <key>` |
-| Thursday newsletter | weekly | a line in LOOKS (newsletter.py), a header picture, a line in NL_BOX (index.html), then one line of SQL: `select public.newsletter_city_add('den', 'Denver', '/denver', 'denver', 5);` (supabase/schema-newsletter-topics.sql: new cities share Austin's Resend list, each with its own Topic; free, no limit on letters, 1,000 people over all cities. Nick won't pay $40 a month, Jan 1 2027) |
+| Thursday newsletter | weekly | a line in LOOKS (newsletter.py), a header picture, its moving version (`node og/newsletter/make_moving.js <city>`, after a line for the city there; without it the letter uses the still one), a line in NL_BOX (index.html), then one line of SQL: `select public.newsletter_city_add('den', 'Denver', '/denver', 'denver', 5);` (supabase/schema-newsletter-topics.sql; re-run schema-newsletter-signup-city.sql last after any newsletter schema: new cities share Austin's Resend list, each with its own Topic; free, no limit on letters, 1,000 people over all cities. Nick won't pay $40 a month, Jan 1 2027) |
 | Band alerts | as shows are added | the SQL in section 6 |
 | Board, ticker news, resale links | always | by itself |
 | Tonight map (app, Swipe) | nightly | by itself: the build writes `<key>/venue_geo.json`. The log's "Map:" line names rooms with no spot: give them an address in VENUES, or a spot in VENUE_SPOTS |
