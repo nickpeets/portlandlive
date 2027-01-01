@@ -26,7 +26,7 @@ NAVY, BLUE, SKY = (15, 47, 92), (26, 95, 180), (156, 192, 236)
 # ticket colors: around the ticket, its shadow, frame and venue, artist, year
 TICKET = {"PORTLAND": (RUST, (120, 50, 22), FOREST, RUST, RUST), "SEATTLE": ((51, 32, 107), (30, 18, 66), (75, 46, 131), (51, 32, 107), RUST),
           "BAY AREA": ((10, 44, 79), (5, 26, 50), (0, 50, 98), (0, 50, 98), (185, 63, 36)),
-          "DENVER": ((43, 38, 41), (24, 20, 22), (139, 31, 51), (110, 22, 38), (43, 92, 128)),
+          "DENVER": ((27, 108, 168), (13, 58, 96), (166, 63, 38), (126, 45, 26), (27, 108, 168)),
           "AUSTIN": ((74, 44, 26), (44, 24, 12), (153, 68, 0), (90, 37, 3), (23, 96, 109))}
 F = lambda n: tp._font(int(n * S)); B = lambda n: tp._sans(int(n * S))
 BAR = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), int(n * S))
