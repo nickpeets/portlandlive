@@ -63,7 +63,6 @@ VENUES = {
     "Hotel Utah Saloon": ("SoMa", "500 4th St, San Francisco, CA 94107", "https://www.hotelutah.com/"),
     "Neck of the Woods": ("Inner Richmond", "406 Clement St, San Francisco, CA 94118", "https://www.neckofthewoodssf.com/"),
     "Boom Boom Room": ("Fillmore", "1601 Fillmore St, San Francisco, CA 94115", "https://boomboomroom.com/"),
-    "Thee Parkside": ("Potrero Hill", "1600 17th St, San Francisco, CA 94107", "https://www.theeparkside.com/"),
     "Bottom of the Hill": ("Potrero Hill", "1233 17th St, San Francisco, CA 94107", "https://www.bottomofthehill.com/"),
     "The Lost Church": ("North Beach", "988 Columbus Ave, San Francisco, CA 94133", "https://thelostchurch.org/san-francisco/"),
     "Keys Jazz Bistro": ("North Beach", "498 Broadway, San Francisco, CA 94133", "https://keysjazzbistro.com/"),
@@ -80,6 +79,16 @@ VENUES = {
     "Paramount Theatre Oakland": ("Uptown Oakland", "2025 Broadway, Oakland, CA 94612", "https://www.paramountoakland.org/"),
     "Yoshi's": ("Jack London Square", "510 Embarcadero West, Oakland, CA 94607", "https://yoshis.com/"),
     "The Sound Room": ("Uptown Oakland", "3022 Broadway, Oakland, CA 94611", "https://www.soundroom.org/"),
+    "Piedmont Piano Company": ("Uptown Oakland", "1728 San Pablo Ave, Oakland, CA 94612", "https://piedmontpiano.com/"),
+    "Madrone Art Bar": ("NoPa", "500 Divisadero St, San Francisco, CA 94117", "https://www.madroneartbar.com/"),
+    "The Lab": ("Mission", "2948 16th St, San Francisco, CA 94103", "https://www.thelab.org/"),
+    "HopMonk Tavern Novato": ("Novato", "224 Vintage Way, Novato, CA 94945", "https://www.hopmonk.com/novato"),
+    "Rancho Nicasio": ("Nicasio", "1 Old Rancheria Rd, Nicasio, CA 94946", "https://ranchonicasio.com/"),
+    "Tommy T's": ("Pleasanton", "5104 Hopyard Rd, Pleasanton, CA 94588", "https://tommyts.com/"),
+    "Firehouse Arts Center": ("Pleasanton", "4444 Railroad Ave, Pleasanton, CA 94566", "https://www.firehousearts.org/"),
+    "Bankhead Theater": ("Livermore", "2400 First St, Livermore, CA 94550", "https://livermorearts.org/"),
+    "Uptown Theatre Napa": ("Napa", "1350 3rd St, Napa, CA 94559", "https://www.uptowntheatrenapa.com/"),
+    "Shoreline Amphitheatre": ("Mountain View", "1 Amphitheatre Pkwy, Mountain View, CA 94043", "https://www.mountainviewamphitheater.com/"),
     "Oakland Arena": ("East Oakland", "7000 Coliseum Way, Oakland, CA 94621", "https://www.theoaklandarena.com/"),
     "Thee Stork Club": ("Uptown Oakland", "2330 Telegraph Ave, Oakland, CA 94612", "https://theestorkclub.com/"),
     "The New Parish": ("Uptown Oakland", "1743 San Pablo Ave, Oakland, CA 94612", "https://www.thenewparish.com/"),
@@ -137,7 +146,7 @@ def _a():
     return city_austin
 
 
-_SKIP = _re.compile(r"(?i)\bkaraoke\b|\btrivia\b|\bbingo\b|\bclosed\b|private (?:event|party)|\bworkshop\b|\bclass(?:es)?\b|open to close|gift card")
+_SKIP = _re.compile(r"(?i)\bkaraoke\b|\btrivia\b|\bbingo\b|\bclosed\b|private (?:event|party)|\bworkshop\b|\bclass(?:es)?\b|open to close|gift card|^salsa crazy|\bmovie night\b|\bgame night\b|big brain")
 
 
 def _out(items, today, comedy=False):
@@ -282,6 +291,118 @@ def parse_donttell(text, today):
     return _out(items, today, True)
 
 
+def ticketweb(room, site=""):
+    """TicketWeb's list on a room's own page (Brick & Mortar, Neck of the Woods, August Hall, Bimbo's, Uptown Napa)."""
+    def read(text, today):
+        a, items = _a(), []
+        for c in a._soup(text).select(".tw-section"):
+            link, im, bg = c.select_one(".tw-name a[href]"), c.select_one(".tw-image img[src]"), c.select_one(".tw-image [style*=url]")
+            when = (a._txt(c.select_one(".tw-event-month")) + " " + a._txt(c.select_one(".tw-event-date"))).strip()
+            m = _re.match(r"(\d{1,2})[./](\d{1,2})$", when)
+            if m:
+                when = f"{_MON[int(m.group(1)) - 1]} {m.group(2)}"
+            if not link:
+                continue
+            pic = im["src"] if im else (_re.search(r"url\(['\"]?([^'\")]+)", bg["style"]).group(1) if bg else "")
+            sup, price = a._txt(c.select_one(".tw-attractions")), a._txt(c.select_one(".tw-price"))
+            items.append((room, a._day(when, today), a._clock(a._txt(c.select_one(".tw-event-time"))) or a._clock(a._txt(c.select_one(".tw-event-door-time"))),
+                          a._txt(link) + (f" ({sup})" if sup.lower().startswith("with ") else ""), link["href"], pic, a._sv()._norm_age(a._txt(c.select_one(".tw-age-restriction"))), price, ""))
+        return _out(items, today)
+    return read
+
+
+_MON = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+
+
+def castro(comedy):
+    """The Castro's own calendar, its music and comedy pages only (the rest is films)."""
+    def read(text, today):
+        a, items, seen = _a(), [], set()
+        for d in a._soup(text).select(".date-show[content]"):
+            box = d.find_parent(class_="columns")
+            name, link, im = box.select_one(".show-title") if box else None, box.select_one("a[href*='/events/']") if box else None, box.select_one("img[src]") if box else None
+            if not name or link["href"] in seen:
+                continue
+            seen.add(link["href"])
+            sup = a._txt(box.select_one(".support"))
+            tix = box.select_one("a.buy-ticket[href]")
+            items.append(("The Castro Theatre", a._day(d["content"], today), a._clock(a._txt(box.select_one(".event__start-time")) or d["content"]), a._txt(name) + (f" (w/ {_re.sub(r'(?i)^(?:with|w/) *', '', sup)})" if _re.match(r"(?i)(with|w/) ", sup) else ""),
+                          link["href"], im["src"] if im else "", "", "", tix["href"] if tix else ""))
+        return _out(items, today, comedy)
+    return read
+
+
+def parse_warfield(text, today):
+    a, items = _a(), []
+    for c in a._soup(text).select(".entry.warfield"):
+        link, im, tix = c.select_one("h3 a[href]"), c.select_one(".thumb img[src]"), c.select_one("a.btn-tickets[href]")
+        sup = _re.sub(r"(?i)^with ", "", a._txt(c.select_one(".title h4")))
+        if link:
+            items.append(("The Warfield", a._day(a._txt(c.select_one(".date")), today), a._clock(a._txt(c.select_one(".time"))), a._txt(link) + (f" (w/ {sup})" if sup else ""),
+                          link["href"], im["src"] if im else "", "", "", tix["href"] if tix else ""))
+    return _out(items, today)
+
+
+def parse_paramount_oakland(text, today):
+    """Oakland's Paramount (not Portland's, Seattle's or Austin's): its own page, its own pictures."""
+    a, items = _a(), []
+    for c in a._soup(text).select(".eventItem"):
+        link, im, tix = c.select_one("h3 a[href]"), c.select_one(".thumb img[src]"), c.select_one("a.tickets[href]")
+        when = " ".join(a._txt(c.select_one(x)).strip(" .|") for x in (".m-date__month", ".m-date__day")) + ", " + a._txt(c.select_one(".m-date__year")).strip(" |")
+        if link:
+            items.append(("Paramount Theatre Oakland", a._day(when, today), a._clock(a._txt(c.select_one(".start"))), a._txt(link), link["href"], im["src"] if im else "", "", "", tix["href"] if tix else ""))
+    return _out(items, today)
+
+
+def parse_rancho(text, today):
+    a, items = _a(), []
+    for c in a._soup(text).select("article.tribe_events"):
+        link, t, im = c.select_one("h3 a[href]"), c.select_one("time[datetime]"), c.select_one("img[class*=featured]")
+        tm = _re.search(r"(?i)music @ (\d{1,2}(?::\d{2})?\s*[ap]m)", a._txt(c))
+        if link and t:
+            items.append(("Rancho Nicasio", a._day(_re.sub(r"^\w+day ", "", a._txt(t)), today), a._clock(tm.group(1)) if tm else "", a._txt(link), "https://ranchonicasio.com/", im.get("data-lazy-src", "") if im else "", "", "", link["href"]))
+    return _out(items, today)
+
+
+_BANK = _re.compile(r"genre-(?:jazz|rock|pop|folk|country|blues|r-?b|soul|vocalist|acapella|latin|world|bluegrass|americana|stand-?up|music|comedy)\b")
+
+
+def parse_bankhead(text, today):
+    """Livermore's Bankhead Theater: music and stand-up, not its classes, plays, dance or talks."""
+    a, items = _a(), []
+    for c in a._soup(text).select("section.event"):
+        kind, link, im = " ".join(c.get("class", [])), c.select_one("h3 a[href]"), c.select_one("img[src]")
+        if not link or not _BANK.search(kind) or _re.search(r"genre-(?:theater|musical|dance|ballet|opera|film|speaker|classes|visual)", kind):
+            continue
+        when = a._txt(c.select_one(".date-month")) + " " + a._txt(c.select_one(".date-day"))
+        title = _re.sub(r"\s*[-\u2013]\s*(SELLING FAST|ALMOST SOLD OUT|SOLD OUT|LIMITED TICKETS.*|ADDED SHOW)\s*$", "", a._txt(link))
+        items.append(("Bankhead Theater", a._day(when, today), a._clock(a._txt(c.select_one(".event__showtime"))), title, link["href"], im["src"] if im else "", "", "", ""))
+    return _out(items, today)
+
+
+def parse_keys(text, today):
+    """Keys Jazz Bistro: every ticket button says who, when and what time."""
+    a, items, seen = _a(), [], set()
+    for b in a._soup(text).select("a[aria-label^=Tickets]"):
+        m = _re.search(r'"(.+?)\s*(?:\(\d\d/\d\d/\d\d(?:\d\d)?\))?\s*-\s*(\d{1,2}(?::\d\d)?\s*[ap]m),\s*([A-Z][a-z]+ \d{1,2}),\s*(\d{4})"', b["aria-label"])
+        if m and (m.group(1), m.group(2), m.group(3)) not in seen:
+            seen.add((m.group(1), m.group(2), m.group(3)))
+            items.append(("Keys Jazz Bistro", a._day(f"{m.group(3)}, {m.group(4)}", today), a._clock(m.group(2)), m.group(1), "https://keysjazzbistro.com/upcoming-shows/", "", "", "", ""))
+    return _out(items, today)
+
+
+def parse_cheaper(text, today):
+    a, items = _a(), []
+    for b in a._soup(text).select("a[aria-label][href*='/events/']"):
+        m = _re.match(r"[A-Z][a-z]+day, ([A-Z][a-z]+ \d{1,2}), (\d{1,2}:\d\d [AP]M)", b["aria-label"])
+        h = b.find_parent(class_="flex-1")
+        if m:
+            what = a._txt(h.select_one("h3")) if h else ""
+            items.append(("Cheaper Than Therapy", a._day(m.group(1), today), m.group(2), "Cheaper Than Therapy: " + (what or "Stand-Up Comedy"), "https://tickets.cttcomedy.com" + b["href"], "", "18+",
+                          (_re.search(r"\$\d+", a._txt(h)) or [""])[0] if h else "", ""))
+    return _out(items, today, True)
+
+
 SOURCES = [
     {"name": "Great American Music Hall (See Tickets)", "parser": seetickets("Great American Music Hall"), "urls": ["https://gamh.com/calendar/"]},
     {"name": "The Chapel (See Tickets)", "parser": seetickets("The Chapel"), "urls": ["https://thechapelsf.com/music/"]},
@@ -301,57 +422,53 @@ SOURCES = [
     {"name": "Biscuits & Blues (Squarespace)", "parser": readers.squarespace("Biscuits & Blues", "https://www.biscuitsandblues.com/find-a-show"), "urls": ["https://www.biscuitsandblues.com/find-a-show?format=json"]},
     {"name": "Dawn Club (Squarespace)", "parser": readers.squarespace("Dawn Club", "https://www.dawnclub.com/music"), "urls": ["https://www.dawnclub.com/music?format=json"]},
     {"name": "The Knockout (Squarespace)", "parser": readers.squarespace("The Knockout", "https://theknockoutsf.com/calendar2"), "urls": ["https://theknockoutsf.com/calendar2?format=json"]},
-    {"name": "Benders Bar (Squarespace)", "parser": readers.squarespace("Benders Bar", "https://www.bendersbar.com/liveshows"), "urls": ["https://www.bendersbar.com/liveshows?format=json"]},
-    {"name": "Thee Parkside (Squarespace)", "parser": readers.squarespace("Thee Parkside", "https://www.theeparkside.com/shows"), "urls": ["https://www.theeparkside.com/shows?format=json"]},
+    {"name": "Benders Bar (Squarespace)", "parser": readers.squarespace("Benders Bar", "https://www.bendersbar.com/events"), "urls": ["https://www.bendersbar.com/events?format=json"]},
     {"name": "The Sound Room (Squarespace)", "parser": readers.squarespace("The Sound Room", "https://www.soundroom.org/events"), "urls": ["https://www.soundroom.org/events?format=json"]},
+    {"name": "El Rio (Squarespace)", "parser": readers.squarespace("El Rio", "https://www.elriosf.com/home"), "urls": ["https://www.elriosf.com/home?format=json"]},
+    {"name": "Ivy Room (Squarespace)", "parser": readers.squarespace("Ivy Room", "https://www.ivyroom.com/shows"), "urls": ["https://www.ivyroom.com/shows?format=json"]},
+    {"name": "Ashkenaz (Squarespace)", "parser": readers.squarespace("Ashkenaz", "https://www.ashkenaz.com/shows"), "urls": ["https://www.ashkenaz.com/shows?format=json"]},
+    {"name": "The Lab (Squarespace)", "parser": readers.squarespace("The Lab", "https://www.thelab.org/projects"), "urls": ["https://www.thelab.org/projects?format=json"]},
+    {"name": "Piedmont Piano Company (Squarespace)", "parser": readers.squarespace("Piedmont Piano Company", "https://piedmontpiano.com/calendar"), "urls": ["https://piedmontpiano.com/calendar?format=json"]},
+    {"name": "HopMonk Tavern Novato (Squarespace)", "parser": readers.squarespace("HopMonk Tavern Novato", "https://www.hopmonk.com/livemusic"), "urls": ["https://www.hopmonk.com/livemusic?format=json"]},
+    {"name": "Kilowatt (Squarespace)", "parser": readers.squarespace("Kilowatt", "https://kilowattbar.com/events"), "urls": ["https://kilowattbar.com/events?format=json"]},
+    {"name": "Brick & Mortar Music Hall (TicketWeb)", "parser": ticketweb("Brick & Mortar Music Hall"), "urls": ["https://www.brickandmortarmusic.com/calendar/"]},
+    {"name": "Neck of the Woods (TicketWeb)", "parser": ticketweb("Neck of the Woods"), "urls": ["https://www.neckofthewoodssf.com/calendar/"]},
+    {"name": "August Hall (TicketWeb)", "parser": ticketweb("August Hall"), "urls": ["https://www.augusthallsf.com/"]},
+    {"name": "Bimbo's 365 Club (TicketWeb)", "parser": ticketweb("Bimbo's 365 Club"), "urls": ["https://bimbos365club.com/"]},
+    {"name": "Uptown Theatre Napa (TicketWeb)", "parser": ticketweb("Uptown Theatre Napa"), "urls": ["https://www.uptowntheatrenapa.com/events"]},
+    {"name": "The Castro Theatre (comedy)", "parser": castro(True), "urls": ["https://thecastro.com/event_category/comedy"]},
+    {"name": "The Castro Theatre (music)", "parser": castro(False), "urls": ["https://thecastro.com/event_category/music"]},
+    {"name": "The Warfield (calendar)", "parser": parse_warfield, "urls": ["https://www.thewarfieldtheatre.com/events"]},
+    {"name": "Paramount Theatre Oakland (calendar)", "parser": parse_paramount_oakland, "urls": ["https://www.paramountoakland.org/events"]},
+    {"name": "Rancho Nicasio (Tribe)", "parser": parse_rancho, "urls": ["https://ranchonicasio.com/"]},
+    {"name": "Bankhead Theater (calendar)", "parser": parse_bankhead, "urls": ["https://livermorearts.org/event-list/"]},
+    {"name": "Keys Jazz Bistro (tickets)", "parser": parse_keys, "urls": ["https://keysjazzbistro.com/upcoming-shows/"]},
+    {"name": "Cheaper Than Therapy (calendar)", "parser": parse_cheaper, "urls": ["https://tickets.cttcomedy.com/events/"]},
+    {"name": "Tommy T's (SeatEngine)", "parser": readers.seatengine("Tommy T's", "https://tommyts-com.seatengine.com/events", TZ), "urls": ["https://tommyts-com.seatengine.com/events"]},
+    {"name": "Madrone Art Bar (Tribe)", "parser": readers.tribe("Madrone Art Bar", "https://www.madroneartbar.com/calendar/"), "urls": ["https://www.madroneartbar.com/wp-json/tribe/events/v1/events?per_page=50"]},
+    {"name": "Firehouse Arts Center (Tribe)", "parser": readers.tribe("Firehouse Arts Center", "https://www.firehousearts.org/"), "urls": ["https://www.firehousearts.org/wp-json/tribe/events/v1/events?per_page=50"]},
 ]
 
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # bayarea/captures/, and `python3 new_city.py readers bayarea` says which reader fits.
-CAPTURE = [
-    ("biscuits", "https://www.biscuitsandblues.com/find-a-show"),
-    ("dawnclub", "https://www.dawnclub.com/music"),
-    ("knockout", "https://theknockoutsf.com/calendar2"),
-    ("benders", "https://www.bendersbar.com/liveshows"),
-    ("parkside", "https://www.theeparkside.com/shows"),
-    ("backroom", "https://collections.humanitix.com/the-back-room-calendar"),
-    ("soundroom", "https://www.soundroom.org/events"),
-    ("boomboom", "https://boomboomroom.com/events/"),
-    ("starryplough", "https://thestarryplough.com/calendar/"),
-    ("dnalounge", "https://www.dnalounge.com/calendar/latest.html"),
-    ("keysjazz", "https://keysjazzbistro.com/upcoming-shows/"),
-    ("function", "https://the-function.seatengine-sites.com/events"),
-    ("alamedacomedy", "https://www.alamedacomedy.com/events"),
-    ("endgames", "https://endgamesimprov.com/shows/"),
-    ("comedyoakland", "https://www.comedyoakland.com/shows.html", "browser"),
-    ("roosterfeathers", "https://rooster-t-feathers.seatengine-sites.com/events"),
-    ("bats", "https://www.improv.org/shows"),
-    ("cheaper", "https://tickets.cttcomedy.com/events/"),
-    ("gilman", "https://www.924gilman.org/tickets", "browser"),
-    ("lesher", "https://www.lesherartscenter.org/events/all-events"),
-    ("bankhead", "https://livermorearts.org/event-list/"),
-    ("augusthall", "https://www.augusthallsf.com/"),
-    ("castro", "https://thecastro.com/"),
-    ("elrio", "https://www.elriosf.com/"),
-    ("ivyroom", "https://www.ivyroom.com/"),
-    ("cornerstone", "https://cornerstoneberkeley.com/"),
-    ("ashkenaz", "https://www.ashkenaz.com/"),
-    ("hopmonknovato", "https://www.hopmonk.com/novato"),
-    ("ranchonicasio", "https://ranchonicasio.com/"),
-    ("bach", "https://bachddsoc.org/calendar/"),
-    ("tommyts", "https://tommyts.com/"),
-    ("saloon", "https://www.sfblues.net/Saloon.html"),
-    ("madronelounge", "https://www.madroneartbar.com/calendar"),
-    ("milkbar", "https://www.milksf.com/calendar"),
-    ("thelab", "https://www.thelab.org/projects"),
-    ("littlehill", "https://www.littlehilllounge.com/"),
-    ("eastbaybooking", "https://www.birdlandjazz.org/"),
-    ("piedmontpiano", "https://piedmontpiano.com/concerts/"),
-    ("firehousepleasanton", "https://www.firehousearts.org/"),
-    ("mystic", "https://www.mystictheatre.com/"),
-    ("uptownnapa", "https://www.uptowntheatrenapa.com/events"),
-    ("bluenotenapa", "https://www.bluenotenapa.com/"),
-    ("marincenter", "https://tickets.marincenter.org/events"),
+CAPTURE = [             # pages to look at while writing a room's reader (saved to bayarea/captures)
+    ("biscuits-json", "https://www.biscuitsandblues.com/find-a-show?format=json"),
+    ("dawnclub-json", "https://www.dawnclub.com/music?format=json"),
+    ("knockout-json", "https://theknockoutsf.com/calendar2?format=json"),
+    ("benders-json", "https://www.bendersbar.com/events?format=json"),
+    ("soundroom-json", "https://www.soundroom.org/events?format=json"),
+    ("elrio-home", "https://www.elriosf.com/home"),
+    ("ivyroom-shows", "https://www.ivyroom.com/shows"),
+    ("ashkenaz-shows", "https://www.ashkenaz.com/shows"),
+    ("piedmont-json", "https://piedmontpiano.com/calendar?format=json"),
+    ("hopmonk-music", "https://www.hopmonk.com/livemusic"),
+    ("kilowatt-json", "https://kilowattbar.com/events?format=json"),
+    ("tommyts-events", "https://tommyts-com.seatengine.com/events"),
+    ("function-events", "https://the-function.seatengine-sites.com/events"),
+    ("dna-ics", "https://cdn.dnalounge.com/calendar/dnalounge.ics"),
+    ("gilman-showslinger", "https://www.924gilman.org/shows"),
+    ("foxoakland2", "https://thefoxoakland.com/listings/"),
+    ("independent2", "https://www.theindependentsf.com/calendar/"),
 ]
 
 
