@@ -150,7 +150,7 @@ function paint(g, city, w, h, o, t, r, A){
 
 /* ---- the ones on the page ---- */
 var KINDS = [['.px .list:not(.plain) .s-tile', { cx: .5, cy: .5, h: .86 }], ['.sw-art.is-drop', { cx: .5, cy: .37, h: .56 }], ['.ad-drop', { cx: .5, cy: .5, h: .9 }],
-  ['.sp-drop', { cx: .5, cy: .5, h: .84, clear: 1, rain: 0 }]];
+  ['.sp-drop', { cx: .5, cy: .5, h: .84, clear: 1, rain: 0 }], ['.rp-drop', { cx: .5, cy: .5, h: .94, clear: 1, rain: 0 }]];
 var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false }, on = new Map(), raf = 0, last = 0, t0 = performance.now();
 function city(){ var c = 'pdx'; try{ c = currentCity(); }catch(_){} return CITY[c] ? c : null; }
 function covered(el){ var im = el.parentNode && el.parentNode.querySelector('img'); return !!(im && !im.classList.contains('s-img--broken')); }
