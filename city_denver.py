@@ -15,7 +15,8 @@ LISTED = False              # new_city.py open turns this on
 VIVID_ZIPS = ('800', '801', '802', '803', '804')   # resale links: ticket catalog rows in these ZIP areas
 VIVID_ALIASES = {          # the ticket catalog's spelling -> ours, from the build log
     "Marquis Theater - CO": "Marquis Theater", "Fillmore Auditorium Denver": "Fillmore Auditorium Denver", "Oriental Theater Denver": "Oriental Theater", "HQ Denver": "HQ",
-    "Cervantes Masterpiece": "Cervantes' Masterpiece Ballroom", "Cervantes Other Side": "Cervantes' Other Side", "Lost Lake Lounge": "Lost Lake",
+    "Cervantes Masterpiece": "Cervantes' Masterpiece Ballroom", "Boettcher Hall": "Boettcher Concert Hall", "Summit Music Hall": "Summit", "Stampede Aurora": "Stampede", "Gates Concert Hall": "Newman Center",
+    "Cervantes Other Side": "Cervantes' Other Side", "Lost Lake Lounge": "Lost Lake",
     "Bellco Theatre at Colorado Convention Center": "Bellco Theatre", "Grizzly Rose - CO": "Grizzly Rose", "Improv Comedy Club - Denver": "Denver Improv",
 }
 PICK_ROOMS = {"Red Rocks Amphitheatre", "Mission Ballroom", "Fillmore Auditorium Denver", "Ogden Theatre", "Bluebird Theater", "Gothic Theatre", "Paramount Theatre Denver",
