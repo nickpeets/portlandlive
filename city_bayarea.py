@@ -402,10 +402,11 @@ def parse_cheaper(text, today):
 
 def parse_hopmonk(text, today):
     """HopMonk Novato's ticket page (Eventim): bands only, not its open mic, line dancing or science talks."""
-    a, items = _a(), []
+    a, items, seen = _a(), [], set()
     for c in a._soup(text).select("div.search-event"):
         link, im, title = c.select_one("a[href*='/event/']"), c.select_one("img[src]"), a._txt(c.select_one(".hover-name"))
-        if link and not _re.search(r"(?i)open mic|line danc|^wonderfest", title):
+        if link and link["href"] not in seen and not _re.search(r"(?i)open mic|line danc|^wonderfest", title):   # pages read one after another
+            seen.add(link["href"])
             url = "https://wl.eventim.us" + link["href"]
             items.append(("HopMonk Tavern Novato", a._day(a._txt(c.select_one(".hover-date")).split(", ", 1)[-1], today), "", _re.sub(r"\s*\|\s*Sunday Matinee Series$", "", title), url, im["src"] if im else "", "", "", url))
     return _out(items, today)
@@ -549,7 +550,7 @@ SOURCES = [
     {"name": "Paramount Theatre Oakland (calendar)", "parser": parse_paramount_oakland, "urls": ["https://www.paramountoakland.org/events"]},
     {"name": "Rancho Nicasio (Tribe)", "parser": parse_rancho, "urls": ["https://ranchonicasio.com/", "https://ranchonicasio.com/events/list/page/2/?shortcode=f0b1cb7d"]},
     {"name": "Bankhead Theater (calendar)", "parser": parse_bankhead, "urls": ["https://livermorearts.org/event-list/"]},
-    {"name": "HopMonk Tavern Novato (Eventim)", "parser": parse_hopmonk, "urls": ["https://wl.eventim.us/HopMonkNovato"] + ["https://wl.eventim.us/wafform.aspx?_act=Search&_tab=Event&_sea=WhiteLabelEventSearchNdV3&_sft=0&ProfileID=5852065&WhiteLabelKey=HopMonkNovato&IsProfilePage=1&IsWhiteLabelPage=1&CurrentTab=all&FetchSize=12&_lfv=%d&AJAX=1" % n for n in (12, 24, 36)]},
+    {"name": "HopMonk Tavern Novato (Eventim)", "browser": {"settle_s": 5, "click_next": ".pagination li.active + li a", "times": 5}, "parser": parse_hopmonk, "urls": ["https://wl.eventim.us/HopMonkNovato"]},
     {"name": "Presidio Theatre (calendar)", "parser": parse_presidio, "urls": ["https://www.presidiotheatre.org/shows/"]},
     {"name": "Keys Jazz Bistro (tickets)", "parser": parse_keys, "urls": ["https://keysjazzbistro.com/upcoming-shows/"]},
     {"name": "Cheaper Than Therapy (calendar)", "parser": parse_cheaper, "urls": ["https://tickets.cttcomedy.com/events/"]},
@@ -562,7 +563,6 @@ SOURCES = [
 # bayarea/captures/, and `python3 new_city.py readers bayarea` says which reader fits.
 CAPTURE = [             # pages to look at while writing a room's reader (saved to bayarea/captures)
     ("sweetwater-list", "https://sweetwatermusichall.org/events/?view=list"),
-    ("hopmonk-page2", "https://wl.eventim.us/wafform.aspx?_act=Search&_tab=Event&_sea=WhiteLabelEventSearchNdV3&_sft=0&ProfileID=5852065&WhiteLabelKey=HopMonkNovato&IsProfilePage=1&IsWhiteLabelPage=1&CurrentTab=all&FetchSize=12&_lfv=12&AJAX=1"),
     ("sketchfest-sched", "https://sfsketchfest2027.sched.com/"),
 ]
 
