@@ -21,7 +21,8 @@ VIVID_ALIASES = {          # the ticket catalog's spelling -> ours, from the bui
 PICK_ROOMS = {"Red Rocks Amphitheatre", "Mission Ballroom", "Fillmore Auditorium Denver", "Ogden Theatre", "Bluebird Theater", "Gothic Theatre", "Paramount Theatre Denver",
               "Ball Arena", "Boulder Theater", "Fiddler's Green Amphitheatre", "Bellco Theatre", "Cervantes' Masterpiece Ballroom", "Summit", "Oriental Theater",
               "Empower Field at Mile High", "Chautauqua Auditorium", "Comedy Works Downtown"}          # the big rooms, for Nick's Picks
-TONIGHT_ROOMS = [           # the daily TONIGHT post, biggest first
+# The daily TONIGHT post, biggest first.
+TONIGHT_ROOMS = [
     ["Ball Arena", "Red Rocks Amphitheatre", "Empower Field at Mile High", "Fiddler's Green Amphitheatre", "Mission Ballroom", "Bellco Theatre", "Paramount Theatre Denver"],
     ["Fillmore Auditorium Denver", "Ogden Theatre", "Boulder Theater", "Gothic Theatre", "Summit", "Chautauqua Auditorium", "Levitt Pavilion Denver"],
     ["Bluebird Theater", "Cervantes' Masterpiece Ballroom", "Marquis Theater", "Oriental Theater", "Meow Wolf Denver", "Fox Theatre Boulder", "Comedy Works Downtown", "Dazzle", "Grizzly Rose"],
@@ -30,7 +31,7 @@ TONIGHT_ROOMS = [           # the daily TONIGHT post, biggest first
 TONIGHT_COLORS = ((163, 40, 62), (43, 38, 41))   # a crimson ticket on dark stone
 TONIGHT_ACCENT = (240, 207, 134)
 FAR_AREAS = [("Longmont", "40.1672,-105.1019", 6), ("Lyons", "40.2247,-105.2714", 5), ("Nederland", "39.9614,-105.5108", 6)]              # Further Out: (town, "lat,lon", miles), its own suburbs and nearby spots, never another big city (see city_seattle.py)
-FAR_ROOMS = set()          # ...and the rooms there; the build log lists the ones we don't carry
+FAR_ROOMS = {"The Caribou Room"}          # ...and the rooms there; the build log lists the ones we don't carry
 FAR_NEAR = set()           # small rooms 20+ miles out that are already in the feed
 CENTER = "39.7392,-104.9903"
 RADIUS = 30
@@ -38,13 +39,16 @@ MIN_SHOWS = 500             # the feed alarm's floor: raise to about half a norm
 
 # name -> (neighborhood, address, home page). Addresses are from each place's own site or Ticketmaster.
 VENUES = {
+    "Arvada Center": ("Arvada", "6901 Wadsworth Blvd, Arvada, CO 80003", "https://arvadacenter.org/"),
     "Ball Arena": ("Auraria", "1000 Chopper Cir, Denver, CO 80204", "https://www.ballarena.com/"),
     "Bellco Theatre": ("Downtown", "700 14th St, Denver, CO 80202", "https://denverconvention.com/"),
+    "The Black Box": ("Capitol Hill", "314 E 13th Ave, Denver, CO 80203", "https://blackboxdenver.co/"),
     "Bluebird Theater": ("City Park", "3317 E Colfax Ave, Denver, CO 80206", "https://www.bluebirdtheater.net/"),
     "Boettcher Concert Hall": ("Downtown", "1000 14th St, Denver, CO 80202", "https://coloradosymphony.org/"),
     "Boulder Theater": ("Boulder", "2032 14th St, Boulder, CO 80302", "https://www.bouldertheater.com/"),
     "Buell Theatre": ("Downtown", "1350 Curtis St, Denver, CO 80204", "https://www.artscomplex.com/"),
     "Buffalo Rose": ("Golden", "1119 Washington Ave, Golden, CO 80401", "https://buffalorosegolden.com/"),
+    "The Caribou Room": ("Nederland", "55 Indian Peaks Dr, Nederland, CO 80466", "https://www.thecaribouroom.com/"),
     "Cervantes' Masterpiece Ballroom": ("Five Points", "2637 Welton St, Denver, CO 80205", "https://www.cervantesmasterpiece.com/"),
     "Cervantes' Other Side": ("Five Points", "2637 Welton St, Denver, CO 80205", "https://www.cervantesmasterpiece.com/"),
     "Chautauqua Auditorium": ("Boulder", "900 Baseline Rd, Boulder, CO 80302", "https://www.chautauqua.com/"),
@@ -53,6 +57,7 @@ VENUES = {
     "Comedy Works Downtown": ("LoDo", "1226 15th St, Denver, CO 80202", "https://www.comedyworks.com/"),
     "Comedy Works South": ("Greenwood Village", "5345 Landmark Pl, Greenwood Village, CO 80111", "https://www.comedyworks.com/"),
     "Dazzle": ("Downtown", "1080 14th St, Denver, CO 80202", "https://www.dazzledenver.com/"),
+    "Denver Comedy Lounge": ("RiNo", "3559 Larimer St, Denver, CO 80205", "https://www.denvercomedylounge.com/"),
     "Denver Comedy Underground": ("Five Points", "675 22nd St, Denver, CO 80205", "https://denvercomedyunderground.com/"),
     "Denver Improv": ("Central Park", "8246 E 49th Ave #1400, Denver, CO 80238", "https://improv.com/denver/"),
     "Dick's Sporting Goods Park": ("Commerce City", "6000 Victory Way, Commerce City, CO 80022", "https://www.dickssportinggoodspark.com/"),
@@ -85,10 +90,12 @@ VENUES = {
     "Red Rocks Amphitheatre": ("Morrison", "18300 W Alameda Pkwy, Morrison, CO 80465", "https://www.redrocksonline.com/"),
     "ReelWorks Denver": ("RiNo", "1399 35th St, Denver, CO 80205", "https://www.reelworksdenver.com/"),
     "RISE Comedy": ("Ballpark", "1260 22nd St, Denver, CO 80205", "https://risecomedy.com/"),
+    "Seventh Circle Music Collective": ("Sun Valley", "2935 W 7th Ave, Denver, CO 80204", "https://7thcirclemusiccollective.org/"),
     "Skylark Lounge": ("Baker", "140 S Broadway, Denver, CO 80209", "https://www.skylarklounge.com/"),
     "Stampede": ("Aurora", "2430 S Havana St, Aurora, CO 80014", "https://www.stampedeclub.net/"),
     "Summit": ("Ballpark", "1902 Blake St, Denver, CO 80202", "https://www.summitdenver.com/"),
     "Swallow Hill Music": ("Platt Park", "71 E Yale Ave, Denver, CO 80210", "https://swallowhillmusic.org/"),
+    "Velvet Elk Lounge": ("Boulder", "2037 13th St, Boulder, CO 80302", "https://www.velvetelklounge.com/"),
 }
 TM_ALIASES = {              # Ticketmaster's spelling -> the name above
     "Meow Wolf Denver Convergence Station": "Meow Wolf Denver", "Stampede - Aurora": "Stampede", "Oriental Theatre": "Oriental Theater",
@@ -141,7 +148,7 @@ def _out(items, today, comedy=False):
 
 
 def _with(title, sup):
-    sup = _re.sub(r"(?i)^\s*(?:with|w/)\s*", "", sup or "").strip()
+    sup = _re.sub(r"(?i)^\s*(?:with|w/)\s*|\b(?:early|late) show:.*", "", sup or "").strip()
     return f"{title} (w/ {sup})" if sup and sup.lower() not in title.lower() else title
 
 
@@ -234,7 +241,7 @@ def parse_buffalorose(text, today):
     return _out(items, today)
 
 
-_LT_SKIP = _re.compile(r"(?i)ballet|nutcracker|\bplay\b|storytime|sensory|theatre for young|musical\b")
+_LT_SKIP = _re.compile(r"(?i)ballet|spark\b|dance (?:studio|academy|theatre)|recital|nutcracker|\bplay\b|storytime|sensory|theatre for young|musical\b")
 
 
 def parse_lonetree(text, today):
@@ -266,6 +273,214 @@ def parse_dcu(text, today):
     return [r for r in rows if r["title"] and not _SKIP.search(r["title"])]
 
 
+def comedyworks_month(text, today):
+    """Comedy Works' month grid: every night of the month, which the front list cuts short. No set times here either."""
+    import datetime as _dt
+    a, items = _a(), []
+    for td in a._soup(text).select("td[data-date]"):
+        for c in td.select("li.calendar-event"):
+            link = c.select_one(".calendar-event-title a[href]")
+            if link:
+                room = "Comedy Works South" if "south" in a._txt(c.select_one(".calendar-event-location")).lower() else "Comedy Works Downtown"
+                items.append((room, _dt.date.fromisoformat(td["data-date"]), "", a._txt(link), "https://www.comedyworks.com" + link["href"], "", "", "", ""))
+    return _out(items, today, comedy=True)
+
+
+def parse_federal(text, today):
+    """The Federal's page carries each show as a data block (Hold My Ticket writes them)."""
+    import datetime as _dt
+    import json as _json
+    a, items = _a(), []
+    for s in a._soup(text).select("script[type='application/ld+json']"):
+        try:
+            e = _json.loads(s.string or "", strict=False)
+            when = _dt.datetime.fromisoformat(e["startDate"])
+        except Exception:
+            continue
+        o = ((e.get("offers") or {}).get("offers") or [{}])[0]
+        tix = o.get("url") or ""
+        items.append(("The Federal Theatre", when.date(), f"{when.hour % 12 or 12}:{when.minute:02d} {'PM' if when.hour >= 12 else 'AM'}", a._sv()._unhtml(e.get("name")),
+                      tix or "https://www.thefederaltheatre.com/", (e.get("image") or "").replace("http://", "https://"), a._sv()._norm_age(e.get("typicalAgeRange") or ""),
+                      "$" + o["price"] if o.get("price") else "", tix))
+    return _out(items, today)
+
+
+def _pick_tribe(room, page, cats, comedy=False):
+    """A Tribe feed, kept to the shows: some of these calendars also list classes, hikes and yoga."""
+    def read(text, today):
+        import json as _json
+        try:
+            data = _json.loads(text)
+        except Exception:
+            return []
+        keep = []
+        for e in data.get("events") or []:
+            names = {c.get("name") for c in e.get("categories") or []}
+            if names & cats and not any(_re.search(r"(?i)\bclass(?:es)?\b|workshop", n or "") for n in names):
+                keep.append(e)
+        rows = _a()._sv()._tribe_rows(_json.dumps({"events": keep}), today, room, page, skip=_SKIP, comedy=_re.compile(".") if comedy else None)
+        return rows
+    return read
+
+
+def _sq(room, page):
+    def read(text, today):
+        return [r for r in readers.squarespace(room, page)(text, today) if not _SKIP.search(r["title"])]
+    return read
+
+
+def _sq_page(room, site):
+    """A Squarespace calendar read from its page (its data version is cut off or refused)."""
+    def read(text, today):
+        a, items = _a(), []
+        for c in a._soup(text).select("article.eventlist-event--upcoming"):
+            link, im, d = c.select_one(".eventlist-title-link[href]"), c.select_one("img[data-src]"), _re.search(r"/(\d{4})/(\d{1,2})/(\d{1,2})/", str(c))
+            if not link:
+                continue
+            day = c.select_one("time.event-date[datetime]")
+            when = day["datetime"] if day else "-".join(d.groups()) if d else ""
+            y, mo, dd = map(int, when.split("-")) if when else (0, 0, 0)
+            if not y:
+                continue
+            import datetime as _dt
+            items.append((room, _dt.date(y, mo, dd), a._clock(a._txt(c.select_one(".event-time-12hr, .event-time-12hr-start"))), a._txt(link), site + link["href"],
+                          im["data-src"] if im else "", a._sv()._norm_age(a._txt(c)[:1200]), "", ""))
+        return _out(items, today)
+    return read
+
+
+def parse_blackbox(text, today):
+    a, items = _a(), []
+    for c in a._soup(text).select("a[href^='/events/']"):
+        t, im = a._txt(c.select_one("h3")), c.select_one("img[src]")
+        m = _re.search(r"([A-Z][a-z]{2,8} \d{1,2}, \d{4}) at (\d{1,2}:\d\d [AP]M)", a._txt(c))
+        if m and t:
+            t = _re.sub(r"(?i)^sub\.mission (?:electronic tuesdays )?presents:?\s*|\s*\*sold out\*\s*$", "", t)
+            items.append(("The Black Box", a._day(m.group(1), today), a._clock(m.group(2)).replace(":01 ", ":00 "), t, "https://blackboxdenver.co" + c["href"], im["src"] if im else "", "", "", ""))
+    return _out(items, today)
+
+
+def parse_seventhcircle(text, today):
+    a, items = _a(), []
+    for c in a._soup(text).select(".post-container"):
+        link, im = c.select_one("a.post-link[href]"), c.select_one("img.post-image[src]")
+        if link:
+            items.append(("Seventh Circle Music Collective", a._day(a._txt(c.select_one(".month")) + " " + a._txt(c.select_one(".date")), today), a._clock(a._txt(c.select_one(".time"))),
+                          a._txt(c.select_one(".event-title")), "https://7thcirclemusiccollective.org" + link["href"], im["src"] if im else "", "", "", ""))
+    return _out(items, today)
+
+
+def parse_dcl(text, today):
+    """Denver Comedy Lounge: each show's address ends in its date ("/shows/saturday-6pm-2027-01-02")."""
+    import datetime as _dt
+    a, items, seen = _a(), [], set()
+    for c in a._soup(text).select("a[href^='/shows/']"):
+        m = _re.search(r"-(\d{1,2})(?:-?(\d\d))?(am|pm)-(\d{4}-\d\d-\d\d)$", c["href"])
+        if not m or c["href"] in seen:
+            continue
+        seen.add(c["href"])
+        box = c.find_parent("div", class_=_re.compile("rounded-xl"))
+        im = box.select_one("img[alt]") if box else None
+        name = _re.split(r"\s+[\u2014\u2013]\s+", im["alt"])[0] if im else ""
+        pic = _re.search(r"url=([^&]+)", im.get("src") or "") if im else None
+        from urllib.parse import unquote
+        items.append(("Denver Comedy Lounge", _dt.date.fromisoformat(m.group(4)), f"{int(m.group(1))}:{m.group(2) or '00'} {m.group(3).upper()}", name,
+                      "https://www.denvercomedylounge.com" + c["href"], unquote(pic.group(1)) if pic else "", "", "", ""))
+    return _out(items, today, comedy=True)
+
+
+def parse_velvetelk(text, today):
+    """Velvet Elk names each show after its day: "January 2, The Good Kind"."""
+    a, items = _a(), []
+    for c in a._soup(text).select("a.card__btn[href]"):
+        m = _re.match(r"([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)?\s*[,:\u2013-]\s*(.+)", a._txt(c.select_one(".card__heading")))
+        pic = _re.search(r"url\(['\"]?([^'\")]+)", (c.select_one(".card__image") or {}).get("style") or "")
+        if m:
+            items.append(("Velvet Elk Lounge", a._day(m.group(1), today), "", m.group(2), "https://www.velvetelklounge.com" + c["href"], pic.group(1) if pic else "", "", "", ""))
+    return _out(items, today)
+
+
+_AR_SKIP = _re.compile(r"(?i)gala\b|tour\b|exhibition|reception|\bFRYS\b|sensory|pete the cat|parable|dear evan|dreamcoat|home:|welcome:|matinee")
+
+
+def parse_arvada(text, today):
+    """Arvada Center: its concerts only (it also puts on plays, tours and gallery nights)."""
+    a, items, seen = _a(), [], set()
+    for c in a._soup(text).select("a[href^='/events/'], a[href*='arvadacenter.org/events/']"):
+        href = c["href"].split("#")[0]
+        box = c
+        for _ in range(6):
+            box = box.parent
+            if box is None or _re.search(r"[A-Z][a-z]+ \d{1,2}, \d{4}", a._txt(box)):
+                break
+        if box is None or href in seen or len(a._txt(box)) > 400:
+            continue
+        seen.add(href)
+        m = _re.search(r"([A-Z][a-z]+ \d{1,2}, \d{4}) at (\d{1,2}:\d\d [AP]M)", a._txt(box))
+        title = a._txt(box.select_one("h1,h2,h3,h4"))
+        im = box.select_one("img[src]") or (box.parent.select_one("img[src]") if box.parent else None)
+        if m and title and not _AR_SKIP.search(title):
+            src = im["src"] if im else ""
+            items.append(("Arvada Center", a._day(m.group(1), today), a._clock(m.group(2)), title, "https://arvadacenter.org" + href if href[0] == "/" else href,
+                          "https://arvadacenter.org" + src if src.startswith("/") else src, "", "", ""))
+    return _out(items, today)
+
+
+def parse_swallowhill(text, today):
+    """Swallow Hill's concerts page. Some are at other venues around town, which their own feeds cover."""
+    a, items = _a(), []
+    for c in a._soup(text).select(".fwpl-result"):
+        link, im = c.select_one(".event-title a[href]"), c.select_one("img[src]")
+        if link and "swallow hill" in a._txt(c.select_one("[class*=event-grid-venue]")).lower():
+            items.append(("Swallow Hill Music", a._day(a._txt(c.select_one(".event-dates")), today), "", a._txt(link), link["href"], im["src"] if im else "", "", "", ""))
+    return _out(items, today)
+
+
+def _months(pattern, ahead=4):
+    """A calendar's address for each of the next months (the plain address is this month)."""
+    import datetime as _dt
+    t, out = _dt.date.today(), []
+    for k in range(1, ahead + 1):
+        y, m = divmod(t.month - 1 + k, 12)
+        out.append(pattern.format(y=t.year + y, m=m + 1))
+    return out
+
+
+def timed(read):
+    """A list that leaves out set times: open each show's own page for it. Comedy Works runs two shows some nights,
+    so a page can give more than one. A page that doesn't answer leaves the show as it was."""
+    def go(text, today):
+        rows, out, pages, failed = read(text, today), [], {}, 0
+        for r in rows:
+            url = r.get("venueUrl") or ""
+            if r.get("time") or not url or failed > 3:
+                out.append(r)
+                continue
+            if url not in pages:
+                try:
+                    pages[url] = _a()._sv().fetch(url)
+                except Exception:
+                    pages[url], failed = "", failed + 1
+            times = _page_times(pages[url], r["date"])
+            out += [dict(r, time=t) for t in times] or [r]
+        return out
+    return go
+
+
+def _page_times(page, date):
+    """Set times for one date on a show's page, as "7:30 PM"."""
+    import datetime as _dt
+    a, d = _a(), _dt.date.fromisoformat(date)
+    found = _re.findall(d.strftime(r"%b 0?") + str(d.day) + r",? " + str(d.year) + r"\s+(\d{1,2}:\d\d\s*[AP]M)", page, _re.I)           # Comedy Works
+    if not found:
+        found = [f"{int(h) % 12 or 12}:{m} {'PM' if int(h) >= 12 else 'AM'}" for h, m in _re.findall(r'"startDate"\s*:\s*"' + date + r"[T ](\d\d):(\d\d)", page)]
+    if not found:
+        t = a._txt(a._soup(page)) if page else ""
+        found = _re.findall(r"(?i)\bshow(?:time)?s?(?: starts?)?(?: at)?\s*[:@]?\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m)", t)[:1]
+    return list(dict.fromkeys(t for t in (a._clock(x) for x in found) if t and t != "12:00 AM"))
+
+
+_CHAU, _RISE = {"Concerts", "Special Event"}, {"Shows", "Improv Comedy Shows"}
 SOURCES = [
     {"name": "Cervantes' Masterpiece Ballroom (RHP)", "parser": rhp("Cervantes' Masterpiece Ballroom", "cervantes-masterpiece-ballroom"), "urls": ["https://www.cervantesmasterpiece.com/events/"]},
     {"name": "Cervantes' Other Side (RHP)", "parser": rhp("Cervantes' Other Side", "cervantes-other-side"), "urls": ["https://www.cervantesmasterpiece.com/events/"]},
@@ -273,70 +488,51 @@ SOURCES = [
     {"name": "Lost Lake (RHP)", "parser": rhp("Lost Lake", "lost-lake"), "urls": ["https://lost-lake.com/events/"]},
     {"name": "Globe Hall (RHP)", "parser": rhp("Globe Hall", "globe-hall"), "urls": ["https://globehall.com/events/"]},
     {"name": "Denver Comedy Underground (SeatEngine)", "parser": parse_dcu, "urls": ["https://denvercomedyunderground.com/"]},
-    {"name": "Comedy Works (calendar)", "parser": parse_comedyworks, "urls": ["https://www.comedyworks.com/events"]},
+    {"name": "Comedy Works (calendar)", "parser": timed(comedyworks_month), "urls": ["https://www.comedyworks.com/shows/calendar"] + _months("https://www.comedyworks.com/shows/calendar?month={m}&year={y}")},
     {"name": "Oriental Theater (calendar)", "parser": parse_oriental, "urls": ["https://www.theorientaltheater.com/"]},
     {"name": "HQ (Hold My Ticket)", "parser": holdmyticket("HQ", "https://www.hqdenver.com/"), "urls": ["https://www.hqdenver.com/"]},
     {"name": "Boulder Theater and Fox Theatre (calendar)", "parser": parse_z2, "urls": ["https://z2ent.com/events"] + [f"https://z2ent.com/events?{k}_page={n}" for k in ("69d1c58c", "72231d6c") for n in (2, 3, 4)]},
-    {"name": "Nissi's (calendar)", "parser": parse_nissis, "urls": ["https://nissis.com/shows/"]},
+    {"name": "Nissi's (calendar)", "parser": timed(parse_nissis), "urls": ["https://nissis.com/shows/"]},
     {"name": "Buffalo Rose (calendar)", "parser": parse_buffalorose, "urls": ["https://buffalorosegolden.com/shows/"]},
     {"name": "Lone Tree Arts Center (calendar)", "parser": parse_lonetree, "urls": ["https://www.lonetreeartscenter.org/"]},
     {"name": "Dazzle (VenuePilot)", "parser": lambda t, d: _b().venuepilot({"Dazzle": "Dazzle", "Dazzle Denver": "Dazzle", "Dazzle @ The Arts Complex": "Dazzle", "Dazzle at The Arts Complex": "Dazzle"}, "https://www.dazzledenver.com/live-music/")(t, d), "venuepilot": 15, "urls": ["https://www.venuepilot.co/graphql"]},
+    {"name": "The Federal Theatre (Hold My Ticket)", "parser": parse_federal, "urls": ["https://www.thefederaltheatre.com/"]},
+    {"name": "Grizzly Rose (TicketWeb)", "parser": timed(_b().ticketweb("Grizzly Rose")), "urls": ["https://grizzlyrose.com/event-list/"]},
+    {"name": "RISE Comedy (calendar)", "parser": _pick_tribe("RISE Comedy", "https://risecomedy.com/", _RISE, comedy=True),
+     "urls": [f"https://risecomedy.com/wp-json/tribe/events/v1/events?per_page=50&page={n}" for n in (1, 2, 3)]},
+    {"name": "Chautauqua Auditorium (calendar)", "parser": _pick_tribe("Chautauqua Auditorium", "https://www.chautauqua.com/", _CHAU), "urls": ["https://www.chautauqua.com/wp-json/tribe/events/v1/events?per_page=50"]},
+    {"name": "Herb's (calendar)", "parser": _sq("Herb's", "https://www.herbsbar.com/live-music-calendar-1"), "urls": ["https://www.herbsbar.com/live-music-calendar-1?format=json"]},
+    {"name": "Lion's Lair (calendar)", "parser": _sq("Lion's Lair", "https://www.lionslairco.com/events"), "urls": ["https://www.lionslairco.com/events?format=json"]},
+    {"name": "Skylark Lounge (calendar)", "parser": _sq("Skylark Lounge", "https://www.skylarklounge.com/schedule"), "urls": ["https://www.skylarklounge.com/schedule?format=json"], "may_be_empty": True},
+    {"name": "The Caribou Room (calendar)", "parser": _sq_page("The Caribou Room", "https://www.thecaribouroom.com"), "urls": ["https://www.thecaribouroom.com/calendar"], "may_be_empty": True},
+    {"name": "The Black Box (browser)", "parser": parse_blackbox, "browser": True, "urls": ["https://blackboxdenver.co/"]},
+    {"name": "Seventh Circle (calendar)", "parser": parse_seventhcircle, "urls": ["https://7thcirclemusiccollective.org/"], "may_be_empty": True},
+    {"name": "Denver Comedy Lounge (calendar)", "parser": parse_dcl, "urls": ["https://www.denvercomedylounge.com/", "https://www.denvercomedylounge.com/shows"], "may_be_empty": True},
+    {"name": "Velvet Elk Lounge (calendar)", "parser": timed(parse_velvetelk), "urls": ["https://www.velvetelklounge.com/events/"]},
+    {"name": "Arvada Center (calendar)", "parser": parse_arvada, "urls": ["https://arvadacenter.org/events"], "may_be_empty": True},
+    {"name": "Swallow Hill Music (calendar)", "parser": timed(parse_swallowhill), "urls": ["https://swallowhillmusic.org/concerts/"] + [f"https://swallowhillmusic.org/concerts/?_paged={n}" for n in range(2, 9)]},
 ]
 
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # denver/captures/, and `python3 new_city.py readers denver` says which reader fits.
 CAPTURE = [
-    ("federal", "https://www.thefederaltheatre.com/"),
-    ("hq-cal", "https://www.hqdenver.com/page/calendar"),
-    ("comedyworks-cal", "https://www.comedyworks.com/shows/calendar"),
-    ("comedyworks-down", "https://www.comedyworks.com/events?location=Downtown"),
-    ("comedyworks-south", "https://www.comedyworks.com/events?location=Landmark"),
-    ("comedyworks-one", "https://www.comedyworks.com/comedians/mike-finoia"),
-    ("grizzly-list", "https://grizzlyrose.com/event-list/"),
-    ("grizzly-cal", "https://grizzlyrose.com/calendar/"),
-    ("lonetree-events", "https://www.lonetreeartscenter.org/events"),
-    ("nissis-shows", "https://nissis.com/shows/"),
-    ("swallowhill-api", "https://swallowhillmusic.org/wp-json/tribe/events/v1/events?per_page=50"),
-    ("swallowhill-concerts", "https://swallowhillmusic.org/concerts/", "browser"),
-    ("rise-cal", "https://risecomedy.com/denver-comedy-show-event-calendar/", "browser"),
-    ("rise-api", "https://risecomedy.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("chautauqua-api", "https://www.chautauqua.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("herbs-cal", "https://www.herbsbar.com/live-music-calendar-1?format=json"),
-    ("skylark-cal", "https://www.skylarklounge.com/schedule?format=json"),
-    ("lionslair-cal", "https://www.lionslairco.com/events?format=json"),
-    ("caribou-cal", "https://www.thecaribouroom.com/calendar"),
-    ("caribou-live", "https://www.thecaribouroom.com/live-music"),
-    ("rayback-cal", "https://therayback.com/events?format=json"),
-    ("levitt-cal", "https://www.levittdenver.org/full-calendar?format=json"),
-    ("levitt-tix", "https://www.levittdenver.org/ticketed-events?format=json"),
-    ("velvetelk-cal", "https://www.velvetelklounge.com/events/", "browser"),
-    ("roots-cal", "https://www.rootsmusicproject.org/calendar", "browser"),
-    ("junkyard-cal", "https://junkyardsocialclub.org/events/"),
-    ("goldhill-cal", "https://www.goldhillinn.com/music/"),
-    ("roxy-cal", "https://www.theroxydenver.com/calendar", "browser"),
-    ("blackbox-app", "https://blackboxdenver.co/", "browser"),
-    ("ophelias-cal", "https://opheliasdenver.com/calendar/"),
-    ("paramount-cal", "https://www.paramountdenver.com/event-calendar/"),
-    ("arvada-events", "https://arvadacenter.org/events"),
-    ("bar404", "https://www.eventbrite.com/o/bar-404-58749647813"),
-    ("dickens", "https://www.dickensoperahouse.com/"),
-    ("chaosbloom", "https://www.chaosbloomtheater.com/"),
-    ("dcl", "https://www.denvercomedylounge.com/"),
+    ("grizzly-one", "https://grizzlyrose.com/event/14356294/josh-weathers-band"),
+    ("swallow-one", "https://swallowhillmusic.org/events/taylorsimsbandsomethingtosay/"),
+    ("swallow-two", "https://swallowhillmusic.org/concerts/?_paged=2"),
+    ("velvetelk-one", "https://www.velvetelklounge.com/event/january-2-the-good-kind/"),
+    ("dcl-shows", "https://www.denvercomedylounge.com/shows"),
+    ("chaos-cal", "https://www.chaosbloomtheater.com/shows-calendar?format=json"),
+    ("comedyworks-feb", "https://www.comedyworks.com/shows/calendar?month=2&year=2027"),
     ("clocktower", "https://www.clocktowercabaret.com/calendar"),
-    ("seventhcircle", "https://7thcirclemusiccollective.org/"),
+    ("dickens", "https://www.dickensoperahouse.com/"),
     ("violets", "https://www.violetsvenue.com/"),
-    ("reelworks", "https://www.reelworksdenver.com/"),
-    ("lincolns", "https://www.lincolnsroadhouse.com/"),
     ("appaloosa", "https://www.appaloosagrill.com/"),
-    ("meadowlark", "https://www.meadowlarkbar.com/"),
-    ("mercury", "https://www.mercurycafe.com/calendar"),
-    ("bovine-cal", "https://www.bovinemetropolis.com/shows"),
-    ("underground-dove", "https://undergrounddove.com/"),
+    ("lincolns", "https://www.lincolnsroadhouse.com/"),
 ]
 
 
-_AGE = _re.compile(r"(?i)\s*[-\u2013]?\s*\(?\s*(?:ages?\s*)?(16|18|21)\s*(?:\+|and over|& over|and up)(?: (?:recommended|event|only))?\s*\)?\s*$")
-_EXTRA = _re.compile(r"(?i)\b\d[- ](?:day|night|show) (?:pass|ticket)\b|\bparking\b|\bvip (?:upgrade|package)|\bupgrade\b|club (?:seating|access)|season tickets?\b|^suite\b|\bshuttle\b|gift card|add-?on\b")
+_AGE = _re.compile(r"(?i)\s*[-\u2013]?\s*\(?\s*(?:ages?:?\s*)?(16|18|21)\s*(?:\+|and over|& over|and up)(?: (?:recommended|event|only))?\s*\)?\s*$")
+_EXTRA = _re.compile(r"(?i)\b\d[- ](?:day|night|show) (?:pass|ticket)\b|\bparking\b|\bvip (?:upgrade|package)|\bupgrade\b|club (?:seating|access)|season tickets?\b|^suite\b|\bshuttle\b|gift card|add-?on\b|\brecital\b|\bkids'? matinee|^ladies night\b|\btodos gratis\b")
 
 
 def tidy(rows):

@@ -3021,7 +3021,9 @@ def denver_check():
     import city_denver as cd
     T = _dt.date(2027, 1, 1)
     rooms = {"comedyworks": cd.parse_comedyworks, "oriental": cd.parse_oriental, "hq": cd.holdmyticket("HQ", "https://www.hqdenver.com/"), "nissis": cd.parse_nissis,
-             "buffalorose": cd.parse_buffalorose, "lonetree": cd.parse_lonetree, "z2": cd.parse_z2}
+             "buffalorose": cd.parse_buffalorose, "lonetree": cd.parse_lonetree, "z2": cd.parse_z2,
+             "comedyworks-month": cd.comedyworks_month, "federal": cd.parse_federal, "caribou": cd._sq_page("The Caribou Room", "https://www.thecaribouroom.com"),
+             "blackbox": cd.parse_blackbox, "seventhcircle": cd.parse_seventhcircle, "velvetelk": cd.parse_velvetelk, "swallowhill": cd.parse_swallowhill, "dcl": cd.parse_dcl}
     want = {
         'comedyworks': (4, '2027-01-02', '', 'Mike Finoia'),
         'oriental': (3, '2027-01-01', '7:00 PM', 'Unholy Matrimony (w/ Draghoria, Condemned to Burn, Matt WiddlyWah, and Awake In Ashes)'),
@@ -3030,6 +3032,14 @@ def denver_check():
         'buffalorose': (3, '2027-01-02', '7:00 PM', 'Hillbilly Demons & Williams Brothers Band'),
         'lonetree': (3, '2027-01-08', '7:30 PM', "Gerald Albright's Lone Tree Sessions: Fred Wesley and the New JBs"),
         'z2': (2, '2027-01-02', '8:00 PM', 'Pickin on the Dead ft Special Guests Andy Reiner & Bill McKay with Bouldergrass'),
+        'comedyworks-month': (4, '2027-01-02', '', 'Mike Finoia'),
+        'federal': (5, '2027-01-08', '7:00 PM', 'Tributes to Soundgarden & Audioslave and Pearl Jam'),
+        'caribou': (2, '2027-01-16', '7:00 PM', 'The B-Line Tour FEAT 3420 & pheel'),
+        'blackbox': (2, '2027-01-01', '9:00 PM', "The Widdler w/ ChefWamp, Sub.mission Residents (New Year's Day)"),
+        'seventhcircle': (3, '2027-01-01', '8:00 PM', 'KID SENSAI, RAIS SCUDWORTH, ITZIA, GODSDRUNKESTDRIVER, KIWI, MOCHA'),
+        'velvetelk': (3, '2027-01-02', '', 'The Good Kind'),
+        'swallowhill': (3, '2027-01-08', '', 'Taylor Sims Band & Something To Say'),
+        'dcl': (3, '2027-01-02', '6:00 PM', 'Saturday Early Show'),
     }
     bad = []
     for n, f in rooms.items():
@@ -3044,6 +3054,8 @@ def denver_check():
     for a, b in (("Paramount Theatre", "Paramount Theatre Denver"), ("Fox Theatre & Cafe", "Fox Theatre Boulder"), ("The Basement at Club Vinyl", "Club Vinyl")):
         if cd.clean_tm_venue(a) != b or b not in cd.VENUES:
             bad.append(("names", a, cd.clean_tm_venue(a)))
+    if cd._page_times("<p>Saturday, Jan 02 2027 6:30PM</p><p>Saturday, Jan 02 2027 8:45PM</p><p>Friday, Jan 01 2027 7:00PM</p>", "2027-01-02") != ["6:30 PM", "8:45 PM"]:
+        bad.append(("two shows a night",))
     if not cd.ADD_ON.search("Paramount Theatre Club Seating: David Spade") or cd.ADD_ON.search("David Spade: I Got A Feel For It"):
         bad.append(("club seats",))
     if bad:
