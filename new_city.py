@@ -62,6 +62,10 @@ LISTED = False              # new_city.py open turns this on
 VIVID_ZIPS = {zips}   # resale links: ticket catalog rows in these ZIP areas
 VIVID_ALIASES = {{}}          # the catalog's spelling -> ours, from the build log's "Vivid venues we don't carry"
 PICK_ROOMS = set()          # the big rooms, for Nick's Picks
+TONIGHT_ROOMS = []          # the daily TONIGHT post: four lists of rooms, biggest first (see city_austin.py)
+FAR_AREAS = []              # Further Out: (town, "lat,lon", miles), its own suburbs and nearby spots, never another big city (see city_seattle.py)
+FAR_ROOMS = set()          # ...and the rooms there; the build log lists the ones we don't carry
+FAR_NEAR = set()           # small rooms 20+ miles out that are already in the feed
 CENTER = "{center}"
 RADIUS = 25
 MIN_SHOWS = 100             # the feed alarm's floor: raise to about half a normal night once the rooms are in
@@ -192,7 +196,7 @@ def open_city(key):
     m = re.search(r"const WEB_CITIES = \[(.*?)\];", rd("index.html"))
     if f"'{code}'" not in m.group(1):
         insert("index.html", "\0", m.group(0), f"const WEB_CITIES = [{m.group(1)}, '{code}'];")
-    m = re.search(r'<div class="foot-links foot-cities">Cities:.*?</div>', rd("index.html"))
+    m = re.search(r'<div class="foot-links foot-cities">.*?</div>', rd("index.html"))
     if f'href="/{key}/"' not in m.group(0):
         insert("index.html", "\0", m.group(0), m.group(0)[:-6] + f' &middot; <a href="/{key}/">{label}</a></div>')
     line = f"Sitemap: https://rainorshows.com/{key}/sitemap.xml"
@@ -200,7 +204,7 @@ def open_city(key):
         wr(rd("robots.txt").rstrip("\n") + "\n" + line + "\n", "robots.txt")
     # the pages already built say noindex until the next nightly build rewrites them
     n = 0
-    for top in ("show", "venue"):
+    for top in ("show", "venue", "festival"):
         for d, _, fs in os.walk(P(key, top)):
             for f in fs:
                 if f == "index.html":
@@ -341,6 +345,9 @@ def state_of(key):
     import cities
     add(n >= cities.min_shows(key, HERE), True, f"listings: {n:,} shows at {rooms} rooms")
     add(resale and tm, True, f"paid ticket links: {tm} Ticketmaster, {resale} resale")
+    import same_names
+    bad = [f"{n} {what}" for _c, n, what in same_names.wrong_city(same_names.rooms(HERE), only=key)]
+    add(not bad and same_names.one_room_matches(HERE), True, "rooms that share a name with another city's have their own address" + "".join("; " + b for b in bad))
     add(has(key, "archive.json"), True, "past shows kept")
     add(re.search(r"(?m)^MIN_SHOWS\s*=", rd(f"city_{key}.py")), True, "feed alarm floor (MIN_SHOWS)")
     add(re.search(r'SOURCES = \[\n\s+[^\s\]]', rd(f"city_{key}.py")), True, "rooms' own calendars (SOURCES)")
@@ -350,6 +357,9 @@ def state_of(key):
     add(d.count(L) >= 2 and has("og", key, "raindrop-bg.jpg"), True, "On This Day colors and raindrop scene")
     e = json.load(open(P("history", key + ".json"), encoding="utf-8"))["entries"] if has("history", key + ".json") else []
     add(e, False, f"On This Day stories: {len(e)}")
+    add(re.search(r"TONIGHT_ROOMS\s*=\s*\[\s*\[", rd(f"city_{key}.py")), True, "rooms for the daily TONIGHT post (TONIGHT_ROOMS)")
+    add(re.search(r"FAR_ROOMS\s*=\s*\{", rd(f"city_{key}.py")), False, "Further Out rooms (FAR_AREAS, FAR_ROOMS)")
+    add(has(key, "festivals.json"), False, "festivals (<key>/festivals.json)")
     add(re.search(rf"GHOSTS_{code.upper()}\b", s), False, "closed rooms to find (ghost venues)")
     if listed:
         add("noindex" not in page and f"'{code}'" in re.search(r"WEB_CITIES = \[(.*?)\]", s).group(1) and f'href="/{key}/"' in s
@@ -357,7 +367,7 @@ def state_of(key):
     return listed, out
 
 
-def check(key):
+def check(key):   # what each open city runs every day: NEW_CITY.md, section 7
     listed, rows = state_of(key)
     print(f"{const(key, 'LABEL')} ({'public' if listed else 'private'})")
     for ok, need, what in rows:

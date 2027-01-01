@@ -3,7 +3,8 @@
 -- pick more than one, free-ticket alerts follow the same rule, everyone from before stays on Portland.
 --
 -- Replaces the sending parts of schema-newsletter.sql, schema-miracle-alerts.sql and push_miracle_trg in
--- schema-push.sql (run those first). Run once, in full, BEFORE the site code that uses it goes out. Safe to re-run.
+-- schema-push.sql (run those first). Run once, in full, BEFORE the site code that uses it goes out. Safe to re-run,
+-- but run schema-newsletter-signup.sql again after it.
 --
 -- A city is a row in newsletter_cities plus a Resend segment (its mailing list). Portland's list is the original
 -- "Members" segment, so nobody was moved. A city with no segment_id, or nobody signed up for it, sends nothing.
@@ -310,7 +311,7 @@ begin
       || '<p style="margin:0 0 18px"><a href="' || v_url || '" '
       || 'style="background:#b5562b;color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;display:inline-block">See the miracle</a></p>'
       || '<p>First to message the giver usually gets them.</p>'
-      || '<p style="font-size:12px;color:#999;margin-top:28px">You get ' || public._ros_esc(r.city_name) || ' emails because you have a Rain Or Shows account. '
+      || '<p style="font-size:12px;color:#999;margin-top:28px">You get ' || public._ros_esc(r.city_name) || ' emails because you signed up on Rain Or Shows. '
       || '<a href="https://rainorshows.com/#/newsletter" style="color:#999">Change city</a> &middot; '
       || '<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#999">Unsubscribe</a><br>'
       || 'Rain Or Shows &middot; 4822 SW Scholls Ferry Rd, Portland, OR 97225</p></div>';

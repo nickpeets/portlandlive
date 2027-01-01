@@ -27,7 +27,7 @@ REGION = "WA"
 LISTED = True           # open to search engines from the day Nick opens Seattle (was unlisted since Dec 17 2026)
 # Resale (Vivid via Impact): only catalog rows with a Seattle-area ZIP, plus the catalog's spellings of our rooms
 # where the loose match can't tell (Dec 17 2026, Nick: "make sure second market tickets ... are wired in").
-VIVID_ZIPS = ("980", "981", "982", "983", "984")
+VIVID_ZIPS = ("980", "981", "982", "983", "984", "985", "988")
 VIVID_ALIASES = {
     "Showbox at the Market": "The Showbox",
     "The Showbox at the Market": "The Showbox",
@@ -46,6 +46,16 @@ PICK_ROOMS = {
     "El Corazon", "Nectar Lounge", "Hidden Hall", "Dimitriou's Jazz Alley", "The Triple Door",
     "Marymoor Park", "Chateau Ste. Michelle", "White River Amphitheatre", "Lumen Field", "T-Mobile Park",
 }
+# TONIGHT posts: rooms by size, biggest first (the picks weigh room and fans together; comedy only in the first row).
+TONIGHT_ROOMS = [
+    ["Climate Pledge Arena", "Lumen Field", "T-Mobile Park", "WaMu Theater", "Paramount Theatre", "White River Amphitheatre",
+     "Marymoor Park", "Chateau Ste. Michelle", "Benaroya Hall"],
+    ["The Moore Theatre", "The Neptune Theatre", "Showbox SoDo", "The Showbox", "The Crocodile"],
+    ["Neumos", "Tractor Tavern", "El Corazon", "Nectar Lounge", "Hidden Hall", "The Triple Door", "Dimitriou's Jazz Alley"],
+    ["Barboza", "The Funhouse", "Chop Suey", "High Dive", "Sunset Tavern", "Central Saloon", "The Royal Room", "Substation"],
+]
+TONIGHT_COLORS = ((106, 75, 184), (51, 32, 107))   # Seattle's purple
+TONIGHT_ACCENT = (230, 207, 154)
 CENTER = "47.6062,-122.3321"     # downtown Seattle
 # 25 miles reaches Bellevue/Redmond/Kirkland/Woodinville, Renton and Lynnwood,
 # and stops short of Tacoma (32 mi) and Everett (25-27 mi: the edge). The
@@ -85,6 +95,11 @@ VENUES = {
     "Chop Suey": ("Capitol Hill", "1325 E Madison St, Seattle, WA 98122", "https://chopsuey.com/"),
     "Tractor Tavern": ("Ballard", "5213 Ballard Ave NW, Seattle, WA 98107", "https://www.tractortavern.com/"),
     "Sunset Tavern": ("Ballard", "5433 Ballard Ave NW, Seattle, WA 98107", "https://sunsettavern.com/"),
+    # Nick tapped "Add all four rooms" on Dec 31 2026: Conor Byrne, Slim's, Black Lodge, Blue Moon.
+    "Conor Byrne Pub": ("Ballard", "5140 Ballard Ave NW, Seattle, WA 98107", "https://conorbyrnepub.com/"),
+    "Slim's Last Chance": ("Georgetown", "5606 1st Ave S, Seattle, WA 98108", "https://www.slimslastchance.com/"),
+    "Black Lodge": ("Eastlake", "429 Eastlake Ave E, Seattle, WA 98109", "https://theveraproject.org/blacklodge/"),
+    "Blue Moon Tavern": ("U District", "712 NE 45th St, Seattle, WA 98105", "https://www.thebluemoonseattle.com/"),
     "Clock-Out Lounge": ("Beacon Hill", "4864 Beacon Ave S, Seattle, WA 98108", "https://clockoutlounge.com/"),
     "El Corazon": ("Eastlake", "109 Eastlake Ave E, Seattle, WA 98109", "https://www.elcorazonseattle.com/"),
     "The Funhouse": ("Eastlake", "109 Eastlake Ave E, Seattle, WA 98109", "https://www.elcorazonseattle.com/"),
@@ -114,9 +129,9 @@ VENUES = {
     "Kremwerk": ("Downtown", "1809 Minor Ave, Seattle, WA 98101", "https://www.kremwerk.com/"),
     "Washington Hall": ("Central District", "153 14th Ave, Seattle, WA 98122", "https://washingtonhall.org/"),
     # The Crocodile building (2505 1st Ave): the hotel and the basement room that replaced Madame Lou's / Here-After.
-    "Bottlerocket Social Hall Seattle": ("Belltown", "2505 1st Ave, Seattle, WA 98121", "https://calendar.thecrocodile.com/"),
+    "Bottlerocket Social Hall": ("Belltown", "2505 1st Ave, Seattle, WA 98121", "https://calendar.thecrocodile.com/"),
     "Hotel Crocodile": ("Belltown", "2505 1st Ave, Seattle, WA 98121", "https://www.thehotelcrocodile.com/"),
-    "Belltown Yacht Club": ("Belltown", "", "https://calendar.thecrocodile.com/"),   # address to confirm
+    "Belltown Yacht Club": ("Belltown", "2320 1st Ave, Seattle, WA 98121", "https://calendar.thecrocodile.com/"),
     # --- outside the city, inside the radius
     "Marymoor Park": ("Redmond", "6046 W Lake Sammamish Pkwy NE, Redmond, WA 98052", "https://www.marymoorlive.com/"),
     "Chateau Ste. Michelle": ("Woodinville", "14111 NE 145th St, Woodinville, WA 98072", "https://www.ste-michelle.com/"),
@@ -126,6 +141,8 @@ VENUES = {
 # Ticketmaster's spellings -> the canonical names above. Anything not listed
 # keeps Ticketmaster's name (cleaned by clean_tm_venue below).
 TM_ALIASES = {
+    "Angel Of The Winds Arena": "Angel of the Winds Arena", "McMenamins Elks Temple": "Spanish Ballroom",
+    "Bottlerocket Social Hall Seattle": "Bottlerocket Social Hall",
     "Showbox at the Market": "The Showbox",
     "The Showbox at the Market": "The Showbox",
     "Showbox": "The Showbox",
@@ -178,6 +195,23 @@ ZIP_HOODS = {
 
 # Rooms left out for now (Dec 14 2026: the casino rooms across the water and south of the city).
 EXCLUDE_VENUE = __import__("re").compile(r"(?i)\b(casino|suquamish|muckleshoot|tulalip|emerald queen)\b")
+
+
+# Further Out (Dec 31 2026, Portland's rule): towns an hour or so away read from Ticketmaster, only at the rooms named
+# here; their shows stay off the everyday feed. FAR_MAIN: big stages there that stay on the main page (Nick on
+# Ridgefield's amphitheater). FAR_NEAR: smaller rooms past the suburbs, or a ferry away, already in the feed.
+FAR_AREAS = [
+    ("Tacoma", "47.2529,-122.4443", 8),
+    ("Everett", "47.9790,-122.2021", 6),
+    ("Bellingham", "48.7519,-122.4787", 8),
+    ("Olympia", "47.0379,-122.9007", 8),
+    ("George WA", "47.0959,-119.9827", 5),            # Gorge Amphitheatre
+]
+FAR_MAIN = {"Tacoma Dome", "Angel of the Winds Arena"}
+FAR_ROOMS = {"Gorge Amphitheatre", "Mount Baker Theatre", "Wild Buffalo", "Historic Everett Theatre", "Washington Center for the Performing Arts", "Capitol Theater",
+             "Pantages Theater", "Rialto Theater", "Temple Theatre", "Dune Peninsula", "Spanish Ballroom",
+             "APEX Everett", "Emerald Queen Casino", "Airport Tavern"}
+FAR_NEAR = {"Admiral Theatre", "Vashon Center for the Arts", "New Life Church", "Federal Way PAEC"}
 
 
 def clean_tm_venue(name):
@@ -621,15 +655,24 @@ def tripledoor_urls(today):
     """One page a month (Dec 31 2026: the reader never opened the next month, so January's 25 nights, Los Lobos
     among them, were missing as December ran out)."""
     base = "https://thetripledoor.net/mainstage-calendar"
-    return [base] + [f"{base}?month={m}&year={y}" for y, m in _months(today, 7)[1:]]
+    # This month by its address too: on the morning of Jan 1 2027 the bare page was still December.
+    return [f"{base}?month={m}&year={y}" for y, m in _months(today, 7)]
 
 
 def littleredhen_urls(today):
     """This month is cal.html; the page's own "Next month" link is cal_jan27.html (Dec 31 2026; it was read as
     cal_next.html, which is not where they post it)."""
-    y, m = _months(today, 2)[1]
-    mon = "jan feb mar apr may jun jul aug sep oct nov dec".split()[m - 1]
-    return ["http://www.littleredhen.com/pages/cal.html", f"http://www.littleredhen.com/pages/cal_{mon}{y % 100:02d}.html"]
+    return ["http://www.littleredhen.com/pages/cal.html", _lrh_page(*_months(today, 2)[1])]
+
+
+def _lrh_page(y, m):
+    return f"http://www.littleredhen.com/pages/cal_{'jan feb mar apr may jun jul aug sep oct nov dec'.split()[m - 1]}{y % 100:02d}.html"
+
+
+def littleredhen_backup(today):
+    """Jan 1 2027: cal.html was still December on the 1st (they update it on Tuesdays), so the new month was only at
+    the "Next month" address. Opened when the two pages above gave nothing."""
+    return [_lrh_page(*_months(today, 1)[0])]
 
 
 def parse_tripledoor(text, today):
@@ -923,12 +966,269 @@ def parse_unexpected(text, today):
     return out
 
 
+# ---- Round 4 (Dec 31 2026, Nick: "redouble your efforts on Portland and Seattle to make sure you're catching
+# everything. We want total coverage"). Rooms we listed but read only through Ticketmaster, or not at all.
+# Every reader here keeps the poster, the time, the price and the age when the room's own page has them.
+_NIGHT_OFF = _re.compile(r"(?i)\btrivia\b|\bbingo\b|karaoke|\bmovie night\b|\bprivate event\b|\b(we are|we will be|we're) clos|^closed\b|"
+                         r"\bmario kart\b|\bdance lessons?\b|\bvinyl (listening|night)\b|\bmeet-?up\b|\bwatch party\b|\bmarket\b")
+
+
+def _known(room):
+    """The readers below also meet rooms we don't carry; only a room in VENUES becomes a show."""
+    return room if room in VENUES else ""
+
+
+def parse_opendate(text, today, room_of=None):
+    """Opendate's own list page (app.opendate.io/c/<room>): one .confirm-card a show, with the room it is in."""
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out = []
+    for c in BeautifulSoup(text or "", "html.parser").select(".confirm-card"):
+        a = c.select_one("a[href*='/e/']")
+        lines = [x.get_text(" ", strip=True) for x in c.select(".public-listing-date")]
+        where = next((x["title"] for x in c.select("[title]") if "\u2022" in x["title"]), "").split("\u2022")[0].strip()
+        room = (room_of or {}).get(where, "")
+        if not a or not lines or not room:
+            continue
+        try:
+            d = _dt.datetime.strptime(lines[0], "%B %d, %Y").date()
+        except ValueError:
+            continue
+        title = _re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if d < today or not title or _NIGHT_OFF.search(title):
+            continue
+        clock = lines[1] if len(lines) > 1 else ""
+        m = _re.search(r"(?i)show:\s*([\d:]+\s*[ap]m)", clock)
+        img, url = c.select_one("img"), a["href"].split("?")[0]
+        if url.startswith("/"):
+            url = "https://app.opendate.io" + url
+        r = _row(room, d.isoformat(), _clock(m.group(1) if m else clock), title, url, img["src"] if img else "",
+                 _sv()._norm_age(c.get_text(" ", strip=True)), "", url)
+        if any(x.get_text(strip=True).upper() == "SOLD OUT" for x in c.select("strong")):
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
+
+# The Tractor's list also carries nights it puts on at the Sunset, Conor Byrne and Neumos (Neumos lists its own).
+_TRACTOR_ROOMS = {"Tractor Tavern": "Tractor Tavern", "Sunset Tavern": "Sunset Tavern", "The Sunset Tavern": "Sunset Tavern"}
+
+
+def parse_tractor(text, today):
+    rows = parse_opendate(text, today, _TRACTOR_ROOMS)
+    for r in rows:   # "Tractor Presents: X AT The Sunset"
+        r["title"] = _re.sub(r"(?i)^tractor (?:tavern )?presents:?\s*(?=\w)|\s+at (?:the )?(?:sunset|tractor)(?: tavern)?$", "", r["title"]).strip()
+    return rows
+
+
+def parse_sunset(text, today):
+    """The Sunset's own Shows page draws DICE's list: one <article> a show with schema.org facts inside. The pages
+    our browser keeps after each "Load more" repeat the earlier shows, so each is kept once."""
+    from bs4 import BeautifulSoup
+    import datetime as _dt, json as _json
+    from zoneinfo import ZoneInfo
+    out, seen = [], set()
+    for c in BeautifulSoup(text or "", "html.parser").select("article"):
+        s = c.select_one("script[type='application/ld+json']")
+        try:
+            e = _json.loads(s.string)
+            e = e[0] if isinstance(e, list) else e
+            when = _dt.datetime.fromisoformat(e["startDate"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/Los_Angeles"))
+        except Exception:
+            continue
+        title, url = _re.sub(r"\s+", " ", e.get("name") or "").strip(), e.get("url") or ""
+        if url in seen or not title or when.date() < today or "cancel" in (e.get("eventStatus") or "").lower() or _NIGHT_OFF.search(title):
+            continue
+        seen.add(url)
+        price, img, act = c.select_one(".dice_price"), e.get("image"), c.select_one(".dice_book-now")
+        r = _row("Sunset Tavern", when.date().isoformat(), _clock(when.strftime("%H:%M")), title, url,
+                 (img[0] if isinstance(img, list) and img else img) or "", _sv()._norm_age((e.get("description") or "")[:900]),
+                 price.get_text(strip=True) if price else "", url)
+        if act and _re.search(r"(?i)waiting list|sold out", act.get_text(" ", strip=True)):
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
+
+def parse_seamonster(text, today):
+    """Sea Monster Lounge: Wix Events on its home page, two acts most nights."""
+    home = "https://www.seamonsterlounge.com"
+    sv = _sv()
+    rows = [r for r in sv._wix_rows(sv._wix_all_events(home + "/", text), "Sea Monster Lounge", home, today) if not _NIGHT_OFF.search(r["title"])]
+    # Its weekly residencies are posted through 2030: a night that recurs more than eight times keeps its next 45 days
+    # (the same rule as every other room's weeklies), and nothing past the site's own window.
+    import collections
+    import datetime as _dt
+    n = collections.Counter(r["title"].lower() for r in rows)
+    near, far = (today + _dt.timedelta(days=45)).isoformat(), (today + _dt.timedelta(days=sv.HORIZON_DAYS)).isoformat()
+    rows = [r for r in rows if r["date"] <= (near if n[r["title"].lower()] > 8 else far)]
+    for r in rows:   # this site's event pages are under /event-info/
+        r["venueUrl"] = r["venueUrl"].replace("/event-details/", "/event-info/")
+    return rows
+
+
+_VERA_ROOMS = {"main stage": "The Vera Project", "gallery": "The Vera Project", "black lodge": _known("Black Lodge"),
+               "washington hall": "Washington Hall", "": "The Vera Project"}   # it books the odd night elsewhere: only rooms we carry
+
+
+def parse_vera(text, today):
+    """The Vera Project's list (its site shows vera-project-calendar.pages.dev in a frame). Vera is all ages, always.
+    Black Lodge's nights are on the same list; they join when that room does. Classes are marked as such."""
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out = []
+    for c in BeautifulSoup(text or "", "html.parser").select("article[data-kind='shows']"):
+        a, meta = c.select_one("h2 a"), c.select_one(".meta")
+        m = _re.search(r"-([a-z]+)-(\d{1,2})-(\d{4})-\d+/?$", a["href"] if a else "")
+        if not m or not meta:
+            continue
+        when, _, room = meta.get_text(" ", strip=True).partition("\u00b7")
+        room = _VERA_ROOMS.get(room.strip().lower(), "")
+        try:
+            d = _dt.datetime.strptime(" ".join(m.groups()), "%B %d %Y").date()
+        except ValueError:
+            continue
+        title = a.get_text(" ", strip=True)
+        if not room or d < today or _NIGHT_OFF.search(title):
+            continue
+        img, cta = c.select_one("img"), c.select_one(".cta")
+        r = _row(room, d.isoformat(), _clock(when), title, a["href"], img["src"] if img else "", "all-ages" if room == "The Vera Project" or "all ages" in c.get_text(" ").lower() else "", "", a["href"])
+        if cta and "sold out" in cta.get_text(" ", strip=True).lower():
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
+
+def _venuepilot(rooms, page):
+    """VenuePilot's public list, the one the room's own page draws. rooms: {their name for a room: ours}."""
+    def read(text, today):
+        import json as _json
+        out = []
+        for e in _json.loads(text)["data"]["paginatedEvents"]["collection"]:
+            room, title = rooms.get(((e.get("venue") or {}).get("name") or "").strip(), ""), _re.sub(r"\s+", " ", e.get("name") or "").strip()
+            if not room or not title or (e.get("date") or "") < today.isoformat() or _NIGHT_OFF.search(title) \
+                    or _re.search(r"(?i)cancel|postpone", e.get("status") or ""):
+                continue
+            pics = sorted(e.get("announceImages") or [], key=lambda i: not i.get("highlighted"))
+            img = (((pics[0].get("versions") or {}).get("cover") or {}).get("src") if pics else "") or ""
+            age = e.get("minimumAge")
+            sup = _re.sub(r"\s+", " ", e.get("support") or "").strip()
+            if sup and sup.lower() not in title.lower():
+                title = f"{title} (w/ {sup})"
+            free = (e.get("status") or "").lower() == "free"
+            r = _row(room, e["date"], _clock((e.get("startTime") or e.get("doorTime") or "")[:5]), title, page, img,
+                     "21+" if age == 21 else "18+" if age == 18 else "all-ages" if age == 0 else "", "Free" if free else "", e.get("ticketsUrl") or "")
+            if "sold out" in (e.get("status") or "").lower():
+                r["soldOut"] = True
+            out.append(r)
+        return out
+    return read
+
+
+_MOON_SKIP = _re.compile(r"(?i)\bcrafts?\b|karaoke|\bbingo\b|trivia|open mic|\bDJ ?s?\b|DJs?ina|open decks?|vinyl night|private|\bclos(ed|ing)\b|\bhours\b")
+
+
+def parse_bluemoon(text, today):
+    """Blue Moon Tavern's public Google Calendar, the one its own site shows. Bands only: the craft, karaoke, bingo and
+    DJ nights are dropped; a weekly band is held to its next 45 days."""
+    page = "https://www.thebluemoonseattle.com/calendar"
+    return [_row("Blue Moon Tavern", r["date"], r.get("time") or "", _re.sub(r"\s+", " ", r["title"]).strip(), page, "", r.get("age") or "", r.get("price") or "", "")
+            for r in _sv()._gcal_venue(text, today, "Blue Moon Tavern", page, skip=_MOON_SKIP, repeat_days=45)]
+
+
+def parse_conorbyrne(text, today):
+    """Conor Byrne Pub (a co-op): its calendar page holds every coming night as JSON. The Monday and Tuesday dance
+    lessons and the plain open mic sign-ups are left out where they are only that; a named band's dance night stays."""
+    from bs4 import BeautifulSoup
+    import json as _json
+    s = BeautifulSoup(text or "", "html.parser").select_one("#calendar-data")
+    out, home = [], "https://calendar.conorbyrnepub.com"
+    for e in _json.loads(s.string):
+        title = _re.sub(r"\s+", " ", e.get("name") or "").strip()
+        if not title or (e.get("date") or "") < today.isoformat() or _NIGHT_OFF.search(title) or _re.search(r"(?i)cancel|postpone", e.get("status") or ""):
+            continue
+        url = home + (e.get("path") or "/calendar/")
+        r = _row("Conor Byrne Pub", e["date"], _clock(e.get("time") or ""), title, url, e.get("image") or "", "", "Free" if e.get("free") else "", url)
+        if "sold out" in (e.get("status") or "").lower():
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
+
+def parse_clockout(text, today):
+    """Clock-Out Lounge's home page: its TicketWeb list, 20 a page. Trivia, movies, video games and closures stay out."""
+    from bs4 import BeautifulSoup
+    import datetime as _dt
+    out = []
+    for nm in BeautifulSoup(text or "", "html.parser").select(".tw-name"):
+        c = nm.find_parent("div", class_="row")
+        a, day = nm.select_one("a"), c.select_one(".tw-event-date") if c else None
+        if not a or not day:
+            continue
+        try:
+            d = _dt.datetime.strptime(day.get_text(" ", strip=True), "%B %d, %Y").date()
+        except ValueError:
+            continue
+        raw = _re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if d < today or _NIGHT_OFF.search(raw) or _re.search(r"(?i)^raised by tv|sunday funday|closing early", raw):
+            continue
+        title = _re.sub(r"(?i)^\*?sold out!?\*?\s*", "", raw)
+        title = _re.sub(r"(?i)^clock-?out lounge presents:?\s*", "", title)
+        img, tix, tm = c.select_one("img.event-img"), c.select_one("a[href*='ticketweb.com/event']"), c.select_one(".tw-event-time, .tw-event-time-complete")
+        price = c.select_one(".tw-price")
+        r = _row("Clock-Out Lounge", d.isoformat(), _clock(tm.get_text(" ", strip=True)) if tm else "", title, a["href"],
+                 img["src"] if img else "", _sv()._norm_age(raw), price.get_text(" ", strip=True) if price else "", tix["href"].split("?")[0] if tix else "")
+        if raw != title and _re.search(r"(?i)sold out", raw) or _re.search(r"(?i)sold out", (c.select_one(".tw-info-price-buy-tix") or nm).get_text(" ")):
+            r["soldOut"] = True
+        out.append(r)
+    return out
+
+
+def parse_rabbitbox(text, today):
+    """The Rabbit Box: Squarespace events. The Triple Door's nights there come from the Triple Door's own calendar."""
+    rows = _sv()._sqs_json_rows(text, today, "The Rabbit Box", "https://www.therabbitboxseattle.com",
+                                skip=_re.compile(_NIGHT_OFF.pattern + r"|^\s*the triple door presents\b"),
+                                comedy=_re.compile(r"(?i)\bcomed(y|ian|ians)\b|stand-?up"))
+    for r in rows:
+        r["title"] = _re.sub(r"\s+", " ", r["title"]).strip()
+    return rows
+
+
+# Ticketmaster files some nights under the room that books them: "Tractor Presents: X AT The Sunset" sat on the
+# Tractor's page (Dec 31 2026). The title says where it is, so the row goes there, or goes away if that room has it.
+_AT_ROOM = _re.compile(r"\s+at (?:the )?(sunset|neumos|barboza|conor byrne|crocodile|tractor|rabbit box)(?: tavern| pub)?\s*$", _re.I)
+_AT_NAMES = {"sunset": "Sunset Tavern", "neumos": "Neumos", "barboza": "Barboza", "conor byrne": "Conor Byrne Pub", "crocodile": "The Crocodile",
+             "tractor": "Tractor Tavern", "rabbit box": "The Rabbit Box"}
+_BOOKER = _re.compile(r"(?i)^(?:tractor(?: tavern)?|the crocodile|clock-?out lounge) presents:?\s*(?=\w)")
+
+
+def tidy(rows):
+    words = lambda t: {w for w in _re.findall(r"[a-z]{4,}", _BOOKER.sub("", _AT_ROOM.sub("", t or "")).lower())} - {"guests", "special", "presents", "show", "with"}
+    by = {}
+    for r in rows:
+        by.setdefault((r.get("venue"), r.get("date")), []).append(r)
+    out = []
+    for r in rows:
+        t = r.get("title") or ""
+        if _re.search(r"(?i)\(\d-show pass\)", t):   # both nights on one ticket, not a show
+            continue
+        m = _AT_ROOM.search(t)
+        room = _AT_NAMES[m.group(1).lower()] if m else ""
+        if room and room != r.get("venue"):
+            if room not in VENUES or any(words(t) & words(x.get("title")) for x in by.get((room, r.get("date")), [])):
+                continue
+            r.update({"venue": room, "neighborhood": VENUES[room][0], "address": VENUES[room][1]})
+        r["title"] = _BOOKER.sub("", _AT_ROOM.sub("", t) if room else t).strip() or t
+        out.append(r)
+    return out
+
+
 SOURCES = [
     {"name": "The Crocodile (calendar)", "parser": parse_crocodile, "urls": ["https://calendar.thecrocodile.com/"]},
     {"name": "Kremwerk (Squarespace events)", "parser": lambda t, d: _sv()._sqs_json_rows(t, d, "Kremwerk", "https://www.kremwerk.com"),
      "urls": ["https://www.kremwerk.com/upcoming?format=json"]},
     {"name": "Little Red Hen (calendar)", "parser": parse_littleredhen,
-     "urls": littleredhen_urls, "optional_urls": lambda today: littleredhen_urls(today)[1:]},
+     "urls": littleredhen_urls, "optional_urls": lambda today: littleredhen_urls(today)[1:], "fallback_urls": littleredhen_backup},
     {"name": "Town Hall Seattle (Tribe REST)", "parser": parse_townhall,
      "urls": ["https://townhallseattle.org/wp-json/tribe/events/v1/events?per_page=100"]},
     {"name": "Nectar Lounge + Hidden Hall (calendar JSON-LD)", "parser": parse_nectar,
@@ -955,6 +1255,24 @@ SOURCES = [
      "urls": ["https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100"]},
     {"name": "Unexpected Productions (Tribe REST)", "parser": parse_unexpected,
      "urls": unexpected_urls, "optional_urls": lambda today: unexpected_urls(today)[1:]},
+    # Round 4 (Dec 31 2026): rooms we read only through Ticketmaster, or not at all
+    {"name": "Tractor Tavern (Opendate list)", "parser": parse_tractor,
+     "urls": ["https://app.opendate.io/c/tractor-tavern-13?page=%d" % n for n in (1, 2, 3)]},
+    {"name": "Sunset Tavern (its Shows page)", "parser": parse_sunset, "browser": {"settle_s": 6, "click_next": ".dice_load-more", "times": 4},
+     "urls": ["https://sunsettavern.com/shows/"]},
+    {"name": "Sea Monster Lounge (Wix Events)", "parser": parse_seamonster, "urls": ["https://www.seamonsterlounge.com/"]},
+    {"name": "The Vera Project (its calendar)", "parser": parse_vera, "urls": ["https://vera-project-calendar.pages.dev/list-rows/"]},
+    {"name": "Add-a-Ball (VenuePilot)", "parser": _venuepilot({"Add-a-Ball Amusements": "Add-a-Ball"}, "https://add-a-ball.com/"),
+     "venuepilot": 3390, "urls": ["https://www.venuepilot.co/graphql"]},
+    {"name": "Clock-Out Lounge (TicketWeb list)", "parser": parse_clockout,
+     "urls": ["https://clockoutlounge.com/", "https://clockoutlounge.com/page/2/", "https://clockoutlounge.com/page/3/", "https://clockoutlounge.com/page/4/"],
+     "optional_urls": ["https://clockoutlounge.com/page/2/", "https://clockoutlounge.com/page/3/", "https://clockoutlounge.com/page/4/"]},
+    {"name": "Conor Byrne Pub (its calendar)", "parser": parse_conorbyrne, "urls": ["https://calendar.conorbyrnepub.com/calendar/"]},
+    {"name": "Slim's Last Chance (VenuePilot)", "parser": _venuepilot({"Slim's Last Chance": "Slim's Last Chance"}, "https://www.slimslastchance.com/"),
+     "venuepilot": 3482, "urls": ["https://www.venuepilot.co/graphql"]},
+    {"name": "Blue Moon Tavern (Google Calendar)", "parser": parse_bluemoon,
+     "urls": ["https://calendar.google.com/calendar/ical/k3bcrptn7frodqrcbe093i3s4o%40group.calendar.google.com/public/basic.ics"]},
+    {"name": "The Rabbit Box (Squarespace)", "parser": parse_rabbitbox, "urls": ["https://www.therabbitboxseattle.com/events?format=json"]},
 ]
 
 # Pages the Actions runner saves to seattle/captures/ (the sandbox can't reach

@@ -6,6 +6,7 @@ Exit 2 (LOOK) means part of it couldn't be checked from this computer: open it i
 
     python3 postcheck.py --history portland [2026-12-31]     On This Day: story, its page and its picture
     python3 postcheck.py --tonight [2026-12-31]              the noon TONIGHT posts, Facebook and Instagram
+    python3 postcheck.py --tonight --city seattle [date]     the same for another city
     python3 postcheck.py --text "<caption>" [--about "<act>"]  every link in a caption (or pass bare links)
 
 A pass means the pages load, are the right ones, and their pictures load. For a claim about how something works,
@@ -23,7 +24,7 @@ def get(url):
     """(status, content type, body) of the live address, past the site's cache."""
     p = urllib.parse.urlsplit(url)
     q = p.query + ("&" if p.query else "") + f"cb={int(time.time())}" if p.netloc.endswith("rainorshows.com") else p.query
-    u = urllib.parse.urlunsplit((p.scheme, p.netloc, urllib.parse.quote(p.path, safe="/%"), q, ""))
+    u = urllib.parse.urlunsplit((p.scheme, p.netloc, urllib.parse.quote(p.path, safe="/%:@!$&'()*+,;="), q, ""))
     req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; link check)"})
     for turn in range(2):
         try:
@@ -42,7 +43,8 @@ def meta(page, prop):
 def picture(url):
     st, kind, body = get(url)
     if st == 0 and "proxy" in kind.lower(): return HAND + f"look at this picture in a browser, this computer can't open its host: {url}"
-    return "" if st == 200 and kind.startswith("image/") and len(body) > 2000 else f"picture isn't up ({st or kind}): {url}"
+    real = kind.startswith("image/") or body[:3] == b"\xff\xd8\xff" or body[:4] in (b"\x89PNG", b"GIF8") or body[8:12] == b"WEBP"   # some hosts label pictures wrong
+    return "" if st == 200 and real and len(body) > 2000 else f"picture isn't up ({st or kind}): {url}"
 
 def feed(path):
     st, _, body = get(SITE + path)
@@ -88,13 +90,16 @@ def link(url, about="", day=""):
     img = meta(page, "og:image")
     return picture(urllib.parse.urljoin(url, img)) if img else f"{url}: no picture for the preview"
 
-def tonight(day):
-    d = feed("/og/tonight/posts.json")
+def tonight(day, city="portland"):
+    d = feed("/og/tonight/posts.json" if city == "portland" else f"/{city}/tonight/posts.json")
     if d is None: return ["the list of TONIGHT posts won't load"]
     e = next((x for x in d.get("posts", []) if x["date"] == day), None)
     if not e: return [f"no TONIGHT post is ready for {day}"]
     out = []
-    if e.get("message"): out.append(link(e["link"], day=day))
+    if e.get("message"):
+        out.append(link(e["link"], day=day))
+        if e.get("image"): out.append(picture(e["image"]))   # other cities: Facebook's own picture
+        elif city != "portland": out.append("Facebook: no picture")
     if e.get("ig_message"):
         out.append(picture(e["ig_image"]) if e.get("ig_image") else "Instagram: no picture")
         if e.get("ig_link"): out.append(link(e["ig_link"], day=day))
@@ -108,7 +113,7 @@ def main(a):
     if "--history" in a:
         city = opt("--history"); res = [(f"{city} story", history(city, a[0] if a else today(), about))]
     elif "--tonight" in a:
-        a.remove("--tonight"); res = [("TONIGHT", x) for x in tonight(a[0] if a else today())]
+        city = opt("--city") or "portland"; a.remove("--tonight"); res = [("TONIGHT", x) for x in tonight(a[0] if a else today(), city)]
     else:
         text = opt("--text") + " " + " ".join(a)
         urls = [u.rstrip(".,!?)") for u in re.findall(r"https?://\S+|(?<![\w/.@])rainorshows\.com[^\s]*", text)]

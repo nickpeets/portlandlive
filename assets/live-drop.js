@@ -1,0 +1,211 @@
+/* The living raindrop (Dec 31 2026, Nick: "is it possible to put some movement in those moments?"). A show with no picture gets its
+   city's raindrop, moving: rain falls behind it and splashes off it; Austin's bats pour out from under the bridge, Portland's swifts
+   circle by the mountain, Seattle's ferry crosses. Loaded by index.html. The still picture (assets/drop-<city>.png) stays underneath,
+   so if this file fails nothing is lost.
+   It draws only what is on screen, 30 frames a second, and stops when the page is hidden or the phone asks for less motion.
+   When the page itself rains (assets/page-rain.js), <html data-drop-rain="off"> keeps the scene moving but takes the rain out of it.
+   A new city: add its colors and scene to CITY below (scenes are in 1080x1350 units, the drop is D).
+   Scenes match og/austin/raindrop_scene.js and the Instagram cards. */
+(function(){
+'use strict';
+if(window.LiveDrop || !window.Path2D || !window.IntersectionObserver) return;
+var D = 'M540 176C598 300 784 412 784 590A244 244 0 0 1 296 590C296 412 482 300 540 176Z', DP = new Path2D(D);
+var TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos, abs = Math.abs;
+function rng(sd){ sd = (sd % 2147483646) + 1; return function(){ return (sd = (sd * 16807) % 2147483647) / 2147483647; }; }
+function mod(a, n){ return ((a % n) + n) % n; }
+function rect(x, y, w, h, f, r){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (r ? ' rx="' + r + '"' : '') + '/>'; }
+function path(d, f){ return '<path d="' + d + '" fill="' + f + '"/>'; }
+
+/* ---- the drawn, still parts of each scene ---- */
+function austinArt(){
+  var W = 700, DK = 618, ST = '#efe2c4', SH = '#cdb48c', br = rect(280, DK, 520, 16, ST) + rect(280, DK - 9, 520, 4, ST), x, k;
+  for(x = 284; x < 800; x += 13) br += rect(x, DK - 9, 3, 10, ST);
+  for(k = -1; k < 4; k++){ var c = 402 + k * 142;
+    br += path('M' + (c-71) + ' ' + (W+6) + 'V' + (DK+12) + 'H' + (c+71) + 'V' + (W+6) + 'H' + (c+62) + 'A62 58 0 0 0 ' + (c-62) + ' ' + (W+6) + 'Z', ST)
+      + '<path d="M' + (c-62) + ' ' + (W+6) + 'A62 58 0 0 1 ' + (c+62) + ' ' + (W+6) + '" fill="none" stroke="' + SH + '" stroke-width="5"/>'; }
+  for(k = -1; k < 5; k++){ x = 331 + k * 142; br += rect(x - 13, DK + 14, 26, W - DK, SH) + rect(x - 19, W + 4, 38, 12, ST); }
+  return [ rect(280, 160, 520, 700, '#ffd9a0') + '<circle cx="540" cy="560" r="86" fill="#fff1cf"/>'
+    + path('M280 640V570H318V540H346V584H372V512H402V566H420V548H446V590H470V498L484 480L498 498V590H530V556H566V584H590V520H622V574H648V536H682V580H706V552H738V590H800V640Z', '#bf5700')
+    + path('M280 660V604Q400 580 540 600T800 592V702H280Z', '#7a3300') + rect(280, W, 520, 160, '#2f7480'), br ];
+}
+function bayArt(){   // the Golden Gate Bridge with the fog coming in (Jan 1 2027); no Transamerica Pyramid, its owners hold the trademark
+  var OR = '#cf4a2c', DO = '#a5371f', W = 704, x, t, h = '', T = [[468, 322, 1], [694, 462, .56]];
+  function deck(x){ return 646 - (x - 468) * .062; }
+  function tower(c, top, k){ var w = 29 * k, l = 11 * k, o = '', i, y, b = W + 8, n = [0, .24, .46, .66];
+    for(i = 0; i < 2; i++){ x = i ? c + w - l : c - w; o += path('M' + x + ' ' + b + 'V' + (top + 60 * k) + 'H' + (x + 1.5 * k) + 'V' + top + 'H' + (x + l - 1.5 * k) + 'V' + (top + 60 * k) + 'H' + (x + l) + 'V' + b + 'Z', OR); }
+    for(i = 0; i < 4; i++){ y = top + 8 * k + (deck(c) - top) * n[i]; o += rect(c - w + l - 1, y, 2 * (w - l) + 2, 20 * k, OR) + rect(c - w + l + 2 * k, y + 6 * k, 2 * (w - l) - 4 * k, 3 * k, DO); }
+    return o + rect(c - w - 9 * k, b - 6 * k, 2 * w + 18 * k, 16 * k, '#e9dcc0'); }
+  function main(x){ t = (x - 468) / 226; return 322 + 140 * t + 4 * 128 * t * (1 - t); }
+  function left(x){ return 322 + (468 - x) * 1.36 - (468 - x) * (468 - x) * .0011; }
+  function right(x){ return 462 + (x - 694) * 1.22; }
+  function poly(f, a, b){ var p = [], i; for(i = 0; i <= 30; i++){ x = a + (b - a) * i / 30; p.push(x.toFixed(1) + ',' + f(x).toFixed(1)); } return '<polyline points="' + p.join(' ') + '"/>'; }
+  for(x = 484; x < 686; x += 13 - (x - 484) * .018) h += '<path d="M' + x.toFixed(1) + ' ' + main(x).toFixed(1) + 'V' + deck(x).toFixed(1) + '"/>';
+  for(x = 452; x > 280; x -= 15) if(left(x) < deck(x)) h += '<path d="M' + x + ' ' + left(x).toFixed(1) + 'V' + deck(x).toFixed(1) + '"/>';
+  return [ rect(280, 160, 520, 700, '#ffd58a') + '<circle cx="590" cy="520" r="74" fill="#fff0c4"/>',
+    path('M280 700V600Q330 560 372 582T470 606T560 590Q640 520 708 516T800 548V700Z', '#5d8fb3') + path('M280 704V650Q380 622 470 654T640 640Q700 590 752 584T800 596V704Z', '#2f6690') + rect(280, W, 520, 160, '#14507f'),
+    '<g stroke="' + OR + '" stroke-width="2.2">' + h + '</g><g fill="none" stroke="' + OR + '" stroke-width="6">' + poly(left, 468, 280) + poly(main, 468, 694) + poly(right, 694, 800) + '</g>' + path('M280 ' + deck(280) + 'L800 ' + deck(800) + 'V' + (deck(800) + 8) + 'L280 ' + (deck(280) + 15) + 'Z', DO) + tower.apply(null, T[1]) + tower.apply(null, T[0]) ];
+}
+function portlandArt(){
+  var W = 694, DY = 640, RU = '#1f5a45', SG = '#a9c2ad', DK = '#22352b', CR = '#efe2c4', a = 418, b = 662, top = 508, low = 626, x, k, h = '';
+  function fir(x, y, h, f){ var o = '', w = h * .42; for(var k = 0; k < 4; k++){ var t = y - h + k * h * .2, ww = w * (.38 + k * .2), bt = t + h * .36; o += path('M' + x + ' ' + t + 'L' + (x + ww/2) + ' ' + bt + 'H' + (x - ww/2) + 'Z', f); } return o + rect(x - h * .03, y - h * .08, h * .06, h * .1, f); }
+  function main(x){ var t = (x - 540) / 122; return low - (low - top) * t * t; }
+  function side(x){ return top + (DY - 6 - top) * Math.pow((a - x) / 150, .8); }
+  function ln(x, y){ return '<path d="M' + x + ' ' + y + 'V' + DY + '"/>'; }
+  function poly(f){ var p = []; for(var i = 0; i <= 30; i++) p.push(f(i / 30).join(',')); return '<polyline points="' + p.join(' ') + '"/>'; }
+  for(x = a + 18; x < b - 10; x += 17) h += ln(x, main(x));
+  for(k = 1; k < 8; k++) h += ln(a - 17 * k, side(a - 17 * k)) + ln(b + 17 * k, side(a - 17 * k));
+  function tower(x){ return '<g transform="translate(' + x + ' 0)">' + path('M-17 702L-13 512V494L-9 470L-5 494V506H5V494L9 470L13 494V512L17 702H9L7 656A7 12 0 0 0 -7 656L-9 702Z', RU)
+    + path('M-6 632V590Q-5 574 0 566Q5 574 6 590V632Z', SG) + path('M-5 552V534Q-4 524 0 519Q4 524 5 534V552Z', SG) + rect(-24, 696, 48, 14, CR) + '</g>'; }
+  var trees = '', far = '';
+  [[306,96],[330,74],[352,92],[374,62],[778,100],[752,78],[730,94],[708,60]].forEach(function(t){ trees += fir(t[0], W + 4, t[1], DK); });
+  for(x = 390; x < 700; x += 15) far += fir(x, W + 2, 26 + ((x * 7) % 17), '#5c8670');
+  return [ rect(280, 160, 520, 700, '#eba663') + path('M250 640L330 592L400 566L452 508L496 440L520 398L534 380L548 392L566 420L604 476L650 530L700 566L760 590L830 640Z', SG)
+      + path('M534 380L548 392L566 420L604 476L622 498L598 488L586 506L566 470L556 500L540 462L522 496L512 466L490 492L478 468L496 440L520 398Z', '#fff'),
+    path('M280 700V616Q340 588 400 606T520 612T640 604T800 612V700Z', '#7ea389') + far + rect(280, W, 520, 160, '#2f6f86'),
+    trees + '<g fill="none" stroke="' + RU + '" stroke-width="7">' + poly(function(t){ return [a + 244 * t, main(a + 244 * t)]; }) + poly(function(t){ return [a - 150 * t, side(a - 150 * t)]; }) + poly(function(t){ return [b + 150 * t, side(a - 150 * t)]; })
+      + '</g><g stroke="' + RU + '" stroke-width="2.6">' + h + '</g>' + rect(280, DY - 4, 520, 10, RU) + tower(a) + tower(b) ];
+}
+function seattleArt(){
+  var LB = '#7a5cc0', x = 0, sk = '', w = '', NV = '#2a1a57', CR = '#efe2c4', RU = '#d9a441';
+  [[70,40],[50,86],[64,60],[40,150],[56,96],[44,190],[66,120],[40,210],[60,130],[74,84],[50,110],[80,54],[60,30],[90,18],[120,10]].forEach(function(s){ sk += rect(270 + x * .6, 660 - s[1] * .55, (s[0] + 1) * .6, s[1] * .55, LB); x += s[0]; });
+  function win(y, x0, n, g, ww, hh){ for(var i = 0; i < n; i++) w += rect(x0 + i * g, y, ww, hh, NV, 2); }
+  win(-61, -176, 9, 41, 26, 15); win(-91, -146, 13, 23, 13, 12);
+  return [ rect(280, 160, 520, 700, CR) + '<g transform="translate(560 430) scale(.66)">' + path('M-900 420L-620 372L-300 205L-220 232L-60 60L0 0L60 22L150 96L280 215L400 262L620 372L900 420Z', '#b9a5e0') + path('M-60 60L0 0L60 22L150 96L92 84L60 120L18 80L-22 126L-44 74Z', '#fff') + '</g>',
+    sk + rect(280, 658, 520, 200, '#4b2e83'),
+    '<g transform="translate(540 728) scale(.72)">' + path('M-214 -34H214L190 0H-190Z', NV) + rect(-206, -70, 412, 37, CR) + rect(-206, -40, 412, 7, RU) + rect(-160, -100, 320, 31, CR) + rect(-128, -120, 256, 21, CR)
+      + path('M-122 -120L-116 -144H-72V-120Z', CR) + path('M122 -120L116 -144H72V-120Z', CR) + w + rect(-112, -138, 34, 9, NV) + rect(78, -138, 34, 9, NV) + rect(-22, -156, 44, 37, RU) + rect(-22, -163, 44, 8, NV) + '</g>' ];
+}
+
+/* ---- the moving parts ---- */
+function bat(g, x, y, s, a, f){   // f: -1 wings down, 1 wings up
+  var t = -12 * f, m = 1 - .12 * abs(f), i;
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); g.beginPath(); g.moveTo(0, -5); g.lineTo(3, -10); g.lineTo(5, -4);
+  g.quadraticCurveTo(14, t * .7 - 6, 34 * m, t); g.quadraticCurveTo(26 * m, t * .6 + 4, 27 * m, t * .5 + 11); g.quadraticCurveTo(19, 1 + t * .3, 14, 6); g.quadraticCurveTo(9, 2, 0, 13);
+  g.quadraticCurveTo(-9, 2, -14, 6); g.quadraticCurveTo(-19, 1 + t * .3, -27 * m, t * .5 + 11); g.quadraticCurveTo(-26 * m, t * .6 + 4, -34 * m, t); g.quadraticCurveTo(-14, t * .7 - 6, -5, -4); g.lineTo(-3, -10); g.closePath(); g.fill(); g.restore();
+}
+function bird(g, x, y, s, a, f){   // a swift or a gull: one curved stroke, thin at the tips
+  var t = -9 * f; g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); g.beginPath(); g.moveTo(-24, t); g.quadraticCurveTo(-10, t * .5 - 8, 0, 0); g.quadraticCurveTo(10, t * .5 - 8, 24, t);
+  g.quadraticCurveTo(10, t * .4 - 1, 0, 7); g.quadraticCurveTo(-10, t * .4 - 1, -24, t); g.fill(); g.restore();
+}
+function batsOut(g, t, r){   // each one leaves an arch, climbs in a loose S, and flies off past the tip of the drop
+  for(var i = 0; i < 17; i++){
+    var rr = rng(r * 31 + i * 977 + 5), life = 8.5 + rr() * 2, u = mod(t / life + (i + rr() * .6) / 17, 1), arch = [402, 544, 686][i % 3], way = rr() < .5 ? -1 : 1, k = rr();
+    var at = function(u){ var e = Math.min(1, u * 1.6); return [ arch + (540 - arch) * e * .75 + sin(u * 5.2 + k * 3) * 62 * u * 1.3 + way * (u > .55 ? (u - .55) * (u - .55) * 950 : 0) + (k - .5) * 120 * sin(u * 3), 684 - 560 * Math.pow(u, .92) + sin(u * 11 + k * 9) * 9 ]; };
+    var p = at(u), q = at(u + .012), s = (.28 + 1.0 * Math.min(1, u * 1.7)) * (.7 + k * .42);
+    g.globalAlpha = Math.min(1, u * 14, (1 - u) * 7);
+    bat(g, p[0], p[1], s, Math.max(-.6, Math.min(.6, (q[0] - p[0]) * .05)), sin(t * (11 + k * 4) + i * 2));
+  }
+  g.globalAlpha = 1;
+}
+function swifts(g, t, r){   // a turning funnel of swifts, wide at the top
+  for(var i = 0; i < 24; i++){
+    var rr = rng(r * 17 + i * 613 + 3), h = rr(), dir = 1, a = t * (.62 + h * .3) * dir + i * TAU / 24 * 5 + rr(), R = 34 + 120 * (1 - h) * (.75 + .25 * sin(t * .4 + i)), x = 556 + cos(a) * R + sin(t * .25) * 16, y = 318 + h * 172 + sin(a) * R * .3 + sin(t * .7 + i) * 5;
+    var near = .5 + .5 * sin(a), flap = sin(t * 13 + i * 3) * (sin(t * .9 + i * 1.7) > -.1 ? 1 : .12);
+    g.globalAlpha = .62 + .38 * near; bird(g, x, y, .3 + .3 * near, -sin(a) * .5 * dir + .1, .3 + flap * .7);
+  }
+  g.globalAlpha = 1;
+}
+function gulls(g, t, r){
+  for(var i = 0; i < 6; i++){
+    var rr = rng(r * 13 + i * 401 + 7), k = rr(), x = 250 + mod(k * 640 + i * 107 + t * (17 + k * 12), 640), y = 372 + i * 27 + sin(t * .8 + i * 2) * 13;
+    bird(g, x, y, .62 + k * .5, sin(t * .8 + i * 2 + 1.5) * .16, .35 + sin(t * (4.5 + k * 2) + i) * (sin(t * .6 + i * 2.1) > -.2 ? .65 : .1));
+  }
+}
+function pill(g, x, y, w, h){ g.beginPath(); if(g.roundRect) g.roundRect(x, y, w, h, h / 2); else g.rect(x, y, w, h); g.fill(); }
+function cloud(g, x, y, s){ pill(g, x, y, 120 * s, 20 * s); pill(g, x + 22 * s, y - 15 * s, 66 * s, 26 * s); }
+function clouds(g, t, c, o){ g.fillStyle = c; g.globalAlpha = o; cloud(g, 230 + mod(300 + t * 7, 640), 470, .8); cloud(g, 230 + mod(20 + t * 5, 640), 418, .55); cloud(g, 230 + mod(500 + t * 9, 640), 530, .62); g.globalAlpha = 1; }
+function water(g, t, c, L){ g.fillStyle = c; L.forEach(function(l, i){ var w = l[2] * (.82 + .18 * sin(t * 1.1 + i * 1.9)); pill(g, l[0] + sin(t * .55 + i * 1.7) * 15 + (l[2] - w) / 2, l[1] + sin(t * .9 + i) * 1.5, w, 6); }); }
+function glint(g, t, r){   // headlights over the St. Johns
+  for(var i = 0; i < 5; i++){ var v = i % 2 ? -1 : 1, x = 270 + mod(v * t * (30 + i * 4) + i * 137 + r * 50, 540); g.fillStyle = v > 0 ? '#ffe9a8' : '#e0653a'; pill(g, x, 629, 9, 5); }
+}
+var CITY = {
+  pdx: { bg: '#2f4539', rain: '#6f9482', out: '#8fb39f', art: portlandArt, fly: swifts, flyc: '#22352b', draw: function(g, t, L, r){
+    L(0); clouds(g, t, '#f8e3c0', .8); L(1); glint(g, t, r); L(2); water(g, t, '#a9c2ad', [[500,728,84],[340,744,60],[664,748,70],[430,776,50],[560,782,90]]); } },
+  sea: { bg: '#33206b', rain: '#7a5cc0', art: seattleArt, draw: function(g, t, L, r){
+    L(0); clouds(g, t, '#ffffff', .75); L(1); g.fillStyle = '#2a1a57'; gulls(g, t, r);
+    water(g, t, '#b9a5e0', [[340,684,60],[680,686,60]]);
+    var x = 440 - mod(t * 15 + 440 + r * 0, 880), y = sin(t * 1.3) * 2.6;   // starts in the middle, sails left, comes back from the right
+    g.save(); g.translate(540 + x, 728 + y); g.rotate(sin(t * 1.05) * .008); g.translate(-540, -728); L(2); g.restore();
+    g.fillStyle = '#e4dcf3'; for(var i = 0; i < 4; i++){ g.globalAlpha = .9 - i * .2; pill(g, 540 + x + 132 + i * 46 + mod(t * 22, 46), 723 + i * 1.5, 30 - i * 4, 5); } g.globalAlpha = 1;
+    water(g, t, '#b9a5e0', [[392 + x * .12,741,296],[400,752,50],[640,756,60],[470,786,120]]); } },
+  bay: { bg: '#0a2c4f', rain: '#3f74a3', art: bayArt, draw: function(g, t, L){   // fog slides in off the ocean, behind the bridge and in front of it
+    L(0); L(1); g.fillStyle = '#fff6e2'; g.globalAlpha = .7; cloud(g, 200 + mod(420 + t * 6, 660), 604, 1.5); cloud(g, 200 + mod(90 + t * 8, 660), 566, 1); g.globalAlpha = 1;
+    L(2); g.fillStyle = '#fff6e2'; g.globalAlpha = .92; cloud(g, 180 + mod(40 + t * 9, 700), 684, 1.7); cloud(g, 180 + mod(330 + t * 9, 700), 692, 1.3); cloud(g, 180 + mod(560 + t * 9, 700), 680, 1.5); g.globalAlpha = 1;
+    water(g, t, '#7fb0d3', [[500,744,84],[346,752,60],[660,756,70],[430,786,50],[560,796,90]]); } },
+  aus: { bg: '#4a2c1a', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
+    L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } }
+};
+
+/* ---- one picture ---- */
+var EDGE = null;   // how high the drop's shoulder is at each x, so rain can hit it
+function edge(){ if(EDGE) return EDGE; EDGE = {}; var g = document.createElement('canvas').getContext('2d');
+  for(var x = 296; x <= 784; x += 4) for(var y = 176; y < 700; y += 3) if(g.isPointInPath(DP, x, y)){ EDGE[x] = y; break; } return EDGE; }
+var ART = {};
+function art(c, px){   // the still layers, painted once per size and shared by every card
+  var key = c + px; if(ART[key]) return ART[key];
+  var A = ART[key] = { ready: 0, im: [] }; A.wait = Promise.all(CITY[c].art().map(function(s, i){ return new Promise(function(ok, no){
+    var im = new Image(); im.onload = function(){ var k = document.createElement('canvas'); k.width = Math.round(520 * px); k.height = Math.round(690 * px); k.getContext('2d').drawImage(im, 0, 0, k.width, k.height); A.im[i] = k; ok(); }; im.onerror = no;
+    im.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + 520 * px + '" height="' + 690 * px + '" viewBox="280 160 520 690">' + s + '</svg>'); }); })).then(function(){ A.ready = 1; });
+  return A;
+}
+// w, h: css px. o: { cx, cy, h } where the drop sits (0-1 of the box, h = its height); for social videos also
+// clear (nothing behind the drop), rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ.
+function paint(g, city, w, h, o, t, r, A){
+  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
+  if(o.clear) g.clearRect(0, 0, w, h); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
+  g.strokeStyle = g.fillStyle = C.rain; g.lineCap = 'round';
+  for(i = 0; i < n; i++){
+    var z = rr(), l = (11 + z * 13) * S, v = (120 + z * 130) * S, run = h + 90; if(o.loop) v = Math.max(1, Math.round(v * o.loop / run)) * run / o.loop; var d = mod(rr() * run + t * v, run), x0 = rr() * (w + h * .3), y = d - 40, x = x0 - y * .27;
+    var ux = Math.round((x - ox) / k / 4) * 4, hit = E[ux], hy = hit === undefined ? 1e9 : hit * k + oy;
+    if(z > .45 && y > hy - 2){ // it reached the drop: a small splash, then gone
+      var a = (y - hy) / (26 * S); if(a < 1 && hit < 560){ g.globalAlpha = (1 - a) * .95; for(var j = -1; j < 2; j++){ g.beginPath(); g.arc(x + (y - hy) * .27 + j * 9 * a * S, hy - 3 * S - sin(a * Math.PI) * (j ? 7 : 11) * S, 1.5 * S, 0, TAU); g.fill(); } }
+      continue; }
+    g.globalAlpha = .35 + z * .5; g.lineWidth = (1.2 + z * 1.1) * S; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l * .27, y - l); g.stroke();
+  }
+  g.globalAlpha = 1; g.save(); g.translate(ox, oy); g.scale(k, k);
+  if(C.fly && C.out){ g.fillStyle = C.out; C.fly(g, t, r); }   // where the flock leaves the drop it turns pale
+  g.save(); g.clip(DP); C.draw(g, t, function(i){ g.drawImage(A.im[i], 280, 160, 520, 690); }, r);
+  if(C.fly){ g.fillStyle = C.flyc; C.fly(g, t, r); }
+  g.restore(); g.restore();
+}
+
+/* ---- the ones on the page ---- */
+var KINDS = [['.px .list:not(.plain) .s-tile', { cx: .5, cy: .5, h: .86 }], ['.sw-art.is-drop', { cx: .5, cy: .37, h: .56 }], ['.ad-drop', { cx: .5, cy: .5, h: .9 }],
+  ['.sp-drop', { cx: .5, cy: .5, h: .84, clear: 1, rain: 0 }], ['.rp-drop', { cx: .5, cy: .5, h: .94, clear: 1, rain: 0 }]];
+var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false }, on = new Map(), raf = 0, last = 0, t0 = performance.now();
+function city(){ var c = 'pdx'; try{ c = currentCity(); }catch(_){} return CITY[c] ? c : null; }
+function covered(el){ var im = el.parentNode && el.parentNode.querySelector('img'); return !!(im && !im.classList.contains('s-img--broken')); }
+function still(el){ var c = el.closest('.sw-card'); return calm.matches || !!(c && !c.classList.contains('is-top')); }
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) start(e.target); else stop(e.target); }); }, { rootMargin: '40px' });
+function start(el){
+  if(on.has(el) || !el.isConnected || !el.matches(el._sel) || covered(el)) return; var w = el.clientWidth, h = el.clientHeight, c = city(); if(!c || w < 40 || h < 40) return;
+  var o = el._drop, dpr = Math.min(2, window.devicePixelRatio || 1), cv = document.createElement('canvas'), g = cv.getContext('2d'); if(!g) return;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.className = 'live-drop'; cv.setAttribute('aria-hidden', 'true'); g.scale(cv.width / w, cv.height / h);
+  var s = { cv: cv, g: g, w: w, h: h, o: o, c: c, seed: el._seed, A: art(c, Math.round(h * o.h / 658 * dpr * 20) / 20 || .05), done: 0 }; on.set(el, s);
+  if(o.clear){ var k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(); el._edge = function(x){ var y = E[Math.round((x - ox) / k / 4) * 4]; return y === undefined || y > 560 ? 1e9 : y * k + oy; }; }   // the page's rain lands on its shoulders
+  s.A.wait.then(function(){ if(on.get(el) !== s) return; el.appendChild(cv); draw(el, s, now()); el.classList.add('has-drop'); go(); }).catch(function(){ on.delete(el); });
+}
+function stop(el){ var s = on.get(el); if(!s) return; on.delete(el); s.cv.remove(); s.cv.width = 0; el.classList.remove('has-drop'); }
+function now(){ return (performance.now() - t0) / 1000; }
+function draw(el, s, t){ paint(s.g, s.c, s.w, s.h, document.documentElement.getAttribute('data-drop-rain') === 'off' ? Object.assign({}, s.o, { rain: 0 }) : s.o, t + s.seed % 40 * (s.c === 'sea' ? 0 : 1), s.seed, s.A); s.done = 1; }
+function go(){ if(!raf && !document.hidden) raf = requestAnimationFrame(tick); }
+function tick(ts){
+  raf = 0; var any = false, due = ts - last > 31; if(due) last = ts;
+  on.forEach(function(s, el){ if(!el.isConnected || covered(el)){ stop(el); return; } if(still(el)) return; any = true; if(due && s.A.ready) draw(el, s, now()); });
+  if(any) go();
+}
+var due = 0;
+function scan(){ due = 0; KINDS.forEach(function(K){ document.querySelectorAll(K[0]).forEach(function(el){
+    if(!el._drop){ el._drop = K[1]; el._sel = K[0]; el._seed = 1 + Math.floor(Math.random() * 9000); io.observe(el); } else if(!on.has(el) && !covered(el)){ io.unobserve(el); io.observe(el); } }); });
+  go(); }
+function soon(){ if(!due) due = setTimeout(scan, 60); }
+new MutationObserver(function(ms){ for(var i = 0; i < ms.length; i++) if(!(ms[i].target.classList && ms[i].target.classList.contains('has-drop'))){ soon(); return; } }).observe(document.body, { childList: true, subtree: true });
+// The Photos / Short list switch only changes a class on <html>.
+new MutationObserver(function(){ on.forEach(function(s, el){ if(!el.matches(el._sel)) stop(el); }); soon(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+document.addEventListener('error', function(e){ if(e.target && e.target.tagName === 'IMG') soon(); }, true);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) go(); });
+if(calm.addEventListener) calm.addEventListener('change', go);
+var rz = 0; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ on.forEach(function(s, el){ if(el.clientWidth !== s.w || el.clientHeight !== s.h) stop(el); }); scan(); }, 200); });
+window.LiveDrop = { paint: paint, art: art, CITY: CITY, active: on, scan: soon };
+scan();
+})();

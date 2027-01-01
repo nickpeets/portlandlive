@@ -136,6 +136,7 @@ CASES = [
     ("cascade-cuthbert-amphitheater.html", sv.parse_cuthbert,    2, {"time": 2},                         "Cascade Tickets RHP page, season's tail (captured 2026-09-21)"),
     ("cascade-mcmenamins-lolas-room.html", sv.parse_lolasroom,   5, {"time": 5, "age": 5},               "Cascade Tickets RHP page (captured 2026-09-21)"),
     ("wowhall-tribe.json",      sv.parse_wowhall,        23, {"time": 23, "imageUrl": 23},       "Tribe REST; classes, meetings and talks dropped (captured 2026-09-21)"),
+    ("olsenrun-products.json",  sv.parse_olsenrun,       12, {"time": 12, "imageUrl": 12, "contentType": 10, "price": 12, "age": 5}, "Shopify products: one row per date and time; gift card out; tribute band left to the classifier (trimmed from the live list, 2027-01-01)"),
     ("lavernes.html",           sv.parse_lavernes,        5, {"time": 5, "age": 5, "imageUrl": 5},  "hand-typed Squarespace page (past rows returned too since Sep 25 2026; the loop drops them): h2 title + 'Day, Month Nth | 8pm | 21+ | $' line; poster in the neighbouring image block; TICKETS button link (captured 2026-09-19)"),
     ("helium.html",             sv.parse_helium, 255, {"time": 255, "imageUrl": 255, "contentType": 255}, "JSON-LD Place.Events on the homepage; UTC -> Pacific; Special Event/Helium Presents prefixes dropped; Neon Room sets tagged; all comedy (captured 2026-09-18)"),
     ("haymaker.html",           sv.parse_haymaker,      20, {"time": 20, "imageUrl": 20}, "Squarespace event list (shared reader with No Fun); comedy nights kept for the comedy bin"),
@@ -422,6 +423,16 @@ def main():
     else:
         fails += 1
         print(f"  FAIL drink-only ages               {_bad}")
+    # Olsen Run (Jan 1 2027): a set is sold out only when every ticket for it is gone.
+    _ol = {(r["title"], r["date"], r["time"]): r for r in sv.parse_olsenrun(load("olsenrun-products.json"), TODAY)}
+    _sold = sorted(k[1:] for k, r in _ol.items() if r.get("soldOut"))
+    if (_sold == [("2027-02-26", "6:00 PM"), ("2027-02-27", "6:00 PM"), ("2027-02-27", "8:30 PM")]
+            and _ol[("Emily Catalano", "2027-03-19", "8:30 PM")]["price"] == "$45"
+            and ("T.J. Miller", "2027-03-25", "6:00 PM") in _ol and sv._olsen_title("KEVIN O'BRIEN") == "Kevin O'Brien"):
+        print("  ok   Olsen Run                     sold-out sets, cheapest open ticket, name capitals")
+    else:
+        fails += 1
+        print(f"  FAIL Olsen Run                     sold out {_sold}")
     # Stumptown Music Hall (Dec 7 2026): AEG's per-venue JSON. Read as of
     # Apr 1 2027 so the opening run is inside the horizon: 6 active rows,
     # the hidden one dropped; 00:00 = time not set (blank); "All Ages to
@@ -619,6 +630,8 @@ def main():
            and _dead and _dead[0]["date"] == "2027-01-16"
            and _dead[0]["venueUrl"].startswith("https://www.mcmenamins.com/") and "venueevent.aspx?id=" in _dead[0]["venueUrl"]
            and not any(r["title"].startswith(("Off the Cuff", "Late Night Comedy", "BYO Story")) for r in _mus))
+    # Jan 1 2027: this list only looks ahead, so a December card read in January is the coming December.
+    _ok = _ok and max(r["date"] for r in sv.parse_mcmenamins("<html></html>", datetime.date(2027, 1, 1))).startswith("2027-12-")
     if _ok:
         print(f"  ok   mcmenamins-alsden-scroll.html {len(rows):3d} rows  -- venueevent.aspx house nights read; {len(_com)} comedy-tagged, {len(_mus)} music; posters/times/ages on all")
     else:
@@ -772,11 +785,13 @@ def main():
          "description": "<p>Explore highlights.</p>", "venue": {"venue": "Portland Art Museum"}}]
     _d["next_rest_url"] = None
     seeded = sv.parse_pam(_json.dumps(_d), TODAY)
-    if not live and len(seeded) == 1 and seeded[0]["venue"] == "Tomorrow Theater":
-        print("  ok   pam-tribe.json                 0 rows  -- watcher: nothing on the real calendar; a seeded concert is caught, a film and a tour are not")
+    # Dec 31 2026: Nick lists comedy too, so the capture's one stand-up night (Amy Miller) counts.
+    seeded = [r for r in seeded if r.get("contentType") != "comedy"]
+    if [(r["title"], r.get("contentType")) for r in live] == [("Amy Miller Stand Up", "comedy")] and len(seeded) == 1 and seeded[0]["venue"] == "Tomorrow Theater":
+        print("  ok   pam-tribe.json                 1 row   -- watcher: the real calendar's stand-up night; a seeded concert is caught, a film and a tour are not")
     else:
         fails += 1
-        print(f"  FAIL pam-tribe.json               live {len(live)} (want 0), seeded {[r['title'] for r in seeded]} (want the concert only)")
+        print(f"  FAIL pam-tribe.json               live {len(live)} (want 1, comedy), seeded {[r['title'] for r in seeded]} (want the concert only)")
     print()
     if fails:
         print(f"{fails} FAILURE(S)")
@@ -1546,6 +1561,17 @@ def switchback_crlf_check():
     n_about = sum(1 for r in rows if r.get("about"))
     if "\r\n" not in raw or len(rows) != 50 or n_img != 13 or n_about != 21:
         print(f"  FAIL switchback crlf            rows {len(rows)} posters {n_img} about {n_about}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    # Calendars write a comma as "\\,"; the name must come out without the backslash (Jan 1 2027).
+    ev = ("BEGIN:VEVENT\r\nDTSTART:20261212T033000Z\r\nSUMMARY:Mike Coykendall\\, Janis Carper and Nina Yates\r\n"
+          "DESCRIPTION:Free admission\\, all ages. A night of songs.\r\nEND:VEVENT\r\n")
+    cal = "BEGIN:VCALENDAR\r\nX-WR-CALNAME:Music Calendar\r\n" + ev + "END:VCALENDAR\r\n"
+    got = sv.parse_switchback(cal, _dt.date(2026, 11, 8))
+    wh = [e[1] for e in sv._wh_events(ev)]
+    if ([r["title"] for r in got] != ["Mike Coykendall, Janis Carper and Nina Yates"] or not got[0].get("age")
+            or wh != ["Mike Coykendall, Janis Carper and Nina Yates"]):
+        print(f"  FAIL ics comma                  {got} {wh}")
         print("GATE FAILURE")
         sys.exit(1)
     print("  ok   switchback crlf            raw CRLF iCal -> 50 rows, 13 Drive posters, 21 blurbs")
@@ -2344,6 +2370,117 @@ def seattle_city_check():
     print(f"  ok   seattle city                  TM sample -> {len(shows)} rows (parking + past out, comedy tagged, Z -> venue site); AEG split {len(aeg)} rows")
 
 
+def portland_dec31_check():
+    """Dec 31 2026: The Old Church from its own calendar, comedy at Tomorrow Theater, Montavilla without TBD nights."""
+    import datetime as _dt
+    import json as _json
+    D = _dt.date(2026, 12, 31)
+    ev = lambda t, ms, **kw: {"eid": {"uid": "9", "tid": ms}, "when": {"start": {"millis": ms}, "allDay": False}, "content": dict({"summary": {"text": t},
+         "description": {"text": "All ages."}, "customButtonLink": "https://aftontickets.com/x", "imageSets": [{"ownerId": "o", "id": "i"}]}, **kw)}
+    oc = sv.parse_oldchurch(_json.dumps({"events": [ev("SOLD OUT! Candlelight: Tribute to Metallica", 1800844200000), ev("The Moth StorySLAM: Signs", 1799121600000),
+         ev("FREE Lunchtime Concerts | Ellis-Bergman Duo", 1799265600000)]}), D)
+    ok1 = [(r["date"], r["time"], r["title"], bool(r.get("soldOut")), r.get("price")) for r in oc] == [
+        ("2027-01-24", "6:30 PM", "Candlelight: Tribute to Metallica", True, None), ("2027-01-06", "12:00 PM", "FREE Lunchtime Concerts | Ellis-Bergman Duo", False, "Free")] \
+        and oc[0]["imageUrl"].endswith("/o/i/scaled_640.jpg")
+    pe = lambda t: {"title": t, "start_date": "2027-01-15 19:00:00", "venue": {"venue": "PAM CUT&#8217;s Tomorrow Theater"}, "description": "", "url": "https://x.org/e"}
+    pam = sv.parse_pam(_json.dumps({"events": [pe("Jenny Yang Stand Up"), pe("Last Laugh (1924)"), pe("Teen Wolf")]}), D)
+    ok2 = [(r["venue"], r["title"], r.get("contentType")) for r in pam] == [("Tomorrow Theater", "Jenny Yang Stand Up", "comedy")]
+    mo = sv.parse_montavilla("<p>January 1/1 Dave &amp; the Ghosts 1/30 TBD February 2/27 Black Slaxx WANNA PLAY AT</p>", D)
+    ok3 = [r["title"] for r in mo] == ["Dave & the Ghosts", "Black Slaxx"]
+    if not (ok1 and ok2 and ok3):
+        print(f"  FAIL Portland Dec 31: {ok1} {ok2} {ok3}\n  {oc}\n  {pam}\n  {mo}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   Portland Dec 31: The Old Church's own calendar, Tomorrow Theater comedy, Montavilla Station")
+
+
+def seattle_bluemoon_check():
+    """Dec 31 2026: Blue Moon Tavern's calendar keeps its bands and drops crafts, karaoke, bingo and DJ nights."""
+    import datetime as _dt
+    import city_seattle as cs
+    ev = lambda n, day, title, extra="": (f"BEGIN:VEVENT\r\nUID:{n}\r\nDTSTART;TZID=America/Los_Angeles:{day}T190000\r\n"
+                                          f"DTEND;TZID=America/Los_Angeles:{day}T233000\r\n{extra}SUMMARY:{title}\r\nEND:VEVENT\r\n")
+    ics = ("BEGIN:VCALENDAR\r\nX-WR-TIMEZONE:America/Los_Angeles\r\n" + ev(1, "20270102", " Brivele\\, Fruit Dove")
+           + ev(2, "20270103", "Art & Crafts Night with Rosa! Come draw with us!") + ev(3, "20270103", "Karaoke With Rio!")
+           + ev(4, "20270105", "DJsinaDiveBar! Bonus Tuesday! Open Decks all night long!") + ev(5, "20270112", "DJs in a Dive Bar: Vinyl Night")
+           + ev(6, "20270119", "Bingo and Beats") + ev(7, "20270204", "Dad Band Karaoke")
+           + ev(8, "20270104", "Andy Coe Band", "RRULE:FREQ=WEEKLY;BYDAY=MO\r\n") + "END:VCALENDAR\r\n")
+    rows = cs.parse_bluemoon(ics, _dt.date(2026, 12, 31))
+    band = [r["date"] for r in rows if r["title"] == "Andy Coe Band"]
+    ok = [(r["date"], r["time"], r["title"], r["venue"]) for r in rows if r["title"] != "Andy Coe Band"] == [
+        ("2027-01-02", "7:00 PM", "Brivele, Fruit Dove", "Blue Moon Tavern")] and band[:1] == ["2027-01-04"] and len(band) == 6
+    if ok:
+        print("  ok   Blue Moon Tavern: bands kept, crafts, karaoke, bingo and DJ nights dropped, a weekly band held to 45 days")
+    else:
+        print(f"  FAIL Blue Moon Tavern: {rows}")
+        print("GATE FAILURE")
+        sys.exit(1)
+
+
+def seattle_round4_check():
+    """Dec 31 2026: seven Seattle rooms read from their own lists (Tractor had 15 of its 82 nights, Sunset none)."""
+    import datetime as _dt
+    import json as _json
+    import city_seattle as cs
+    D = _dt.date(2026, 12, 31)
+    card = lambda slug, title, day, where, badge="": (
+        f'<div class="card confirm-card"><img class="consumer-order-img" src="https://s3.amazonaws.com/opendate-aws-assets/x/{slug}.jpg?1">'
+        f'{badge and "<p><strong> " + badge + " </strong></p>"}<p class="mb-0 public-listing-text"><a class="public-listing-text" '
+        f'href="https://app.opendate.io/e/{slug}?default_theme=true"><strong> {title} </strong></a></p><p class="mb-0 public-listing-date"> {day} </p>'
+        f'<p class="mb-0 public-listing-date"> Doors: 7:30 PM - Show: 8:00 PM </p><p class="public-listing-text" title="{where} \u2022 Seattle, WA"> {where} \u2022 Seattle, WA </p></div>')
+    tr = cs.parse_tractor(card("nye-797017", "Artist Home's 13th Annual NYE Bash!", "December 31, 2026", "Tractor Tavern", "SOLD OUT")
+                          + card("humbird-1", "Tractor Presents: Humbird w/ guests AT The Sunset", "June 05, 2027", "Sunset Tavern")
+                          + card("cb-2", "Somebody at Conor Byrne Pub", "March 12, 2027", "Conor Byrne Pub") + card("n-3", "Big Act", "March 13, 2027", "Neumos"), D)
+    ok1 = [(r["venue"], r["title"], r["time"], bool(r.get("soldOut"))) for r in tr] == [
+        ("Tractor Tavern", "Artist Home's 13th Annual NYE Bash!", "8:00 PM", True), ("Sunset Tavern", "Humbird w/ guests", "8:00 PM", False)] \
+        and tr[0]["imageUrl"].endswith("nye-797017.jpg?1") and tr[0]["ticketUrl"] == "https://app.opendate.io/e/nye-797017"
+    art = lambda name, start, btn: (
+        f'<article><a class="dice_event-title" href="https://link.dice.fm/x">{name}</a><a class="dice_book-now">{btn}</a><span class="dice_price">$15.94</span>'
+        '<script type="application/ld+json">' + _json.dumps([{"@type": "MusicEvent", "name": name, "image": "https://dice-media.imgix.net/a.jpg",
+         "url": "https://dice.fm/event/" + name.lower().replace(" ", "-"), "startDate": start, "eventStatus": "EventScheduled",
+         "description": "Advance: $12. Doors 8pm. 21+"}]) + '</script></article>')
+    page = art("Silvertooth", "2027-01-03T04:00:00Z", "Buy now") + art("Full Night", "2027-01-05T04:30:00Z", "Join the waiting list")
+    su = cs.parse_sunset(page + page, D)
+    ok2 = [(r["date"], r["time"], r["title"], r["price"], r["age"], bool(r.get("soldOut"))) for r in su] == [
+        ("2027-01-02", "8:00 PM", "Silvertooth", "$15.94", "21+", False), ("2027-01-04", "8:30 PM", "Full Night", "$15.94", "21+", True)]
+    v = lambda kind, room, slug, title: (
+        f'<article class="card" data-kind="{kind}"><a class="row-art"><img src="https://s3.amazonaws.com/{slug}.jpg"></a><p class="meta">Sat, Jan 9, 6:00 PM \u00b7 {room}</p>'
+        f'<h2><a href="https://opendatecal.theveraproject.org/events/{slug}-january-09-2027-802869/">{title}</a></h2><a class="cta">Buy Tickets</a></article>')
+    ve = cs.parse_vera(v("shows", "Main Stage", "fear-of-horses", "Fear of Horses") + v("classes", "Gallery", "sound-101", "Sound 101")
+                       + v("shows", "Black Lodge", "dear-nora", "Dear Nora") + v("shows", "Quality Flea Center", "haywire", "Haywire"), D)
+    want = [("The Vera Project", "2027-01-09", "6:00 PM", "Fear of Horses", "all-ages")] + (
+        [("Black Lodge", "2027-01-09", "6:00 PM", "Dear Nora", "")] if "Black Lodge" in cs.VENUES else [])
+    ok3 = [(r["venue"], r["date"], r["time"], r["title"], r["age"]) for r in ve] == want
+    vp = lambda n, room, st="Tickets": {"name": n, "date": "2027-01-08", "doorTime": "20:00:00", "startTime": "21:00:00", "minimumAge": 21, "support": "",
+                                        "status": st, "ticketsUrl": "https://t.co/x", "venue": {"name": room},
+                                        "announceImages": [{"highlighted": False, "versions": {"cover": {"src": "https://a/2.jpg"}}},
+                                                           {"highlighted": True, "versions": {"cover": {"src": "https://a/1.jpg"}}}]}
+    ab = cs._venuepilot({"Add-a-Ball Amusements": "Add-a-Ball"}, "https://add-a-ball.com/")(_json.dumps({"data": {"paginatedEvents": {"collection": [
+        vp("Okay Tomorrow ", "Add-a-Ball Amusements"), vp("Trivia Night", "Add-a-Ball Amusements"), vp("Elsewhere", "Other Room"), vp("Off", "Add-a-Ball Amusements", "Canceled")]}}}), D)
+    ok4 = [(r["title"], r["time"], r["age"], r["imageUrl"]) for r in ab] == [("Okay Tomorrow", "9:00 PM", "21+", "https://a/1.jpg")]
+    with open(os.path.join(HERE, "fixtures", "seattle-clockout.html"), encoding="utf-8") as fh:
+        co = cs.parse_clockout(fh.read(), D)
+    ok5 = len(co) == 9 and not any("Movie" in r["title"] or "Trivia" in r["title"] or "Presents: Clock" in r["title"] for r in co) \
+        and any(r["title"].startswith("TUSH") and r.get("soldOut") for r in co) and all(r["imageUrl"] and r["ticketUrl"] for r in co)
+    ms = lambda d: int(_dt.datetime.fromisoformat(d).timestamp() * 1000)
+    rb = cs.parse_rabbitbox(_json.dumps({"upcoming": [
+        {"title": "The Jaws of Brooklyn &amp; Blackie", "startDate": ms("2027-01-08T03:00:00+00:00"), "fullUrl": "/events/jaws", "assetUrl": "https://images.squarespace-cdn.com/a.jpg"},
+        {"title": "The Triple Door presents Christie Len\u00e9e", "startDate": ms("2027-01-29T03:00:00+00:00"), "fullUrl": "/events/cl"}]}), D)
+    ok6 = [r["title"] for r in rb] == ["The Jaws of Brooklyn & Blackie"]   # Triple Door's own reader has its nights here
+    tm = lambda v, t: {"venue": v, "date": "2027-03-27", "title": t}
+    td = cs.tidy([tm("Neumos", "Dan & Peggy Reeder (w/ Sam Kind)"), tm("Tractor Tavern", "Tractor Presents: Dan and Peggy Reeder AT Neumos"),
+                  tm("Tractor Tavern", "Tractor Presents: Thomas Dollbaum w/ guests AT The Sunset"), tm("Tractor Tavern", "Delicate Steve"),
+                  tm("The Rabbit Box", "Cory Branan at The Rabbit Box"), tm("Tractor Tavern", "Bonnie (2-Show Pass)")])
+    ok6 = ok6 and [(r["venue"], r["title"]) for r in td] == [("Neumos", "Dan & Peggy Reeder (w/ Sam Kind)"), ("Sunset Tavern", "Thomas Dollbaum w/ guests"),
+                                                             ("Tractor Tavern", "Delicate Steve"), ("The Rabbit Box", "Cory Branan")]
+    if all((ok1, ok2, ok3, ok4, ok5, ok6)):
+        print("  ok   Seattle round 4: Tractor, Sunset, Vera, Add-a-Ball, Clock-Out and Rabbit Box from their own lists")
+    else:
+        print(f"  FAIL Seattle round 4: {ok1} {ok2} {ok3} {ok4} {ok5} {ok6}\n  {tr}\n  {su}\n  {ve}\n  {rb}")
+        print("GATE FAILURE")
+        sys.exit(1)
+
+
 def seattle_safety_net_check():
     """Dec 21 2026: Central Saloon's site challenged the runner on Dec 19 and 21 and all its nights left
     the Seattle feed. A city room that scrapes 0 keeps its last good nights for 7 days, then drops."""
@@ -2878,6 +3015,62 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def bayarea_check():
+    """Jan 1 2027: the Bay Area's own readers, against pages saved that day; then its title rules and room names."""
+    import datetime as _dt
+    import city_bayarea as cb
+    T = _dt.date(2027, 1, 1)
+    rooms = {"gamh": cb.seetickets("Great American Music Hall"), "hotelutah": cb.seetickets("Hotel Utah Saloon"), "yoshis": cb.parse_yoshis, "guild": cb.parse_guild,
+             "uctheatre": cb.parse_uctheatre, "midway": cb.parse_midway, "lostchurch": cb.parse_lostchurch, "brickmortar": cb.ticketweb("Brick & Mortar Music Hall"),
+             "bimbos": cb.ticketweb("Bimbo's 365 Club"), "augusthall": cb.ticketweb("August Hall"), "warfield": cb.parse_warfield, "paramountoakland": cb.parse_paramount_oakland,
+             "ranchonicasio": cb.parse_rancho, "bankhead": cb.parse_bankhead, "keysjazz": cb.parse_keys, "clubfox": cb.parse_clubfox, "makeoutroom": cb.parse_makeout, "cheaper": cb.parse_cheaper,
+             "hopmonk": cb.parse_hopmonk, "presidio": cb.parse_presidio}
+    want = {
+        'gamh': (2, '2027-01-02', '7:30 PM', 'Greyhound, POS (w/ Civic Joy Fucks, Blood Compact, Godstomper)'),
+        'hotelutah': (3, '2027-01-01', '8:00 PM', 'Uromastyx, Nekron 99, Nomezee'),
+        'yoshis': (5, '2027-01-02', '', 'PACIFIC MAMBO ORCHESTRA'),
+        'guild': (8, '2027-01-09', '8:00 PM', 'L.A. Guns (w/ Red Voodoo)'),
+        'uctheatre': (3, '2027-01-15', '8:00 PM', 'Pepper'),
+        'midway': (2, '2027-01-02', '2:00 PM', 'Fresh Start with Teletech'),
+        'lostchurch': (20, '2027-01-02', '', 'The Setup'),
+        'brickmortar': (3, '2027-01-08', '7:30 PM', 'Full Circle Boys – Day 1 Tour Experience'),
+        'bimbos': (3, '2027-01-16', '7:00 PM', 'Magic Lemonade Productions Presents Karlous Miller: Live Comedy Special Taping'),
+        'augusthall': (3, '2027-01-13', '', 'AJ McLean presents Alexander James: The Better Man Tour'),
+        'warfield': (3, '2027-01-21', '8:00 PM', 'ALLEYCVT (w/ Sippy, MACHAKI, SHRIKE!)'),
+        'paramountoakland': (3, '2027-01-17', '4:00 PM', '23rd Annual IN THE NAME OF LOVE: TRIBUTE TO DR. MARTIN LUTHER KING JR.'),
+        'ranchonicasio': (2, '2027-01-02', '', 'COMPLETE UNKNOWNS- A TRIBUTE TO BOB DYLAN'),
+        'bankhead': (2, '2027-01-02', '8:00 PM', "Mads Tolling & John R. Burr Ramblin' AND Matt Finders & Friends"),
+        'keysjazz': (3, '2027-01-06', '7:00 PM', 'Jules Broussard'),
+        'clubfox': (16, '2027-01-07', '7:30 PM', 'Kirk Fletcher'),
+        'makeoutroom': (1, '2027-01-02', '6:30 PM', 'Acme Rocket Quintet + Stoo Odom & Roger Kunkel'),
+        'cheaper': (7, '2027-01-01', '7:45 PM', 'Cheaper Than Therapy: Stand-Up Comedy'),
+        'hopmonk': (3, '2027-01-08', '', "Starman SF - David Bowie's 80th Birthday Celebration"),
+        'presidio': (18, '2027-01-15', '7:30 PM', 'Gary Gulman\u2019s 7th Hour: An All-New Standup Show'),
+    }
+    bad = []
+    for n, f in rooms.items():
+        rows = f(open(os.path.join(FIX, f"bayarea-{n}.html"), encoding="utf-8").read(), T)
+        got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
+        bad += [(n, got)] if got != want[n] else []
+        bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cb.VENUES][:1]
+    t = cb.tidy([{"title": x, "venue": "x", "date": "2027-02-%02d" % (i + 1), "time": "8:00 PM"} for i, x in enumerate(
+        ["Nora En Pure (21 and Over)", "Chris Tucker - Ages 18+", "STS9 - 1/15 (18+)", "Joe Torry - (NYE only is a Special Event)", "KARAOKE TUESDAYS", "21 Savage"])])
+    if [(r["title"], r.get("age", "")) for r in t] != [("Nora En Pure", "21+"), ("Chris Tucker", "18+"), ("STS9", "18+"), ("Joe Torry", ""), ("21 Savage", "")]:
+        bad.append(("titles", t))
+    if (cb.clean_tm_venue("Warfield"), cb.clean_tm_venue("Paramount Theatre")) != ("The Warfield", "Paramount Theatre Oakland"):
+        bad.append(("names",))
+    for a, b in (("Mike Dillon (w/ genre - soul, punk)", "Mike Dillon"), ("FANGS (w/ DJ L (BESTIAL) - BDAY SHOW (genre - darkwave))", "FANGS (w/ DJ L (BESTIAL) - BDAY SHOW)"),
+                 ("The Genre Benders (w/ Cobra)", "The Genre Benders (w/ Cobra)")):
+        bad += [(a, cb.no_genre(a))] if cb.no_genre(a) != b else []
+    for a, b in (("hailo ($15 - $20)", ("hailo", "$15 - $20")), ("JAM! (FREE)", ("JAM!", "Free")), ("Slosh ($5 Cover)", ("Slosh", "$5")), ("MANGO! 2-8pm!", ("MANGO! 2-8pm!", ""))):
+        bad += [(a, cb.door_price(a))] if cb.door_price(a) != b else []
+    if bad:
+        print(f"  FAIL bay area                      {bad}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   bay area                      {len(rooms)} readers, titles and room names")
+
+
 def austin_comedy_check():
     """Dec 31 2026 (Nick, on Austin's comedy: "Everything"): the clubs that had no reader, against pages saved that day."""
     import datetime as _dt
@@ -2900,12 +3093,101 @@ def austin_comedy_check():
         print(f"  FAIL austin comedy                 Eventbrite page {eb}; Green Room {[r['title'] for r in got['greenroom']]}")
         sys.exit(1)
     bad = [r for v in got.values() for r in v if not r["title"] or r["contentType"] != "comedy" or r["venue"] not in ca.VENUES]
+    para = ca.parse_paramount('{"rows": ["270108~7:00PM~Sc~13486/13487~Janeane Garofalo~JG.jpg", "270126~7:00PM~?~14028/14029~Temple Grandin~T.jpg", '
+                              '"270322~8:00PM~S!~14480/14481~The Jayhawks~J.jpg", "270416~7:00PM~S~1/2~ConnectHER Film Festival~C.jpg"]}', T)
+    if [(r["venue"], r["date"], r["time"], r["title"], r.get("contentType"), r.get("soldOut")) for r in para] != [
+            ("State Theatre", "2027-01-08", "7:00 PM", "Janeane Garofalo", "comedy", None), ("State Theatre", "2027-03-22", "8:00 PM", "The Jayhawks", None, True)]:
+        print(f"  FAIL Paramount and State list {para}")
+        print("GATE FAILURE")
+        sys.exit(1)
     saved = ca.parse_mothership(open(os.path.join(HERE, "austin", "mothership.json"), encoding="utf-8").read(), T)
     if short or bad or seen != right or not saved or got["comedysportz"][0]["time"] != "7:30 PM":
         print(f"  FAIL austin comedy                 short {short}; bad {bad[:2]}; {seen}")
         print("GATE FAILURE")
         sys.exit(1)
     print(f"  ok   austin comedy                 {sum(map(len, got.values()))} shows from 8 rooms, Kill Tony under its own name, open mics in, Mothership's saved list reads")
+
+
+def posters_check():
+    """Dec 31 2026 (Nick: "You're missing a lot on Austin ... We want total coverage"): posters.py finds a show's own
+    picture and never lends it a logo, the room's picture, another show's or Ticketmaster's stock one."""
+    import datetime as _dt, tempfile
+    import city_austin as ca
+    import posters as p
+    T = _dt.date(2026, 12, 31)
+    pages = {
+        "https://a.com/robots.txt": "User-agent: *\nDisallow: /private/",
+        "https://a.com/shows/one": '<meta property="og:image" content="https://a.com/room-logo.png"><script type="application/ld+json">'
+                                   '[{"@type":"ComedyClub","image":"https://a.com/bar.jpg"},{"@type":"ComedyEvent","image":["https://a.com/one.jpg"]}]</script>',
+        "https://a.com/shows/two": '<meta property="og:image" content="/two.webp">',
+        "https://a.com/private/x": '<meta property="og:image" content="https://a.com/x.jpg">',
+        **{f"https://b.com/e/{n}": '<meta property="og:image" content="https://b.com/front-door.jpg">' for n in range(5)},
+        "https://frankkohl.com/": '<meta property="og:image" content="https://frankkohl.com/frank.jpg">',
+        "https://www.ballardjamhouse.com/schedule.html": '<p>Fri Jan 8 7pm - Frank Kohl Trio, with John Stowell (guitar) <a href="https://frankkohl.com/">Website</a>'
+                                                         ' 9pm - Silence of The Sea 9pm - Chip Parker sings <a href="https://chipparkersings.com/">Website</a></p>',
+        "https://chipparkersings.com/": '<meta property="og:image" content="http://chipparkersings.com/chip.jpg">',
+        "https://a.com/shows/gone": '<meta property="og:image" content="https://a.com/dead.jpg">',
+        "https://a.com/shows/sauce": '<meta property="og:image" content="https://a.com/saas/logos/image_179.webp">',
+        "https://www.funhouselounge.com/": '<img src="/wp/roast.jpg" alt="Roast Battle Portland"><img src="/wp/header.png" alt="Funhouse Lounge">'
+                                           '<img src="/wp/couch.jpg" alt="Couch Change: A Comedy Show"><img src="/wp/uss-improvise-logo-4.jpg" alt="USS Improvise: The Next Generation: The Musical">',
+        "http://www.littleredhen.com/pages/cal.html": '<table><tr><td>2 Santa Poco $5 cover <a href="poster/1.jpg">poster</a></td><td>3 Jukebox $5 cover</td></tr></table>',
+    }
+
+    def get(url):
+        if url not in pages:
+            raise RuntimeError("404 " + url)
+        return pages[url]
+    row = lambda venue, title, url="", **k: dict({"venue": venue, "title": title, "venueUrl": url, "date": "2027-01-08", "imageUrl": ""}, **k)
+    shows = [row("A", "One", "https://a.com/shows/one"), row("A", "Two", "https://a.com/shows/two"), row("A", "X", "https://a.com/private/x"),
+             *[row("B", f"Band {n}{n}", f"https://b.com/e/{n}") for n in range(5)],
+             row("Egan's Ballard Jam House", "Frank Kohl Trio"), row("Egan's Ballard Jam House", "Chip Parker sings"),
+             row("Egan's Ballard Jam House", "Silence of The Sea"), row("A", "Gone", "https://a.com/shows/gone"), row("A", "Sauce", "https://a.com/shows/sauce"),
+             row("Funhouse Lounge", "Couch Change Comedy"), row("Funhouse Lounge", "Clue, the Improvised Mystery"),
+             row("Little Red Hen", "Santa Poco"), row("Little Red Hen", "Jukebox"), row("Esther's Follies", "Esther's Follies"),
+             row("C", "Dale Watson", ak=["dale watson"], imageUrl="https://static.spotapps.co/spots/1/full"),
+             row("D", "Dale Watson & His Lone Stars", ak=["dale watson"]), row("D", "Mike", ak=["mike"]),
+             row("C", "Mike", ak=["mike"], imageUrl="https://static.spotapps.co/spots/2/full"),
+             row("C", "Old Band", ak=["old band"], imageUrl="https://c.com/old-band-dec-12-flyer.jpg"), row("D", "Old Band", ak=["old band"]),
+             row("C", "Ann Bee", ak=["ann bee"], imageUrl="https://static.spotapps.co/spots/3/full"), row("C", "Cee Dee", ak=["cee dee"], imageUrl="https://static.spotapps.co/spots/3/full"),
+             row("D", "Ann Bee", ak=["ann bee"]),
+             row("San Jac Saloon", "Holyce Trio", ak=["holyce trio"]), row("San Jac Saloon", "Holyce Smith"), row("Funhouse Lounge", "USS Improvise, the Next Generation, the Musical"),
+             row("E", "Stocky", imageUrl="https://s1.ticketm.net/dam/c/1/x.jpg")]
+    with tempfile.TemporaryDirectory() as tmp:
+        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin")
+        before = dict(pages)
+        pages.clear()   # the second build opens nothing it already knows
+        again = [dict(s, imageUrl="") for s in shows[:2]]
+        p.fill(again, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin")
+        pages.update(before)
+    want = ["https://a.com/one.jpg", "https://a.com/two.webp", "", "", "", "", "", "", "https://frankkohl.com/frank.jpg", "https://chipparkersings.com/chip.jpg", "", "", "https://a.com/saas/logos/image_179.webp",
+            "https://www.funhouselounge.com/wp/couch.jpg", "", "https://www.littleredhen.com/pages/poster/1.jpg", "", p.SERIES["Esther's Follies"],
+            "https://static.spotapps.co/spots/1/full", "https://static.spotapps.co/spots/1/full", "", "https://static.spotapps.co/spots/2/full",
+            "https://c.com/old-band-dec-12-flyer.jpg", "", "https://static.spotapps.co/spots/3/full", "https://static.spotapps.co/spots/3/full", "",
+            "https://holyce.com/hero.jpg", "", "https://www.funhouselounge.com/wp/uss-improvise-logo-4.jpg", "https://s1.ticketm.net/dam/c/1/x.jpg"]
+    have = [s["imageUrl"] for s in shows]
+    # Pictures the Austin readers used to walk past.
+    strip = ca.parse_sunset('<button class="squadup-checkout-event-box"><img src="https://cdn.filepicker.io/api/file/R"><div>Thursday, Dec 31, 2026, 8:00 PM</div>'
+                            '<div class="event-name">NYE - Sunset Strip Comedy Club</div></button>', T)
+    far = ca.parse_farout('<div><div data-list-poster><img src="https://f.com/p.png"></div><div data-list-details><div data-list-date>Thu Dec 31 2026</div>'
+                          '<div data-list-title>NYE w/ Ewe</div></div></div>', T)
+    hide = ca.parse_hideout('<a href="/shows/N?event_id=1"><img src="hideouttheatre.com/n.jpg" srcset="https://hideouttheatre.com/n.jpg?ver=1 1920w">'
+                            '<span class="event_name">Nite</span><span class="event_date">Dec 31 7:00 pm</span></a>', T)
+    cards = "".join(f'<div><img src="https://files.elfsightcdn.com/{n}.jpg"><div><span>Jan</span><span>{n}</span></div><div><span>LIVE MUSIC</span><span>Act {n}</span>'
+                    f'<span>8:00 PM</span></div></div>' for n in (2, 3))
+    bang = ca.parse_bangers("<div>" + cards + "</div>", T)
+    data = {"data": {"items": {"2027-01-01": [{"title": "Dale Watson @10pm", "start_datetime": "2027-01-01 22:00:00", "images": [{"medium": {"url": "https://t.ly/dale.jpg"}}]}]}}}
+    cont = ca.parse_continental('<div class="timely-event" aria-label="Friday, 10:00pm - 11:59pm, Dale Watson @10pm, no location, 1 January 2027"></div>'
+                                '<script type="application/json" class="grabbed">' + json.dumps(data) + "</script>", T)
+    imgs = [[r["imageUrl"] for r in x] for x in (strip, far, hide, bang, cont)]
+    right = [["https://cdn.filepicker.io/api/file/R"], ["https://f.com/p.png"], ["https://hideouttheatre.com/n.jpg"],
+             ["https://files.elfsightcdn.com/2.jpg", "https://files.elfsightcdn.com/3.jpg"], ["https://t.ly/dale.jpg"]]
+    ca._TIMELY_ART.clear()
+    if have != want or [s["imageUrl"] for s in again] != want[:2] or imgs != right:
+        print("  FAIL posters                       " + "; ".join(f"{s['title']}: {h!r} not {w!r}" for s, h, w in zip(shows, have, want) if h != w)
+              + f"; cached {[s['imageUrl'] for s in again]}; readers {imgs}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   posters                       own page, room page, band's own site, act's own photo; no logos, stock, shared or dated pictures")
 
 
 def austin_check():
@@ -2927,6 +3209,31 @@ def austin_check():
         print(f"  FAIL austin                        short {short}; bad {bad[:2]}; tidy {two}")
         sys.exit(1)
     print("  ok   austin                        " + ", ".join(f"{k} {len(v)}" for k, v in got.items()) + "; twins joined, PENDING dropped")
+
+
+def last_year_rows_check():
+    """Jan 1 2027: December shows still on a room's page, with no year, came back as next December."""
+    import tempfile, datetime as _dt
+    import build_shows as bs, scrape_venues as sv
+    row = lambda v, d, t, u="": {"venue": v, "date": d, "title": t, "venueUrl": u}
+    kenn = "https://www.mcmenamins.com/events/280098-opera-on-tap-portland"
+    with tempfile.TemporaryDirectory() as tmp:
+        arch = os.path.join(tmp, "archive.json")
+        with open(arch, "w", encoding="utf-8") as fh:
+            json.dump({"shows": [row("Mohawk", "2026-12-31", "NYE: Wolf Parade"), row("Kennedy School", "2026-12-11", "Opera On Tap Portland", kenn),
+                                 row("Mohawk", "2026-09-01", "Old One")]}, fh)
+        rows = [row("Mohawk", "2027-12-31", "NYE: Wolf Parade"), row("Mohawk", "2027-12-31", "Another Band"), row("Mohawk", "2027-01-09", "Born Twins"),
+                row("Kennedy School", "2027-12-11", "Opera On Tap Portland", kenn), row("Mohawk", "2027-09-01", "Old One")]
+        got = [r["title"] for r in bs.drop_last_year_rows(rows, arch, _dt.date(2027, 1, 1))]
+        none = bs.drop_last_year_rows(rows, os.path.join(tmp, "missing.json"), _dt.date(2027, 1, 1))
+    page = "<h1>December at the Spare Room</h1><ul><li>Sat 5th Norman Sylvester Band 9pm</li></ul>"
+    sr = [r["date"] for r in sv.parse_spareroom(page, _dt.date(2027, 1, 1))] + [r["date"] for r in sv.parse_spareroom(page, _dt.date(2026, 12, 1))]
+    twins = bs._tm_headliner("Sarah Julia 2027 Tour") == bs._tm_headliner("Sarah Julia")
+    if got != ["Another Band", "Born Twins", "Opera On Tap Portland", "Old One"] or len(none) != 5 or not twins or sr != ["2026-12-05"] * 2:
+        print(f"  FAIL last year's rows              {got} {len(none)} {twins} {sr}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   last year's rows              December left up in January isn't next December; McMenamins' real Dec 2027 nights stay")
 
 
 def sorting_pins_check():
@@ -3096,6 +3403,86 @@ def dec29_crystal_fill_check():
     print("  ok   dec29 crystal fill             ballroom's own crystalballroompdx.com nights fill open dates only; Ringlers/bingo/tour out; poster/time/age read; Monqui row kept")
 
 
+def jan1_repair_check():
+    """Jan 1 2027: on New Year's Day December's leftovers came back as December 2027; Little Red Hen's page was still
+    December; Donn's Depot, Cactus Cafe and Wolves & People were read only as far as their first page."""
+    import contextlib, datetime as _dt, io, types
+    import build_city as bc, city_austin as ca, city_seattle as cs
+    D, bad = _dt.date, []
+    T = D(2027, 1, 1)
+    # a date typed without its year
+    got = [sv.infer_year(12, T), sv.infer_year(11, T), sv.infer_year(1, T), sv.infer_year(9, T), sv.infer_year(1, D(2026, 12, 31)),
+           sv.infer_year(12, D(2027, 2, 3)), sv.infer_year(12, D(2027, 3, 1))]
+    if got != [2026, 2026, 2027, 2027, 2027, 2026, 2027]:
+        bad.append(f"infer_year {got}")
+    got = [f(x) for f in (lambda md: sv._next_date(T, *md), lambda md: ca._day(D(2000, *md).strftime("%b %d"), T)) for x in ((12, 31), (1, 5), (9, 3))]
+    if got != [D(2026, 12, 31), D(2027, 1, 5), D(2027, 9, 3)] * 2 or ca._day("Fri, December 31, 2027", T) != D(2027, 12, 31):
+        bad.append(f"next date {got}")
+    # a calendar that lists only what's ahead (Elephant Room) keeps next December
+    bz = '<table><tr><td class="event-when">Tue, Dec 14 <span class="time">9:00PM</span></td><td class="event-name"><a href="/event/1">Boss Street Brass Band</a></td></tr></table>'
+    if [(r["date"], r["time"]) for r in ca._bandzoogle(bz, T, "Elephant Room", "https://www.elephantroom.com")] != [("2027-12-14", "9:00 PM")]:
+        bad.append("elephant room's next December")
+    if not cs.tripledoor_urls(T)[0].endswith("?month=1&year=2027"):
+        bad.append("triple door's own month")
+    # Little Red Hen: this month's own address is opened only when the two usual pages gave nothing
+    if cs.littleredhen_urls(T)[1][-10:] != "feb27.html" or cs.littleredhen_backup(T)[0][-14:] != "cal_jan27.html":
+        bad.append("red hen urls")
+    page = lambda mon: f"<p>Entertainment Calendar | {mon}</p><table><tr><td>2<br>Dakota Poorman<br>$10 cover</td></tr></table>"
+    def run(pages):
+        src = next(s for s in cs.SOURCES if s["name"].startswith("Little Red Hen"))
+        opened, was = [], bc._read
+        def read(s, url, saved):
+            opened.append(url.rsplit("/", 1)[-1])
+            if opened[-1] not in pages:
+                raise RuntimeError("404")
+            return pages[opened[-1]]
+        bc._read = read
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                rows = bc.run_sources(types.SimpleNamespace(KEY="seattle", SOURCES=[src], VENUES=cs.VENUES, AEG_IDS={}), T)
+        finally:
+            bc._read = was
+        return [(r["date"], r["title"]) for r in rows if r["venue"] == "Little Red Hen"], [u for u in opened if u.startswith("cal")]
+    jan = [("2027-01-02", "Dakota Poorman")]
+    if run({"cal.html": page("December 2026"), "cal_jan27.html": page("January 2027")}) != (jan, ["cal.html", "cal_feb27.html", "cal_jan27.html"]) \
+            or run({"cal.html": page("January 2027"), "cal_jan27.html": page("January 2027")}) != (jan, ["cal.html", "cal_feb27.html"]):
+        bad.append("red hen's new month")
+    # Donn's Depot: every month the browser drew; weeklies six weeks out, the rest as listed
+    card = lambda n, d: f'<div class="eventon_list_event"><span itemprop="name">{n}</span><meta itemprop="startDate" content="{d.year}-{d.month}-{d.day}T21:00-5:00"></div>'
+    weekly = [T + _dt.timedelta(days=4 + 7 * k) for k in range(16)]
+    dd = ca.parse_donns("".join(card("Grouchy Like Riley", d) for d in weekly) + card("HOTCAKES!", D(2027, 4, 17)) + card("Nash Hernandez Orchestra", D(2027, 2, 13)) * 2
+                        + card("CLOSED for the 4th Of July Holiday!", D(2027, 7, 4)), T)
+    if [r["date"] for r in dd if r["title"] == "HOTCAKES!"] != ["2027-04-17"] or len(dd) != 8 or max(r["date"] for r in dd if "Riley" in r["title"]) != "2027-02-09":
+        bad.append(f"donns {[(r['date'], r['title']) for r in dd]}")
+    # Cactus Cafe: the union's list writes one p.m. for both ends, and no year
+    row = lambda ti, when: (f'<div class="views-row"><div class="views-field-field-utevent-status">Event Status Scheduled</div><div class="views-field-field-utevent-main-media">'
+                            f'<img src="/sites/x.png"></div><div class="views-field-title"><a href="/events/a">{ti}</a></div><div class="views-field-field-utevent-datetime">'
+                            f'<span>Date and time:</span> {when}</div><div class="views-field-field-utevent-location">Cactus Cafe</div></div>')
+    cc = ca.parse_cactus(row("Johanna Warren Live at The Cactus Cafe!", "Feb. 10, 7:30 to 9:30 p.m.") + row("BettySoo", "Feb. 20, 9 to 10 p.m.")
+                         + row("Jack Fister Live at The Cactus Cafe!", "Friday January 29, 2027, 7:30 pm - 9:30 pm") + row("Matinee", "March 7, 11:30 a.m. to 1 p.m."), T)
+    if [(r["title"], r["date"], r["time"]) for r in cc] != [("Johanna Warren", "2027-02-10", "7:30 PM"), ("BettySoo", "2027-02-20", "9:00 PM"),
+                                                          ("Jack Fister", "2027-01-29", "7:30 PM"), ("Matinee", "2027-03-07", "11:30 AM")]:
+        bad.append(f"cactus {[(r['title'], r['date'], r['time']) for r in cc]}")
+    # Wolves & People: the shows past the page's first 12
+    ev = lambda i, n, d, **k: dict({"id": str(i), "name": n, "url": f"https://www.eventbrite.com/e/{i}", "start_date": d, "start_time": "19:00"}, **k)
+    html = '"primary_organizer_id": "77" "hasMoreUpcoming":true "upcomingEvents":' + json.dumps([ev(1, "Live Music: Wil Kinky", "2027-01-30")])
+    more = json.dumps({"events": [ev(1, "Live Music: Wil Kinky", "2027-01-30"), ev(2, "Live Music: Late Band", "2027-02-27"), ev(3, "Off", "2027-02-28", is_cancelled=True)]})
+    wp = sv.parse_wolves(html, T, fetcher=lambda u: more)
+    if [(r["title"], r["date"], r["time"], r["venue"]) for r in wp] != [("Live Music: Wil Kinky", "2027-01-30", "7:00 PM", "Wolves & People Bar"),
+                                                                       ("Live Music: Late Band", "2027-02-27", "7:00 PM", "Wolves & People Bar")]:
+        bad.append(f"wolves {wp}")
+    # Olsen Run: the browser tier hands the shop's JSON back inside a page
+    import html as _html
+    raw = load("olsenrun-products.json")
+    if sv.parse_olsenrun(f"<html><body><pre>{_html.escape(raw)}</pre></body></html>", TODAY) != sv.parse_olsenrun(raw, TODAY) or sv.parse_olsenrun("<html>Just a moment</html>", TODAY):
+        bad.append("olsen run in <pre>")
+    if bad:
+        print("  FAIL jan1 repair                  " + "; ".join(bad))
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   jan1 repair                  December's leftovers stay last year's; Red Hen's new month; Donn's, Cactus Cafe and Wolves read past page one; Olsen Run from a browser")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -3136,6 +3523,9 @@ if __name__ == "__main__":
     eventbrite_series_check()
     seattle_city_check()
     seattle_safety_net_check()
+    seattle_round4_check()
+    seattle_bluemoon_check()
+    portland_dec31_check()
     city_archive_check()
     city_health_check()
     seattle_dec31_check()
@@ -3153,9 +3543,13 @@ if __name__ == "__main__":
     show_kinds_check()
     austin_check()
     austin_comedy_check()
+    bayarea_check()
+    posters_check()
+    last_year_rows_check()
     sorting_pins_check()
     dec25_repair_check()
     lyonsden_stale_upcoming_check()
     dec28_repair_check()
     dec29_crystal_fill_check()
     dec30_event_page_times_check()
+    jan1_repair_check()

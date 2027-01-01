@@ -29,12 +29,24 @@ VIVID_ALIASES = {           # the catalog's spellings, from the build log's "Viv
     "Moonline ATX": "Moonline",
     "HEB Center at Cedar Park": "H-E-B Center at Cedar Park",
     "Long Center for the Performing Arts - Dell Hall": "Michael & Susan Dell Hall",
+    "State Theatre Austin": "State Theatre",
+    "Stateside at the Paramount Theatre Austin": "State Theatre",
+    "Mohawk - Indoor": "Mohawk",
 }
 PICK_ROOMS = {
     "Moody Center", "ACL Live at the Moody Theater", "Moody Amphitheater", "Stubb's", "Emo's", "Mohawk",
     "Antone's Nightclub", "Radio/East", "Scoot Inn", "Paramount Theatre", "The Far Out Lounge", "Continental Club",
     "3TEN ACL Live", "Germania Insurance Amphitheater", "United Heritage Hall",
 }
+# TONIGHT posts: rooms by size, biggest first (the picks weigh room and fans together; comedy only in the first row).
+TONIGHT_ROOMS = [
+    ["Moody Center", "Germania Insurance Amphitheater", "Moody Amphitheater", "ACL Live at the Moody Theater", "Paramount Theatre"],
+    ["Stubb's", "Emo's", "Radio/East", "Scoot Inn", "The Far Out Lounge", "United Heritage Hall"],
+    ["Mohawk", "Antone's Nightclub", "3TEN ACL Live", "Continental Club", "The Parish", "Come and Take It Live"],
+    ["C-Boy's Heart & Soul", "Saxon Pub", "Hotel Vegas", "Sagebrush", "Elephant Room", "Broken Spoke", "Cactus Cafe", "Hole in the Wall"],
+]
+TONIGHT_COLORS = ((168, 74, 8), (74, 44, 26))   # Austin: a burnt orange ticket on deep brown (Nick, Dec 31 2026)
+TONIGHT_ACCENT = (255, 207, 143)
 CENTER = "30.2672,-97.7431"      # downtown Austin
 MIN_SHOWS = 1200                 # the feed canary's floor: about half a normal night's 2,429
 RADIUS = 25                      # Round Rock, Cedar Park, Buda; stops short of San Marcos and New Braunfels
@@ -45,9 +57,15 @@ VENUES = {
     "ACL Live at the Moody Theater": ("Downtown", "310 Willie Nelson Blvd, Austin, TX 78701", "https://www.acllive.com/"),
     "3TEN ACL Live": ("Downtown", "310 Willie Nelson Blvd, Austin, TX 78701", "https://www.acllive.com/"),
     "Moody Amphitheater": ("Downtown", "1111 Red River St, Austin, TX 78701", "https://www.moodyamphitheater.com/"),
+    "State Theatre": ("Downtown", "719 Congress Ave, Austin, TX 78701", "https://www.austintheatre.org/"),
     "Paramount Theatre": ("Downtown", "713 Congress Ave, Austin, TX 78701", "https://www.austintheatre.org/"),
     "Stubb's": ("Red River", "801 Red River St, Austin, TX 78701", "https://www.stubbsaustin.com/"),
     "Mohawk": ("Red River", "912 Red River St, Austin, TX 78701", "https://mohawkaustin.com/"),
+    "Elysium": ("Red River", "705 Red River St, Austin, TX 78701", ""),
+    "Cheer Up Charlies": ("Red River", "900 Red River St, Austin, TX 78701", ""),
+    "Barbarella": ("Red River", "615 Red River St, Austin, TX 78701", ""),
+    "Swan Dive": ("Red River", "615 Red River St, Austin, TX 78701", ""),
+    "Radio Rosewood": ("East Austin", "1115 E 11th St, Austin, TX 78702", "https://radiocoffeeandbeer.com/"),
     "The 13th Floor": ("Red River", "711 Red River St, Austin, TX 78701", "https://www.the13thflooraustin.com/"),
     "Chess Club": ("Red River", "617 Red River St, Austin, TX 78701", "https://www.chessclubaustin.com/"),
     "Antone's Nightclub": ("Downtown", "305 E 5th St, Austin, TX 78701", "https://antonesnightclub.com/"),
@@ -59,7 +77,7 @@ VENUES = {
     "Continental Club Gallery": ("South Congress", "1315 S Congress Ave, Austin, TX 78704", "https://continentalclub.com/austin"),
     "C-Boy's Heart & Soul": ("South Congress", "2008 S Congress Ave, Austin, TX 78704", "https://www.cboys.com/"),
     "Guero's Oak Garden": ("South Congress", "1412 S Congress Ave, Austin, TX 78704", "https://www.gueros.com/"),
-    "Saxon Pub": ("South Lamar", "", "https://thesaxonpub.com/"),
+    "Saxon Pub": ("South Lamar", "1320 S Lamar Blvd, Austin, TX 78704", "https://thesaxonpub.com/"),
     "Carousel Lounge": ("Windsor Park", "1110 E 52nd St, Austin, TX 78752", "https://carousellounge.com/"),
     "Evangeline Cafe": ("South Austin", "8106 Brodie Ln, Austin, TX 78745", "https://www.evangelinecafe.com/"),
     "Pershing Hall": ("East Austin", "2415 E 5th St, Austin, TX 78702", "https://thepershing.com/"),
@@ -92,13 +110,13 @@ VENUES = {
     "Sam's Town Point": ("South Austin", "2115 Allred Dr, Austin, TX 78748", "https://www.samstownpointatx.com/"),
     "Sagebrush": ("South Austin", "5500 S Congress Ave, Austin, TX 78745", "https://sagebrushaustin.com/"),
     "The Far Out Lounge": ("South Austin", "8504 S Congress Ave, Austin, TX 78745", "https://www.thefaroutaustin.com/"),
-    "29th Street Ballroom": ("UT Campus", "", "https://www.resoundpresents.com/"),
-    "Emo's": ("Riverside", "", "https://www.emosaustin.com/"),
-    "United Heritage Hall": ("Riverside", "", "https://www.unitedheritagehall.com/"),
-    "Come and Take It Live": ("Riverside", "", "https://comeandtakeitproductions.com/"),
-    "Germania Insurance Amphitheater": ("Del Valle", "", "https://www.germaniaamp.com/"),
-    "Little Longhorn Saloon": ("North Austin", "", "https://www.thelittlelonghornsaloon.com/"),
-    "Cap City Comedy Club": ("North Austin", "", "https://www.capcitycomedy.com/"),
+    "29th Street Ballroom": ("UT Campus", "2906 Fruth St, Austin, TX 78705", "https://www.resoundpresents.com/"),
+    "Emo's": ("Riverside", "2015 E Riverside Dr, Austin, TX 78741", "https://www.emosaustin.com/"),
+    "United Heritage Hall": ("Riverside", "1900 Crossing Pl, Austin, TX 78741", "https://www.unitedheritagehall.com/"),
+    "Come and Take It Live": ("Riverside", "2015 E Riverside Dr, Austin, TX 78741", "https://comeandtakeitproductions.com/"),
+    "Germania Insurance Amphitheater": ("Del Valle", "9201 Circuit of the Americas Blvd, Del Valle, TX 78617", "https://www.germaniaamp.com/"),
+    "Little Longhorn Saloon": ("North Austin", "5434 Burnet Rd, Austin, TX 78756", "https://www.thelittlelonghornsaloon.com/"),
+    "Cap City Comedy Club": ("North Austin", "8120 Research Blvd #100, Austin, TX 78758", "https://www.capcitycomedy.com/"),
     "The Creek and the Cave": ("Downtown", "611 E 7th St, Austin, TX 78701", "https://creekandcave.com/"),
     "Comedy Mothership": ("Downtown", "320 E 6th St, Austin, TX 78701", "https://comedymothership.com/"),
     "East Austin Comedy Club": ("East Austin", "2505 E 6th St Suite D, Austin, TX 78702", "https://eastaustincomedy.com/"),
@@ -114,6 +132,7 @@ VENUES = {
 
 # Ticketmaster's spellings (and Showlist's / the promoter's) -> the names above.
 TM_ALIASES = {
+    "Majestic Theatre San Antonio": "Majestic Theatre", "Aztec Theater": "Aztec Theatre", "The Aztec Theatre": "Aztec Theatre",
     "Austin City Limits Live at The Moody Theater": "ACL Live at the Moody Theater",
     "ACL Live at The Moody Theater": "ACL Live at the Moody Theater",
     "Moody Center ATX": "Moody Center",
@@ -143,6 +162,8 @@ TM_ALIASES = {
     "Hole In The Wall": "Hole in the Wall",
     "The Saxon Pub": "Saxon Pub",
     "The Continental Club": "Continental Club",
+    "Stateside Theatre": "State Theatre", "Stateside at the Paramount": "State Theatre", "State Theatre Austin": "State Theatre",
+    "Stateside at the Paramount Theatre Austin": "State Theatre", "Stateside at the Paramount Theatre": "State Theatre",
     "Paramount Theatre Austin": "Paramount Theatre", "Paramount Theater": "Paramount Theatre",
     "Paramount Theatre-Austin": "Paramount Theatre",
     "Creek and the Cave": "The Creek and the Cave", "The Creek & The Cave": "The Creek and the Cave",
@@ -158,7 +179,15 @@ ZIP_HOODS = {
     "78756": "North Austin", "78757": "North Austin", "78758": "North Austin", "78759": "North Austin",
     "78735": "Southwest Austin", "78736": "Oak Hill", "78746": "West Lake Hills", "78617": "Del Valle",
 }
-EXCLUDE_VENUE = None
+# No San Antonio here (Nick, Dec 31 2026: "eliminate those kind of outer skirts venues around Austin"; San Antonio and
+# Houston are their own big cities). Austin has no Further Out: these rooms in San Antonio, New Braunfels (San Antonio's
+# side) and San Marcos stay out whatever a feed brings. Austin's own towns (Round Rock, Cedar Park, Buda, Bastrop,
+# Dripping Springs) are on the main page. Don't add these back.
+TOO_FAR = {"Majestic Theatre", "Charline McCombs Empire Theatre", "Aztec Theatre", "Tobin Center for the Performing Arts", "Paper Tiger",
+           "Frost Bank Center", "Alamodome", "Vibes Underground", "Vibes Event Center", "Gruene Hall", "Whitewater Amphitheater", "The Marc",
+           "Sam's Burger Joint", "Boeing Center at Tech Port", "Stable Hall", "Little Carver Theatre", "Jo Long Theatre", "H-E-B Performance Hall",
+           "Freeman Coliseum", "Thirsty Horse Saloon", "The Rock Box", "The Espee", "Brauntex Performing Arts Theatre", "UFCU Stadium"}
+EXCLUDE_VENUE = _re.compile("^(?:" + "|".join(_re.escape(v) for v in sorted(TOO_FAR)) + ")$")
 
 
 def clean_tm_venue(name):
@@ -201,8 +230,10 @@ def _clock(t):
     return f"{int(m.group(1)) % 12 or 12}:{m.group(2) or '00'} {m.group(3).upper()}M" if m else ""
 
 
-def _day(txt, today):
-    """'Thu Dec 31' / 'Saturday, January 2, 2027' -> date; a date with no year is the next one due."""
+def _day(txt, today, ahead=False):
+    """'Thu Dec 31' / 'Saturday, January 2, 2027' -> date; a date with no year is the next one due, or last month's
+    when that is ten months off (New Year's Eve, still on the page on Jan 1 2027, came back as Dec 31 2027).
+    ahead: the page lists only what is still to come, so it is always the next one due."""
     import datetime as _dt
     m = _re.search(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?\b", txt or "")
     if not m:
@@ -212,6 +243,8 @@ def _day(txt, today):
         if m.group(3):
             return _dt.date(int(m.group(3)), mon, int(m.group(2)))
         d = _dt.date(today.year, mon, int(m.group(2)))
+        if (d - today).days > 303 and not ahead:
+            return d.replace(year=today.year - 1)
         return d if d >= today - _dt.timedelta(days=30) else d.replace(year=today.year + 1)
     except ValueError:
         return None
@@ -299,7 +332,7 @@ def _bandzoogle(text, today, venue, origin, age=""):
             im = c.select_one(".event-image img")
             img = (im.get("src") or "") if im else ""
             url = a["href"].split("?")[0]
-            items.append((venue, _day(_txt(when), today), _clock(_txt(when.select_one(".time"))), title,
+            items.append((venue, _day(_txt(when), today, ahead=True), _clock(_txt(when.select_one(".time"))), title,   # a year of nights, none past
                           url if url.startswith("http") else origin.rstrip("/") + "/calendar",
                           "https:" + img if img.startswith("//") else img, age, "", ""))
     return _rows(items, today)
@@ -384,7 +417,7 @@ def parse_sahara(text, today):
         if m2:
             tm = _clock(m2.group(1) + "pm")
         for line in lines:
-            if _re.search(r"(?i)\brehearsal\b|\b(doors|party) at \d|^all ages|^free\b|\bhold\b|\bfilm shoot\b", line):   # staff notes, not acts
+            if _re.search(r"(?i)\brehearsal\b|\b(doors|party) at \d|^all ages|^free\b|\bhold\b|\bfilm shoot\b|\balso asked\b|\bsent (?:text|e-?mail)\b", line):   # staff notes, not acts
                 continue
             t = _re.match(r"(?i)^(\d{1,2})(?::(\d{2}))?\s*(p|pm|a|am)?\s+(.+)$", line)
             if t:
@@ -487,6 +520,7 @@ def parse_mothership(text, today):
     import json as _json
     d = _json.loads(text)
     items, sold = [], set()
+    art = {str(i): "https://cdn.filepicker.io/api/file/" + x for i, x in enumerate(d.get("art") or []) if x}   # one per title
     for row in d["rows"]:
         day, tm, _room, n, sid = row.split(",")
         title = _re.sub(r"(?i)^(kill tony)\b.*\broom$", "Kill Tony", d["titles"][int(n)])
@@ -494,12 +528,42 @@ def parse_mothership(text, today):
         if sid.endswith("s"):
             sold.add(url)
         when = _dt.datetime.strptime(day, "%y%m%d").date()
-        items.append(("Comedy Mothership", when, f"{int(tm[:-3])}:{tm[-3:-1]} {tm[-1]}M", title, url, "", "21+", "", ""))
+        items.append(("Comedy Mothership", when, f"{int(tm[:-3])}:{tm[-3:-1]} {tm[-1]}M", title, url, art.get(n, ""), "21+", "", ""))
     rows = _comedy(_rows(items, today))
     for r in rows:
         if r["venueUrl"] in sold:
             r["soldOut"] = True
     return rows
+
+
+# ---- Paramount and State theatres (one company). Their ticket page turns automatic readers away as well, so
+# austin/paramount.json is its public list, read in Chrome with paramount_read.js. A row is "yymmdd~time~where~
+# show/night~title~picture"; where is explained in that script. Films, talks and children's podcasts stay out.
+_PARA_ROOMS = {"S": "State Theatre", "P": "Paramount Theatre", "A": "ACL Live at the Moody Theater", "B": "Bass Concert Hall",
+               "L": "Long Center for the Performing Arts"}
+_PARA_NOT = _re.compile(r"(?i)film festival|temple grandin|^cary elwes|joshua fields millburn|^brains on|david sedaris|\bscreening\b|classic film|"
+                        r"in conversation|book tour|\bcamp\b|\bgala\b|\bmajestic ball\b")
+_PARA_LAUGHS = _re.compile(r"(?i)dina martina|diamond dior")   # their write-ups never say comedy
+
+
+def parse_paramount(text, today):
+    import datetime as _dt
+    import json as _json
+    out = []
+    for row in _json.loads(text)["rows"]:
+        day, tm, where, ref, title, pic = row.split("~")
+        if where[0] not in _PARA_ROOMS or _PARA_NOT.search(title):
+            continue
+        url = "https://tickets.austintheatre.org/" + ref
+        got = _rows([(_PARA_ROOMS[where[0]], _dt.datetime.strptime(day, "%y%m%d").date(), _clock(tm), title, url,
+                      "https://paramount-theatre.s3.us-east-2.amazonaws.com/wp-content/uploads/" + pic if pic else "", "", "", url)], today)
+        for r in got:
+            if "c" in where or _PARA_LAUGHS.search(title):
+                r["contentType"] = "comedy"
+            if "!" in where:
+                r["soldOut"] = True
+        out += got
+    return out
 
 
 # ---- Sunset Strip: its events page draws SquadUP's list by script, one box a show.
@@ -508,7 +572,8 @@ def parse_sunset(text, today):
     for c in _soup(text).select(".squadup-checkout-event-box"):
         name = _re.sub(r"\s*-?\s*Sunset Strip Comedy Club\s*$", "", _txt(c.select_one(".event-name")))
         when = _txt(c)
-        items.append(("Sunset Strip Comedy Club", _day(when, today), _clock(when), name, VENUES["Sunset Strip Comedy Club"][2], "", "", "", ""))
+        im = c.select_one("img[src^=http]")
+        items.append(("Sunset Strip Comedy Club", _day(when, today), _clock(when), name, VENUES["Sunset Strip Comedy Club"][2], im["src"] if im else "", "", "", ""))
     return _comedy(_rows(items, today))
 
 
@@ -777,11 +842,41 @@ _TIMELY_SKIP = _re.compile(r"(?i)\bclosed\b|private (party|event)")
 _CONTINENTAL = set()   # nights on the main room's calendar; the shared calendar minus these is the Gallery
 
 
+_TIMELY_ART = {}   # (night, title) -> the picture the calendar holds for it; it shows only when a night is opened
+
+
+def _timely_name(t):
+    t = _re.sub(r"\s*@\s*\d{1,2}(:\d{2})?\s*[ap]m\b", "", t, flags=_re.I)
+    return _re.sub(r"(?i)^in the jade room:\s*", "", _re.sub(r"\s+", " ", t)).strip(" ,-")
+
+
+def _timely_art(soup):
+    import datetime as _dt
+    import html as _html
+    import json as _json
+    for b in soup.select("script.grabbed"):
+        try:
+            days = _json.loads(b.string or "")["data"]["items"]
+        except (ValueError, KeyError, TypeError):
+            continue
+        for evs in days.values() if isinstance(days, dict) else [days]:
+            for e in evs if isinstance(evs, list) else []:
+                im = (e.get("images") or [{}])[0] or {}
+                big = (im.get("medium") or {}).get("url") or ((im.get("sizes") or {}).get("medium") or {}).get("url") or (im.get("small") or {}).get("url") or ""
+                try:
+                    d = _dt.date.fromisoformat((e.get("start_datetime") or "")[:10])
+                except ValueError:
+                    continue
+                if big.startswith("http"):
+                    _TIMELY_ART[(d, _timely_name(_html.unescape(e.get("title") or "")))] = big
+
+
 def _timely(text):
     import datetime as _dt
     from bs4 import BeautifulSoup
-    out = []
-    for e in BeautifulSoup(text or "", "html.parser").select(".timely-event[aria-label]"):
+    out, soup = [], BeautifulSoup(text or "", "html.parser")
+    _timely_art(soup)
+    for e in soup.select(".timely-event[aria-label]"):
         m = _TIMELY.match(e["aria-label"].strip())
         if not m or _TIMELY_SKIP.search(m.group(2)):
             continue
@@ -789,14 +884,12 @@ def _timely(text):
             d = _dt.datetime.strptime(m.group(3), "%d %B %Y").date()
         except ValueError:
             continue
-        title = _re.sub(r"\s*@\s*\d{1,2}(:\d{2})?\s*[ap]m\b", "", m.group(2), flags=_re.I)
-        title = _re.sub(r"(?i)^in the jade room:\s*", "", _re.sub(r"\s+", " ", title)).strip(" ,-")
-        out.append((d, _clock(m.group(1)), title))
+        out.append((d, _clock(m.group(1)), _timely_name(m.group(2))))
     return out
 
 
 def _timely_rows(room, nights, today):
-    return _rows([(room, d, t, title, VENUES[room][2], "", "", "", "") for d, t, title in nights], today)
+    return _rows([(room, d, t, title, VENUES[room][2], _TIMELY_ART.get((d, title), ""), "", "", "") for d, t, title in nights], today)
 
 
 def parse_continental(text, today):
@@ -833,14 +926,17 @@ def _laugh_rows(items, today):
 
 
 def parse_cactus(text, today):
-    """Cactus Cafe (UT): the union's event list, dates in full."""
+    """Cactus Cafe (UT): the union's event list for this room, ten a page (Jan 1 2027: the cafe's own page shows only
+    the next ten, so 14 shows from Jan 30 on were missing). It writes "Jan. 14, 7:30 to 9:30 p.m."; the cafe's own
+    page "Thursday January 14, 2027, 7:30 pm - 9:30 pm"."""
     items, base = [], "https://universityunions.utexas.edu"
     for c in _soup(text).select(".views-row"):
         a, im, when = c.select_one(".views-field-title a[href]"), c.select_one("img"), _txt(c.select_one(".views-field-field-utevent-datetime"))
         if not a or "cactus" not in _txt(c.select_one(".views-field-field-utevent-location")).lower() or _re.search(r"(?i)cancel", _txt(c.select_one(".views-field-field-utevent-status"))):
             continue
         title = _re.sub(r"(?i)\s*[-,]?\s*(live\s+)?(at|@) (the )?cactus cafe!?$", "", _txt(a)).strip()
-        items.append(("Cactus Cafe", _day(when, today), _clock(when), title, base + a["href"], base + im["src"] if im and im.get("src", "").startswith("/") else "", "", "", ""))
+        start = _re.search(r"(?i)\b(\d{1,2}(?::\d{2})?)\s+to\s+\d{1,2}(?::\d{2})?\s*([ap])\.?m", when)   # one a.m./p.m. for both ends
+        items.append(("Cactus Cafe", _day(when, today), _clock(f"{start.group(1)} {start.group(2)}m" if start else when), title, base + a["href"], base + im["src"] if im and im.get("src", "").startswith("/") else "", "", "", ""))
     return _laugh_rows(items, today)
 
 
@@ -856,9 +952,12 @@ def parse_vulcan(text, today):
 
 
 def parse_donns(text, today):
-    """Donn's Depot (EventON): each act is a weekly series whose card lists its later nights ("5 January 2027 9:00 pm")."""
+    """Donn's Depot (EventON): each act is a weekly series whose card lists its later nights ("5 January 2027 9:00 pm").
+    The calendar draws one month at a time, so the browser presses its next-month arrow (Jan 1 2027: only the home
+    page's current month was read). A standing weekly night is listed six weeks out, as at Little Longhorn; an act
+    that comes round less often (Nash Hernandez, HOTCAKES!) as far as the pages read go."""
     import datetime as _dt
-    items = []
+    items, by_month = [], {}
     for c in _soup(text).select(".eventon_list_event"):
         name, start = c.select_one("[itemprop=name]"), c.select_one("meta[itemprop=startDate]")
         m = _re.match(r"(\d{4})-(\d{1,2})-(\d{1,2})T(\d{1,2}):(\d{2})", (start.get("content") or "") if start else "")
@@ -870,9 +969,10 @@ def parse_donns(text, today):
         for dd, mon, yy, tm in _re.findall(r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})\s+(\d{1,2}:\d{2} [ap]m)", c.get_text(" ")):
             nights.add((_dt.datetime.strptime(f"{dd} {mon} {yy}", "%d %B %Y").date(), _clock(tm)))
         for day, tm in sorted(nights):
-            if day <= today + _dt.timedelta(days=45):   # a standing weekly night, as at Little Longhorn: six weeks out
-                items.append(("Donn's Depot", day, tm, title, (link.get("href") if link else "") or VENUES["Donn's Depot"][2], (im.get("content") or "") if im else "", "", "", ""))
-    return _laugh_rows(items, today)
+            by_month.setdefault((title.lower(), day.year, day.month), set()).add(day)
+            items.append(("Donn's Depot", day, tm, title, (link.get("href") if link else "") or VENUES["Donn's Depot"][2], (im.get("content") or "") if im else "", "", "", ""))
+    weekly = {k[0] for k, days in by_month.items() if len(days) >= 3}
+    return _laugh_rows([i for i in items if i[3].lower() not in weekly or i[1] <= today + _dt.timedelta(days=45)], today)
 
 
 def parse_stillaustin(text, today):
@@ -911,9 +1011,10 @@ def parse_farout(text, today):
     for c in _soup(text).select("[data-list-details]"):
         name, tix = _txt(c.select_one("[data-list-title]")), c.select_one("a.primary[href^=http]")
         name = _re.sub(r"(?i)^kutx presents:\s*", "", name).strip()
+        im = c.parent.select_one("[data-list-poster] img[src^=http]") if c.parent else None
         if name:
             items.append(("The Far Out Lounge", _day(_re.sub(r"(\d{1,2}) (\d{4})", r"\1, \2", _txt(c.select_one("[data-list-date]"))), today), "", name,
-                          "https://www.thefaroutaustin.com/events.html", "", "", "", tix["href"] if tix else ""))
+                          "https://www.thefaroutaustin.com/events.html", im["src"] if im else "", "", "", tix["href"] if tix else ""))
     return _laugh_rows(items, today)
 
 
@@ -944,8 +1045,10 @@ def parse_hideout(text, today):
     for a in _soup(text).select('a[href^="/shows/"][href*="event_id"]'):
         name, when = _txt(a.select_one(".event_name")), _txt(a.select_one(".event_date"))
         p = _re.search(r"\$\d+(?:\s*\u2013\s*\$\d+)?", when)
+        im = a.select_one("img")
+        pic = _re.search(r"https?://\S+?\.(?:jpe?g|png|webp)", f'{im.get("srcset") or ""} {im.get("src") or ""}') if im else None
         if name and not _re.search(r"(?i)student showcase|class", name):
-            items.append(("The Hideout Theatre", _day(when, today), _clock(when), name, base + a["href"], "", "", p.group(0) if p else "", ""))
+            items.append(("The Hideout Theatre", _day(when, today), _clock(when), name, base + a["href"], pic.group(0) if pic else "", "", p.group(0) if p else "", ""))
     return _comedy(_rows(items, today))
 
 
@@ -966,11 +1069,18 @@ _BANG = _re.compile(r"\|([A-Z][a-z]{2})\|(\d{1,2})\|LIVE MUSIC\|([^|]+)\|(?:\w+d
 def parse_bangers(text, today):
     """Banger's (drawn by an Elfsight widget): the visible cards. The hidden JSON-LD is in UTC, so its evening shows
     are a day late; the cards are right."""
-    s = _soup(text)
+    s, art = _soup(text), {}
     for x in s(["script", "style"]):
         x.extract()
+    for im in s.select("img[src*=elfsightcdn]"):   # the band's picture: climb from it to the one card it sits in
+        for box in list(im.parents)[:8]:
+            names = {m.group(3).strip() for m in _BANG.finditer("|" + box.get_text("|", strip=True))}
+            if names:
+                if len(names) == 1:
+                    art.setdefault(names.pop(), im["src"])
+                break
     return _laugh_rows([("Banger's", _day(f"{m.group(1)} {m.group(2)}", today), _clock(m.group(4)), m.group(3).strip(),
-                         VENUES["Banger's"][2], "", "", "", "") for m in _BANG.finditer("|" + s.get_text("|", strip=True))], today)
+                         VENUES["Banger's"][2], art.get(m.group(3).strip(), ""), "", "", "") for m in _BANG.finditer("|" + s.get_text("|", strip=True))], today)
 
 
 # Rooms whose own site runs on SpotHopper: a public JSON list, one event per night, mixed in with bar holidays.
@@ -1120,13 +1230,16 @@ SOURCES = [
      "urls": ["https://carousellounge.com/wp-json/tribe/events/v1/events?per_page=50&page=%d" % n for n in (1, 2, 3)]},
     {"name": "Guero's Oak Garden (Tribe REST)", "parser": _tribe("Guero's Oak Garden", "https://gueros.com/"),
      "urls": ["https://gueros.com/wp-json/tribe/events/v1/events?per_page=50"]},
-    {"name": "Evangeline Cafe (browser)", "parser": parse_evangeline, "browser": True,
+    # Jan 1 2027: its page (read in Chrome) says "No upcoming events at this time"; the last one listed was Dec 31.
+    {"name": "Evangeline Cafe (browser)", "parser": parse_evangeline, "browser": True, "may_be_empty": True,
      "urls": ["https://www.evangelinecafe.com/events"]},
     {"name": "Pershing Hall (Prekindle)", "parser": lambda t, d: parse_radio(t, d, {"Pershing Hall": "Pershing Hall"}, "https://thepershing.com/calendar/"),
      "urls": ["https://www.prekindle.com/api/events/organizer/-2852852648763447191"]},
-    {"name": "Cactus Cafe (UT events)", "parser": parse_cactus, "urls": ["https://cactuscafe.org/events"]},
+    {"name": "Cactus Cafe (UT events)", "parser": parse_cactus,
+     "urls": ["https://universityunions.utexas.edu/events?location=40&page=%d" % n for n in range(5)], "fallback_urls": ["https://cactuscafe.org/events"]},
     {"name": "Vulcan Gas Company", "parser": parse_vulcan, "urls": ["https://www.vulcanatx.com/"]},
-    {"name": "Donn's Depot (EventON)", "parser": parse_donns, "urls": ["https://donnsdepot.com/", "https://donnsdepot.com/event-schedule/"]},
+    {"name": "Donn's Depot (EventON)", "parser": parse_donns, "browser": {"settle_s": 6, "click_next": "#evcal_next", "times": 5, "busy": ".evo_loading_bar_holder"},
+     "urls": ["https://donnsdepot.com/event-schedule/"], "fallback_urls": ["https://donnsdepot.com/"]},
     {"name": "Still Austin Whiskey", "parser": parse_stillaustin, "urls": ["https://www.stillaustin.com/live-music"]},
     {"name": "Jester King Brewery", "parser": parse_jesterking, "urls": ["https://jesterkingbrewery.com/events-calendar"]},
     {"name": "The Far Out Lounge (browser)", "parser": parse_farout, "browser": True, "urls": ["https://www.thefaroutaustin.com/events.html"]},
@@ -1157,6 +1270,7 @@ SOURCES = [
      "urls": ["https://www.brownbearsw.com/cal/sahara?Date=" + m for m in _months(3)]},
     {"name": "Cap City Comedy Club (SeatEngine)", "parser": parse_capcity, "urls": ["https://www.capcitycomedy.com/events"]},
     {"name": "Comedy Mothership (list read in Chrome)", "parser": parse_mothership, "file": True, "urls": ["mothership.json"]},
+    {"name": "State Theatre + Paramount Theatre (list read in Chrome)", "parser": parse_paramount, "file": True, "urls": ["paramount.json"]},
     {"name": "Sunset Strip Comedy Club (browser)", "parser": parse_sunset, "browser": {"settle_s": 15}, "urls": ["https://www.sunsetstripatx.com/events"]},
     {"name": "East Austin Comedy Club (seat counts)", "parser": parse_eastaustin, "urls": _eac_urls()},
     {"name": "ColdTowne Theater (browser)", "parser": parse_coldtowne, "browser": {"settle_s": 6, "click_next": ".wpgb-load-more", "times": 2},
@@ -1212,6 +1326,8 @@ _HOME = [
 # Round 1 (_HOME, Dec 29 2026) is done: its copies are what the readers above were written on. Round 2 is the
 # rooms whose first page held no calendar.
 SHORT_HORIZON_OK = {
+    "Batch": "2027-01-01: own Squarespace list (runner coverage capture) has 34 upcoming, last Jan 30; every music night is in the feed",
+    "Broken Spoke": "2027-01-01: its typed list (runner coverage capture) holds January 2027 only, no later month",
     "Gnar Bar": "2026-12-31: a weekly schedule with no dates on its own page, so four weeks are listed",
 }
 

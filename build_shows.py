@@ -478,6 +478,9 @@ SLUG_SEED = {
     "2026-12-04-hawthorne-theatre-unkle-w-small-skies": ("2026-12-04-hawthorne-theatre-unkle", None),
     "2026-12-06-switchback-saloon-secret-show-shhh": ("2026-12-06-switchback-saloon-secret-show", None),
     "2026-12-18-kickstand-comedy-the-astrolo-show-winter-solstice": ("2026-12-18-kickstand-comedy-the-astrolo-show", None),
+    # Same address, but its name lost a stray backslash (Jan 1 2027): hearts stay under the old name.
+    "2027-01-02-switchback-saloon-mike-coykendall-janis-carper-and-nina-yates":
+        ("2027-01-02-switchback-saloon-mike-coykendall-janis-carper-and-nina-yates", "Mike Coykendall\\, Janis Carper and Nina Yates"),
 }
 _STOP = set("the a an and w with feat ft featuring special guest guests presents present tour live at of in on for by tba support plus x".split())
 
@@ -1204,6 +1207,7 @@ def _tm_headliner(title):
     # Dec 21 2026: "New Year's Eve with Yak Attack" and "New Year's Eve with the
     # Soul Stew DJ's" are two bills, not one act called New Year's Eve.
     title = _NYE_LEAD.sub("", title or "") or title
+    title = re.sub(r"(?i)(?<=\w)\s+20\d\d\s+tour\s*$", "", title or "")   # "Sarah Julia 2027 Tour" = "Sarah Julia" (Jan 1 2027)
     head = re.split(r"\s*[:(]|\s+(?:w/|with|feat\.?|featuring)\s+|\s+[-\u2013\u2014]\s+", title or "", maxsplit=1)[0]
     return frozenset(_tm_words(head))
 
@@ -1310,6 +1314,7 @@ def _tm_normalize(ev, venue_info):
 # dropped before the archive so they leave the past too. Add a line, run the
 # workflow; remove the line once the source has caught up.
 DROP_SHOWS = [
+    ("The Guild Theatre", "2027-01-09", "la guns"),   # the same night as "L.A. Guns (w/ Red Voodoo)", 8 PM
     ("Keller Auditorium", "2026-09-19", "beck"),   # moved to Nov 10 2026; the evenue list kept the old date
 ]
 
@@ -1469,6 +1474,10 @@ KIND_PINS = [
     ("music industry gathering", "other"),   # Artichoke Music: a meetup
     ("fatlesque fest", "other"),          # The Triple Door: burlesque festivals
     ("boylesque festival", "other"),
+    ("jack grady ~", "comedy"),           # The Rabbit Box: "a comedy magician", says the room (Jan 1 2027)
+    ("savior complex", "comedy"),         # Funhouse Lounge: a monthly late show at a comedy theater (Jan 1 2027)
+    ("all trans & non-binary", "other"),  # Kremwerk's T4T: a drag night; the venue's own address says so
+    ("acupuncture celebration", "other"), # Sahara Lounge: a clinic's party, no one on the bill
 ]
 _TM_KIND_OTHER = {"film", "sports"}
 
@@ -1915,6 +1924,7 @@ OUT_OF_TOWN_VENUES = {
     "McDonald Theatre",           # Eugene
     "Cuthbert Amphitheater",      # Eugene
     "WOW Hall",                   # Eugene
+    "Olsen Run Comedy Club",      # Eugene (Jan 1 2027)
     "PRAx",                       # Corvallis (Oregon State, Dec 15 2026)
     "The Pickled Fish",           # Long Beach WA
     "Aurora Vineyards",           # Aurora (Nick, Dec 31 2026: about 20 miles, but he wants it here)
@@ -1948,6 +1958,34 @@ def mark_out_of_town(shows):
         else:
             r.pop("outOfTown", None)
     return n
+
+
+def drop_last_year_rows(shows, archive_path, today):
+    """Last month's shows under next year's date (Jan 1 2027). Rooms that print "Dec 31" with no year leave it up for a
+    while, and once the day has passed a reader takes it for next December: on New Year's Day Mohawk's "NYE: Wolf Parade",
+    Spare Room's whole December and 30 others came back as Dec 2027. A row exactly a year after a show in the archive
+    from the last 60 days, same room and same name, is that old show. McMenamins is left alone: its event pages print
+    the year, and its Dec 2027 nights are real (checked: 280098, 280111); it's the archive's copy that had the wrong year."""
+    try:
+        old = json.load(open(archive_path, encoding="utf-8")).get("shows") or []
+    except (OSError, ValueError):
+        return shows
+    lo, hi = (today - datetime.timedelta(days=60)).isoformat(), today.isoformat()
+    squash = lambda t: re.sub(r"[^a-z0-9]+", " ", clean_title(t or "").lower()).strip()
+    had = {(r.get("venue"), r["date"], squash(r.get("title"))) for r in old if lo <= (r.get("date") or "") < hi}
+    keep, dropped = [], []
+    for r in shows:
+        d = r.get("date") or ""
+        last = f"{int(d[:4]) - 1}{d[4:]}" if re.match(r"\d{4}-", d) else ""
+        if (r.get("venue"), last, squash(r.get("title"))) in had and "mcmenamins.com" not in (r.get("venueUrl") or ""):
+            dropped.append(r)
+        else:
+            keep.append(r)
+    if dropped:
+        print(f"  Last year's shows: {len(dropped)} row(s) dropped (already happened; the page still lists them with no year)")
+        for r in dropped[:40]:
+            print(f"      - {r.get('venue')}: {r.get('date')} {r.get('title')}")
+    return keep
 
 
 def drop_wrong_rows(shows):
@@ -2059,6 +2097,7 @@ VENUE_TICKETER = {
     "Aladdin Theater": "venue", "Hawthorne Theatre": "venue", "Revolution Hall": "venue",
     "Bunk Bar": "venue", "The Siren Theater": "venue", "Britt Pavilion": "venue", "Tomorrow Theater": "venue",
     "The Off Beat": "venue", "Trinity Episcopal Cathedral": "venue", "The Get Down": "venue",
+    "Olsen Run Comedy Club": "venue",
 }
 
 
@@ -2660,6 +2699,8 @@ FESTIVALS_FILE = os.path.join(HERE, "festivals.json")
 
 
 def load_festivals():
+    if not os.path.exists(FESTIVALS_FILE):   # a city with none on file yet
+        return []
     try:
         with open(FESTIVALS_FILE) as f:
             return [x for x in (json.load(f).get("festivals") or []) if x.get("slug") and x.get("name")]
@@ -2698,7 +2739,9 @@ def _festival_row(f, l):
             "address": l.get("address") or "", "date": l["date"], "time": l.get("time") or "",
             "venueUrl": l.get("url") or f.get("url") or "",
             "imageUrl": l.get("imageUrl") or f.get("imageUrl") or "",
-            "age": l.get("age") or f.get("age") or "", "festival": f["slug"], "_hand": True}
+            "age": l.get("age") or f.get("age") or "", "festival": f["slug"], "_hand": True,
+            **({"price": l["price"]} if l.get("price") else {}),
+            **({"contentType": f["contentType"]} if f.get("contentType") else {})}   # a comedy festival's sets
 
 
 def festival_apply(shows):
@@ -2730,6 +2773,8 @@ def festival_apply(shows):
                     break
             if hit is not None:
                 hit["festival"] = f["slug"]
+                if f.get("contentType") and not hit.get("contentType"):
+                    hit["contentType"] = f["contentType"]
                 if f["name"].lower() not in (hit.get("title") or "").lower():
                     hit["title"] = f"{hit['title']} \u2014 {f['name']}"
                 if not hit.get("time") and l.get("time"):
@@ -3013,7 +3058,8 @@ def _group_running_venue_lines(auto):
     return rest, {"venue:" + v for day in names for v in names[day] if len(names[day]) > 1}
 
 
-def update_news(shows, venues, today, path=NEWS_FILE, city=None):
+def update_news(shows, venues, today, path=NEWS_FILE, city=None, far=None):
+    far = OUT_OF_TOWN_VENUES if far is None else far   # a city's build names its own faraway rooms
     # Another city's build (Dec 31 2026, Nick: the bar must be "city specific, but not necessarily in users") keeps its
     # own file: its new rooms and free tickets only. Festivals are Portland's list; the welcome line and the lines
     # Nick writes are shared, and the site reads those from Portland's file.
@@ -3049,8 +3095,8 @@ def update_news(shows, venues, today, path=NEWS_FILE, city=None):
     fresh.sort(key=lambda v: (-live[v], v))
     stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     v_until = (today + datetime.timedelta(days=VENUE_RUN_DAYS)).isoformat()
-    for kind, names in (("venues", [v for v in fresh if v not in OUT_OF_TOWN_VENUES]),
-                        ("far", [v for v in fresh if v in OUT_OF_TOWN_VENUES])):
+    for kind, names in (("venues", [v for v in fresh if v not in far]),
+                        ("far", [v for v in fresh if v in far])):
         if not names:
             continue
         if kind == "far":
@@ -3068,7 +3114,7 @@ def update_news(shows, venues, today, path=NEWS_FILE, city=None):
     # festival is on the bar from 30 days before it starts until its last
     # day, then off -- rebuilt every run, not announced once.
     fest_live = set()
-    for f in ([] if city else load_festivals()):
+    for f in load_festivals():   # a city's build points FESTIVALS_FILE at its own list
         key = "fest:" + f["slug"]
         start, end = f.get("start") or "", f.get("end") or f.get("start") or ""
         if not start or end < today.isoformat() or start > (today + datetime.timedelta(days=30)).isoformat():
@@ -3297,6 +3343,7 @@ def main():
         print(f"  Show kinds: {_n} moderator override(s) applied")
 
     shows = drop_wrong_rows(shows)
+    shows = drop_last_year_rows(shows, ARCHIVE, datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-8))).date())
     shows = drop_non_shows(shows)
     link_audit(shows)
     _fixed = tm_resale_links(shows)
@@ -3477,6 +3524,13 @@ def main():
             stamp_acts_first_seen(out["shows"], OUT)
         except Exception as e:
             print(f"  Act keys skipped ({type(e).__name__}: {e})")
+        try:   # shows whose calendar gave no picture: their own page, the room's page... (posters.py)
+            import posters
+            from zoneinfo import ZoneInfo as _ZP
+            posters.fill(out["shows"], os.path.join(HERE, "og", "posters.json"),
+                         datetime.datetime.now(_ZP("America/Los_Angeles")).date())
+        except Exception as e:
+            print(f"  WARN: posters skipped ({type(e).__name__}: {e})")
         out["festivals"] = festival_summaries(out["shows"])
         try:
             from zoneinfo import ZoneInfo as _ZI
