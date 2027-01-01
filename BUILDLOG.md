@@ -4,6 +4,11 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2026-12-31 -- Portland's TONIGHT picture in the new look; posters never trimmed
+Nick, about Portland's Instagram post: "This is the old format". The day's redraw covered only Seattle and Austin. Portland now uses the
+same picture (`city_card`) in its own green, with og/portland/drop.png and tonight-bg.jpg (drawn by og/portland/raindrop_scene.js from the
+site's own raindrop). In every city a wide poster is shown whole; the old picture cut its sides off. Portland's Facebook stays a link.
+
 ### 2027-01-01 -- Phone listings: one flick, one show, one look
 Nick, on an iPhone: "The scrolling was weird ... It should probably just be a flick up to go to the next show", and "I'm kind of
 hung up on the date display and the toggle ... we've just got to prescribe how it's going to look." On the phone website a flick, hard
