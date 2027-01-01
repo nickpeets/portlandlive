@@ -432,7 +432,10 @@
     const twoWeeks = new Date(today + "T12:00:00"); twoWeeks.setDate(twoWeeks.getDate() + 14);
     const dflt = twoWeeks.toISOString().slice(0, 10);
     // Folded behind a "Ticker" line so the menu stays short on a phone.
+    // All of it sits under one switch (Jan 1 2027): off, a moderator sees the site
+    // as a visitor does. setModTools() in index.html hides or shows the rest.
     slot.innerHTML =
+      '<button type="button" class="mod-sw" role="switch" data-mod-sw><span><b>Moderator tools</b><em></em></span><i aria-hidden="true"></i></button>' +
       '<button type="button" class="quick-menu-pill ticker-head" data-tk-toggle aria-expanded="false">Ticker <span class="ticker-caret">&#9656;</span></button>' +
       '<div class="handle-edit ticker-edit" hidden>' +
         '<input id="tkText" type="text" maxlength="200" placeholder="A line for the bar\u2026" data-tk-text>' +
@@ -446,6 +449,11 @@
         '<div class="handle-edit-msg" data-tk-msg></div>' +
         '<div class="ticker-list" data-tk-list></div>' +
       "</div>";
+    slot.querySelector("[data-mod-sw]").onclick = function (e) {
+      e.stopPropagation();
+      setModTools(!modToolsOn());
+      paintHealth();
+    };
     slot.querySelector("[data-tk-toggle]").onclick = function (e) {
       e.stopPropagation();
       const box = slot.querySelector(".ticker-edit"), open = box.hidden;
@@ -566,8 +574,17 @@
     const items = ((h && Array.isArray(h.items)) ? h.items : []).concat(window.__plHealthExtra || []);
     // A venue with nothing upcoming posted yet is news, not an alarm: no dot.
     const loud = items.filter(function (i) { return i.kind !== "quiet"; });
-    if (btn) btn.classList.toggle("has-alert", isMod && loud.length > 0);
+    const on = isMod && modToolsOn();
+    if (btn) btn.classList.toggle("has-alert", on && loud.length > 0);
     if (!slot) return;
+    slot.classList.toggle("mod-on", on);
+    const sw = slot.querySelector("[data-mod-sw]");
+    if (sw) {
+      sw.setAttribute("aria-checked", on ? "true" : "false");
+      // With the dot gone, the count still shows here.
+      sw.querySelector("em").textContent = on ? "On. Visitors don\u2019t see these." :
+        "Off. You see what visitors see." + (loud.length ? " Feed health has " + items.length + (items.length === 1 ? " note." : " notes.") : "");
+    }
     const old = slot.querySelector(".feed-health"); if (old) old.remove();
     if (!isMod || (!h && !items.length)) return;
     const md = function (iso) {

@@ -1,13 +1,13 @@
 // The moving newsletter header (Nick, Jan 1 2027: "can this be motion in newsletter", "Do that on all newsletters").
 // node og/newsletter/make_moving.js [city]  ->  og/newsletter/header-<city>.gif, a seamless 3.2 second loop. Needs ffmpeg and gifsicle.
 // Rain falls and splashes off the drop in every city; Portland's swifts circle, Seattle's gulls cross and its ferry bobs, Austin's bats fly out
-// from under the bridge, the Bay Area's fog drifts. Some email apps show only the first frame, so every frame is a complete picture.
+// from under the bridge, the Bay Area's fog drifts, Denver's hawks circle. Some email apps show only the first frame, so every frame is a complete picture.
 // The still header-<city>.jpg stays: the website uses it. A new city: its header layers (parts) and a line in MOVE.
 // Everything here must end where it began after T seconds: things step into the next one's place, or swing a whole number of times.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const {execFileSync:run}=require('child_process');
-const R=path.join(__dirname,'../../');const H=require('./make_headers.js'),B=require('../bayarea/make_kit.js');
+const R=path.join(__dirname,'../../');const H=require('./make_headers.js'),B=require('../bayarea/make_kit.js'),D=require('../denver/make_kit.js');
 const T=3.2,FPS=12.5,W=+(process.env.GIF_W||1200),LOSSY=process.env.GIF_LOSSY||'10',COLORS=process.env.GIF_COLORS||'128';
-const cities={bayarea:{code:'bay',parts:B.parts,rain:'#fff3d6'}};
+const cities={bayarea:{code:'bay',parts:B.parts,rain:'#fff3d6'},denver:{code:'den',parts:D.parts,rain:'#cfe6f5'}};
 for(const c of H.C)cities[c.key]={code:{portland:'pdx',seattle:'sea',austin:'aus'}[c.key],parts:H.parts(c),rain:{portland:'#6f9482',seattle:'#7a5cc0',austin:'#8a5230'}[c.key]};
 
 const inPage=()=>{   // runs in the browser, after assets/live-drop.js
@@ -34,6 +34,8 @@ const inPage=()=>{   // runs in the browser, after assets/live-drop.js
  C.aus.fly=(g,t)=>{const u=t/T;for(let k=0;k<4;k++)for(let i=0;i<4;i++){const v=(i+u)/4*.999+0,w=(v+k*.0625)%1,p=path(k,w),q=path(k,Math.min(1,w+.012)),s=(.28+Math.min(1,w*1.7))*(.75+k*.1);g.globalAlpha=Math.min(1,w*14,(1-w)*7);bat(g,p[0],p[1],s,Math.max(-.6,Math.min(.6,(q[0]-p[0])*.05)),sin(TAU*u*(6+k%2)+k*2+i*0))}g.globalAlpha=1};
  C.bay.draw=(g,t,P)=>{const u=t/T;P(0);P(1);g.fillStyle='#fff6e2';g.globalAlpha=.7;fog(g,u,90,190,[[604,1.5],[566,1],[596,1.2],[572,.9]]);g.globalAlpha=1;P(2);g.fillStyle='#fff6e2';g.globalAlpha=.92;fog(g,u,90,170,[[684,1.7],[692,1.3],[680,1.5],[690,1.2],[686,1.4]]);g.globalAlpha=1;
   water(g,u,'#7fb0d3',[[500,744,84],[346,752,60],[660,756,70],[430,786,50],[560,796,90]])};
+ C.den.draw=(g,t,P)=>{const u=t/T;P(0);g.fillStyle='#fff6e6';g.globalAlpha=.8;fog(g,u,180,150,[[470,.7],[424,.5],[512,.6],[446,.45]]);g.globalAlpha=1;P(1);g.fillStyle='#4a2018';
+  for(let i=0;i<2;i++){const a=TAU*u+i*2.6;bird(g,520+i*54+cos(a)*74,330+i*40+sin(a)*20,1.1-i*.28,-sin(a)*.3,.25+.2*sin(TAU*u*2+i))}P(2)};
  const FLOCK=[[560,96,.8],[650,150,.6],[720,82,1.1],[840,128,.8],[930,70,.7],[1040,120,1.2],[1160,78,.8],[1250,140,.7],[1350,88,1.1],[1470,130,.8],[1560,78,.6],[1590,190,.9],[90,120,.7],[60,250,.9]];
  window.frame=async(cv,city,t,rain,w,imgs)=>{const g=cv.getContext('2d'),u=t/T;L.CITY[city].rain=rain;const A=L.art(city,2);await A.wait;
   const o={cx:236/1200,cy:(18+(505-176)*.56)/420,h:658*.56/420,clear:1,loop:T};   // the drop sits where the still header has it
