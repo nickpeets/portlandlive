@@ -3015,6 +3015,44 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def denver_check():
+    """Jan 1 2027: Denver's own readers, against pages saved that day; then its title rules and venue names."""
+    import datetime as _dt
+    import city_denver as cd
+    T = _dt.date(2027, 1, 1)
+    rooms = {"comedyworks": cd.parse_comedyworks, "oriental": cd.parse_oriental, "hq": cd.holdmyticket("HQ", "https://www.hqdenver.com/"), "nissis": cd.parse_nissis,
+             "buffalorose": cd.parse_buffalorose, "lonetree": cd.parse_lonetree, "z2": cd.parse_z2}
+    want = {
+        'comedyworks': (4, '2027-01-02', '', 'Mike Finoia'),
+        'oriental': (3, '2027-01-01', '7:00 PM', 'Unholy Matrimony (w/ Draghoria, Condemned to Burn, Matt WiddlyWah, and Awake In Ashes)'),
+        'hq': (3, '2027-01-01', '7:00 PM', 'Anti Omega (w/ Night Terrors + Mood Swinger)'),
+        'nissis': (3, '2027-01-02', '', 'Rubber Souls: Celebrating the music of The Beatles'),
+        'buffalorose': (3, '2027-01-02', '7:00 PM', 'Hillbilly Demons & Williams Brothers Band'),
+        'lonetree': (3, '2027-01-08', '7:30 PM', "Gerald Albright's Lone Tree Sessions: Fred Wesley and the New JBs"),
+        'z2': (2, '2027-01-02', '8:00 PM', 'Pickin on the Dead ft Special Guests Andy Reiner & Bill McKay with Bouldergrass'),
+    }
+    bad = []
+    for n, f in rooms.items():
+        rows = f(open(os.path.join(FIX, f"denver-{n}.html"), encoding="utf-8").read(), T)
+        got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
+        bad += [(n, got)] if got != want[n] else []
+        bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cd.VENUES][:1]
+    t = cd.tidy([{"title": x, "venue": "x", "date": "2027-02-%02d" % (i + 1), "time": "8:00 PM"} for i, x in enumerate(
+        ["Laszewo (16 and Over)", "Patema - Ages 16+", "Broadway Rave - 18+", "Emo Night Karaoke"])])
+    if [(r["title"], r.get("age", "")) for r in t] != [("Laszewo", "16+"), ("Patema", "16+"), ("Broadway Rave", "18+")]:
+        bad.append(("titles", t))
+    for a, b in (("Paramount Theatre", "Paramount Theatre Denver"), ("Fox Theatre & Cafe", "Fox Theatre Boulder"), ("The Basement at Club Vinyl", "Club Vinyl")):
+        if cd.clean_tm_venue(a) != b or b not in cd.VENUES:
+            bad.append(("names", a, cd.clean_tm_venue(a)))
+    if not cd.ADD_ON.search("Paramount Theatre Club Seating: David Spade") or cd.ADD_ON.search("David Spade: I Got A Feel For It"):
+        bad.append(("club seats",))
+    if bad:
+        print(f"  FAIL denver                        {bad}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   denver                        {len(rooms)} readers, titles and venue names")
+
+
 def bayarea_check():
     """Jan 1 2027: the Bay Area's own readers, against pages saved that day; then its title rules and room names."""
     import datetime as _dt
@@ -3544,6 +3582,7 @@ if __name__ == "__main__":
     austin_check()
     austin_comedy_check()
     bayarea_check()
+    denver_check()
     posters_check()
     last_year_rows_check()
     sorting_pins_check()
