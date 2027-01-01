@@ -231,7 +231,8 @@ def _clock(t):
 
 
 def _day(txt, today):
-    """'Thu Dec 31' / 'Saturday, January 2, 2027' -> date; a date with no year is the next one due."""
+    """'Thu Dec 31' / 'Saturday, January 2, 2027' -> date; a date with no year is the next one due, or last month's
+    when that is ten months off (New Year's Eve, still on the page on Jan 1 2027, came back as Dec 31 2027)."""
     import datetime as _dt
     m = _re.search(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?\b", txt or "")
     if not m:
@@ -241,6 +242,8 @@ def _day(txt, today):
         if m.group(3):
             return _dt.date(int(m.group(3)), mon, int(m.group(2)))
         d = _dt.date(today.year, mon, int(m.group(2)))
+        if (d - today).days > 303:
+            return d.replace(year=today.year - 1)
         return d if d >= today - _dt.timedelta(days=30) else d.replace(year=today.year + 1)
     except ValueError:
         return None
@@ -922,14 +925,17 @@ def _laugh_rows(items, today):
 
 
 def parse_cactus(text, today):
-    """Cactus Cafe (UT): the union's event list, dates in full."""
+    """Cactus Cafe (UT): the union's event list for this room, ten a page (Jan 1 2027: the cafe's own page shows only
+    the next ten, so 14 shows from Jan 30 on were missing). It writes "Jan. 14, 7:30 to 9:30 p.m."; the cafe's own
+    page "Thursday January 14, 2027, 7:30 pm - 9:30 pm"."""
     items, base = [], "https://universityunions.utexas.edu"
     for c in _soup(text).select(".views-row"):
         a, im, when = c.select_one(".views-field-title a[href]"), c.select_one("img"), _txt(c.select_one(".views-field-field-utevent-datetime"))
         if not a or "cactus" not in _txt(c.select_one(".views-field-field-utevent-location")).lower() or _re.search(r"(?i)cancel", _txt(c.select_one(".views-field-field-utevent-status"))):
             continue
         title = _re.sub(r"(?i)\s*[-,]?\s*(live\s+)?(at|@) (the )?cactus cafe!?$", "", _txt(a)).strip()
-        items.append(("Cactus Cafe", _day(when, today), _clock(when), title, base + a["href"], base + im["src"] if im and im.get("src", "").startswith("/") else "", "", "", ""))
+        start = _re.search(r"(?i)\b(\d{1,2}(?::\d{2})?)\s+to\s+\d{1,2}(?::\d{2})?\s*([ap])\.?m", when)   # one a.m./p.m. for both ends
+        items.append(("Cactus Cafe", _day(when, today), _clock(f"{start.group(1)} {start.group(2)}m" if start else when), title, base + a["href"], base + im["src"] if im and im.get("src", "").startswith("/") else "", "", "", ""))
     return _laugh_rows(items, today)
 
 
@@ -945,9 +951,12 @@ def parse_vulcan(text, today):
 
 
 def parse_donns(text, today):
-    """Donn's Depot (EventON): each act is a weekly series whose card lists its later nights ("5 January 2027 9:00 pm")."""
+    """Donn's Depot (EventON): each act is a weekly series whose card lists its later nights ("5 January 2027 9:00 pm").
+    The calendar draws one month at a time, so the browser presses its next-month arrow (Jan 1 2027: only the home
+    page's current month was read). A standing weekly night is listed six weeks out, as at Little Longhorn; an act
+    that comes round less often (Nash Hernandez, HOTCAKES!) as far as the pages read go."""
     import datetime as _dt
-    items = []
+    items, by_month = [], {}
     for c in _soup(text).select(".eventon_list_event"):
         name, start = c.select_one("[itemprop=name]"), c.select_one("meta[itemprop=startDate]")
         m = _re.match(r"(\d{4})-(\d{1,2})-(\d{1,2})T(\d{1,2}):(\d{2})", (start.get("content") or "") if start else "")
@@ -959,9 +968,10 @@ def parse_donns(text, today):
         for dd, mon, yy, tm in _re.findall(r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})\s+(\d{1,2}:\d{2} [ap]m)", c.get_text(" ")):
             nights.add((_dt.datetime.strptime(f"{dd} {mon} {yy}", "%d %B %Y").date(), _clock(tm)))
         for day, tm in sorted(nights):
-            if day <= today + _dt.timedelta(days=45):   # a standing weekly night, as at Little Longhorn: six weeks out
-                items.append(("Donn's Depot", day, tm, title, (link.get("href") if link else "") or VENUES["Donn's Depot"][2], (im.get("content") or "") if im else "", "", "", ""))
-    return _laugh_rows(items, today)
+            by_month.setdefault((title.lower(), day.year, day.month), set()).add(day)
+            items.append(("Donn's Depot", day, tm, title, (link.get("href") if link else "") or VENUES["Donn's Depot"][2], (im.get("content") or "") if im else "", "", "", ""))
+    weekly = {k[0] for k, days in by_month.items() if len(days) >= 3}
+    return _laugh_rows([i for i in items if i[3].lower() not in weekly or i[1] <= today + _dt.timedelta(days=45)], today)
 
 
 def parse_stillaustin(text, today):
@@ -1219,13 +1229,16 @@ SOURCES = [
      "urls": ["https://carousellounge.com/wp-json/tribe/events/v1/events?per_page=50&page=%d" % n for n in (1, 2, 3)]},
     {"name": "Guero's Oak Garden (Tribe REST)", "parser": _tribe("Guero's Oak Garden", "https://gueros.com/"),
      "urls": ["https://gueros.com/wp-json/tribe/events/v1/events?per_page=50"]},
-    {"name": "Evangeline Cafe (browser)", "parser": parse_evangeline, "browser": True,
+    # Jan 1 2027: its page (read in Chrome) says "No upcoming events at this time"; the last one listed was Dec 31.
+    {"name": "Evangeline Cafe (browser)", "parser": parse_evangeline, "browser": True, "may_be_empty": True,
      "urls": ["https://www.evangelinecafe.com/events"]},
     {"name": "Pershing Hall (Prekindle)", "parser": lambda t, d: parse_radio(t, d, {"Pershing Hall": "Pershing Hall"}, "https://thepershing.com/calendar/"),
      "urls": ["https://www.prekindle.com/api/events/organizer/-2852852648763447191"]},
-    {"name": "Cactus Cafe (UT events)", "parser": parse_cactus, "urls": ["https://cactuscafe.org/events"]},
+    {"name": "Cactus Cafe (UT events)", "parser": parse_cactus,
+     "urls": ["https://universityunions.utexas.edu/events?location=40&page=%d" % n for n in range(5)], "fallback_urls": ["https://cactuscafe.org/events"]},
     {"name": "Vulcan Gas Company", "parser": parse_vulcan, "urls": ["https://www.vulcanatx.com/"]},
-    {"name": "Donn's Depot (EventON)", "parser": parse_donns, "urls": ["https://donnsdepot.com/", "https://donnsdepot.com/event-schedule/"]},
+    {"name": "Donn's Depot (EventON)", "parser": parse_donns, "browser": {"settle_s": 6, "click_next": "#evcal_next", "times": 5},
+     "urls": ["https://donnsdepot.com/event-schedule/"], "fallback_urls": ["https://donnsdepot.com/"]},
     {"name": "Still Austin Whiskey", "parser": parse_stillaustin, "urls": ["https://www.stillaustin.com/live-music"]},
     {"name": "Jester King Brewery", "parser": parse_jesterking, "urls": ["https://jesterkingbrewery.com/events-calendar"]},
     {"name": "The Far Out Lounge (browser)", "parser": parse_farout, "browser": True, "urls": ["https://www.thefaroutaustin.com/events.html"]},
@@ -1312,6 +1325,8 @@ _HOME = [
 # Round 1 (_HOME, Dec 29 2026) is done: its copies are what the readers above were written on. Round 2 is the
 # rooms whose first page held no calendar.
 SHORT_HORIZON_OK = {
+    "Batch": "2027-01-01: own Squarespace list (runner coverage capture) has 34 upcoming, last Jan 30; every music night is in the feed",
+    "Broken Spoke": "2027-01-01: its typed list (runner coverage capture) holds January 2027 only, no later month",
     "Gnar Bar": "2026-12-31: a weekly schedule with no dates on its own page, so four weeks are listed",
 }
 

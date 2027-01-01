@@ -270,7 +270,8 @@ def run_sources(city, today, zero=None, flagged=None):
         may_be_missing = src.get("optional_urls") or ()
         urls = src["urls"](today) if callable(src["urls"]) else src["urls"]
         optional = may_be_missing(today) if callable(may_be_missing) else may_be_missing
-        backup = list(src.get("fallback_urls") or ())   # the old door: opened only when the main one gave nothing
+        backup = src.get("fallback_urls") or ()
+        backup = list(backup(today) if callable(backup) else backup)   # the old door: opened only when the main one gave nothing
         for url in list(urls) + backup:
             if url in backup and got:
                 break

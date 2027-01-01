@@ -3320,6 +3320,80 @@ def dec29_crystal_fill_check():
     print("  ok   dec29 crystal fill             ballroom's own crystalballroompdx.com nights fill open dates only; Ringlers/bingo/tour out; poster/time/age read; Monqui row kept")
 
 
+def jan1_repair_check():
+    """Jan 1 2027: on New Year's Day December's leftovers came back as December 2027; Little Red Hen's page was still
+    December; Donn's Depot, Cactus Cafe and Wolves & People were read only as far as their first page."""
+    import contextlib, datetime as _dt, io, types
+    import build_city as bc, city_austin as ca, city_seattle as cs
+    D, bad = _dt.date, []
+    T = D(2027, 1, 1)
+    # a date typed without its year
+    got = [sv.infer_year(12, T), sv.infer_year(11, T), sv.infer_year(1, T), sv.infer_year(9, T), sv.infer_year(1, D(2026, 12, 31)),
+           sv.infer_year(12, D(2027, 2, 3)), sv.infer_year(12, D(2027, 3, 1))]
+    if got != [2026, 2026, 2027, 2027, 2027, 2026, 2027]:
+        bad.append(f"infer_year {got}")
+    got = [f(x) for f in (lambda md: sv._next_date(T, *md), lambda md: ca._day(D(2000, *md).strftime("%b %d"), T)) for x in ((12, 31), (1, 5), (9, 3))]
+    if got != [D(2026, 12, 31), D(2027, 1, 5), D(2027, 9, 3)] * 2 or ca._day("Fri, December 31, 2027", T) != D(2027, 12, 31):
+        bad.append(f"next date {got}")
+    # Little Red Hen: this month's own address is opened only when the two usual pages gave nothing
+    if cs.littleredhen_urls(T)[1][-10:] != "feb27.html" or cs.littleredhen_backup(T)[0][-14:] != "cal_jan27.html":
+        bad.append("red hen urls")
+    page = lambda mon: f"<p>Entertainment Calendar | {mon}</p><table><tr><td>2<br>Dakota Poorman<br>$10 cover</td></tr></table>"
+    def run(pages):
+        src = next(s for s in cs.SOURCES if s["name"].startswith("Little Red Hen"))
+        opened, was = [], bc._read
+        def read(s, url, saved):
+            opened.append(url.rsplit("/", 1)[-1])
+            if opened[-1] not in pages:
+                raise RuntimeError("404")
+            return pages[opened[-1]]
+        bc._read = read
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                rows = bc.run_sources(types.SimpleNamespace(KEY="seattle", SOURCES=[src], VENUES=cs.VENUES, AEG_IDS={}), T)
+        finally:
+            bc._read = was
+        return [(r["date"], r["title"]) for r in rows if r["venue"] == "Little Red Hen"], [u for u in opened if u.startswith("cal")]
+    jan = [("2027-01-02", "Dakota Poorman")]
+    if run({"cal.html": page("December 2026"), "cal_jan27.html": page("January 2027")}) != (jan, ["cal.html", "cal_feb27.html", "cal_jan27.html"]) \
+            or run({"cal.html": page("January 2027"), "cal_jan27.html": page("January 2027")}) != (jan, ["cal.html", "cal_feb27.html"]):
+        bad.append("red hen's new month")
+    # Donn's Depot: every month the browser drew; weeklies six weeks out, the rest as listed
+    card = lambda n, d: f'<div class="eventon_list_event"><span itemprop="name">{n}</span><meta itemprop="startDate" content="{d.year}-{d.month}-{d.day}T21:00-5:00"></div>'
+    weekly = [T + _dt.timedelta(days=4 + 7 * k) for k in range(16)]
+    dd = ca.parse_donns("".join(card("Grouchy Like Riley", d) for d in weekly) + card("HOTCAKES!", D(2027, 4, 17)) + card("Nash Hernandez Orchestra", D(2027, 2, 13)) * 2
+                        + card("CLOSED for the 4th Of July Holiday!", D(2027, 7, 4)), T)
+    if [r["date"] for r in dd if r["title"] == "HOTCAKES!"] != ["2027-04-17"] or len(dd) != 8 or max(r["date"] for r in dd if "Riley" in r["title"]) != "2027-02-09":
+        bad.append(f"donns {[(r['date'], r['title']) for r in dd]}")
+    # Cactus Cafe: the union's list writes one p.m. for both ends, and no year
+    row = lambda ti, when: (f'<div class="views-row"><div class="views-field-field-utevent-status">Event Status Scheduled</div><div class="views-field-field-utevent-main-media">'
+                            f'<img src="/sites/x.png"></div><div class="views-field-title"><a href="/events/a">{ti}</a></div><div class="views-field-field-utevent-datetime">'
+                            f'<span>Date and time:</span> {when}</div><div class="views-field-field-utevent-location">Cactus Cafe</div></div>')
+    cc = ca.parse_cactus(row("Johanna Warren Live at The Cactus Cafe!", "Feb. 10, 7:30 to 9:30 p.m.") + row("BettySoo", "Feb. 20, 9 to 10 p.m.")
+                         + row("Jack Fister Live at The Cactus Cafe!", "Friday January 29, 2027, 7:30 pm - 9:30 pm") + row("Matinee", "March 7, 11:30 a.m. to 1 p.m."), T)
+    if [(r["title"], r["date"], r["time"]) for r in cc] != [("Johanna Warren", "2027-02-10", "7:30 PM"), ("BettySoo", "2027-02-20", "9:00 PM"),
+                                                          ("Jack Fister", "2027-01-29", "7:30 PM"), ("Matinee", "2027-03-07", "11:30 AM")]:
+        bad.append(f"cactus {[(r['title'], r['date'], r['time']) for r in cc]}")
+    # Wolves & People: the shows past the page's first 12
+    ev = lambda i, n, d, **k: dict({"id": str(i), "name": n, "url": f"https://www.eventbrite.com/e/{i}", "start_date": d, "start_time": "19:00"}, **k)
+    html = '"primary_organizer_id": "77" "hasMoreUpcoming":true "upcomingEvents":' + json.dumps([ev(1, "Live Music: Wil Kinky", "2027-01-30")])
+    more = json.dumps({"events": [ev(1, "Live Music: Wil Kinky", "2027-01-30"), ev(2, "Live Music: Late Band", "2027-02-27"), ev(3, "Off", "2027-02-28", is_cancelled=True)]})
+    wp = sv.parse_wolves(html, T, fetcher=lambda u: more)
+    if [(r["title"], r["date"], r["time"], r["venue"]) for r in wp] != [("Live Music: Wil Kinky", "2027-01-30", "7:00 PM", "Wolves & People Bar"),
+                                                                       ("Live Music: Late Band", "2027-02-27", "7:00 PM", "Wolves & People Bar")]:
+        bad.append(f"wolves {wp}")
+    # Olsen Run: the browser tier hands the shop's JSON back inside a page
+    import html as _html
+    raw = load("olsenrun-products.json")
+    if sv.parse_olsenrun(f"<html><body><pre>{_html.escape(raw)}</pre></body></html>", TODAY) != sv.parse_olsenrun(raw, TODAY) or sv.parse_olsenrun("<html>Just a moment</html>", TODAY):
+        bad.append("olsen run in <pre>")
+    if bad:
+        print("  FAIL jan1 repair                  " + "; ".join(bad))
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   jan1 repair                  December's leftovers stay last year's; Red Hen's new month; Donn's, Cactus Cafe and Wolves read past page one; Olsen Run from a browser")
+
+
 if __name__ == "__main__":
     main()
     coverage_check()
@@ -3387,3 +3461,4 @@ if __name__ == "__main__":
     dec28_repair_check()
     dec29_crystal_fill_check()
     dec30_event_page_times_check()
+    jan1_repair_check()
