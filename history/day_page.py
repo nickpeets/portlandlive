@@ -147,6 +147,7 @@ def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and 
     looks = {"PORTLAND": ("assets/raindrop-portland.png", (233, 160, 102), RUST, (47, 69, 57)),   # picture, accent, ticket, background
                          "SEATTLE": ("og/seattle/raindrop-bg.jpg", (230, 207, 154), (106, 75, 184), (51, 32, 107)),
                          "BAY AREA": ("og/bayarea/raindrop-bg.jpg", (255, 211, 107), (196, 71, 42), (10, 44, 79)),   # the Golden Gate Bridge in the fog
+                         "LOS ANGELES": ("og/losangeles/raindrop-bg.jpg", (255, 208, 176), (179, 38, 79), (42, 27, 84)),   # palms and the sun, under the stars
                          "DENVER": ("og/denver/raindrop-bg.jpg", (255, 214, 110), (166, 63, 38), (74, 36, 27)),   # the Front Range between red rocks
                          "AUSTIN": ("og/austin/raindrop-bg.jpg", (255, 207, 143), (168, 74, 8), (74, 44, 26))}   # the bats and the Congress Avenue bridge
     if i["city"] not in looks: raise SystemExit(f"{i['city'].title()} needs its own raindrop first: a 1080x1350 picture with a local scene in the drop, and its colors, in raindrop(). See history/MEDIA.md")
