@@ -2194,6 +2194,10 @@ html[data-city="bay"].ros-home:not(.ros-app) .controls .search-pill input::place
         <!-- Google / Apple (Nov 6 2026). Each button stays hidden until that
              provider is switched on in Supabase, so turning one on in the
              dashboard is all it takes to show it. -->
+        <div class="auth-letter" id="authLetter" hidden>
+          <input type="checkbox" id="authLetterOn" checked>
+          <span><label for="authLetterOn">Email me the week&rsquo;s shows every Thursday for</label> <select id="authLetterCity" aria-label="Newsletter city"></select></span>
+        </div>
         <div class="auth-oauth" id="authOAuth" hidden>
           <button type="button" class="auth-oauth-btn auth-oauth-google" data-oauth="google" hidden>Continue with Google</button>
           <button type="button" class="auth-oauth-btn auth-oauth-apple" data-oauth="apple" hidden>Continue with Apple</button>
@@ -6565,20 +6569,19 @@ async function renderNewsletterRoute(){
   const res = await safeRpc(txClient().rpc('newsletter_cities_get'));
   if(!here()) return;
   if(res.error || !Array.isArray(res.data)){ page('<p class="sub-lead">Couldn\u2019t load your choice. Reload and try again.</p>'); return; }
-  page('<p class="sub-lead">Every Thursday, the week\u2019s music and comedy. Pick one city or more. Free-ticket alerts follow the same choice.</p>'
+  page('<p class="sub-lead">Every Thursday, the week\u2019s music and comedy. Pick the cities you want, or none. Free-ticket alerts follow the same choice.</p>'
     + '<div class="nl-cities">' + res.data.map(function(c){
         return '<label class="nl-city"><input type="checkbox" value="' + esc(c.city) + '"' + (c.on ? ' checked' : '') + '><span>' + esc(c.name) + '</span></label>'; }).join('')
     + '</div><p class="sub-lead nl-msg" role="status"></p>');
   const boxes = Array.from(wrap.querySelectorAll('.nl-city input')), msg = wrap.querySelector('.nl-msg');
   boxes.forEach(function(b){ b.addEventListener('change', async function(){
     const on = boxes.filter(function(x){ return x.checked; });
-    if(!on.length){ b.checked = true; msg.textContent = 'Keep at least one city. To stop the emails, use Unsubscribe at the bottom of any newsletter.'; return; }
     boxes.forEach(function(x){ x.disabled = true; });
     msg.textContent = 'Saving\u2026';
     const r = await safeRpc(txClient().rpc('newsletter_cities_set', { p_cities: on.map(function(x){ return x.value; }) }));
     boxes.forEach(function(x){ x.disabled = false; });
     if(r.error || r.data !== true){ b.checked = !b.checked; msg.textContent = 'Couldn\u2019t save. Try again.'; return; }
-    msg.textContent = 'Saved. You get ' + on.map(function(x){ return x.nextElementSibling.textContent; }).join(' and ') + '.';
+    msg.textContent = !on.length ? 'Saved. No newsletter or free-ticket emails.' : 'Saved. You get ' + on.map(function(x){ return x.nextElementSibling.textContent; }).join(' and ') + '.';
   }); });
 }
 
@@ -6866,16 +6869,32 @@ function renderPeopleSearch(q){
   }, 220);
 }
 
-// The city a new member signed up in decides which newsletter they get (Dec 31 2026). The server only takes it for
-// an account made in the last day that hasn't chosen; asked once per account on each device.
+// The city a new member joined from decides which newsletter they get (Dec 31 2026; the checked box in the sign-up sheet,
+// Jan 1 2027). An email sign-up carries it; this is for Google and Apple. The server only takes it for an account made in
+// the last week with no city on file. Someone who never saw the box (Google on the Sign In tab) is told, with a way out.
 function reportSignupCity(){
   try{
     const sb = window.__plAuth, key = 'ros:nlcity:' + state._uid;
     if(!sb || !state._signedIn || !state._uid || localStorage.getItem(key)) return;
-    Promise.resolve(sb.rpc('newsletter_city_signup', { p_city: currentCity() }))
-      .then(function(r){ if(r && !r.error){ try{ localStorage.setItem(key, '1'); }catch(_){} } })
+    let j = null; try{ j = JSON.parse(localStorage.getItem('ros:join') || 'null'); }catch(_){}
+    if(!j || !CITIES[j.city] || Date.now() - j.at > 36e5) j = null;
+    const city = j ? j.city : currentCity(), letter = j ? j.letter !== false : true;
+    Promise.resolve(sb.rpc('newsletter_city_signup', { p_city: city, p_letter: letter }))
+      .then(function(r){
+        if(!r || r.error) return;
+        try{ localStorage.setItem(key, '1'); localStorage.removeItem('ros:join'); }catch(_){}
+        if(r.data === true && letter) joinedNote(city);
+      })
       .catch(function(){});
   }catch(_){}
+}
+function joinedNote(city){
+  const n = document.createElement('div');
+  n.className = 'nl-joined'; n.setAttribute('role', 'status');
+  n.innerHTML = '<span>' + esc(cityThe(city).replace(/^the /, 'The ')) + '\u2019s shows will come by email every Thursday.</span> <a href="#/newsletter">Change</a> <button type="button" aria-label="Close">&times;</button>';
+  n.addEventListener('click', function(e){ if(e.target.closest('a,button')) n.remove(); });
+  document.body.appendChild(n);
+  setTimeout(function(){ n.remove(); }, 12000);
 }
 
 // Report the ?ref= a new member arrived with, once (Sep 22 2026). The server
@@ -15436,6 +15455,13 @@ html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
 .auth-or{display:flex;align-items:center;gap:10px;margin:6px 0 8px;font-size:12.5px;color:var(--forest);opacity:.8}
 .auth-or::before,.auth-or::after{content:'';flex:1;height:1px;background:currentColor;opacity:.35}
 .auth-field{margin-bottom:14px}
+.auth-letter{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(74,53,38,.07);font-size:15px;line-height:1.6;color:var(--ink);text-align:left}
+.nl-joined{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box;padding:12px 14px;border-radius:12px;background:#2b2b2b;color:#fff;font-size:15px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.nl-joined a{color:#ffd36b;font-weight:700}
+.nl-joined button{border:0;background:none;color:#fff;font-size:22px;line-height:1;padding:4px;cursor:pointer}
+.auth-letter[hidden]{display:none}
+.auth-letter input{flex:0 0 auto;width:20px;height:20px;margin:3px 0 0;accent-color:var(--rust)}
+.auth-letter select{font:inherit;font-weight:700;font-size:16px;color:inherit;background:#fff;border:1px solid rgba(74,53,38,.3);border-radius:8px;padding:3px 6px;max-width:100%}
 .auth-label{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(74,53,38,.62);margin:0 0 6px}
 .auth-hint{font-family:'Bitter',Georgia,serif;font-size:11.5px;line-height:1.4;color:#7c6a55;margin-top:6px}
 .auth-field input{width:100%;box-sizing:border-box;font-family:'Bitter',Georgia,serif;font-size:15px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:10px;padding:12px}
@@ -15602,7 +15628,7 @@ html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
 })();
 </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-    <script src="/auth.js?v=20261231n" defer></script>
+    <script src="/auth.js?v=20270101n" defer></script>
 <script>
 // ===== DID YOU MAKE IT? from your going marks (Sep 18 2026) =====
 // The shows you marked "I'm going" whose date has passed and that have no
