@@ -829,29 +829,15 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 }
 .foot-bar a{color:var(--cream)}
 /* Add-to-home-screen sheet */
-.a2hs-bar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:flex;align-items:center;gap:10px;background:var(--cream);border-top:2px solid var(--rust);padding:11px 12px calc(11px + env(safe-area-inset-bottom,0px));font-family:'Bitter',Georgia,serif}
+.a2hs-bar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:flex;align-items:center;gap:10px;background:var(--cream);border-top:2px solid var(--rust);padding:5px 12px calc(5px + env(safe-area-inset-bottom,0px));font-family:'Bitter',Georgia,serif}
 .a2hs-bar[hidden]{display:none}
 @media(min-width:700px){.a2hs-bar{display:none}}
-.a2hs-bar-mark{width:30px;height:30px;border-radius:7px;background:var(--water-dd);flex:0 0 auto;background-image:url('/logo_trans.png');background-size:19px 19px;background-position:center;background-repeat:no-repeat}
-@supports (mask-image:url('/logo_trans.png')) or (-webkit-mask-image:url('/logo_trans.png')){
-  .a2hs-bar-mark{background-image:none;position:relative}
-  .a2hs-bar-mark::after{content:"";position:absolute;inset:6px;background:var(--cream);-webkit-mask:url('/logo_trans.png') center/contain no-repeat;mask:url('/logo_trans.png') center/contain no-repeat}
-}
-.a2hs-bar-copy{flex:1;min-width:0;display:block;line-height:1.3}
-.a2hs-bar-copy b{display:block;font-weight:600;font-size:12.5px;color:var(--ink)}
-.a2hs-bar-copy em{display:block;font-style:normal;font-size:11px;color:rgba(74,53,38,.65)}
-.a2hs-bar-go{flex:0 0 auto;border:0;border-radius:5px;background:var(--rust);color:var(--cream);font-family:'Oswald',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.a2hs-bar-mark{width:36px;height:36px;border-radius:50%;background:url('/logo_raindrop.svg') center/100% no-repeat;box-shadow:0 0 0 1px rgba(74,53,38,.22);flex:0 0 auto}   /* the raindrop, as on the app's own icon */
+.a2hs-bar-copy{flex:1;min-width:0;display:block;line-height:1.25}
+.a2hs-bar-copy b{display:block;font-weight:600;font-size:15px;color:var(--ink)}
+.a2hs-bar-copy em{display:block;font-style:normal;font-size:13px;color:rgba(74,53,38,.65)}
+.a2hs-bar-go{flex:0 0 auto;border:0;border-radius:5px;background:var(--rust);color:var(--cream);font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;cursor:pointer;white-space:nowrap}
 .a2hs-bar-x{flex:0 0 auto;border:0;background:transparent;color:rgba(74,53,38,.45);font-size:19px;line-height:1;padding:2px 4px;cursor:pointer}
-.a2hs-ov{position:fixed;inset:0;background:rgba(36,26,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:70}
-.a2hs-ov.on{display:flex}
-.a2hs-card{background:var(--cream);color:var(--ink);width:100%;max-width:440px;border-radius:14px 14px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));font-family:'Bitter',Georgia,serif}
-@media(min-width:560px){.a2hs-ov{align-items:center}.a2hs-card{border-radius:14px}}
-.a2hs-card h3{font-family:'Alfa Slab One',serif;font-weight:400;font-size:18px;margin:0 0 6px;line-height:1.2}
-.a2hs-lede{font-size:14px;opacity:.75;margin:0 0 14px}
-.a2hs-steps{margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.55}
-.a2hs-steps li{margin-bottom:7px}
-.a2hs-steps b{font-weight:600}
-.a2hs-close{width:100%;border:0;border-radius:8px;background:var(--rust);color:var(--cream);font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:12px;cursor:pointer}
 /* "We're an app" popup (Dec 17 2026): shown once per visitor, never inside the app */
 .app-ov{position:fixed;inset:0;background:rgba(36,26,18,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:75}
 .app-ov.on{display:flex}
@@ -2025,30 +2011,17 @@ html[data-px="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:
   <div class="results-inner" id="results"></div>
 </main>
 
-<!-- Add-to-home-screen instructions. Purely informational on iOS, where the
-     install can only be done by hand from the Safari share sheet; on Android
-     the beforeinstallprompt event gives us a real button instead. -->
-<!-- Install banner. Mobile only, shown once after a little scrolling, and
-     only over HTTPS -- Chrome will not fire beforeinstallprompt or offer the
-     menu install on plain HTTP, so on Android the button would be dead.
-     Dismissal is permanent (localStorage). -->
+<!-- "Get the app" bar along the bottom (Jan 1 2027, Nick: "you could put download the app in there as well, or
+     instead of"; it used to say Add to home screen). Phones and narrow windows, on a visit after the one that
+     showed the app popup, once you've scrolled a little. Closing it or tapping the button retires it for good. -->
 <div class="a2hs-bar" id="a2hsBar" hidden>
   <span class="a2hs-bar-mark" aria-hidden="true"></span>
   <span class="a2hs-bar-copy">
-    <b>Add ROS to your home screen</b>
-    <em>Opens full screen, no address bar</em>
+    <b>Get the Rain Or Shows app</b>
+    <em>Free, with alerts for your bands</em>
   </span>
-  <button type="button" class="a2hs-bar-go" id="a2hsBarGo">Show me</button>
+  <button type="button" class="a2hs-bar-go" id="a2hsBarGo">Download</button>
   <button type="button" class="a2hs-bar-x" id="a2hsBarX" aria-label="Dismiss">&#215;</button>
-</div>
-
-<div class="a2hs-ov" id="a2hsOv" role="dialog" aria-modal="true" aria-labelledby="a2hsTitle">
-  <div class="a2hs-card">
-    <h3 id="a2hsTitle">Add Rain Or Shows to your home screen</h3>
-    <p class="a2hs-lede">It opens like an app, full screen, with no address bar.</p>
-    <ol class="a2hs-steps" id="a2hsSteps"></ol>
-    <button type="button" class="a2hs-close" id="a2hsClose">Close</button>
-  </div>
 </div>
 
 <div class="app-ov" id="appOv" role="dialog" aria-modal="true" aria-labelledby="appOvTitle">
@@ -13299,140 +13272,57 @@ $('#browseSelect').addEventListener('change', e => {
   else { ['picksToggle','allAgesToggle','festivalsToggle','outOfTownToggle'].forEach(function(id){ if(on(id)) $('#' + id).click(); }); }
 });
 
-// ===== ADD TO HOME SCREEN =====
-// iOS gives no programmatic install: the user has to do it from the Safari
-// share sheet, so all we can offer there is instructions. Android/Chrome fire
-// beforeinstallprompt, which we capture and replay as a real install button.
-// The menu entry hides itself entirely once the app is already installed.
+// ===== GET THE APP: the menu entry and the bottom bar =====
+// Phones go straight to their own store; a narrow window on a computer opens the app popup, which has both.
 (function(){
   var btn = document.getElementById('a2hsBtn');
   var divider = document.getElementById('a2hsDivider');
-  var ov = document.getElementById('a2hsOv');
-  var steps = document.getElementById('a2hsSteps');
-  var closeBtn = document.getElementById('a2hsClose');
-  if(!btn || !ov || !steps || !closeBtn) return;
-
-  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
-                   || window.navigator.standalone === true;
-  if(standalone) return;   // already installed: never offer it
+  // Chrome on Android would put its own "Add to home screen" strip along the bottom; the app is what we offer.
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); });
+  // The same 699px breakpoint the bar's CSS uses, so the two never disagree.
+  if(!btn || !(window.matchMedia && window.matchMedia('(max-width: 699px)').matches)) return;
 
   var ua = navigator.userAgent || '';
-  var isIOS = /iPad|iPhone|iPod/.test(ua)
-              || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var isSafari = isIOS && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-  var deferred = null;
-
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault();
-    deferred = e;
-  });
-
-  function html(){
-    if(isIOS && !isSafari){
-      return '<li>You are in a third-party browser. iOS only allows this from <b>Safari</b>.</li>'
-           + '<li>Open <b>rainorshows.com</b> in Safari, then use this menu again.</li>';
-    }
-    if(isIOS){
-      return '<li>Tap the <b>&#8943;</b> button to the right of the address bar, then tap <b>Share</b>. (On older iOS, tap the <b>Share</b> icon — a square with an arrow — directly.)</li>'
-           + '<li>Scroll down the list and tap <b>Add to Home Screen</b>. If it is not there, scroll to the bottom, tap <b>Edit Actions</b>, and add it.</li>'
-           + '<li>Leave <b>Open as Web App</b> switched on — that is what hides the address bar.</li>'
-           + '<li>Name it <b>ROS</b> and tap <b>Add</b>.</li>';
-    }
-    return '<li>Open your browser menu — the three dots, top right.</li>'
-         + '<li>Tap <b>Install app</b>, or <b>Add to Home screen</b> if you do not see it.</li>'
-         + '<li>Tap <b>Install</b> to confirm.</li>';
-  }
-
-  // Mobile only. Desktop Chrome can technically install a PWA, but a home
-  // screen is a phone concept and the menu entry just reads as noise there.
-  // Same 699px breakpoint the banner uses, so the two never disagree.
-  var isSmall = window.matchMedia && window.matchMedia('(max-width: 699px)').matches;
-  // iPhone/iPad: there is a real app now (Dec 17 2026), so the menu entry
-  // sends people to the App Store and the add-to-home-screen bar stays off
-  // (the app popup and Safari's own app banner cover it). Android the same,
-  // to Google Play (public since Dec 24 2026).
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/i.test(ua);
-  if(isIOS || isAndroid){
-    if(isSmall){
-      btn.textContent = isAndroid ? 'Get the Android app' : 'Get the iPhone app';
-      btn.hidden = false;
-      if(divider) divider.hidden = false;
-      btn.addEventListener('click', function(){
-        var ql = document.getElementById('quickMenuList'); if(ql) ql.hidden = true;
-        window.open(isAndroid ? 'https://play.google.com/store/apps/details?id=com.rainorshows.app' : 'https://apps.apple.com/app/rain-or-shows/id6846834797', '_blank');
-      });
+  function count(path, title){
+    if(typeof window.goatcounter === 'object' && window.goatcounter.count){
+      try { window.goatcounter.count({ path: path, title: title, event: true }); } catch(e){}
     }
-    return;
   }
-  if(isSmall){
-    btn.hidden = false;
-    if(divider) divider.hidden = false;
-  }
-
-  function launch(){
-    var qlist = document.getElementById('quickMenuList');
-    if(qlist) qlist.hidden = true;
-    // Android/Chrome: fire the real install dialog, no instructions needed.
-    if(deferred){
-      deferred.prompt();
-      deferred.userChoice.then(function(){ deferred = null; hideBar(); });
+  function getApp(){
+    if(isIOS || isAndroid){
+      window.open(isAndroid ? 'https://play.google.com/store/apps/details?id=com.rainorshows.app' : 'https://apps.apple.com/app/rain-or-shows/id6846834797', '_blank');
       return;
     }
-    steps.innerHTML = html();
-    ov.classList.add('on');
+    document.getElementById('appOv').classList.add('on');
   }
-  btn.addEventListener('click', launch);
+  btn.textContent = isAndroid ? 'Get the Android app' : isIOS ? 'Get the iPhone app' : 'Get the app';
+  btn.hidden = false;
+  if(divider) divider.hidden = false;
+  btn.addEventListener('click', function(){
+    var ql = document.getElementById('quickMenuList'); if(ql) ql.hidden = true;
+    getApp();
+  });
 
-  // ---- install banner -------------------------------------------------
-  // Shown once, on mobile, after a little scrolling, and only over HTTPS:
-  // Chrome fires neither beforeinstallprompt nor the menu install on plain
-  // HTTP, so on Android the button would look broken. Once the certificate
-  // is issued this lights up on its own with no redeploy.
-  var bar = document.getElementById('a2hsBar');
-  var barGo = document.getElementById('a2hsBarGo');
-  var barX = document.getElementById('a2hsBarX');
-  var KEY = 'portlandlive:a2hsDismissed';
-
-  function hideBar(){ if(bar) bar.hidden = true; }
-
-  function dismissForever(){
-    hideBar();
+  var bar = document.getElementById('a2hsBar'), barGo = document.getElementById('a2hsBarGo'), barX = document.getElementById('a2hsBarX');
+  var KEY = 'ros:appBarDone';
+  if(!bar || !barGo || !barX || document.documentElement.classList.contains('ros-app')) return;
+  // Read now, before the popup below marks itself seen: a first visit gets the popup, later ones the bar.
+  try { if(localStorage.getItem(KEY) === '1' || localStorage.getItem('ros:appPromoSeen') !== '1') return; } catch(e){ return; }
+  function done(){
+    bar.hidden = true;
     try { localStorage.setItem(KEY, '1'); } catch(e){}
   }
-
-  if(bar && barGo && barX){
-    var dismissed = false;
-    try { dismissed = localStorage.getItem(KEY) === '1'; } catch(e){}
-    var secure = location.protocol === 'https:';
-    var small = window.matchMedia && window.matchMedia('(max-width: 699px)').matches;
-
-    if(!dismissed && secure && small){
-      var shown = false;
-      var reveal = function(){
-        if(shown) return;
-        if(window.scrollY < 400) return;
-        shown = true;
-        bar.hidden = false;
-        window.removeEventListener('scroll', reveal);
-      };
-      window.addEventListener('scroll', reveal, { passive: true });
-    }
-
-    barGo.addEventListener('click', function(){
-      dismissForever();
-      launch();
-    });
-    barX.addEventListener('click', dismissForever);
-    // Installing by any route retires the banner for good.
-    window.addEventListener('appinstalled', dismissForever);
+  function reveal(){
+    if(window.scrollY < 400) return;
+    window.removeEventListener('scroll', reveal);
+    bar.hidden = false;
+    count('app-bar-shown', 'App bar shown');
   }
-
-  function close(){ ov.classList.remove('on'); }
-  closeBtn.addEventListener('click', close);
-  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && ov.classList.contains('on')) close();
-  });
+  window.addEventListener('scroll', reveal, { passive: true });
+  barGo.addEventListener('click', function(){ done(); count('app-bar-click', 'App bar click'); getApp(); });
+  barX.addEventListener('click', done);
 })();
 
 // ===== CITY SWITCH (app) =====
@@ -13497,7 +13387,7 @@ $('#browseSelect').addEventListener('change', e => {
   try { if(localStorage.getItem(KEY) === '1') return; } catch(e){ return; }
   if(/[?&]noapp=1(&|$)/.test(location.search)) return;
   function busy(){
-    return !!document.querySelector('.a2hs-ov.on, .ov.on, .auth-overlay.open, .wi-overlay.open, .ghost-pop, [aria-modal="true"].on, [aria-modal="true"].open');
+    return !!document.querySelector('.ov.on, .auth-overlay.open, .wi-overlay.open, .ghost-pop, [aria-modal="true"].on, [aria-modal="true"].open');
   }
   function close(){
     ov.classList.remove('on');
