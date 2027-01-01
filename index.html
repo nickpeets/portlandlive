@@ -16487,7 +16487,7 @@ html.ros-app .sw-x{display:none}
 /* In the app, sign-in is email only: Google blocks its sign-in inside app web views, and an
    Apple/Google redirect would leave the app (Tomatoes does the same). */
 html.ros-app:not(.ros-native-login) #authOAuth{display:none !important}
-html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tabbar);padding-bottom:var(--tabpad);box-sizing:border-box;background:#fbf6ea;border-top:1px solid #ddd0b2;justify-content:space-around;align-items:center}
+html.ros-app #appTabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tabbar);padding-bottom:var(--tabpad);box-sizing:border-box;background:var(--water-dd);justify-content:space-around;align-items:center}
 #appTabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;min-height:52px;justify-content:center;border:0;background:transparent;cursor:pointer;color:#7c6a55;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0}
 #appTabs button.on{color:var(--rust);font-weight:600}
 #appTabs svg{width:24px;height:24px}
@@ -16834,8 +16834,14 @@ html.ros-app .pf-page{color:#4a3526}
 html.ros-app.ros-inset{--sat:0px !important;--sab:0px !important;--tabpad:6px !important;--tabbar:56px !important}
 /* Tab bar: 58pt of icons + labels, then only the home-indicator inset. */
 html.ros-app #appTabs{align-items:flex-start}
-html.ros-app #appTabs button{height:50px;min-height:50px;font-size:11.5px;gap:3px;color:#5f4e3e;padding-top:2px}
-html.ros-app #appTabs button.on{color:var(--rust-text)}
+/* Jan 1 2027 (Nick: "a color to distinguish the two sets of buttons"): the bar wears the city's header color, so it
+   never reads as one group with Swipe's round buttons. The open tab's icon sits on a cream pill. */
+html.ros-app #appTabs button{height:50px;min-height:50px;font-size:11.5px;gap:1px;color:rgba(251,246,234,.88);padding-top:3px}
+html.ros-app #appTabs button.on{color:#fbf6ea}
+html.ros-app #appTabs button.on svg{background:#fbf6ea;color:var(--water-dd)}
+html.ros-app #appTabs .tab-badge{box-shadow:0 0 0 1.5px #fbf6ea}
+/* A long press used to select the labels as text. */
+html.ros-app #appTabs,html.ros-app .sw-acts{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 /* Rows */
 .ar{align-items:flex-start;gap:14px;padding:12px;border-radius:16px;background:#fffaf0;border:1px solid #e4d8bd;color:#3a2a1e;margin:0 0 10px}
 .ar.tonight{border-color:var(--rust-line);box-shadow:inset 4px 0 0 var(--rust)}
@@ -17090,7 +17096,7 @@ html.ros-app .dayhead .count{font-size:14px}
 /* ===== APP LOOK, ROUND 3 (Dec 13 2026, Nick: "followers and following list needs work, still VERY small";
    tab bar still too tall). App only. */
 /* Tab bar: 50pt of icon + label, then half the home-indicator inset (Instagram/Spotify height). */
-html.ros-app #appTabs svg{width:24px;height:24px}
+html.ros-app #appTabs svg{width:22px;height:22px;padding:2px 14px;border-radius:13px;box-sizing:content-box}
 /* Profile head, tighter: avatar beside name, then big stat numbers. */
 html.ros-app .pf-page.ap-you .pf-head{padding:14px 16px 16px;gap:14px;align-items:center;flex-wrap:wrap}
 html.ros-app .pf-page.ap-you .pf-head > .av{width:68px;height:68px;min-width:68px;font-size:27px}
