@@ -1982,6 +1982,8 @@ def parse_kentonclub(html, today):
             year = today.year
             if mon and mon < today.month - 3:
                 year += 1
+            elif mon > today.month + 6:
+                year -= 1          # December still up in January (Jan 1 2027)
             date = f"{year}-{mon:02d}-{day:02d}" if mon else ""
             note = clean(m.group(3))
             lines = []
@@ -2098,6 +2100,8 @@ def parse_spareroom(html, today):
     year = today.year
     if mon < today.month - 3:
         year += 1
+    elif mon > today.month + 6:
+        year -= 1                  # events.htm still on December in January (Jan 1 2027): past, not eleven months off
     venue = "Spare Room"
     nb, addr = VENUE_INFO.get(venue, ("Cully", "4830 NE 42nd Ave"))
     shows, seen = [], set()

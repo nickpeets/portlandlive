@@ -332,7 +332,8 @@ var VERIFIED_ACTS = [
   'Bonzai and the Blues in the Night', 'Angus & Julia Stone', 'The Violet Crown Affair', 'DJ Hot Moon Vinyl', 'Cool Style Golf', 'The Brew',
   'Trabants', 'Six Sundays', "Mr. Vale's Math Class", 'Mr. Vale\u2019s Math Class', 'Carrie Clark and the Lonesome Lovers',
   'The Saloon Ensemble', 'Kris Deelane and The Hurt',
-  'Eric Blu & The Soul Revue', "Come On, Let's Go!", 'Come On, Let\u2019s Go!'
+  'Eric Blu & The Soul Revue', "Come On, Let's Go!", 'Come On, Let\u2019s Go!',
+  'Lydia Lunch', 'OC34N', 'SoRIAH', 'Patrick Stilwell', 'Big White Cloud', 'True Friend', 'Constant Lovers', 'Martyr Party', 'Taken by the Sky'
 ];
 var VERIFIED_RE = new RegExp('(^|[^\\w])(' + VERIFIED_ACTS.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=$|[^\\w])', 'ig');
 // The parts of a title that say something about the night, not who plays.
@@ -344,6 +345,11 @@ function plainBill(t, venue){
     .replace(/^["\u201c][^"\u201c\u201d]{3,60}["\u201d]\s+w\/\s+(?=.*(?:\sw\/|,))/i, '')                                    // "\"St Paddy's Day Assault\" w/ Red Panda Death March w/ Archvile, Maneater"
     .replace(/^[^:\/]{3,40}\s(?:metal|punk|hardcore|goth|ska)\s+show:\s+(?=[^:]*\s\/\s)/i, '')                              // "420 Stoner Metal Show: FarReaches / Hexecutioner"
     .replace(/^\d{2,4}\s+\/\s+(?=\S.*\s\/\s)/, '')                                                                        // "1967 / Bowlers and Spoons / Gipfel": a name with no letters blanked the whole bill
+    .replace(/([a-z]{3})\s+\d{1,2}(?::\d\d)?\s*[ap]m(?=\s*,\s*\S)/ig, '$1')                                                // "Landline 5pm, Powder Monkey"
+    .replace(/^([^~]{3,40}?)\s+~\s+.*\s+with\s+(?=[A-Z])/, '$1 w/ ')                                                       // "Lydia Lunch ~ The Need To Feed ~ A Hedonist's Guide ... with Constant Lovers"
+    .replace(/^.*\s[xX]\s.*\s[xX]\s.*$/, function(all){ return all.replace(/\s+[xX]\s+/g, ' / '); })                          // Tractor Tavern: "Swindler x Buzz Brump x CHONK", three bands or more
+    .replace(/([^,\/]{3})\s+&\s+DJ\s+[^,\/&+]{2,30}$/, '$1')                                                                 // "... with Constant Lovers & DJ Uhhcult": the band stays, DJs aren't bands
+    .replace(/\s*[-\u2013]\s*no\s+cover\s*!*$/i, '')                                                                    // "... with Bootleg Ridge-No Cover"
     .replace(/\s+a\s+celebration\s+of\s.*$/i, '')                                                                 // "... Celebrates Robert Burns A celebration of Scottish music, dance, and poetry!"
     .replace(/([a-z]{4})\.\s*$/, '$1')                                                                             // "..., and Emma's Revolution."
     .replace(/\s+[-\u2013]\s+karaoke\s+bar\s+world\s+tour$/i, '')                                                   // Angus & Julia Stone's tour name

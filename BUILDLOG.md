@@ -4,6 +4,16 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- December isn't next December; "A x B x C" is three bands
+The daily sorting check found 34 shows that had already happened listed again for December 2027 (Mohawk's "NYE: Wolf Parade", Beach Hut Deli's
+and Spare Room's Decembers): those pages print no year, and on New Year's Day their old rows read as eleven months off.
+`drop_last_year_rows` drops a row that is exactly a year after an archived show from the last 60 days at the same room, in every city.
+McMenamins is exempt: its event pages print the year, and its Dec 2027 nights are real. Spare Room's and Kenton's readers also no longer
+move a December page forward a year. Band names: Tractor Tavern writes bills as "Swindler x Buzz Brump x CHONK", which was one long name;
+three or more are split now. Also "Landline 5pm", "Bootleg Ridge-No Cover", and "X ~ show name ~ ... with Y & DJ Z". Sahara Lounge's booking notes
+("also asked ...", "sent text ...") stay out. Savior Complex (Funhouse Lounge) and Jack Grady are comedy; Kremwerk's T4T drag night is not music.
+"Sarah Julia 2027 Tour" folds into "Sarah Julia".
+
 ### 2027-01-01 -- Jester Brown's band page, set up by hand
 Nick claimed it and asked: "go ahead and set the page up for me". band_profiles.json holds what a band has published about itself (photo,
 bio, members, links, videos, older shows, the verified mark), keyed by act key; `bandProfileHtml` draws it on the website's band page and

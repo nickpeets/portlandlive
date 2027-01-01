@@ -3153,6 +3153,31 @@ def austin_check():
     print("  ok   austin                        " + ", ".join(f"{k} {len(v)}" for k, v in got.items()) + "; twins joined, PENDING dropped")
 
 
+def last_year_rows_check():
+    """Jan 1 2027: December shows still on a room's page, with no year, came back as next December."""
+    import tempfile, datetime as _dt
+    import build_shows as bs, scrape_venues as sv
+    row = lambda v, d, t, u="": {"venue": v, "date": d, "title": t, "venueUrl": u}
+    kenn = "https://www.mcmenamins.com/events/280098-opera-on-tap-portland"
+    with tempfile.TemporaryDirectory() as tmp:
+        arch = os.path.join(tmp, "archive.json")
+        with open(arch, "w", encoding="utf-8") as fh:
+            json.dump({"shows": [row("Mohawk", "2026-12-31", "NYE: Wolf Parade"), row("Kennedy School", "2026-12-11", "Opera On Tap Portland", kenn),
+                                 row("Mohawk", "2026-09-01", "Old One")]}, fh)
+        rows = [row("Mohawk", "2027-12-31", "NYE: Wolf Parade"), row("Mohawk", "2027-12-31", "Another Band"), row("Mohawk", "2027-01-09", "Born Twins"),
+                row("Kennedy School", "2027-12-11", "Opera On Tap Portland", kenn), row("Mohawk", "2027-09-01", "Old One")]
+        got = [r["title"] for r in bs.drop_last_year_rows(rows, arch, _dt.date(2027, 1, 1))]
+        none = bs.drop_last_year_rows(rows, os.path.join(tmp, "missing.json"), _dt.date(2027, 1, 1))
+    page = "<h1>December at the Spare Room</h1><ul><li>Sat 5th Norman Sylvester Band 9pm</li></ul>"
+    sr = [r["date"] for r in sv.parse_spareroom(page, _dt.date(2027, 1, 1))] + [r["date"] for r in sv.parse_spareroom(page, _dt.date(2026, 12, 1))]
+    twins = bs._tm_headliner("Sarah Julia 2027 Tour") == bs._tm_headliner("Sarah Julia")
+    if got != ["Another Band", "Born Twins", "Opera On Tap Portland", "Old One"] or len(none) != 5 or not twins or sr != ["2026-12-05"] * 2:
+        print(f"  FAIL last year's rows              {got} {len(none)} {twins} {sr}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   last year's rows              December left up in January isn't next December; McMenamins' real Dec 2027 nights stay")
+
+
 def sorting_pins_check():
     """Dec 29 2026 (Nick: sorting is ongoing "across markets"). Every title a review found sorted wrong is pinned in
     sorting/pins.json and must stay right, in every city, by the rules alone. A mended title keeps its address."""
@@ -3381,6 +3406,7 @@ if __name__ == "__main__":
     austin_check()
     austin_comedy_check()
     posters_check()
+    last_year_rows_check()
     sorting_pins_check()
     dec25_repair_check()
     lyonsden_stale_upcoming_check()
