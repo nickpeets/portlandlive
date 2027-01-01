@@ -164,11 +164,12 @@ def _out(items, today, comedy=False):
 def seetickets(room):
     """A See Tickets list on the room's own page (Great American, The Chapel, Hotel Utah)."""
     def read(text, today):
-        a, items = _a(), []
+        a, items, seen = _a(), [], set()
         for c in a._soup(text).select(".seetickets-list-event-container"):
             link, im = c.select_one(".event-title a[href], .title a[href]"), c.select_one("img.seetickets-list-view-event-image")
-            if not link:
+            if not link or link["href"] in seen:      # Load More adds to the page, so each look holds the last one too
                 continue
+            seen.add(link["href"])
             title, sup = a._txt(link), _re.sub(r"(?i)^(supporting talent:|with|w/)\s*", "", a._txt(c.select_one(".supporting-talent")))
             if sup and sup.lower() not in title.lower():
                 title += f" (w/ {sup})"
@@ -324,7 +325,10 @@ def castro(comedy):
 
 
 def parse_warfield(text, today):
+    """Its Load More button's own address gives the whole list at once, a JSON string of the page's markup."""
+    import json as _json
     a, items = _a(), []
+    text = _json.loads(text) if (text or "").lstrip().startswith('"') else text
     for c in a._soup(text).select(".entry.warfield"):
         link, im, tix = c.select_one("h3 a[href]"), c.select_one(".thumb img[src]"), c.select_one("a.btn-tickets[href]")
         sup = _re.sub(r"(?i)^with ", "", a._txt(c.select_one(".title h4")))
@@ -467,7 +471,7 @@ def parse_makeout(text, today):
 
 
 SOURCES = [
-    {"name": "Great American Music Hall (See Tickets)", "parser": seetickets("Great American Music Hall"), "urls": ["https://gamh.com/calendar/"]},
+    {"name": "Great American Music Hall (See Tickets)", "browser": {"settle_s": 6, "click_next": ".seetickets-load-more-btn", "times": 5}, "parser": seetickets("Great American Music Hall"), "urls": ["https://gamh.com/calendar/"]},
     {"name": "The Chapel (See Tickets)", "parser": seetickets("The Chapel"), "urls": ["https://thechapelsf.com/music/"]},
     {"name": "Hotel Utah Saloon (See Tickets)", "parser": seetickets("Hotel Utah Saloon"), "urls": ["https://www.hotelutah.com/calendar/"]},
     {"name": "Yoshi's (calendar)", "parser": parse_yoshis, "urls": ["https://yoshis.com/events/calendar"]},
@@ -476,7 +480,7 @@ SOURCES = [
     {"name": "The Midway (calendar)", "parser": parse_midway, "urls": ["https://themidwaysf.com/events/"]},
     {"name": "The Lost Church (calendar)", "parser": parse_lostchurch, "urls": ["https://thelostchurch.org/san-francisco/"]},
     {"name": "Club Fox (calendar)", "parser": parse_clubfox, "urls": ["https://clubfoxrwc.com/"]},
-    {"name": "Sweetwater Music Hall (RHP)", "parser": readers.rhp("Sweetwater Music Hall", "sweetwater-music-hall"), "urls": ["https://sweetwatermusichall.com/events/"]},
+    {"name": "Sweetwater Music Hall (RHP)", "parser": readers.rhp("Sweetwater Music Hall", "sweetwater-music-hall"), "urls": ["https://sweetwatermusichall.org/events/?view=list"]},
     {"name": "The Starry Plough (RHP)", "parser": readers.rhp("The Starry Plough", "the-starry-plough-pub"), "urls": ["https://www.thestarryplough.com/"]},
     {"name": "Boom Boom Room (RHP)", "parser": readers.rhp("Boom Boom Room", "client-club-demo"), "urls": ["https://boomboomroom.com/events/"]},
     {"name": "The Function (SeatEngine)", "parser": readers.seatengine("The Function", "https://the-function.seatengine-sites.com/events", TZ), "urls": ["https://the-function.seatengine-sites.com/events"]},
@@ -491,16 +495,16 @@ SOURCES = [
     {"name": "El Rio (Tockify)", "parser": tockify("El Rio", "elriosf2", "https://www.elriosf.com/home"), "urls": ["https://tockify.com/api/ngevent?max=200&calname=elriosf2&startms=1798761600000"]},
     {"name": "DNA Lounge (calendar)", "parser": parse_dna, "urls": ["https://cdn.dnalounge.com/calendar/dnalounge.ics"]},
     {"name": "Make-Out Room (calendar)", "parser": parse_makeout, "urls": ["https://www.makeoutroom.com/events"]},
-    {"name": "Brick & Mortar Music Hall (TicketWeb)", "parser": ticketweb("Brick & Mortar Music Hall"), "urls": ["https://www.brickandmortarmusic.com/calendar/"]},
-    {"name": "Neck of the Woods (TicketWeb)", "parser": ticketweb("Neck of the Woods"), "urls": ["https://www.neckofthewoodssf.com/calendar/"]},
-    {"name": "August Hall (TicketWeb)", "parser": ticketweb("August Hall"), "urls": ["https://www.augusthallsf.com/"]},
+    {"name": "Brick & Mortar Music Hall (TicketWeb)", "parser": ticketweb("Brick & Mortar Music Hall"), "urls": ["https://www.brickandmortarmusic.com/calendar/", "https://www.brickandmortarmusic.com/page/2/"]},
+    {"name": "Neck of the Woods (TicketWeb)", "parser": ticketweb("Neck of the Woods"), "urls": ["https://www.neckofthewoodssf.com/calendar/", "https://www.neckofthewoodssf.com/calendar/page/2/", "https://www.neckofthewoodssf.com/calendar/page/3/"]},
+    {"name": "August Hall (TicketWeb)", "parser": ticketweb("August Hall"), "urls": ["https://www.augusthallsf.com/", "https://www.augusthallsf.com/page/2/", "https://www.augusthallsf.com/page/3/"]},
     {"name": "Bimbo's 365 Club (TicketWeb)", "parser": ticketweb("Bimbo's 365 Club"), "urls": ["https://bimbos365club.com/"]},
-    {"name": "Uptown Theatre Napa (TicketWeb)", "parser": ticketweb("Uptown Theatre Napa"), "urls": ["https://www.uptowntheatrenapa.com/events"]},
+    {"name": "Uptown Theatre Napa (TicketWeb)", "parser": ticketweb("Uptown Theatre Napa"), "urls": ["https://uptowntheatrenapa.com/events/", "https://uptowntheatrenapa.com/events/page/2/", "https://uptowntheatrenapa.com/events/page/3/", "https://uptowntheatrenapa.com/events/page/4/"]},
     {"name": "The Castro Theatre (comedy)", "parser": castro(True), "urls": ["https://thecastro.com/event_category/comedy"]},
     {"name": "The Castro Theatre (music)", "parser": castro(False), "urls": ["https://thecastro.com/event_category/music"]},
-    {"name": "The Warfield (calendar)", "parser": parse_warfield, "urls": ["https://www.thewarfieldtheatre.com/events"]},
+    {"name": "The Warfield (calendar)", "parser": parse_warfield, "urls": ["https://www.thewarfieldtheatre.com/events/events_ajax/0?category=0&venue=0&team=0&exclude=&per_page=200&came_from=event-list-page"]},
     {"name": "Paramount Theatre Oakland (calendar)", "parser": parse_paramount_oakland, "urls": ["https://www.paramountoakland.org/events"]},
-    {"name": "Rancho Nicasio (Tribe)", "parser": parse_rancho, "urls": ["https://ranchonicasio.com/"]},
+    {"name": "Rancho Nicasio (Tribe)", "parser": parse_rancho, "urls": ["https://ranchonicasio.com/", "https://ranchonicasio.com/events/list/page/2/?shortcode=f0b1cb7d"]},
     {"name": "Bankhead Theater (calendar)", "parser": parse_bankhead, "urls": ["https://livermorearts.org/event-list/"]},
     {"name": "Keys Jazz Bistro (tickets)", "parser": parse_keys, "urls": ["https://keysjazzbistro.com/upcoming-shows/"]},
     {"name": "Cheaper Than Therapy (calendar)", "parser": parse_cheaper, "urls": ["https://tickets.cttcomedy.com/events/"]},
@@ -512,6 +516,8 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # bayarea/captures/, and `python3 new_city.py readers bayarea` says which reader fits.
 CAPTURE = [             # pages to look at while writing a room's reader (saved to bayarea/captures)
+    ("sweetwater-list", "https://sweetwatermusichall.org/events/?view=list"),
+    ("guild-calendar", "https://www.guildtheatre.com/calendar"),
     ("hopmonk-eventim", "https://wl.eventim.us/HopMonkNovato"),
     ("kilowatt-dice", "https://dice.fm/event/ekoyq2-disco-dive-dj-night-30th-dec-kilowatt-san-francisco-tickets"),
     ("knockout-page", "https://theknockoutsf.com/"),
