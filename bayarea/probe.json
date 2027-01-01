@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:06:40+00:00",
+  "at": "2027-01-01T11:11:21+00:00",
   "center": "37.7749,-122.4194",
   "radius": {
     "15": {
@@ -186,68 +186,59 @@
   },
   "aeg_ids": [],
   "captures": {
-    "biscuits-json": {
-      "url": "https://www.biscuitsandblues.com/find-a-show?format=json",
-      "bytes": 2377026,
+    "hopmonk-eventim": {
+      "url": "https://wl.eventim.us/HopMonkNovato",
+      "bytes": 77572,
+      "via": "plain",
+      "hints": [
+        "eventim",
+        "eventim",
+        "seetickets.us"
+      ],
+      "aeg_ids": []
+    },
+    "kilowatt-dice": {
+      "url": "https://dice.fm/event/ekoyq2-disco-dive-dj-night-30th-dec-kilowatt-san-francisco-tickets",
+      "bytes": 268121,
+      "via": "plain",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
+    },
+    "knockout-page": {
+      "url": "https://theknockoutsf.com/",
+      "bytes": 197033,
       "via": "plain",
       "hints": [
         "squarespace",
+        "squarespace",
+        "dice.fm",
         "eventbrite.com",
+        "google.com/calendar",
         "squarespace"
       ],
       "aeg_ids": []
     },
-    "dawnclub-json": {
-      "url": "https://www.dawnclub.com/music?format=json",
-      "bytes": 268716,
+    "presidio": {
+      "url": "https://www.presidiotheatre.org/shows/",
+      "bytes": 291329,
       "via": "plain",
       "hints": [
-        "eventbrite.com",
-        "squarespace"
+        "eventbrite.com"
       ],
       "aeg_ids": []
     },
-    "knockout-json": {
-      "url": "https://theknockoutsf.com/calendar2?format=json",
-      "bytes": 19406,
+    "gilman-page": {
+      "url": "https://www.924gilman.org/",
+      "bytes": 425458,
       "via": "plain",
       "hints": [
-        "squarespace"
+        "static.wixstatic"
       ],
       "aeg_ids": []
     },
-    "benders-json": {
-      "url": "https://www.bendersbar.com/events?format=json",
-      "bytes": 25555,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "soundroom-json": {
-      "url": "https://www.soundroom.org/events?format=json",
-      "bytes": 242386,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "elrio-home": {
-      "url": "https://www.elriosf.com/home",
-      "bytes": 176150,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace",
-        "tockify"
-      ],
-      "aeg_ids": []
-    },
-    "ivyroom-shows": {
+    "ivyroom-vp": {
       "url": "https://www.ivyroom.com/shows",
       "bytes": 225394,
       "via": "plain",
@@ -256,89 +247,6 @@
         "squarespace",
         "squarespace",
         "venuepilot"
-      ],
-      "aeg_ids": []
-    },
-    "ashkenaz-shows": {
-      "url": "https://www.ashkenaz.com/shows",
-      "bytes": 190542,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "venuepilot",
-        "venuepilot",
-        "squarespace",
-        "venuepilot"
-      ],
-      "aeg_ids": []
-    },
-    "piedmont-json": {
-      "url": "https://piedmontpiano.com/calendar?format=json",
-      "bytes": 1007587,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "hopmonk-music": {
-      "url": "https://www.hopmonk.com/livemusic",
-      "bytes": 222388,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "eventim",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "kilowatt-json": {
-      "url": "https://kilowattbar.com/events?format=json",
-      "bytes": 12030,
-      "via": "plain",
-      "hints": [
-        "dice.fm",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "tommyts-events": {
-      "url": "https://tommyts-com.seatengine.com/events",
-      "bytes": 350127,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "function-events": {
-      "url": "https://the-function.seatengine-sites.com/events",
-      "bytes": 6166,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "dna-ics": {
-      "url": "https://cdn.dnalounge.com/calendar/dnalounge.ics",
-      "bytes": 222779,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "gilman-showslinger": {
-      "url": "https://www.924gilman.org/shows",
-      "error": "TLSHTTPError: HTTP 404 from https://www.924gilman.org/shows"
-    },
-    "foxoakland2": {
-      "url": "https://thefoxoakland.com/listings/",
-      "error": "TLSHTTPError: HTTP 404 from https://thefoxoakland.com/listings/"
-    },
-    "independent2": {
-      "url": "https://www.theindependentsf.com/calendar/",
-      "bytes": 120447,
-      "via": "plain",
-      "hints": [
-        "ticketweb.com"
       ],
       "aeg_ids": []
     }
