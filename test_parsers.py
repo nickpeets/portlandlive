@@ -2603,6 +2603,41 @@ def city_health_check():
     print("  ok   city health                   dead, blank, half-read, stuck and running-dry rooms all named; Portland's tables untouched")
 
 
+def record_stores_check():
+    """Jan 1 2027: in-stores at Easy Street Records (Seattle) and Waterloo Records (Austin). Both samples are rebuilt from
+    the pages' text, so they also try other tag layouts."""
+    import datetime as _dt
+    import city_seattle as cs, city_austin as ca
+    T, bad = _dt.date(2027, 1, 1), []
+    want = [("2027-01-09", "7:00 PM", "Princess Pulpit Live In-Store", "Free", "All Ages"),
+            ("2027-03-13", "7:00 PM", "Carissa's Wierd Live In-Store", "Free", "")]
+    page = ("<article><h1>IN-STORE EVENTS AT EASY STREET RECORDS</h1><p>Princess Pulpit Live In-Store</p><p>1/9/27 @ 7pm</p><p>Free &amp; All Ages</p>"
+            "<p>Music Quiz<br>Free to Play! All Ages! Kitchen Open Late (7:00PM)<br>1st Round: 6:30PM<br>2nd Round: 7:30PM</p><p>1/11/27</p>"
+            "<p>Carissa's Wierd Live In-Store</p><p>3/13/27 @ 7pm</p><p>Performance is Free;<br>to attend the Meet &amp; Greet, preorder</p>"
+            "<p>PAST IN-STORES ARCHIVE:</p><p>2018 In-Stores</p></article>")
+    for p in (page, page.replace("</p><p>", "<br>"), page.replace("Pulpit Live", "Pulpit<br>Live"), page.replace("1/9/27 @ 7pm", "<b>1/9/27</b> @ <i>7pm</i>")):
+        got = [(r["date"], r["time"], r["title"], r.get("price", ""), r["age"]) for r in cs.parse_easystreet(p, T)]
+        if got != want:
+            bad.append(f"easy street {got}")
+    post = lambda t, d, body="": (f'<entry><published>{d}T10:00:00-06:00</published><link rel="alternate" href="https://waterloorecords.com/blogs/store-events/x"/>'
+                                  f'<title>{t}</title><content type="html"><![CDATA[{body}]]></content></entry>')
+    feed = '<?xml version="1.0"?><feed><title>Waterloo Records - Store Events</title>' + "".join([
+        post("HAPPY HOLIDAYS AUSTIN!", "2026-12-30"),
+        post("WOMEN ON A MISSION Live Broadcast at Waterloo: Thursday, December 31st at 11:00am", "2026-12-29"),
+        post("JANE WIEDLIN Book Signing at Waterloo: Friday, February 19th at 7:00pm", "2026-12-29"),
+        post("THE WELL In-Store Performance &amp; Record Signing at Waterloo: Thursday, January 14th at 5:00pm", "2026-12-29",
+             '<img src="https://cdn.shopify.com/s/files/1/a/well.jpg?v=1">'),
+        post("VOXTROT In-Store Performance at Waterloo: Friday, February 27th at 5:30pm", "2026-02-10")]) + "</feed>"
+    got = [(r["date"], r["time"], r["title"], r["imageUrl"]) for r in ca.parse_waterloo(feed, T)]
+    if got != [("2027-01-14", "5:00 PM", "THE WELL In-Store Performance & Record Signing", "https://cdn.shopify.com/s/files/1/a/well.jpg")]:
+        bad.append(f"waterloo {got}")
+    if bad:
+        print("  FAIL record stores:", *bad, sep="\n    ")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print("  ok   record stores                 Easy Street's in-stores, Waterloo's feed without signings, broadcasts or last year's posts")
+
+
 def seattle_dec31_check():
     """Dec 31 2026: the Triple Door's January was never opened, and a month grid's last cells are the next month's
     first days; Little Red Hen's next month is cal_jan27.html; Darrell's and Egan's typed lists."""
@@ -3014,6 +3049,64 @@ def show_kinds_check():
         print("GATE FAILURE")
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
+
+def denver_check():
+    """Jan 1 2027: Denver's own readers, against pages saved that day; then its title rules and venue names."""
+    import datetime as _dt
+    import city_denver as cd
+    T = _dt.date(2027, 1, 1)
+    rooms = {"comedyworks": cd.parse_comedyworks, "oriental": cd.parse_oriental, "hq": cd.holdmyticket("HQ", "https://www.hqdenver.com/"), "nissis": cd.parse_nissis,
+             "buffalorose": cd.parse_buffalorose, "lonetree": cd.parse_lonetree, "z2": cd.parse_z2,
+             "comedyworks-month": cd.comedyworks_month, "federal": cd.parse_federal, "caribou": cd._sq_page("The Caribou Room", "https://www.thecaribouroom.com"),
+             "blackbox": cd.parse_blackbox, "seventhcircle": cd.parse_seventhcircle, "velvetelk": cd.parse_velvetelk, "swallowhill": cd.parse_swallowhill, "dcl": cd.parse_dcl}
+    want = {
+        'comedyworks': (4, '2027-01-02', '', 'Mike Finoia'),
+        'oriental': (3, '2027-01-01', '7:00 PM', 'Unholy Matrimony (w/ Draghoria, Condemned to Burn, Matt WiddlyWah, and Awake In Ashes)'),
+        'hq': (3, '2027-01-01', '7:00 PM', 'Anti Omega (w/ Night Terrors + Mood Swinger)'),
+        'nissis': (3, '2027-01-02', '', 'Rubber Souls: Celebrating the music of The Beatles'),
+        'buffalorose': (3, '2027-01-02', '7:00 PM', 'Hillbilly Demons & Williams Brothers Band'),
+        'lonetree': (3, '2027-01-08', '7:30 PM', "Gerald Albright's Lone Tree Sessions: Fred Wesley and the New JBs"),
+        'z2': (2, '2027-01-02', '8:00 PM', 'Pickin on the Dead ft Special Guests Andy Reiner & Bill McKay with Bouldergrass'),
+        'comedyworks-month': (4, '2027-01-02', '', 'Mike Finoia'),
+        'federal': (5, '2027-01-08', '7:00 PM', 'Tributes to Soundgarden & Audioslave and Pearl Jam'),
+        'caribou': (2, '2027-01-16', '7:00 PM', 'The B-Line Tour FEAT 3420 & pheel'),
+        'blackbox': (2, '2027-01-01', '9:00 PM', "The Widdler w/ ChefWamp, Sub.mission Residents (New Year's Day)"),
+        'seventhcircle': (3, '2027-01-01', '8:00 PM', 'KID SENSAI, RAIS SCUDWORTH, ITZIA, GODSDRUNKESTDRIVER, KIWI, MOCHA'),
+        'velvetelk': (3, '2027-01-02', '', 'The Good Kind'),
+        'swallowhill': (3, '2027-01-08', '', 'Taylor Sims Band & Something To Say'),
+        'dcl': (3, '2027-01-02', '6:00 PM', 'Saturday Early Show'),
+    }
+    bad = []
+    for n, f in rooms.items():
+        rows = f(open(os.path.join(FIX, f"denver-{n}.html"), encoding="utf-8").read(), T)
+        got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
+        bad += [(n, got)] if got != want[n] else []
+        bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cd.VENUES][:1]
+    t = cd.tidy([{"title": x, "venue": "x", "date": "2027-02-%02d" % (i + 1), "time": "8:00 PM"} for i, x in enumerate(
+        ["Laszewo (16 and Over)", "Patema - Ages 16+", "Broadway Rave - 18+", "Emo Night Karaoke"])])
+    if [(r["title"], r.get("age", "")) for r in t] != [("Laszewo", "16+"), ("Patema", "16+"), ("Broadway Rave", "18+")]:
+        bad.append(("titles", t))
+    for a, b in (("Paramount Theatre", "Paramount Theatre Denver"), ("Fox Theatre & Cafe", "Fox Theatre Boulder"), ("The Basement at Club Vinyl", "Club Vinyl")):
+        if cd.clean_tm_venue(a) != b or b not in cd.VENUES:
+            bad.append(("names", a, cd.clean_tm_venue(a)))
+    import json as _json
+    import build_city as _bc
+    _bc.set_clock(cd)
+    sq = _json.dumps({"website": {"timeZone": "America/New_York"}, "upcoming": [{"title": "The Munchies", "startDate": 1798857000593, "fullUrl": "/a"}]})
+    got = [(r["date"], r["time"]) for r in cd._sq("Herb's", "https://www.herbsbar.com/x")(sq, T)]
+    if got != [("2027-01-01", "9:30 PM")]:
+        bad.append(("Squarespace clock", got))
+    _bc.set_clock(type("P", (), {"TZ": "America/Los_Angeles"}))
+    if cd._page_times("<p>Saturday, Jan 02 2027 6:30PM</p><p>Saturday, Jan 02 2027 8:45PM</p><p>Friday, Jan 01 2027 7:00PM</p>", "2027-01-02") != ["6:30 PM", "8:45 PM"]:
+        bad.append(("two shows a night",))
+    if not cd.ADD_ON.search("Paramount Theatre Club Seating: David Spade") or cd.ADD_ON.search("David Spade: I Got A Feel For It"):
+        bad.append(("club seats",))
+    if bad:
+        print(f"  FAIL denver                        {bad}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   denver                        {len(rooms)} readers, titles and venue names")
+
 
 def bayarea_check():
     """Jan 1 2027: the Bay Area's own readers, against pages saved that day; then its title rules and room names."""
@@ -3472,6 +3565,11 @@ def venue_hunt_portland_check():
                ("Rock Creek Tavern", "Open Bluegrass Jam", "7:00 PM", False),
                ("Rock Creek Tavern", 'The BundyBand "Sweet Preserves" Jazz Band', "8:00 PM", False)]:
         bad.append(f"mcmenamins {got}")
+    got = sv.unread_reports(["High Limit Room (Afton)", "Alberta Street Pub", "Realm (realmpdx.com)"], [{"venue": "Realm"}],
+                            {"High Limit Room (Afton)": "ChallengeError: challenge status 202"})
+    if got != [("High Limit Room (Afton)", "could not be read: ChallengeError: challenge status 202"),
+               ("Alberta Street Pub", "could not be read: no answer")]:
+        bad.append(f"a venue that never opened must be named {got}")
     if bad:
         print("  FAIL venue hunt portland:", *bad, sep="\n    ")
         print("GATE FAILURE")
@@ -3632,6 +3730,7 @@ if __name__ == "__main__":
     city_archive_check()
     city_health_check()
     seattle_dec31_check()
+    record_stores_check()
     seattle_whole_lists_check()
     seattle_comedy_check()
     every_city_check()
@@ -3647,6 +3746,7 @@ if __name__ == "__main__":
     austin_check()
     austin_comedy_check()
     bayarea_check()
+    denver_check()
     posters_check()
     last_year_rows_check()
     sorting_pins_check()

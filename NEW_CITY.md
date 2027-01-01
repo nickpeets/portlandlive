@@ -82,6 +82,10 @@ comedy"). Leave the website link and the app line off until the city is open. Bi
 <City>, every night / <room> to <room>, N+ rooms / GO SEE LIVE MUSIC!" The website link goes on the
 accounts, and the first post goes out, only once the city is live.
 
+**New installs open on their own city** (Nick, Jan 1 2027: "it should already be on Denver"). The phone's clock picks it near the top of
+index.html ('America/Denver':'den'): add the city there if it is the only one in its time zone; if a second city opens in a zone, take
+that line out and those phones get the one question, "Where do you go to shows?". A launch post never says "tap PDX".
+
 ## 5b. The launch campaign, planned before the city opens
 
 Nick, Dec 31 2026: "whenever we open up a new city ... we need to schedule a marketing campaign full of social posts and
@@ -104,7 +108,10 @@ to have a presence." Every city gets one, and Nick approves it as one batch.
 ## 6. Open it (only after Nick says yes)
 
 1. `python3 new_city.py open <key>` on the branch: search engines, footer, app links, sitemap line.
-2. Squash-merge the branch into main (the saved pages would bloat its history).
+2. Just before the merge, add the city to the Thursday email (the newsletter_city_add line in section 7). A new member
+   starts on the city they joined from, already ticked, only if that city has its row; without it they land on Portland's.
+   Nobody who is already a member is added (Nick, Jan 1 2027). Then squash-merge the branch into main (the saved pages
+   would bloat its history).
 3. Run supabase/schema-band-alerts-<key>.sql in Supabase.
 4. Run the city's listings job once, then repeat the hand check on the real site.
 5. On This Day: the first stories in history/<key>.json (rules: history/MEDIA.md), then a daily task like Seattle's (section 7).
