@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T10:04:28+00:00",
+  "generated": "2027-01-01T11:09:55+00:00",
   "city": "Seattle",
   "source": "Ticketmaster + venue feeds",
   "counts": {
@@ -10,6 +10,26 @@
     "checked": "2027-01-01",
     "items": [
       {
+        "venue": "Central Saloon",
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 30,
+        "since": "2027-01-01",
+        "drops": "2027-01-09",
+        "days": 0,
+        "why": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
+      },
+      {
+        "venue": "Laughs Comedy Club",
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 91,
+        "since": "2027-01-01",
+        "drops": "2027-01-09",
+        "days": 0,
+        "why": "ChallengeError: challenge signature 'One moment' from https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100"
+      },
+      {
         "venue": "Little Red Hen",
         "kind": "zero",
         "scraped": 0,
@@ -18,6 +38,21 @@
         "drops": "2027-01-08",
         "days": 1,
         "why": ""
+      },
+      {
+        "venue": "The Royal Room",
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 46,
+        "since": "2027-01-01",
+        "drops": "2027-01-09",
+        "days": 0,
+        "why": "ConnectTimeout: HTTPSConnectionPool(host='theroyalroomseattle.com', port=443): Max retries exceeded with url: /calendar/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='t"
+      },
+      {
+        "venue": "Resale ticket list",
+        "kind": "note",
+        "text": "Vivid's list didn't come; 593 links kept from 2027-01-01, dropped after 3 days."
       }
     ]
   },
