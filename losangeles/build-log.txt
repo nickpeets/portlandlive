@@ -1,68 +1,286 @@
 Los Angeles: build for 2027-01-01
-  WARN: Ticketmaster: fetch failed on page 0: HTTPError: HTTP Error 429: Too Many Requests
-  WARN: Ticketmaster losangeles|music: got 875 events (last good: 1171) -- kept 298 from the last good pull (2027-01-01)
-  Ticketmaster: 0 skipped as rescheduled (venue date kept), 11 skipped as cancelled/offsale
-  Ticketmaster: 1403 events -> 45 matched to venue rows, 1244 added
-  Not shows: 5 row(s) dropped
+  The Comedy Store (calendar): 269 shows
+  WARN: Laugh Factory (calendar): ChallengeError: challenge status 403 from https://www.laughfactory.com/hollywood (https://www.laughfactory.com/hollywood)
+  Laugh Factory (calendar): 0 shows
+  WARN: UCB Theatre (calendar): HTTPError: 520 Server Error: <none> for url: https://ucbcomedy.com/shows/los-angeles/ (https://ucbcomedy.com/shows/los-angeles/)
+  UCB Theatre (calendar): 0 shows
+  Dynasty Typewriter (calendar): 35 shows
+  Flappers (calendar): 180 shows
+  HaHa Comedy Club (calendar): 24 shows
+  The Ice House (Tockify): 144 shows
+  The Elysian (calendar): 145 shows
+  The Comedy Chateau (calendar): 31 shows
+  The Crow (Eventbrite): 0 shows
+  Westside Comedy Theater (calendar): 20 shows
+  Lodge Room (calendar): 76 shows
+  note: next-month button failed (TimeoutError); kept 1 month(s)
+  Zebulon (DICE): 23 shows
+  note: next-month button failed (TimeoutError); kept 1 month(s)
+  Sid The Cat Auditorium (DICE): 10 shows
+  Gold-Diggers (calendar): 42 shows
+  Permanent Records Roadhouse (calendar): 22 shows
+  note: next-month button failed (TimeoutError); kept 1 month(s)
+  The Mint (calendar): 17 shows
+  McCabe's Guitar Shop (calendar): 22 shows
+  Sam First (calendar): 18 shows
+  Vibrato Grill Jazz (calendar): 26 shows
+  The World Stage (Tockify): 94 shows
+  Harvelle's (calendar): 26 shows
+  Redwood Bar (calendar): 6 shows
+  Redwood Bar (month): 19 shows
+  1720 (RHP): 23 shows
+  The Bellwether (calendar): 33 shows
+  Whisky A Go Go (TicketWeb): 89 shows
+  note: next-month button failed (TimeoutError); kept 1 month(s)
+  Catch One (DICE): 13 shows
+  note: next-month button failed (TimeoutError); kept 1 month(s)
+  The Paramount Boyle Heights (DICE): 2 shows
+  note: next-month button failed (TimeoutError); kept 1 month(s)
+  The Goldfish (DICE): 1 shows
+  Troubadour (calendar): 0 shows
+  WARN: Ticketmaster losangeles|comedy: got 134 events (last good: 230) -- kept 96 from the last good pull (2027-01-01)
+  Further Out: 44 Ticketmaster events; rooms we don't carry: Lands End Berth 60 at AltaSea (San Pedro) 1
+  note: Ticketmaster says 2027-01-23 but 1720 lists 2026-11-06 -- 'Klangkarussell - Ages 18+'; keeping the venue's date
+  Ticketmaster: 1 skipped as rescheduled (venue date kept), 11 skipped as cancelled/offsale
+  Ticketmaster: 1368 events -> 176 matched to venue rows, 1077 added
+  Tidied titles: 2487 rows -> 2447
+  Not shows: 29 row(s) dropped
+      - The Comedy Store: Sunday Potluck Hosted by Mikey McDonald (w/ Mikey McDonald)
+      - The Comedy Store: Monday Potluck Hosted by Jeremiah Watkins (w/ Jeremiah Watkins)
+      - The Comedy Store: Potluck: Friends & Family (w/ Jeremiah Watkins)
+      - The Comedy Store: Sunday Potluck Hosted by Shane Bianchi (w/ Shane Bianchi)
+      - The Comedy Store: Potluck: Friends & Family
+      - The Comedy Store: Monday Potluck
+      - The Comedy Store: Sunday Potluck
+      - The Comedy Store: Potluck: Friends & Family
+      - The Comedy Store: Monday Potluck
+      - The Comedy Store: Sunday Potluck
+      - The Comedy Store: Potluck: Friends & Family
+      - The Comedy Store: Monday Potluck
+      - The Comedy Store: Sunday Potluck
+      - The Comedy Store: Potluck: Friends & Family
+      - The Comedy Store: Monday Potluck
+      - The Comedy Store: Potluck: Friends & Family
+      - The Comedy Store: Monday Potluck
+      - The Comedy Store: Potluck: Friends & Family
+      - The Comedy Store: Monday Potluck
+      - The Comedy Store: Sunday Potluck
+      - The Comedy Store: Potluck: Friends & Family
+      - The Comedy Store: Monday Potluck
+      - The Comedy Store: Sunday Potluck
+      - The World Stage: Film Screening - "Up From the Ashes: The Fire This Time (William Roper on musicians impacted by Eaton Fires)
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
       - The Regent Theater: Emo Night Karaoke
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
-  Show kinds: {'other': 17, 'music': 6}
-  Ticketmaster: 2 resale-only links replaced with the venue's own page
-  Vivid: 1104 catalog nights at our rooms -> 535 resale links
+  Show kinds: {'music': 7, 'other': 33, 'comedy': 3}
+  Ticketmaster: 133 resale-only links replaced with the venue's own page
+  Multi-show nights: 8 row(s) carry more than one show time (early + late)
+  dawn time: 'Clint Rosemond Presents Annual Dexter Gordon Birthday Concert' @ The World Stage 2027-02-26 8:00 AM -> 8:00 PM
+  Left out: 75 show(s) at excluded rooms
+  Further Out: 46 show(s) at 5 rooms
+  Address kept: 2027-01-02-the-regent-theater-skabashed-ft-dskarados-happy-drunk-cartel-bill-skasby-more -> 2027-01-02-the-regent-theater-skabashed-ft-dskarados-happy-drunk-cartel-bill-skasby-more-18
+  Address kept: 2027-01-07-the-regent-theater-tall-black-guy-with-special-guests-dibiase-linafornia-i4kt -> 2027-01-07-the-regent-theater-tall-black-guy-with-special-guests-dibiase-linafornia-i4kt-18
+  Address kept: 2027-01-09-el-rey-theatre-josh-fawaz -> 2027-01-09-el-rey-theatre-josh-fawaz-ages-18
+  Address kept: 2027-01-09-the-bellwether-conan-o-brien-the-vigodas-w-olas-perdidas -> 2027-01-09-the-bellwether-conan-o-brien-the-vigodas
+  Address kept: 2027-01-14-the-bellwether-greensky-bluegrass-w-magoo -> 2027-01-14-the-bellwether-greensky-bluegrass
+  Address kept: 2027-01-15-the-fonda-theatre-twinsick -> 2027-01-15-the-fonda-theatre-twinsick-ages-18
+  Address kept: 2027-01-16-roxy-theatre-seth-david -> 2027-01-16-roxy-theatre-seth-david-18-and-over
+  Address kept: 2027-01-16-shrine-auditorium-d-o-d -> 2027-01-16-shrine-auditorium-d-o-d-ages-18
+  Address kept: 2027-01-16-the-bellwether-sister-nancy-the-fully-fullwood-band-w-dj-mysta-crooks -> 2027-01-16-the-bellwether-sister-nancy-the-fully-fullwood-band
+  Address kept: 2027-01-29-echoplex-emo-night-brooklyn -> 2027-01-29-echoplex-emo-night-brooklyn-21
+  Address kept: 2027-01-30-bmo-stadium-mau-p-presents-generation-rebrand -> 2027-01-30-bmo-stadium-mau-p-presents-generation-rebrand-18-and-over
+  Address kept: 2027-02-06-1720-system-error-artifakts-parkbreezy -> 2027-02-06-1720-system-error-artifakts-parkbreezy-ages-18
+  Address kept: 2027-02-17-the-bellwether-fink-w-maggie-koerner -> 2027-02-17-the-bellwether-fink
+  Address kept: 2027-03-06-the-torch-at-la-coliseum-insomniac-presents-alan-walker-legend-of-atlantis-tour -> 2027-03-06-the-torch-at-la-coliseum-insomniac-presents-alan-walker-legend-of-atlantis-tour-ages-18
+  Address kept: 2027-03-11-the-bellwether-49-winchester -> 2027-03-11-the-bellwether-49-winchester-change-of-plans-tour
+  Address kept: 2027-03-12-exchange-la-3ballmty-360 -> 2027-03-12-exchange-la-3ballmty-360-ages-21
+  Address kept: 2027-03-16-lodge-room-helena-deland-w-le-ren -> 2027-03-16-lodge-room-helena-deland
+  Address kept: 2027-03-18-the-bellwether-david-kushner -> 2027-03-18-the-bellwether-david-kushner-world-tour
+  Address kept: 2027-03-19-the-bellwether-calema -> 2027-03-19-the-bellwether-calema-origin-tour
+  Address kept: 2027-03-20-exchange-la-miss-bashful-360 -> 2027-03-20-exchange-la-miss-bashful-360-ages-21
+  Address kept: 2027-03-20-the-bellwether-winyah -> 2027-03-20-the-bellwether-winyah-right-here-right-now-tour
+  Address kept: 2027-03-26-lodge-room-bayaan-the-safar-tour -> 2027-03-26-lodge-room-bayaan
+  Address kept: 2027-04-01-lodge-room-gus-dapperton-4-dear-life-tour-w-the-booyah-kids -> 2027-04-01-lodge-room-gus-dapperton
+  Address kept: 2027-04-15-the-bellwether-molly-santana -> 2027-04-15-the-bellwether-molly-santana-black-punk-tour
+  Address kept: 2027-04-22-the-bellwether-klangphonics -> 2027-04-22-the-bellwether-klangphonics-the-zest-tour
+  Address kept: 2027-06-12-the-bellwether-hippie-sabotage -> 2027-06-12-the-bellwether-hippie-sabotage-high-off-revolution-tour-2027
+  Address kept: 2027-11-19-the-queen-mary-dreamstate -> 2027-11-19-the-queen-mary-dreamstate-socal
+  Address kept: 2027-11-20-the-queen-mary-dreamstate -> 2027-11-20-the-queen-mary-dreamstate-socal
+  Address kept: 2027-01-30-the-bellwether-jim-e-brown-w-gary-wilson-faux-real -> 2027-01-30-the-bellwether-kcrw-presents-jim-e-brown
+  Address kept: 2027-02-05-the-bellwether-paul-oakenfold-the-crystal-method-w-zen-freeman-dave-ralph -> 2027-02-05-the-bellwether-kcrw-presents-paul-oakenfold-the-crystal-method
+  Address kept: 2027-02-20-the-bellwether-red-bull-batalla-national-finals -> 2027-02-20-the-bellwether-red-bull-batalla-national-final-usa
+  Address kept: 2027-02-23-the-bellwether-the-flaming-lips-w-performing-the-new-album-in-its-entirety-and-flaming-lips-songs-from-1986-1999 -> 2027-02-23-the-bellwether-the-flaming-lips-2-23
+  Address kept: 2027-02-24-the-bellwether-the-flaming-lips-w-performing-the-new-album-in-a-new-way-and-flaming-lips-songs-from-2000-2020 -> 2027-02-24-the-bellwether-the-flaming-lips-2-24
+  Address kept: 2027-03-17-lodge-room-noah-gundersen-rites-of-spring-tour-spring-2027-w-nathan-evans-fox -> 2027-03-17-lodge-room-noah-gundersen-w-nathan-evans-fox
+  Address kept: 2027-04-09-the-bellwether-guster -> 2027-04-09-the-bellwether-kcrw-presents-guster
+  Address kept: 2027-04-28-the-bellwether-conor-oberst -> 2027-04-28-the-bellwether-kcrw-presents-an-alleged-evening-with-conor-oberst
+  Address kept: 2027-05-01-the-bellwether-michael-shannon-jason-narducy-and-friends-play-r-e-m-s-document -> 2027-05-01-the-bellwether-michael-shannon-jason-narducy-and-friends-play-r-e-ms-document
+  Address kept: 2027-01-01-hollywood-improv-tonight-at-the-improv-ft-katherine-blanford-rachel-scanlon-kirk-fox-megan-gailey-simon-gibson-mike-estime-brent-weinbach-jay-washington-and-more-tba -> 2027-01-01-hollywood-improv-the-main-room-tonight-at-the-improv-ft-katherine-blanford-rachel-scanlon-kirk-fox-megan-gailey-simon-gibson-mike-estime-brent-weinbach-jay-washington-and-more-tba
+  Address kept: 2027-01-01-hollywood-improv-tonight-at-the-improv-ft-nikki-glaser-charles-fleischer-erica-rhodes-kira-soltanovich-brian-monarch-eric-freedman-and-more-tba -> 2027-01-01-hollywood-improv-the-main-room-tonight-at-the-improv-ft-nikki-glaser-charles-fleischer-erica-rhodes-kira-soltanovich-brian-monarch-eric-freedman-and-more-tba
+  Address kept: 2027-01-02-hollywood-improv-tonight-at-the-improv-ft-nikki-glaser-melissa-villasenor-ian-bagg-orny-adams-charles-fleischer-jay-larson-frazer-smith-and-more-tba -> 2027-01-02-hollywood-improv-the-main-room-tonight-at-the-improv-ft-nikki-glaser-melissa-villasenor-ian-bagg-orny-adams-charles-fleischer-jay-larson-frazer-smith-and-more-tba
+  Address kept: 2027-01-02-hollywood-improv-tonight-at-the-improv-ft-nikki-glaser-steph-tolev-craig-conant-ian-bagg-rick-ingraham-eleanor-kerrigan-jackson-banks-nikki-bon-and-more-tba -> 2027-01-02-hollywood-improv-the-main-room-tonight-at-the-improv-ft-nikki-glaser-steph-tolev-craig-conant-ian-bagg-rick-ingraham-eleanor-kerrigan-jackson-banks-nikki-bon-and-more-tba
+  Address kept: 2027-01-03-hollywood-improv-tonight-at-the-improv-ft-nikki-glaser-brett-gelman-amir-k-andrea-jin-jessie-jetski-johnson-kevin-sullivan-cid-williams-and-more-tba -> 2027-01-03-hollywood-improv-the-main-room-tonight-at-the-improv-ft-nikki-glaser-brett-gelman-amir-k-andrea-jin-jessie-jetski-johnson-kevin-sullivan-cid-williams-and-more-tba
+  Address kept: 2027-01-04-hollywood-improv-improv-presents-monderays-with-deray-davis-more -> 2027-01-04-hollywood-improv-the-main-room-improv-presents-monderays-with-deray-davis-more
+  Address kept: 2027-01-04-hollywood-improv-tonight-at-the-improv-ft-nikki-glaser-anthony-jeselnik-tiffany-haddish-jay-leno-brian-monarch-heather-pasternak-and-more-tba -> 2027-01-04-hollywood-improv-the-main-room-tonight-at-the-improv-ft-nikki-glaser-anthony-jeselnik-tiffany-haddish-jay-leno-brian-monarch-heather-pasternak-and-more-tba
+  Address kept: 2027-01-05-hollywood-improv-mark-hayes-and-friends-ft-nikki-glaser-trevor-wallace-craig-robinson-earthquake-michael-blaustein-and-more-tba -> 2027-01-05-hollywood-improv-the-main-room-mark-hayes-and-friends-ft-nikki-glaser-trevor-wallace-craig-robinson-earthquake-michael-blaustein-and-more-tba
+  Address kept: 2027-01-06-hollywood-improv-martin-amini -> 2027-01-06-hollywood-improv-the-main-room-martin-amini
+  Address kept: 2027-01-07-hollywood-improv-martin-amini -> 2027-01-07-hollywood-improv-the-main-room-martin-amini
+  Address kept: 2027-01-08-hollywood-improv-tonight-at-the-improv-ft-nikki-glaser-brian-monarch-and-very-special-guests -> 2027-01-08-hollywood-improv-the-main-room-tonight-at-the-improv-ft-nikki-glaser-brian-monarch-and-very-special-guests
+  Address kept: 2027-01-11-hollywood-improv-improv-presents-monderays-with-deray-davis-more -> 2027-01-11-hollywood-improv-the-main-room-improv-presents-monderays-with-deray-davis-more
+  Address kept: 2027-01-12-hollywood-improv-set-me-up-ft-vinny-fasline-and-more-tba -> 2027-01-12-hollywood-improv-the-main-room-set-me-up-ft-vinny-fasline-and-more-tba
+  Address kept: 2027-01-13-hollywood-improv-just-added-david-spade-comedy-crush-ft-iliza-shlesinger-tiffany-haddish-craig-robinson-avery-pearson-justine-marino-and-more -> 2027-01-13-hollywood-improv-the-main-room-just-added-david-spade-comedy-crush-ft-iliza-shlesinger-tiffany-haddish-craig-robinson-avery-pearson-justine-marino-and-more
+  Address kept: 2027-01-13-the-novo-wonho -> 2027-01-13-the-novo-by-microsoft-wonho
+  Address kept: 2027-01-18-hollywood-improv-improv-presents-monderays-with-deray-davis-more -> 2027-01-18-hollywood-improv-the-main-room-improv-presents-monderays-with-deray-davis-more
+  Address kept: 2027-01-19-hollywood-improv-chelsea-handler-friends-ft-atsuko-okatsuka-chelsea-peretti-natasha-leggero-loni-love -> 2027-01-19-hollywood-improv-the-main-room-chelsea-handler-friends-ft-atsuko-okatsuka-chelsea-peretti-natasha-leggero-loni-love
+  Address kept: 2027-01-21-masonic-lodge-at-hollywood-forever-josh-conway-plum-in-the-pit-tour -> 2027-01-21-the-masonic-lodge-at-hollywood-forever-josh-conway-plum-in-the-pit-tour
+  Address kept: 2027-01-22-masonic-lodge-at-hollywood-forever-josh-conway-plum-in-the-pit-tour -> 2027-01-22-the-masonic-lodge-at-hollywood-forever-josh-conway-plum-in-the-pit-tour
+  Address kept: 2027-01-22-terrace-theater-ali-siddiq-the-custom-fit-tour -> 2027-01-22-terrace-theater-long-beach-convention-and-entertainment-center-ali-siddiq-the-custom-fit-tour
+  Address kept: 2027-01-23-terrace-theater-ali-wong-live -> 2027-01-23-terrace-theater-long-beach-convention-and-entertainment-center-ali-wong-live
+  Address kept: 2027-01-24-the-novo-song-dongye-take-another-moment-world-tour -> 2027-01-24-the-novo-by-microsoft-song-dongye-take-another-moment-world-tour
+  Address kept: 2027-01-25-hollywood-improv-improv-presents-monderays-with-deray-davis-more -> 2027-01-25-hollywood-improv-the-main-room-improv-presents-monderays-with-deray-davis-more
+  Address kept: 2027-01-27-hollywood-improv-set-me-up-ft-vinny-fasline-and-more-tba -> 2027-01-27-hollywood-improv-the-main-room-set-me-up-ft-vinny-fasline-and-more-tba
+  Address kept: 2027-01-27-hollywood-improv-will-burkart -> 2027-01-27-hollywood-improv-the-main-room-will-burkart
+  Address kept: 2027-01-30-hollywood-improv-amir-k-headlines-the-improv -> 2027-01-30-hollywood-improv-the-main-room-amir-k-headlines-the-improv
+  Address kept: 2027-01-31-hollywood-improv-kristin-key -> 2027-01-31-hollywood-improv-the-main-room-kristin-key
+  Address kept: 2027-02-06-terrace-theater-classical-painting-in-notes -> 2027-02-06-terrace-theater-long-beach-convention-and-entertainment-center-classical-painting-in-notes
+  Address kept: 2027-02-09-hollywood-improv-set-me-up-ft-vinny-fasline-and-more-tba -> 2027-02-09-hollywood-improv-the-main-room-set-me-up-ft-vinny-fasline-and-more-tba
+  Address kept: 2027-02-10-hollywood-improv-jim-florentine -> 2027-02-10-hollywood-improv-the-main-room-jim-florentine
+  Address kept: 2027-02-12-hollywood-improv-just-for-laughs-showcase -> 2027-02-12-hollywood-improv-the-main-room-just-for-laughs-showcase
+  Address kept: 2027-02-12-terrace-theater-legends-of-laughter -> 2027-02-12-terrace-theater-long-beach-convention-and-entertainment-center-legends-of-laughter
+  Address kept: 2027-02-12-the-novo-musiq-soulchild -> 2027-02-12-the-novo-by-microsoft-musiq-soulchild
+  Address kept: 2027-02-13-long-beach-arena-lost-in-emotion -> 2027-02-13-long-beach-arena-long-beach-convention-and-entertainment-center-lost-in-emotion
+  Address kept: 2027-02-13-orpheum-theatre-los-angeles-alfred-robles-el-romantico -> 2027-02-13-orpheum-theatre-alfred-robles-el-romantico
+  Address kept: 2027-02-17-the-novo-abbie-gamboa -> 2027-02-17-the-novo-by-microsoft-abbie-gamboa
+  Address kept: 2027-02-20-long-beach-arena-symphony-pops-let-s-misbehave-the-songs-of-cole-porter -> 2027-02-20-long-beach-arena-long-beach-convention-and-entertainment-center-symphony-pops-let-s-misbehave-the-songs-of-cole-porter
+  Address kept: 2027-02-20-masonic-lodge-at-hollywood-forever-jamie-duffy-fl-neur-tour -> 2027-02-20-the-masonic-lodge-at-hollywood-forever-jamie-duffy-fl-neur-tour
+  Address kept: 2027-02-23-hollywood-improv-set-me-up-ft-vinny-fasline-and-more-tba -> 2027-02-23-hollywood-improv-the-main-room-set-me-up-ft-vinny-fasline-and-more-tba
+  Address kept: 2027-02-25-hollywood-improv-amir-k-headlines-the-improv -> 2027-02-25-hollywood-improv-the-main-room-amir-k-headlines-the-improv
+  Address kept: 2027-02-27-masonic-lodge-at-hollywood-forever-particle-kid-daniel-lanois -> 2027-02-27-the-masonic-lodge-at-hollywood-forever-particle-kid-daniel-lanois
+  Address kept: 2027-02-27-orpheum-theatre-los-angeles-ben-rector-friends-with-jon-mclaughlin-and-josh-jenkins -> 2027-02-27-orpheum-theatre-ben-rector-friends-with-jon-mclaughlin-and-josh-jenkins
+  Address kept: 2027-03-04-hollywood-improv-akaash-singh-presents-arranged-a-comedy-matchmaking-show -> 2027-03-04-hollywood-improv-the-main-room-akaash-singh-presents-arranged-a-comedy-matchmaking-show
+  Address kept: 2027-03-06-orpheum-theatre-los-angeles-doknow-welcome-home-show -> 2027-03-06-orpheum-theatre-doknow-welcome-home-show
+  Address kept: 2027-03-06-terrace-theater-classics-heaven-earth -> 2027-03-06-terrace-theater-long-beach-convention-and-entertainment-center-classics-heaven-earth
+  Address kept: 2027-03-08-hollywood-improv-just-for-laughs-showcase -> 2027-03-08-hollywood-improv-the-main-room-just-for-laughs-showcase
+  Address kept: 2027-03-09-hollywood-improv-just-for-laughs-showcase -> 2027-03-09-hollywood-improv-the-main-room-just-for-laughs-showcase
+  Address kept: 2027-03-10-hollywood-improv-just-for-laughs-showcase -> 2027-03-10-hollywood-improv-the-main-room-just-for-laughs-showcase
+  Address kept: 2027-03-12-orpheum-theatre-los-angeles-two-nights-with-they-might-be-giants -> 2027-03-12-orpheum-theatre-two-nights-with-they-might-be-giants
+  Address kept: 2027-03-12-terrace-theater-mojo-brookzz-outta-pocket-tour -> 2027-03-12-terrace-theater-long-beach-convention-and-entertainment-center-mojo-brookzz-outta-pocket-tour
+  Address kept: 2027-03-12-the-novo-noga-erez -> 2027-03-12-the-novo-by-microsoft-noga-erez
+  Address kept: 2027-03-13-long-beach-arena-elvis-rocks-vegas-with-long-beach-symphony-pops -> 2027-03-13-long-beach-arena-long-beach-convention-and-entertainment-center-elvis-rocks-vegas-with-long-beach-symphony-pops
+  Address kept: 2027-03-13-orpheum-theatre-los-angeles-two-nights-with-they-might-be-giants -> 2027-03-13-orpheum-theatre-two-nights-with-they-might-be-giants
+  Address kept: 2027-03-14-orpheum-theatre-los-angeles-flans-40-sin-control-tour -> 2027-03-14-orpheum-theatre-flans-40-sin-control-tour
+  Address kept: 2027-03-19-the-novo-ying-yang-twins -> 2027-03-19-the-novo-by-microsoft-ying-yang-twins
+  Address kept: 2027-03-20-masonic-lodge-at-hollywood-forever-gwenifer-raymond-beefheart-mcquinn -> 2027-03-20-the-masonic-lodge-at-hollywood-forever-gwenifer-raymond-beefheart-mcquinn
+  Address kept: 2027-03-20-orpheum-theatre-los-angeles-fey-fey-17-tour -> 2027-03-20-orpheum-theatre-fey-fey-17-tour
+  Address kept: 2027-03-24-hollywood-improv-amir-k-headlines-the-improv -> 2027-03-24-hollywood-improv-the-main-room-amir-k-headlines-the-improv
+  Address kept: 2027-03-27-the-novo-hyukoh-33-tour -> 2027-03-27-the-novo-by-microsoft-hyukoh-33-tour
+  Address kept: 2027-04-03-orpheum-theatre-los-angeles-matteo-lane-we-gotta-catch-up -> 2027-04-03-orpheum-theatre-matteo-lane-we-gotta-catch-up
+  Address kept: 2027-04-04-the-novo-tamar-braxton -> 2027-04-04-the-novo-by-microsoft-tamar-braxton
+  Address kept: 2027-04-08-hollywood-improv-wrestling-tonight-ft-d-lo-brown-jonny-loquasto-and-more-tba -> 2027-04-08-hollywood-improv-the-main-room-wrestling-tonight-ft-d-lo-brown-jonny-loquasto-and-more-tba
+  Address kept: 2027-04-08-terrace-theater-bonnie-raitt-live-2027 -> 2027-04-08-terrace-theater-long-beach-convention-and-entertainment-center-bonnie-raitt-live-2027
+  Address kept: 2027-04-17-orpheum-theatre-los-angeles-yolanda-del-rio -> 2027-04-17-orpheum-theatre-yolanda-del-rio
+  Address kept: 2027-04-20-orpheum-theatre-los-angeles-conversations-with-nick-cave -> 2027-04-20-orpheum-theatre-conversations-with-nick-cave
+  Address kept: 2027-04-21-orpheum-theatre-los-angeles-conversations-with-nick-cave -> 2027-04-21-orpheum-theatre-conversations-with-nick-cave
+  Address kept: 2027-04-28-hollywood-improv-amir-k-headlines-the-improv -> 2027-04-28-hollywood-improv-the-main-room-amir-k-headlines-the-improv
+  Address kept: 2027-04-29-greek-theatre-los-angeles-bebe-cece-winans-the-encore -> 2027-04-29-greek-theatre-bebe-cece-winans-the-encore
+  Address kept: 2027-05-03-greek-theatre-los-angeles-sam-fender-north-america-tour-27 -> 2027-05-03-greek-theatre-sam-fender-north-america-tour-27
+  Address kept: 2027-05-04-greek-theatre-los-angeles-lola-young-everything-begins -> 2027-05-04-greek-theatre-lola-young-everything-begins
+  Address kept: 2027-05-05-masonic-lodge-at-hollywood-forever-jean-michel-blais -> 2027-05-05-the-masonic-lodge-at-hollywood-forever-jean-michel-blais
+  Address kept: 2027-05-07-hollywood-improv-iain-stirling -> 2027-05-07-hollywood-improv-the-main-room-iain-stirling
+  Address kept: 2027-05-08-greek-theatre-los-angeles-an-evening-with-wilco-wilcoworld-tour-2027 -> 2027-05-08-greek-theatre-an-evening-with-wilco-wilcoworld-tour-2027
+  Address kept: 2027-05-08-long-beach-arena-long-beach-symphony-pops-divas-dance-party -> 2027-05-08-long-beach-arena-long-beach-convention-and-entertainment-center-long-beach-symphony-pops-divas-dance-party
+  Address kept: 2027-05-08-orpheum-theatre-los-angeles-luka-sulic -> 2027-05-08-orpheum-theatre-luka-sulic
+  Address kept: 2027-05-10-the-novo-bigxthaplug -> 2027-05-10-the-novo-by-microsoft-bigxthaplug
+  Address kept: 2027-05-11-orpheum-theatre-los-angeles-jamie-macdonald-left-it-in-the-river-tour -> 2027-05-11-orpheum-theatre-jamie-macdonald-left-it-in-the-river-tour
+  Address kept: 2027-05-19-orpheum-theatre-los-angeles-scott-bradlee-s-postmodern-jukebox-the-future-is-vintage-world-tour -> 2027-05-19-orpheum-theatre-scott-bradlee-s-postmodern-jukebox-the-future-is-vintage-world-tour
+  Address kept: 2027-05-20-masonic-lodge-at-hollywood-forever-fine -> 2027-05-20-the-masonic-lodge-at-hollywood-forever-fine
+  Address kept: 2027-05-20-orpheum-theatre-los-angeles-enjambre-2027-us-canada-tour -> 2027-05-20-orpheum-theatre-enjambre-2027-us-canada-tour
+  Address kept: 2027-05-21-masonic-lodge-at-hollywood-forever-fine -> 2027-05-21-the-masonic-lodge-at-hollywood-forever-fine
+  Address kept: 2027-05-25-greek-theatre-los-angeles-damien-rice-o-25th-anniversary-tour -> 2027-05-25-greek-theatre-damien-rice-o-25th-anniversary-tour
+  Address kept: 2027-05-26-hollywood-improv-amir-k-headlines-the-improv -> 2027-05-26-hollywood-improv-the-main-room-amir-k-headlines-the-improv
+  Address kept: 2027-06-01-greek-theatre-los-angeles-crowded-house-the-far-beyond-tour-2027 -> 2027-06-01-greek-theatre-crowded-house-the-far-beyond-tour-2027
+  Address kept: 2027-06-05-terrace-theater-classical-fantastique-finale -> 2027-06-05-terrace-theater-long-beach-convention-and-entertainment-center-classical-fantastique-finale
+  Address kept: 2027-06-23-hollywood-improv-amir-k-headlines-the-improv -> 2027-06-23-hollywood-improv-the-main-room-amir-k-headlines-the-improv
+  Address kept: 2027-06-26-greek-theatre-los-angeles-two-feet -> 2027-06-26-greek-theatre-two-feet
+  Address kept: 2027-07-13-f-m-bank-amphitheater-stick-figure-enjoy-the-ride-tour -> 2027-07-13-f-m-bank-amphitheater-of-long-beach-stick-figure-enjoy-the-ride-tour
+  Address kept: 2027-07-20-greek-theatre-los-angeles-all-time-low-presents-so-wrong-it-s-right-forever -> 2027-07-20-greek-theatre-all-time-low-presents-so-wrong-it-s-right-forever
+  Address kept: 2027-07-21-hollywood-improv-amir-k-headlines-the-improv -> 2027-07-21-hollywood-improv-the-main-room-amir-k-headlines-the-improv
+  Address kept: 2027-08-07-orpheum-theatre-los-angeles-ben-schwartz-friends -> 2027-08-07-orpheum-theatre-ben-schwartz-friends
+  Address kept: 2027-08-17-greek-theatre-los-angeles-the-red-clay-strays-w-st-paul-and-the-broken-bones -> 2027-08-17-greek-theatre-the-red-clay-strays-w-st-paul-and-the-broken-bones
+  Address kept: 2027-09-07-greek-theatre-los-angeles-dermot-kennedy-the-weight-of-the-woods-tour -> 2027-09-07-greek-theatre-dermot-kennedy-the-weight-of-the-woods-tour
+  Address kept: 2027-09-11-greek-theatre-los-angeles-roger-waters-presents-legacy-a-pink-floyd-show -> 2027-09-11-greek-theatre-roger-waters-presents-legacy-a-pink-floyd-show
+  Address kept: 2027-09-16-f-m-bank-amphitheater-lynyrd-skynyrd-x-foreigner-double-trouble-double-vision-tour -> 2027-09-16-f-m-bank-amphitheater-of-long-beach-lynyrd-skynyrd-x-foreigner-double-trouble-double-vision-tour
+  Address kept: 2027-10-24-greek-theatre-los-angeles-leonid-friends -> 2027-10-24-greek-theatre-leonid-friends
+  Addresses kept: 133 show(s) whose title changed since the last feed
+  Vivid: 1110 catalog nights at our rooms -> 576 resale links
   Vivid venues we don't carry (top): Pantages Theatre - CA 250; Los Angeles Convention Center 96; La Mirada Theatre for the Performing Arts 88; Ahmanson Theatre 88; Santa Anita Park 82; Pasadena Playhouse 81; Morongo Field 66; ONT Field 65; Geffen Playhouse - Gil Cates Theater 63; Long Beach Convention Center - Long Beach Arena 60; The Hotel Cafe 58; Dignity Health Sports Park 57; Bank Of America Performing Arts Center - Fred Kavli Theatre 50; Toyota Arena - CA 50; Blair Field 49; Galen Center 49; Mark Taper Forum 47; Dorothy Chandler Pavilion 40; Alamitos Beach 39; A Noise Within 36; Kirk Douglas Theatre 34; Long Beach Aquatics Center 32; Belasco Theater Los Angeles 31; Lewis Family Playhouse 29; Pomona Fairplex 28; Exposition Park 27; 6007 Telegraph Road 27; Peacock Theater 27; Bank Of America Performing Arts Center - Scherr Forum 23; Lisa Smith Wengler Center For The Arts - Smothers Theatre 22
-  Affiliate links: 623 Ticketmaster, 535 Vivid resale, of 1237 shows
-  Affiliate audit: 623 tracked link(s); 0 need a look
-  HEALTH: venue Ticketmaster losangeles|music, kind tm, scraped 875, usual 1171, added 298, since 2027-01-01
+  Affiliate links: 591 Ticketmaster, 576 Vivid resale, of 2334 shows
+  Affiliate audit: 591 tracked link(s); 0 need a look
+  HEALTH: venue Troubadour, kind empty, why fetched OK but the reader found no events
+  HEALTH: venue Redwood Bar, kind short, scraped 25, furthest 2027-01-30, days 29
+  HEALTH: venue Sam First, kind short, scraped 18, furthest 2027-01-28, days 27
+  HEALTH: venue Sid The Cat Auditorium, kind short, scraped 10, furthest 2027-01-16, days 15
+  HEALTH: venue The Mint, kind short, scraped 17, furthest 2027-01-24, days 23
+  HEALTH: venue Westside Comedy Theater, kind short, scraped 20, furthest 2027-01-15, days 14
+  HEALTH: venue Zebulon, kind short, scraped 23, furthest 2027-01-23, days 22
+  HEALTH: venue Laugh Factory, kind note, text its page could not be read today (ChallengeError: challenge status 403 from https://www.laughfactory.com/hollywood)
+  HEALTH: venue UCB Theatre, kind note, text its page could not be read today (HTTPError: 520 Server Error: <none> for url: https://ucbcomedy.com/shows/los-angeles/)
+  HEALTH: venue Ticketmaster losangeles|comedy, kind tm, scraped 134, usual 230, added 96, since 2027-01-01
   band edits: 5
-  Act keys: 1160 rows with acts, 0 first seen today (0 upcoming)
+  Act keys: 1952 rows with acts, 1008 first seen today (1008 upcoming)
   note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/tonight-at-the-improv-ft-hollywood
-  Posters: 0 show(s) had none, 0 still do; 24 page(s) opened; {"the show's own page": 4, "the act's own photo": 5, 'the same show on another night': 4}
-  Map: 84 of 84 rooms have a spot
-Archive: +0 new past show(s), 10 total in archive.json
+  Posters: 379 show(s) had none, 240 still do; 175 page(s) opened; {"the show's own page": 120, 'the same show on another night': 25, "the act's own photo": 4}
+  Posters still missing: Flappers Comedy Club 168, Permanent Records Roadhouse 22, The Elysian 22, The Comedy Store 20, The World Stage 7, The Bellwether 1
+  Picks: 16 candidates, 11 with a Deezer match; top buzz: Olivia Rodrigo: The Unravele (1,894,745); Olivia Rodrigo: The Unravele (1,894,745); Jodeci - 35th Anniversary To (147,666); Neurosis (31,733); Wonho (22,580)
+  Map: Harvelle's: address lookup failed (TimeoutError)
+  Map: 96 of 97 rooms have a spot; none for: Harvelle's
+  News: 2 new line(s): 26 new venues on the calendar: The Comedy Store, Flappers Comedy Club, The Ice House and 23 more.; Further Out: Terrace Theater, Long Beach Arena and F&M Bank Amphitheater — new on the calendar. Tap Further Out.
+Archive: +15 new past show(s), 25 total in archive.json
   SEO page skipped (name too long): show/2027-01-15-hollywood-improv-the-lab-horror-nerd-ft-samantha-hale-dana-gould...
   SEO page skipped (name too long): show/2027-01-15-whisky-a-go-go-the-iron-maidens-the-world-s-only-all-female-trib...
-  Pages: 1237 show pages, 84 venue pages; 0 festival pages; hubs tonight 10, week 60, weekend 35 (/losangeles)
-Wrote 1237 Los Angeles shows across 84 venues ({'ticketmaster': 1237}); 84 rooms in venues.json
-      86  Whisky A Go Go
+  SEO page skipped (name too long): show/2027-01-30-lodge-room-rock-lottery-la-w-aaron-paris-anthony-anzaldo-of-cere...
+  SEO page skipped (name too long): show/2027-03-20-lodge-room-tmotv-the-music-of-tom-verlaine-w-performed-by-jimmy-...
+  Pages: 2337 show pages, 97 venue pages; 0 festival pages; hubs tonight 22, week 179, weekend 90 (/losangeles)
+Wrote 2334 Los Angeles shows across 92 venues ({'venue feed': 1337, 'ticketmaster': 997}); 97 rooms in venues.json
+     246  The Comedy Store
+     168  Flappers Comedy Club
+     136  The Ice House
+     128  The Elysian
+      93  The World Stage
+      91  Whisky A Go Go
+      76  Lodge Room
       66  Blue Note Los Angeles
       65  The Wiltern
-      58  Brea Improv
       52  The Echo
       45  The Moroccan Lounge
       44  Teragram Ballroom
+      42  Gold-Diggers
       41  Catalina Jazz Club
       40  Hollywood Palladium
-      37  Hollywood Improv (The Main Room)
+      37  Hollywood Improv
       36  The Regent Theater
-      32  House of Blues Anaheim
+      33  Dynasty Typewriter
+      33  The Bellwether
       32  Roxy Theatre
+      31  The Comedy Chateau
       30  Hollywood Improv (The Lab)
-      30  The Bellwether
       30  The Belasco
       29  Kia Forum
       28  Gaslamp Long Beach
+      26  Harvelle's
+      26  Vibrato Grill Jazz
       25  YouTube Theater
+      24  HaHa Comedy Club
+      22  1720
+      22  Zebulon
       22  The Peppermint Club
+      22  McCabe's Guitar Shop
       22  Pacific Electric
+      22  Permanent Records Roadhouse
       21  El Rey Theatre
       21  Troubadour
+      20  Westside Comedy Theater
       20  Echoplex
       19  Exchange LA
-      19  Cerritos Center for the Performing Arts
-      19  Intuit Dome
-      17  Academy LA
-      16  Gil Cates Theater- Geffen Playhouse
-      16  Orpheum Theatre
-      15  The Stand Up Comedy Club
-      15  Dolby Theatre
-      12  Greek Theatre
-      11  Avalon Hollywood
-      10  The Fonda Theatre
-      10  Hollywood Bowl
-       9  The Novo by Microsoft
-       8  The Masonic Lodge at Hollywood Forever
-       8  Terrace Theater - Long Beach Convention and Entertainment Center
-       8  Crypto.com Arena
