@@ -5021,7 +5021,9 @@ def parse_mcmenamins(html, today):
             mon = MONTHS.get(m.group(1))
             if not mon:
                 continue
-            yr = infer_year(mon, today)
+            # Not infer_year(): this list holds upcoming nights only, a year out. On Jan 1 2027 its "December 11"
+            # at the Kennedy School was Dec 2027, as the event page (280098) prints.
+            yr = today.year + 1 if mon < today.month else today.year
             try:
                 date = datetime.date(yr, mon, int(m.group(2))).isoformat()
             except ValueError:

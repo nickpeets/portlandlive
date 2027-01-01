@@ -630,6 +630,8 @@ def main():
            and _dead and _dead[0]["date"] == "2027-01-16"
            and _dead[0]["venueUrl"].startswith("https://www.mcmenamins.com/") and "venueevent.aspx?id=" in _dead[0]["venueUrl"]
            and not any(r["title"].startswith(("Off the Cuff", "Late Night Comedy", "BYO Story")) for r in _mus))
+    # Jan 1 2027: this list only looks ahead, so a December card read in January is the coming December.
+    _ok = _ok and max(r["date"] for r in sv.parse_mcmenamins("<html></html>", datetime.date(2027, 1, 1))).startswith("2027-12-")
     if _ok:
         print(f"  ok   mcmenamins-alsden-scroll.html {len(rows):3d} rows  -- venueevent.aspx house nights read; {len(_com)} comedy-tagged, {len(_mus)} music; posters/times/ages on all")
     else:
