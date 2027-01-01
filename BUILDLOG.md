@@ -17,7 +17,9 @@ Nothing is saved for signed-out visitors, so nobody loses anything; Add to home 
 
 **Calmer listings** (Nick: "it's kind of a lot", "hard to figure out what to click on"). A photo listing is one cream card: photo, name, one plain line with date, time and venue. All of it opens the show; only the heart is separate. One button, "See the show", says so (Nick: "which one do you click on to get into the show page?"), and on phones a photo in the short list opens the show too.
 
-**One show at a time** (Nick: "why does it work so well on the apps?"; picked it over the cards after scrolling both on a private copy of the site). On a phone each listing fills the screen like the app's Swipe card: poster, name, one line, and a tap opens the show. Computers keep the cards on venue, band and member pages. The short list switch stays. It now rains behind the whole website (assets/page-rain.js), not in the apps. The ticket shape, the pills, Listen and Who's in left the listing; Listen joined the show page's buttons. The gold spot and the Google pages (`pic()`) match.
+**One show at a time** (Nick: "why does it work so well on the apps?"; picked it over the cards after scrolling both on a private copy of the site). On a phone each listing fills the screen like the app's Swipe card: poster, name, one line, and a tap opens the show. One flick up lands on the next show. Computers keep the cards on venue, band and member pages. The short list switch stays. The giveaway, photos and people strips sit below the sixth show.
+
+**Went out together with PR 58:** gold promoted shows (/promoted.json, empty until one is sold), the FAQ on the About page (its promoter answer is on the website only) and the photo listings. It now rains behind the whole website (assets/page-rain.js), not in the apps. The ticket shape, the pills, Listen and Who's in left the listing; Listen joined the show page's buttons. The gold spot and the Google pages (`pic()`) match.
 
 ### 2026-12-31 -- The living raindrop
 Nick: "Is it possible to put some movement in those moments?" In the app, a show with no picture now gets its city's raindrop,

@@ -1581,11 +1581,18 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
    A gold (paid) spot stays a card. A sideways poster is shown whole over a blurred copy of itself (.s-wide, set as it loads). */
 @media(max-width:600px){
   html.px{scroll-snap-type:y proximity;scroll-padding-top:120px}
-  .px .controls{scroll-snap-align:start}   /* the top of the page is a resting place too */
+  /* One flick up = one show (Jan 1 2027, Nick: "you should kind of flick it up ... like kind of a modified scroll"). On the home feed
+     every stop is firm; pages with more on them (a venue's top, a member's) keep the gentler pull. */
+  html.px:has(#results>.daygroup){scroll-snap-type:y mandatory}
+  html.px:has(#results>.daygroup) :is(.controls,.nlb,.feed-extra,.scard.promo){scroll-snap-align:start}   /* .controls: the top of the page */
+  html.px:has(#results>.daygroup) .foot-bar{scroll-snap-align:end}
+  .px .dayhead+.list>.scard:first-child{scroll-margin-top:64px}   /* a new day's date stays in sight */
   .px .list:not(.plain){gap:26px}
   html:not(.ros-app) .controls{padding:12px 0 8px}
   html:not(.ros-app) .results-wrap{padding-top:4px}
-  .px .list:not(.plain) .scard:not(.promo){position:relative;display:block;height:calc(100vh - 210px);height:calc(100svh - 210px);min-height:430px;max-height:640px;background:#20130c;border-radius:18px;scroll-snap-align:start}
+  .px .list:not(.plain) .scard:not(.promo){position:relative;display:block;height:calc(100vh - 210px);height:calc(100svh - 210px);min-height:430px;max-height:640px;background:#20130c;border-radius:18px;scroll-snap-align:start;scroll-snap-stop:always}
+  /* The very first show is already on screen at the top of the page: it fits whole there, and is no second stop. */
+  .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child{scroll-snap-align:none;height:calc(100svh - 285px);min-height:340px}
   .px .list:not(.plain) .scard:not(.promo) .s-media{position:absolute;inset:0;height:100%;aspect-ratio:auto}
   .px .list:not(.plain) .scard:not(.promo) .s-img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
   .px .list:not(.plain) .scard:not(.promo) .s-wide .s-img{object-fit:contain;object-position:50% 22%}
