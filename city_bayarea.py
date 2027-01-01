@@ -562,7 +562,7 @@ SOURCES = [
 # bayarea/captures/, and `python3 new_city.py readers bayarea` says which reader fits.
 CAPTURE = [             # pages to look at while writing a room's reader (saved to bayarea/captures)
     ("sweetwater-list", "https://sweetwatermusichall.org/events/?view=list"),
-    ("guild-calendar", "https://www.guildtheatre.com/calendar"),
+    ("hopmonk-page2", "https://wl.eventim.us/wafform.aspx?_act=Search&_tab=Event&_sea=WhiteLabelEventSearchNdV3&_sft=0&ProfileID=5852065&WhiteLabelKey=HopMonkNovato&IsProfilePage=1&IsWhiteLabelPage=1&CurrentTab=all&FetchSize=12&_lfv=12&AJAX=1"),
     ("sketchfest-sched", "https://sfsketchfest2027.sched.com/"),
 ]
 
