@@ -1521,7 +1521,8 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
   .px-bg .pf-page .look-sw{margin:-10px 0 16px}
   .look-sw button{min-height:40px;padding:0 15px;border:1px solid rgba(243,234,215,.45);background:none;color:var(--cream);font:500 14px 'Oswald',sans-serif;letter-spacing:.03em;cursor:pointer}
   .dayhead:has(.look-sw){display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding-bottom:10px}
-  .dayhead .heat-btn{grid-column:2;grid-row:1}
+  .dh-day{grid-column:1/-1;grid-row:1}
+  .dayhead .heat-btn{grid-column:2;grid-row:1;justify-self:end;margin:0}
   .dayhead .count{grid-column:1}
   .px-bg .dayhead .look-sw{grid-column:2;grid-row:2;margin:0;text-shadow:none}
   .look-sw button:first-child{border-radius:20px 0 0 20px}
@@ -1580,6 +1581,7 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
    A gold (paid) spot stays a card. A sideways poster is shown whole over a blurred copy of itself (.s-wide, set as it loads). */
 @media(max-width:600px){
   html.px{scroll-snap-type:y proximity;scroll-padding-top:120px}
+  .px .controls{scroll-snap-align:start}   /* the top of the page is a resting place too */
   .px .list:not(.plain){gap:26px}
   html:not(.ros-app) .controls{padding:12px 0 8px}
   html:not(.ros-app) .results-wrap{padding-top:4px}
@@ -1590,6 +1592,7 @@ html[data-px="aus"]{--px-bg:#5a2503;--px-deep:#461c02;--px-tk:#17606d;--px-tape:
   .px .list:not(.plain) .scard:not(.promo) .s-wide .s-tile{background:var(--pic) center/cover!important;filter:blur(22px) brightness(.55);transform:scale(1.15)}
   .px .list:not(.plain) .scard:not(.promo) .s-media:not(:has(.s-img:not(.s-img--broken))) .s-tile{background-position:50% 18%!important;background-size:auto 66%!important}
   .px .list:not(.plain) .scard:not(.promo) .s-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,8,.95) 0,rgba(20,12,8,.8) 24%,rgba(20,12,8,0) 52%)}
+  .px .list:not(.plain) .scard:not(.promo) .s-img--broken~.s-scrim{display:none}
   .px .list:not(.plain) .scard:not(.promo) .s-under{display:block}
   .px .list:not(.plain) .scard:not(.promo) .s-body{position:absolute;left:0;right:0;bottom:0;z-index:3;background:none;padding:0 20px 22px;pointer-events:none}
   .px .list:not(.plain) .scard:not(.promo) .s-title{font-size:32px;line-height:1.08}
@@ -5423,7 +5426,11 @@ function pxDay(d){
 // date's own row, and the giveaway, photos and people strips wait a few shows down.
 function firstShowUp(wrap){
   const head = wrap.querySelector('.daygroup .dayhead'), sw = wrap.querySelector(':scope > .look-sw');
-  if(head && sw) head.appendChild(sw);
+  if(head && sw){
+    const d = document.createElement('span'); d.className = 'dh-day';
+    [].slice.call(head.childNodes).forEach(function(x){ if(x.nodeType === 3) d.appendChild(x); });
+    head.prepend(d); head.appendChild(sw);
+  }
   const list = wrap.querySelector('.daygroup .list'); if(!list) return;
   const cards = list.querySelectorAll(':scope > .scard'), at = cards[Math.min(5, cards.length - 1)]; if(!at) return;
   const box = document.createElement('div'); box.className = 'feed-extra';
@@ -15131,12 +15138,13 @@ html.ros-app .fest-set{background:#fffaf0}
 /* One button, not two (Jan 1 2027, Nick: "why would you need a bookmark icon and a sign-in?"): signed out the header shows Sign in
    and the menu, which only leads to signing in, stays away; signed in the menu comes back and Sign in goes. */
 html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
-/* One line on every phone (same day, Nick's iPhone wrapped it): the name takes the room that is left and sizes itself to it. Only the
-   search box may drop to a second line. */
+/* One line on every phone (same day, Nick's iPhone wrapped it): the name is always the same size (Nick: "I don't like the way it
+   looks when it squeezes") and stacks as Rain Or / Shows when the line is tight. Only the search box may drop to a second line. */
 @media(max-width:600px){
   html:not(.ros-app) .masthead-brand{flex:1 1 0;max-width:204px;container-type:inline-size}
-  html:not(.ros-app) .masthead-word{font-size:min(15px,calc((100cqw - 41px) / 11.2))}
-  @container (max-width:136px){html:not(.ros-app) .masthead-word{display:none}}
+  html:not(.ros-app) .masthead-word{font-size:14.5px}
+  @container (max-width:200px){html:not(.ros-app) .masthead-word{white-space:normal;width:86px;line-height:1.08}}
+  @container (max-width:120px){html:not(.ros-app) .masthead-word{display:none}}
 }
 
 .auth-overlay{position:fixed;inset:0;background:rgba(36,26,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:80}

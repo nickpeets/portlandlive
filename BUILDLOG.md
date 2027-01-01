@@ -7,7 +7,7 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 ### 2027-01-01 -- Header on one line, one button
 Nick's iPhone dropped Sign in and the bookmark to a second line ("The wrap looks no good"), and "why would you need a bookmark icon
 and a sign-in?" Signed out, the website header now shows only Sign in; signed in, only the menu, with a person instead of a bookmark.
-Nothing is saved for signed-out visitors, so nobody loses anything; Add to home screen still has its own bar. The name shrinks to fit.
+Nothing is saved for signed-out visitors, so nobody loses anything; Add to home screen still has its own bar. The name keeps its size and stacks on two lines when it is tight.
 
 ### Venue pages, and one look for every kind of page
 
