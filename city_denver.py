@@ -547,7 +547,7 @@ CAPTURE = [
 
 
 _AGE = _re.compile(r"(?i)\s*[-\u2013]?\s*\(?\s*(?:ages?:?\s*)?(16|18|21)\s*(?:\+|and over|& over|and up)(?: (?:recommended|event|only))?\s*\)?\s*$")
-_EXTRA = _re.compile(r"(?i)\b\d[- ](?:day|night|show) (?:pass|ticket)\b|\bparking\b|\bvip (?:upgrade|package)|\bupgrade\b|club (?:level )?(?:seating|access)|season tickets?\b|^suite\b|\bshuttle\b|gift card|add-?on\b|\brecital\b|\bkids'? matinee|^ladies night\b|\btodos gratis\b")
+_EXTRA = _re.compile(r"(?i)\b\d[- ](?:day|night|show) (?:pass|ticket)\b|\bparking\b|\bvip (?:upgrade|package)|\bupgrade\b|club (?:level )?(?:seating|access)|season tickets?\b|^suite\b|\bshuttle\b|gift card|add-?on\b|\brecital\b|\bkids'? matinee|\bdrop[- ]?in\b|^ladies night\b|\btodos gratis\b")
 
 
 def tidy(rows):
