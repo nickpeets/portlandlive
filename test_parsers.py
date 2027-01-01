@@ -3472,6 +3472,11 @@ def venue_hunt_portland_check():
                ("Rock Creek Tavern", "Open Bluegrass Jam", "7:00 PM", False),
                ("Rock Creek Tavern", 'The BundyBand "Sweet Preserves" Jazz Band', "8:00 PM", False)]:
         bad.append(f"mcmenamins {got}")
+    got = sv.unread_reports(["High Limit Room (Afton)", "Alberta Street Pub", "Realm (realmpdx.com)"], [{"venue": "Realm"}],
+                            {"High Limit Room (Afton)": "ChallengeError: challenge status 202"})
+    if got != [("High Limit Room (Afton)", "could not be read: ChallengeError: challenge status 202"),
+               ("Alberta Street Pub", "could not be read: no answer")]:
+        bad.append(f"a venue that never opened must be named {got}")
     if bad:
         print("  FAIL venue hunt portland:", *bad, sep="\n    ")
         print("GATE FAILURE")

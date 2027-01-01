@@ -4,6 +4,11 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Feed health names a venue that never opened
+The High Limit Room's ticket list (Afton) answered our build with a bot check (status 202) on its first build, so it showed nothing, and the health
+report was silent: the safety net only knows venues that have read at least once. `unread_reports()` now names any source that would not open when its
+venue has no show from anywhere else. Test: in `venue_hunt_portland_check`.
+
 ### 2027-01-01 -- Austin: Batch, Mayfair and Little Longhorn were two hours early
 Python loads scrape_venues twice: build_shows keeps a private copy, the city files use the plain import. `set_clock()` gave Austin's zone only to the
 first, so readers the Austin file borrows turned UTC stamps into Pacific time. Batch, Mayfair (Squarespace) and Little Longhorn Saloon (Google Calendar)
