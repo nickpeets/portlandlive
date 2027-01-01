@@ -15777,8 +15777,8 @@ html.ros-app .bd-compose .mac-list{left:14px;right:70px}
 .bd-ct button.on{color:#3a2a1e;border-bottom-color:var(--rust)}
 .bd-who > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bd-who span .cy{font-weight:600;color:var(--forest-ink)}
-.bd-div{margin:18px 0 12px;padding:12px 14px;border-radius:12px;background:#efe5cf;font-size:15px;line-height:1.4;color:#3a2a1e}
-.bd-div b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.8px;text-transform:uppercase;color:var(--forest-ink)}
+.bd-start > b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.8px;text-transform:uppercase;color:var(--forest-ink)}
+.bd-start{margin:0 0 20px}
 /* App: the cream page is the card. */
 /* On a computer (Dec 30 2026, Nick: "the actual board design kind of looks weird on the website"): the Board fills
    the site's column. The filters are a drop-down beside the city tabs, not a side column (Nick: "you're giving up
@@ -15820,11 +15820,19 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
 (function(){
   var CATS = [['rides','Rides'],['tickets','Extra tickets'],['crew','Looking for crew'],['recs','Recs'],['chat','Chat']];
   var FILTERS = [['all','All'],['tonight','Tonight'],['rides','Rides'],['tickets','Extra tickets'],['crew','Looking for crew'],['recs','Recs']];
-  // By city (Dec 30 2026, Nick approved the mock): opens on your city's posts; "All cities" is the other tab. While
-  // a city has fewer than FILL_UNDER posts in the last 30 days, the other cities' posts follow its own, labeled.
+  // By city (Dec 30 2026, Nick approved the mock): opens on your city's posts; "All cities" is the other tab. A
+  // city's Board never shows another city's posts (Jan 1 2027, Nick, on a Seattle post there: "This is the Austin
+  // board"). With no posts of its own it offers a few of the city's shows to start one about.
   // The city lives on the post (supabase/schema-board-cities.sql). A new city in CITIES needs nothing here.
-  var FILL_UNDER = 10;
-  var BD = { scope: 'mine', filter: 'all', rows: [], more: false, fill: false, seq: 0 };
+  var BD = { scope: 'mine', filter: 'all', rows: [], more: false, seq: 0 };
+  // The city's top 3 Picks, a different room each if it can, soonest first.
+  function starters(){
+    try{ rebuildPickSet(); }catch(_){}
+    var room = {}, by = {}; (state.shows || []).forEach(function(s){ by[s._slug] = s; });
+    var all = Array.from(PICK_SET).map(function(k){ return by[k]; }).filter(Boolean);
+    var first = all.filter(function(s){ return room[s.venue] ? false : (room[s.venue] = 1); });
+    return first.concat(all.filter(function(s){ return first.indexOf(s) < 0; })).slice(0, 3).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
   // Photos on posts (Dec 30 2026, Nick): up to 4, in the show photos' bucket under <me>/board/ (schema-board-photos.sql).
   var MAX_PH = 4, PHS = {};
   function photosHtml(p){
@@ -15971,7 +15979,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       + (inThread ? '' : '<div class="bd-cmts"></div><form class="bd-qc" data-bd-qc>' + (state._signedIn && state._uid ? avImg(state._uid, (AV_CACHE[state._uid] || {}).display_name || '') : '')
           + '<input type="text" maxlength="1000" enterkeyhint="send" placeholder="' + (state._signedIn ? 'Write a comment…' : 'Sign in to comment') + '"><button type="submit" aria-label="Send" hidden>→</button></form>');
     var tb = splitTitle(p.body), body = tb[1], long = !inThread && body.length > 320;
-    return '<div class="bd-card' + (inThread ? '' : ' link') + '" data-bd-post="' + esc(p.id) + '" data-bd-author="' + esc(p.author_id) + '" data-bd-handle="' + esc(p.handle || '') + '"' + (p.mine ? ' data-bd-mine="1"' : '') + '>'
+    return '<div class="bd-card' + (inThread ? '' : ' link') + '" data-bd-post="' + esc(p.id) + '" data-bd-author="' + esc(p.author_id) + '" data-bd-handle="' + esc(p.handle || '') + '"' + (p.mine ? ' data-bd-mine="1" data-bd-in="' + ct + '"' + (p.show_slug ? ' data-bd-tag="1"' : '') : '') + '>'
       + '<div class="bd-top">' + avImg(p.author_id, p.display_name) + '<a class="bd-who" href="#/u/' + encodeURIComponent(p.handle || '') + '"><b>' + esc(p.display_name || p.handle || 'Someone') + '</b><span><span class="cy">' + esc(CITIES[ct].name) + '</span> · ' + esc(ago(p.created_at)) + (p.edited_at ? ' · edited' : '') + '</span></a>'
       + '<span class="bd-cat ' + esc(p.category) + '">' + esc(catName(p.category)) + '</span></div>'
       + (tb[0] ? '<div class="bd-title">' + bodyHtml(p.id, tb[0]) + '</div>' : '')
@@ -16022,36 +16030,22 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     function stale(){ return seq !== BD.seq || parseRoute().type !== 'board'; }
     function get(args){ return safe(c.rpc('board_list', Object.assign({ p_category: BD.filter, p_before: null, p_limit: 30 }, args))); }
     var before = append && BD.rows.length ? BD.rows[BD.rows.length - 1].created_at : null, rows, r;
-    if(BD.scope === 'all' || append){
-      r = await get(Object.assign({ p_before: before }, BD.scope === 'all' ? {} : BD.fill ? { p_except: me } : { p_city: me }));
-      if(stale()) return;
-      rows = r.data || []; BD.more = rows.length === 30;
-    } else {
-      // Quiet is judged on the whole city, not on the filter that happens to be on.
-      var both = await Promise.all([get({ p_city: me }), BD.filter === 'all' ? null : get({ p_category: 'all', p_city: me, p_limit: FILL_UNDER })]);
-      if(stale()) return;
-      r = both[0]; rows = r.data || []; BD.more = rows.length === 30;
-      var whole = both[1] ? (both[1].error ? null : both[1].data || []) : rows;
-      BD.fill = !r.error && !!whole && whole.length < FILL_UNDER;
-      if(BD.fill){
-        var o = await get({ p_except: me });
-        if(stale()) return;
-        var others = o.data || []; rows = rows.concat(others); BD.more = others.length === 30;
-      }
-    }
+    r = await get(Object.assign({ p_before: before }, BD.scope === 'all' ? {} : { p_city: me }));
+    if(stale()) return;
+    rows = r.data || []; BD.more = rows.length === 30;
     if(r.error){ list.innerHTML = '<div class="bd-empty">Couldn’t load the Board. Reload to try again.</div>'; console.warn('[board]', r.error.message || r.error); return; }
     await loadMentions(rows.map(function(p){ return p.id; }));
     if(stale()) return;
     BD.rows = BD.rows.concat(rows);
     var here = CITIES[me].name, cat = (FILTERS.find(function(f){ return f[0] === BD.filter; }) || [])[1];
     var none = '<div class="bd-empty"><b>' + (BD.filter === 'all' ? (BD.scope === 'all' ? 'Be the first' : 'Be the first in ' + esc(here)) : 'Nothing here yet') + '</b>' + (BD.filter === 'all' ? 'Share a show, find a ride, find your people.' : 'Be the first to post in ' + esc(cat) + '.') + '</div>';
-    if(!BD.rows.length){ list.innerHTML = none; return; }
+    if(!BD.rows.length){
+      var st = BD.filter === 'all' ? starters() : [];
+      list.innerHTML = none + (st.length ? '<div class="bd-start"><b>Going to one of these?</b>' + st.map(function(s){ return showChip(s, '').replace('data-bd-show=', 'data-bd-start='); }).join('') + '</div>' : '');
+      return;
+    }
     function cards(a){ return a.map(function(p){ return card(p, false); }).join(''); }
-    var own = BD.rows, oth = [];
-    if(BD.scope === 'mine'){ own = BD.rows.filter(function(p){ return cityKey(p) === me; }); oth = BD.rows.filter(function(p){ return cityKey(p) !== me; }); }
-    var from = oth.map(cityKey).filter(function(k, i, a){ return a.indexOf(k) === i; });
-    list.innerHTML = (own.length ? cards(own) : none)
-      + (oth.length ? '<div class="bd-div"><b>More from ' + (from.length === 1 ? esc(CITIES[from[0]].name) : 'other cities') + '</b>Shown here while ' + esc(here) + '’s Board gets going.</div>' + cards(oth) : '')
+    list.innerHTML = cards(BD.rows)
       + (BD.more ? '<button type="button" class="bd-older" data-bd-older>Older posts</button>' : '');
     fillShows(BD.rows);
     loadInlineComments(rows);
@@ -16108,16 +16102,16 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
   function dropFiles(c, a){ if(a && a.length) try{ Promise.resolve(c.storage.from('photos').remove(a.map(function(x){ return x.path; }))).catch(function(){}); }catch(_){} }
   // ---- New post sheet
   var SH = null;
-  function openSheet(preset){
+  function openSheet(preset, show){
     if(!needIn('post on the Board')) return;
     if(!SH){
       SH = document.createElement('div'); SH.className = 'bd-sheet-bg'; SH.hidden = true;
       SH.innerHTML = '<div class="bd-sheet" role="dialog" aria-modal="true" aria-label="New post"><div class="grab"></div>'
         + '<h3>Create post <button type="button" data-bd-cancel>Cancel</button></h3>'
+        + '<div class="bd-k">Post to</div><div class="bd-chips bd-cities">' + Object.keys(CITIES).sort(function(a, b){ return (b === currentCity()) - (a === currentCity()); }).map(function(k){ return '<button type="button" class="bd-chip" data-bd-city="' + k + '">' + esc(CITIES[k].name) + '</button>'; }).join('') + '</div>'
         + '<textarea maxlength="2000" placeholder="Write something… (the first line is the title)\n\nA show you’re going to, a ride, a spare ticket, a rec. @handle to tag someone."></textarea>'
         + '<div class="bd-fnote" role="status" hidden></div>'
         + '<div class="bd-addph"><button type="button" data-bd-addph>📷 Add photos</button><input type="file" accept="image/*" multiple hidden></div>'
-        + '<div class="bd-k">Post to</div><div class="bd-chips bd-cities">' + Object.keys(CITIES).sort(function(a, b){ return (b === currentCity()) - (a === currentCity()); }).map(function(k){ return '<button type="button" class="bd-chip" data-bd-city="' + k + '">' + esc(CITIES[k].name) + '</button>'; }).join('') + '</div>'
         + '<div class="bd-k">Category</div><div class="bd-chips bd-cats">' + CATS.map(function(c){ return '<button type="button" class="bd-chip" data-bd-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>'
         + '<div class="bd-k">Tag a show <span style="text-transform:none;letter-spacing:0;font-family:Bitter,serif;color:#5a4636">(optional)</span></div>'
         + '<input type="search" placeholder="Search shows" autocomplete="off"><div class="bd-pick"></div>'
@@ -16128,6 +16122,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       var phb = SH.querySelector('.bd-addph'), add = phb.querySelector('[data-bd-addph]'), fi = phb.querySelector('input'), busy = false;
       SH._ph = [];
       function close(){ if(!busy) SH.hidden = true; }
+      function goText(){ go.textContent = 'Post to ' + CITIES[SH._city].name; }   // the button names the city (Jan 1 2027: a Seattle post went to Portland)
       function ok(){ go.disabled = busy || !(ta.value.trim() || SH._ph.length); folNote(); }
       // What @followers will do, before it does it. Nothing shows for anyone who can't use it.
       var fnote = SH.querySelector('.bd-fnote');
@@ -16183,7 +16178,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       SH.addEventListener('click', function(e){ if(e.target === SH || e.target.closest('[data-bd-cancel]')) close(); });
       SH.querySelector('.bd-cats').addEventListener('click', function(e){ var b = e.target.closest('[data-bd-cat]'); if(!b) return; SH._cat = b.getAttribute('data-bd-cat'); SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.toggle('on', x === b); }); });
       // The show search follows the city the post goes to; switching city lets go of the tagged show.
-      SH._setCity = function(k){ if(SH._city && SH._city !== k) SH._show = null; SH._city = k; SH.querySelectorAll('[data-bd-city]').forEach(function(x){ var on = x.getAttribute('data-bd-city') === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); };
+      SH._setCity = function(k){ if(SH._city && SH._city !== k) SH._show = null; SH._city = k; SH.querySelectorAll('[data-bd-city]').forEach(function(x){ var on = x.getAttribute('data-bd-city') === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); goText(); };
       SH.querySelector('.bd-cities').addEventListener('click', function(e){ var b = e.target.closest('[data-bd-city]'); if(!b) return; var k = b.getAttribute('data-bd-city'); SH._setCity(k); results(); cityShows(k).then(function(){ if(SH._city === k) results(); }); });
       function results(){
         var t = q.value.trim().toLowerCase(), today = pacificTodayISO();
@@ -16206,13 +16201,13 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
         if(SH._ph.length){
           go.textContent = 'Sending photos…';
           try{ photos = await sendPhotos(c); }
-          catch(e){ console.warn('[board] upload:', e); busy = false; add.disabled = false; go.textContent = 'Post'; ok(); msg.textContent = 'Your photos didn’t upload, so nothing was posted. Try again.'; return; }
+          catch(e){ console.warn('[board] upload:', e); busy = false; add.disabled = false; goText(); ok(); msg.textContent = 'Your photos didn’t upload, so nothing was posted. Try again.'; return; }
         }
         var s = SH._show;
         var args = { p_body: body, p_category: SH._cat || 'chat', p_show_slug: s ? s._slug : null, p_show_date: s ? s.date : null, p_city: SH._city };
         if(photos.length) args.p_photos = photos;
         var r = await safe(c.rpc('board_post', args));
-        busy = false; add.disabled = false; go.textContent = 'Post'; ok();
+        busy = false; add.disabled = false; goText(); ok();
         if(r.error){ dropFiles(c, photos); msg.textContent = errText(r.error); return; }
         if(SH._fol && !SH._fol.used && SH._fol.people && FOL_RE.test(body) && typeof flashStub === 'function') flashStub('Posted. Alerting your ' + people(SH._fol.people) + '.');
         close(); ta.value = ''; dropPhotos(); SH._show = null; SH._cat = null;
@@ -16223,6 +16218,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
         SH.querySelectorAll('[data-bd-cat]').forEach(function(x){ x.classList.remove('on'); }); };
     }
     SH._reset(); SH._folLoad(); SH.hidden = false;
+    if(show){ SH._show = show; SH.querySelector('.bd-pick').innerHTML = showChip(show, ' sel'); }
     if(preset === 'photo'){ SH.querySelector('.bd-addph input').click(); return; }
     if(preset && preset !== 'show'){ var pb = SH.querySelector('[data-bd-cat="' + preset + '"]'); if(pb) pb.click(); }
     if(preset === 'show'){ var qi = SH.querySelector('input[type=search]'); if(qi) setTimeout(function(){ qi.focus(); }, 60); }
@@ -16262,6 +16258,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
     var sp = t.closest('[data-bd-scope]'); if(sp){ BD.scope = sp.getAttribute('data-bd-scope'); renderBoard(false); return; }
     var f = t.closest('[data-bd-filter]'); if(f){ BD.filter = f.getAttribute('data-bd-filter'); renderBoard(false); return; }
     if(t.closest('[data-bd-older]')){ renderBoard(true); return; }
+    var stt = t.closest('[data-bd-start]'); if(stt){ e.preventDefault(); openSheet('', showBy(stt.getAttribute('data-bd-start'))); return; }
     var sh = t.closest('.bd-card [data-bd-show]'); if(sh){ e.preventDefault(); e.stopPropagation(); openShow(sh.getAttribute('data-bd-show'), sh.getAttribute('data-bd-scity')); return; }
     var c = sb();
     var rh = t.closest('[data-bd-rheart]');
@@ -16293,7 +16290,7 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       e.stopPropagation();
       var cd = more.closest('.bd-card'), mine = cd.hasAttribute('data-bd-mine'), hd = cd.getAttribute('data-bd-handle');
       var m = document.createElement('div'); m.className = 'bd-menu';
-      m.innerHTML = mine ? '<button type="button" class="red" data-bd-del>Delete post</button>'
+      m.innerHTML = mine ? (cd.hasAttribute('data-bd-tag') ? '' : Object.keys(CITIES).filter(function(k){ return k !== cd.getAttribute('data-bd-in'); }).map(function(k){ return '<button type="button" data-bd-move="' + k + '">Move to ' + esc(CITIES[k].name) + '</button>'; }).join('')) + '<button type="button" class="red" data-bd-del>Delete post</button>'
         : (state._signedIn
           ? '<button type="button" data-rp-type="board_post" data-rp-id="' + esc(cd.getAttribute('data-bd-post')) + '">Report post</button>'
             + '<button type="button" data-rp-type="profile" data-rp-id="' + esc(cd.getAttribute('data-bd-author')) + '">Report @' + esc(hd) + '</button>'
@@ -16303,6 +16300,16 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       return;
     }
     if(t.closest('[data-bd-signin]')){ needIn('report or block'); return; }
+    // Your own post to another city's Board (schema-board-move.sql). Alerts nobody again. Not one with a show tagged: that show is the city's.
+    var mv = t.closest('[data-bd-move]');
+    if(mv){
+      if(!c) return;
+      var mid = mv.closest('.bd-card').getAttribute('data-bd-post'), mk = mv.getAttribute('data-bd-move');
+      var mr = await safe(c.rpc('board_move_own', { p_post: mid, p_city: mk }));
+      if(typeof flashStub === 'function') flashStub(mr.error || !mr.data ? 'Couldn’t move that. Try again.' : 'Moved to ' + CITIES[mk].name + '.');
+      if(r === 'boardpost') renderThread(mid); else renderBoard(false);
+      return;
+    }
     if(t.closest('[data-bd-del]')){
       var cd2 = t.closest('.bd-card'); if(!c || !confirm('Delete this post?')) return;
       var gone = cd2.getAttribute('data-bd-post'), dl = await safe(c.rpc('board_delete_own', { p_kind: 'post', p_id: gone }));
@@ -17315,7 +17322,7 @@ html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-show::after{content:"";posit
 html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-show .m :is(b,span,em){color:#fff7e6}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-show .m span{font-size:14px}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-show .m em{font-size:14.5px}
 html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-photos{overflow:visible;gap:10px;margin:18px 4px 6px}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-photos button{background:#fff;padding:6px;box-sizing:border-box;border-radius:0;box-shadow:0 3px 10px rgba(0,0,0,.25);transform:rotate(-.9deg)}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-photos button:nth-child(even){transform:rotate(1deg)}
 html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-acts{border-bottom:0}
-html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-div{color:#f6ecd6;background:none;padding:0;margin:8px 0 26px}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-div b{color:#f6ecd6}
+html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-start>b{color:#f6ecd6}
 html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-list>.bd-empty,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-list>.bd-empty b,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-back,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread>.bd-empty,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread>.bd-empty b,html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-replies>.bd-empty{color:#f6ecd6}
 html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-older{border-color:rgba(246,236,214,.55);color:#f6ecd6}
 html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread{padding-top:10px}html:is(.ros-app.ros-rp,.px-bg.ros-wb) #results .bd-thread .bd-card{margin-top:14px}
