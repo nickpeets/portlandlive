@@ -25,11 +25,12 @@ Bay Area: build for 2027-01-01
   DNA Lounge (calendar): 52 shows
   Make-Out Room (calendar): 1 shows
   Brick & Mortar Music Hall (TicketWeb): 41 shows
-  Neck of the Woods (TicketWeb): 10 shows
+  WARN: Neck of the Woods (TicketWeb): HTTPError: 504 Server Error: Gateway Timeout for url: https://www.neckofthewoodssf.com/calendar/page/2/ (https://www.neckofthewoodssf.com/calendar/page/2/)
+  Neck of the Woods (TicketWeb): 7 shows
   August Hall (TicketWeb): 46 shows
   Bimbo's 365 Club (TicketWeb): 10 shows
   Uptown Theatre Napa (TicketWeb): 46 shows
-  The Castro Theatre (comedy): 12 shows
+  The Castro Theatre (comedy): 10 shows
   The Castro Theatre (music): 35 shows
   note: The Warfield (calendar): second try worked (HTTPError on the first)
   The Warfield (calendar): 20 shows
@@ -41,22 +42,25 @@ Bay Area: build for 2027-01-01
   Keys Jazz Bistro (tickets): 14 shows
   Cheaper Than Therapy (calendar): 14 shows
   Tommy T's (SeatEngine): 76 shows
-  Madrone Art Bar (Tribe): 44 shows
+  WARN: Madrone Art Bar (Tribe): ChallengeError: challenge signature 'One moment' from https://www.madroneartbar.com/wp-json/tribe/events/v1/events?per_page=50 (https://www.madroneartbar.com/wp-json/tribe/events/v1/events?per_page=50)
+  Madrone Art Bar (Tribe): 0 shows
   Firehouse Arts Center (Tribe): 31 shows
+  KEPT: Madrone Art Bar -- scraped 0 today; showing 44 from the last good scrape (0 day(s) ago)
   Further Out: 73 Ticketmaster events; rooms we don't carry: 
   note: Ticketmaster says 2027-01-29 but The Chapel lists 2027-01-28 -- 'Ty Segall'; keeping the venue's date
   note: Ticketmaster says 2027-01-30 but The Chapel lists 2027-01-28 -- 'Ty Segall'; keeping the venue's date
   note: Ticketmaster says 2027-02-05 but The Guild Theatre lists 2027-02-20 -- 'Sol Horizon'; keeping the venue's date
   Ticketmaster: 3 skipped as rescheduled (venue date kept), 15 skipped as cancelled/offsale
-  Ticketmaster: 1171 events -> 271 matched to venue rows, 796 added
-  Tidied titles: 1862 rows -> 1762
+  Ticketmaster: 1171 events -> 268 matched to venue rows, 799 added
+  Dropped 1 known-wrong row(s) (DROP_SHOWS)
+  Tidied titles: 1859 rows -> 1759
   Not shows: 4 row(s) dropped
       - Madrone Art Bar: 🏈 NFL Divisional Round Playoffs
       - Cornerstone: Bingo Loco (21 and Over, ID Required)
       - Uptown Theatre Napa: MOVIE NIGHT KILL BILL 1
       - Uptown Theatre Napa: MOVIE NIGHT KILL BILL 2
   Show kinds: {'other': 19, 'comedy': 14, 'music': 4}
-  Ticketmaster: 96 resale-only links replaced with the venue's own page
+  Ticketmaster: 95 resale-only links replaced with the venue's own page
   Multi-show nights: 31 row(s) carry more than one show time (early + late)
   dawn time: 'LIVE CUBAN SALSA DANCE PARTY' @ Boom Boom Room 2027-02-28 7:30 AM -> 7:30 PM
   Left out: 8 show(s) at excluded rooms
@@ -122,6 +126,7 @@ Bay Area: build for 2027-01-01
   Address kept: 2027-01-21-punch-line-san-francisco-sf-sketchfest-presents-amy-miller -> 2027-01-21-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-amy-miller
   Address kept: 2027-01-22-brick-mortar-music-hall-lightris-w-big-frank-sunny-low -> 2027-01-22-brick-and-mortar-music-hall-lightris-w-big-frank-sunny-low
   Address kept: 2027-01-22-great-american-music-hall-early-show-ask-a-fuckboy-sf-sketchfest -> 2027-01-22-great-american-music-hall-early-show-ask-a-fuckboy
+  Address kept: 2027-01-22-great-american-music-hall-late-show-ask-a-fuckboy-sf-sketchfest -> 2027-01-22-great-american-music-hall-ask-a-fuckboy-sf-sketchfest
   Address kept: 2027-01-22-punch-line-san-francisco-the-sf-sketchfest-dozen -> 2027-01-22-punch-line-comedy-club-san-francisco-the-sf-sketchfest-dozen
   Address kept: 2027-01-22-the-chapel-fruition-w-rainbow-girls -> 2027-01-22-the-chapel-fruition
   Address kept: 2027-01-22-the-regency-ballroom-swimming-paul -> 2027-01-22-the-regency-ballroom-swimming-paul-18-and-over
@@ -340,32 +345,35 @@ Bay Area: build for 2027-01-01
   Address kept: 2027-01-26-the-lost-church-kenny-gray-loud-and-loose-sf-sketchfest -> 2027-01-26-the-lost-church-sketchfest-2027
   Address kept: 2027-01-27-the-lost-church-locals-only-sf-sketchfest -> 2027-01-27-the-lost-church-sketchfest-2027
   Address kept: 2027-01-28-the-lost-church-standup-showcase-sf-sketchfest -> 2027-01-28-the-lost-church-sketchfest-2027
-  Address kept: 2027-01-22-great-american-music-hall-late-show-ask-a-fuckboy-sf-sketchfest -> 2027-01-22-great-american-music-hall-ask-a-fuckboy-sf-sketchfest
   Addresses kept: 279 show(s) whose title changed since the last feed
-  Vivid: 1337 catalog nights at our rooms -> 815 resale links
-  Vivid venues we don't carry (top): San Francisco Playhouse 227; American Conservatory Theater - Toni Rembe Theater 72; War Memorial Opera House 71; Coastal Repertory Theatre 57; Hillbarn Theatre 51; Lesher Center for the Arts - Margaret Lesher Theatre 44; Klein Field At Sunken Diamond 35; American Conservatory Theater - The Strand Theater 34; Zellerbach Hall 32; Lesher Center for the Arts - Hofmann Theatre 30; Cardinal Softball Stadium 29; Fox Theatre Redwood City 29; Presidio Theatre Performing Arts Center 25; Weill Hall at Sonoma State University 23; Maples Pavilion 23; Marin Theatre Company 22; War Memorial Gymnasium 17; Haas Pavilion 16; Berkeley Playhouse 16; The Event at Graton Resort and Casino 15; SF Jazz Center - Miner Auditorium 15; Temple Emanu-El San Francisco 14; Audio 13; Stanford Bing Concert Hall 11; Public Works 11; Contra Costa Civic Theatre 10; Berkeley Repertory - Peets Theatre 9; Contra Costa County Event Center 8; Freight and Salvage 8; St. Ignatius Church - San Francisco 8
-  Affiliate links: 555 Ticketmaster, 815 Vivid resale, of 1875 shows
+  Vivid: 1337 catalog nights at our rooms -> 814 resale links
+  Vivid venues we don't carry (top): San Francisco Playhouse 227; American Conservatory Theater - Toni Rembe Theater 72; War Memorial Opera House 70; Coastal Repertory Theatre 57; Hillbarn Theatre 51; Lesher Center for the Arts - Margaret Lesher Theatre 44; Klein Field At Sunken Diamond 35; American Conservatory Theater - The Strand Theater 34; Zellerbach Hall 32; Lesher Center for the Arts - Hofmann Theatre 30; Cardinal Softball Stadium 29; Fox Theatre Redwood City 29; Presidio Theatre Performing Arts Center 25; Weill Hall at Sonoma State University 23; Maples Pavilion 23; Marin Theatre Company 22; War Memorial Gymnasium 17; Haas Pavilion 16; Berkeley Playhouse 16; The Event at Graton Resort and Casino 15; SF Jazz Center - Miner Auditorium 15; Temple Emanu-El San Francisco 14; Audio 13; Stanford Bing Concert Hall 11; Public Works 11; Contra Costa Civic Theatre 10; Berkeley Repertory - Peets Theatre 9; Contra Costa County Event Center 8; Freight and Salvage 8; St. Ignatius Church - San Francisco 8
+  Affiliate links: 555 Ticketmaster, 814 Vivid resale, of 1872 shows
   Affiliate audit: 555 tracked link(s); 1 need a look
       [off-program domain] Cobb's Comedy Club 2027-01-23 | Celebrity Autobiography — SF Sketchfest | https://www.ticketmaster.com/sf-sketchfest-presents-janeane-garofalo-san-francis
+  HEALTH: venue Madrone Art Bar, kind zero, scraped 0, shown 44, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge signature 'One moment' from https://www.madroneartbar.com/wp-json/tribe/events/v1/events?per_page=50
   HEALTH: venue The Function, kind empty, why fetched OK but the reader found no events
   HEALTH: venue Cheaper Than Therapy, kind short, scraped 14, furthest 2027-01-14, days 13
   HEALTH: venue Dawn Club, kind short, scraped 21, furthest 2027-01-29, days 28
   HEALTH: venue Great American Music Hall, kind short, scraped 12, furthest 2027-01-22, days 21
   HEALTH: venue Keys Jazz Bistro, kind short, scraped 14, furthest 2027-01-22, days 21
-  HEALTH: venue Madrone Art Bar, kind short, scraped 44, furthest 2027-01-26, days 25
   HEALTH: venue The Lost Church, kind short, scraped 20, furthest 2027-01-29, days 28
+  HEALTH: venue Neck of the Woods, kind note, text some of its pages could not be read today (HTTPError: 504 Server Error: Gateway Timeout for url: https://www.neckofthewoodssf.com/calendar/page/2/)
   band edits: 5
-  Act keys: 1614 rows with acts, 1 first seen today (1 upcoming)
+  Act keys: 1612 rows with acts, 0 first seen today (0 upcoming)
   note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/sts9-the-independent-tickets/14287
-  note: posters: www.dnalounge.com: Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See
+  note: posters: www.dnalounge.com: Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See
   Posters: 274 show(s) had none, 253 still do; 38 page(s) opened; {"the show's own page": 44, "the act's own photo": 2, 'the same show on another night': 6}
   Posters still missing: DNA Lounge 52, Eclectic Box 34, The Lost Church 34, Barbary Stage 29, Marines' Memorial Theatre 19, Club Fox 16, BATS Bayfront Theatre 15, Keys Jazz Bistro 12, Sydney Goldstein Theater 9, Madrone Art Bar 7, Great American Music Hall 7, Punch Line San Francisco 6, Sports Basement Presidio 3, Herbst Theatre 3, Palace of Fine Arts 2, Powell Street BART Station 2, Make-Out Room 1, Vogue Theatre 1, August Hall 1
-  Picks: 10 candidates, 7 with a Deezer match; top buzz: Jodeci - 35th Anniversary To (147,662); ILLENIUM (131,035); CAKE - United for Ukraine (105,667); CAKE - United for Ukraine (105,667); AJ McLean presents Alexander (19,973)
+  Picks: 10 candidates, 7 with a Deezer match; top buzz: Jodeci - 35th Anniversary To (147,663); ILLENIUM (131,034); CAKE - United for Ukraine (105,668); CAKE - United for Ukraine (105,668); AJ McLean presents Alexander (19,973)
   Map: 96 of 96 rooms have a spot
   News: 1 new line(s): Coming up: SF Sketchfest Jan 14-31. Full lineup on the site.
 Archive: +0 new past show(s), 14 total in archive.json
-  Pages: 1854 show pages, 96 venue pages; 2 festival pages; hubs tonight 14, week 99, weekend 49 (/bayarea)
-Wrote 1875 Bay Area shows across 84 venues ({'ticketmaster': 722, 'venue feed': 1153}); 96 rooms in venues.json
+  Pages: 1851 show pages, 96 venue pages; 2 festival pages; hubs tonight 14, week 99, weekend 49 (/bayarea)
+  Sitemap: 1954 urls
+Wrote bayarea/newsletter/latest.html (7 nights, 3 pictures, 2 comedy, 0 Liner Notes)
+Wrote bayarea/tonight/posts.json (8 nights)
+Wrote 1872 Bay Area shows across 84 venues ({'ticketmaster': 724, 'venue feed': 1148}); 96 rooms in venues.json
      121  Punch Line San Francisco
      115  Cobb's Comedy Club
       91  The Independent
@@ -377,10 +385,10 @@ Wrote 1875 Bay Area shows across 84 venues ({'ticketmaster': 722, 'venue feed': 
       47  August Hall
       45  Biscuits & Blues
       45  El Rio
-      44  The Castro Theatre
       44  The Fillmore
       43  Uptown Theatre Napa
       42  Madrone Art Bar
+      42  The Castro Theatre
       40  The Lost Church
       40  Brick & Mortar Music Hall
       38  Cafe du Nord
@@ -388,8 +396,8 @@ Wrote 1875 Bay Area shows across 84 venues ({'ticketmaster': 722, 'venue feed': 
       34  HopMonk Tavern Novato
       34  Eclectic Box
       30  Rancho Nicasio
-      29  The Guild Theatre
       29  Barbary Stage
+      28  The Guild Theatre
       26  Bankhead Theater
       25  Fox Theater Oakland
       24  Ashkenaz
