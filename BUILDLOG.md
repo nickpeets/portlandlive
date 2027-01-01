@@ -1892,3 +1892,5 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 - 2027-01-01: The band claim form opens in a popup; the page shows only the Claim this page button (Nick: "this should be in the popup, only the claim pill should show on the page"). Closing it keeps what was typed. The app's "Claim it on our website" link opens the popup by itself.
 
 - 2027-01-01: Austin has a burnt orange sunset with blinking stars in place of rain (Nick's pick on a card), on the website, in the app and on the show and venue pages. Portland, Seattle, the Bay Area and Denver keep their rain.
+
+- 2027-01-01: Austin's pictures match its sunset and stars (Nick picked "Stars on all of them"): Facebook cover, newsletter top, TONIGHT, On This Day (raindrop, ticket and setlist unchanged) and the launch posts. og/austin/sky.js draws the sky.

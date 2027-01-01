@@ -32,7 +32,7 @@ function card(p){
  if(p.sub){h+=`<div class=a style="top:${y}px;font-size:42px;color:${C.accent}">${p.sub}</div>`;y+=68}
  if(p.text)h+=`<div class=a style="top:${y+10}px;left:110px;right:110px;font-size:${p.tsize||41}px;line-height:1.32">${p.text}</div>`;
  if(p.rows){const n=p.rows.length,gh=Math.min(104,(1196-y-14)/n);h+=`<div class=a style="top:${y+14}px;left:130px;right:90px;text-align:left">${p.rows.map(([d,a,r])=>`<div style="display:grid;grid-template-columns:200px 1fr;height:${gh}px"><div style="font-size:36px;color:${C.accent};line-height:46px">${d}</div><div><div style="font-size:42px;line-height:46px">${a}</div><div style="font-size:33px;line-height:38px;opacity:.88">${r}</div></div></div>`).join('')}</div>`;}
- if(p.foot)h+=`<div style="position:absolute;left:60px;top:1215px;width:470px;height:66px;background:${C.bg}"></div><div class=s style="position:absolute;left:72px;top:1226px;font-size:36px;white-space:nowrap">${p.foot}</div>`;
+ if(p.foot)h+=`<div style="position:absolute;left:60px;top:1215px;width:470px;height:66px;background:${C.footBg||C.bg}"></div><div class=s style="position:absolute;left:72px;top:1226px;font-size:36px;white-space:nowrap">${p.foot}</div>`;
  return `<style>${css}</style>${h}`;}
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1350}});
  for(const p of C.posts){if(only&&!p.file.includes(only))continue;await pg.setContent(card(p));await pg.evaluate(()=>document.fonts.ready);
