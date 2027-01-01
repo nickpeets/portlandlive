@@ -139,7 +139,7 @@ end; $$;
 revoke all on function public.newsletter_city_add(text, text, text, text, int) from public, anon, authenticated;
 
 -- The free plan stops at 1,000 people over all cities. Nick (Jan 1 2027): "be cognizant of when we're reaching 1,000
--- that we're going to have to make some moves, and we have no income coming in." One email at 500, 750 and 900.
+-- that we're going to have to make some moves, and we have no income coming in." One email at 500, 700 and 900.
 create or replace function public._newsletter_people()
 returns bigint language sql stable security definer set search_path = public as $$
   select count(*) from (select lower(email) from auth.users where coalesce(email, '') <> ''
@@ -153,7 +153,7 @@ create or replace function public.newsletter_people_watch()
 returns void language plpgsql security definer set search_path = public as $$
 declare v_n bigint := public._newsletter_people(); v_mark int;
 begin
-  select max(m) into v_mark from unnest(array[500, 750, 900]) m where m <= v_n;
+  select max(m) into v_mark from unnest(array[500, 700, 900]) m where m <= v_n;
   if v_mark is null or exists (select 1 from public.newsletter_marks where people >= v_mark) then return; end if;
   insert into public.newsletter_marks (people) values (v_mark);
   perform public._fb_alert('Rain Or Shows newsletter: ' || v_n || ' people of 1,000 free',
