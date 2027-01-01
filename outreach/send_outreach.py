@@ -57,7 +57,7 @@ def build(r):
     who = r["group"].strip() or and_list(venues)
     subject = (who + " is on Rain Or Shows") if (len(venues) == 1 and not r["group"].strip()) else "Your shows are on Rain Or Shows"
 
-    what = "a free calendar of every live show in Portland, music and comedy," if comedy else "a free calendar of every live show in Portland,"
+    what = "a free calendar of every live show in Portland, music and comedy" if comedy else "a free calendar of every live show in Portland"
     if len(venues) == 1:
         where_t = f"{venues[0]}'s shows are already on it{' (in our Comedy section)' if comedy else ''}, with their own page here: {links[0]}"
         where_h = (f"{html.escape(venues[0])}&rsquo;s shows are already on it{' (in our Comedy section)' if comedy else ''}, "
