@@ -530,7 +530,7 @@ CAPTURE = [             # pages to look at while writing a room's reader (saved 
 
 
 _AGE = _re.compile(r"(?i)\s*[-\u2013]?\s*\(?\s*(?:ages?\s*)?(18|21)\s*(?:\+|and over|& over)(?: (?:recommended|event|only))?\s*\)?\s*$")
-_EXTRA = _re.compile(r"(?i)\btour experience\b|\bparking\b|\bvip (?:upgrade|package)|\bupgrade\b|\bpremier parking\b|club access|season tickets?\b|^suite\b")
+_EXTRA = _re.compile(r"(?i)\b\d[- ](?:day|night|show) (?:pass|ticket)\b|\brocky horror\b|\btour experience\b|\bparking\b|\bvip (?:upgrade|package)|\bupgrade\b|\bpremier parking\b|club access|season tickets?\b|^suite\b")
 
 
 def tidy(rows):
