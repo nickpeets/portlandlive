@@ -46,9 +46,10 @@ SITE = "https://rainorshows.com"
 
 # The same look as the photo listings in index.html (html.px-bg there): the city's dark, rainy page, taped photos, dated
 # tickets. <html data-px="sea"> picks the city's colors; keep them in step with the html[data-px=...] lines in index.html.
-THEME = {"/seattle": "#2f1c58", "/austin": "#994400", "/bayarea": "#e3a72f"}   # the phone browser's bar
+THEME = {"/seattle": "#2f1c58", "/austin": "#994400", "/bayarea": "#e3a72f", "/denver": "#8b1f33"}   # the phone browser's bar
 CSS = """:root{--bg:#2f4539;--deep:#263a2f;--tk:#b5562b;--tape:rgba(235,155,95,.9);--drop:url(/assets/drop-pdx.png);--ink:#4a3526;--rust:#b5562b;--forest:#3d574a;--cream:#f3ead7;--paper:#f8f1e0;--soft:#d9d6c4;--line:rgba(243,234,215,.22)}
 html[data-px="bay"]{--bg:#0a2c4f;--deep:#003262;--tk:#c4472a;--tape:rgba(253,196,80,.9);--drop:url(/assets/drop-bay.png)}
+html[data-px="den"]{--bg:#2b2629;--deep:#8b1f33;--tk:#a3283e;--tape:rgba(232,190,110,.9);--drop:url(/assets/drop-den.png)}
 html[data-px="sea"]{--bg:#3d2670;--deep:#2f1c58;--tk:#7a5bc4;--tape:rgba(196,178,236,.9);--drop:url(/assets/drop-sea.png)}
 html[data-px="aus"]{--bg:#4a2c1a;--deep:#994400;--tk:#17606d;--tape:rgba(240,163,95,.9);--drop:url(/assets/drop-aus.png)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -203,7 +204,7 @@ def resale_is_main(s):
 
 
 VENUE_OWN_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "venues")
-PX = {"/seattle": "sea", "/austin": "aus", "/bayarea": "bay"}
+PX = {"/seattle": "sea", "/austin": "aus", "/bayarea": "bay", "/denver": "den"}
 APP_LINKS = ("<a href=\"https://apps.apple.com/app/rain-or-shows/id6846834797\" rel=\"noopener\">iPhone app</a> &middot; "
              "<a href=\"https://play.google.com/store/apps/details?id=com.rainorshows.app\" rel=\"noopener\">Android app</a>")
 _PLAIN = re.compile(r"^(theat(er|re)|hall|lounge|room|club|music|comedy|house|public|tavern|center|centre|cafe|station|live|saloon|studios?|arts?|"

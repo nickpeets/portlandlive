@@ -28,6 +28,7 @@ LOOKS = {
     "portland": {"page": "#f3ead7", "main": "#2f4539", "accent": "#b5562b", "soft": "#f7f1e3", "line": "#eadfc8", "date": "#f0b35e"},
     "seattle": {"page": "#ece7f6", "main": "#33206b", "accent": "#4b2e83", "soft": "#f4f0fb", "line": "#ddd4ef", "date": "#e6cf9a"},
     "bayarea": {"page": "#e6eef5", "main": "#003262", "accent": "#b93f24", "soft": "#f1f6fa", "line": "#cfdfeb", "date": "#ffd36b"},
+    "denver": {"page": "#f3ece6", "main": "#2b2629", "accent": "#8b1f33", "soft": "#faf5f0", "line": "#e4d8d0", "date": "#f0cf86"},
     "austin": {"page": "#f8ebdd", "main": "#4a2c1a", "accent": "#17606d", "soft": "#fdf4ea", "line": "#ecd8c2", "date": "#ffcf8f"},
 }
 INK, GREY = "#2b2b2b", "#666666"

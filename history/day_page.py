@@ -26,6 +26,7 @@ NAVY, BLUE, SKY = (15, 47, 92), (26, 95, 180), (156, 192, 236)
 # ticket colors: around the ticket, its shadow, frame and venue, artist, year
 TICKET = {"PORTLAND": (RUST, (120, 50, 22), FOREST, RUST, RUST), "SEATTLE": ((51, 32, 107), (30, 18, 66), (75, 46, 131), (51, 32, 107), RUST),
           "BAY AREA": ((10, 44, 79), (5, 26, 50), (0, 50, 98), (0, 50, 98), (185, 63, 36)),
+          "DENVER": ((43, 38, 41), (24, 20, 22), (139, 31, 51), (110, 22, 38), (43, 92, 128)),
           "AUSTIN": ((74, 44, 26), (44, 24, 12), (153, 68, 0), (90, 37, 3), (23, 96, 109))}
 F = lambda n: tp._font(int(n * S)); B = lambda n: tp._sans(int(n * S))
 BAR = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), int(n * S))
@@ -146,6 +147,7 @@ def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and 
     looks = {"PORTLAND": ("assets/raindrop-portland.png", (233, 160, 102), RUST, (47, 69, 57)),   # picture, accent, ticket, background
                          "SEATTLE": ("og/seattle/raindrop-bg.jpg", (230, 207, 154), (106, 75, 184), (51, 32, 107)),
                          "BAY AREA": ("og/bayarea/raindrop-bg.jpg", (255, 211, 107), (196, 71, 42), (10, 44, 79)),   # the Golden Gate Bridge in the fog
+                         "DENVER": ("og/denver/raindrop-bg.jpg", (240, 207, 134), (163, 40, 62), (43, 38, 41)),   # the Front Range between red rocks
                          "AUSTIN": ("og/austin/raindrop-bg.jpg", (255, 207, 143), (168, 74, 8), (74, 44, 26))}   # the bats and the Congress Avenue bridge
     if i["city"] not in looks: raise SystemExit(f"{i['city'].title()} needs its own raindrop first: a 1080x1350 picture with a local scene in the drop, and its colors, in raindrop(). See history/MEDIA.md")
     art, AMB, TIX, BG = looks[i["city"]]
