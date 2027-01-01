@@ -4,6 +4,23 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- "In a band?": a card in the app's Swipe, a note on the website's list
+Nick: musicians should see the site is for them too, without fans being "bombarded with ads"; picked the Swipe card, which "should fill the area" and be
+"slightly different than the no poster card". App: a paper card after the sixth show of a plain day list, grown over the round buttons. At most three different
+days per phone, once a day, never after its button is pressed, never on the map, in a section or a search. In `SW.list` it is an item with `_note` and no
+show behind it. Website: one note (`mountBandNote`) after the tenth show. Both lead to search, then the band page's claim form.
+
+### 2027-01-01 -- Record stores with in-store shows: Easy Street (Seattle) and Waterloo (Austin)
+Nick asked about Music Millennium; it was already listed and its 8 in-stores match its page. Looking at record stores in the other cities found
+**Easy Street Records** (West Seattle; 2 free in-stores posted) and **Waterloo Records** (about 100 in-stores a year, none posted for 2027 yet).
+Both readers were written from the pages' text, not raw HTML: check their counts on the first build. Verdicts: `sorting/venues.json`.
+Test: `record_stores_check`.
+
+### 2027-01-01 -- Feed health names a venue that never opened
+The High Limit Room's ticket list (Afton) answered our build with a bot check (status 202) on its first build, so it showed nothing, and the health
+report was silent: the safety net only knows venues that have read at least once. `unread_reports()` now names any source that would not open when its
+venue has no show from anywhere else. Test: in `venue_hunt_portland_check`.
+
 ### 2027-01-01 -- Band names hidden by a weekday, a release party, or "w/Name"
 Deepest Darkest's page said 0 shows though their album release is Jan 15 at the Spare Room ("Friday Night - Deepest Darkest w/ Album Release Party for
 ..."). The resolver took the title for a themed night. Now a weekday in front, a "w/ Album Release Party" and a bare "Release show" are set aside first, and
@@ -1873,3 +1890,7 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 
 
 - 2027-01-01: The band claim form opens in a popup; the page shows only the Claim this page button (Nick: "this should be in the popup, only the claim pill should show on the page"). Closing it keeps what was typed. The app's "Claim it on our website" link opens the popup by itself.
+
+- 2027-01-01: Austin has a burnt orange sunset with blinking stars in place of rain (Nick's pick on a card), on the website, in the app and on the show and venue pages. Portland, Seattle, the Bay Area and Denver keep their rain.
+
+- 2027-01-01: Austin's pictures match its sunset and stars (Nick picked "Stars on all of them"): Facebook cover, newsletter top, TONIGHT, On This Day (raindrop, ticket and setlist unchanged) and the launch posts. og/austin/sky.js draws the sky.

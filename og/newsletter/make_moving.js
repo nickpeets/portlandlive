@@ -1,13 +1,13 @@
 // The moving newsletter header (Nick, Jan 1 2027: "can this be motion in newsletter", "Do that on all newsletters").
 // node og/newsletter/make_moving.js [city]  ->  og/newsletter/header-<city>.gif, a seamless 3.2 second loop. Needs ffmpeg and gifsicle.
-// Rain falls and splashes off the drop in every city; Portland's swifts circle, Seattle's gulls cross and its ferry bobs, Austin's bats fly out
-// from under the bridge, the Bay Area's fog drifts. Some email apps show only the first frame, so every frame is a complete picture.
+// Rain falls and splashes off the drop in every city but Austin, which has a sunset with blinking stars; Portland's swifts circle, Seattle's gulls cross and its ferry bobs, Austin's bats fly out
+// from under the bridge, the Bay Area's fog drifts, Denver's hawks circle. Some email apps show only the first frame, so every frame is a complete picture.
 // The still header-<city>.jpg stays: the website uses it. A new city: its header layers (parts) and a line in MOVE.
 // Everything here must end where it began after T seconds: things step into the next one's place, or swing a whole number of times.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const {execFileSync:run}=require('child_process');
-const R=path.join(__dirname,'../../');const H=require('./make_headers.js'),B=require('../bayarea/make_kit.js');
+const R=path.join(__dirname,'../../');const H=require('./make_headers.js'),B=require('../bayarea/make_kit.js'),D=require('../denver/make_kit.js');
 const T=3.2,FPS=12.5,W=+(process.env.GIF_W||1200),LOSSY=process.env.GIF_LOSSY||'10',COLORS=process.env.GIF_COLORS||'128';
-const cities={bayarea:{code:'bay',parts:B.parts,rain:'#fff3d6'}};
+const cities={bayarea:{code:'bay',parts:B.parts,rain:'#fff3d6'},denver:{code:'den',parts:D.parts,rain:'#cfe6f5'}};
 for(const c of H.C)cities[c.key]={code:{portland:'pdx',seattle:'sea',austin:'aus'}[c.key],parts:H.parts(c),rain:{portland:'#6f9482',seattle:'#7a5cc0',austin:'#8a5230'}[c.key]};
 
 const inPage=()=>{   // runs in the browser, after assets/live-drop.js
@@ -31,16 +31,20 @@ const inPage=()=>{   // runs in the browser, after assets/live-drop.js
   water(g,u,'#b9a5e0',[[392,741,296],[400,758,50],[640,762,60],[470,790,120]])};
  const path=(k,v)=>{const arch=[402,544,686,544][k],way=k%2?1:-1,e=Math.min(1,v*1.6);return[arch+(540-arch)*e*.75+sin(v*5.2+k*1.7)*78*v+way*(v>.55?(v-.55)**2*950:0),684-560*Math.pow(v,.92)+sin(v*11+k*2)*9]};
  C.aus.draw=(g,t,P)=>{P(0);P(1);water(g,t/T,'#a9cfd2',[[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]])};
- C.aus.fly=(g,t)=>{const u=t/T;for(let k=0;k<4;k++)for(let i=0;i<4;i++){const v=(i+u)/4*.999+0,w=(v+k*.0625)%1,p=path(k,w),q=path(k,Math.min(1,w+.012)),s=(.28+Math.min(1,w*1.7))*(.75+k*.1);g.globalAlpha=Math.min(1,w*14,(1-w)*7);bat(g,p[0],p[1],s,Math.max(-.6,Math.min(.6,(q[0]-p[0])*.05)),sin(TAU*u*(6+k%2)+k*2+i*0))}g.globalAlpha=1};
+ C.aus.out='#3b1a05';C.aus.fly=(g,t)=>{const u=t/T;for(let k=0;k<4;k++)for(let i=0;i<4;i++){const v=(i+u)/4*.999+0,w=(v+k*.0625)%1,p=path(k,w),q=path(k,Math.min(1,w+.012)),s=(.28+Math.min(1,w*1.7))*(.75+k*.1);g.globalAlpha=Math.min(1,w*14,(1-w)*7);bat(g,p[0],p[1],s,Math.max(-.6,Math.min(.6,(q[0]-p[0])*.05)),sin(TAU*u*(6+k%2)+k*2+i*0))}g.globalAlpha=1};
  C.bay.draw=(g,t,P)=>{const u=t/T;P(0);P(1);g.fillStyle='#fff6e2';g.globalAlpha=.7;fog(g,u,90,190,[[604,1.5],[566,1],[596,1.2],[572,.9]]);g.globalAlpha=1;P(2);g.fillStyle='#fff6e2';g.globalAlpha=.92;fog(g,u,90,170,[[684,1.7],[692,1.3],[680,1.5],[690,1.2],[686,1.4]]);g.globalAlpha=1;
   water(g,u,'#7fb0d3',[[500,744,84],[346,752,60],[660,756,70],[430,786,50],[560,796,90]])};
+ C.den.draw=(g,t,P)=>{const u=t/T;P(0);g.fillStyle='#fff6e6';g.globalAlpha=.8;fog(g,u,180,150,[[470,.7],[424,.5],[512,.6],[446,.45]]);g.globalAlpha=1;P(1);g.fillStyle='#4a2018';
+  for(let i=0;i<2;i++){const a=TAU*u+i*2.6;bird(g,520+i*54+cos(a)*74,330+i*40+sin(a)*20,1.1-i*.28,-sin(a)*.3,.25+.2*sin(TAU*u*2+i))}P(2)};
  const FLOCK=[[560,96,.8],[650,150,.6],[720,82,1.1],[840,128,.8],[930,70,.7],[1040,120,1.2],[1160,78,.8],[1250,140,.7],[1350,88,1.1],[1470,130,.8],[1560,78,.6],[1590,190,.9],[90,120,.7],[60,250,.9]];
  window.frame=async(cv,city,t,rain,w,imgs)=>{const g=cv.getContext('2d'),u=t/T;L.CITY[city].rain=rain;const A=L.art(city,2);await A.wait;
   const o={cx:236/1200,cy:(18+(505-176)*.56)/420,h:658*.56/420,clear:1,loop:T};   // the drop sits where the still header has it
   const layer=(rn)=>{const k=document.createElement('canvas');k.width=w;k.height=w*.35;const q=k.getContext('2d');q.scale(w/400,w/400);L.paint(q,city,400,140,{...o,rain:rn},t,2,A);return k};
   const im=i=>i&&g.drawImage(i,0,0,w,w*.35),big=f=>{g.save();g.scale(w/1200,w/1200);f();g.restore()};
-  im(imgs.back);g.drawImage(layer(1.8),0,0);
-  if(city==='aus')big(()=>{g.translate(0,-26);g.scale(.7317,.7317);g.fillStyle='#c0621f';FLOCK.forEach((b,i)=>bat(g,b[0]+sin(TAU*u+i*1.3)*16,b[1]+sin(TAU*u*2+i)*6,b[2],cos(TAU*u+i*1.3)*.15,sin(TAU*u*(5+i%3)+i*2)))});
+  im(imgs.back);if(city!=='aus')g.drawImage(layer(1.8),0,0);
+  else big(()=>{window.STARS.forEach(s=>{const b=(.5+.5*sin(TAU*u*s.k+s.p))**2,a=s.a*(.2+.8*b);g.globalAlpha=a;g.fillStyle=s.warm?'#ffe2b0':'#fff';g.beginPath();g.arc(s.x,s.y,s.r,0,TAU);g.fill();
+   if(s.big){const l=5+(3+s.r*3)*b,x=s.x,y=s.y;g.beginPath();g.moveTo(x,y-l);g.quadraticCurveTo(x,y,x+l,y);g.quadraticCurveTo(x,y,x,y+l);g.quadraticCurveTo(x,y,x-l,y);g.quadraticCurveTo(x,y,x,y-l);g.fill()}});g.globalAlpha=1});
+  if(city==='aus')big(()=>{g.translate(0,-26);g.scale(.7317,.7317);g.fillStyle='#3b1a05';FLOCK.forEach((b,i)=>bat(g,b[0]+sin(TAU*u+i*1.3)*16,b[1]+sin(TAU*u*2+i)*6,b[2],cos(TAU*u+i*1.3)*.15,sin(TAU*u*(5+i%3)+i*2)))});
   im(imgs.band);if(city==='bay')big(()=>{g.translate(372,24);g.scale(.55,.55);g.fillStyle='#dbe6ee';g.globalAlpha=.9;fog(g,u,-860,290,[[676,1.7],[690,1.2],[668,1.9],[682,1.5],[676,1.3],[688,1.7],[670,1.4],[684,1.8],[678,1.2]]);g.globalAlpha=1});
   im(imgs.ring);g.drawImage(layer(0),0,0);im(imgs.words)};
 };
@@ -49,7 +53,7 @@ const inPage=()=>{   // runs in the browser, after assets/live-drop.js
  for(const key of Object.keys(cities)){if(process.argv[2]&&process.argv[2]!==key)continue;const c=cities[key],tmp=fs.mkdtempSync('/tmp/hdr-');
   const p=await b.newPage({viewport:{width:1200,height:420}});const pic={};
   for(const k of ['back','band','ring','words']){await p.setContent(`${H.FONT}<svg width="1200" height="420" style="display:block">${c.parts[k]}</svg>`);await p.evaluate(()=>document.fonts.ready);pic[k]='data:image/png;base64,'+(await p.screenshot({omitBackground:true})).toString('base64')}
-  await p.setContent('<body></body>');await p.addScriptTag({content:fs.readFileSync(R+'assets/live-drop.js','utf8')});await p.evaluate(inPage);
+  await p.setContent('<body></body>');await p.addScriptTag({content:fs.readFileSync(R+'assets/live-drop.js','utf8')});await p.evaluate(inPage);await p.evaluate(s=>{window.STARS=s},H.STARS);
   await p.evaluate(async([pic,w])=>{window.I={};for(const k in pic){const i=new Image();i.src=pic[k];await i.decode();I[k]=i}window.cv=document.createElement('canvas');cv.width=w;cv.height=w*.35},[pic,W]);
   for(let f=0;f<Math.round(T*FPS);f++){const d=await p.evaluate(async([city,t,rain,w])=>{await frame(cv,city,t,rain,w,I);return cv.toDataURL()},[c.code,f/FPS,c.rain,W]);fs.writeFileSync(`${tmp}/${String(f).padStart(3,'0')}.png`,Buffer.from(d.split(',')[1],'base64'))}
   await p.close();const out=`${__dirname}/header-${key}.gif`;

@@ -4,6 +4,7 @@
    so if this file fails nothing is lost.
    It draws only what is on screen, 30 frames a second, and stops when the page is hidden or the phone asks for less motion.
    When the page itself rains (assets/page-rain.js), <html data-drop-rain="off"> keeps the scene moving but takes the rain out of it.
+   A city whose sky has stars (its entry has sky:) gets its sunset and blinking stars there instead of rain.
    A new city: add its colors and scene to CITY below (scenes are in 1080x1350 units, the drop is D).
    Scenes match og/austin/raindrop_scene.js and the Instagram cards. */
 (function(){
@@ -148,7 +149,7 @@ var CITY = {
     L(0); clouds(g, t, '#fff6e6', .8); L(1); g.fillStyle = '#4a2018';
     for(var i = 0; i < 2; i++){ var a = t * (.34 + i * .07) + i * 2.6; bird(g, 520 + i * 54 + cos(a) * 74, 318 + i * 44 + sin(a) * 20, 1.15 - i * .3, -sin(a) * .35, .25 + .12 * sin(t * 2 + i)); }
     L(2); } },
-  aus: { bg: '#4a2c1a', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
+  aus: { sky: ['#a04a12', '#53290f', '#21130b'], bg: '#53290f', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
     L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } }
 };
 
@@ -164,11 +165,22 @@ function art(c, px){   // the still layers, painted once per size and shared by 
     im.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + 520 * px + '" height="' + 690 * px + '" viewBox="280 160 520 690">' + s + '</svg>'); }); })).then(function(){ A.ready = 1; });
   return A;
 }
+// A star city's card: its own sunset with blinking stars, and no rain (the page's stars are assets/page-stars.js).
+function night(g, sky, w, h, t){
+  var b = g.createLinearGradient(0, 0, 0, h), R = rng(77), n = Math.min(150, w * h / 2400), i; sky.forEach(function(c, k){ b.addColorStop(k / (sky.length - 1), c); });
+  g.fillStyle = b; g.fillRect(0, 0, w, h);
+  for(i = 0; i < n; i++){
+    var x = R() * w, y = R() * h, a = .5 + .5 * sin(t * TAU / [2, 3, 3, 6][i % 4] + R() * TAU), s = .9 + R() * 1.2, L; a *= a; L = 4 + 7 * a;
+    g.globalAlpha = .2 + .75 * a; g.fillStyle = i % 5 ? '#fff' : '#ffe2b0'; g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill();
+    if(i % 8 === 0){ g.beginPath(); g.moveTo(x, y - L); g.quadraticCurveTo(x, y, x + L, y); g.quadraticCurveTo(x, y, x, y + L); g.quadraticCurveTo(x, y, x - L, y); g.quadraticCurveTo(x, y, x, y - L); g.fill(); }
+  }
+  g.globalAlpha = 1;
+}
 // w, h: css px. o: { cx, cy, h } where the drop sits (0-1 of the box, h = its height); for social videos also
 // clear (nothing behind the drop), rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ.
 function paint(g, city, w, h, o, t, r, A){
-  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
-  if(o.clear) g.clearRect(0, 0, w, h); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
+  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 || (C.sky && !o.clear) ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
+  if(o.clear) g.clearRect(0, 0, w, h); else if(C.sky) night(g, C.sky, w, h, t); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
   g.strokeStyle = g.fillStyle = C.rain; g.lineCap = 'round';
   for(i = 0; i < n; i++){
     var z = rr(), l = (11 + z * 13) * S, v = (120 + z * 130) * S, run = h + 90; if(o.loop) v = Math.max(1, Math.round(v * o.loop / run)) * run / o.loop; var d = mod(rr() * run + t * v, run), x0 = rr() * (w + h * .3), y = d - 40, x = x0 - y * .27;

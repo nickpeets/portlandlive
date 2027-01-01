@@ -116,6 +116,7 @@ VENUES = {
     "Substation": ("Ballard", "645 NW 45th St, Seattle, WA 98107", "https://www.substationseattle.com/"),
     "The Royal Room": ("Columbia City", "5000 Rainier Ave S, Seattle, WA 98118", "https://theroyalroomseattle.com/"),
     "Columbia City Theater": ("Columbia City", "4916 Rainier Ave S, Seattle, WA 98118", "https://columbiacitytheater.com/"),
+    "Easy Street Records": ("West Seattle", "4559 California Ave SW, Seattle, WA 98116", "https://easystreetonline.com/"),
     "Skylark Cafe": ("West Seattle", "3803 Delridge Way SW, Seattle, WA 98106", "https://www.skylarkcafe.com/"),
     "Central Saloon": ("Pioneer Square", "207 1st Ave S, Seattle, WA 98104", "https://www.centralsaloon.com/"),
     "Comedy Underground": ("Pioneer Square", "109 S Washington St, Seattle, WA 98104", "https://www.comedyunderground.com/"),
@@ -1223,6 +1224,42 @@ def tidy(rows):
     return out
 
 
+# Easy Street Records (West Seattle): free in-stores on a hand-typed page, "Name Live In-Store" and under it
+# "1/9/27 @ 7pm". The music quiz and the yearly archive links sit on the same page and have no such pair.
+_EASYST = _re.compile(r"(?i)^(\d{1,2})/(\d{1,2})/(\d{2}|20\d\d)\b(.*)")
+
+
+def parse_easystreet(text, today):
+    import datetime as _dt
+    url, out, name, prev = "https://easystreetonline.com/InStores", [], "", ""
+    horizon = today + _dt.timedelta(days=_sv().HORIZON_DAYS)
+    lines = _lines(text)
+    for i, x in enumerate(lines):
+        m = _EASYST.match(x)
+        if m:
+            try:
+                d = _dt.date(2000 + int(m.group(3)) % 100, int(m.group(1)), int(m.group(2)))
+            except ValueError:
+                d = None
+            if d and name and today <= d <= horizon:
+                near = []            # the lines under this date, up to the next event
+                for y in lines[i + 1:i + 4]:
+                    if _re.search(r"(?i)\blive in-?store\b", y) or _EASYST.match(y):
+                        break
+                    near.append(y)
+                near = " ".join(near)
+                out.append(_row("Easy Street Records", d.isoformat(), _clock(m.group(4) or (lines[i + 1] if i + 1 < len(lines) else "")),
+                                name, url, age="All Ages" if _re.search(r"(?i)\ball ages\b", near) else "",
+                                price="Free" if _re.search(r"(?i)\bfree\b", near) else ""))
+            name = ""
+        elif _re.search(r"(?i)\blive in-?store\b", x):
+            name = f"{prev} {x}" if _re.match(r"(?i)live in-?store\b", x) else x
+        elif _re.search(r"(?i)\b(quiz|trivia)\b", x):
+            name = ""
+        prev = x
+    return out
+
+
 SOURCES = [
     {"name": "The Crocodile (calendar)", "parser": parse_crocodile, "urls": ["https://calendar.thecrocodile.com/"]},
     {"name": "Kremwerk (Squarespace events)", "parser": lambda t, d: _sv()._sqs_json_rows(t, d, "Kremwerk", "https://www.kremwerk.com"),
@@ -1272,6 +1309,7 @@ SOURCES = [
      "venuepilot": 3482, "urls": ["https://www.venuepilot.co/graphql"]},
     {"name": "Blue Moon Tavern (Google Calendar)", "parser": parse_bluemoon,
      "urls": ["https://calendar.google.com/calendar/ical/k3bcrptn7frodqrcbe093i3s4o%40group.calendar.google.com/public/basic.ics"]},
+    {"name": "Easy Street Records (its in-stores page)", "parser": parse_easystreet, "may_be_empty": True, "urls": ["https://easystreetonline.com/InStores"]},
     {"name": "The Rabbit Box (Squarespace)", "parser": parse_rabbitbox, "urls": ["https://www.therabbitboxseattle.com/events?format=json"]},
 ]
 

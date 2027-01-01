@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T22:42:13+00:00",
+  "generated": "2027-01-01T23:28:08+00:00",
   "city": "Seattle",
   "source": "Ticketmaster + venue feeds",
   "counts": {
@@ -10,29 +10,9 @@
     "checked": "2027-01-01",
     "items": [
       {
-        "venue": "Central Saloon",
-        "kind": "zero",
-        "scraped": 0,
-        "shown": 30,
-        "since": "2027-01-01",
-        "drops": "2027-01-09",
-        "days": 0,
-        "why": "ChallengeError: challenge status 202 from https://www.centralsaloon.com/"
-      },
-      {
-        "venue": "Laughs Comedy Club",
-        "kind": "zero",
-        "scraped": 0,
-        "shown": 91,
-        "since": "2027-01-01",
-        "drops": "2027-01-09",
-        "days": 0,
-        "why": "ChallengeError: challenge signature 'One moment' from https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=100"
-      },
-      {
-        "venue": "Resale ticket list",
+        "venue": "Easy Street Records",
         "kind": "note",
-        "text": "Vivid's list didn't come; 594 links kept from 2027-01-01, dropped after 3 days."
+        "text": "some of its pages could not be read today (ChallengeError: challenge status 202 from https://easystreetonline.com/InStores)"
       }
     ]
   },
@@ -126,7 +106,7 @@
   ],
   "shows": [
     {
-      "title": "THE UNOFFICIAL FISHER AFTERPARTY w/ DILLY DISCO",
+      "title": "DILLY DISCO 2027",
       "venue": "Central Saloon",
       "neighborhood": "Pioneer Square",
       "address": "207 1st Ave S, Seattle, WA 98104",
@@ -136,10 +116,12 @@
       "imageUrl": "https://centralsaloon.com/wp-content/uploads/2026/11/Untitled-4-scaled.jpg",
       "age": "21+",
       "price": "$8",
+      "contentType": "other",
       "ticketer": null,
       "id": 1,
+      "slugPin": "2027-01-01-central-saloon-the-unofficial-fisher-afterparty-w-dilly-disco",
+      "keyPin": "Central Saloon|2027-01-01|THE UNOFFICIAL FISHER AFTERPARTY w/ DILLY DISCO",
       "ak": [
-        "unofficial fisher afterparty",
         "dilly disco"
       ],
       "firstSeen": "2026-12-21"
@@ -419,7 +401,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 18650
+      "buzz": 18651
     },
     {
       "title": "Insomniac Presents: Fisher (18+)",
@@ -1488,7 +1470,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52988
+      "buzz": 52990
     },
     {
       "title": "Joe Doria Presents",
@@ -1687,7 +1669,7 @@
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52988
+      "buzz": 52990
     },
     {
       "title": "Lone & Loucas",
@@ -1903,23 +1885,23 @@
       "firstSeen": "2026-12-31"
     },
     {
-      "title": "Levitating • Silver Ships Plastic Oceans • Special Guests",
+      "title": "Levitating • Larches",
       "venue": "Central Saloon",
       "neighborhood": "Pioneer Square",
       "address": "207 1st Ave S, Seattle, WA 98104",
       "date": "2027-01-07",
       "time": "8:00 PM",
       "venueUrl": "https://centralsaloon.com/events/levitating-silver-ships-plastic-oceans-special-guests/",
-      "imageUrl": "https://centralsaloon.com/wp-content/uploads/2026/12/1.7.27-Levitating_SilvershipsPlasticOceans_central_seattle_mikegill.jpg",
+      "imageUrl": "https://centralsaloon.com/wp-content/uploads/2026/12/Levitating_CentralSaloon_Jan2027-seattle-pioneer-square-rock-venue-live-music-michael-gill-m1kegill-pnwmusic-scaled.jpg",
       "age": "21+",
       "price": "$7",
       "ticketer": null,
       "id": 96,
       "ak": [
         "levitating",
-        "silver ships plastic oceans"
+        "larches"
       ],
-      "firstSeen": "2026-12-21"
+      "firstSeen": "2027-01-01"
     },
     {
       "title": "Dystoria, Sun Over Static, Reader, Velleity's End",
@@ -2175,7 +2157,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fan-evening-with-lord-huron-seattle-washington-01-07-2027%2Fevent%2F0F0064FFE1D63B4B",
       "id": 108,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7382476&u=https%3A%2F%2Fwww.vividseats.com%2Flord-huron-tickets-seattle-paramount-theatre-seattle-1-7-2027--concerts-country-and-folk%2Fproduction%2F7382476%3Futm_term%3Dproduction-7382476&intsrc=CATF_7904",
-      "resaleFrom": "157.00",
+      "resaleFrom": "164.00",
       "ak": [
         "lord huron"
       ],
@@ -2985,7 +2967,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fdogs-in-a-pile-seattle-washington-01-08-2027%2Fevent%2F0F006548B80C8907",
       "id": 149,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7699376&u=https%3A%2F%2Fwww.vividseats.com%2Fdogs-in-a-pile-tickets-seattle-the-neptune-theatre-1-8-2027%2Fproduction%2F7699376%3Futm_term%3Dproduction-7699376&intsrc=CATF_7904",
-      "resaleFrom": "48.00",
+      "resaleFrom": "44.00",
       "ak": [
         "dogs in a pile"
       ],
@@ -3570,13 +3552,13 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fbrandi-carlile-burn-the-setlist-the-seattle-washington-01-09-2027%2Fevent%2F0F0065554C8D82E9",
       "id": 179,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7757239&u=https%3A%2F%2Fwww.vividseats.com%2Fbrandi-carlile-tickets-seattle-paramount-theatre-seattle-1-9-2027--concerts-rock%2Fproduction%2F7757239%3Futm_term%3Dproduction-7757239&intsrc=CATF_7904",
-      "resaleFrom": "629.00",
+      "resaleFrom": "641.00",
       "ak": [
         "brandi carlile"
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52988
+      "buzz": 52990
     },
     {
       "title": "Buene Vibra",
@@ -4092,13 +4074,13 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fbrandi-carlile-burn-the-setlist-the-seattle-washington-01-10-2027%2Fevent%2F0F0065554C9382F2",
       "id": 207,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7757243&u=https%3A%2F%2Fwww.vividseats.com%2Fbrandi-carlile-tickets-seattle-paramount-theatre-seattle-1-10-2027--concerts-rock%2Fproduction%2F7757243%3Futm_term%3Dproduction-7757243&intsrc=CATF_7904",
-      "resaleFrom": "369.00",
+      "resaleFrom": "368.00",
       "ak": [
         "brandi carlile"
       ],
       "firstSeen": "2026-12-14",
       "pickable": true,
-      "buzz": 52988
+      "buzz": 52990
     },
     {
       "title": "Randy Weeks & The Silent Treatment",
@@ -6595,7 +6577,9 @@
       "ticketer": "dice",
       "id": 338,
       "ak": [
-        "den tapes"
+        "evangelos lascos",
+        "semisoft",
+        "versing"
       ],
       "firstSeen": "2026-12-31"
     },
@@ -7023,6 +7007,8 @@
       "age": "",
       "ticketer": null,
       "id": 363,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7836042&u=https%3A%2F%2Fwww.vividseats.com%2Fred-sky-riot-tickets-seattle-the-funhouse-seattle-1-17-2027%2Fproduction%2F7836042%3Futm_term%3Dproduction-7836042&intsrc=CATF_7904",
+      "resaleFrom": "41.00",
       "ak": [
         "red sky riot",
         "machete picnic",
@@ -7287,7 +7273,8 @@
       "ticketer": null,
       "id": 377,
       "ak": [
-        "antarcticans"
+        "antarcticans",
+        "sush 28"
       ],
       "firstSeen": "2026-12-30"
     },
@@ -9036,7 +9023,7 @@
         "9:30 PM"
       ],
       "id": 471,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7609104&u=https%3A%2F%2Fwww.vividseats.com%2Fpauly-shore-tickets-seattle-emerald-city-comedy-club---wa-1-23-2027--theater-comedy%2Fproduction%2F7609104%3Futm_term%3Dproduction-7609104&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7609106&u=https%3A%2F%2Fwww.vividseats.com%2Fpauly-shore-tickets-seattle-emerald-city-comedy-club---wa-1-23-2027--theater-comedy%2Fproduction%2F7609106%3Futm_term%3Dproduction-7609106&intsrc=CATF_7904",
       "resaleFrom": "77.00",
       "ak": [
         "pauly shore"
@@ -9916,7 +9903,7 @@
       "ticketer": null,
       "id": 519,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6702354&u=https%3A%2F%2Fwww.vividseats.com%2Fseattle-symphony-tickets-seattle-benaroya-hall---taper-auditorium-1-24-2027--concerts-classical%2Fproduction%2F6702354%3Futm_term%3Dproduction-6702354&intsrc=CATF_7904",
-      "resaleFrom": "358.00",
+      "resaleFrom": "377.00",
       "ak": [
         "seattle symphony"
       ],
@@ -10624,6 +10611,8 @@
       "age": "",
       "ticketer": null,
       "id": 556,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7980795&u=https%3A%2F%2Fwww.vividseats.com%2Fgirl-of-glass-tickets-seattle-the-funhouse-seattle-1-27-2027%2Fproduction%2F7980795%3Futm_term%3Dproduction-7980795&intsrc=CATF_7904",
+      "resaleFrom": "41.00",
       "ak": [
         "girl of glass",
         "azshara",
@@ -12612,8 +12601,6 @@
       "age": "",
       "ticketer": null,
       "id": 654,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7833185&u=https%3A%2F%2Fwww.vividseats.com%2Fescape-from-the-zoo-tickets-seattle-the-funhouse-seattle-1-30-2027%2Fproduction%2F7833185%3Futm_term%3Dproduction-7833185&intsrc=CATF_7904",
-      "resaleFrom": "49.00",
       "ak": [
         "escape from the zoo",
         "nil desperandum",
@@ -12660,7 +12647,7 @@
       "ticketer": "ticketweb",
       "id": 656,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7126434&u=https%3A%2F%2Fwww.vividseats.com%2Fray-lau-tickets-seattle-the-neptune-theatre-1-30-2027%2Fproduction%2F7126434%3Futm_term%3Dproduction-7126434&intsrc=CATF_7904",
-      "resaleFrom": "70.00",
+      "resaleFrom": "76.00",
       "ak": [
         "ray lau"
       ],
@@ -13892,7 +13879,7 @@
       "ticketer": null,
       "id": 721,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7705715&u=https%3A%2F%2Fwww.vividseats.com%2Fwhitey-morgan-tickets-seattle-the-crocodile-2-4-2027%2Fproduction%2F7705715%3Futm_term%3Dproduction-7705715&intsrc=CATF_7904",
-      "resaleFrom": "71.00",
+      "resaleFrom": "68.00",
       "ak": [
         "whitey morgan"
       ],
@@ -14347,7 +14334,7 @@
       "ticketer": null,
       "id": 746,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7731451&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-sheepdogs-tickets-seattle-the-crocodile-2-5-2027%2Fproduction%2F7731451%3Futm_term%3Dproduction-7731451&intsrc=CATF_7904",
-      "resaleFrom": "57.00",
+      "resaleFrom": "60.00",
       "ak": [
         "sheepdogs"
       ],
@@ -14714,6 +14701,8 @@
       "age": "",
       "ticketer": null,
       "id": 764,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8012004&u=https%3A%2F%2Fwww.vividseats.com%2Fhaunt-me-tickets-seattle-el-corazon-2-6-2027%2Fproduction%2F8012004%3Futm_term%3Dproduction-8012004&intsrc=CATF_7904",
+      "resaleFrom": "48.00",
       "ak": [
         "haunt me",
         "midi memory",
@@ -14739,7 +14728,7 @@
         "9:30 PM"
       ],
       "id": 765,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7609125&u=https%3A%2F%2Fwww.vividseats.com%2Fmatthew-broussard-tickets-seattle-emerald-city-comedy-club---wa-2-6-2027--theater-comedy%2Fproduction%2F7609125%3Futm_term%3Dproduction-7609125&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7609121&u=https%3A%2F%2Fwww.vividseats.com%2Fmatthew-broussard-tickets-seattle-emerald-city-comedy-club---wa-2-6-2027--theater-comedy%2Fproduction%2F7609121%3Futm_term%3Dproduction-7609121&intsrc=CATF_7904",
       "resaleFrom": "100.00",
       "ak": [
         "matthew broussard"
@@ -16532,7 +16521,7 @@
         "9:30 PM"
       ],
       "id": 857,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7609134&u=https%3A%2F%2Fwww.vividseats.com%2Fian-fidance-tickets-seattle-emerald-city-comedy-club---wa-2-12-2027--theater-comedy%2Fproduction%2F7609134%3Futm_term%3Dproduction-7609134&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7609132&u=https%3A%2F%2Fwww.vividseats.com%2Fian-fidance-tickets-seattle-emerald-city-comedy-club---wa-2-12-2027--theater-comedy%2Fproduction%2F7609132%3Futm_term%3Dproduction-7609132&intsrc=CATF_7904",
       "resaleFrom": "59.00",
       "ak": [
         "ian fidance"
@@ -16549,7 +16538,7 @@
       "venueUrl": "https://www.hiddenhall.com/",
       "imageUrl": "https://static.tixr.com/static/images/external/img/067ed380-eb84-437e-bb9e-05b2a4e5ca8c.jpg",
       "age": "21+",
-      "price": "$10",
+      "price": "$15",
       "ticketUrl": "https://www.tixr.com/groups/hiddenhall/events/dj-miss-milan-with-dj-shamwow-dj-amber-love-and-dj-zen-218853",
       "ticketer": "tixr",
       "id": 858,
@@ -17589,7 +17578,8 @@
       "ticketer": "dice",
       "id": 913,
       "ak": [
-        "mariee siou"
+        "mariee siou",
+        "tispur"
       ],
       "firstSeen": "2026-12-31"
     },
@@ -18595,6 +18585,9 @@
       "ticketUrl": "https://opendatecal.theveraproject.org/events/picket-line-release-show-february-19-2027-798167/",
       "ticketer": null,
       "id": 960,
+      "ak": [
+        "picket line"
+      ],
       "firstSeen": "2027-01-01"
     },
     {
@@ -20707,7 +20700,9 @@
       "ticketer": "dice",
       "id": 1067,
       "ak": [
-        "den tapes"
+        "m a sampson",
+        "generifus",
+        "m o s s"
       ],
       "firstSeen": "2026-12-31"
     },
@@ -21606,7 +21601,7 @@
       "ticketer": null,
       "id": 1110,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7806586&u=https%3A%2F%2Fwww.vividseats.com%2Fcaskets-tickets-seattle-el-corazon-2-28-2027%2Fproduction%2F7806586%3Futm_term%3Dproduction-7806586&intsrc=CATF_7904",
-      "resaleFrom": "62.00",
+      "resaleFrom": "63.00",
       "ak": [
         "caskets",
         "nerv",
@@ -23021,7 +23016,7 @@
         "9:30 PM"
       ],
       "id": 1180,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8038054&u=https%3A%2F%2Fwww.vividseats.com%2Frhys-darby-tickets-seattle-emerald-city-comedy-club---wa-3-6-2027--theater-comedy%2Fproduction%2F8038054%3Futm_term%3Dproduction-8038054&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8038058&u=https%3A%2F%2Fwww.vividseats.com%2Frhys-darby-tickets-seattle-emerald-city-comedy-club---wa-3-6-2027--theater-comedy%2Fproduction%2F8038058%3Futm_term%3Dproduction-8038058&intsrc=CATF_7904",
       "resaleFrom": "85.00",
       "ak": [
         "rhys darby"
@@ -23160,7 +23155,7 @@
       "id": 1186,
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7846841&u=https%3A%2F%2Fwww.vividseats.com%2Fsongs-of-black-folk-tickets-tacoma-pantages-theater---wa-3-6-2027%2Fproduction%2F7846841%3Futm_term%3Dproduction-7846841&intsrc=CATF_7904",
-      "resaleFrom": "139.00",
+      "resaleFrom": "140.00",
       "firstSeen": "2027-01-01"
     },
     {
@@ -23378,7 +23373,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Falleycvt-seattle-washington-03-06-2027%2Fevent%2F0F00652BD6A3E002",
       "id": 1195,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7554780&u=https%3A%2F%2Fwww.vividseats.com%2Falleycvt-tickets-seattle-wamu-theater---seattle-3-6-2027%2Fproduction%2F7554780%3Futm_term%3Dproduction-7554780&intsrc=CATF_7904",
-      "resaleFrom": "71.00",
+      "resaleFrom": "73.00",
       "ak": [
         "alleycvt"
       ],
@@ -23990,7 +23985,7 @@
       "ticketer": null,
       "id": 1221,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7846441&u=https%3A%2F%2Fwww.vividseats.com%2Fboundaries-tickets-seattle-el-corazon-3-10-2027%2Fproduction%2F7846441%3Futm_term%3Dproduction-7846441&intsrc=CATF_7904",
-      "resaleFrom": "75.00",
+      "resaleFrom": "71.00",
       "ak": [
         "boundaries",
         "spite",
@@ -26760,8 +26755,8 @@
       ],
       "ticketer": null,
       "id": 1350,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7877620&u=https%3A%2F%2Fwww.vividseats.com%2Fnoga-erez-tickets-seattle-showbox-sodo-3-20-2027%2Fproduction%2F7877620%3Futm_term%3Dproduction-7877620&intsrc=CATF_7904",
-      "resaleFrom": "68.00",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7870033&u=https%3A%2F%2Fwww.vividseats.com%2Fnoga-erez-tickets-seattle-showbox-sodo-3-20-2027%2Fproduction%2F7870033%3Futm_term%3Dproduction-7870033&intsrc=CATF_7904",
+      "resaleFrom": "70.00",
       "ak": [
         "noga erez"
       ],
@@ -28002,7 +27997,7 @@
         "9:30 PM"
       ],
       "id": 1408,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7706674&u=https%3A%2F%2Fwww.vividseats.com%2Fadam-conover-tickets-seattle-emerald-city-comedy-club---wa-3-26-2027%2Fproduction%2F7706674%3Futm_term%3Dproduction-7706674&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7706719&u=https%3A%2F%2Fwww.vividseats.com%2Fadam-conover-tickets-seattle-emerald-city-comedy-club---wa-3-26-2027%2Fproduction%2F7706719%3Futm_term%3Dproduction-7706719&intsrc=CATF_7904",
       "resaleFrom": "72.00",
       "ak": [
         "adam conover"
@@ -28294,7 +28289,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fstaind-break-the-cycle-25th-anniversary-seattle-washington-03-27-2027%2Fevent%2F0F00653DD76CDC06",
       "id": 1421,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7659018&u=https%3A%2F%2Fwww.vividseats.com%2Fstaind-tickets-seattle-climate-pledge-arena-3-27-2027--concerts-rock%2Fproduction%2F7659018%3Futm_term%3Dproduction-7659018&intsrc=CATF_7904",
-      "resaleFrom": "109.00",
+      "resaleFrom": "103.00",
       "ak": [
         "staind"
       ],
@@ -29807,7 +29802,7 @@
         "9:30 PM"
       ],
       "id": 1492,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8038086&u=https%3A%2F%2Fwww.vividseats.com%2Fdr-brady-smith-tickets-seattle-emerald-city-comedy-club---wa-4-2-2027--theater-comedy%2Fproduction%2F8038086%3Futm_term%3Dproduction-8038086&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8038080&u=https%3A%2F%2Fwww.vividseats.com%2Fdr-brady-smith-tickets-seattle-emerald-city-comedy-club---wa-4-2-2027--theater-comedy%2Fproduction%2F8038080%3Futm_term%3Dproduction-8038080&intsrc=CATF_7904",
       "resaleFrom": "78.00",
       "ak": [
         "dr brady smith"
@@ -30149,7 +30144,7 @@
       "ticketer": null,
       "id": 1507,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7744270&u=https%3A%2F%2Fwww.vividseats.com%2Ffour-year-strong-tickets-seattle-el-corazon-4-3-2027%2Fproduction%2F7744270%3Futm_term%3Dproduction-7744270&intsrc=CATF_7904",
-      "resaleFrom": "83.00",
+      "resaleFrom": "80.00",
       "ak": [
         "four year strong",
         "drug church",
@@ -30175,7 +30170,7 @@
         "9:30 PM"
       ],
       "id": 1508,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8038082&u=https%3A%2F%2Fwww.vividseats.com%2Fdr-brady-smith-tickets-seattle-emerald-city-comedy-club---wa-4-3-2027--theater-comedy%2Fproduction%2F8038082%3Futm_term%3Dproduction-8038082&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8038084&u=https%3A%2F%2Fwww.vividseats.com%2Fdr-brady-smith-tickets-seattle-emerald-city-comedy-club---wa-4-3-2027--theater-comedy%2Fproduction%2F8038084%3Futm_term%3Dproduction-8038084&intsrc=CATF_7904",
       "resaleFrom": "84.00",
       "ak": [
         "dr brady smith"
@@ -31346,7 +31341,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fnickelback-everything-under-the-sun-tour-seattle-washington-04-10-2027%2Fevent%2F0F006542F75B398E",
       "id": 1559,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7678899&u=https%3A%2F%2Fwww.vividseats.com%2Fnickelback-tickets-seattle-climate-pledge-arena-4-10-2027%2Fproduction%2F7678899%3Futm_term%3Dproduction-7678899&intsrc=CATF_7904",
-      "resaleFrom": "165.00",
+      "resaleFrom": "167.00",
       "ak": [
         "nickelback"
       ],
@@ -31659,6 +31654,8 @@
       "age": "",
       "ticketer": null,
       "id": 1574,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7833043&u=https%3A%2F%2Fwww.vividseats.com%2Faesthetic-perfection-tickets-seattle-el-corazon-4-12-2027%2Fproduction%2F7833043%3Futm_term%3Dproduction-7833043&intsrc=CATF_7904",
+      "resaleFrom": "64.00",
       "ak": [
         "aesthetic perfection"
       ],
@@ -32043,6 +32040,8 @@
       "age": "",
       "ticketer": null,
       "id": 1589,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7916571&u=https%3A%2F%2Fwww.vividseats.com%2Fdrakulas-tickets-seattle-the-funhouse-seattle-4-14-2027%2Fproduction%2F7916571%3Futm_term%3Dproduction-7916571&intsrc=CATF_7904",
+      "resaleFrom": "65.00",
       "ak": [
         "drakulas",
         "fan club"
@@ -32635,7 +32634,7 @@
       "ticketer": null,
       "id": 1617,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7739981&u=https%3A%2F%2Fwww.vividseats.com%2Fclap-your-hands-say-yeah-tickets-seattle-the-crocodile-4-17-2027%2Fproduction%2F7739981%3Futm_term%3Dproduction-7739981&intsrc=CATF_7904",
-      "resaleFrom": "68.00",
+      "resaleFrom": "70.00",
       "ak": [
         "clap your hands say yeah"
       ],
@@ -34129,7 +34128,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Flola-young-everything-begins-seattle-washington-04-28-2027%2Fevent%2F0F0065425FBF120C",
       "id": 1688,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7653480&u=https%3A%2F%2Fwww.vividseats.com%2Flola-young-tickets-seattle-wamu-theater---seattle-4-28-2027%2Fproduction%2F7653480%3Futm_term%3Dproduction-7653480&intsrc=CATF_7904",
-      "resaleFrom": "69.00",
+      "resaleFrom": "70.00",
       "ak": [
         "lola young"
       ],
@@ -35429,7 +35428,7 @@
       "ticketer": null,
       "id": 1747,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7795835&u=https%3A%2F%2Fwww.vividseats.com%2Fpanchiko-tickets-seattle-showbox-sodo-5-8-2027--concerts-alternative%2Fproduction%2F7795835%3Futm_term%3Dproduction-7795835&intsrc=CATF_7904",
-      "resaleFrom": "124.00",
+      "resaleFrom": "126.00",
       "ak": [
         "panchiko"
       ],
@@ -38250,7 +38249,7 @@
       "id": 1868,
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7818472&u=https%3A%2F%2Fwww.vividseats.com%2Fgriztronics-tickets-george-gorge-amphitheatre-5-29-2027%2Fproduction%2F7818472%3Futm_term%3Dproduction-7818472&intsrc=CATF_7904",
-      "resaleFrom": "247.00",
+      "resaleFrom": "210.00",
       "ak": [
         "griztronics2"
       ],
@@ -38425,7 +38424,7 @@
       "id": 1876,
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7818482&u=https%3A%2F%2Fwww.vividseats.com%2Fgriztronics-tickets-george-gorge-amphitheatre-5-30-2027%2Fproduction%2F7818482%3Futm_term%3Dproduction-7818482&intsrc=CATF_7904",
-      "resaleFrom": "247.00",
+      "resaleFrom": "222.00",
       "ak": [
         "griztronics2"
       ],
@@ -40531,7 +40530,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fben-folds-five-on-tour-carnation-washington-07-23-2027%2Fevent%2F0F00656BC529B8F3",
       "id": 1969,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7896326&u=https%3A%2F%2Fwww.vividseats.com%2Fben-folds-tickets-carnation-remlinger-farms-7-23-2027%2Fproduction%2F7896326%3Futm_term%3Dproduction-7896326&intsrc=CATF_7904",
-      "resaleFrom": "117.00",
+      "resaleFrom": "120.00",
       "ak": [
         "ben folds five on"
       ],
@@ -41314,7 +41313,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fjason-isbell-and-the-400-unit-carnation-washington-09-02-2027%2Fevent%2F0F006565D249CE98",
       "id": 1995,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7886639&u=https%3A%2F%2Fwww.vividseats.com%2Fjason-isbell-tickets-carnation-remlinger-farms-9-2-2027--concerts-rock%2Fproduction%2F7886639%3Futm_term%3Dproduction-7886639&intsrc=CATF_7904",
-      "resaleFrom": "152.00",
+      "resaleFrom": "151.00",
       "ak": [
         "jason isbell"
       ],
@@ -41344,7 +41343,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fsienna-spiro-my-house-tour-extended-seattle-washington-09-02-2027%2Fevent%2F0F006550BBB39814",
       "id": 1996,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7726822&u=https%3A%2F%2Fwww.vividseats.com%2Fsienna-spiro-tickets-seattle-wamu-theater---seattle-9-2-2027--concerts-pop%2Fproduction%2F7726822%3Futm_term%3Dproduction-7726822&intsrc=CATF_7904",
-      "resaleFrom": "133.00",
+      "resaleFrom": "122.00",
       "ak": [
         "sienna spiro"
       ],

@@ -10104,6 +10104,15 @@ def _source_urls(src, ok):
         yield u
 
 
+def unread_reports(unread, rows, notes):
+    """Pure: (name, why) for each source that would not open and whose venue has no show from any other source.
+    The safety net names a venue that went quiet, but only if it has read at least once: the High Limit Room was
+    refused on its very first build (Jan 1 2027) and the health report said nothing."""
+    have = {r.get("venue") for r in rows}
+    return [(n, "could not be read: " + (notes.get(n) or "no answer")[:140]) for n in unread
+            if not any(v and (n == v or n.startswith(v + " (")) for v in have)]
+
+
 def scrape():
     pacific = datetime.timezone(datetime.timedelta(hours=-8))
     today = datetime.datetime.now(pacific).date()
@@ -10125,7 +10134,7 @@ def scrape():
     # The middle two are near-certainly bugs and are now reported on the FIRST
     # run rather than the fourth. Sources that legitimately sit empty opt out
     # with {"may_be_empty": True} so the signal stays worth reading.
-    zero_reports = []
+    zero_reports, unread = [], []
     _reset_captures()
     flagged = _prev_coverage_flags()
     for _v, _k in _audit_flags(today).items():
@@ -10225,6 +10234,9 @@ def scrape():
                     (src["name"], "fetched OK but the parser found no events -- "
                                   "the page shape likely changed"))
         out.extend(got)
+        if not got and not fetched_ok and not src.get("may_be_empty"):
+            unread.append(src["name"])
+    zero_reports += unread_reports(unread, out, FETCH_NOTES)
     return out, zero_reports
 
 _BASELINE_FILE = os.path.join(os.path.dirname(__file__), "venue_baselines.json")

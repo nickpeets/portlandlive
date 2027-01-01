@@ -51,12 +51,12 @@
 if(!L.getItem('ros:pick'))for(i=0;i<L.length;i++){k=L.key(i);if(/^(ros[:_]|pl_|sb-)/.test(k))return;}
 var c={'America/Denver':'den','America/Chicago':'aus'}[Intl.DateTimeFormat().resolvedOptions().timeZone];
 if(c){L.setItem('ros:city',c);return;}
-if(/^(#\/?)?$/.test(location.hash)){L.setItem('ros:pick','1');h.classList.add('ros-pick');}}catch(_){}})();</script>
+L.setItem('ros:pick','1');if(/^(#\/?)?$/.test(location.hash))h.classList.add('ros-pick');}catch(_){}})();</script>
 <script>/* Each city wears its own color (Dec 31 2026, Nick: Seattle purple, Austin burnt orange with teal buttons, Portland green). Set before
    anything is drawn: by the address on the website, by the chosen city in the app (which reloads on a switch). */
 (function(){try{var h=document.documentElement,p={seattle:'sea',austin:'aus',bayarea:'bay',denver:'den'},m=/^\/([a-z-]+)(\/|$)/.exec(location.pathname),c=m&&p[m[1]];
-if(!c&&h.classList.contains('ros-app'))c=localStorage.getItem('ros:city');
-var t={sea:'#4b2e83',aus:'#994400',bay:'#e3a72f',den:'#1b6ca8'}[c];if(!t)return;h.setAttribute('data-city',c);
+if(!c&&h.classList.contains('ros-app'))c=sessionStorage.getItem('ros:look')||localStorage.getItem('ros:city');
+var t={sea:'#4b2e83',aus:'#994400',bay:'#e3a72f',den:'#1b6ca8'}[c];if(!t)return;h.setAttribute('data-city',c);if({aus:1}[c])h.setAttribute('data-sky','stars');
 document.addEventListener('DOMContentLoaded',function(){var e=document.querySelector('meta[name="theme-color"]');if(e)e.content=t;});}catch(_){}})();</script>
 <style>
 html[data-city="bay"]{--forest:#0a3a66;--water:#2a6496;--water-d:#1d5482;--water-dd:#003262;--water-img:url('/water_bg-bayarea.png');--forest-rgb:10,58,102;--water-rgb:0,50,98;--forest-ink:#00284f;--forest-dk:#00284f;--forest-tint:#dfeaf3}
@@ -1619,6 +1619,14 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
   .px .list:not(.plain) .s-foot:has(.promo-x){padding:12px 24px 0}
   .px .list:not(.plain) .s-foot .heart{right:auto;left:242px}
 }
+/* "In a band?" on the website's list (Jan 1 2027): one quiet note after the tenth show. The app has its own card in Swipe (sw-note). */
+.bn{border:1.5px solid rgba(243,234,215,.5);border-radius:14px;padding:20px;margin:14px 0;background:var(--px-deep,#24382f);color:#f3ead7;grid-column:1/-1}
+.bn h3{margin:0 0 7px;font:400 24px/1.15 'Alfa Slab One',serif;color:#f3ead7}
+.bn p{margin:0 0 15px;font:400 17px/1.45 'Bitter',Georgia,serif}
+.bn div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.bn button{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:#f3ead7;color:#3a2a10;font:600 16px 'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.bn a{display:inline-flex;align-items:center;min-height:46px;color:#f3ead7;font:400 17px 'Bitter',Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.px .list>.bn{margin:0}}
 /* A phone: one show at a time (Dec 31 2026, Nick: "why does it work so well on the apps?", then picked this over the cards by scrolling
    both). The poster fills the screen like the app's Swipe card, the name sits on it, and a tap anywhere but the heart opens the show.
    A gold (paid) spot stays a card. A sideways poster is shown whole over a blurred copy of itself (.s-wide, set as it loads). */
@@ -1634,7 +1642,7 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
   .px #results>:is(.bp,.bp-past,.bp-fix){scroll-snap-align:start}
   .px #results>.bp{scroll-margin-top:60px}
   html.px:has(#results>.bp) .controls{scroll-snap-align:start}   /* never the footer: Safari held on to it while the page filled in, and opened at the bottom */
-  .px .list:not(.plain)>.scard,.px .nlb,.px .feed-extra{scroll-snap-align:start;scroll-snap-stop:always}
+  .px .list:not(.plain)>.scard,.px .nlb,.px .bn,.px .feed-extra{scroll-snap-align:start;scroll-snap-stop:always}
   .px .list:not(.plain)>.scard.promo{scroll-margin-top:30px}   /* its golden ticket sticks out above it */
   html.px:has(#results>:is(.daygroup,.list)) .controls{scroll-snap-align:start}
   html.px:has(#results>:is(.daygroup,.list)) .foot-bar{scroll-snap-align:end}
@@ -1842,6 +1850,13 @@ html[data-city="den"].ros-home:not(.ros-app){--sun-page:linear-gradient(180deg,#
 html[data-city="den"]{background:var(--sun-page) 0 0/100% 1000px no-repeat,#4a241b!important}
 html[data-city="den"] :is(body,.controls){background:none}
 html[data-city="den"] .results-wrap{background-color:transparent}html[data-city="den"]:not(.px-bg) .results-wrap{background-image:none}
+/* ===== A SUNSET WITH STARS IN PLACE OF RAIN (Jan 1 2027, Nick: "instead of raining, it's like sunset with the stars kind of blinking",
+   picked for Austin) ===== A star city gives its sunset as --sun-page and its night as --px-bg. html[data-sky="stars"] is
+   set with the city at the top of the page; assets/page-stars.js draws the stars, and live-drop.js puts them behind the city's raindrop. */
+html[data-city="aus"]{--px-bg:#2a1810;--sun-page:linear-gradient(180deg,#c8641b 0,#97450f 210px,#5f2f14 450px,#3c2212 700px,#2a1810 1000px)}
+html[data-sky="stars"]{background:var(--sun-page) 0 0/100% 1000px no-repeat,var(--px-bg)!important}
+html[data-sky="stars"] :is(body,.controls){background:none}
+html[data-sky="stars"] .results-wrap{background:none}
 </style>
 </head>
 <body>
@@ -2262,11 +2277,15 @@ html[data-city="den"] .results-wrap{background-color:transparent}html[data-city=
 <script>
 // The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
 // no-poster pictures keep their birds and boats but not their own rain.
+// A star city (data-sky="stars", set at the top of the page) has a sunset with stars there. Same switches, another sky.
+function skySrc(){ return document.documentElement.getAttribute('data-sky') === 'stars' ? '/assets/page-stars.js?v=20270101a' : '/assets/page-rain.js?v=20270101b'; }
+if(document.documentElement.classList.contains('ros-app') && document.documentElement.getAttribute('data-sky') === 'stars')
+  document.addEventListener('DOMContentLoaded', function(){ var s = document.createElement('script'); s.src = skySrc(); s.onload = function(){ var d = document.getElementById('swOv'); if(d) PageRain.into(d); }; document.head.appendChild(s); });   // behind the Swipe cards
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
-  (function(s){ s.src = '/assets/page-rain.js?v=20270101b'; s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more,.bd-card,.bd-write,.dm-card,.dm-msg,.wy-ph,.wy-stats,.wy-t,.fest-card,.sub-form'); document.head.appendChild(s); })(document.createElement('script'));
+  (function(s){ s.src = skySrc(); s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more,.bd-card,.bd-write,.dm-card,.dm-msg,.wy-ph,.wy-stats,.wy-t,.fest-card,.sub-form'); document.head.appendChild(s); })(document.createElement('script'));
 }
 </script>
-<script src="/assets/live-drop.js?v=20270101c" defer></script>
+<script src="/assets/live-drop.js?v=20270101d" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -2668,7 +2687,7 @@ const PICK_WATCH = new MutationObserver(function(){
 // buttons away.
 async function pickModSync(){
   const ask = ++PICK_MOD_ASK;
-  const mod = await rpIsModerator();
+  const mod = await modToolsShown();
   if(ask !== PICK_MOD_ASK) return;
   PICK_MOD = mod;
   PICK_WATCH.disconnect();
@@ -2741,7 +2760,7 @@ function applyShowEdits(tries){
   }).catch(function(){});
 }
 async function mountShowEditor(card, show, slug){
-  if(!slug || typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!slug || !(await modToolsShown())) return;
   if(!card.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit show-edit';
@@ -2806,7 +2825,7 @@ async function mountShowEditor(card, show, slug){
   }
 }
 async function mountKindControl(card, show, slug){
-  if(!slug || typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!slug || !(await modToolsShown())) return;
   if(!card.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit kind-edit';
@@ -2838,7 +2857,7 @@ async function mountKindControl(card, show, slug){
 }
 // "Pin to Picks" on a show page, moderators only.
 async function mountPickPin(card, show, slug){
-  if(!slug || typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!slug || !(await modToolsShown())) return;
   if(!card.isConnected || (show.date || '') < pacificTodayISO()) return;
   const box = document.createElement('div');
   box.className = 'poster-edit';
@@ -3506,13 +3525,18 @@ function currentCity(){
     // <base>/...: the full site on that city's feed (any city but Portland; Seattle unlisted for now)
     for(const k in CITIES){ const b = CITIES[k].base; if(b && (location.pathname === b || location.pathname.indexOf(b + '/') === 0)) return k; }
     if(!document.documentElement.classList.contains('ros-app')) return 'pdx';
-    const c = localStorage.getItem('ros:city'); return CITIES[c] ? c : 'pdx';
-  }catch(_){ return 'pdx'; }
+    const c = sessionStorage.getItem('ros:look'); return CITIES[c] ? c : homeCity();
+  }catch(_){ return homeCity(); }
 }
+// The app has a home city (ros:city) and, while someone looks around, another one (ros:look). Closing the app forgets ros:look,
+// so it always reopens at home (Jan 1 2027, Nick). Home only changes in the city menu, the first question, or on joining.
+function homeCity(){ try{ const c = localStorage.getItem('ros:city'); return CITIES[c] ? c : 'pdx'; }catch(_){ return 'pdx'; } }
+function lookAtCity(c){ try{ if(c === homeCity()) sessionStorage.removeItem('ros:look'); else sessionStorage.setItem('ros:look', c); }catch(_){} }
+function setHomeCity(c){ try{ localStorage.setItem('ros:city', c); localStorage.removeItem('ros:pick'); sessionStorage.removeItem('ros:look'); }catch(_){} }
 function cityBase(){ return CITIES[currentCity()].base; }
 // A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
 // with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
-const DROP_BG = { den: '#1f6698', bay: '#0a2c4f', pdx: '#2f4539', sea: '#33206b', aus: '#4a2c1a' };
+const DROP_BG = { den: '#1f6698', bay: '#0a2c4f', pdx: '#2f4539', sea: '#33206b', aus: '#53290f' };
 function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png?v=2) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
 // The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
 // from a setting, not the address).
@@ -3998,6 +4022,19 @@ function promoPick(list){
 function promoWhen(s){
   return new Date(s.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + (s.time ? ' \u00b7 ' + showTimes(s) : '');
 }
+// "In a band?" (Jan 1 2027, Nick: musicians should know it's for them too, but fans "don't want to be bombarded"). Once, after the
+// tenth show of the plain list, website only. Everything it offers works today: search, the band page's claim form, Send us a show.
+function mountBandNote(wrap){
+  if(document.documentElement.classList.contains('ros-app')) return;
+  const cards = wrap.querySelectorAll('.list > .scard'), at = cards[Math.min(9, cards.length - 1)]; if(!at || cards.length < 5) return;
+  const box = document.createElement('section'); box.className = 'bn'; box.setAttribute('aria-label', 'For bands');
+  box.innerHTML = '<h3>In a band?</h3><p>You may already have a page here. Claiming it is free.</p><div><button type="button">Find my band</button><a href="#/submit">Send us a show</a></div>';
+  box.querySelector('button').addEventListener('click', function(){
+    const i = document.getElementById('searchInput'); if(!i) return;
+    window.scrollTo({ top: 0, behavior: 'instant' }); i.focus({ preventScroll: true });
+  });
+  at.after(box);
+}
 async function mountPromo(wrap){
   if(document.documentElement.classList.contains('ros-app')) return;
   const first = wrap.querySelector('.scard');
@@ -4318,7 +4355,7 @@ function render(){
       if(_nlBox){ _nlBox = false; mountNlBox(g); }
       return g;
     });
-    if(plainHome) mountPromo(wrap);
+    if(plainHome){ mountBandNote(wrap); mountPromo(wrap); }
     if(PX_CARDS && matchMedia('(max-width:600px)').matches) firstShowUp(wrap);
     paintDayJumps(days.map(function(x){ return x[0]; }));
   } else {
@@ -4682,7 +4719,7 @@ async function renderBandRoute(slug){
     const em = document.createElement('div'); em.className = 'empty';
     em.innerHTML = '<h2>No shows on record for this act yet.</h2><p><a href="#/">Tonight’s shows</a></p>';
     wrap.appendChild(em);
-    if(ed && ed.hidden && await rpIsModerator()){
+    if(ed && ed.hidden && await modToolsShown()){
       const u = document.createElement('div'); u.className = 'bp-admin';
       u.innerHTML = '<div class="bp-admin-h">Admin</div><p>\u201c' + esc(key) + '\u201d is hidden as not a band.</p><button type="button" class="bp-ab">Undo</button>';
       u.querySelector('button').addEventListener('click', async function(){ if(await bandEditSave(key, '', false)) renderBandRoute(slug); });
@@ -5114,7 +5151,7 @@ async function bandEditSave(key, newName, hidden){
 // act uses merges them), "not a band", and the edits feeding this page with
 // an Undo each.
 async function bandAdminPanel(wrap, slug, name, all){
-  if(!(await rpIsModerator())) return;
+  if(!(await modToolsShown())) return;
   if(parseRoute().type !== 'band' || parseRoute().slug !== slug) return;
   const key = slug.replace(/-/g, ' ');
   const edits = ArtistResolver.getEdits ? ArtistResolver.getEdits() : {};
@@ -6281,7 +6318,7 @@ async function cityWithShow(slug){
 // Open a show in another city: the app switches city and reloads, the website goes to that city's page.
 function goCityShow(slug, k){
   if(!document.documentElement.classList.contains('ros-app')){ location.assign(CITIES[k].base + '/show/' + encodeURIComponent(slug) + '/'); return; }
-  try{ localStorage.setItem('ros:city', k); }catch(_){}
+  lookAtCity(k);
   const u = '/' + location.search + '#/show/' + encodeURIComponent(slug);
   if(location.pathname !== '/') location.replace(u);
   else { history.replaceState(null, '', u); location.reload(); }   // same page, only the hash differs: reload by hand
@@ -6994,7 +7031,7 @@ async function mountVenuePhoto(head, vname){
     } else if(ph){ ph.remove(); }
   }
   paint();
-  if(typeof rpIsModerator !== 'function' || !(await rpIsModerator()) || !head.isConnected) return;
+  if(!(await modToolsShown()) || !head.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit venue-photo-edit';
   box.innerHTML = '<button type="button" class="poster-edit-btn" data-vp-pick>&#128444; ' + (url ? 'Change' : 'Set') + ' venue photo</button>'
@@ -8074,7 +8111,7 @@ function giveawayElsewhere(wrap){
     + '<p><a class="gw-showlink" href="#/giveaway" data-gw-switch>Switch to ' + esc(home.name) + ' &rarr;</a></p></div>';
   wrap.querySelector('[data-gw-switch]').addEventListener('click', function(ev){
     ev.preventDefault();
-    try{ localStorage.setItem('ros:city', GIVEAWAY_CITY); }catch(_){}
+    lookAtCity(GIVEAWAY_CITY);
     location.reload();
   });
 }
@@ -10098,6 +10135,24 @@ async function rpIsModerator(){
   return RP_IS_MOD;
 }
 
+// Moderator tools switch (Jan 1 2027, Nick: "my moderator tools are kind of
+// getting in the way of me understanding what the site's doing"). Pins on
+// every listing made rows taller and uneven, so a moderator never saw the page
+// a visitor sees. Now they do by default, and one switch in the account menu
+// (auth.js) brings every tool back, remembered on that device. Anything new
+// that only a moderator sees must ask modToolsShown(), not rpIsModerator().
+// Reports in the inbox and @followers on the Board don't depend on it.
+function modToolsOn(){ try{ return localStorage.getItem('ros:modtools') === '1'; }catch(_){ return !!window.__modTools; } }
+async function modToolsShown(){ return modToolsOn() && await rpIsModerator(); }
+function setModTools(on){
+  window.__modTools = on;
+  try{ if(on) localStorage.setItem('ros:modtools', '1'); else localStorage.removeItem('ros:modtools'); }catch(_){}
+  pickModSync();
+  const y = window.scrollY;
+  if(!on) document.querySelectorAll('.poster-edit,.bp-admin,.mod-panel').forEach(function(x){ x.remove(); });
+  else if(/^(show|band|venue)$/.test(parseRoute().type)){ router(); window.scrollTo(0, y); }
+}
+
 // The control itself. Nothing is offered to signed-out viewers (the insert
 // would fail on the trigger anyway) or on your own content -- deleting is the
 // right verb for that, and it already exists.
@@ -10185,7 +10240,7 @@ function rpAskReason(){
 async function mountModPanel(wrap){
   const sb = rpClient();
   if(!sb || !wrap) return;
-  if(!(await rpIsModerator())) return;
+  if(!(await modToolsShown())) return;   // a report still lands in the inbox with the tools off
 
   let rows = [];
   try{
@@ -12265,7 +12320,7 @@ async function mountPosterEditor(card, show, slug){
     const url = r && !r.error && typeof r.data === 'string' ? r.data : null;
     if(url && url !== show.imageUrl){ show.imageUrl = url; swapPoster(card, url); }
   }catch(e){}
-  if(typeof rpIsModerator !== 'function' || !(await rpIsModerator())) return;
+  if(!(await modToolsShown())) return;
   if(!card.isConnected) return;
   const box = document.createElement('div');
   box.className = 'poster-edit';
@@ -13678,9 +13733,31 @@ $('#browseSelect').addEventListener('change', e => {
     var c = b.getAttribute('data-city');
     if(c === cur){ close(); return; }
     if(web){ location.assign(CITIES[c].base + '/'); return; }
-    try{ localStorage.setItem('ros:city', c); }catch(_){}
+    lookAtCity(c);
     location.replace('/' + location.search);
   });
+  // The app: which city is yours, and the one place to change it.
+  if(!web){
+    var mine = document.createElement('button');
+    mine.type = 'button'; mine.className = 'city-mine'; menu.insertBefore(mine, menu.querySelector('.city-more'));
+    var paintHome = function(){
+      var h = homeCity();
+      menu.querySelectorAll('.city-opt').forEach(function(b){
+        var t = b.querySelector('.city-home');
+        if(b.getAttribute('data-city') !== h){ if(t) t.remove(); return; }
+        if(!t){ t = document.createElement('span'); t.className = 'city-home'; t.textContent = 'Your city'; b.querySelector('.city-txt').after(t); }
+      });
+      mine.hidden = h === cur; mine.textContent = 'Make ' + cityThe(cur) + ' my city';
+    };
+    mine.addEventListener('click', function(){ setHomeCity(cur); paintHome(); var o = menu.querySelector('.city-opt[data-city="' + cur + '"]'); if(o) o.focus({ preventScroll: true }); });
+    paintHome();
+    // Left in the background for hours counts as closed: back to your own city.
+    var left = 0;
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ left = Date.now(); return; }
+      if(left && Date.now() - left > 6 * 36e5 && cur !== homeCity()){ lookAtCity(homeCity()); location.replace('/' + location.search); }
+    });
+  }
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !menu.hidden){ close(); if(web) pill.focus(); } });
   if(web) addEventListener('scroll', function(){ if(!menu.hidden) close(); }, { passive: true });
   // First open of a new install where the clock can't tell the city (ros-pick, set at the top of the page).
@@ -13688,11 +13765,11 @@ $('#browseSelect').addEventListener('change', e => {
     var pk = document.createElement('div');
     pk.className = 'city-first'; pk.setAttribute('role', 'dialog'); pk.setAttribute('aria-modal', 'true'); pk.setAttribute('aria-labelledby', 'cityFirstH');
     pk.innerHTML = '<div class="cf-in"><img src="/logo_raindrop.svg" alt="" width="56" height="56"><h2 id="cityFirstH">Where do you go to shows?</h2><div class="cf-list"></div><p>You can switch any time.</p></div>';
-    menu.querySelectorAll('.city-opt').forEach(function(o){ if(o.hidden) return; var n = o.cloneNode(true); n.removeAttribute('role'); n.removeAttribute('aria-checked'); var tk = n.querySelector('.city-tick'); if(tk) tk.remove(); pk.querySelector('.cf-list').appendChild(n); });
+    menu.querySelectorAll('.city-opt').forEach(function(o){ if(o.hidden) return; var n = o.cloneNode(true); n.removeAttribute('role'); n.removeAttribute('aria-checked'); n.querySelectorAll('.city-tick,.city-home').forEach(function(x){ x.remove(); }); pk.querySelector('.cf-list').appendChild(n); });
     pk.addEventListener('click', function(e){
       var o = e.target.closest('.city-opt'); if(!o) return;
       var c = o.getAttribute('data-city');
-      try{ localStorage.setItem('ros:city', c); localStorage.removeItem('ros:pick'); }catch(_){}
+      setHomeCity(c);
       if(c === cur){ document.documentElement.classList.remove('ros-pick'); pk.remove(); return; }
       location.replace('/' + location.search);
     });
@@ -15153,6 +15230,17 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .handle-edit-msg{font-family:'Bitter',Georgia,serif;font-size:10.5px;color:#7c6a55;min-height:1.1em;margin-top:4px}
 .ticker-edit input[type="text"],.ticker-edit input[type="date"],.ticker-edit select{width:100%;box-sizing:border-box;font-family:'Bitter',Georgia,serif;font-size:13px;color:var(--ink);background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:8px;padding:6px 8px;margin-top:4px}
 .ticker-edit-row{display:flex;align-items:center;gap:6px;margin-top:4px}
+/* Moderator tools switch: with it off, only the switch shows. */
+#tickerEditor:not(.mod-on)>:not(.mod-sw){display:none}
+.mod-sw{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:48px;padding:6px 12px;border:0;border-radius:9px;background:none;color:#2b2420;text-align:left;cursor:pointer}
+.mod-sw:hover{background:rgba(74,53,38,.09)}
+.mod-sw span{flex:1;min-width:0}
+.mod-sw b{display:block;font:500 17px/1.2 'Oswald',sans-serif;letter-spacing:.2px}
+.mod-sw em{display:block;font:400 14px/1.35 'Bitter',Georgia,serif;color:#5a4636;margin-top:2px}
+.mod-sw i{flex:0 0 46px;height:28px;border-radius:14px;background:rgba(74,53,38,.3);position:relative;transition:background .15s}
+.mod-sw i::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.mod-sw[aria-checked="true"] i{background:var(--forest)}
+.mod-sw[aria-checked="true"] i::after{transform:translateX(18px)}
 .ticker-head{display:flex;justify-content:space-between;align-items:center}
 .ticker-caret{opacity:.7}
 .ticker-usage{margin:4px 8px 2px}
@@ -16997,6 +17085,8 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-txt{flex:1 1 auto;display:flex;flex-direction:column}
 .city-txt b{font-family:'Bitter',serif;font-weight:700;font-size:17px}
 .city-txt em{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}
+.city-home{flex:0 0 auto;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}
+.city-mine{min-height:44px;margin:6px 4px 4px;padding:8px 12px;border:0;border-radius:12px;background:var(--rust);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;cursor:pointer}.city-mine[hidden]{display:none}
 .city-tick{visibility:hidden}.city-opt[aria-checked="true"] .city-tick{visibility:visible}
 .city-more{border-top:1px solid #e6dbc3;margin:4px 8px 0;padding:10px 4px 6px;font-family:'Bitter',serif;font-size:13px;color:#6b5444}
 .city-more a{color:var(--rust-text)}
@@ -17015,6 +17105,21 @@ html.ros-app .ad-sheet .tx.tx-live .tx-head .ad-txsub{color:#3a2a10;font-weight:
 html.ros-app.ros-veil .results-wrap{visibility:hidden}
 /* 2. Swipe card: the cream "more" button from PosterCover. */
 html.ros-app .sw-more{width:40px;height:40px;border:0;background:#f3ead7;color:#4a3526}
+/* The "In a band?" card (Jan 1 2027, Nick: "it should fill the area... slightly different than the no poster card"). Paper instead of
+   the dark page, and it grows over the round buttons, which have nothing to do on it. --grow is their height (paintNote). */
+html.ros-app .sw-card.sw-note{background:#f6ecd6;color:#3a2a10;box-shadow:0 8px 24px rgba(20,14,10,.35)}
+html.ros-app[data-city="sea"] .sw-card.sw-note{background:#ddd2f1}   /* Seattle's pale sky disappears on paper */
+html.ros-app .sw-note.is-top{bottom:calc(-1*var(--grow,0px));animation:swNote .22s ease-out}
+@keyframes swNote{from{bottom:0}}
+html.ros-app .sw-note .sw-nb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 24px 24px;box-sizing:border-box}
+html.ros-app .sw-note .rp-drop{flex:1 1 0;min-height:90px;width:100%;height:auto}
+html.ros-app .sw-note h2{margin:14px 0 8px;font:400 38px/1.05 'Alfa Slab One',serif;color:var(--rust-deep)}
+html.ros-app .sw-note p{margin:0 0 18px;max-width:17em;font:400 19px/1.4 'Bitter',Georgia,serif;color:#3a2a10}
+html.ros-app .sw-note .sw-find{width:100%;min-height:54px;border:0;border-radius:27px;background:var(--rust);color:#fff;font:600 18px 'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+html.ros-app .sw-note small{margin-top:14px;font:400 16px/1.3 'Bitter',Georgia,serif;color:#5a4636}
+html.ros-app .sw-note .sw-tag{z-index:3}
+@media(max-height:700px){html.ros-app .sw-note h2{font-size:31px;margin-top:8px}html.ros-app .sw-note p{font-size:17px;margin-bottom:12px}html.ros-app .sw-note .sw-nb{padding:14px 20px 16px}html.ros-app .sw-note small{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){html.ros-app .sw-note.is-top{animation:none}}
 html.ros-app .sw-info{padding:70px 64px 18px 18px;background:linear-gradient(180deg,rgba(20,14,10,0) 0%,rgba(20,14,10,.78) 45%,rgba(20,14,10,.92) 100%)}
 html.ros-app .sw-title{font-size:25px}
 html.ros-app .sw-venue{color:#e6dcc4}
@@ -17089,8 +17194,11 @@ html.ros-app.ros-peek .sw-ov{display:flex;pointer-events:none}
 .ad-hero .k{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f3ead7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ad-hero .b{font-family:'Alfa Slab One',serif;font-size:40px;line-height:1;color:#f3ead7;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .ad-hero.has-img .b,.ad-hero.has-img .k{text-shadow:0 2px 8px rgba(0,0,0,.5)}
-.ad-share{position:absolute;right:12px;top:calc(12px + var(--sat));z-index:2;width:44px;height:44px;border-radius:22px;border:0;background:rgba(243,234,215,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.ad-back{position:absolute;left:12px;top:calc(12px + var(--sat));z-index:2;width:44px;height:44px;border-radius:22px;border:0;background:rgba(243,234,215,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+/* A long ticket label (resale with a price, small phone) drops Share to its own full row instead of wrapping inside the button. */
+.ad-go{display:flex;flex-wrap:wrap;gap:10px}
+.ad-go .ad-tix{flex:1000 0 auto;margin:0;padding:0 14px;white-space:nowrap}
+.ad-share{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 18px;border-radius:25px;border:2px solid var(--water-dd);background:#fbf6ea;color:var(--water-dd);font-family:'Oswald',sans-serif;font-weight:600;font-size:17px;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;box-sizing:border-box}
+.ad-back{position:absolute;left:12px;top:calc(12px + var(--sat));z-index:2;height:44px;border-radius:22px;border:0;background:rgba(243,234,215,.92);display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0 16px 0 10px;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;letter-spacing:.6px;text-transform:uppercase;color:#4a3526}
 .ad-sheet{position:relative;margin-top:-20px;border-radius:20px 20px 0 0;background:#f3ead7;padding:10px 20px 8px;display:flex;flex-direction:column;gap:14px;min-height:50vh}
 .ad-grab{width:40px;height:5px;border-radius:3px;background:#c9b994;margin:0 auto 0}
 .ad-top{display:flex;flex-direction:column;gap:6px}
@@ -17736,6 +17844,7 @@ html.ros-app .sw-ov{background:var(--px-bg);overflow:hidden}
 html{--rp-rain:#6f9482}html[data-city="sea"]{--rp-rain:#7a5cc0}html[data-city="aus"]{--rp-rain:#8a5230}html[data-city="den"]{--rp-rain:#9a7468}
 html.ros-app .sw-ov::before,html.ros-app .sw-ov::after{content:"";position:absolute;z-index:-1;inset:-640px -40% -25%;pointer-events:none;rotate:15deg;background:var(--rp-rain);--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23000' stroke-opacity='0.5' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M123 107v13M372 492v14M82 70v11M13 564v14M151 62v17M116 551v15M187 178v13M57 221v13M16 268v17M142 170v12M161 383v13M47 347v17M346 520v14M130 255v12M245 93v13M283 309v17M6 588v13M363 522v13M102 435v14M309 443v13M234 240v12M159 46v13M44 475v11M323 533v13M276 484v16M361 150v13M347 70v12M214 453v12M144 366v12M226 330v16M327 205v15M168 65v11M365 286v12M301 245v15M65 183v13M151 28v14M24 86v13M149 336v16M12 297v13M167 422v12M320 81v16M153 198v15M230 141v13M131 164v14M172 11v15M189 467v11M89 373v13M151 101v15M227 436v12M109 62v11M34 174v11M307 155v16M313 561v11M254 257v15M167 127v11M273 421v13M336 491v12M106 451v12M213 39v14M115 456v14M130 440v16M113 194v14M19 262v11M132 540v12M109 239v17M216 269v17M75 54v13M164 121v15M294 43v14M256 97v14M223 588v12M87 305v13M339 324v14M218 222v15M338 276v17M176 510v14M41 288v17M324 197v16M25 132v14M140 63v16'/%3E%3C/svg%3E");-webkit-mask:var(--t);mask:var(--t);animation:swRain 4s linear infinite}
 html.ros-app .sw-ov::after{--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23000' stroke-opacity='0.75' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M88 477v23M294 415v21M202 5v19M111 15v19M315 120v20M205 392v24M116 56v22M106 340v19M290 484v24M272 29v21M43 117v18M253 265v22M314 144v24M24 83v20M270 306v18M180 78v24M46 466v22M198 320v19M201 500v19M207 81v18M61 376v22M265 427v21M367 456v24M37 202v23M329 492v20M219 573v18M88 168v20M93 154v23M170 348v21M135 6v22M366 7v19M334 125v20M282 500v18M369 497v22M272 535v18M128 302v21M185 186v19M323 56v18M315 559v20M242 583v24M159 520v24M228 454v22M203 259v19M308 350v20M71 86v21M313 183v19M149 204v20M297 360v24M348 97v22M42 185v21M171 382v23M170 309v19M14 22v22M271 92v24M186 102v24M84 509v19M341 80v22M62 492v19M348 229v23M319 312v24M355 245v21M253 228v23M161 237v20M384 552v20M323 464v22M207 412v22M163 450v20M213 15v22M131 555v19M237 576v23M317 375v24M209 30v21M82 71v22M237 357v23M312 321v24'/%3E%3C/svg%3E");animation-duration:2.8s}
+html.ros-app[data-sky="stars"] .sw-ov{background:var(--sun-page) 0 0/100% 100% no-repeat,var(--px-bg)}html.ros-app[data-sky="stars"] .sw-ov::before,html.ros-app[data-sky="stars"] .sw-ov::after{display:none}
 html.ros-app .sw-ov:not(.on)::before,html.ros-app .sw-ov:not(.on)::after{animation:none}
 @keyframes swRain{to{transform:translateY(620px)}}
 @media(prefers-reduced-motion:reduce){html.ros-app .sw-ov::before,html.ros-app .sw-ov::after{animation:none}}
@@ -17883,6 +17992,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     return im;
   }
   function fillPics(el, shows){   // shows[i] is the show on the i-th card in el
+    shows = shows.filter(function(s){ return !s._note; });   // its card has no .sw-pic
     el.querySelectorAll('.sw-pic').forEach(function(box, i){
       var u = box.getAttribute('data-pic'), s = shows[i]; if(!u) return;
       var im = picImg(u), fail = function(){ im.remove(); if(!box.querySelector('.sw-art')) box.insertAdjacentHTML('afterbegin', art(s)); };
@@ -17913,7 +18023,42 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     return bits.join(' · ');
   }
   function paintTally(){ var t = deck.querySelector('.sw-card.is-top .sw-tally'); if(t) t.textContent = tallyTxt(cur()); }
+  // ---- "In a band?" (Jan 1 2027, Nick: musicians should see it's for them too, without fans feeling advertised at) ----
+  // One card after the sixth show on a plain day list, never in a section, a search or on the map. It comes up on at most three
+  // different days on a phone, once a day, and never again once its button is pressed. It sits in SW.list as an item with _note
+  // and no show behind it, so anything that reads cur() as a show has to step around it.
+  var NOTE = { _note: 1, _slug: '~in-a-band', title: '', venue: '', date: '' }, NOTE_AT = 6, NOTE_MIN = 9, NOTE_DAYS = 3, noteIn = '';
+  function noteMem(){ try{ return JSON.parse(localStorage.getItem('ros_band_note') || '') || {}; }catch(_){ return {}; } }
+  function noteSave(m){ try{ localStorage.setItem('ros_band_note', JSON.stringify(m)); }catch(_){} }
+  function withNote(list){
+    if(!root.classList.contains('ros-app') || MAP.on || sectionOn() || list.length < NOTE_MIN) return list;
+    var m = noteMem(), here = todayISO() + SW.mode;   // noteIn: the day and list it was seen on this time, where it stays put
+    if(m.done || (noteIn ? noteIn !== here : m.day === todayISO() || (m.n | 0) >= NOTE_DAYS)) return list;
+    return list.slice(0, NOTE_AT).concat(NOTE, list.slice(NOTE_AT));
+  }
+  function noteSeen(){
+    if(noteIn) return;
+    var m = noteMem(); noteIn = todayISO() + SW.mode; noteSave({ day: todayISO(), n: (m.n | 0) + 1 });
+  }
+  function noteFind(){
+    var m = noteMem(); m.done = 1; noteSave(m); noteIn = '';
+    document.getElementById('swSearch').click();
+  }
+  // The card holds the pointer from the first touch, so a swipe can start on the button too; a tap is told by where it landed.
+  function onFind(ev){
+    if(ev.target.closest('[data-sw-find]')) return true;
+    var b = deck.querySelector('.is-top [data-sw-find]'), q = b && b.getBoundingClientRect();
+    return !!(q && ev.clientX >= q.left && ev.clientX <= q.right && ev.clientY >= q.top && ev.clientY <= q.bottom);
+  }
+  function noteCard(i){
+    return '<div class="sw-card sw-note' + (i === 0 ? ' is-top' : '') + '" style="--i:' + i + '"><div class="sw-nb">'
+      + '<div class="rp-drop" aria-hidden="true" style="--still:url(/assets/drop-' + currentCity() + '.png?v=2)"></div>'
+      + '<h2>In a band?</h2><p>You may already have a page here. Claiming it is free.</p>'
+      + '<button type="button" class="sw-find" data-sw-find>Find my band</button><small>Just here for the shows? Keep swiping.</small></div>'
+      + '<div class="sw-tag l">\u2190 BACK</div><div class="sw-tag r">NEXT \u2192</div></div>';
+  }
   function card(s, i){
+    if(s._note) return noteCard(i);
     var chips = '';
     var age = (s.age || '').toString().trim();
     if(age) chips += '<span class="sw-chip">' + e(/all/i.test(age) ? 'All ages' : age) + '</span>';
@@ -17995,10 +18140,12 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
       document.getElementById('swActs').style.visibility = 'hidden';
       return;
     }
-    document.getElementById('swActs').style.visibility = '';
     if(SW.idx >= n) SW.idx = 0;
+    var acts = document.getElementById('swActs'), note = cur()._note, at = SW.list.indexOf(NOTE), ns = at < 0 ? n : n - 1;   // ns: real shows
+    acts.style.visibility = note ? 'hidden' : '';
+    if(note){ deck.style.setProperty('--grow', Math.max(0, acts.offsetHeight - 10) + 'px'); noteSeen(); }
     var w = modeInfo(SW.mode)[3];
-    document.getElementById('swCount').innerHTML = (SW.idx + 1) + ' of ' + n + (w ? '<span class="sw-cw"> ' + w + '</span>' : '');
+    document.getElementById('swCount').innerHTML = note ? '' : (SW.idx + (at >= 0 && SW.idx > at ? 0 : 1)) + ' of ' + ns + (w ? '<span class="sw-cw"> ' + w + '</span>' : '');
     // Round 5 (cold-launch "sputter"): every data load (tallies, session, follows) re-ran draw() and rebuilt
     // the cards, so the poster <img> was re-made and re-decoded each time. If the same shows, in the same
     // order, with the same posters and titles, are already on screen, patch the numbers and keep the DOM.
@@ -18017,14 +18164,14 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     coach(top);
     if(top){
       top.addEventListener('pointerdown', dragStart);
-      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; details(); });   // Dec 29 2026 (Nick): a tap always opens the show page; the poster opens from there
+      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; if(note){ if(onFind(ev)) noteFind(); return; } details(); });   // Dec 29 2026 (Nick): a tap always opens the show page; the poster opens from there
       var more = top.querySelector('[data-sw-more]');
       if(more){ more.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); }); more.addEventListener('click', function(ev){ ev.stopPropagation(); details(); }); }
     }
     paintActs();
   }
   function paintActs(){
-    var s = cur(); if(!s) return;
+    var s = cur(); if(!s || s._note) return;
     var on = state.favorites && state.favorites.has(favKey(s));
     var hb = document.getElementById('swHeart');
     hb.parentNode.classList.toggle('on', !!on);
@@ -18245,7 +18392,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
   document.getElementById('swLightGo').addEventListener('click', function(){ lightboxClose(); });
   var FROM_DECK = '';   // the show page opened from the deck (the deck is what sits behind it)
   function details(){
-    var s = cur(); if(!s) return;
+    var s = cur(); if(!s || s._note) return;
     SW.resume = true; FROM_DECK = slugOf(s); hide();
     location.hash = '#/show/' + encodeURIComponent(slugOf(s));
   }
@@ -18306,9 +18453,9 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     var list = showList() ? listFor(SW.mode) : [];
     var sig = SW.mode + '|' + list.length + '|' + (list[0] ? slugOf(list[0]) : '') + '|' + ctxLabel();
     var keepSlug = keep && cur() ? slugOf(cur()) : null;
-    SW.list = list;
+    SW.list = withNote(list);
     if(sig !== SW.sig){ SW.idx = 0; SW.sig = sig; }
-    if(keepSlug){ for(var i = 0; i < list.length; i++){ if(slugOf(list[i]) === keepSlug){ SW.idx = i; break; } } }
+    if(keepSlug){ for(var i = 0; i < SW.list.length; i++){ if(slugOf(SW.list[i]) === keepSlug){ SW.idx = i; break; } } }
     draw();
   }
   function show(keep){
@@ -18380,7 +18527,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
   document.addEventListener('ros:pickmod', function(){ if(SW.open) paintPick(); });
   function paintPick(){
     var box = document.getElementById('swPick'), s = SW.list.length ? cur() : null;
-    if(!PICK_MOD || !s){ box.hidden = true; return; }
+    if(!PICK_MOD || !s || s._note){ box.hidden = true; return; }
     var pinned = PICK_PINS[slugOf(s)] === 'in';
     box.innerHTML = '<button type="button" data-sw-pin>' + (pinned ? 'Unpin' : '\ud83d\udccc Pin') + '</button>' + (state.picks ? '<button type="button" class="drop" data-sw-drop>\u00d7 Drop</button>' : '');
     box.hidden = false;
@@ -18552,7 +18699,8 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     if(f !== MAP.fitSig){ MAP.fitSig = f; mapFit(false, true); }
   }
   function mapShow(on){
-    MAP.on = on; ov.classList.toggle('is-map', on); mapEl.hidden = !on;
+    MAP.on = on; var na = SW.list.indexOf(NOTE); if(on && na >= 0){ SW.list = SW.list.filter(function(s){ return !s._note; }); if(SW.idx > na) SW.idx--; }   // the map is shows only
+    ov.classList.toggle('is-map', on); mapEl.hidden = !on;
     mapBtn.setAttribute('aria-label', on ? 'Back to the swipe cards' : 'See these shows on a map');
     if(!on){ SW.drawnSig = ''; draw(); return; }
     closeMenu(); mapSay('Loading the map\u2026');
@@ -18815,7 +18963,8 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
   function veil(){ root.classList.add('ros-veil'); clearTimeout(VEIL_T); VEIL_T = setTimeout(unveil, 2500); }
   function unveil(){ clearTimeout(VEIL_T); root.classList.remove('ros-veil'); }
   var ICON = {
-    down: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
+    share: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
     pin: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3ead7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
     play: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="var(--water-dd)"/></svg>',
     heart: function(on){ return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C1 8 3.2 4.5 6.8 4.5c2.2 0 3.9 1.3 5.2 3 1.3-1.7 3-3 5.2-3 3.6 0 5.8 3.5 4.4 6.8-2.1 4.6-9.6 9.2-9.6 9.2z" fill="' + (on ? '#fbf6ea' : 'none') + '" stroke="' + (on ? '#fbf6ea' : 'var(--rust)') + '" stroke-width="2" stroke-linejoin="round"/></svg>'; },
@@ -18875,7 +19024,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     if(root.classList.contains('ros-rp') === on) return;
     root.classList.toggle('ros-rp', on);
     if(window.PageRain){ if(on) PageRain.start(RAIN_ON); else PageRain.stop(); return; }
-    if(on && !rainPage.js){ var s = rainPage.js = document.createElement('script'); s.src = '/assets/page-rain.js?v=20270101b';
+    if(on && !rainPage.js){ var s = rainPage.js = document.createElement('script'); s.src = skySrc();
       s.onload = function(){ if(root.classList.contains('ros-rp')) PageRain.start(RAIN_ON); }; s.onerror = function(){ rainPage.js = null; }; document.head.appendChild(s); }
   }
   function rpDrop(){ return '<div class="rp-drop" aria-hidden="true" style="--still:url(/assets/drop-' + currentCity() + '.png?v=2)"></div>'; }
@@ -19020,16 +19169,18 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     hd.innerHTML = '<div class="ad-hero' + (s.imageUrl ? ' has-img' : '') + '" style="background:' + (drop ? drop.split(' ')[0] : p[0]) + '">'
         + (drop ? (s.imageUrl ? '' : '<div class="ad-drop" style="background:' + drop + '"></div>') : '<div class="sun" style="background:' + p[2] + '"></div>')
         + (s.imageUrl ? '<img src="' + e(s.imageUrl) + '" alt="" decoding="sync"><div class="shade"></div>' : '')
-        + '<button type="button" class="ad-back" aria-label="Back">' + ICON.down + '</button>'
-        + '<button type="button" class="ad-share" aria-label="Share this show"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a3526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>'
+        + '<button type="button" class="ad-back" aria-label="Back to shows">' + ICON.back + '<span>Back</span></button>'
         + (drop ? '' : '<div class="txt"' + ' style="--hink:' + p[1] + '"' + '><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div>') + '</div>'
       + '<div class="ad-sheet"><div class="ad-grab"></div>'
         + '<div class="ad-top" data-pick-slug="' + e(sl) + '"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
           + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'
           + '<div class="ad-when"><b>' + e(dl + (s.time ? ' · ' + (typeof showTimes === 'function' ? showTimes(s) : s.time) : '')) + '</b>' + chips + '</div></div>'
         // Tickets live on the page, not the bottom bar (Nick, Dec 15 2026): the bar is Listen / Heart / I'm going.
+        // Share sits by the tickets, in words (Jan 1 2027, Nick: "a little teeny button at the very top of the screen. It should be down below where the information is").
+        + '<div class="ad-go">'
         + (kind === 'upcoming' && resaleIsMain(s) ? '<a class="ad-tix" href="' + e(s.resaleUrl) + '" target="_blank" rel="noopener sponsored">' + e(resaleBtnText(s)) + ' <span aria-hidden="true">↗</span></a>'
           : kind === 'upcoming' && url ? '<a class="ad-tix" href="' + e(url) + '" target="_blank" rel="' + (s.affiliateUrl ? 'noopener sponsored' : 'noopener') + '">' + (fb ? 'More info' : s.soldOut ? 'Sold out · venue page' : isOnlineVenue(s.venue) ? 'Watch free' : 'Get tickets') + ' <span aria-hidden="true">↗</span></a>' : '')
+        + '<button type="button" class="ad-share" aria-label="Share this show">' + ICON.share + '<span>Share</span></button></div>'
         + '<div class="ad-slot-about"></div>'
         + (mh ? '<a class="ad-dir" href="' + mh + '" target="_blank" rel="noopener">' + ICON.pin + '<span class="m"><span>' + e(s.venue || 'Directions') + '</span><span>' + e(s.address || hood(s) || 'Open in Maps') + '</span></span><span class="go">Directions</span></a>' : '')
         + '<div class="ad-slot-bill"></div>'
@@ -19082,7 +19233,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     { var him = hero.querySelector('img'), gone = function(){ if(!him.isConnected && him.parentNode !== hero) return; hero.classList.remove('has-img'); him.nextSibling.remove(); him.remove();
         if(drop) hero.insertAdjacentHTML('afterbegin', '<div class="ad-drop" style="background:' + drop + '"></div>'); };   // the raindrop only when the poster really fails
       if(him){ him.addEventListener('error', gone, { once: true }); if(him.complete && !him.naturalWidth) setTimeout(function(){ if(him.parentNode && him.complete && !him.naturalWidth) gone(); }, 0); } }
-    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back') || ev.target.closest('.ad-share')) return; if(s.imageUrl) lightbox(s); });
+    hero.addEventListener('click', function(ev){ if(ev.target.closest('.ad-back')) return; if(s.imageUrl) lightbox(s); });
     hd.querySelector('[data-ad-listen]').addEventListener('click', function(ev){ ev.stopPropagation(); if(this.classList.contains('off')) return; if(typeof openSample === 'function') openSample(s.title, s.venue || ''); });
     hd.querySelector('[data-ad-heart]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(favKey(s)); paintBar(); paintActs(); });
     var gb = hd.querySelector('[data-ad-going]'); if(gb) gb.addEventListener('click', function(ev){ ev.stopPropagation(); toggleGoing(s, this); });
