@@ -4,6 +4,12 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Website: a real top bar when you're signed in, and a better profile page
+Nick asked for a better profile page, notifications and messaging at the very top. Signed in on the website (`html.tb-on`), the bar says Messages,
+Notifications and you, with your picture; the panels' words are bigger; the account menu is four or five short rows with the forms behind Settings. A
+profile (`.pf-page.wy`, `webProfile()`) is laid out like the app's You page: taped photo, the city's raindrop, a ticket of numbers, Going / Hearted /
+Stubs / Badges, and shows as tickets. The header's height did not change, since the phone's flick depends on it. The apps see none of this.
+
 ### 2027-01-01 -- Jester Brown's July 10 date opens a show page
 Nick clicked Jul 10 on the band page and nothing opened: that date was a label without a link. The show is now in archive.json with its
 poster and its own page, like every other past show, and band_profiles.json no longer takes shows.
