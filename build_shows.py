@@ -2058,9 +2058,9 @@ def tm_resale_links(shows):
 # tracking template goes in AFFILIATE_TEMPLATES and every matching show
 # gets an affiliateUrl on the next build -- nothing else to touch.
 _TICKETER_HOSTS = [
-    (r"(^|\.)ticketmaster\.com$", "ticketmaster"), (r"(^|\.)ticketweb\.com$", "ticketweb"),
+    (r"(^|\.)ticketmaster\.(com|ca)$", "ticketmaster"), (r"(^|\.)ticketweb\.(com|ca)$", "ticketweb"),
     (r"(^|\.)livenation\.com$", "ticketmaster"), (r"(^|\.)rosequarter\.com$", "ticketmaster"),
-    (r"(^|\.)etix\.com$", "etix"), (r"(^|\.)tixr\.com$", "tixr"), (r"(^|\.)eventbrite\.com$", "eventbrite"),
+    (r"(^|\.)etix\.com$", "etix"), (r"(^|\.)tixr\.com$", "tixr"), (r"(^|\.)eventbrite\.(com|ca)$", "eventbrite"),
     (r"(^|\.)axs\.com$", "axs"), (r"(^|\.)dice\.fm$", "dice"), (r"(^|\.)seetickets\.us$", "seetickets"),
     (r"(^|\.)portland5\.com$", "evenue"), (r"(^|\.)evenue\.net$", "evenue"),
     (r"(^|\.)aftontickets\.com$", "afton"), (r"(^|\.)crowdwork\.com$", "crowdwork"),
@@ -2621,7 +2621,7 @@ def vivid_index(feed_text, venue_names, zips=None, places=None):
         if not zips and not _VIVID_AREA.search(addr):
             continue
         if zips:
-            mz = re.search(r", [A-Z]{2} (\d{5})\b", addr)
+            mz = re.search(r", [A-Z]{2},? (\d{5}|[A-Z]\d[A-Z] ?\d[A-Z]\d)\b", addr)   # Canada: "Vancouver, BC V6B 1A1"
             if not mz or not mz.group(1).startswith(tuple(zips)):
                 continue
         venue = VIVID_VENUE_MAP.get(cols[ix["Text1"]], cols[ix["Text1"]])

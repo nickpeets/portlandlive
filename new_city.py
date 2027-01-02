@@ -109,8 +109,8 @@ def start(key, label, st, state, code, tz, center, zips):
     ZoneInfo(tz)
     if not re.fullmatch(r"[a-z]{3,20}", key) or not re.fullmatch(r"[A-Z]{2}", st) or not re.fullmatch(r"[A-Z]{3}", code):
         raise SystemExit("key: lowercase letters only; state: two capitals; code: three capitals")
-    if not re.fullmatch(r"-?\d+(\.\d+)?,-?\d+(\.\d+)?", center) or not re.fullmatch(r"\d{3}(,\d{3})*", zips):
-        raise SystemExit("center: lat,long; ZIP starts: three digits each, separated by commas")
+    if not re.fullmatch(r"-?\d+(\.\d+)?,-?\d+(\.\d+)?", center) or not re.fullmatch(r"(\d{3}|[A-Z]\d[A-Z]?)(,(\d{3}|[A-Z]\d[A-Z]?))*", zips):
+        raise SystemExit("center: lat,long; ZIP starts: three digits each (a Canadian city: V5,V6), separated by commas")
     c = code.lower()
     if re.search(rf"(?m)^  {c}: \{{ code:", rd("index.html")) and f"base: '/{key}'" not in rd("index.html"):
         raise SystemExit(f"{code} is taken by another city; pick another code")
