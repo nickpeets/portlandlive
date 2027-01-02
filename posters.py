@@ -158,7 +158,8 @@ def room_pictures(text, url):
         if re.search(r"(?i)\.(jpe?g|png|webp)$", p.path):
             cell = a.find_parent(["td", "li"])   # a "poster" link sits in its night's box
             if cell is not None and usable(u):
-                out.append((words(cell.get_text(" ")), "cell", u))
+                n = re.match(r"\s*(\d{1,2})\b", cell.get_text(" "))
+                out.append((words(cell.get_text(" ")) | ({f"#{int(n.group(1))}"} if n else set()), "cell", u))   # "#27": the box's own day
         elif here not in p.netloc and not SOCIAL.search(p.netloc):
             name = a.get_text(" ", strip=True)
             if re.fullmatch(r"(?i)(web ?site|web|link|more( info)?|here)?", name):   # "Fri Jan 8 7pm - Frank Kohl Trio ... Website"
@@ -309,11 +310,15 @@ def lead(show):
     return words(re.split(r"(?i)\s+(?:w/|with|feat\.?|featuring)\s*|\s*[,(:\u2022|]|\s+[-\u2013]\s+", show.get("title") or "")[0])
 
 
-def match(show, found):
-    """The picture on a room's page that belongs to this show: (kind, address) or None."""
+def match(show, found, weekly=False):
+    """The picture on a room's page that belongs to this show: (kind, address) or None. A poster in a calendar box is for
+    that day only, and never for a show that's on many nights: Little Red Hen's Sunday jam wore the flyer of a farewell
+    show from the same box (Jan 1 2027)."""
     title = words(show.get("title")) - words(show.get("venue"))
     first = lead(show)
     for w, kind, u in found:
+        if kind == "cell" and (weekly or "#" + (show.get("date") or "")[8:].lstrip("0") not in w):
+            continue
         if kind == "poster" and same(title, w - words(show.get("venue"))):
             return kind, u
         if kind in ("cell", "cell-site") and title and title <= w and (len(title) >= 2 or len(next(iter(title))) >= 6):
@@ -539,8 +544,12 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
                 found.setdefault(room, []).extend(room_pictures(f.get(url), url))
             except Exception as e:
                 print(f"  note: posters: {room}: {type(e).__name__}: {str(e)[:80]}")
+        nights = collections.defaultdict(set)
+        for s in shows:
+            if s.get("venue") == room:
+                nights[words(s.get("title"))].add(s.get("date"))
         for s in mine:
-            hit = match(s, found.get(room) or [])
+            hit = match(s, found.get(room) or [], weekly=len(nights[words(s.get("title"))]) > 1)
             if hit:
                 sites[id(s)] = hit
                 if hit[0].endswith("site"):
