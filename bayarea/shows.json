@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02T01:20:01+00:00",
+  "generated": "2027-01-02T01:36:10+00:00",
   "city": "Bay Area",
   "source": "Ticketmaster + venue feeds",
   "counts": {
@@ -9,26 +9,6 @@
   "health": {
     "checked": "2027-01-01",
     "items": [
-      {
-        "venue": "HopMonk Tavern Novato",
-        "kind": "zero",
-        "scraped": 0,
-        "shown": 34,
-        "since": "2027-01-01",
-        "drops": "2027-01-09",
-        "days": 0,
-        "why": ""
-      },
-      {
-        "venue": "Madrone Art Bar",
-        "kind": "zero",
-        "scraped": 0,
-        "shown": 44,
-        "since": "2027-01-01",
-        "drops": "2027-01-09",
-        "days": 0,
-        "why": "ConnectTimeout: HTTPSConnectionPool(host='www.madroneartbar.com', port=443): Max retries exceeded with url: /wp-json/tribe/events/v1/events?per_page=50 (Caused by ConnectTimeou"
-      },
       {
         "venue": "The Function",
         "kind": "empty",
@@ -63,6 +43,13 @@
         "days": 21
       },
       {
+        "venue": "Madrone Art Bar",
+        "kind": "short",
+        "scraped": 44,
+        "furthest": "2027-01-26",
+        "days": 25
+      },
+      {
         "venue": "The Lost Church",
         "kind": "short",
         "scraped": 20,
@@ -70,9 +57,12 @@
         "days": 28
       },
       {
-        "venue": "Resale ticket list",
-        "kind": "note",
-        "text": "Vivid's list didn't come; 813 links kept from 2027-01-01, dropped after 3 days."
+        "venue": "Ticketmaster bayarea|far|Livermore|music",
+        "kind": "tm",
+        "scraped": 0,
+        "usual": 5,
+        "added": 5,
+        "since": "2027-01-01"
       }
     ]
   },
@@ -179,7 +169,7 @@
       "slugPin": "2027-01-01-bill-graham-civic-auditorium-illenium-18",
       "keyPin": "Bill Graham Civic Auditorium|2027-01-01|ILLENIUM (18+)",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7757695&u=https%3A%2F%2Fwww.vividseats.com%2Fillenium-tickets-san-francisco-bill-graham-civic-auditorium-1-1-2027%2Fproduction%2F7757695%3Futm_term%3Dproduction-7757695&intsrc=CATF_7904",
-      "resaleFrom": "213.00",
+      "resaleFrom": "261.00",
       "ak": [
         "illenium"
       ],
@@ -236,7 +226,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 5,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Jeremiah Watkins",
@@ -255,7 +245,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fjeremiah-watkins-san-francisco-california-01-01-2027%2Fevent%2F1C0065044CC3C81B",
       "id": 6,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7389399&u=https%3A%2F%2Fwww.vividseats.com%2Fjeremiah-watkins-tickets-san-francisco-cobbs-comedy-club-1-1-2027%2Fproduction%2F7389399%3Futm_term%3Dproduction-7389399&intsrc=CATF_7904",
-      "resaleFrom": "51.00",
+      "resaleFrom": "62.00",
       "ak": [
         "jeremiah watkins"
       ],
@@ -269,7 +259,7 @@
       "date": "2027-01-01",
       "time": "9:30 PM",
       "venueUrl": "https://www.dnalounge.com/calendar/2027/01-01.html",
-      "imageUrl": "https://cdn.dnalounge.com/flyers/2027/01/01d-1-thumb.jpg",
+      "imageUrl": "",
       "about": "//www.dnalounge.com/calendar/2027/01-01d.html\":DARK SPARKLE: HAPPY? NEW YEAR Above DNA: Sage Melting Girl Dazzle Room: Chat Noir Vampi Since 1999 Dark Sparkle has provided a unique mix of everything from goth to glam, new wave to punk, post-punk, electronics, esoterica, and the darker side of rock n roll. In addition to the classics, expect a mix of new, underplayed, or otherwise forgotten music that deserves rediscovery. Happy 2027! Whether you avoided the new years eve crowds and are ready to party, or are down to decompress with friends and good music, your friends at Dark Sparkle can't wait to celebrate with you! This month in Dazzle, DJ Chat Noir welcomes guest DJ Vampi of Batcave SF! Expect to hear a mix of new and classic goth, darkwave, electronics, and some sleazy guilty pleasures to keep you dancing all night long!",
       "age": "",
       "ticketer": null,
@@ -287,7 +277,7 @@
       "date": "2027-01-01",
       "time": "9:30 PM",
       "venueUrl": "https://www.dnalounge.com/calendar/2027/01-01.html",
-      "imageUrl": "https://cdn.dnalounge.com/flyers/2027/01/01-1-thumb.jpg",
+      "imageUrl": "",
       "about": "//www.dnalounge.com/calendar/2027/01-01.html\":LET'S JUST PRETEND IT'S 2017 Main Room: Triple Lex Geepowr Sean G Throw it back to 2017: fidget spinners, bottle flips and Snapchat dog filters. The soundtrack moves through the year's mix of SoundCloud rap, huge pop hooks, R&B, Latin crossovers, and EDM drops. the songs you heard everywhere, knew every word to, and still can't help dancing to. One night to revisit the trends, sounds, and carefree energy of 2017. r&b. reggaeton. pop. indie. 9:30pm - 2:30am. 18+ with ID. $10 limited advance; $15 after; $22 door.",
       "age": "",
       "ticketer": null,
@@ -494,7 +484,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 18,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Jeremiah Watkins",
@@ -527,7 +517,7 @@
       "date": "2027-01-02",
       "time": "9:00 PM",
       "venueUrl": "https://www.dnalounge.com/calendar/2027/01-02.html",
-      "imageUrl": "https://cdn.dnalounge.com/flyers/2027/01/02-1.jpg",
+      "imageUrl": "",
       "about": "//www.dnalounge.com/calendar/2027/01-02d.html\":Phantom Events presents THE BAY WANTS RIDDIM: PT2 Above DNA: Zarkin Sentri Jay Dubz Flipdocta Sertiv Zaiya Jin 9pm - 2am. 21+ with ID. $10 limited advance; $15 after.",
       "age": "",
       "ticketer": null,
@@ -689,7 +679,7 @@
       "ticketer": null,
       "id": 27,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7579088&u=https%3A%2F%2Fwww.vividseats.com%2Fteletech-tickets-san-francisco-pier-80-1-2-2027%2Fproduction%2F7579088%3Futm_term%3Dproduction-7579088&intsrc=CATF_7904",
-      "resaleFrom": "144.00",
+      "resaleFrom": "146.00",
       "ak": [
         "fresh start",
         "teletech"
@@ -716,7 +706,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-02|Comedy Allstars",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7748292&u=https%3A%2F%2Fwww.vividseats.com%2Fcomedy-allstars-tickets-san-francisco-punch-line-san-francisco-1-2-2027%2Fproduction%2F7748292%3Futm_term%3Dproduction-7748292&intsrc=CATF_7904",
       "resaleFrom": "46.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "COMPLETE UNKNOWNS- A TRIBUTE TO BOB DYLAN",
@@ -931,7 +921,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 39,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Francisco Ramos",
@@ -1023,7 +1013,7 @@
       "about": "So what exactly is APOCALYPSE SUNDAY? Consider it a sort-of variety show for people with very few options left. Primarily a musical revue, APOCALYPSE SUNDAY features the music of Bay Area horrorbilly faves The Pine Box Boys, singers of songs of murder and misery. The Boys will also appear as their alter-ego band Lester T. Raww’s Graveside Quartet, whose music has been described as “Tin Pan Alley charm, with Addams Family grim.” Rounding out the regular entertainment is “Gentleman” Jimmy Hadley and his songs of debauchery and poor life choices. And since variety is the spice of life, each week will feature another SF/Bay Area band or artist. 5-8PM",
       "ticketer": null,
       "id": 43,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "SUNDAY B3 SESSIONS",
@@ -1039,7 +1029,7 @@
       "about": "Sunday B3 Sessions Hosted by Adam Shulman and Mike Olmos Swinging soul jazz with a jam session to follow 9pm-Close No Cover",
       "ticketer": null,
       "id": 44,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Rufus Du Sol",
@@ -1096,7 +1086,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-03|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7537770&u=https%3A%2F%2Fwww.vividseats.com%2Fsan-francisco-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-1-3-2027%2Fproduction%2F7537770%3Futm_term%3Dproduction-7537770&intsrc=CATF_7904",
       "resaleFrom": "32.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "DAMIR & DERICK",
@@ -1234,7 +1224,7 @@
       "about": "It’s only Monday if you treat it like one! DJ Gordo Cabeza and weekly guests play originals, exclusive remixes and close relatives of your favorite Motown songs. The most talked about night in town! Starting at 7pm. Doors 4pm – 2am / 21 & up w/ID $5 cover after 8pm",
       "ticketer": null,
       "id": 53,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Dave Chappelle",
@@ -1291,7 +1281,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 56,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Fault Line Trio",
@@ -1326,7 +1316,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 58,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Dave Chappelle",
@@ -1364,7 +1354,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 60,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "THE REUNION: FEAT. LLOYD GREGORY & FRIENDS W/ JANICE MAXIE REID",
@@ -1454,7 +1444,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 65,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Learnmore Jonasi",
@@ -1689,7 +1679,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 77,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "STEVE TURRE QUARTET",
@@ -1760,7 +1750,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 81,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Kirk Fletcher",
@@ -1897,7 +1887,7 @@
       "contentType": "other",
       "ticketer": null,
       "id": 88,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Brazilian Disco",
@@ -2027,7 +2017,7 @@
       "age": "18+",
       "ticketer": "ticketweb",
       "id": 94,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "You’re Going to Die",
@@ -2078,7 +2068,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 97,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "COCO MONTOYA",
@@ -2128,16 +2118,9 @@
       "time": "8:00 PM",
       "venueUrl": "https://livermorearts.org/",
       "ticketUrl": "",
-      "imageUrl": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_RETINA_PORTRAIT_16_9.jpg",
+      "imageUrl": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_RETINA_LANDSCAPE_16_9.jpg",
       "price": "",
       "age": "",
-      "actsV": [
-        {
-          "n": "In Conversation with The Sopranos",
-          "id": "Z7r9jZaGcu",
-          "img": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_TABLET_LANDSCAPE_16_9.jpg"
-        }
-      ],
       "ticketer": null,
       "id": 100,
       "outOfTown": true,
@@ -2181,7 +2164,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 102,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Pop Fiction",
@@ -2250,7 +2233,7 @@
       "keyPin": "Cornerstone|2027-01-08|HOUSE OF HEAVY - Nu Metal + Metalcore DJ Night - Ages 18+",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7998529&u=https%3A%2F%2Fwww.vividseats.com%2Fhouse-of-heavy-tickets-berkeley-cornerstone-1-8-2027--concerts-dance-electronica%2Fproduction%2F7998529%3Futm_term%3Dproduction-7998529&intsrc=CATF_7904",
       "resaleFrom": "35.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Frolic + Absolute Darkness",
@@ -2260,7 +2243,7 @@
       "date": "2027-01-08",
       "time": "7:00 PM",
       "venueUrl": "https://www.dnalounge.com/calendar/2027/01-08.html",
-      "imageUrl": "https://cdn.dnalounge.com/flyers/2027/01/08d-1-thumb.jpg",
+      "imageUrl": "",
       "about": "//www.dnalounge.com/calendar/2027/01-08d.html\":Performing Live: FROLIC ABSOLUTE DARKNESS ALL TO THE GRAVE DARANDAZ First and foremost, Frolic is here to open up the circle pit, melt faces and crack necks. They are on the forefront of the next wave of Bay Area Thrash bands. Raise your horns and join in the epic death thrash attack!! Absolute Darkness celebrates the release of their latest album -- Witness to a Dying World! They are a death/thrash band from the SF Bay Area. Their brutal take on thrash is an unapologetically dark and politically charged sound of their own. Their songs offer a slamming indictment of modern day society and those that pretend to govern us. Each song is an anger fueled slab of hatred that talk of sparking rebellion and standing up for what's right.",
       "age": "",
       "ticketer": null,
@@ -2363,7 +2346,7 @@
       "contentType": "other",
       "ticketer": "seetickets",
       "id": 111,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Starman SF - David Bowie's 80th Birthday Celebration",
@@ -2623,7 +2606,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 123,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Jodeci - 35th Anniversary Tour of Forever My Lady",
@@ -2654,7 +2637,7 @@
       ],
       "firstSeen": "2027-01-01",
       "pickable": true,
-      "buzz": 147667
+      "buzz": 147668
     },
     {
       "title": "An Evening of Flamenco",
@@ -2687,7 +2670,7 @@
       "price": "$12",
       "ticketer": "etix",
       "id": 126,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "HaHa Davis",
@@ -2725,8 +2708,6 @@
       "ticketUrl": "https://yoshis.com/events/buy-tickets/lalah-hathaway-31/detail",
       "ticketer": null,
       "id": 128,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8052268&u=https%3A%2F%2Fwww.vividseats.com%2Flalah-hathaway-tickets-oakland-yoshis-jazz-club---oakland-1-8-2027--concerts-rb%2Fproduction%2F8052268%3Futm_term%3Dproduction-8052268&intsrc=CATF_7904",
-      "resaleFrom": "172.00",
       "ak": [
         "lalah hathaway"
       ],
@@ -2745,7 +2726,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 129,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Mortified (w/ Comedy/Storytelling Night - Mortified's 21 Year Anniversary)",
@@ -2835,7 +2816,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 134,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Headliners",
@@ -2890,7 +2871,7 @@
       "age": "",
       "ticketer": null,
       "id": 137,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Secret Psychedelica: Capricorn",
@@ -3051,7 +3032,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Ffolk-night-out-an-indie-folk-napa-california-01-09-2027%2Fevent%2F1C006578EE57262D",
       "id": 145,
       "outOfTown": true,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Watch What Crappens: In The Mix",
@@ -3112,7 +3093,7 @@
       "id": 148,
       "slugPin": "2027-01-09-punch-line-comedy-club-san-francisco-tom-rhodes",
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-09|Tom Rhodes",
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7581831&u=https%3A%2F%2Fwww.vividseats.com%2Ftom-rhodes-tickets-san-francisco-punch-line-san-francisco-1-9-2027%2Fproduction%2F7581831%3Futm_term%3Dproduction-7581831&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7581823&u=https%3A%2F%2Fwww.vividseats.com%2Ftom-rhodes-tickets-san-francisco-punch-line-san-francisco-1-9-2027%2Fproduction%2F7581823%3Futm_term%3Dproduction-7581823&intsrc=CATF_7904",
       "resaleFrom": "44.00",
       "ak": [
         "tom rhodes"
@@ -3240,7 +3221,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 154,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Jacob Wendt Quintet",
@@ -3330,8 +3311,6 @@
       "ticketUrl": "https://yoshis.com/events/buy-tickets/lalah-hathaway-31/detail",
       "ticketer": null,
       "id": 158,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8052272&u=https%3A%2F%2Fwww.vividseats.com%2Flalah-hathaway-tickets-oakland-yoshis-jazz-club---oakland-1-9-2027--concerts-rb%2Fproduction%2F8052272%3Futm_term%3Dproduction-8052272&intsrc=CATF_7904",
-      "resaleFrom": "181.00",
       "ak": [
         "lalah hathaway"
       ],
@@ -3369,7 +3348,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 160,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Nurse Georgie Carroll",
@@ -3432,7 +3411,7 @@
       "age": "all-ages",
       "ticketer": "ticketweb",
       "id": 163,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Willy Porter",
@@ -3525,7 +3504,7 @@
       "about": "Sunday B3 Sessions Hosted by Adam Shulman and Mike Olmos Swinging soul jazz with a jam session to follow 9pm-Close No Cover",
       "ticketer": null,
       "id": 168,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "S. F. Comedy Showcase",
@@ -3547,7 +3526,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-10|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7581901&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-1-10-2027%2Fproduction%2F7581901%3Futm_term%3Dproduction-7581901&intsrc=CATF_7904",
       "resaleFrom": "31.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "MCQ’S BIRTHDAY BASH 2!",
@@ -3562,7 +3541,7 @@
       "ticketUrl": "https://ci.ovationtix.com/35892/performance/11888283",
       "ticketer": "ovationtix",
       "id": 170,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Nora Brown with Stephanie Coleman (w/ Hannah Lee Thompson)",
@@ -3625,7 +3604,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 173,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Scruncho",
@@ -3748,7 +3727,7 @@
       "about": "It’s only Monday if you treat it like one! DJ Gordo Cabeza and weekly guests play originals, exclusive remixes and close relatives of your favorite Motown songs. The most talked about night in town! Starting at 7pm. Doors 4pm – 2am / 21 & up w/ID $5 cover after 8pm",
       "ticketer": null,
       "id": 179,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Lewis Belt - Weekday Laughs",
@@ -3838,7 +3817,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 183,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "CAKE - United for Ukraine",
@@ -3922,7 +3901,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 186,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Jerrod Carmichael On Stage In SAN FRANCISCO",
@@ -3959,7 +3938,7 @@
       "age": "",
       "ticketer": null,
       "id": 188,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "DVT - THE TRAVELING SHOES EXPERIENCE",
@@ -3993,7 +3972,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 190,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "2nd Wednesday Balkan Folk Dancing",
@@ -4008,7 +3987,7 @@
       "ticketUrl": "https://tickets.venuepilot.com/e/2nd-wednesday-balkan-folk-dancing-2027-01-13-ashkenaz-music-dance-community-center-berkeley-cf611c",
       "ticketer": null,
       "id": 191,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "AJ McLean presents Alexander James: The Better Man Tour",
@@ -4033,7 +4012,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Faj-mclean-presents-alexander-james-the-san-francisco-california-01-13-2027%2Fevent%2F1C00653D33E36BE3",
       "id": 192,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7637243&u=https%3A%2F%2Fwww.vividseats.com%2Faj-mclean-tickets-san-francisco-august-hall-1-13-2027--concerts-pop%2Fproduction%2F7637243%3Futm_term%3Dproduction-7637243&intsrc=CATF_7904",
-      "resaleFrom": "82.00",
+      "resaleFrom": "84.00",
       "ak": [
         "aj mclean"
       ],
@@ -4092,7 +4071,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 195,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Cobb's Comedy Allstars",
@@ -4112,7 +4091,7 @@
       "id": 196,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7973279&u=https%3A%2F%2Fwww.vividseats.com%2Fcobbs-comedy-allstars-tickets-san-francisco-cobbs-comedy-club-1-13-2027%2Fproduction%2F7973279%3Futm_term%3Dproduction-7973279&intsrc=CATF_7904",
       "resaleFrom": "36.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Jinx Jones",
@@ -4357,7 +4336,7 @@
       "ticketUrl": "https://tickets.venuepilot.com/e/rico-thursday-2027-01-14-ashkenaz-music-dance-community-center-berkeley-efb603",
       "ticketer": null,
       "id": 207,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Bobby Young Project",
@@ -4433,7 +4412,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 211,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Roast Battle Bay Area",
@@ -4453,7 +4432,7 @@
       "id": 212,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7973277&u=https%3A%2F%2Fwww.vividseats.com%2Fbay-area-roast-battle-tickets-san-francisco-cobbs-comedy-club-1-14-2027%2Fproduction%2F7973277%3Futm_term%3Dproduction-7973277&intsrc=CATF_7904",
       "resaleFrom": "35.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Astral Magi",
@@ -4609,7 +4588,7 @@
       "contentType": "other",
       "ticketer": null,
       "id": 220,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Kitten on The Keys",
@@ -4651,7 +4630,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-14|SF Sketchfest Presents: Facial Recognition Comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7870391&u=https%3A%2F%2Fwww.vividseats.com%2Ffacial-recognition-comedy-tickets-san-francisco-punch-line-san-francisco-1-14-2027%2Fproduction%2F7870391%3Futm_term%3Dproduction-7870391&intsrc=CATF_7904",
       "resaleFrom": "42.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "A Tribute To Jeff Beck",
@@ -4762,7 +4741,7 @@
       "ticketUrl": "https://yoshis.com/events/buy-tickets/mistah-f-a-b-with-kev-choice-1/detail",
       "ticketer": null,
       "id": 229,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8052282&u=https%3A%2F%2Fwww.vividseats.com%2Fmistah-fab-tickets-oakland-yoshis-jazz-club---oakland-1-14-2027--concerts-rap-hip-hop%2Fproduction%2F8052282%3Futm_term%3Dproduction-8052282&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8052284&u=https%3A%2F%2Fwww.vividseats.com%2Fmistah-fab-tickets-oakland-yoshis-jazz-club---oakland-1-14-2027--concerts-rap-hip-hop%2Fproduction%2F8052284%3Futm_term%3Dproduction-8052284&intsrc=CATF_7904",
       "resaleFrom": "123.00",
       "ak": [
         "mistah f a b",
@@ -5075,7 +5054,7 @@
       "ticketUrl": "https://wl.seetickets.us/event/the-16th-annual-bowie-bash/707829?afflky=GreatAmericanMusicHall",
       "ticketer": "seetickets",
       "id": 244,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Pop Rocks",
@@ -5278,7 +5257,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 254,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The SF Sketchfest Dozen",
@@ -5336,7 +5315,7 @@
       "age": "all-ages",
       "ticketer": "etix",
       "id": 257,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "STS9",
@@ -5810,7 +5789,7 @@
       "id": 278,
       "slugPin": "2027-01-16-el-rio-afro-dancehall-latin-party-with-dj-ren-earth-angel-5-cover",
       "keyPin": "El Rio|2027-01-16|Afro Dancehall Latin Party with DJ Ren & Earth Angel ($5 Cover)",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "FREAK: Funk Rhythm Energy and Kinfolk",
@@ -5909,7 +5888,7 @@
       "ticketUrl": "https://wl.seetickets.us/event/the-16th-annual-bowie-bash/707831?afflky=GreatAmericanMusicHall",
       "ticketer": "seetickets",
       "id": 282,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Ultimate Def Leppard Tribute Concert with Def Lepp",
@@ -5985,7 +5964,7 @@
       "contentType": "other",
       "ticketer": null,
       "id": 286,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Jim Washington",
@@ -6668,7 +6647,7 @@
       "about": "Sunday B3 Sessions Hosted by Adam Shulman and Mike Olmos Swinging soul jazz with a jam session to follow 9pm-Close No Cover",
       "ticketer": null,
       "id": 318,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Thirst Draft: Write Drunk, Edit Never",
@@ -6776,7 +6755,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-17|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7845564&u=https%3A%2F%2Fwww.vividseats.com%2Fnew-faces-showcase-tickets-san-francisco-punch-line-san-francisco-1-17-2027%2Fproduction%2F7845564%3Futm_term%3Dproduction-7845564&intsrc=CATF_7904",
       "resaleFrom": "27.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Your Next Comic - A New Faces Showcase",
@@ -6963,7 +6942,7 @@
       "age": "21+",
       "ticketer": null,
       "id": 333,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Motown on Mondays",
@@ -6979,7 +6958,7 @@
       "about": "It’s only Monday if you treat it like one! DJ Gordo Cabeza and weekly guests play originals, exclusive remixes and close relatives of your favorite Motown songs. The most talked about night in town! Starting at 7pm. Doors 4pm – 2am / 21 & up w/ID $5 cover after 8pm",
       "ticketer": null,
       "id": 334,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Bandworks – Live. Learn. Rock.",
@@ -7049,7 +7028,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Twenty dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 338,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "SF Sketchfest Presents: Battle of the Magicians",
@@ -7154,7 +7133,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 343,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "SF Sketchfest Presents: Desi Comedy Fest",
@@ -7177,7 +7156,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-19|SF Sketchfest Presents: Desi Comedy Fest",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7870321&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-punch-line-san-francisco-1-19-2027%2Fproduction%2F7870321%3Futm_term%3Dproduction-7870321&intsrc=CATF_7904",
       "resaleFrom": "43.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Rin",
@@ -7211,7 +7190,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 347,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Five For Fighting with String Quartet",
@@ -7323,7 +7302,7 @@
       "id": 352,
       "slugPin": "2027-01-20-boom-boom-room-boom-boom-s-comedy-showcase-no-cover-charge",
       "keyPin": "Boom Boom Room|2027-01-20|BOOM BOOM’ s COMEDY SHOWCASE (No Cover Charge!)",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "w/ALEX JORDAN & FRIENDS",
@@ -7337,7 +7316,7 @@
       "age": "",
       "ticketer": null,
       "id": 353,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Cobb's Comedy Showcase",
@@ -7357,7 +7336,7 @@
       "id": 354,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7980664&u=https%3A%2F%2Fwww.vividseats.com%2Fcobbs-comedy-showcase-tickets-san-francisco-cobbs-comedy-club-1-20-2027%2Fproduction%2F7980664%3Futm_term%3Dproduction-7980664&intsrc=CATF_7904",
       "resaleFrom": "34.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Tomoko Funaki",
@@ -7511,7 +7490,7 @@
       "keyPin": "The Castro Theatre|2027-01-20|DJ Meredith Marks: YOU. CAN. DANCE. Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7554984&u=https%3A%2F%2Fwww.vividseats.com%2Fmeredith-marks-tickets-san-francisco-castro-theatre-1-20-2027%2Fproduction%2F7554984%3Futm_term%3Dproduction-7554984&intsrc=CATF_7904",
       "resaleFrom": "61.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "josh conway",
@@ -8042,7 +8021,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fsf-sketchfest-tight-nerdy-weird-al-san-francisco-california-01-22-2027%2Fevent%2F1C00655FC1A0AD59",
       "id": 386,
       "festival": "sf-sketchfest-2027",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "SF Sketchfest: Varietopia with Paul F. Tompkins",
@@ -8720,7 +8699,7 @@
       "price": "$12",
       "ticketer": "etix",
       "id": 418,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Song Dongye",
@@ -8735,7 +8714,7 @@
       "ticketUrl": "https://www.axs.com/events/1613808/song-dongye-tickets?skin=warfield&src=AEGLIVE_WWRFLSFO022715VEN001",
       "ticketer": "axs",
       "id": 419,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "SOMMORE, “THE CHANDELIER EXPERIENCE” | Special Event",
@@ -9576,7 +9555,7 @@
       "id": 456,
       "slugPin": "2027-01-23-the-regency-ballroom-club-90-s-presents-glee-night-18-and-over",
       "keyPin": "The Regency Ballroom|2027-01-23|Club 90's Presents Glee Night (18 and Over)",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Saul Sierra Sextet play Classic Latin Jazz Repertoire",
@@ -9608,7 +9587,7 @@
       "age": "",
       "ticketer": null,
       "id": 458,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "fakemink",
@@ -9809,7 +9788,7 @@
       "festival": "sf-sketchfest-2027",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7870359&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-cobbs-comedy-club-1-24-2027%2Fproduction%2F7870359%3Futm_term%3Dproduction-7870359&intsrc=CATF_7904",
       "resaleFrom": "51.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Dennis Pepa Benefit: With Hirax & Friends",
@@ -9844,7 +9823,7 @@
       "id": 469,
       "slugPin": "2027-01-24-el-rio-z-plus-n-presents-slosh-huck-axeman-and-colonic-15",
       "keyPin": "El Rio|2027-01-24|Z plus N presents: Slosh, Huck, Axeman, and Colonic ($15)",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "THE LEGEND OF KORRA IN CONCERT",
@@ -9864,7 +9843,7 @@
       "keyPin": "Golden Gate Theater|2027-01-24|THE LEGEND OF KORRA IN CONCERT (No children under 5 allowed)",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7293850&u=https%3A%2F%2Fwww.vividseats.com%2Flegend-of-korra-tickets-san-francisco-golden-gate-theatre-1-24-2027%2Fproduction%2F7293850%3Futm_term%3Dproduction-7293850&intsrc=CATF_7904",
       "resaleFrom": "129.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "GOLD BAND + WOODEN BELLS + BEAUNOISE",
@@ -9902,7 +9881,7 @@
       "about": "Sunday B3 Sessions Hosted by Adam Shulman and Mike Olmos Swinging soul jazz with a jam session to follow 9pm-Close No Cover",
       "ticketer": null,
       "id": 472,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Cash Money & No Limit Tour",
@@ -10043,7 +10022,7 @@
       "ticketUrl": "https://www.cityboxoffice.com/orderticketsvenue.asp?p=16040",
       "ticketer": null,
       "id": 475,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "S. F. Comedy Showcase",
@@ -10065,7 +10044,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-24|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7630873&u=https%3A%2F%2Fwww.vividseats.com%2Fsan-francisco-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-1-24-2027%2Fproduction%2F7630873%3Futm_term%3Dproduction-7630873&intsrc=CATF_7904",
       "resaleFrom": "31.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "BROKEN COMPASS BLUEGRASS",
@@ -10273,8 +10252,8 @@
       "id": 486,
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7538008&u=https%3A%2F%2Fwww.vividseats.com%2Fthree-dog-night-tickets-napa-uptown-theatre-napa-1-24-2027%2Fproduction%2F7538008%3Futm_term%3Dproduction-7538008&intsrc=CATF_7904",
-      "resaleFrom": "82.00",
-      "firstSeen": "2027-01-01"
+      "resaleFrom": "83.00",
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "TOWER OF POWER RESIDENCY",
@@ -10434,7 +10413,7 @@
       "about": "It’s only Monday if you treat it like one! DJ Gordo Cabeza and weekly guests play originals, exclusive remixes and close relatives of your favorite Motown songs. The most talked about night in town! Starting at 7pm. Doors 4pm – 2am / 21 & up w/ID $5 cover after 8pm",
       "ticketer": null,
       "id": 493,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "JON B",
@@ -10540,7 +10519,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Twenty dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 498,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Youth Fountain with Relate",
@@ -10669,7 +10648,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 504,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "SF Sketchfest Presents: Am I the A*Hole? Courtroom Comedy Show",
@@ -10690,7 +10669,7 @@
       "festival": "sf-sketchfest-2027",
       "slugPin": "2027-01-26-punch-line-comedy-club-san-francisco-sf-sketchfest-presents-am-i-the-a-hole-courtroom-comedy-show",
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-26|SF Sketchfest Presents: Am I the A*Hole? Courtroom Comedy Show",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Crosby Collective – 15th Anniversary of Sweetwater Music Hall Opening",
@@ -10802,7 +10781,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 511,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Todd Bugbee's Dead Roses (w/ Grateful Dead Night)",
@@ -11267,7 +11246,7 @@
       "festival": "sf-sketchfest-2027",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7870355&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-cobbs-comedy-club-1-28-2027%2Fproduction%2F7870355%3Futm_term%3Dproduction-7870355&intsrc=CATF_7904",
       "resaleFrom": "43.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "THE HOGAN BROTHERS",
@@ -11625,7 +11604,7 @@
       "festival": "sf-sketchfest-2027",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7868978&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-august-hall-1-29-2027%2Fproduction%2F7868978%3Futm_term%3Dproduction-7868978&intsrc=CATF_7904",
       "resaleFrom": "54.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Revisiting Creedence",
@@ -11638,14 +11617,6 @@
       "imageUrl": "https://livermorearts.org/wp-content/uploads/2026/06/Revisiting-Creedence-Red-160x90-1.png",
       "age": "",
       "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1A7PEqd",
-      "actsV": [
-        {
-          "n": "Revisiting Creedence",
-          "id": "K8vZ917Qzp7",
-          "g": "Rock",
-          "img": "https://s1.ticketm.net/dam/a/b03/b6678ca1-9b45-4e18-a7e4-1f71dfb81b03_TABLET_LANDSCAPE_16_9.jpg"
-        }
-      ],
       "ticketer": null,
       "id": 551,
       "outOfTown": true,
@@ -12105,7 +12076,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fthe-california-honeydrops-san-francisco-2027-san-francisco-california-01-29-2027%2Fevent%2F1C0064E1F2515A98",
       "id": 570,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7285382&u=https%3A%2F%2Fwww.vividseats.com%2Fcalifornia-honeydrops-tickets-san-francisco-fillmore-san-francisco-1-29-2027%2Fproduction%2F7285382%3Futm_term%3Dproduction-7285382&intsrc=CATF_7904",
-      "resaleFrom": "95.00",
+      "resaleFrom": "97.00",
       "ak": [
         "california honeydrops",
         "family"
@@ -12339,7 +12310,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fsf-sketchfest-writers-bay-improv-san-francisco-california-01-30-2027%2Fevent%2F1C00655FD8D4D40C",
       "id": 582,
       "festival": "sf-sketchfest-2027",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Kings Return",
@@ -12514,7 +12485,7 @@
       "festival": "sf-sketchfest-2027",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7870415&u=https%3A%2F%2Fwww.vividseats.com%2Fstraightiolab-tickets-san-francisco-cobbs-comedy-club-1-30-2027%2Fproduction%2F7870415%3Futm_term%3Dproduction-7870415&intsrc=CATF_7904",
       "resaleFrom": "48.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "SF Sketchfest Presents: What is Funny? with Amy Schneider",
@@ -12702,7 +12673,7 @@
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8050224&u=https%3A%2F%2Fwww.vividseats.com%2Femo-night-brooklyn-tickets-napa-napa-music-hall-1-30-2027%2Fproduction%2F8050224%3Futm_term%3Dproduction-8050224&intsrc=CATF_7904",
       "resaleFrom": "41.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sf Sketchfest Presents: The Passion of Mr. Cardboard",
@@ -13084,7 +13055,7 @@
       "id": 614,
       "slugPin": "2027-01-31-boom-boom-room-live-cuban-salsa-dance-party-no-cover-charge-show-w-guajiron-band-7-30pm-11-30pm",
       "keyPin": "Boom Boom Room|2027-01-31|LIVE CUBAN SALSA DANCE PARTY (no cover charge show! w/ Guajiron Band 7:30pm -11:30pm)",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Tony Jupiter, Chicano Mosh",
@@ -13199,7 +13170,7 @@
       "id": 619,
       "slugPin": "2027-01-31-el-rio-el-7hara-arabic-global-dance-party-with-juicy-baklawa-amal-and-dj-ahmed-25-presale",
       "keyPin": "El Rio|2027-01-31|EL 7HARA: Arabic Global Dance Party with Juicy Baklawa, Amal, and DJ Ahmed ($25 Presale)",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Shake It! Booty Band + Jean Fineberg & The Party Monsters",
@@ -13259,7 +13230,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-31|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7665436&u=https%3A%2F%2Fwww.vividseats.com%2Fsan-francisco-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-1-31-2027%2Fproduction%2F7665436%3Futm_term%3Dproduction-7665436&intsrc=CATF_7904",
       "resaleFrom": "31.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "SF Sketchfest Presents: Free With Ads",
@@ -13308,7 +13279,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-01-31|SF Sketchfest Presents: The Business Casual Podcast",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7870335&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-punch-line-san-francisco-1-31-2027%2Fproduction%2F7870335%3Futm_term%3Dproduction-7870335&intsrc=CATF_7904",
       "resaleFrom": "48.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "IKO YAYA",
@@ -13475,7 +13446,7 @@
       "ticketUrl": "https://www.etix.com/ticket/p/90295084/club-nouveau-mon2127-oakland-yoshis",
       "ticketer": "etix",
       "id": 632,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The West Coast Blues Revue",
@@ -13490,7 +13461,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 633,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Comedy Allstars",
@@ -13512,7 +13483,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-02-02|Comedy Allstars",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7810490&u=https%3A%2F%2Fwww.vividseats.com%2Fcomedy-allstars-tickets-san-francisco-punch-line-san-francisco-2-2-2027%2Fproduction%2F7810490%3Futm_term%3Dproduction-7810490&intsrc=CATF_7904",
       "resaleFrom": "35.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "DOGSTAR",
@@ -13553,7 +13524,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 636,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "JON CLEARY & ABSOLUTE MONSTER GENTLEMEN",
@@ -13661,7 +13632,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-02-03|SF Comedy Kings: An Old School Blowout",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7810470&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-comedy-kings-tickets-san-francisco-punch-line-san-francisco-2-3-2027%2Fproduction%2F7810470%3Futm_term%3Dproduction-7810470&intsrc=CATF_7904",
       "resaleFrom": "35.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Open Mic Night",
@@ -13676,7 +13647,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 642,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "DYSON: TRIBUTE TO AL GREEN",
@@ -13710,7 +13681,7 @@
       "ticketUrl": "https://tickets.venuepilot.com/e/bachata-nightz-2027-02-04-ashkenaz-music-dance-community-center-berkeley-cfa884",
       "ticketer": null,
       "id": 644,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Aaron Golay Trio",
@@ -13794,7 +13765,7 @@
       "id": 648,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7705360&u=https%3A%2F%2Fwww.vividseats.com%2Fsalty-mom-comedy-tour-tickets-san-francisco-cobbs-comedy-club-2-4-2027%2Fproduction%2F7705360%3Futm_term%3Dproduction-7705360&intsrc=CATF_7904",
       "resaleFrom": "45.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Ballyhoo! - We Ride at Dawn Tour",
@@ -14189,7 +14160,7 @@
       "id": 663,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8062201&u=https%3A%2F%2Fwww.vividseats.com%2Fcobbs-comedy-showcase-tickets-san-francisco-cobbs-comedy-club-2-5-2027%2Fproduction%2F8062201%3Futm_term%3Dproduction-8062201&intsrc=CATF_7904",
       "resaleFrom": "34.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Kelsey Cook",
@@ -14278,7 +14249,7 @@
       "id": 667,
       "slugPin": "2027-02-05-el-rio-a-family-affair-a-queer-90s-00s-throwbacks-only-party-every-1st-friday-5",
       "keyPin": "El Rio|2027-02-05|A FAMILY AFFAIR: A Queer 90s-00s Throwbacks Only Party - EVERY 1st FRIDAY ($5)",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Heartless (Heart Tribute)",
@@ -14489,7 +14460,7 @@
       "slugPin": "2027-02-05-the-regency-ballroom-twinsick-ages-18",
       "keyPin": "The Regency Ballroom|2027-02-05|TWINSICK - Ages 18+",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7574269&u=https%3A%2F%2Fwww.vividseats.com%2Ftwinsick-tickets-san-francisco-the-regency-ballroom-2-5-2027%2Fproduction%2F7574269%3Futm_term%3Dproduction-7574269&intsrc=CATF_7904",
-      "resaleFrom": "50.00",
+      "resaleFrom": "51.00",
       "ak": [
         "twinsick"
       ],
@@ -14552,7 +14523,7 @@
       "id": 680,
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7588817&u=https%3A%2F%2Fwww.vividseats.com%2Faries-spears-tickets-napa-uptown-theatre-napa-2-5-2027%2Fproduction%2F7588817%3Futm_term%3Dproduction-7588817&intsrc=CATF_7904",
-      "resaleFrom": "66.00",
+      "resaleFrom": "72.00",
       "ak": [
         "aries spears"
       ],
@@ -14569,13 +14540,6 @@
       "imageUrl": "https://livermorearts.org/wp-content/uploads/2026/04/LP-and-The-Vinyl-160x90-1.png",
       "age": "",
       "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1A7Px4Y",
-      "actsV": [
-        {
-          "n": "LP and The Vinyl",
-          "id": "Z7r9jZa2qI",
-          "img": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_TABLET_LANDSCAPE_16_9.jpg"
-        }
-      ],
       "ticketer": null,
       "id": 681,
       "outOfTown": true,
@@ -15293,7 +15257,7 @@
       "id": 708,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7551804&u=https%3A%2F%2Fwww.vividseats.com%2Fbob-tatum-student-drum-show-tickets-novato-hopmonk-tavern---novato-2-7-2027%2Fproduction%2F7551804%3Futm_term%3Dproduction-7551804&intsrc=CATF_7904",
       "resaleFrom": "41.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sgt. Splendor (Kate Vargas + Eric McFadden)",
@@ -15353,7 +15317,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-02-07|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7705273&u=https%3A%2F%2Fwww.vividseats.com%2Fsan-francisco-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-2-7-2027%2Fproduction%2F7705273%3Futm_term%3Dproduction-7705273&intsrc=CATF_7904",
       "resaleFrom": "31.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "LOWATTERS",
@@ -15581,7 +15545,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 721,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "San Marin High School Rock Bands",
@@ -15662,7 +15626,7 @@
       "age": "",
       "ticketer": null,
       "id": 725,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Andrea Gibson’s Love Letter From The Afterlife (w/ Megan Falley, the Goosebump Orchestra, and extremely special guests)",
@@ -15858,7 +15822,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 733,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "3l3d3p",
@@ -15953,7 +15917,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-02-10|Comedy Allstars",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7810478&u=https%3A%2F%2Fwww.vividseats.com%2Fcomedy-allstars-tickets-san-francisco-punch-line-san-francisco-2-10-2027%2Fproduction%2F7810478%3Futm_term%3Dproduction-7810478&intsrc=CATF_7904",
       "resaleFrom": "36.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Andrea Gibson’s Love Letter From The Afterlife (w/ Megan Falley, the Goosebump Orchestra, and extremely special guests)",
@@ -16544,7 +16508,7 @@
       "id": 763,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7766946&u=https%3A%2F%2Fwww.vividseats.com%2Fmotown-valentines-tickets-san-leandro-historic-bal-theatre-2-12-2027%2Fproduction%2F7766946%3Futm_term%3Dproduction-7766946&intsrc=CATF_7904",
       "resaleFrom": "69.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Chuck Prophet & The Make Out Quartet",
@@ -16607,7 +16571,7 @@
       ],
       "ticketer": "ticketweb",
       "id": 766,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "MANIA: The ABBA Tribute",
@@ -16926,7 +16890,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 779,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Mortified",
@@ -17188,7 +17152,7 @@
       "id": 791,
       "slugPin": "2027-02-13-punch-line-comedy-club-san-francisco-gina-brillon",
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-02-13|Gina Brillon",
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7630825&u=https%3A%2F%2Fwww.vividseats.com%2Fgina-brillon-tickets-san-francisco-punch-line-san-francisco-2-13-2027%2Fproduction%2F7630825%3Futm_term%3Dproduction-7630825&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7630875&u=https%3A%2F%2Fwww.vividseats.com%2Fgina-brillon-tickets-san-francisco-punch-line-san-francisco-2-13-2027%2Fproduction%2F7630875%3Futm_term%3Dproduction-7630875&intsrc=CATF_7904",
       "resaleFrom": "46.00",
       "ak": [
         "gina brillon"
@@ -17346,7 +17310,7 @@
       "age": "21+",
       "ticketer": "ticketweb",
       "id": 797,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sweet Relief Benefit: A Night to Honor Elvis Costello",
@@ -17472,7 +17436,7 @@
       "id": 798,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7895662&u=https%3A%2F%2Fwww.vividseats.com%2Fsweet-relief-musicians-fund-tickets-san-francisco-sf-masonic-auditorium-2-13-2027%2Fproduction%2F7895662%3Futm_term%3Dproduction-7895662&intsrc=CATF_7904",
       "resaleFrom": "508.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Interplanetary Criminal",
@@ -17626,7 +17590,7 @@
       "id": 805,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7810476&u=https%3A%2F%2Fwww.vividseats.com%2Fdrag-up-comedy-tickets-san-francisco-cobbs-comedy-club-2-14-2027%2Fproduction%2F7810476%3Futm_term%3Dproduction-7810476&intsrc=CATF_7904",
       "resaleFrom": "37.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Queers",
@@ -17704,7 +17668,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-02-14|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7909934&u=https%3A%2F%2Fwww.vividseats.com%2Fcomedy-showcase-tickets-san-francisco-punch-line-san-francisco-2-14-2027%2Fproduction%2F7909934%3Futm_term%3Dproduction-7909934&intsrc=CATF_7904",
       "resaleFrom": "31.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "PLINY THE YOUNGER- Valentine’s Day/Super Bowl/Pliny Tasting & Brunch 2027",
@@ -17719,7 +17683,7 @@
       "ticketUrl": "https://ci.ovationtix.com/35892/production/1299492",
       "ticketer": "ovationtix",
       "id": 810,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "VALENTINE’S DAY DINNER SHOW with LE JAZZ HOT QUARTET 2027",
@@ -17902,7 +17866,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 818,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Chris Higgins",
@@ -17961,7 +17925,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 821,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "HAMILTON DE HOLANDA TRIO",
@@ -18487,7 +18451,7 @@
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7104847&u=https%3A%2F%2Fwww.vividseats.com%2Finternational-guitar-night-tickets-livermore-bankhead-theater---livermore-valley-pac-2-19-2027%2Fproduction%2F7104847%3Futm_term%3Dproduction-7104847&intsrc=CATF_7904",
       "resaleFrom": "81.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Earl Thomas",
@@ -18710,7 +18674,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-02-19|Comedy Allstars",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7665444&u=https%3A%2F%2Fwww.vividseats.com%2Fcomedy-allstars-tickets-san-francisco-punch-line-san-francisco-2-19-2027%2Fproduction%2F7665444%3Futm_term%3Dproduction-7665444&intsrc=CATF_7904",
       "resaleFrom": "39.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Greg Warren",
@@ -19162,7 +19126,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fdoobie-brothers-tribute-concert-san-leandro-california-02-20-2027%2Fevent%2F1C00658DE319DC95",
       "id": 869,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Foreverland - The Electrifying Tribute to Michael Jackson",
@@ -19303,7 +19267,7 @@
       "contentType": "comedy",
       "ticketer": "ovationtix",
       "id": 876,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Petty Theft – San Francisco Tribute to Tom Petty & the Heartbreakers",
@@ -19430,7 +19394,7 @@
       "ticketer": null,
       "id": 881,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8004694&u=https%3A%2F%2Fwww.vividseats.com%2Fsol-horizon-tickets-menlo-park-the-guild-theatre-2-20-2027%2Fproduction%2F8004694%3Futm_term%3Dproduction-8004694&intsrc=CATF_7904",
-      "resaleFrom": "53.00",
+      "resaleFrom": "52.00",
       "ak": [
         "sol horizon"
       ],
@@ -19610,7 +19574,7 @@
       "id": 889,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6859543&u=https%3A%2F%2Fwww.vividseats.com%2Fchamber-music-tickets-san-francisco-davies-symphony-hall-2-21-2027%2Fproduction%2F6859543%3Futm_term%3Dproduction-6859543&intsrc=CATF_7904",
       "resaleFrom": "103.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Wesley Stace (John Wesley Harding)",
@@ -19672,7 +19636,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-02-21|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8022287&u=https%3A%2F%2Fwww.vividseats.com%2Fnew-faces-showcase-tickets-san-francisco-punch-line-san-francisco-2-21-2027%2Fproduction%2F8022287%3Futm_term%3Dproduction-8022287&intsrc=CATF_7904",
       "resaleFrom": "27.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Your Next Comic - A New Faces Showcase",
@@ -20054,7 +20018,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 907,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Westwood & pryme!",
@@ -20239,7 +20203,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 914,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Hot Freaks (SOLD OUT)",
@@ -20706,15 +20670,6 @@
       "imageUrl": "https://livermorearts.org/wp-content/uploads/2026/04/The-Wailin-Jennys-160x90-1.png",
       "age": "",
       "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1A7Pe0f",
-      "actsV": [
-        {
-          "n": "Wailin' Jennys",
-          "id": "K8vZ9175rWf",
-          "g": "Folk",
-          "img": "https://s1.ticketm.net/dam/a/252/2b4bf880-8228-4187-8b76-e41171906252_1113471_TABLET_LANDSCAPE_16_9.jpg",
-          "web": "https://www.thewailinjennys.com"
-        }
-      ],
       "ticketer": null,
       "id": 934,
       "outOfTown": true,
@@ -21493,7 +21448,7 @@
       "id": 965,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8009459&u=https%3A%2F%2Fwww.vividseats.com%2Fkings-and-queens-of-motown-tickets-san-leandro-historic-bal-theatre-2-27-2027%2Fproduction%2F8009459%3Futm_term%3Dproduction-8009459&intsrc=CATF_7904",
       "resaleFrom": "70.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "FANG + POWERHOUSE + PISS BAPTISM + EAST BAY UNDERGROUND (VERBAL ABUSE, OPPRESSED LOGIC)",
@@ -21987,7 +21942,7 @@
       "id": 983,
       "slugPin": "2027-02-28-boom-boom-room-live-cuban-salsa-dance-party-no-cover-charge-show-w-guajiron-band-7-30pm-11-30pm",
       "keyPin": "Boom Boom Room|2027-02-28|LIVE CUBAN SALSA DANCE PARTY (no cover charge show! w/ Guajiron Band 7:30pm -11:30pm)",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Carpool Tunnel",
@@ -22030,7 +21985,7 @@
       "id": 985,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7810504&u=https%3A%2F%2Fwww.vividseats.com%2Fdrunk-black-history-tickets-san-francisco-cobbs-comedy-club-2-28-2027%2Fproduction%2F7810504%3Futm_term%3Dproduction-7810504&intsrc=CATF_7904",
       "resaleFrom": "51.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "S. F. Comedy Showcase",
@@ -22052,7 +22007,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-02-28|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7810526&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-2-28-2027%2Fproduction%2F7810526%3Futm_term%3Dproduction-7810526&intsrc=CATF_7904",
       "resaleFrom": "31.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Jason Lytle of Grandaddy performs The Sophtware Slump on a Wooden Piano",
@@ -22259,7 +22214,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 994,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Under The Rug",
@@ -22440,7 +22395,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 1001,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Heroes Off Duty Presents: Scrubs & Badges LIVE!",
@@ -22532,7 +22487,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-03-03|Comedy Allstars",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8019814&u=https%3A%2F%2Fwww.vividseats.com%2Fcomedy-allstars-tickets-san-francisco-punch-line-san-francisco-3-3-2027%2Fproduction%2F8019814%3Futm_term%3Dproduction-8019814&intsrc=CATF_7904",
       "resaleFrom": "35.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Blondshell",
@@ -22702,7 +22657,7 @@
       ],
       "ticketer": "ticketweb",
       "id": 1011,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sparrow Smith & The Resonant Rogues + The Sticky Thistles",
@@ -22876,7 +22831,7 @@
       "id": 1019,
       "slugPin": "2027-03-05-el-rio-a-family-affair-a-queer-90s-00s-throwbacks-only-party-every-1st-friday-5",
       "keyPin": "El Rio|2027-03-05|A FAMILY AFFAIR: A Queer 90s-00s Throwbacks Only Party - EVERY 1st FRIDAY ($5)",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Marilyn Maye in Concert",
@@ -22901,7 +22856,7 @@
       ],
       "ticketer": "ticketweb",
       "id": 1020,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Blonde Ambition - The Madonna Tribute",
@@ -23209,7 +23164,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fcasey-rocket-san-francisco-california-03-06-2027%2Fevent%2F1C00656B758D4FAA",
       "id": 1032,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7854507&u=https%3A%2F%2Fwww.vividseats.com%2Fcasey-rocket-tickets-san-francisco-cobbs-comedy-club-3-6-2027%2Fproduction%2F7854507%3Futm_term%3Dproduction-7854507&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7854563&u=https%3A%2F%2Fwww.vividseats.com%2Fcasey-rocket-tickets-san-francisco-cobbs-comedy-club-3-6-2027%2Fproduction%2F7854563%3Futm_term%3Dproduction-7854563&intsrc=CATF_7904",
       "resaleFrom": "60.00",
       "ak": [
         "casey rocket"
@@ -23257,7 +23212,7 @@
       ],
       "ticketer": "ticketweb",
       "id": 1034,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Ronstadt Revolution featuring Natalie Amaya",
@@ -23400,7 +23355,7 @@
       "ticketUrl": "https://ci.ovationtix.com/35892/performance/11898270",
       "ticketer": "ovationtix",
       "id": 1040,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Reality Gays: Same Gays, New Wigs",
@@ -23795,7 +23750,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-03-07|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7810474&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-3-7-2027%2Fproduction%2F7810474%3Futm_term%3Dproduction-7810474&intsrc=CATF_7904",
       "resaleFrom": "32.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "James Keelaghan",
@@ -24074,7 +24029,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 1066,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Jason Joshua",
@@ -24115,7 +24070,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-03-09|Comedy Allstars",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8065601&u=https%3A%2F%2Fwww.vividseats.com%2Fcomedy-allstars-tickets-san-francisco-punch-line-san-francisco-3-9-2027%2Fproduction%2F8065601%3Futm_term%3Dproduction-8065601&intsrc=CATF_7904",
       "resaleFrom": "36.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Open Mic Night with Caroline DeLone",
@@ -24129,7 +24084,7 @@
       "age": "",
       "ticketer": null,
       "id": 1069,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "strongboi",
@@ -24871,7 +24826,7 @@
       "id": 1098,
       "slugPin": "2027-03-12-punch-line-comedy-club-san-francisco-charles-mcbee",
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-03-12|Charles McBee",
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7768899&u=https%3A%2F%2Fwww.vividseats.com%2Fcharles-mcbee-tickets-san-francisco-punch-line-san-francisco-3-12-2027%2Fproduction%2F7768899%3Futm_term%3Dproduction-7768899&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7768947&u=https%3A%2F%2Fwww.vividseats.com%2Fcharles-mcbee-tickets-san-francisco-punch-line-san-francisco-3-12-2027%2Fproduction%2F7768947%3Futm_term%3Dproduction-7768947&intsrc=CATF_7904",
       "resaleFrom": "44.00",
       "ak": [
         "charles mcbee"
@@ -25058,7 +25013,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 1105,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Mortified (w/ Comedy/Storytelling)",
@@ -25172,7 +25127,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fdenny-love-san-francisco-california-03-13-2027%2Fevent%2F1C00656B98A9BE9A",
       "id": 1110,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7863708&u=https%3A%2F%2Fwww.vividseats.com%2Fdenny-love-tickets-san-francisco-cobbs-comedy-club-3-13-2027%2Fproduction%2F7863708%3Futm_term%3Dproduction-7863708&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7863702&u=https%3A%2F%2Fwww.vividseats.com%2Fdenny-love-tickets-san-francisco-cobbs-comedy-club-3-13-2027%2Fproduction%2F7863702%3Futm_term%3Dproduction-7863702&intsrc=CATF_7904",
       "resaleFrom": "53.00",
       "ak": [
         "denny love"
@@ -25636,7 +25591,7 @@
       "contentType": "comedy",
       "ticketer": "etix",
       "id": 1129,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "MS. MONÉT",
@@ -25692,7 +25647,7 @@
       "age": "all-ages",
       "ticketer": "ticketweb",
       "id": 1132,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "ZORN / MEDESKI / LOMBARDO",
@@ -25832,7 +25787,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-03-14|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7896278&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-3-14-2027%2Fproduction%2F7896278%3Futm_term%3Dproduction-7896278&intsrc=CATF_7904",
       "resaleFrom": "31.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Yellowman",
@@ -25900,7 +25855,7 @@
       ],
       "ticketer": "ticketweb",
       "id": 1141,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "RuPaul's Drag Race",
@@ -25918,7 +25873,7 @@
       "id": 1142,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7064268&u=https%3A%2F%2Fwww.vividseats.com%2Frupauls-drag-race-tickets-san-francisco-warfield-3-14-2027%2Fproduction%2F7064268%3Futm_term%3Dproduction-7064268&intsrc=CATF_7904",
       "resaleFrom": "92.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "AVISHAI COHEN TRIO",
@@ -26048,7 +26003,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 1148,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Shafi Hossain",
@@ -26193,7 +26148,7 @@
       "contentType": "comedy",
       "ticketer": null,
       "id": 1153,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "THE IRISH TENORS",
@@ -26331,7 +26286,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-03-17|A Holi Comedy Show with Abhay Nadkarni",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8070407&u=https%3A%2F%2Fwww.vividseats.com%2Fabhay-nadkarni-tickets-san-francisco-punch-line-san-francisco-3-17-2027%2Fproduction%2F8070407%3Futm_term%3Dproduction-8070407&intsrc=CATF_7904",
       "resaleFrom": "36.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Noga Erez",
@@ -26621,7 +26576,7 @@
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7584765&u=https%3A%2F%2Fwww.vividseats.com%2Fimomsohard-tickets-livermore-bankhead-theater---livermore-valley-pac-3-19-2027--theater-comedy%2Fproduction%2F7584765%3Futm_term%3Dproduction-7584765&intsrc=CATF_7904",
       "resaleFrom": "80.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Bungalow Collect",
@@ -27145,7 +27100,7 @@
       "about": "Join VCC as they explore rhythm, melody, and emotional expression from around the world. *Please note, this event is independently organized and not sponsored by the City of Pleasanton. Concessions will not be available for this show.",
       "ticketer": null,
       "id": 1192,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Second Hand Funk + Funk Nugget",
@@ -27594,7 +27549,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-03-21|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8020931&u=https%3A%2F%2Fwww.vividseats.com%2Fnew-faces-showcase-tickets-san-francisco-punch-line-san-francisco-3-21-2027%2Fproduction%2F8020931%3Futm_term%3Dproduction-8020931&intsrc=CATF_7904",
       "resaleFrom": "27.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Your Next Comic - A New Faces Showcase",
@@ -27694,7 +27649,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 1215,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Twilight in Concert",
@@ -27712,7 +27667,7 @@
       "id": 1216,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7537679&u=https%3A%2F%2Fwww.vividseats.com%2Ftwilight-in-concert-tickets-san-francisco-curran-theatre-3-23-2027%2Fproduction%2F7537679%3Futm_term%3Dproduction-7537679&intsrc=CATF_7904",
       "resaleFrom": "86.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Comedy Allstars",
@@ -27734,7 +27689,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-03-23|Comedy Allstars",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8073355&u=https%3A%2F%2Fwww.vividseats.com%2Fcomedy-allstars-tickets-san-francisco-punch-line-san-francisco-3-23-2027%2Fproduction%2F8073355%3Futm_term%3Dproduction-8073355&intsrc=CATF_7904",
       "resaleFrom": "36.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Bayaan",
@@ -28280,7 +28235,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Falfred-robles-san-francisco-california-03-26-2027%2Fevent%2F1C0065880A994558",
       "id": 1238,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8019574&u=https%3A%2F%2Fwww.vividseats.com%2Falfred-robles-tickets-san-francisco-cobbs-comedy-club-3-26-2027%2Fproduction%2F8019574%3Futm_term%3Dproduction-8019574&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8019834&u=https%3A%2F%2Fwww.vividseats.com%2Falfred-robles-tickets-san-francisco-cobbs-comedy-club-3-26-2027%2Fproduction%2F8019834%3Futm_term%3Dproduction-8019834&intsrc=CATF_7904",
       "resaleFrom": "55.00",
       "ak": [
         "alfred robles"
@@ -28344,7 +28299,7 @@
       "id": 1241,
       "slugPin": "2027-03-26-punch-line-comedy-club-san-francisco-mandal",
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-03-26|Mandal",
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7748298&u=https%3A%2F%2Fwww.vividseats.com%2Fmandal-tickets-san-francisco-punch-line-san-francisco-3-26-2027%2Fproduction%2F7748298%3Futm_term%3Dproduction-7748298&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7748304&u=https%3A%2F%2Fwww.vividseats.com%2Fmandal-tickets-san-francisco-punch-line-san-francisco-3-26-2027%2Fproduction%2F7748304%3Futm_term%3Dproduction-7748304&intsrc=CATF_7904",
       "resaleFrom": "43.00",
       "ak": [
         "mandal"
@@ -28887,7 +28842,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-03-28|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7980672&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-3-28-2027%2Fproduction%2F7980672%3Futm_term%3Dproduction-7980672&intsrc=CATF_7904",
       "resaleFrom": "31.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Worldpeace DMT",
@@ -29022,7 +28977,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 1269,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Games We Play - I Wish I Never Quit",
@@ -29543,7 +29498,7 @@
       "id": 1289,
       "slugPin": "2027-04-02-el-rio-a-family-affair-a-queer-90s-00s-throwbacks-only-party-every-1st-friday-5",
       "keyPin": "El Rio|2027-04-02|A FAMILY AFFAIR: A Queer 90s-00s Throwbacks Only Party - EVERY 1st FRIDAY ($5)",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Ultimate Sublime Tribute Concert",
@@ -29574,7 +29529,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fultimate-sublime-tribute-concert-san-leandro-california-04-02-2027%2Fevent%2F1C006579CFC0D140",
       "id": 1290,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Second City",
@@ -29888,7 +29843,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fu2-tribute-concert-san-leandro-california-04-03-2027%2Fevent%2F1C00658ABB59D81C",
       "id": 1302,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Peter Antoniou: Brain Teaser",
@@ -30083,7 +30038,7 @@
       "id": 1309,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7833309&u=https%3A%2F%2Fwww.vividseats.com%2Fdashboard-confessional-tickets-san-francisco-sf-masonic-auditorium-4-3-2027--concerts-rock%2Fproduction%2F7833309%3Futm_term%3Dproduction-7833309&intsrc=CATF_7904",
       "resaleFrom": "102.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Ryan Davis",
@@ -30244,7 +30199,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-04-04|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8019604&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-4-4-2027%2Fproduction%2F8019604%3Futm_term%3Dproduction-8019604&intsrc=CATF_7904",
       "resaleFrom": "31.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Ash",
@@ -30415,7 +30370,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fsocial-distortion-san-francisco-california-04-05-2027%2Fevent%2F1C006453D4A47AC1",
       "id": 1321,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The West Coast Blues Revue",
@@ -30430,7 +30385,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 1322,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Social Distortion - Born To Kill World Tour",
@@ -30469,7 +30424,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fsocial-distortion-born-to-kill-world-oakland-california-04-06-2027%2Fevent%2F1C006464BD721E8E",
       "id": 1323,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Altons",
@@ -31026,7 +30981,7 @@
       "id": 1346,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6852936&u=https%3A%2F%2Fwww.vividseats.com%2Fsan-francisco-symphony-tickets-san-francisco-davies-symphony-hall-4-9-2027--concerts-classical%2Fproduction%2F6852936%3Futm_term%3Dproduction-6852936&intsrc=CATF_7904",
       "resaleFrom": "311.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Christine Andreas: S'Wonderful",
@@ -31153,7 +31108,7 @@
       "id": 1351,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7794082&u=https%3A%2F%2Fwww.vividseats.com%2Fwe-them-ones-comedy-tour-tickets-oakland-oakland-arena-4-9-2027%2Fproduction%2F7794082%3Futm_term%3Dproduction-7794082&intsrc=CATF_7904",
       "resaleFrom": "107.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Bo Johnson",
@@ -31173,7 +31128,7 @@
       "id": 1352,
       "slugPin": "2027-04-09-punch-line-comedy-club-san-francisco-bo-johnson",
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-04-09|Bo Johnson",
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8019764&u=https%3A%2F%2Fwww.vividseats.com%2Fbo-johnson-tickets-san-francisco-punch-line-san-francisco-4-9-2027%2Fproduction%2F8019764%3Futm_term%3Dproduction-8019764&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8019412&u=https%3A%2F%2Fwww.vividseats.com%2Fbo-johnson-tickets-san-francisco-punch-line-san-francisco-4-9-2027%2Fproduction%2F8019412%3Futm_term%3Dproduction-8019412&intsrc=CATF_7904",
       "resaleFrom": "47.00",
       "ak": [
         "bo johnson"
@@ -31295,7 +31250,7 @@
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7839639&u=https%3A%2F%2Fwww.vividseats.com%2Fretro-gaming-in-concert-tickets-napa-uptown-theatre-napa-4-9-2027%2Fproduction%2F7839639%3Futm_term%3Dproduction-7839639&intsrc=CATF_7904",
       "resaleFrom": "60.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Molly Santana",
@@ -31414,7 +31369,7 @@
       "id": 1362,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6836375&u=https%3A%2F%2Fwww.vividseats.com%2Fsan-francisco-symphony-tickets-san-francisco-davies-symphony-hall-4-10-2027--concerts-classical%2Fproduction%2F6836375%3Futm_term%3Dproduction-6836375&intsrc=CATF_7904",
       "resaleFrom": "269.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Christine Andreas: S'Wonderful",
@@ -31586,7 +31541,7 @@
       "age": "all-ages",
       "ticketer": "ticketweb",
       "id": 1369,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Ultimate Hall & Oates Tribute Private Eyes",
@@ -31724,7 +31679,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-04-11|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8020143&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-4-11-2027%2Fproduction%2F8020143%3Futm_term%3Dproduction-8020143&intsrc=CATF_7904",
       "resaleFrom": "32.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "THE DAMNED - FINAL DAMNATION 50",
@@ -31822,7 +31777,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 1378,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Jack & Jack",
@@ -31867,7 +31822,7 @@
       "age": "",
       "ticketer": null,
       "id": 1380,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Enter Shikari: 2027 Tour",
@@ -32296,7 +32251,7 @@
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7584781&u=https%3A%2F%2Fwww.vividseats.com%2Fbest-of-sf-comedy-competition-tickets-livermore-bankhead-theater---livermore-valley-pac-4-16-2027--theater-comedy%2Fproduction%2F7584781%3Futm_term%3Dproduction-7584781&intsrc=CATF_7904",
       "resaleFrom": "43.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Will Burkart",
@@ -32314,7 +32269,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fwill-burkart-san-francisco-california-04-16-2027%2Fevent%2F1C00653C8A8B8587",
       "id": 1398,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7621429&u=https%3A%2F%2Fwww.vividseats.com%2Fwill-burkart-tickets-san-francisco-cobbs-comedy-club-4-16-2027%2Fproduction%2F7621429%3Futm_term%3Dproduction-7621429&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7621457&u=https%3A%2F%2Fwww.vividseats.com%2Fwill-burkart-tickets-san-francisco-cobbs-comedy-club-4-16-2027%2Fproduction%2F7621457%3Futm_term%3Dproduction-7621457&intsrc=CATF_7904",
       "resaleFrom": "53.00",
       "ak": [
         "will burkart"
@@ -32385,7 +32340,7 @@
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7888904&u=https%3A%2F%2Fwww.vividseats.com%2Fyt-tickets-napa-napa-music-hall-4-16-2027%2Fproduction%2F7888904%3Futm_term%3Dproduction-7888904&intsrc=CATF_7904",
       "resaleFrom": "83.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Nick Cave",
@@ -32429,7 +32384,7 @@
       "ticketUrl": "https://www.cityboxoffice.com/orderticketsvenue.asp?p=16044",
       "ticketer": null,
       "id": 1403,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Raanan Hershberg",
@@ -32847,7 +32802,7 @@
       "outOfTown": true,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8040706&u=https%3A%2F%2Fwww.vividseats.com%2Fla-santa-cecilia-tickets-napa-napa-music-hall-4-18-2027%2Fproduction%2F8040706%3Futm_term%3Dproduction-8040706&intsrc=CATF_7904",
       "resaleFrom": "68.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "San Francisco Scottish Fiddlers - Stravaig",
@@ -32887,7 +32842,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-04-18|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8021929&u=https%3A%2F%2Fwww.vividseats.com%2Fnew-faces-showcase-tickets-san-francisco-punch-line-san-francisco-4-18-2027%2Fproduction%2F8021929%3Futm_term%3Dproduction-8021929&intsrc=CATF_7904",
       "resaleFrom": "27.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Your Next Comic - A New Faces Showcase",
@@ -32957,7 +32912,7 @@
       "about": "A rotating crew of the Bay Area’s finest, led by Hal Petcher, tears through gritty, soulful blues every Tuesday. Fifteen dollars, one intimate room, and a lineup that changes every week.",
       "ticketer": null,
       "id": 1425,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "ROYAL BLOOD: North America 2027",
@@ -33380,7 +33335,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Ftj-miller-san-francisco-california-04-23-2027%2Fevent%2F1C006590582D1E13",
       "id": 1440,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8062117&u=https%3A%2F%2Fwww.vividseats.com%2Ftj-miller-tickets-san-francisco-cobbs-comedy-club-4-23-2027%2Fproduction%2F8062117%3Futm_term%3Dproduction-8062117&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8062181&u=https%3A%2F%2Fwww.vividseats.com%2Ftj-miller-tickets-san-francisco-cobbs-comedy-club-4-23-2027%2Fproduction%2F8062181%3Futm_term%3Dproduction-8062181&intsrc=CATF_7904",
       "resaleFrom": "54.00",
       "ak": [
         "t j miller"
@@ -33689,7 +33644,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Feric-clapton-tribute-concert-san-leandro-california-04-24-2027%2Fevent%2F1C006579CFD6D15E",
       "id": 1451,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Dr Know + Seized Up + Party Force + Grizzled",
@@ -33895,7 +33850,7 @@
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-04-25|S. F. Comedy Showcase",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8062173&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-comedy-showcase-tickets-san-francisco-punch-line-san-francisco-4-25-2027%2Fproduction%2F8062173%3Futm_term%3Dproduction-8062173&intsrc=CATF_7904",
       "resaleFrom": "31.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "ANGÈLE - INSTINCT TOUR",
@@ -33973,7 +33928,7 @@
       "keyPin": "The Theater at Bill Graham Civic Auditorium|2027-04-26|2026-27 TAEMIN WORLD TOUR in SAN FRANCISCO",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8009175&u=https%3A%2F%2Fwww.vividseats.com%2Ftaemin-tickets-san-francisco-bill-graham-civic-auditorium-4-26-2027%2Fproduction%2F8009175%3Futm_term%3Dproduction-8009175&intsrc=CATF_7904",
       "resaleFrom": "107.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "deca joins",
@@ -34820,7 +34775,7 @@
       "id": 1494,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7883003&u=https%3A%2F%2Fwww.vividseats.com%2Fdj-shadow-tickets-san-francisco-warfield-5-1-2027%2Fproduction%2F7883003%3Futm_term%3Dproduction-7883003&intsrc=CATF_7904",
       "resaleFrom": "91.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "THE SERGIO MENDES BAND: THE LEGACY LIVES",
@@ -35496,7 +35451,7 @@
       "id": 1516,
       "slugPin": "2027-05-07-punch-line-comedy-club-san-francisco-dustin-nickerson",
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-05-07|Dustin Nickerson",
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7854517&u=https%3A%2F%2Fwww.vividseats.com%2Fdustin-nickerson-tickets-san-francisco-punch-line-san-francisco-5-7-2027%2Fproduction%2F7854517%3Futm_term%3Dproduction-7854517&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7854539&u=https%3A%2F%2Fwww.vividseats.com%2Fdustin-nickerson-tickets-san-francisco-punch-line-san-francisco-5-7-2027%2Fproduction%2F7854539%3Futm_term%3Dproduction-7854539&intsrc=CATF_7904",
       "resaleFrom": "52.00",
       "ak": [
         "dustin nickerson"
@@ -35751,7 +35706,7 @@
       "id": 1526,
       "slugPin": "2027-05-08-punch-line-comedy-club-san-francisco-dustin-nickerson",
       "keyPin": "Punch Line Comedy Club - San Francisco|2027-05-08|Dustin Nickerson",
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7854525&u=https%3A%2F%2Fwww.vividseats.com%2Fdustin-nickerson-tickets-san-francisco-punch-line-san-francisco-5-8-2027%2Fproduction%2F7854525%3Futm_term%3Dproduction-7854525&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7854503&u=https%3A%2F%2Fwww.vividseats.com%2Fdustin-nickerson-tickets-san-francisco-punch-line-san-francisco-5-8-2027%2Fproduction%2F7854503%3Futm_term%3Dproduction-7854503&intsrc=CATF_7904",
       "resaleFrom": "52.00",
       "ak": [
         "dustin nickerson"
@@ -36286,7 +36241,7 @@
       "id": 1545,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7645490&u=https%3A%2F%2Fwww.vividseats.com%2Ffontaines-dc-tickets-san-francisco-bill-graham-civic-auditorium-5-12-2027--concerts-rock%2Fproduction%2F7645490%3Futm_term%3Dproduction-7645490&intsrc=CATF_7904",
       "resaleFrom": "109.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Palaye Royale",
@@ -36394,7 +36349,7 @@
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Ftinashe-the-show-must-go-on-oakland-california-05-13-2027%2Fevent%2F1C00654FE76985A1",
       "id": 1549,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7722196&u=https%3A%2F%2Fwww.vividseats.com%2Ftinashe-tickets-oakland-fox-theater-oakland-5-13-2027--concerts-rb%2Fproduction%2F7722196%3Futm_term%3Dproduction-7722196&intsrc=CATF_7904",
-      "resaleFrom": "135.00",
+      "resaleFrom": "133.00",
       "ak": [
         "tinashe"
       ],
@@ -37172,7 +37127,7 @@
       "id": 1578,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7442939&u=https%3A%2F%2Fwww.vividseats.com%2Fmarin-catholic-high-school-performing-arts-tickets-novato-hopmonk-tavern---novato-5-18-2027%2Fproduction%2F7442939%3Futm_term%3Dproduction-7442939&intsrc=CATF_7904",
       "resaleFrom": "41.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Dillom",
@@ -37678,7 +37633,7 @@
       "ticketUrl": "https://www.presidiotheatre.org/ticket-path?EventInstanceId=82201&ShowName=music-of-remembrance-women-in-the-shadows&ShowId=144&performance=1",
       "ticketer": null,
       "id": 1597,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Haute & Freddy",
@@ -37823,7 +37778,7 @@
       "id": 1601,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7861789&u=https%3A%2F%2Fwww.vividseats.com%2Fdeftones-tickets-concord-toyota-pavilion-at-concord-5-26-2027%2Fproduction%2F7861789%3Futm_term%3Dproduction-7861789&intsrc=CATF_7904",
       "resaleFrom": "130.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Ultimate Fleetwood Mac and Stevie Nicks Tribute Concert.",
@@ -37854,7 +37809,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fultimate-fleetwood-mac-and-stevie-nicks-san-leandro-california-05-27-2027%2Fevent%2F1C00655AAD64E921",
       "id": 1602,
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Introducing The Aces with special guest Gatlin",
@@ -38362,7 +38317,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fjiaoying-summers-san-francisco-california-06-05-2027%2Fevent%2F1C006571510A84AC",
       "id": 1624,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7896258&u=https%3A%2F%2Fwww.vividseats.com%2Fjiaoying-summers-tickets-san-francisco-cobbs-comedy-club-6-5-2027%2Fproduction%2F7896258%3Futm_term%3Dproduction-7896258&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7896294&u=https%3A%2F%2Fwww.vividseats.com%2Fjiaoying-summers-tickets-san-francisco-cobbs-comedy-club-6-5-2027%2Fproduction%2F7896294%3Futm_term%3Dproduction-7896294&intsrc=CATF_7904",
       "resaleFrom": "60.00",
       "ak": [
         "jiaoying summers"
@@ -39815,7 +39770,7 @@
       "id": 1677,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7962297&u=https%3A%2F%2Fwww.vividseats.com%2Ffoo-fighters-tickets-mountain-view-shoreline-amphitheatre---ca-8-16-2027--concerts-rock%2Fproduction%2F7962297%3Futm_term%3Dproduction-7962297&intsrc=CATF_7904",
       "resaleFrom": "79.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "King Gizzard and the Lizard Wizard",
@@ -39887,7 +39842,7 @@
       "id": 1679,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7962299&u=https%3A%2F%2Fwww.vividseats.com%2Ffoo-fighters-tickets-mountain-view-shoreline-amphitheatre---ca-8-18-2027--concerts-rock%2Fproduction%2F7962299%3Futm_term%3Dproduction-7962299&intsrc=CATF_7904",
       "resaleFrom": "86.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Eaglemania",
@@ -40300,7 +40255,7 @@
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Ffern-brady-well-well-well-san-francisco-california-09-18-2027%2Fevent%2F1C00658FBCAED391",
       "id": 1693,
-      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8055962&u=https%3A%2F%2Fwww.vividseats.com%2Ffern-brady-tickets-san-francisco-cobbs-comedy-club-9-18-2027%2Fproduction%2F8055962%3Futm_term%3Dproduction-8055962&intsrc=CATF_7904",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8055746&u=https%3A%2F%2Fwww.vividseats.com%2Ffern-brady-tickets-san-francisco-cobbs-comedy-club-9-18-2027%2Fproduction%2F8055746%3Futm_term%3Dproduction-8055746&intsrc=CATF_7904",
       "resaleFrom": "53.00",
       "ak": [
         "fern brady"
@@ -40325,7 +40280,7 @@
       "id": 1694,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7881161&u=https%3A%2F%2Fwww.vividseats.com%2Fwelcome-to-night-vale-tickets-san-francisco-marines-memorial-theatre-9-18-2027%2Fproduction%2F7881161%3Futm_term%3Dproduction-7881161&intsrc=CATF_7904",
       "resaleFrom": "65.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Des Bishop: Grey Area Tour",
@@ -40615,7 +40570,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Bechdel Cast Live: \"Whoops We Didn't Dismantle the Patriarchy\" Ten Year Anniversary Tour — SF Sketchfest",
@@ -40649,7 +40604,7 @@
       "ticketUrl": "https://thelostchurch.my.salesforce-sites.com/ticket#/instances/a0FUh00000ESaDNMA1",
       "slugPin": "2027-01-14-the-lost-church-sketchfest-2027",
       "keyPin": "The Lost Church|2027-01-14|Sketchfest 2027",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sketch & Improv Showcase — SF Sketchfest",
@@ -40663,7 +40618,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "BATS Improv presents: Crazy, Stupid, Improv: An Improvised Rom Com — SF Sketchfest",
@@ -40677,7 +40632,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Shamilton — SF Sketchfest",
@@ -40710,7 +40665,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Second Screens Comedy — SF Sketchfest",
@@ -40725,7 +40680,7 @@
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
       "ticketUrl": "https://thelostchurch.my.salesforce-sites.com/ticket#/instances/a0FUh00000ESREyMAP",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Mortified: 21st Anniversary Show — SF Sketchfest",
@@ -40756,7 +40711,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Standup Showcase — SF Sketchfest",
@@ -40770,7 +40725,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Drunk Theatre 10 Year Anniversary: SF & LA - A Tale of Two Cities (and 10 Shots) — SF Sketchfest",
@@ -40840,7 +40795,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Edinburgh Spotlight: Chris Grace: 88% — SF Sketchfest",
@@ -40925,7 +40880,7 @@
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8054489&u=https%3A%2F%2Fwww.vividseats.com%2Foff-book---the-improvised-musical-podcast-tickets-san-francisco-sydney-goldstein-theater-1-16-2027%2Fproduction%2F8054489%3Futm_term%3Dproduction-8054489&intsrc=CATF_7904",
       "resaleFrom": "121.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Chris Gethard: Kelly's Bridge — SF Sketchfest",
@@ -40973,7 +40928,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Denouement: An Improvised Murder Mystery — SF Sketchfest",
@@ -40987,7 +40942,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Moshe Kasher: CODA/SWITCH — SF Sketchfest",
@@ -41018,7 +40973,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Trans-It Girls — SF Sketchfest",
@@ -41068,7 +41023,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Standup Showcase — SF Sketchfest",
@@ -41082,7 +41037,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Run Ronnie Run! 25th Anniversary Screening — SF Sketchfest",
@@ -41096,7 +41051,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Denouement: An Improvised Murder Mystery — SF Sketchfest",
@@ -41110,7 +41065,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Drunk Theatre 10 Year Anniversary: SF & LA - A Tale of Two Cities (and 10 Shots) — SF Sketchfest",
@@ -41143,7 +41098,7 @@
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7868966&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-august-hall-1-16-2027%2Fproduction%2F7868966%3Futm_term%3Dproduction-7868966&intsrc=CATF_7904",
       "resaleFrom": "47.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Party God Podcast with Devon Young and Elle Parker — SF Sketchfest",
@@ -41266,7 +41221,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Big Facts — SF Sketchfest",
@@ -41299,7 +41254,7 @@
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7880780&u=https%3A%2F%2Fwww.vividseats.com%2Frun-ronnie-run-tickets-san-francisco-herbst-theatre-1-17-2027--theater-arts-and-theater%2Fproduction%2F7880780%3Futm_term%3Dproduction-7880780&intsrc=CATF_7904",
       "resaleFrom": "88.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sketch & Improv Showcase — SF Sketchfest",
@@ -41313,7 +41268,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Safe Words Queer Comedy Showcase — SF Sketchfest",
@@ -41327,7 +41282,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sketch & Improv Showcase — SF Sketchfest",
@@ -41341,7 +41296,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Ify Nwadiwe — SF Sketchfest",
@@ -41409,7 +41364,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "¿Donde Esta Mi Comedy? — SF Sketchfest",
@@ -41426,7 +41381,7 @@
       "ticketUrl": "https://thelostchurch.my.salesforce-sites.com/ticket#/instances/a0FUh00000ESbkXMAT",
       "slugPin": "2027-01-20-the-lost-church-sketchfest-2027",
       "keyPin": "The Lost Church|2027-01-20|Sketchfest 2027",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "THEYFRIEND Comedy Night — SF Sketchfest",
@@ -41440,7 +41395,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "SF Sketchfest Tribute to Broad City: An evening of conversation with co-creators and stars Ilana Glazer & Abbi Jacobson — SF Sketchfest",
@@ -41455,7 +41410,7 @@
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7880594&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tribute-tickets-san-francisco-sydney-goldstein-theater-1-20-2027--theater-comedy%2Fproduction%2F7880594%3Futm_term%3Dproduction-7880594&intsrc=CATF_7904",
-      "resaleFrom": "196.00",
+      "resaleFrom": "190.00",
       "ak": [
         "co creators",
         "stars ilana glazer",
@@ -41492,7 +41447,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Syd & Olivia Talk Sh*t — SF Sketchfest",
@@ -41526,7 +41481,7 @@
       "ticketUrl": "https://thelostchurch.my.salesforce-sites.com/ticket#/instances/a0FUh00000ESbnlMAD",
       "slugPin": "2027-01-21-the-lost-church-sketchfest-2027",
       "keyPin": "The Lost Church|2027-01-21|Sketchfest 2027",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Heated Rivalry: The Musical Parody — SF Sketchfest",
@@ -41540,7 +41495,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sketch & Improv Showcase — SF Sketchfest",
@@ -41554,7 +41509,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "BATS Improv presents: Super Scene: Five Stories Start, Only One Ends — SF Sketchfest",
@@ -41568,7 +41523,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sketch & Improv Showcase — SF Sketchfest",
@@ -41582,7 +41537,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Music & Comedy Showcase — SF Sketchfest",
@@ -41597,7 +41552,7 @@
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
       "ticketUrl": "https://thelostchurch.my.salesforce-sites.com/ticket#/instances/a0FUh00000ESbsbMAD",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Judge John Hodgman — SF Sketchfest",
@@ -41628,7 +41583,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sketch & Improv Showcase — SF Sketchfest",
@@ -41642,7 +41597,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Standup Showcase — SF Sketchfest",
@@ -41656,7 +41611,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "ANGELA AND AMANDA (NEW VENUE!) — SF Sketchfest",
@@ -41741,7 +41696,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "SPACE! The Game Show — SF Sketchfest",
@@ -41755,7 +41710,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Fake TED Talks — SF Sketchfest",
@@ -41788,7 +41743,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Edinburgh Spotlight: Mark Vigeant: The Best Man Show — SF Sketchfest",
@@ -41922,7 +41877,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Groundlings: Best of Sketch — SF Sketchfest",
@@ -41953,7 +41908,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Factory Seconds — SF Sketchfest",
@@ -42039,7 +41994,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Standup Showcase — SF Sketchfest",
@@ -42053,7 +42008,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "After Hours Live Read with Live Music — SF Sketchfest",
@@ -42194,7 +42149,7 @@
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7877540&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-herbst-theatre-1-24-2027--theater-comedy%2Fproduction%2F7877540%3Futm_term%3Dproduction-7877540&intsrc=CATF_7904",
-      "resaleFrom": "160.00",
+      "resaleFrom": "152.00",
       "ak": [
         "mo willems"
       ],
@@ -42283,7 +42238,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Trans4merz / Expert Of... — SF Sketchfest",
@@ -42334,7 +42289,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Bluebird Improv — SF Sketchfest",
@@ -42350,7 +42305,7 @@
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7880602&u=https%3A%2F%2Fwww.vividseats.com%2Fboots-riley-tickets-san-francisco-marines-memorial-theatre-1-24-2027--concerts-rap-hip-hop%2Fproduction%2F7880602%3Futm_term%3Dproduction-7880602&intsrc=CATF_7904",
       "resaleFrom": "87.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Nicole Parker: Suitcase Full Of Lies — SF Sketchfest",
@@ -42382,8 +42337,8 @@
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7877540&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-herbst-theatre-1-24-2027--theater-comedy%2Fproduction%2F7877540%3Futm_term%3Dproduction-7877540&intsrc=CATF_7904",
-      "resaleFrom": "160.00",
-      "firstSeen": "2027-01-01"
+      "resaleFrom": "152.00",
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sketch & Improv Showcase — SF Sketchfest",
@@ -42397,7 +42352,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Groundlings: Four After Five — SF Sketchfest",
@@ -42555,7 +42510,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Edinburgh Spotlight: Demi Adejuyigbe Sells Out — SF Sketchfest",
@@ -42589,7 +42544,7 @@
       "ticketUrl": "https://thelostchurch.my.salesforce-sites.com/ticket#/instances/a0FUh00000ETfXZMA1",
       "slugPin": "2027-01-28-the-lost-church-sketchfest-2027",
       "keyPin": "The Lost Church|2027-01-28|Sketchfest 2027",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Edinburgh Spotlight: Guy Branum: Be Fruitful — SF Sketchfest",
@@ -42620,7 +42575,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Edinburgh Spotlight: Demi Adejuyigbe Sells Out — SF Sketchfest",
@@ -42668,7 +42623,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Sketch & Improv Showcase — SF Sketchfest",
@@ -42682,7 +42637,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Improvised Shakespeare Company — SF Sketchfest",
@@ -42698,7 +42653,7 @@
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7918586&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-marines-memorial-theatre-1-29-2027--theater-comedy%2Fproduction%2F7918586%3Futm_term%3Dproduction-7918586&intsrc=CATF_7904",
       "resaleFrom": "78.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Brittany Carney & Julia Shiplett — SF Sketchfest",
@@ -42764,7 +42719,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Standup Showcase — SF Sketchfest",
@@ -42778,7 +42733,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Edinburgh Spotlight: Underground Monk Show — SF Sketchfest",
@@ -42880,7 +42835,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Mr Chonkers presents John Norris — SF Sketchfest",
@@ -42945,7 +42900,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Improvised Shakespeare Company — SF Sketchfest",
@@ -42961,7 +42916,7 @@
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7918588&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-marines-memorial-theatre-1-30-2027--theater-comedy%2Fproduction%2F7918588%3Futm_term%3Dproduction-7918588&intsrc=CATF_7904",
       "resaleFrom": "78.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Time to Kill — SF Sketchfest",
@@ -42992,7 +42947,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Kevin McDonald & Friends — SF Sketchfest",
@@ -43025,7 +42980,7 @@
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7918588&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-marines-memorial-theatre-1-30-2027--theater-comedy%2Fproduction%2F7918588%3Futm_term%3Dproduction-7918588&intsrc=CATF_7904",
       "resaleFrom": "78.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Good Medicine Comedy — SF Sketchfest",
@@ -43039,7 +42994,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Resistance is Fertile — SF Sketchfest",
@@ -43089,7 +43044,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Red Room Orchestra play music from the works of David Lynch — SF Sketchfest",
@@ -43120,7 +43075,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Dinner Date — SF Sketchfest",
@@ -43136,7 +43091,7 @@
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7918588&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-marines-memorial-theatre-1-30-2027--theater-comedy%2Fproduction%2F7918588%3Futm_term%3Dproduction-7918588&intsrc=CATF_7904",
       "resaleFrom": "78.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Hypnosis Improv Show — SF Sketchfest",
@@ -43150,7 +43105,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Hey Riddle Riddle — SF Sketchfest",
@@ -43254,7 +43209,7 @@
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7918590&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-marines-memorial-theatre-1-31-2027--theater-comedy%2Fproduction%2F7918590%3Futm_term%3Dproduction-7918590&intsrc=CATF_7904",
       "resaleFrom": "76.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Standup Showcase — SF Sketchfest",
@@ -43268,7 +43223,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Drew Droege is Theater Idiot — SF Sketchfest",
@@ -43300,7 +43255,7 @@
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7877542&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-sydney-goldstein-theater-1-31-2027--theater-comedy%2Fproduction%2F7877542%3Futm_term%3Dproduction-7877542&intsrc=CATF_7904",
-      "resaleFrom": "135.00",
+      "resaleFrom": "147.00",
       "ak": [
         "sarah silverman sf sketchfest"
       ],
@@ -43318,7 +43273,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "The Improvised Shakespeare Company — SF Sketchfest",
@@ -43334,7 +43289,7 @@
       "contentType": "comedy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7918590&u=https%3A%2F%2Fwww.vividseats.com%2Fsf-sketchfest-tickets-san-francisco-marines-memorial-theatre-1-31-2027--theater-comedy%2Fproduction%2F7918590%3Futm_term%3Dproduction-7918590&intsrc=CATF_7904",
       "resaleFrom": "76.00",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     },
     {
       "title": "Naked Babies — SF Sketchfest",
@@ -43399,7 +43354,7 @@
       "age": "",
       "festival": "sf-sketchfest-2027",
       "contentType": "comedy",
-      "firstSeen": "2027-01-01"
+      "firstSeen": "2027-01-02"
     }
   ]
 }
