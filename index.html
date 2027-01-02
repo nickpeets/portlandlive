@@ -533,6 +533,27 @@ html.ros-app .mw-line{color:#3a2a1e}
 .bp-rn:hover{text-decoration:underline}
 .bp-bar{height:12px;border-radius:6px;background:var(--rust);display:block}
 .bp-rc{font-family:'Oswald',sans-serif;font-size:13px;color:var(--cream);opacity:.85}
+/* The band's dashboard, its row in the menu, and "On tour" on its public page (Jan 2 2027). Paper cards, so they read on any city's sky. */
+.my-row{display:flex!important;align-items:center;gap:14px;padding:12px 16px!important;min-height:72px!important;box-sizing:border-box;background:#f4d9a4!important;border-radius:0!important;border-bottom:2px dashed #b8562b!important;color:#2b2420!important;text-decoration:none}
+.my-row span:not(.my-pic),.my-town span,.my-tix span{min-width:0;flex:1;text-align:left;overflow-wrap:anywhere}.my-row b{display:block;font:400 19px/1.15 'Alfa Slab One',serif}.my-row em{display:block;font:500 16px/1.3 'Oswald',sans-serif;color:#7c3212;margin-top:3px}
+.my-pic{flex:0 0 auto;width:54px;height:54px;box-sizing:border-box;object-fit:cover;border:3px solid #fffdf6;transform:rotate(-2deg);box-shadow:0 2px 6px rgba(0,0,0,.25)}span.my-pic{display:flex;align-items:center;justify-content:center;background:#a84d25;color:#fff;font:400 24px 'Alfa Slab One',serif}
+html.ros-app .ap-you .my-row{border-radius:14px!important;border:0!important;margin:14px 0 0}
+.my-head{display:flex;gap:16px;align-items:center;margin:4px 0 18px}.my-head .my-pic{width:84px;height:84px;font-size:36px}.my-desk h1{font:400 30px/1.1 'Alfa Slab One',serif;margin:0;color:var(--cream)}.my-head p{margin:5px 0 0;font:400 18px/1.35 'Bitter',Georgia,serif;color:var(--cream)}
+.my-card{background:#fbf3e0;color:#2b2420;border-radius:14px;padding:18px;margin:0 0 14px;font:400 18px/1.45 'Bitter',Georgia,serif}.my-card h2{font:400 22px/1.15 'Alfa Slab One',serif;margin:0;color:#2b2420}.my-card p{margin:8px 0 0}
+.my-go,.my-out{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:52px;margin-top:14px;border-radius:26px;font:600 19px/1.2 'Oswald',sans-serif;cursor:pointer;text-decoration:none!important;border:2px solid #b5562b;background:#b5562b;color:#fff!important}.my-out{background:none;border-color:#4a3526;color:#2b2420!important;min-height:48px;margin-top:10px}.my-go:disabled,.my-out:disabled{opacity:.5}
+.my-bars div{display:grid;grid-template-columns:104px 1fr 38px;gap:10px;align-items:center;margin-top:12px;font:600 18px 'Oswald',sans-serif}.my-bars i{display:block;height:14px;border-radius:7px;background:#b5562b}.my-bars span:last-child{text-align:right}
+.my-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.my-pills button{min-height:48px;padding:6px 18px;border:2px solid #4a3526;border-radius:24px;background:none;color:#2b2420;font:600 18px 'Oswald',sans-serif;cursor:pointer}.my-pills [aria-pressed=true]{background:#1f6a45;border-color:#1f6a45;color:#fff}.my-pills [aria-pressed=true]::after{content:' \2713'}
+.my-mate{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid #d9c7a4;overflow-wrap:anywhere}.my-mate button{min-height:44px;padding:0 10px;border:0;background:none;color:#8a3412;font:600 17px 'Oswald',sans-serif;text-decoration:underline;cursor:pointer}.my-mate .sure{background:#8a3412;color:#fff;border-radius:22px;text-decoration:none;padding:0 18px}
+.my-link input,.my-sheet input:not([type=checkbox]){width:100%;box-sizing:border-box;min-height:50px;border:2px solid #8a7458;border-radius:10px;background:#fff;color:#2b2420;padding:0 14px;margin-top:8px;font:400 18px 'Bitter',Georgia,serif}
+.my-say{min-height:1.4em;font:400 18px/1.4 'Bitter',Georgia,serif;color:var(--cream);margin:0}.my-hint{font:400 18px/1.4 'Bitter',Georgia,serif;color:var(--cream);margin:0 0 14px}
+.my-back{display:inline-flex;align-items:center;min-height:44px;font:600 18px 'Oswald',sans-serif;color:var(--cream)!important;text-decoration:none}.my-month{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.my-month h1{font-size:25px}.my-month button{width:48px;height:48px;border:2px solid currentColor;border-radius:50%;background:none;color:var(--cream);font:400 26px/1 'Oswald',sans-serif;cursor:pointer}.my-month button:disabled{opacity:.3}
+.my-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0 0 16px}.my-cal span{text-align:center;font:500 16px 'Oswald',sans-serif;color:var(--cream)}.my-cal button{height:62px;padding:4px 0 0;border:0;border-radius:9px;background:rgba(10,16,13,.5);color:#fbf3e0;font:600 17px/1.1 'Oswald',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center}.my-cal .we{box-shadow:inset 0 -4px #e9a13b}.my-cal .on{background:#fbf3e0;color:#2b2420}.my-cal .maybe{outline:2px dashed #fbf3e0;outline-offset:-2px;background:rgba(251,243,224,.35);color:#fff}.my-cal img{width:auto;height:33px;margin-top:2px}.my-cal button:disabled{opacity:.4;cursor:default}
+.my-li{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;min-height:50px;padding:8px 0;border:0;border-bottom:1px solid #d9c7a4;background:none;color:inherit;font:400 18px/1.35 'Bitter',Georgia,serif;text-align:left}.my-night{cursor:pointer}.my-night b{display:block;font:400 18px/1.2 'Alfa Slab One',serif}.my-night small{font-size:16px}.my-li strong{font:600 20px 'Oswald',sans-serif;white-space:nowrap}.my-slip .up{color:#1f6a45}.my-slip .dn{color:#9a3412}
+.my-tot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;font:600 20px/1.2 'Oswald',sans-serif}.my-tot b{font:400 30px 'Alfa Slab One',serif}
+.my-home{display:block;font:600 19px 'Oswald',sans-serif;color:var(--cream);margin:0 0 12px}.my-home select{display:block;width:100%;min-height:50px;margin-top:8px;border:2px solid #8a7458;border-radius:10px;background:#fff;color:#2b2420;padding:0 12px;font:400 18px 'Bitter',Georgia,serif}
+.my-sheet{text-align:left!important}.my-sheet h3{font:400 24px/1.15 'Alfa Slab One',serif;margin:0 0 14px!important;color:#9a3c17}.my-sheet p{font-size:18px}.my-towns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mi-card .my-town{display:flex;align-items:center;gap:10px;width:100%;height:auto;box-sizing:border-box;min-height:76px;margin:0;padding:6px 10px;border:2px solid #d9c7a4;border-radius:12px;background:none;color:#2b2420;text-transform:none;letter-spacing:0;cursor:pointer}.mi-card .my-town[aria-pressed=true]{border-color:#b5562b;background:#f4d9a4}.my-town b{display:block;font:400 18px/1.2 'Alfa Slab One',serif}.my-town small{font:400 16px/1.3 'Bitter',Georgia,serif}.mi-card .my-go,.mi-card .my-out{height:auto;text-transform:none;letter-spacing:0;border-radius:26px;font-size:19px}.mi-card .my-out{color:#2b2420}.my-sheet label{display:block;margin-top:16px;font:600 19px 'Oswald',sans-serif}.my-sheet label small{font:400 16px 'Bitter',Georgia,serif}.my-sheet .my-check{display:flex;align-items:center;gap:12px;min-height:44px}.my-check input{width:26px;height:26px;flex:0 0 auto;accent-color:#1f6a45}
+.my-tour h3{font:400 22px/1.15 'Alfa Slab One',serif;margin:22px 0 10px;color:var(--cream)}.my-tix{display:flex;align-items:center;gap:14px;background:#fbf3e0;color:#2b2420;border-radius:12px;padding:12px 14px;margin:0 0 8px}.my-tix b{display:block;font:400 19px/1.2 'Alfa Slab One',serif}.my-tix small{font:400 16px/1.3 'Bitter',Georgia,serif}.my-tix em{font:600 18px 'Oswald',sans-serif;white-space:nowrap;color:#9a3c17}
+.bask{margin:12px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;color:var(--cream);font:400 17px/1.4 Bitter,Georgia,serif}.bask p{flex-basis:100%;margin:4px 0 0;color:inherit}.bask p:empty{display:none}.bask-b{min-height:44px;border:1.5px solid currentColor;border-radius:22px;background:none;color:inherit;font:600 17px/1.2 Oswald,sans-serif;cursor:pointer;padding:6px 16px}.bask-b.on{background:#1f6a45;border-color:#1f6a45;color:#fff}
 .bp-chips{display:flex;flex-wrap:wrap;gap:8px}
 .bp-chip{background:var(--cream);color:var(--forest);border-radius:999px;padding:6px 14px;font-family:'Alfa Slab One',serif;font-size:14px;text-decoration:none;box-shadow:0 3px 8px rgba(20,40,30,.15)}
 .bp-chip:hover{background:#fff8ea}
@@ -4726,10 +4747,6 @@ function showMatchesBand(s, set){
   for(var i = 0; i < a.length; i++){ try{ if(set.has('act:' + ArtistResolver.actKey(a[i]))) return true; }catch(_){} }
   return false;
 }
-function bpMonthYear(iso){
-  var d = new Date(iso + 'T12:00:00');
-  return d.toLocaleDateString('en-US', {month:'short', year:'numeric'});
-}
 function bpShortDate(iso){
   var d = new Date(iso + 'T12:00:00');
   return d.toLocaleDateString('en-US', {month:'short', day:'numeric'});
@@ -4827,7 +4844,6 @@ async function renderBandRoute(slug){
     co[k] = (co[k] || 0) + 1; if(!coName[k] || n.length > coName[k].length) coName[k] = n;
   }));
   const coList = Object.keys(co).sort((a, b) => co[b] - co[a] || coName[a].localeCompare(coName[b])).slice(0, 14);
-  const first = all.reduce((m, s) => (!m || s.date < m) ? s.date : m, '');
   const favKey = 'band::' + name;
   const followed = () => state.favorites.has(favKey) || bandFollowSet().has('act:' + (ArtistResolver.actKey ? ArtistResolver.actKey(name) : ''));
 
@@ -4835,8 +4851,7 @@ async function renderBandRoute(slug){
   head.className = 'bp';
   let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')' + (prof && prof.photo && prof.focus ? ';background-position:' + esc(prof.focus) : '') + '"' : '') + '>'
     + (img ? '<button type="button" class="bp-zoom" data-bpzoom aria-label="See the whole photo"><span aria-hidden="true">See photo</span></button>' : '') + '<div class="bp-in">'
-    + '<div class="bp-kick">' + (ver ? '<span class="bp-ver">Verified band</span> \u00b7 ' : '')
-      + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + (first ? 'On Rain Or Shows since ' + esc(bpMonthYear(first)) : 'Festival act') + '</div>'
+    + '<div class="bp-kick">' + [ver ? '<span class="bp-ver">Verified band</span>' : '', ver && ver.g ? esc(ver.g) : '', all.length ? '' : 'Festival act'].filter(Boolean).join(' \u00b7 ') + '</div>'
     + '<h2 class="bp-name">' + esc(name) + (ver ? ' ' + verDrop(30) : '') + '</h2>'
     + '<div class="bp-btns">' + (prof && (prof.videos || []).length ? '<a class="bp-b bp-play bp-watch" href="https://www.youtube.com/watch?v=' + encodeURIComponent(prof.videos[0][0]) + '" target="_blank" rel="noopener">▶ Watch</a>'
       : '<button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>')
@@ -4853,7 +4868,7 @@ async function renderBandRoute(slug){
       + '<div class="bp-ns">' + [n.neighborhood, n.age === 'all-ages' ? 'All Ages' : n.age, n.price].filter(Boolean).map(esc).join(' · ') + '</div></div>'
       + '<span class="bp-go">Details →</span></a>';
   }
-  h += bandProfileHtml(prof);
+  h += '<div data-bask></div><div data-btour></div>' + bandProfileHtml(prof);
   const festHtml = festBandHtml(fests, name);
   if(!up.length) h += festHtml;
   if(!all.length) h += '<p class="bp-none">No ' + esc(CITIES[currentCity()].name) + ' dates right now. Follow them and we\u2019ll tell you when they add one.</p>';
@@ -4878,6 +4893,8 @@ async function renderBandRoute(slug){
   if(up.length) h += festHtml;
   head.innerHTML = h;
   wrap.appendChild(head);
+  mountBandAsk(head.querySelector('[data-bask]'), name, slug, up.length);
+  mountBandTour(head.querySelector('[data-btour]'), name, up);
   // The picture up top is cropped to a band; a tap shows all of it (Dec 30 2026, Nick). A poster links to its show.
   const zoom = head.querySelector('[data-bpzoom]');
   if(zoom){
@@ -5033,6 +5050,272 @@ async function venueClaimMark(name, h2, kick, host){
   cb.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); claimPop(name, vs, 'venue'); });
   if(CLAIM_FOR === 'venue:' + vs && !CLAIM_OPENED){ CLAIM_OPENED = true; claimPop(name, vs, 'venue'); }
   return ver;
+}
+// ===== BRING THEM HERE (Jan 1 2027) =====
+// Nick, on regional bands touring: "I think it needs to be a feature". A member asks for a band to play the city they call
+// home; the page shows how many asked, by city. It's interest, so never "would go". supabase/schema-band-asks.sql.
+// Fans ask, bands plan (Nick): nothing here lets a fan plan a tour. Until that SQL is run the button stays hidden.
+async function bandAsks(name){
+  const sb = await laterClient(); if(!sb) return null;
+  const r = await safeRpc(sb.rpc('band_asks_for', { p_key: ArtistResolver.actKey(name) }));
+  return r.error || !Array.isArray(r.data) ? null : r.data.filter(x => CITIES[x.city]);
+}
+// 'ok', what to tell them, or '' when the sign-in box opened instead.
+async function bandAskSet(name, on){
+  if(!state._signedIn){ const b = document.getElementById('authSignInBtn'); if(b) b.click(); return ''; }
+  const sb = txClient(), r = sb ? await safeRpc(sb.rpc('band_ask_set', { p_key: ArtistResolver.actKey(name), p_band: name.slice(0, 120), p_city: homeCity(), p_on: on })) : {error: true};
+  return r.error || r.data !== true ? 'That didn\u2019t save. Try again.' : 'ok';
+}
+function askCounts(rows){
+  const say = rows.filter(x => x.n > 1).slice(0, 3).map(x => x.n + ' in ' + cityThe(x.city));   // one person is nobody's crowd
+  return say.length ? say.join(', ') + ' asked for them.' : '';
+}
+// On a band page. The button is for someone whose own city has no date from them; everyone else sees the counts, if any.
+async function mountBandAsk(host, name, slug, upHere){
+  if(!host) return;
+  const here = homeCity(), ask = here !== currentCity() || !upHere;
+  if(!BANDS_OPEN && !(await waitSignedIn() && await bandsOpen())) return;
+  const rows = await bandAsks(name);
+  if(!rows || !host.isConnected) return;
+  const mine = rows.some(x => x.mine), counts = askCounts(rows);
+  host.innerHTML = '<div class="bask">' + (ask ? '<button type="button" class="bask-b' + (mine ? ' on' : '') + '" aria-pressed="' + mine + '">' + (mine ? 'You asked for them \u2713' : 'Bring them to ' + esc(cityThe(here))) + '</button>' : '')
+    + (counts ? '<p>' + esc(counts) + '</p>' : '') + '<p class="bask-m" role="status"></p></div>';
+  const b = host.querySelector('.bask-b');
+  if(b) b.addEventListener('click', async function(e){
+    e.preventDefault(); e.stopPropagation(); b.disabled = true;
+    const say = await bandAskSet(name, !mine);
+    if(say === 'ok'){ await mountBandAsk(host, name, slug, upHere); const n = host.querySelector('.bask-b'); if(n) n.focus({preventScroll: true}); return; }
+    b.disabled = false; host.querySelector('.bask-m').textContent = say;
+  });
+}
+// ===== THE BAND'S DASHBOARD (Jan 2 2027) =====
+// Nick: fans ask, bands plan. A verified band has no account of its own; it shows up in its members' menu (You in the app).
+// #/my-band/<slug> is the dashboard and .../tour the calendar. Only members can open either. supabase/schema-band-desk.sql.
+// [a, b, miles, hours]: by road, roughly. A city missing here just has no drive counted, so add a row or two when one opens.
+// Nick turns the dashboard on one band at a time (band_desks in the SQL). While this is false, nobody outside those bands sees the ask
+// button, "On tour" or the Swipe card.
+const BANDS_OPEN = false;
+const bandsOpen = async () => BANDS_OPEN || (await myBands()).length > 0;
+const ROADS = [['sea', 'pdx', 175, 3], ['pdx', 'bay', 635, 10], ['bay', 'lax', 380, 6], ['den', 'aus', 930, 14], ['lax', 'aus', 1380, 20], ['pdx', 'den', 1260, 19], ['bay', 'den', 1250, 19], ['lax', 'den', 1015, 15]];
+const GAS_MPG = 15, GAS_PRICE = 4;
+function roadTrip(a, b){
+  const d = {[a]: [0, 0]}, left = new Set(Object.keys(CITIES));
+  while(left.size){
+    const u = [...left].filter(k => d[k]).sort((x, y) => d[x][0] - d[y][0])[0]; if(!u) break;
+    left.delete(u);
+    ROADS.forEach(r => { const v = r[0] === u ? r[1] : r[1] === u ? r[0] : ''; if(v && (!d[v] || d[v][0] > d[u][0] + r[2])) d[v] = [d[u][0] + r[2], d[u][1] + r[3]]; });
+  }
+  return d[b] ? {mi: d[b][0], hrs: d[b][1], gas: Math.round(d[b][0] / GAS_MPG * GAS_PRICE)} : null;
+}
+const bdUsd = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US');
+const bdDay = (iso, o) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', Object.assign({timeZone: 'UTC'}, o || {weekday: 'short', month: 'short', day: 'numeric'}));
+const bdAdd = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const bdDrop = k => '<img src="/assets/drop-' + k + '.png" alt="" width="30" height="37">';
+let MY_BANDS = null, MY_BANDS_FOR = null;
+async function myBands(){
+  if(!state._signedIn) return [];
+  const sb = txClient(); if(!sb) return [];
+  let uid = null; try{ const s = (await sb.auth.getSession()).data.session; uid = s && s.user ? s.user.id : null; }catch(_){}
+  if(!uid) return [];
+  if(!MY_BANDS || MY_BANDS_FOR !== uid){ MY_BANDS_FOR = uid; MY_BANDS = safeRpc(sb.rpc('my_bands')).then(r => { if(r.error || !Array.isArray(r.data)){ MY_BANDS = null; return []; } return r.data.map(x => ({key: x.act_key, name: x.band_name, slug: bandSlug(x.band_name)})); }); }
+  return MY_BANDS;
+}
+const myBandHref = b => '#/my-band/' + encodeURIComponent(b.slug);
+function bandPic(key, name){
+  const p = BAND_PROFILES[key];
+  return p && p.photo ? '<img class="my-pic" src="' + esc(p.photo) + '" alt=""' + (p.focus ? ' style="object-position:' + esc(p.focus) + '"' : '') + '>' : '<span class="my-pic" aria-hidden="true">' + esc((name || '?').replace(/^the\s+/i, '').charAt(0).toUpperCase()) + '</span>';
+}
+// The row in the menu and on the You page. Nothing at all for someone who isn't in a band.
+async function myBandRows(){
+  const l = await myBands(); if(!l.length) return '';
+  await loadBandProfiles();
+  return l.map(b => '<a class="my-row" href="' + myBandHref(b) + '" data-qm="go">' + bandPic(b.key, b.name) + '<span><b>' + esc(b.name) + '</b><em>Your band\u2019s dashboard</em></span></a>').join('');
+}
+// A band's upcoming shows in every city: this city's are loaded, the others are fetched once.
+let FAR_SHOWS = {};
+async function bandShowsEverywhere(key){
+  const t = cityToday(), here = currentCity(), ks = Object.keys(CITIES);
+  const lists = await Promise.all(ks.map(k => k === here ? state.shows : FAR_SHOWS[k] = FAR_SHOWS[k] || fetch(CITIES[k].base + '/shows.json').then(x => x.json()).then(x => x.shows || []).catch(() => { delete FAR_SHOWS[k]; return []; })));
+  const out = [];
+  lists.forEach((l, i) => l.forEach(s => { if((s.date || '') >= t && showActs(s).some(n => ArtistResolver.actKey(n) === key)) out.push({s: s, city: ks[i], slug: s._slug || makeSlug(s)}); }));
+  return out.sort((a, b) => a.s.date < b.s.date ? -1 : a.s.date > b.s.date ? 1 : 0);
+}
+function signInFirst(title, text){
+  subPage(title, '<p class="sub-lead">' + text + '</p><button type="button" class="bp-claim">Sign in</button>');
+  $('#results .sub-page .bp-claim').addEventListener('click', function(e){ e.stopPropagation(); const b = document.getElementById('authSignInBtn'); if(b) b.click(); });
+}
+async function waitSignedIn(){ await laterClient(); for(let i = 0; i < 12 && !state._signedIn; i++) await new Promise(r => setTimeout(r, 200)); return !!state._signedIn; }
+// #/band-join/<token>: a bandmate's invite, or the band's private link the first time.
+async function renderBandJoin(token){
+  subPage('One moment\u2026', '');
+  if(!await waitSignedIn()){
+    if(parseRoute().type !== 'bandjoin') return;
+    signInFirst('Your band is on here', 'Sign in or make an account, and you\u2019ll land on your band\u2019s dashboard.');
+    for(let i = 0; i < 900 && parseRoute().type === 'bandjoin' && parseRoute().token === token; i++){ if(state._signedIn) return renderBandJoin(token); await new Promise(r => setTimeout(r, 1000)); }
+    return;
+  }
+  const r = await safeRpc(txClient().rpc('band_join', { p_token: token }));
+  if(parseRoute().type !== 'bandjoin') return;
+  if(r.error){ subPage('Couldn\u2019t reach the server', '<p class="sub-lead">Reload and try the link again.</p>'); return; }
+  if(!r.data){ subPage('That link didn\u2019t work', '<p class="sub-lead">Invites work once, for seven days. Ask your bandmate for a new one.</p>'); return; }
+  if(r.data === 'asked'){ subPage('Someone in your band got here first', '<p class="sub-lead">Ask them for an invite. It\u2019s at the bottom of the dashboard.</p>'); return; }
+  MY_BANDS = null;
+  const b = (await myBands()).find(x => x.key === r.data);
+  if(b){ history.replaceState(null, '', cityBase() + '/' + location.search + myBandHref(b)); router(); window.dispatchEvent(new Event('ros-my-bands')); }
+}
+// The band behind the address, its dashboard and its shows. Draws the reason itself and returns null when there's nothing to show.
+async function deskLoad(route){
+  const still = () => { const r = parseRoute(); return r.type === 'myband' && r.slug === route.slug && r.page === route.page; };
+  if(!await waitSignedIn()){ if(still()) signInFirst('Sign in to see your band', 'The dashboard is only for the people in it.'); return null; }
+  const band = (await myBands()).find(b => b.slug === route.slug);
+  if(!band){ if(still()) subPage('This one isn\u2019t yours', '<p class="sub-lead">Only the people in a band can open its dashboard. Ask a bandmate for an invite.</p>'); return null; }
+  const shows = (await Promise.all([bandShowsEverywhere(band.key), loadBandProfiles()]))[0];
+  const r = await safeRpc(txClient().rpc('band_desk', { p_key: band.key, p_slugs: shows.slice(0, 60).map(x => x.slug) }));
+  if(!still()) return null;
+  if(r.error || !r.data){ subPage('Couldn\u2019t open your dashboard', '<p class="sub-lead">Reload to try again.</p>'); return null; }
+  return {band: band, d: r.data, shows: shows, still: still};
+}
+function deskPage(html){ subPage('', html); const t = $('#results .sub-title'); if(t) t.remove(); $('#results .sub-page').classList.add('my-desk'); }
+async function renderMyBand(route){
+  if(!$('#results .my-desk')) subPage('One moment\u2026', '');
+  const got = await deskLoad(route); if(!got) return;
+  if(route.page === 'tour') return drawTour(got);
+  const d = got.d, band = got.band, shows = got.shows, sb = txClient(), me = d.members.find(m => m.me) || {};
+  const asks = Object.keys(d.asks).filter(k => CITIES[k]).sort((a, b) => d.asks[b] - d.asks[a]), top = Math.max(1, ...asks.map(k => d.asks[k]));
+  const next = shows[0], n = next ? d.going[next.slug] || 0 : 0, w = next ? d.wants[next.slug] || 0 : 0;
+  deskPage('<div class="my-head">' + bandPic(band.key, band.name) + '<div><h1>' + esc(band.name) + '</h1><p>Only your band sees this.</p></div></div>'
+    + '<section class="my-card"><h2>Fans asking for you</h2>' + (asks.length ? '<div class="my-bars">' + asks.map(k => '<div><span>' + esc(CITIES[k].name) + '</span><i style="width:' + Math.max(4, Math.round(d.asks[k] / top * 100)) + '%"></i><span>' + d.asks[k] + '</span></div>').join('') + '</div>'
+        : '<p>Nobody yet. Share your page and fans can ask for you to come to their city.</p>')
+      + '<a class="my-go" href="' + myBandHref(band) + '/tour">Plan a tour</a></section>'
+    + '<section class="my-card"><h2 id="myTowns">Towns you want to play</h2><p>Fans there will see your band.</p><div class="my-pills" role="group" aria-labelledby="myTowns">'
+      + Object.keys(CITIES).map(k => '<button type="button" data-town="' + k + '" aria-pressed="' + d.towns.includes(k) + '">' + esc(CITIES[k].name) + '</button>').join('') + '</div></section>'
+    + '<section class="my-card"><h2>Your next show</h2>' + (next ? '<p>' + esc(bdDay(next.s.date)) + ', ' + esc(next.s.venue || '') + ', ' + esc(CITIES[next.city].name) + '</p><p><b>' + n + '</b> going' + (d.items.length ? ', <b>' + w + '</b> want' + (w === 1 ? 's' : '') + ' merch' : '') + '</p><a class="my-out" href="' + CITIES[next.city].base + '/show/' + encodeURIComponent(next.slug) + '/">See the show</a>'
+        : '<p>Nothing listed yet. Got one coming?</p><a class="my-out" href="#/submit">Send us a show</a>')
+      + '<a class="my-out" href="#/merch/' + esc(d.merch) + '">Merch table</a></section>'
+    + '<section class="my-card"><h2>Your page</h2><a class="my-out" href="' + bandHref(band.name) + '">See it</a><a class="my-out" href="mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] Band page: ' + band.name) + '&body=' + encodeURIComponent('What should change? Attach a photo, or write a short bio, and we\u2019ll put it up.\n\n') + '">Send a photo or a fix</a></section>'
+    + '<section class="my-card"><h2>Bandmates</h2>' + d.members.map(m => '<div class="my-mate"><span>' + esc(m.name) + (m.me ? ' (you)' : '') + '</span>' + (m.me ? '<button type="button" data-out="' + esc(m.id) + '">Leave</button>' : me.lead ? '<button type="button" data-out="' + esc(m.id) + '">Remove</button>' : '') + '</div>').join('')
+      + '<button type="button" class="my-out" data-invite>Invite a bandmate</button><div class="my-link" hidden></div></section><p class="my-say" role="status"></p>');
+  const page = $('#results .my-desk'), say = t => { page.querySelector('.my-say').textContent = t; };
+  page.addEventListener('click', async function(e){
+    const b = e.target.closest('button'); if(!b) return;
+    e.stopPropagation();
+    const town = b.getAttribute('data-town'), out = b.getAttribute('data-out');
+    if(town){
+      const on = b.getAttribute('aria-pressed') !== 'true'; b.disabled = true; say('');
+      const r = await safeRpc(sb.rpc('band_town_set', { p_key: band.key, p_city: town, p_on: on }));
+      b.disabled = false; if(r.error || !r.data){ say('That didn\u2019t save. Try again.'); return; }
+      b.setAttribute('aria-pressed', on);
+    } else if(out){
+      if(!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent = 'Sure?'; return; }   // a second press, no pop-up
+      b.disabled = true;
+      const r = await safeRpc(sb.rpc('band_member_out', { p_key: band.key, p_user: out }));
+      if(r.error || !r.data){ b.disabled = false; say('That didn\u2019t work. Try again.'); return; }
+      if(out === me.id){ MY_BANDS = null; window.dispatchEvent(new Event('ros-my-bands')); location.hash = '#/'; } else renderMyBand(route);
+    } else if(b.hasAttribute('data-invite')){
+      b.disabled = true;
+      const r = await safeRpc(sb.rpc('band_invite', { p_key: band.key })); b.disabled = false;
+      if(r.error || !r.data){ say('Couldn\u2019t make an invite. Try again later.'); return; }
+      const u = 'https://rainorshows.com/#/band-join/' + r.data, box = page.querySelector('.my-link');
+      box.hidden = false; box.innerHTML = '<p>Send this to one bandmate. It works once, for seven days.</p><input readonly aria-label="Invite link" value="' + esc(u) + '"><button type="button" class="my-go" data-copy>Copy the link</button>';
+    } else if(b.hasAttribute('data-copy')){
+      const i = page.querySelector('.my-link input'); i.select();
+      try{ await navigator.clipboard.writeText(i.value); }catch(_){ try{ document.execCommand('copy'); }catch(__){} }
+      b.textContent = 'Copied';
+    }
+  });
+}
+// The calendar. Their listed shows are already on it; anything else they add. Nights within a week of each other are one trip.
+let TOUR_MONTH = '';
+function tourNights(d, shows){
+  const by = {};
+  shows.forEach(x => { if(!by[x.s.date]) by[x.s.date] = {day: x.s.date, city: x.city, venue: x.s.venue || '', pay: 0, booked: true, listed: true}; });
+  d.dates.forEach(x => { if(!CITIES[x.city]) return; const l = by[x.day]; by[x.day] = l && l.city === x.city ? Object.assign({}, l, {pay: x.pay, saved: true}) : Object.assign({saved: true}, x); });
+  return Object.values(by).sort((a, b) => a.day < b.day ? -1 : 1);
+}
+function tourRuns(nights){
+  const out = [];
+  nights.forEach(n => { const r = out[out.length - 1]; if(r && bdAdd(r[r.length - 1].day, 7) >= n.day) r.push(n); else out.push([n]); });
+  return out;
+}
+function runSlip(run, home){
+  let at = CITIES[home] ? home : '', sum = 0, h = '';
+  const leg = (to, label) => { const t = at && to ? roadTrip(at, to) : null; if(!t || !t.mi) return; sum -= t.gas; h += '<div class="my-li"><span>' + label + ', about ' + t.hrs + ' hours</span><strong class="dn">' + bdUsd(-t.gas) + '</strong></div>'; };
+  run.forEach(n => { leg(n.city, 'Drive to ' + esc(CITIES[n.city].name)); sum += n.pay; at = n.city;
+    h += '<button type="button" class="my-li my-night" data-day="' + n.day + '"><span><b>' + esc(bdDay(n.day)) + ', ' + esc(CITIES[n.city].name) + '</b><small>' + esc([n.venue, n.listed ? 'on the site' : n.booked ? 'booked' : 'maybe'].filter(Boolean).join(', ')) + '</small></span><strong class="up">' + (n.pay ? '+' + bdUsd(n.pay) : 'Add pay') + '</strong></button>'; });
+  if(CITIES[home]) leg(home, 'Drive home');
+  return '<section class="my-card my-slip">' + h + '<div class="my-tot"><span>' + (sum < 0 ? 'You\u2019d be out' : 'You\u2019d come home with') + '</span><b class="' + (sum < 0 ? 'dn' : 'up') + '">' + bdUsd(Math.abs(sum)) + '</b></div></section>';
+}
+function drawTour(got){
+  const band = got.band, d = got.d, t = cityToday(), nights = tourNights(d, got.shows), by = {}; nights.forEach(n => { by[n.day] = n; });
+  if(!TOUR_MONTH || TOUR_MONTH < t.slice(0, 7)) TOUR_MONTH = t.slice(0, 7);
+  const m = TOUR_MONTH, first = m + '-01', lead = (new Date(first + 'T12:00:00Z').getUTCDay() + 6) % 7, days = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate();
+  let cells = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => '<span aria-hidden="true">' + x + '</span>').join('') + '<i></i>'.repeat(lead);
+  for(let i = 1; i <= days; i++){
+    const day = m + '-' + String(i).padStart(2, '0'), n = by[day];
+    cells += '<button type="button" data-day="' + day + '"' + (day < t ? ' disabled' : '') + ' class="' + ((lead + i - 1) % 7 > 3 && (lead + i - 1) % 7 < 6 ? 'we' : '') + (n ? ' on' + (n.booked ? '' : ' maybe') : '') + '" aria-label="' + esc(bdDay(day, {month: 'long', day: 'numeric'}) + (n ? ', ' + CITIES[n.city].name : '')) + '">' + i + (n ? bdDrop(n.city) : '') + '</button>';
+  }
+  const runs = tourRuns(nights.filter(n => n.day >= t)).filter(r => r.some(n => n.day.slice(0, 7) === m));
+  deskPage('<a class="my-back" href="' + myBandHref(band) + '">\u2039 ' + esc(band.name) + '</a><div class="my-month"><button type="button" data-mv="-1" aria-label="Month before"' + (m <= t.slice(0, 7) ? ' disabled' : '') + '>\u2039</button><h1>' + esc(bdDay(first, {month: 'long', year: 'numeric'})) + '</h1><button type="button" data-mv="1" aria-label="Next month">\u203a</button></div>'
+    + '<p class="my-hint">Tap a night you could play. Only your band sees the money.</p><div class="my-cal">' + cells + '</div>' + runs.map(r => runSlip(r, d.home)).join('')
+    + '<label class="my-home">You start from <select><option value="">Somewhere else</option>' + Object.keys(CITIES).map(k => '<option value="' + k + '"' + (d.home === k ? ' selected' : '') + '>' + esc(CITIES[k].name) + '</option>').join('') + '</select></label>'
+    + '<p class="my-hint">Gas is a guess, at ' + GAS_MPG + ' miles a gallon and $' + GAS_PRICE + ' a gallon.' + (d.home ? '' : ' The drive there and back isn\u2019t counted until you pick where you start.') + ' Food and rooms aren\u2019t in it.</p><p class="my-say" role="status"></p>');
+  const page = $('#results .my-desk');
+  page.querySelector('.my-home select').addEventListener('change', async function(){
+    const v = this.value, r = await safeRpc(txClient().rpc('band_home_set', { p_key: band.key, p_city: v || null }));
+    if(!got.still()) return;
+    if(r.error || !r.data){ this.value = d.home || ''; page.querySelector('.my-say').textContent = 'That didn\u2019t save. Try again.'; return; }
+    d.home = v || null; drawTour(got);
+  });
+  page.addEventListener('click', function(e){
+    const b = e.target.closest('button'); if(!b || b.disabled) return;
+    e.stopPropagation();
+    if(b.hasAttribute('data-mv')){ const x = new Date(first + 'T12:00:00Z'); x.setUTCMonth(x.getUTCMonth() + +b.getAttribute('data-mv')); TOUR_MONTH = x.toISOString().slice(0, 7); const k = b.getAttribute('data-mv'); drawTour(got); const nb = $('#results [data-mv="' + k + '"]'); if(nb) nb.focus({preventScroll: true}); }
+    else if(b.getAttribute('data-day')) nightSheet(got, nights, by[b.getAttribute('data-day')], b.getAttribute('data-day'));
+  });
+}
+function nightSheet(got, nights, n, day){
+  if(document.querySelector('.mi-ov')) return;
+  const d = got.d, prev = nights.filter(x => x.day < day && bdAdd(x.day, 7) >= day).pop(), from = prev ? prev.city : d.home, ov = document.createElement('div'); ov.className = 'mi-ov';
+  let city = n ? n.city : '', listed = !!(n && n.listed);
+  const towns = Object.keys(CITIES).sort((a, b) => (d.asks[b] || 0) - (d.asks[a] || 0));
+  const facts = k => { const t = from ? roadTrip(from, k) : null; return [d.asks[k] ? d.asks[k] + (d.asks[k] === 1 ? ' fan' : ' fans') + ' asked' : '', k === d.home ? 'home' : t && t.mi ? 'about ' + t.hrs + ' hours away' : ''].filter(Boolean).join(', '); };
+  ov.innerHTML = '<form class="mi-card my-sheet" role="dialog" aria-modal="true" aria-labelledby="myS" tabindex="-1" novalidate><h3 id="myS">' + esc(bdDay(day, {weekday: 'long', month: 'long', day: 'numeric'})) + '</h3>'
+    + (listed ? '<p>' + esc(n.venue + ', ' + CITIES[n.city].name) + '. This one is already on the site.</p>' : '<div class="my-towns" role="group" aria-label="Which city?">' + towns.map(k => '<button type="button" class="my-town" data-k="' + k + '" aria-pressed="' + (k === city) + '">' + bdDrop(k) + '<span><b>' + esc(CITIES[k].name) + '</b><small>' + esc(facts(k)) + '</small></span></button>').join('') + '</div>'
+      + '<label>Where? <small>If you know</small><input name="venue" maxlength="80" autocomplete="off" value="' + esc(n ? n.venue : '') + '"></label>')
+    + '<label>What does it pay?<input name="pay" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="$0" value="' + (n && n.pay ? n.pay : '') + '"></label>'
+    + (listed ? '' : '<label class="my-check"><input type="checkbox" name="booked"' + (n && n.booked ? ' checked' : '') + '><span>It\u2019s booked. Show it on our page.</span></label>')
+    + '<div class="cl-msg" role="status"></div><button type="submit" class="my-go">Save</button>' + (n && n.saved && !listed ? '<button type="button" class="my-out" data-del>Take it off</button>' : '') + '<button type="button" class="mi-later" data-x>Never mind</button></form>';
+  document.body.appendChild(ov);
+  const back = document.activeElement, f = ov.firstChild, key = e => { if(e.key === 'Escape') close(); };
+  const close = () => { document.removeEventListener('keydown', key); window.removeEventListener('popstate', close); ov.remove(); try{ if(back && back.isConnected) back.focus({preventScroll: true}); }catch(_){} };
+  document.addEventListener('keydown', key); window.addEventListener('popstate', close);
+  const save = async function(a){
+    const all = f.querySelectorAll('button'); all.forEach(x => { x.disabled = true; });
+    const r = await safeRpc(txClient().rpc('band_date_set', Object.assign({ p_key: got.band.key, p_day: day, p_city: null, p_venue: '', p_pay: 0, p_booked: false }, a)));
+    if(r.error || !r.data){ all.forEach(x => { x.disabled = false; }); f.querySelector('.cl-msg').textContent = 'That didn\u2019t save. Try again.'; return; }
+    d.dates = d.dates.filter(x => x.day !== day); if(a.p_city) d.dates.push({day: day, city: a.p_city, venue: a.p_venue, pay: a.p_pay, booked: a.p_booked});
+    close(); if(got.still()) drawTour(got);
+  };
+  ov.addEventListener('click', function(e){
+    e.stopPropagation(); if(e.target === ov || e.target.closest('[data-x]')){ close(); return; }
+    const k = e.target.closest('[data-k]'); if(k){ city = k.getAttribute('data-k'); f.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === k)); f.querySelector('.cl-msg').textContent = ''; return; }
+    if(e.target.closest('[data-del]')) save({});
+  });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!city){ f.querySelector('.cl-msg').textContent = 'Pick a city first.'; return; }
+    save({ p_city: city, p_venue: listed ? n.venue.slice(0, 80) : f.elements.venue.value.trim(), p_pay: Math.min(999999, parseInt(f.elements.pay.value.replace(/[.]\d*$/, '').replace(/\D/g, ''), 10) || 0), p_booked: listed || f.elements.booked.checked });
+  });
+  f.focus({preventScroll: true});
+}
+// "On tour" on the band's public page: nights the band marked booked. One already in this city's listings isn't said twice.
+async function mountBandTour(host, name, up){
+  if(!host) return;
+  if(!BANDS_OPEN && !(await waitSignedIn() && await bandsOpen())) return;
+  const sb = await laterClient(), r = sb ? await safeRpc(sb.rpc('band_tour', { p_key: ArtistResolver.actKey(name) })) : {error: true};
+  const l = r.error || !Array.isArray(r.data) ? [] : r.data.filter(x => CITIES[x.city] && !(x.city === currentCity() && (up || []).some(s => s.date === x.day)));
+  if(!l.length || !host.isConnected) return;
+  host.innerHTML = '<div class="my-tour"><h3>On tour</h3>' + l.map(x => '<div class="my-tix">' + bdDrop(x.city) + '<span><b>' + esc(CITIES[x.city].name) + '</b>' + (x.venue ? '<small>' + esc(x.venue) + '</small>' : '') + '</span><em>' + esc(bdDay(x.day)) + '</em></div>').join('') + '</div>';
 }
 // ===== BAND CLAIMS AND SAVED MERCH (Jan 1 2027) =====
 // Nick: ask about merch "when we are verifying the band", then "do you plan on buying merch? Let the band know"
@@ -5198,11 +5481,8 @@ async function renderMerchRoute(token){
   if(!m){ subPage('That link didn\u2019t work', '<p class="sub-lead">Use the one in the email that said you\u2019re verified.</p>'); return; }
   const on = merchKinds(m.items), by = {}, t = cityToday();
   (m.wants || []).forEach(w => { if(w.slug.slice(0, 10) >= t) (by[w.slug] = by[w.slug] || {})[w.item + w.size] = w.n; });
-  // Their dates: this city's are loaded, the other cities' are fetched.
-  const mine = s => (s.date || '') >= t && showActs(s).some(n => ArtistResolver.actKey(n) === m.key);
-  const far = await Promise.all(Object.keys(CITIES).filter(k => k !== currentCity()).map(k => fetch(CITIES[k].base + '/shows.json').then(x => x.json()).then(x => x.shows || []).catch(() => [])));
+  const both = await Promise.all([bandShowsEverywhere(m.key), safeRpc(sb.rpc('band_desk_on', { p_key: m.key }))]), shows = both[0].map(x => x.s), desk = both[1];
   if(parseRoute().type !== 'merch') return;
-  const shows = sortShows([].concat.apply(state.shows, far).filter(mine));
   const count = function(s){
     const c = by[s._slug || makeSlug(s)] || {}, top = Math.max(1, ...MERCH_SIZES.map(z => c['shirts' + z] || 0));
     return on.map(function(k){
@@ -5215,7 +5495,7 @@ async function renderMerchRoute(token){
     + (!on.length ? '' : shows.length ? shows.map(s => '<div class="mt-show"><div class="mt-when">' + esc(bpShortDate(s.date)) + ' \u00b7 ' + esc(s.venue || '') + '</div>' + count(s) + '</div>').join('')
       : '<p class="sub-lead">No shows coming up yet. Counts show here once one is listed.</p>')
     + '<div class="cl-h" id="mtAsk" style="margin:24px 0 12px;color:var(--cream)">Ask fans about</div><div class="cl-items" style="max-width:460px" role="group" aria-labelledby="mtAsk">'
-    + MERCH_KINDS.filter(k => k[0]).map(k => '<button type="button" class="cl-pick" data-mt="' + k[0] + '" aria-pressed="' + on.includes(k) + '">' + k[1] + '</button>').join('') + '</div><div class="cl-msg sub-lead" role="status"></div>');
+    + MERCH_KINDS.filter(k => k[0]).map(k => '<button type="button" class="cl-pick" data-mt="' + k[0] + '" aria-pressed="' + on.includes(k) + '">' + k[1] + '</button>').join('') + '</div><div class="cl-msg sub-lead" role="status"></div>' + (desk && !desk.error && desk.data === true ? '<a class="my-go" href="#/band-join/' + esc(token) + '">Your band\u2019s dashboard</a>' : ''));
   $('#results .cl-items').addEventListener('click', async function(e){
     const b = e.target.closest('[data-mt]'); if(!b) return;
     const all = [...this.children], k = b.getAttribute('data-mt'), had = on.map(x => x[0]);
@@ -6204,6 +6484,10 @@ function parseRoute(){
   if(/^#\/claims\/?$/.test(h)) return {type:'claims'};
   m = /^#\/merch\/([0-9a-f-]{36})\/?$/.exec(h);
   if(m) return {type:'merch', token:m[1]};
+  m = /^#\/my-band\/([^?#\/]+)(?:\/(tour))?\/?$/.exec(h);
+  if(m) return {type:'myband', slug: decodeURIComponent(m[1]), page: m[2] || ''};
+  m = /^#\/band-join\/([0-9a-f-]{36})\/?$/.exec(h);
+  if(m) return {type:'bandjoin', token:m[1]};
   m = /^#\/newsletter\/confirm\/([0-9a-f-]{36})\/?$/.exec(h);
   if(m) return {type:'newsletterconfirm', token:m[1]};
   return {type:'feed'};
@@ -6410,6 +6694,8 @@ async function router(){
   if(route.type === 'claims'){ await renderClaimsRoute(); return; }
   if(route.type === 'claimconfirm'){ await renderClaimConfirm(route); return; }
   if(route.type === 'merch'){ await renderMerchRoute(route.token); return; }
+  if(route.type === 'myband'){ await renderMyBand(route); return; }
+  if(route.type === 'bandjoin'){ await renderBandJoin(route.token); return; }
   if(route.type === 'newsletterconfirm'){ await renderNewsletterConfirm(route.token); return; }
   if(route.type === 'giveaway'){ await renderGiveawayRoute(); return; }
   if(route.type === 'requests'){
@@ -17453,6 +17739,9 @@ html.ros-app .sw-note h2{margin:14px 0 8px;font:400 38px/1.05 'Alfa Slab One',se
 html.ros-app .sw-note p{margin:0 0 18px;max-width:17em;font:400 19px/1.4 'Bitter',Georgia,serif;color:#3a2a10}
 html.ros-app .sw-note .sw-find{width:100%;min-height:54px;border:0;border-radius:27px;background:var(--rust);color:#fff;font:600 18px 'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 html.ros-app .sw-note small{margin-top:14px;font:400 16px/1.3 'Bitter',Georgia,serif;color:#5a4636}
+html.ros-app .sw-card.sw-want{background:#fbf3e0}html.ros-app .sw-want .sw-nb{padding:16px 20px 12px}html.ros-app .sw-want small{margin:0;font:600 17px/1.2 'Oswald',sans-serif;color:#7c3212}html.ros-app .sw-want h2{font-size:28px;margin:6px 0 0}html.ros-app .sw-want p{margin:14px 0 12px;font-size:18px;line-height:1.3}
+html.ros-app .sw-pol{flex:1 1 0;min-height:90px;width:min(250px,78%);display:flex;flex-direction:column;background:#fff;padding:8px 8px 6px;margin-top:16px;transform:rotate(-2deg);box-shadow:0 6px 16px rgba(0,0,0,.25);box-sizing:border-box}html.ros-app .sw-pol div{flex:1;background-size:cover}html.ros-app .sw-pol b{font:400 21px/1.2 'Permanent Marker',cursive;margin-top:6px;overflow-wrap:anywhere}
+html.ros-app .sw-want .sw-find{text-transform:none;letter-spacing:0;font-size:20px;flex:none}html.ros-app .sw-want .sw-find.on{background:#1f6a45}html.ros-app .sw-hear{flex:none;min-height:46px;border:0;background:none;color:#2b2420;font:600 18px 'Oswald',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 html.ros-app .sw-note .sw-tag{z-index:3}
 @media(max-height:700px){html.ros-app .sw-note h2{font-size:31px;margin-top:8px}html.ros-app .sw-note p{font-size:17px;margin-bottom:12px}html.ros-app .sw-note .sw-nb{padding:14px 20px 16px}html.ros-app .sw-note small{margin-top:9px}}
 @media(prefers-reduced-motion:reduce){html.ros-app .sw-note.is-top{animation:none}}
@@ -18374,6 +18663,44 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     if(m.done || (noteIn ? noteIn !== here : m.day === todayISO() || (m.n | 0) >= NOTE_DAYS)) return list;
     return list.slice(0, NOTE_AT).concat(NOTE, list.slice(NOTE_AT));
   }
+  // ---- "Who should play Seattle next?" (Jan 2 2027) ----
+  // After the last show of a plain day list, one band that told us it wants to play here and has nothing listed here. Nick: a band that
+  // isn't playing must never look like one of tonight's shows, so it's a paper card and says so. Same _note trick as above.
+  var WANT = { _note: 1, _want: 1, _slug: '~who-next', title: '', venue: '', date: '', b: null }, wantFor = '';
+  async function wantLoad(){
+    var c = currentCity(); if(wantFor === c || !root.classList.contains('ros-app')) return; wantFor = c;
+    if(!BANDS_OPEN && !(await waitSignedIn() && await bandsOpen())) return;
+    var sb = await laterClient(), r = sb ? await safeRpc(sb.rpc('bands_wanting', { p_city: c })) : { error: true };
+    if(r.error || !Array.isArray(r.data) || !r.data.length) return;
+    await loadBandProfiles();
+    var t = todayISO(), busy = new Set(); state.shows.forEach(function(s){ if((s.date || '') >= t) showActs(s).forEach(function(n){ busy.add(ArtistResolver.actKey(n)); }); });
+    var l = r.data.filter(function(b){ return BAND_PROFILES[b.act_key] && BAND_PROFILES[b.act_key].photo && !busy.has(b.act_key); });   // a picture and a page to hear them on
+    if(!l.length) return;
+    WANT.b = l[Math.floor(Date.parse(t) / 864e5) % l.length];   // a different one each day
+    if(SW.open) refresh(true);
+  }
+  function withWant(list){
+    if(!WANT.b || !root.classList.contains('ros-app') || MAP.on || sectionOn() || list.length < 4) return list;
+    var r = range(SW.mode); return r && r[0] === r[1] ? list.concat(WANT) : list;
+  }
+  function wantCard(i){
+    var b = WANT.b, p = BAND_PROFILES[b.act_key], here = e(cityThe());
+    return '<div class="sw-card sw-note sw-want' + (i === 0 ? ' is-top' : '') + '" style="--i:' + i + '"><div class="sw-nb"><small>That\u2019s every show on this list.</small><h2>Who should play ' + here + ' next?</h2>'
+      + '<div class="sw-pol"><div style="background-image:url(' + e(p.photo) + ');background-position:' + e(p.focus || 'center') + '"></div><b>' + e(b.band_name) + '</b></div>'
+      + '<p>' + e(b.band_name) + ' want' + (/s$/i.test(b.band_name) ? '' : 's') + ' to play here. Ask for them, and they\u2019ll know ' + here + ' has fans.</p>'
+      + '<button type="button" class="sw-find' + (b.asked ? ' on' : '') + '" data-sw-find>' + (b.asked ? 'You asked for them \u2713' : homeCity() === currentCity() ? 'Bring them to ' + here : 'See the band') + '</button>'
+      + (homeCity() === currentCity() ? '<button type="button" class="sw-hear" data-sw-hear>Hear them first</button>' : '') + '</div>'
+      + '<div class="sw-tag l">\u2190 BACK</div><div class="sw-tag r">NEXT \u2192</div></div>';
+  }
+  function hitOn(ev, sel){ var b = deck.querySelector('.is-top ' + sel), q = b && b.getBoundingClientRect(); return !!(q && ev.clientX >= q.left && ev.clientX <= q.right && ev.clientY >= q.top && ev.clientY <= q.bottom); }
+  async function wantTap(ev){
+    var b = WANT.b;
+    if(hitOn(ev, '[data-sw-hear]') || (hitOn(ev, '[data-sw-find]') && homeCity() !== currentCity())){ location.hash = bandHref(b.band_name); return; }
+    if(!hitOn(ev, '[data-sw-find]') || b.busy) return;
+    b.busy = true; var say = await bandAskSet(b.band_name, !b.asked); b.busy = false;
+    if(say === 'ok') b.asked = !b.asked; else if(say && typeof flashStub === 'function') flashStub(say);
+    SW.drawnSig = ''; if(SW.open) draw();
+  }
   function noteSeen(){
     if(noteIn) return;
     var m = noteMem(); noteIn = todayISO() + SW.mode; noteSave({ day: todayISO(), n: (m.n | 0) + 1 });
@@ -18396,7 +18723,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
       + '<div class="sw-tag l">\u2190 BACK</div><div class="sw-tag r">NEXT \u2192</div></div>';
   }
   function card(s, i){
-    if(s._note) return noteCard(i);
+    if(s._note) return s._want ? wantCard(i) : noteCard(i);
     var chips = '';
     var age = (s.age || '').toString().trim();
     if(age) chips += '<span class="sw-chip">' + e(/all/i.test(age) ? 'All ages' : age) + '</span>';
@@ -18479,9 +18806,9 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
       return;
     }
     if(SW.idx >= n) SW.idx = 0;
-    var acts = document.getElementById('swActs'), note = cur()._note, at = SW.list.indexOf(NOTE), ns = at < 0 ? n : n - 1;   // ns: real shows
+    var acts = document.getElementById('swActs'), note = cur()._note, at = SW.list.indexOf(NOTE), ns = SW.list.filter(function(s){ return !s._note; }).length;   // ns: real shows
     acts.style.visibility = note ? 'hidden' : '';
-    if(note){ deck.style.setProperty('--grow', Math.max(0, acts.offsetHeight - 10) + 'px'); noteSeen(); }
+    if(note){ deck.style.setProperty('--grow', Math.max(0, acts.offsetHeight - 10) + 'px'); if(!cur()._want) noteSeen(); }
     var w = modeInfo(SW.mode)[3];
     document.getElementById('swCount').innerHTML = note ? '' : (SW.idx + (at >= 0 && SW.idx > at ? 0 : 1)) + ' of ' + ns + (w ? '<span class="sw-cw"> ' + w + '</span>' : '');
     // Round 5 (cold-launch "sputter"): every data load (tallies, session, follows) re-ran draw() and rebuilt
@@ -18502,7 +18829,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     coach(top);
     if(top){
       top.addEventListener('pointerdown', dragStart);
-      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; if(note){ if(onFind(ev)) noteFind(); return; } details(); });   // Dec 29 2026 (Nick): a tap always opens the show page; the poster opens from there
+      top.addEventListener('click', function(ev){ if(SW.justDragged) return; if(ev.target.closest('[data-sw-more]') || ev.target.closest('[data-sw-mir]') || ev.target.closest('[data-sw-tix]')) return; if(note){ if(cur()._want) wantTap(ev); else if(onFind(ev)) noteFind(); return; } details(); });   // Dec 29 2026 (Nick): a tap always opens the show page; the poster opens from there
       var more = top.querySelector('[data-sw-more]');
       if(more){ more.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); }); more.addEventListener('click', function(ev){ ev.stopPropagation(); details(); }); }
     }
@@ -18791,7 +19118,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     var list = showList() ? listFor(SW.mode) : [];
     var sig = SW.mode + '|' + list.length + '|' + (list[0] ? slugOf(list[0]) : '') + '|' + ctxLabel();
     var keepSlug = keep && cur() ? slugOf(cur()) : null;
-    SW.list = withNote(list);
+    SW.list = withWant(withNote(list)); wantLoad();
     if(sig !== SW.sig){ SW.idx = 0; SW.sig = sig; }
     if(keepSlug){ for(var i = 0; i < SW.list.length; i++){ if(slugOf(SW.list[i]) === keepSlug){ SW.idx = i; break; } } }
     draw();
@@ -19037,7 +19364,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     if(f !== MAP.fitSig){ MAP.fitSig = f; mapFit(false, true); }
   }
   function mapShow(on){
-    MAP.on = on; var na = SW.list.indexOf(NOTE); if(on && na >= 0){ SW.list = SW.list.filter(function(s){ return !s._note; }); if(SW.idx > na) SW.idx--; }   // the map is shows only
+    MAP.on = on; var na = SW.list.indexOf(NOTE); if(on){ SW.list = SW.list.filter(function(s){ return !s._note; }); if(na >= 0 && SW.idx > na) SW.idx--; if(SW.idx >= SW.list.length) SW.idx = 0; }   // the map is shows only
     ov.classList.toggle('is-map', on); mapEl.hidden = !on;
     mapBtn.setAttribute('aria-label', on ? 'Back to the swipe cards' : 'See these shows on a map');
     if(!on){ SW.drawnSig = ''; draw(); return; }
@@ -19190,7 +19517,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
   var TAB = 'swipe';
   function paintTabs(){
     var rt = parseRoute().type, h = (typeof appHash === 'function' ? appHash() : location.hash) || '';
-    var t = SW.open ? 'swipe' : /^#\/(messages|board)/.test(h) ? 'messages' : (/^#\/u\//.test(h) && TAB === 'you') ? 'you' : (rt === 'feed' && state.following) ? 'following' : TAB;
+    var t = SW.open ? 'swipe' : /^#\/(messages|board)/.test(h) ? 'messages' : (/^#\/my-band\//.test(h) || /^#\/u\//.test(h) && TAB === 'you') ? 'you' : (rt === 'feed' && state.following) ? 'following' : TAB;
     document.querySelectorAll('#appTabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === t); });
   }
   function setTab(t){ TAB = t; paintTabs(); }
@@ -19875,7 +20202,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
       + '<div style="font-size:14px;margin-top:6px;opacity:.9">' + up.length + (up.length === 1 ? ' show coming up' : ' shows coming up') + '</div></div>'
       + (prof && prof.photo ? '<img class="ap-bpic" src="' + e(prof.photo) + '" alt="' + e(name) + '"' + (prof.focus ? ' style="object-position:' + e(prof.focus) + '"' : '') + '>' : '')
       + '<div class="ap-btns" style="margin-top:14px"><button type="button" class="ap-btn solid" style="flex:1" data-ap-bfav>' + ICON.smHeart + ' ' + (on ? 'Following' : 'Follow') + '</button>'
-      + (vid ? '<a class="ap-btn out" style="flex:1;text-decoration:none" href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid[0]) + '" target="_blank" rel="noopener">▶ Watch</a></div>' + bandProfileHtml(prof) : '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>' + bandProfileHtml(prof))
+      + (vid ? '<a class="ap-btn out" style="flex:1;text-decoration:none" href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid[0]) + '" target="_blank" rel="noopener">▶ Watch</a></div><div data-bask></div><div data-btour></div>' + bandProfileHtml(prof) : '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div><div data-bask></div><div data-btour></div>' + bandProfileHtml(prof))
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No ' + e(CITIES[currentCity()].name) + ' dates right now. Follow and we’ll tell you when they add one.</div>')
       + festBandHtml(fests, name)
@@ -19887,6 +20214,8 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     wrap.innerHTML = html;
     wrap.querySelector('[data-ap-bfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appBand(slug); });
     mountBandPhotos(wrap.querySelector('[data-ap-bphotos]'), past);
+    mountBandAsk(wrap.querySelector('[data-bask]'), name, slug, up.length);
+    mountBandTour(wrap.querySelector('[data-btour]'), name, up);
     var bl = wrap.querySelector('[data-ap-blisten]'); if(bl) bl.addEventListener('click', function(){ if(tier && tier.tier !== 3 && typeof openSample === 'function') openSample(name, ''); });
   }
   if(typeof renderBandRoute === 'function'){
@@ -19947,6 +20276,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     // Hearted fills in after a second request; keep its count in step.
     if(by.hearted) new MutationObserver(paint).observe(by.hearted, { childList: true });
     if(!me){ var act = page.querySelector('.pf-actions'); if(act) head.appendChild(act); return; }
+    myBandRows().then(function(x){ if(x && head.isConnected && !page.querySelector('.my-row')) head.insertAdjacentHTML('afterend', x); });
     // Phone alerts: what the app sends, and the switch that matters (iOS permission).
     var al = document.createElement('section'); al.className = 'ap-alerts';
     var kinds = ['New shows from bands you follow','Messages and mentions','Free tickets (Miracles)','People who follow you'];
@@ -20418,7 +20748,8 @@ button.wy-ph{cursor:pointer}
     phone: svg('<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'),
     back: svg('<path d="M15 5l-7 7 7 7"/>')
   };
-  var meId = null, SETTINGS = false;
+  var meId = null, SETTINGS = false, BANDS = '';
+  window.addEventListener('ros-my-bands', function(){ myBandRows().then(function(x){ BANDS = x; paint(); }); });
   function myHandle(){ return ((handleEl && handleEl.textContent) || '').replace(/^@/, '').trim(); }
   function myName(){ return ((nameEl && nameEl.textContent) || '').trim(); }
   function myPic(){ var c = meId && typeof AV_CACHE !== 'undefined' && AV_CACHE[meId]; return avImg(meId || 'me', (c && c.display_name) || myName()); }
@@ -20426,7 +20757,7 @@ button.wy-ph{cursor:pointer}
   function paint(){
     var on = signIn.hidden;
     root.classList.toggle('tb-on', on);
-    web.hidden = !on; if(!on){ meId = null; return; }
+    web.hidden = !on; if(!on){ meId = null; BANDS = ''; return; }
     var nm = myName(), h = myHandle(), pic = myPic();
     put($i('tbMe'), pic); var t = $i('tbName'); if(t) t.textContent = nm.split(/\s+/)[0] || 'You';
     $i('quickMenuBtn').setAttribute('aria-label', 'Your account');
@@ -20434,7 +20765,7 @@ button.wy-ph{cursor:pointer}
     var a2 = $i('a2hsBtn');
     put(web, SETTINGS
       ? '<button type="button" class="qm-back" data-qm="back">' + I.back + 'Settings</button>'
-      : '<a class="qm-who" href="' + (h ? '#/u/' + encodeURIComponent(h) : '#') + '" data-qm="me">' + pic + '<span><b>' + esc(nm) + '</b><em>See your page</em></span></a>'
+      : '<a class="qm-who" href="' + (h ? '#/u/' + encodeURIComponent(h) : '#') + '" data-qm="me">' + pic + '<span><b>' + esc(nm) + '</b><em>See your page</em></span></a>' + BANDS
         + '<div class="qm-rows"><button type="button" data-qm="following">' + I.star + 'Shows from who you follow</button>'
         + '<a href="#/board" data-qm="go">' + I.board + 'The Board</a>'
         + (a2 && !a2.hidden ? '<button type="button" data-qm="a2hs">' + I.phone + esc(a2.textContent.trim()) + '</button>' : '')
@@ -20447,6 +20778,7 @@ button.wy-ph{cursor:pointer}
     loading = true;
     try{ var sb = window.__plAuth, s = sb && (await sb.auth.getSession()).data.session; if(s && s.user){ meId = s.user.id; await avLoad([meId]); } }catch(_){}
     loading = false; paint();
+    if(meId && !root.classList.contains('ros-app')) try{ for(var w = 0; w < 20 && !state._signedIn; w++) await new Promise(function(r){ setTimeout(r, 250); }); BANDS = await myBandRows(); paint(); }catch(_){}
   }
   function openSettings(){ SETTINGS = true; paint(); if(list.hidden) $i('quickMenuBtn').click(); list.scrollTop = 0; }
   web.addEventListener('click', function(ev){
