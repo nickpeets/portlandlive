@@ -1,9 +1,9 @@
 {
- "captured": "2027-01-02T09:46Z",
+ "captured": "2027-01-02T10:03Z",
  "sources": [
   {
    "source": "Little Mountain Gallery (own list)",
-   "note": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+   "note": "ChallengeError: challenge status 202 from https://littlemountaingallery.ca/schedule/",
    "file": ""
   },
   {
@@ -14,8 +14,14 @@
   },
   {
    "source": "The Show Cellar (own page)",
-   "note": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+   "note": "ChallengeError: challenge status 202 from https://www.thecomedydepartment.com/vancouver-shows/",
    "file": ""
+  },
+  {
+   "source": "Little Mountain Gallery (coverage)",
+   "note": "coverage: partial -- 4 rows, furthest 2027-02-27; source Just For Laughs Vancouver (own list)",
+   "file": "little-mountain-gallery-coverage.html",
+   "bytes": 287986
   }
  ]
 }
