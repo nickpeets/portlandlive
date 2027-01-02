@@ -36,7 +36,7 @@ FAR_ROOMS = {"Wiseguys Ogden", "Peery's Egyptian Theater", "Ogden Amphitheater",
 FAR_NEAR = {"Egyptian Theatre Park City", "The Marquis Park City", "The Comedy Bar Park City"}           # small rooms 20+ miles out that are already in the feed
 CENTER = "40.7608,-111.8910"
 RADIUS = 25
-MIN_SHOWS = 100             # the feed alarm's floor: raise to about half a normal night once the rooms are in
+MIN_SHOWS = 400             # the feed alarm's floor: raise to about half a normal night once the rooms are in
 
 # name -> (neighborhood, address, home page)
 VENUES = {
@@ -47,6 +47,7 @@ VENUES = {
     "Aces High Saloon": ("Ballpark", "1588 S State St, Salt Lake City, UT 84115", "https://aceshighsaloon.com/"),
     "America First Field": ("Sandy", "9256 S State St, Sandy, UT 84070", "https://www.americafirstfield.com/"),
     "Capitol Theatre Salt Lake City": ("Downtown", "50 W 200 S, Salt Lake City, UT 84101", "https://www.saltlakecountyarts.org/"),
+    "The Comedy Bar Park City": ("Park City", "625 Main St, Park City, UT 84060", "https://www.eventbrite.com/o/121782882296"),
     "The Commonwealth Room": ("South Salt Lake", "195 W 2100 S, South Salt Lake, UT 84115", "https://thestateroompresents.com/"),
     "The Complex": ("Downtown", "536 W 100 S, Salt Lake City, UT 84101", "https://www.thecomplexslc.com/"),
     "Delta Center": ("Downtown", "301 W South Temple, Salt Lake City, UT 84101", "https://www.deltacenter.com/"),
@@ -121,7 +122,7 @@ def _d():
 
 
 _SKIP = _re.compile(r"(?i)karaok[ei]|\btrivia\b|\bbingo\b|\bpoker\b|\bclosed\b|private (?:event|party)|\bworkshop\b|\bclass(?:es)?\b|gift card|sewing circle|girls night out|male (?:fashion|revue)|"
-                    r"\bauditions?\b|\bufc\b|\brecital\b|thirsty thursday|nintendo|live stream|watch party|finishing touches|\blucha\b|wrestling|movie (?:club )?night|movie club")
+                    r"\bauditions?\b|\bufc\b|\brecital\b|thirsty thursday|nintendo|live stream|watch party|down under|^lounge night$|finishing touches|\blucha\b|wrestling|movie (?:club )?night|movie club")
 
 
 def _out(items, today, comedy=False):
@@ -130,7 +131,7 @@ def _out(items, today, comedy=False):
 
 
 def _with(title, sup):
-    sup = _re.sub(r"(?i)^\s*(?:with|w/|&)\s+", "", sup or "").strip()
+    sup = _re.sub(r"(?i)^\s*(?:with|w/|&)\s+|^an evening with\W*$", "", sup or "").strip()
     return f"{title} (w/ {sup})" if sup and sup.lower() not in title.lower() else title
 
 
@@ -273,7 +274,7 @@ def parse_arttix(text, today):
             continue
         place = a._txt(c.select_one(".meta-list__text--venue")).lower()
         room = next((v for k, v in _ART_ROOMS.items() if k in place), None)
-        if not room or _re.search(r"(?i)youth|academy|studio|school", who):
+        if not room or _re.search(r"(?i)youth|academy|studio|school|^utah symphony", who):      # the Symphony's own calendar has its nights, with times
             continue
         im, buy = c.select_one("img.card__image[src]"), c.select_one("a[href*='arttix.org']")
         for d in _nights(a._txt(c.select_one(".card__date-full")), today):
@@ -282,7 +283,7 @@ def parse_arttix(text, today):
     return _out([r for r, l in items if not l], today) + _out([r for r, l in items if l], today, comedy=True)
 
 
-_UP_SKIP = _re.compile(r"(?i)lecture|youth theatre|twelve|banff|ballet|dance|compagnie|stories|add-on|\bopera\b|guts")
+_UP_SKIP = _re.compile(r"(?i)lecture|youth theatre|twelve|banff|ballet|dance|compagnie|st-pierre|stories|add-on|\bopera\b|guts")
 
 
 def parse_kingsbury(text, today):
@@ -330,16 +331,113 @@ def parse_marquis(text, today):
 
 
 def parse_sue(text, today):
-    """A Bar Named Sue, two bars on one calendar: "MOONSHINE PROFITS @ STATE"."""
-    rows, out = _d()._sq("A Bar Named Sue", "https://www.abarnamedsue.com/events")(text, today), []
-    for r in rows:
-        m = _re.match(r"(.+?)\s*@\s*(STATE|HIGHLAND)\s*$", r["title"], _re.I)
-        if not m or _re.search(r"(?i)\bevents\b", m.group(1)):
+    """A Bar Named Sue, two bars. A note for each bar lists the whole month ("1/8 - WESTGATE RISING", 10 PM unless it says
+    otherwise); some nights have an entry of their own too, with the poster."""
+    import datetime as _dt
+    import json as _json
+    a, items, pics = _a(), [], {}
+    for e in _json.loads(text).get("upcoming") or []:
+        m = _re.match(r"(.+?)\s*@\s*(STATE|HIGHLAND)\s*$", a._sv()._unhtml(e.get("title") or ""), _re.I)
+        if not m:
             continue
-        room = "A Bar Named Sue on State" if m.group(2).upper() == "STATE" else "A Bar Named Sue"
-        name = m.group(1).strip()
-        out.append(dict(r, title=name.title() if name.isupper() else name, venue=room, neighborhood=VENUES[room][0], address=VENUES[room][1]))
-    return out
+        room, name = "A Bar Named Sue on State" if m.group(2).upper() == "STATE" else "A Bar Named Sue", m.group(1).strip()
+        if not _re.search(r"(?i)\bevents\b", name):
+            pics[(room, _key(name))] = (e.get("assetUrl") or "", "https://www.abarnamedsue.com" + (e.get("fullUrl") or "/events"))
+            continue
+        note = a._txt(a._soup(e.get("body") or "")).split("#block-")[0]
+        start = a._clock((_re.search(r"(?i)start at (\d{1,2} ?[ap]m)", note) or ["", ""])[1])
+        for mo, d, who in _re.findall(r"(\d{1,2})/(\d{1,2})\s*-\s*(.+?)(?=\s*\d{1,2}/\d{1,2}\s*-|$)", note):
+            try:
+                day = _dt.date(today.year, int(mo), int(d))
+            except ValueError:
+                continue
+            if (today - day).days > 300:
+                day = day.replace(year=today.year + 1)
+            if _re.match(r"(?i)\W*(?:tba|tbd|closed)\b", who) or len(who) > 60:
+                continue
+            items.append([room, day, start, who.strip(" -").title().replace("W/", "w/ "), "", "", "", "", ""])
+    for x in items:
+        x[5], x[4] = pics.get((x[0], _key(x[3])), ("", "https://www.abarnamedsue.com/events"))
+    return _out([tuple(x) for x in items], today)
+
+
+def _key(name):
+    return _re.sub(r"^the|[^a-z0-9]", "", name.lower())
+
+
+def parse_velour(text, today):
+    """Velour (Provo): its calendar service answers oldest first, 33 pages of it, so the last pages are the ones to read."""
+    import json as _json
+    a, items = _a(), []
+    data = _json.loads(text)
+    total, seen = int((data.get("pages") or {}).get("total") or 1), list(data.get("events") or [])
+    for n in range(max(2, total - 2), total + 1):
+        seen += _json.loads(a._sv().fetch(_VELOUR.format(n))).get("events") or []
+    for e in seen:
+        d, t = _iso(e.get("timezoneStart"))
+        name = a._sv()._unhtml(e.get("summary") or "").strip(" *")
+        if d and not _re.search(r"(?i)closed|holiday break|private", name):
+            items.append(("Velour Live Music Gallery", d, t, name, e.get("url") or "https://velourlive.com/shows", e.get("image") or "", "", "", ""))
+    return _out(items, today)
+
+
+_VELOUR = "https://api.eventcalendarapp.com/events?id=10761&page={}&widgetUuid=02e112b7-44aa-41fc-9d2d-1d0fe0e960d0"
+
+
+def parse_liquidjoes(text, today):
+    a, items = _a(), []
+    for c in a._soup(text).select(".event-paging"):
+        link, im, when = c.select_one("a[href*=ticketsauce]"), c.select_one("img[src]"), a._txt(c.select_one(".dateTimeSummary"))
+        name = _re.sub(r"(?i)\s*-\s*friday, saturday and sunday$", "", a._txt(c.select_one(".eventName")))
+        if link:
+            items.append(("Liquid Joe's", a._day(when, today), a._clock(when), name.title() if name.isupper() else name, link["href"], im["src"] if im else "", "", "", link["href"]))
+    return _out(items, today)
+
+
+def parse_comedybar(text, today):
+    """The Comedy Bar, inside Downstairs on Main Street, Park City: "FRIDAY JANUARY 8: SAM TRIPOLI"."""
+    import json as _json
+    a, items, seen = _a(), [], set()
+    for m in _re.finditer(r'"name":("(?:[^"\\]|\\.)+"),"url":"(https://www\.eventbrite\.com/e/[^"]+)","start_date":"([^"]+)","start_time":"([^"]+)"', text):
+        name, url = _re.sub(r"^[A-Z]+DAY [A-Z]+ \d{1,2}:\s*", "", _json.loads(m.group(1))), m.group(2)
+        pic = _re.search(r'"image":\{"url":("(?:[^"\\]|\\.)+")', text[m.end():m.end() + 1500])
+        d, t = _iso(m.group(3) + "T" + m.group(4))
+        if url not in seen:
+            seen.add(url)
+            items.append(("The Comedy Bar Park City", d, t, _re.sub(r"'S\b", "'s", name.title()) if name.isupper() else name, url, _json.loads(pic.group(1)) if pic else "", "", "", url))
+    return _out(items, today, comedy=True)
+
+
+def parse_symphony(text, today):
+    """The Utah Symphony's season at Abravanel Hall, with set times (the county's list shows a run without them)."""
+    a, items = _a(), []
+    for c in a._soup(text).select(".right-side"):
+        link, t = c.select_one(".content a[href]"), a._txt(c.select_one("h2.title"))
+        box = c.parent
+        im = box.select_one("img[data-src], img[data-lazy-src], img[src^=http]") if box else None
+        buy = c.select_one("a.buy_tickets[href]")
+        for li in c.select(".show-time li"):
+            when = a._txt(li)
+            if "abravanel" in when.lower() and link:
+                items.append(("Abravanel Hall", a._day(when, today), a._clock(when), t, link["href"], (im.get("data-src") or im.get("data-lazy-src") or im.get("src") or "") if im else "", "", "", buy["href"] if buy else ""))
+    return _out(items, today)
+
+
+def wg_times(read):
+    """Wiseguys' month list has no set times; each act's own page does, for every night of the run."""
+    def go(text, today):
+        out, pages, failed = [], {}, 0
+        for r in read(text, today):
+            url = r["venueUrl"]
+            if url not in pages and failed < 4:
+                try:
+                    pages[url] = _a()._sv().fetch(url)
+                except Exception:
+                    pages[url], failed = "", failed + 1
+            times = list(dict.fromkeys(_re.findall(r'(?i)datetime="' + r["date"] + r'T(\d\d:\d\d)', pages.get(url, ""))))
+            out += [dict(r, time=_iso(r["date"] + "T" + t)[1]) for t in times] or [r]
+        return out
+    return go
 
 
 def tribe(room, page, strip=None, only=None):
@@ -395,7 +493,8 @@ SOURCES = [
     {"name": "Wiseguys Comedy Club + Wiseguys Ogden (calendar)", "parser": parse_wiseguys,
      "urls": [_WG, _WG + "/salt-lake-city/the-showroom", _WG + "/salt-lake-city/the-cabaret", _WG + "/salt-lake-city/the-rickles-room", _WG + "/ogden/historic-ogden"]},
     {"name": "Wiseguys Comedy Club (SeatEngine)", "parser": readers.seatengine("Wiseguys Comedy Club", _WG, TZ), "urls": ["https://downtown-slc-wiseguyscomedy-com.seatengine.com/events"]},
-    {"name": "Wiseguys Comedy Club (month list)", "parser": lambda t, d: _d().timed(parse_wiseguys_cal)(t, d), "may_be_empty": True, "urls": [_WG + "/calendar"]},
+    {"name": "Wiseguys Comedy Club (month list)", "parser": wg_times(parse_wiseguys_cal), "may_be_empty": True, "urls": [_WG + "/calendar"]},
+    {"name": "Abravanel Hall (Utah Symphony)", "parser": parse_symphony, "urls": ["https://utahsymphony.org/calendar/"]},
     {"name": "Abravanel Hall + Eccles Theater (ArtTix)", "parser": parse_arttix, "urls": [f"https://saltlakecountyarts.org/events/?paged={n}" for n in range(1, 12)]},
     {"name": "Kingsbury Hall (calendar)", "parser": parse_kingsbury, "urls": ["https://utahpresents.org/events/all-upcoming-events"]},
     {"name": "Egyptian Theatre Park City (calendar)", "parser": parse_egyptian, "urls": ["https://parkcityshows.com/shows-ticketing/upcoming-shows/events"]},
@@ -405,6 +504,9 @@ SOURCES = [
     {"name": "The Westerner (calendar)", "parser": tribe("The Westerner", "https://westernerslc.com/", _re.compile(r"(?i)^live music:\s*"), _re.compile(r"(?i)^live music:")),
      "urls": ["https://westernerslc.com/wp-json/tribe/events/v1/events?per_page=50"], "may_be_empty": True},
     {"name": "A Bar Named Sue + A Bar Named Sue on State (calendar)", "parser": parse_sue, "urls": ["https://www.abarnamedsue.com/events?format=json"]},
+    {"name": "Liquid Joe's (browser)", "parser": parse_liquidjoes, "browser": True, "urls": ["https://www.liquidjoes.net/upcoming-events"]},
+    {"name": "The Comedy Bar Park City (Eventbrite)", "parser": parse_comedybar, "urls": ["https://www.eventbrite.com/o/121782882296"]},
+    {"name": "Velour Live Music Gallery (calendar)", "parser": parse_velour, "urls": [_VELOUR.format(1)], "may_be_empty": True},
     {"name": "The Tavernacle (calendar)", "parser": parse_tavernacle, "urls": ["https://www.tavernacle.com/schedule"]},
     {"name": "Hopkins Brewing Company (calendar)", "parser": parse_hopkins, "urls": ["https://www.hopkinsbrewingcompany.com/music-events/"]},
 ]
@@ -413,23 +515,6 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # saltlakecity/captures/, and `python3 new_city.py readers saltlakecity` says which reader fits.
 CAPTURE = [
-    ("wg-page", "https://www.wiseguyscomedy.com/utah/salt-lake-city/the-rickles-room/e/hassan-phills"),
-    ("stateroom-page", "https://thestateroompresents.com/state-room-presents/the-discographers-bowie-birthday-bash"),
-    ("comedybar", "https://www.eventbrite.com/o/121782882296"),
-    ("liquidjoes-ts", "https://www.liquidjoes.net/upcoming-events", "browser"),
-    ("velour-api", "https://api.eventcalendarapp.com/events?id=10761&page=1&widgetUuid=02e112b7-44aa-41fc-9d2d-1d0fe0e960d0"),
-    ("velour-drawn", "https://velourlive.com/shows", "browser"),
-    ("arttix-1", "https://saltlakecountyarts.org/events/"),
-    ("arttix-9", "https://saltlakecountyarts.org/events/?paged=9"),
-    ("clubhouse-up", "https://www.clubhouseslc.com/upcoming-events?format=json"),
-    ("handlebar-home", "https://www.handlebarslc.com/live-music-new", "browser"),
-    ("covey", "https://www.provo.gov/448/Covey-Center-for-the-Arts"),
-    ("covey-tix", "https://covey-tickets.provo.gov/Events"),
-    ("peerys-all", "https://ogdenpet.com/events/", "browser"),
-    ("redbutte-up", "https://redbuttegarden.org/concerts/"),
-    ("murray-tix", "https://www.showpass.com/w/tickets/events/list/15795/", "browser"),
-    ("greenpig-ev", "https://thegreenpigpub.com/salt-lake-city-downtown-salt-lake-city-the-green-pig-pub-events"),
-    ("union-ev", "https://www.theunioneventcenter.com/", "browser"),
 ]
 
 
@@ -448,6 +533,7 @@ def tidy(rows):
         m = _AGE.search(t)
         if m and m.start() > 0:
             t, r["age"] = t[:m.start()], r.get("age") or m.group(1) + "+"
+        t = _re.sub(r"(?i)\(w/ (?:with|w/)?\s*(?:support|special guests?|musical guest)?:?\s+", "(w/ ", t)
         r["title"] = _re.sub(r"\s+", " ", _re.sub(r"(?i)\s+in salt lake city$", "", t)).strip()
         if r.get("time"):
             known.add((r["venue"], r.get("date"), r["title"].lower()))
