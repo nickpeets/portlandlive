@@ -17,7 +17,7 @@
   // Every city but Portland lives under its own path (Dec 17 2026, Nick: "same every new city"). Add a city
   // here and in CITIES below. Show and venue pages are prebuilt per city (<base>/show/<slug>/), so clean
   // addresses stay clean; band pages and the giveaway still ride the hash.
-  var CITY_PATHS = ['seattle','austin','bayarea','denver','losangeles','saltlakecity'];
+  var CITY_PATHS = ['seattle','austin','bayarea','denver','losangeles','saltlakecity','boise'];
   var mc = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), cb = mc && CITY_PATHS.indexOf(mc[1]) >= 0 ? '/' + mc[1] : '';
   if(!cb) return;
   var mine = new RegExp('^' + cb + '(\\/|$|[?#])');
@@ -2007,6 +2007,7 @@ html[data-sky="stars"] .results-wrap{background:none}
             <button type="button" class="city-opt" role="menuitemradio" data-city="den" aria-checked="false"><span class="city-dot city-dot-den" aria-hidden="true"></span><span class="city-txt"><b>Denver</b><em>Colorado</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="city-opt" role="menuitemradio" data-city="lax" aria-checked="false"><span class="city-dot city-dot-lax" aria-hidden="true"></span><span class="city-txt"><b>Los Angeles</b><em>California</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="city-opt" role="menuitemradio" data-city="slc" aria-checked="false"><span class="city-dot city-dot-slc" aria-hidden="true"></span><span class="city-txt"><b>Salt Lake City</b><em>Utah</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="city-opt" role="menuitemradio" data-city="boi" aria-checked="false"><span class="city-dot city-dot-boi" aria-hidden="true"></span><span class="city-txt"><b>Boise</b><em>Idaho</em></span><svg class="city-tick" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="var(--water-dd)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <div class="city-more">More cities coming. <a href="mailto:nick@rainorshows.com?subject=Rain%20Or%20Shows%20in%20my%20city">Want yours next?</a></div>
           </div>
         </div>
@@ -3605,7 +3606,8 @@ const CITIES = {
   bay: { code: 'BAY', name: 'Bay Area', base: '/bayarea', state: 'CA', region: 'California', tz: 'America/Los_Angeles' },
   den: { code: 'DEN', name: 'Denver', base: '/denver', state: 'CO', region: 'Colorado', tz: 'America/Denver' },
   lax: { code: 'LAX', name: 'Los Angeles', base: '/losangeles', state: 'CA', region: 'California', tz: 'America/Los_Angeles' },
-  slc: { code: 'SLC', name: 'Salt Lake City', base: '/saltlakecity', state: 'UT', region: 'Utah', tz: 'America/Denver' }
+  slc: { code: 'SLC', name: 'Salt Lake City', base: '/saltlakecity', state: 'UT', region: 'Utah', tz: 'America/Denver' },
+  boi: { code: 'BOI', name: 'Boise', base: '/boise', state: 'ID', region: 'Idaho', tz: 'America/Boise' }
 };
 // "in Seattle", but "in the Bay Area" (Jan 1 2027): use this after a small word, and .name alone everywhere else.
 function cityThe(c){ c = c || currentCity(); return (/\bArea$/.test(CITIES[c].name) ? 'the ' : '') + CITIES[c].name; }
@@ -17722,6 +17724,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-dot-den{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f0cf86'/%3E%3C/svg%3E") center/12px 15px no-repeat,#1b6ca8}
 .city-dot-lax{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23ffe3c2'/%3E%3C/svg%3E") center/12px 15px no-repeat,linear-gradient(#d4568c,#4a2570)}
 .city-dot-slc{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f4ead6'/%3E%3C/svg%3E") center/12px 15px no-repeat,linear-gradient(#9e1b32 50%,#264653 50%)}
+.city-dot-boi{background-color:#7a5c2e}
 .city-txt{flex:1 1 auto;display:flex;flex-direction:column}
 .city-txt b{font-family:'Bitter',serif;font-weight:700;font-size:17px}
 .city-txt em{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}

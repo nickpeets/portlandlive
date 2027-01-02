@@ -1,0 +1,5 @@
+-- Band alerts for Boise. Run once in the Supabase SQL Editor the day Boise goes live, after
+-- schema-band-alerts-cities.sql. Safe to run again. The first day only records a baseline, so nobody gets a flood.
+insert into public.band_alert_cities (base, name, file) values
+  ('/boise', 'Boise', '/boise/new-acts.json')
+on conflict (base) do update set name = excluded.name, file = excluded.file;

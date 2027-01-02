@@ -1,0 +1,64 @@
+name: Boise listings
+# From new_city.py. On boise-private it runs when the build files change and commits only there. The nightly
+# schedule runs only from main, so it starts by itself the day Boise is merged. It only ever commits boise/.
+"on":
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, claude/project-thread-nlivfo]
+    paths:
+      - build_city.py
+      - city_boise.py
+      - fetch_headless.py
+      - .github/workflows/boise.yml
+permissions:
+  contents: write
+concurrency:
+  group: refresh-boise
+  cancel-in-progress: false
+jobs:
+  boise:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The branch as it is now, not as it was when this build was queued: a build that waited behind
+          # another one started from the old listings and could not push (Jan 1 2027).
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install requests beautifulsoup4 python-dateutil curl_cffi pillow playwright
+      - name: Install headless Chromium (Continental and C-Boy's calendars are drawn by script)
+        continue-on-error: true
+        run: python3 -m playwright install chromium --with-deps
+      - name: Look at the pages in CAPTURE (saved to boise/captures)
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
+        run: python3 build_city.py boise --probe
+      - name: Build boise/shows.json
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
+          IMPACT_FTP_USER: ${{ secrets.IMPACT_FTP_USER }}
+          IMPACT_FTP_PASS: ${{ secrets.IMPACT_FTP_PASS }}
+        run: mkdir -p boise && python3 build_city.py boise 2>&1 | tee boise/build-log.txt
+      - name: Commit if changed
+        run: |
+          git config user.name "portlandlive-bot"
+          git config user.email "bot@portlandlive.local"
+          git add boise
+          git diff --staged --quiet && echo "no changes" && exit 0
+          git commit -m "Boise listings $(date -u +%F)"
+          pushed=0
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then pushed=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed, retrying"; sleep 5
+          done
+          if [ "$pushed" -ne 1 ]; then echo "::error::push failed after 3 attempts"; exit 1; fi
