@@ -1929,3 +1929,7 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 - 2027-01-01: Denver has light snow in place of rain (Nick's pick on a card), on the website, in the app and on the show and venue pages. Portland, Seattle and the Bay Area keep their rain; Austin keeps its stars.
 
 - 2027-01-01: Denver's pictures have light snow in place of rain: launch posts, cover, link preview, newsletter top, TONIGHT and On This Day. og/denver/snow.js draws it; live-drop.js makes it move and loop.
+
+- 2027-01-01: The Bay Area has fog drifting through in place of rain (Nick's pick on a card), over the same gold into blue sunset, on the website, in the app and on the show and venue pages. Portland and Seattle keep their rain.
+
+- 2027-01-01: The Bay Area's pictures have the fog too: Facebook cover, link preview, newsletter top, TONIGHT, On This Day and the launch posts. og/bayarea/fog.js draws it, with the words kept clear.
