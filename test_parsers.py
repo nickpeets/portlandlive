@@ -2832,18 +2832,18 @@ def new_city_check():
             os.makedirs(os.path.join(d, os.path.dirname(f)), exist_ok=True); shutil.copy(os.path.join(here, f), os.path.join(d, f))
         os.makedirs(os.path.join(d, "supabase"))
         n = runpy.run_path(os.path.join(d, "new_city.py"))
-        rd, put = n["rd"], ("boise", "Boise", "ID", "Idaho", "BOI", "America/Boise", "43.6150,-116.2023", "836,837")
+        rd, put = n["rd"], ("spokane", "Spokane", "WA", "Washington", "GEG", "America/Los_Angeles", "47.6588,-117.4260", "836,837")
         with contextlib.redirect_stdout(io.StringIO()):
             n["start"](*put); one = rd("index.html"); n["start"](*put)
             twice = rd("index.html") == one
-            private = "noindex" in rd("boise/index.html") and "LISTED = False" in rd("city_boise.py") and "'boi'" not in one
-            n["open_city"]("boise"); n["open_city"]("boise")
-        s, page = rd("index.html"), rd("boise/index.html")
-        ok = (twice and private and one.count("base: '/boise'") == 1 and one.count('data-city="boi"') == 1 and "'boise'" in rd("404.html")
-              and "Austin" not in page and "noindex" not in page and 'rel="canonical" href="https://rainorshows.com/boise/"' in page
-              and "'boi']" in s and s.count('<a href="/boise/">') == 1 and rd("robots.txt").count("/boise/") == 1
-              and "austin" not in rd(".github/workflows/boise.yml") and "LISTED = True" in rd("city_boise.py"))
-        compile(rd("city_boise.py"), "city_boise.py", "exec")
+            private = "noindex" in rd("spokane/index.html") and "LISTED = False" in rd("city_spokane.py") and "'geg'" not in one
+            n["open_city"]("spokane"); n["open_city"]("spokane")
+        s, page = rd("index.html"), rd("spokane/index.html")
+        ok = (twice and private and one.count("base: '/spokane'") == 1 and one.count('data-city="geg"') == 1 and "'spokane'" in rd("404.html")
+              and "Austin" not in page and "noindex" not in page and 'rel="canonical" href="https://rainorshows.com/spokane/"' in page
+              and "'geg']" in s and s.count('<a href="/spokane/">') == 1 and rd("robots.txt").count("/spokane/") == 1
+              and "austin" not in rd(".github/workflows/spokane.yml") and "LISTED = True" in rd("city_spokane.py"))
+        compile(rd("city_spokane.py"), "city_spokane.py", "exec")
         g = n["suggest"]("Room", "https://room.com/shows/", '<iframe src="https://calendar.google.com/calendar/embed?src=abc%40group.calendar.google.com&ctz=x">') or ""
         q = n["suggest"]("Room", "https://room.com/shows", "Static.SQUARESPACE_CONTEXT") or ""
         h = n["suggest"]("Room", "https://room.com/", '<div class="rhpSingleEvent"><a href="https://room.com/event/a-band/the-room/reno-nevada/">') or ""

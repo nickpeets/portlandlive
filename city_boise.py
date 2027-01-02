@@ -420,6 +420,9 @@ def tidy(rows):
             t = _re.sub(r"(?i)\s*-\s*garden suite$", "", t)
             r["ticketUrl"], r["venueUrl"], r["price"] = "", "https://www.idahobotanicalgarden.org/series/outlaw-field-concert-series/", None
             r["time"] = "7:00 PM"
+        if "/10336969/" in (r.get("imageUrl") or ""):      # Jamie Lissow's poster says February 16; the show is January 16 (ticket page, Jan 2 2027)
+            r["imageUrl"] = ""
+        t = _re.sub(r"(\b[\w' ]{3,}), \1(?=[,)])", r"\1", t)      # an act named twice in a row on the bill
         r["title"] = _re.sub(r"\s+", " ", _name(t)).strip()
         keep.append(r)
     # The Egyptian's list has set times; the promoter's copy of the same night has the doors.
