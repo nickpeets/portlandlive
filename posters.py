@@ -48,8 +48,8 @@ CARD_PAGES = {   # where a room's shows have pictures when the address we list t
 }
 CONTENT_IMG = {"laughscomedyclub.com": "img[src*='/uploads/']"}   # sites with no og:image whose page holds only its own poster
 
-JUNK = re.compile(r"(?i)logo[^/]*$|partner-logos/|sitesv-images-rt/|favicon|placeholder|branding|wordmark|empty_image|default[-_.]|/icons?[/_-]|site-?icon|loading|blank\.|spinner|twitter-card|hawkshead|/og-image\.|[-_]share\.\w+$|/tr\?id=|"
-                  r"avatar|gravatar|pixel|\.svg(\?|$)|\.gif(\?|$)|cropped-\d+x\d+")
+JUNK = re.compile(r"(?i)logo[^/]*$|partner-logos/|sitesv-images-rt/|favicon|placeholder|branding|wordmark|empty_image|default[-_.]|/icons?[/_-]|site-?icon|loading|blank\.|spinner|twitter-card|hawkshead|/og-image[./]|[-_]share\.\w+$|/tr\?id=|"
+                  r"avatar|gravatar|pixel|\.svg(\?|$)|\.gif(\?|$)|cropped-\d+x\d+|squarespace\.com/static/58fe878cbf629aa913a482bf/\w+/\w+/\d+/?$")
 STOCK = re.compile(r"//s1\.ticketm\.net/dam/c/")      # Ticketmaster's stock crowd shot, not a poster
 ACT_PHOTO = re.compile(r"//s1\.ticketm\.net/dam/a/|static\.spotapps\.co/|files\.elfsightcdn\.com/|timelyapp-static\.time\.ly/|images\.zoogletools\.com/")
 SOCIAL = re.compile(r"(?i)(^|\.)(facebook|fb|instagram|twitter|x|tiktok|youtube|youtu|spotify|google|apple|yelp|linktr|threads|soundcloud|"

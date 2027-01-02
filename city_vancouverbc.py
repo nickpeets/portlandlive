@@ -31,7 +31,7 @@ TONIGHT_ROOMS = [
 TONIGHT_COLORS = ((191, 58, 34), (12, 44, 82))   # a freighter-red ticket, the inlet after dark
 TONIGHT_ACCENT = (191, 238, 228)
 FAR_AREAS = [("Abbotsford", "49.0504,-122.3045", 9), ("Squamish", "49.7016,-123.1558", 9)]              # Further Out: (town, "lat,lon", miles), its own suburbs and nearby spots, never another big city (see city_seattle.py)
-FAR_ROOMS = {"Abbotsford Centre", "Brackendale Art Gallery", "Chilliwack Cultural Centre"}          # ...and the rooms there; the build log lists the ones we don't carry
+FAR_ROOMS = {"Rogers Forum", "Brackendale Art Gallery", "Chilliwack Cultural Centre", "Clarke Theatre", "Tradex"}          # ...and the rooms there; the build log lists the ones we don't carry
 FAR_NEAR = set()           # small rooms 20+ miles out that are already in the feed
 CENTER = "49.2812,-123.1187"
 RADIUS = 25
@@ -43,6 +43,10 @@ VENUES = {
     "Anvil Theatre": ("New Westminster", "777 Columbia St, New Westminster, BC V3M 1B6", "https://anviltheatre.ca/"),
     "Blue Light Studio": ("East Village", "1839 Franklin St, Vancouver, BC V5L 1P9", "https://www.eventbrite.ca/o/blue-light-sessions-and-jumpattack-records-11058569886"),
     "Chilliwack Cultural Centre": ("Chilliwack", "9201 Corbould St, Chilliwack, BC V2P 4A6", "https://www.chilliwackculturalcentre.ca/events"),
+    "Clarke Theatre": ("Mission", "33700 Prentis Ave, Mission, BC V2V 2J7", ""),
+    "LanaLou's": ("Railtown", "362 Powell St, Vancouver, BC V6A 1G4", ""),
+    "Rogers Forum": ("Abbotsford", "33800 King Rd, Abbotsford, BC V2S 8H8", "https://rogersforum.com/"),
+    "Tradex": ("Abbotsford", "1190 Cornell St, Abbotsford, BC V2T 6H5", "https://tradex.ca/"),
     "China Cloud": ("Chinatown", "524 Main St, Vancouver, BC V6A 2T9", ""),
     "Comedy After Dark": ("Gastown", "117 W Pender St, Vancouver, BC V6B 1S4", "https://comedyafterdark.ca/upcoming-shows"),
     "Donegal's Irish House": ("Surrey", "12054 96 Ave, Surrey, BC V3V 1W3", "https://donegals.pub/live-music"),
@@ -145,7 +149,7 @@ def _b():
 
 
 _SKIP = _re.compile(r"(?i)karaok[ei]|\btrivia\b|\bbingo\b|\bpoker\b|\bclosed\b|private (?:event|party|function)|\bworkshop\b|\bclass(?:es)?\b|gift card|male revue|\bauditions?\b|\bufc\b|\brecital\b|watch party|"
-                    r"wrestling|screening|double feature|\(\d{4}\)|\bmovie\b|paint night|craft circle|speed dating|date my mate|drop-in|\brental\b|open house|tattoo|flea market|members only")
+                    r"wrestling|screening|double feature|\(\d{4}\)|\bmovie\b|paint night|craft circle|speed dating|date my mate|drop-in|\brental\b|open house|tattoo|flea market|members only|\bbfl \d|wrestlecore|^vimff|^tons of money|^the drowning girls")
 
 
 def _out(items, today, comedy=False):
@@ -163,13 +167,23 @@ def _iso(s):
     return city_saltlakecity._iso(s)
 
 
+# The Rickshaw also lists the nights it puts on in other rooms. Its picture says so ("AT THE COBALT"), and its ticket
+# link usually does; these two only say it in the picture.
+_RICKSHAW_ELSEWHERE = {"boogie-belgique": "The Cobalt Cabaret", "strangelove-the-depeche-mode-experience-4": "Commodore Ballroom"}
+
+
+def _rickshaw_room(link, buy):
+    slug = link.rstrip("/").rsplit("/", 1)[-1]
+    return _RICKSHAW_ELSEWHERE.get(slug) or ("LanaLou's" if "lanalou" in buy else "The Cobalt Cabaret" if _re.search(r"cobalt", buy) else "Rickshaw Theatre")
+
+
 def parse_rickshaw(text, today):
     """The Rickshaw's own list. It gives no times."""
     a, items = _a(), []
     for c in a._soup(text).select("article.listing_block"):
         link, im, buy = c.select_one(".listing_title a[href]"), c.select_one("img[src]"), c.select_one("a.listing_link[href]")
         if link:
-            items.append(("Rickshaw Theatre", a._day(_re.sub(r"(\d)(?:st|nd|rd|th)\b", r"\1", a._txt(c.select_one(".listing_date"))), today), "", _with(a._txt(link), a._txt(c.select_one(".listing_presented"))), link["href"],
+            items.append((_rickshaw_room(link["href"], buy["href"] if buy else ""), a._day(_re.sub(r"(\d)(?:st|nd|rd|th)\b", r"\1", a._txt(c.select_one(".listing_date"))), today), "", _with(a._txt(link), a._txt(c.select_one(".listing_presented"))), link["href"],
                           _re.sub(r"-\d+x\d+(?=\.\w+$)", "", im["src"]) if im else "", "", "", buy["href"] if buy else ""))
     return _out(items, today)
 
@@ -568,7 +582,7 @@ def parse_civic(text, today):
 
 
 _PRES = _re.compile(r"(?i)^(?:playhouse|blueprint|propagate|stacked|mrg live|live nation|timbre concerts)\s+pres(?:ents?|\.)?\s*:?\s*(?=\S)|\s*\*+\s*sold out\s*\*+|\s*\(sold out\)$|\s*[-\u2013,]?\s*(?:live )?in vancouver$|\s+with (?:special )?guests?$")
-_PROMOTER = _re.compile(r"timbreconcerts\.com|thisisblueprint\.com|theinfidelsjazz\.ca|vancouvercivictheatres\.com")
+_PROMOTER = _re.compile(r"timbreconcerts\.com|rickshawtheatre\.com/show_listings/strangelove|thisisblueprint\.com|theinfidelsjazz\.ca|vancouvercivictheatres\.com")
 _COMMON = set("the a an and of at in on for with w feat ft live tour presents pres night party show dj set band trio quartet music special guest guests vancouver 2027 concert dance".split())
 
 
@@ -584,11 +598,32 @@ def _tidy_title(t, venue):
     return t.strip(" -\u2013")
 
 
+_BLANK_PIC = _re.compile(r"static1\.squarespace\.com/static/58fe878cbf629aa913a482bf/\w+/\w+/\d+/?$|chilliwackculturalcentre\.ca/.*/og-image/|b7c617882f49e0ba7f82730e43e07a|00/13/73/24/63_Listings")
+_CLUB_NIGHT = _re.compile(r"(?i)^(?:for real fridays|wya\?|heart beatz|club for a cause|happy ending fridays)")   # its ticket page shows only the promoter's logo
+
+
+def _wrong(r):
+    """A listing that is a mistake: on the room's own page, or sold at two rooms after a move."""
+    t, v, u = r.get("title") or "", r.get("venue"), r.get("venueUrl") or ""
+    return bool(_re.search(r"(?i)^postponed\b|^cancell?ed\b", t)
+                or "events/just-for-laughs-vancouver-" in u                      # the festival's own list has these, at the right theatre
+                or (v == "Fox Cabaret" and "/jfl/campcomedy" in u)               # the Fox's page has it a day late; its poster and the festival say Feb 18
+                or (v == "The Pearl" and "FERMENTING DREGS" in t.upper()))       # April 23: Ticketmaster now sells it at the Commodore
+
+
 def tidy(rows):
     """The city's own title rules, and a promoter's listing joined to the room's own when both have the night."""
     words = lambda t: {w for w in _re.findall(r"[a-z0-9\u00c0-\u024f@]+", (t or "").lower()) if w not in _COMMON}
+    act = lambda t: words(_re.split(r" \(w/| - ", t or "")[0])
     keep, nights = [], {}
     for r in rows:
+        if _wrong(r):
+            continue
+        if r.get("venue") == "Harbour Event Centre" and (r.get("title") or "").upper() == "LOST IN DREAMS":   # the promoter's festival, out at Tradex
+            r["venue"], r["neighborhood"], r["address"] = ("Tradex",) + VENUES["Tradex"][:2]
+        pic = r.get("imageUrl") or ""
+        if _BLANK_PIC.search(pic) or ("i.ticketweb.com" in pic and _CLUB_NIGHT.search(r.get("title") or "")):
+            r["imageUrl"] = ""
         r["title"] = _tidy_title(r.get("title"), r.get("venue"))
         if r["title"] and not _re.search(r"(?i)^dinner show$|heatley-oke|no shows?\b", r["title"]):
             nights.setdefault((r.get("venue"), r.get("date")), []).append(r)
@@ -596,7 +631,7 @@ def tidy(rows):
         own = [r for r in rs if not _PROMOTER.search(r.get("venueUrl") or "")]
         for r in [x for x in rs if x not in own]:
             w = words(r["title"])
-            twin = next((o for o in own if w & words(o["title"]) and (len(w & words(o["title"])) >= min(2, len(w), len(words(o["title"]))))), None)
+            twin = next((o for o in own if w & words(o["title"]) and (act(r["title"]) and act(r["title"]) <= words(o["title"]) or len(w & words(o["title"])) >= min(2, len(w), len(words(o["title"]))))), None)
             if twin is None and venue == "The Heatley":
                 twin = next((o for o in own if "INFIDELS" in o["title"].upper()), None)
                 if twin:
