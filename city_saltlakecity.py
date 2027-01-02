@@ -73,6 +73,7 @@ VENUES = {
     "Sky SLC": ("Downtown", "149 W Pierpont Ave, Salt Lake City, UT 84101", "https://skyslc.com/"),
     "Soundwell": ("Downtown", "149 W 200 S, Salt Lake City, UT 84101", "https://www.soundwellslc.com/"),
     "Clubhouse on South Temple": ("East Downtown", "850 E South Temple, Salt Lake City, UT 84102", "https://www.clubhouseslc.com/upcoming-events"),
+    "Leatherheads Sports Bar": ("Draper", "12147 S State St, Draper, UT 84020", "https://www.24tix.com/venue/yzsb4i42mjajbjtsvzd6d55ioy"),
     "The State Room": ("Downtown", "638 S State St, Salt Lake City, UT 84111", "https://thestateroompresents.com/"),
     "The Tavernacle": ("Downtown", "50 W Broadway, Salt Lake City, UT 84101", "https://www.tavernacle.com/"),
     "The Union": ("Fairpark", "235 N 500 W, Salt Lake City, UT 84116", "https://www.theunioneventcenter.com/"),
@@ -178,15 +179,35 @@ def parse_eventlive(room, page):
     return read
 
 
+_SR_SUP = {}               # show page -> its support acts, which only the front page names
+
+
 def parse_stateroom(text, today):
-    """The State Room Presents: its two rooms, and what it puts on at the Eccles and elsewhere. No set times on the list."""
-    a, items = _a(), []
-    for v in a._soup(text).select(".up-venue"):
-        c = v.find_parent("div", class_="row")
-        link, buy, room = c.select_one(".up-title a[href]"), c.select_one(".up-link a[href]"), clean_tm_venue(a._txt(v))
+    """The State Room Presents: its two rooms, and what it puts on at the Eccles. The full list has every show with its
+    picture; the front page stops after a month but names the support. Neither gives set times."""
+    a, items, site = _a(), [], "https://thestateroompresents.com"
+    soup = a._soup(text)
+    for c in soup.select(".up-title a[href]"):
+        _SR_SUP[c["href"]] = a._txt(c.find_parent("div", class_="row").select_one(".up-subtitle"))
+    for c in soup.select(".allevents-event"):
+        link, im, buy, room = c.select_one(".allevents-title a[href]"), c.select_one("img[src]"), c.select_one(".allevents-link a[href]"), clean_tm_venue(a._txt(c.select_one(".allevents-venue2")))
         if link and room in VENUES:
-            items.append((room, a._day(a._txt(c.select_one(".up-date")), today), "", _with(_re.sub(r"^\[[^\]]*\]\s*", "", a._txt(link)), a._txt(c.select_one(".up-subtitle"))), "https://thestateroompresents.com" + link["href"],
-                          "", "", "", buy["href"] if buy else ""))
+            items.append((room, a._day(a._txt(c.select_one(".allevents-date")), today), "", _with(_re.sub(r"^\[[^\]]*\]\s*", "", a._txt(link)), _SR_SUP.get(link["href"])),
+                          site + link["href"], im["src"] if im else "", "", "", buy["href"] if buy else ""))
+    return _out(items, today)
+
+
+def parse_clubhouse(text, today):
+    """The Clubhouse on South Temple's own list, its concerts only. A 3 PM start is when it opens for set-up, not the show."""
+    import json as _json
+    import datetime as _dt
+    import zoneinfo
+    items, page = [], "https://www.clubhouseslc.com"
+    for e in _json.loads(text).get("items") or []:
+        t = _a()._sv()._unhtml(e.get("title") or "").strip()
+        if _re.search(r"(?i)candlelight|jazz|concert|comedy|live music", t) and e.get("startDate"):
+            d = _dt.datetime.fromtimestamp(e["startDate"] / 1000, zoneinfo.ZoneInfo(TZ))
+            items.append(("Clubhouse on South Temple", d.date(), "" if d.hour < 17 else d.strftime("%I:%M %p").lstrip("0"), t, page + (e.get("fullUrl") or ""), e.get("assetUrl") or "", "", "", ""))
     return _out(items, today)
 
 
@@ -487,10 +508,11 @@ SOURCES = [
     {"name": "The Urban Lounge (24tix, browser)", "parser": tix_widget("The Urban Lounge", "https://www.theurbanloungeslc.com/"), "browser": True, "urls": ["https://www.theurbanloungeslc.com/"]},
     {"name": "Metro Music Hall (24tix, browser)", "parser": tix_widget("Metro Music Hall", "https://www.metromusichall.com/"), "browser": True, "urls": ["https://www.metromusichall.com/"]},
     {"name": "International Artist Lounge (24tix)", "parser": tix_page("International Artist Lounge"), "urls": ["https://www.24tix.com/venue/2wyc2qkxdneinjqaxfl2agbnjm"]},
+    {"name": "Leatherheads Sports Bar (24tix)", "parser": tix_page("Leatherheads Sports Bar"), "may_be_empty": True, "urls": ["https://www.24tix.com/venue/yzsb4i42mjajbjtsvzd6d55ioy"]},
     {"name": "The DLC (24tix)", "parser": tix_page("The DLC"), "urls": ["https://www.24tix.com/venue/daemnhnduracjklhmlzcfoqtgq"]},
     {"name": "Soundwell (calendar)", "parser": parse_eventlive("Soundwell", "https://www.soundwellslc.com/events/"), "urls": ["https://www.soundwellslc.com/events/"]},
     {"name": "Sky SLC (calendar)", "parser": parse_eventlive("Sky SLC", "https://skyslc.com/events/"), "urls": ["https://skyslc.com/events/"]},
-    {"name": "The State Room + The Commonwealth Room (calendar)", "parser": lambda t, d: _d().timed(parse_stateroom)(t, d), "urls": ["https://thestateroompresents.com/state-room-presents", "https://thestateroompresents.com/"]},   # the front page alone stops after a month
+    {"name": "The State Room + The Commonwealth Room (calendar)", "parser": lambda t, d: _d().timed(parse_stateroom)(t, d), "urls": ["https://thestateroompresents.com/", "https://thestateroompresents.com/state-room-presents"]},   # front page first: it names the support
     {"name": "Wiseguys Comedy Club + Wiseguys Ogden (calendar)", "parser": parse_wiseguys,
      "urls": [_WG, _WG + "/salt-lake-city/the-showroom", _WG + "/salt-lake-city/the-cabaret", _WG + "/salt-lake-city/the-rickles-room", _WG + "/ogden/historic-ogden"]},
     {"name": "Wiseguys Comedy Club (SeatEngine)", "parser": readers.seatengine("Wiseguys Comedy Club", _WG, TZ), "urls": ["https://downtown-slc-wiseguyscomedy-com.seatengine.com/events"]},
@@ -509,7 +531,7 @@ SOURCES = [
     {"name": "The Comedy Bar Park City (Eventbrite)", "parser": parse_comedybar, "urls": ["https://www.eventbrite.com/o/121782882296"]},
     {"name": "Velour Live Music Gallery (calendar)", "parser": parse_velour, "urls": [_VELOUR.format(1)], "may_be_empty": True},
     {"name": "The Tavernacle (calendar)", "parser": parse_tavernacle, "urls": ["https://www.tavernacle.com/schedule"]},
-    {"name": "Clubhouse on South Temple (calendar)", "parser": readers.squarespace("Clubhouse on South Temple", "https://www.clubhouseslc.com/upcoming-events"), "may_be_empty": True, "urls": ["https://www.clubhouseslc.com/upcoming-events?format=json"]},
+    {"name": "Clubhouse on South Temple (calendar)", "parser": parse_clubhouse, "may_be_empty": True, "urls": ["https://www.clubhouseslc.com/upcoming-events?format=json"]},
     {"name": "Hopkins Brewing Company (calendar)", "parser": parse_hopkins, "urls": ["https://www.hopkinsbrewingcompany.com/music-events/"]},
 ]
 
@@ -517,11 +539,6 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # saltlakecity/captures/, and `python3 new_city.py readers saltlakecity` says which reader fits.
 CAPTURE = [
-    ("leatherheads-24tix", "https://www.24tix.com/events/7p3cd6bgfnbahi4avk53qeie5e"),
-    ("clubhouse", "https://www.clubhouseslc.com/upcoming-events?format=json"),
-    ("aces", "https://aceshighsaloon.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("pearl", "https://thepearlonmain.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("state-room-full", "https://thestateroompresents.com/state-room-presents"),
 ]
 
 
