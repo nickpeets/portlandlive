@@ -2,11 +2,10 @@
 // drops always match. Run: node og/denver/raindrop_scene.js   writes raindrop-bg.jpg, raindrop-big.jpg, tonight-bg.jpg, drop.png and assets/drop-den.png
 const {chromium}=require('playwright');const fs=require('fs');const R=require('path').join(__dirname,'../../');
 const b64=f=>fs.readFileSync(R+f).toString('base64');
-const CR='#efe2c4',BG='#4a241b',SKY='linear-gradient(180deg,#2f80b9 0,#457ba3 420px,#7f625c 800px,#763928 980px,#4a241b 1150px)',RAIN='#dbeaf3',INK=CR;
-const rain=(keep)=>{let o='',sd=23;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
- for(let i=0;i<60;i++){const x=rnd()*1180,y=rnd()*1160,l=30+rnd()*40;if(x>20&&x<1060&&y>520)if(x>110&&x<985)continue;if(y<170&&x<500)continue;o+=`<line x1="${x}" y1="${y}" x2="${x-l*.28}" y2="${y+l}" stroke="${RAIN}" stroke-width="5" stroke-linecap="round" opacity=".28"/>`}return o};
+const CR='#efe2c4',BG='#4a241b',SKY='linear-gradient(180deg,#2f80b9 0,#457ba3 420px,#7f625c 800px,#763928 980px,#4a241b 1150px)',INK=CR;
+const SNOW=require('./snow.js')(1080,1350,210,23,[[50,50,520,170],[100,505,985,1200],[50,1200,1030,1300]]);
 const page=(drop,k,cy)=>`<style>@font-face{font-family:A;src:url(data:font/ttf;base64,${b64('assets/AlfaSlabOne.ttf')})}@font-face{font-family:B;src:url(data:font/ttf;base64,${b64('assets/BarlowCondensed-SemiBold.ttf')})}body{margin:0;background:${SKY};color:${CR};font-family:B}.a{position:absolute}.s{font-family:A}</style>
-<svg class=a width=1080 height=1350>${rain()}</svg>${drop?`<svg class=a width=1080 height=1350><path d="M540 176C598 300 784 412 784 590A244 244 0 0 1 296 590C296 412 482 300 540 176Z" transform="translate(${540-540*k} ${cy-176*k}) scale(${k})" fill="none" stroke="none" stroke-width="${14/k}" stroke-linejoin="round"/></svg><img class=a src="${drop}" style="left:${540-246*k}px;top:${cy}px;width:${492*k}px">`:''}
+<svg class=a width=1080 height=1350>${SNOW}</svg>${drop?`<svg class=a width=1080 height=1350><path d="M540 176C598 300 784 412 784 590A244 244 0 0 1 296 590C296 412 482 300 540 176Z" transform="translate(${540-540*k} ${cy-176*k}) scale(${k})" fill="none" stroke="none" stroke-width="${14/k}" stroke-linejoin="round"/></svg><img class=a src="${drop}" style="left:${540-246*k}px;top:${cy}px;width:${492*k}px">`:''}
 <img class=a src="data:image/png;base64,${b64('logo_raindrop.png')}" style="left:72px;top:72px;width:76px"><div class="a s" style="left:166px;top:88px;font-size:36px;color:${INK}">RAIN OR SHOWS</div>
 <div class="a s" style="left:72px;top:1226px;font-size:36px">GO SEE LIVE MUSIC!</div><div class=a style="right:72px;top:1232px;font-size:36px">rainorshows.com/denver</div>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});

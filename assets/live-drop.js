@@ -176,18 +176,22 @@ function night(g, sky, w, h, t){
   }
   g.globalAlpha = 1;
 }
-// A snow city's card: light snow in place of rain (the page's is assets/page-snow.js).
-function snow(g, w, h, t, r){
-  var R = rng(r * 7919 + 11), n = Math.min(150, w * h / 2400), i; g.fillStyle = '#fff';
-  for(i = 0; i < n; i++){ var z = R(), x = R() * w, y = mod(R() * (h + 12) + t * (16 + z * 34), h + 12) - 6, p = R() * TAU;
-    g.globalAlpha = .35 + z * .5; g.beginPath(); g.arc(mod(x + sin(t * (.5 + z * .5) + p) * (8 + z * 10), w), y, 1 + z * 2.1, 0, TAU); g.fill(); }
+// A snow city has light snow in place of rain (the page's is assets/page-snow.js). much: 1 = normal. loop: seconds; then each flake comes as a
+// column of equal ones that step into each other's place, so the last frame meets the first.
+function snow(g, w, h, t, r, much, loop){
+  var R = rng(r * 7919 + 11), n = Math.min(150, w * h / 2400) * much, run = h + 12, i, j; g.fillStyle = '#fff';
+  for(i = 0; i < n;){ var z = R(), x0 = R() * w, y0 = R() * run, p = R() * TAU, v = 16 + z * 34, c = loop ? Math.max(1, Math.round(run / (v * loop))) : 1, f = .5 + z * .5;
+    if(loop){ v = run / c / loop; f = TAU / loop * Math.max(1, Math.round(f * loop / TAU)); }
+    g.globalAlpha = .35 + z * .5; var x = mod(x0 + sin(t * f + p) * (8 + z * 10), w);
+    for(j = 0; j < c; j++, i++){ g.beginPath(); g.arc(x, mod(y0 + j * run / c + t * v, run) - 6, 1 + z * 2.1, 0, TAU); g.fill(); } }
   g.globalAlpha = 1;
 }
 // w, h: css px. o: { cx, cy, h } where the drop sits (0-1 of the box, h = its height); for social videos also
 // clear (nothing behind the drop), rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ.
 function paint(g, city, w, h, o, t, r, A){
-  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 || ((C.sky || C.snow) && !o.clear) ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
-  if(o.clear) g.clearRect(0, 0, w, h); else if(C.sky) night(g, C.sky, w, h, t); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); if(C.snow && o.rain !== 0) snow(g, w, h, t, r); }
+  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 || C.snow || (C.sky && !o.clear) ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
+  if(o.clear) g.clearRect(0, 0, w, h); else if(C.sky) night(g, C.sky, w, h, t); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
+  if(C.snow && o.rain !== 0) snow(g, w, h, t, r, o.rain || 1, o.loop);
   g.strokeStyle = g.fillStyle = C.rain; g.lineCap = 'round';
   for(i = 0; i < n; i++){
     var z = rr(), l = (11 + z * 13) * S, v = (120 + z * 130) * S, run = h + 90; if(o.loop) v = Math.max(1, Math.round(v * o.loop / run)) * run / o.loop; var d = mod(rr() * run + t * v, run), x0 = rr() * (w + h * .3), y = d - 40, x = x0 - y * .27;
