@@ -1,9 +1,9 @@
 {
-  "generated": "2027-01-02T09:16:45+00:00",
+  "generated": "2027-01-02T09:23:33+00:00",
   "city": "Boise",
   "source": "Ticketmaster + venue feeds",
   "counts": {
-    "venue feed": 247,
+    "venue feed": 283,
     "ticketmaster": 80
   },
   "health": {
@@ -18,7 +18,24 @@
       }
     ]
   },
-  "festivals": [],
+  "festivals": [
+    {
+      "slug": "treefort-2027",
+      "name": "Treefort Music Fest",
+      "edition": "15",
+      "start": "2027-03-31",
+      "end": "2027-04-04",
+      "neighborhood": "Downtown",
+      "url": "https://treefortmusicfest.com/",
+      "imageUrl": "",
+      "blurb": "Five days of music all over downtown Boise, for the 15th year. Modest Mouse, Orville Peck, Courtney Barnett and Thee Sacred Souls are in the first wave of more than 180 acts, with more to come.",
+      "free": false,
+      "sets": 0,
+      "venues": 0,
+      "upcoming": 0,
+      "acts": 27
+    }
+  ],
   "shows": [
     {
       "title": "Nick Mattera",
@@ -38,6 +55,24 @@
       "firstSeen": "2027-01-02"
     },
     {
+      "title": "ComedySportz",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-01-02",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/comedysportz",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17086/CSz_at_GR__6_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 2,
+      "ak": [
+        "comedysportz"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
       "title": "Casual Frequencies",
       "venue": "Hap Hap Lounge",
       "neighborhood": "Downtown",
@@ -48,14 +83,14 @@
       "imageUrl": "",
       "age": "21+",
       "ticketer": null,
-      "id": 2,
+      "id": 3,
       "ak": [
         "casual frequencies"
       ],
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Free Stand-Up Comedy Show",
+      "title": "Not to B!tch",
       "venue": "Liquid Laughs Underground",
       "neighborhood": "Downtown",
       "address": "405 S 8th St, Boise, ID 83702",
@@ -67,7 +102,10 @@
       "ticketUrl": "https://events.humanitix.com/not-to-b-tch-01-02",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 3,
+      "id": 4,
+      "ak": [
+        "not to b tch"
+      ],
       "firstSeen": "2027-01-02"
     },
     {
@@ -83,7 +121,7 @@
       "price": "$10",
       "ticketUrl": "https://www.ticketweb.com/event/braided-waves-night-skill-the-neurolux-lounge-tickets/14446014?theme=nrlx",
       "ticketer": "ticketweb",
-      "id": 4,
+      "id": 5,
       "ak": [
         "braided waves",
         "street echos"
@@ -101,7 +139,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1791992371238-A9ULSJALRQHZDZQEH5QE/Web+pics+%2841%29.png",
       "age": "",
       "ticketer": null,
-      "id": 5,
+      "id": 6,
       "ak": [
         "almost famous"
       ],
@@ -118,7 +156,7 @@
       "imageUrl": "",
       "age": "21+",
       "ticketer": null,
-      "id": 6,
+      "id": 7,
       "firstSeen": "2027-01-02"
     },
     {
@@ -132,7 +170,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1791992464135-SHNJSL4O8WG60LC1I5U6/Web+pics+%2840%29.png",
       "age": "",
       "ticketer": null,
-      "id": 7,
+      "id": 8,
       "ak": [
         "brett reid rob harding"
       ],
@@ -149,7 +187,7 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 8,
+      "id": 9,
       "firstSeen": "2027-01-02"
     },
     {
@@ -165,7 +203,7 @@
       "price": "Free",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 9,
+      "id": 10,
       "firstSeen": "2027-01-02"
     },
     {
@@ -179,7 +217,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796305823484-QXOHU0SHLFZ1BQ9ASSPT/Web+pics+%2884%29.png",
       "age": "",
       "ticketer": null,
-      "id": 10,
+      "id": 11,
       "ak": [
         "tylor"
       ],
@@ -199,7 +237,7 @@
       "ticketUrl": "https://www.eventbrite.com/e/laugh-your-tits-off-tickets-1991954498527?aff=oddtdtcreator",
       "contentType": "comedy",
       "ticketer": "eventbrite",
-      "id": 11,
+      "id": 12,
       "firstSeen": "2027-01-02"
     },
     {
@@ -213,7 +251,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1795882128572-07EQABPM0JE704HE4ODC/Web+pics+%2879%29.png",
       "age": "",
       "ticketer": null,
-      "id": 12,
+      "id": 13,
       "ak": [
         "sisters in songwriting"
       ],
@@ -230,7 +268,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/665f59015345cb4ea74107be/1798660007677-ZIFR5YP1S62LAFQR4FZB/WEBSITE+TCT.png",
       "age": "",
       "ticketer": null,
-      "id": 13,
+      "id": 14,
       "ak": [
         "tree city travelers"
       ],
@@ -249,7 +287,7 @@
       "price": "Free",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 14,
+      "id": 15,
       "firstSeen": "2027-01-02"
     },
     {
@@ -265,7 +303,7 @@
       "price": "Free",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 15,
+      "id": 16,
       "firstSeen": "2027-01-02"
     },
     {
@@ -279,7 +317,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1795297206341-NVCEER3Q22T766UXKKKE/Web+pics+%2873%29.png",
       "age": "",
       "ticketer": null,
-      "id": 16,
+      "id": 17,
       "ak": [
         "smooth avenue"
       ],
@@ -296,9 +334,31 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 17,
+      "id": 18,
       "ak": [
         "jens jazz"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Daniel Eachus",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-01-07",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/show/daniel-eachus-2027-01-07/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/6f56386f-2978-4c6c-b2ea-8b6c69b4f62b/6+%283%29.png",
+      "age": "",
+      "price": "$28.45",
+      "ticketUrl": "https://comedyloungeboise.com/show/daniel-eachus-2027-01-07/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 19,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7834967&u=https%3A%2F%2Fwww.vividseats.com%2Fdaniel-eachus-tickets-boise-the-comedy-lounge---boise-1-7-2027--theater-comedy%2Fproduction%2F7834967%3Futm_term%3Dproduction-7834967&intsrc=CATF_7904",
+      "resaleFrom": "51.00",
+      "ak": [
+        "daniel eachus"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -316,7 +376,7 @@
       "age": "21+",
       "contentType": "other",
       "ticketer": "ticketweb",
-      "id": 18,
+      "id": 20,
       "slugPin": "2027-01-08-9th-st-parallel-at-knitting-factory-shrek-rave",
       "keyPin": "9th St. Parallel at Knitting Factory|2027-01-08|Shrek Rave",
       "ak": [
@@ -335,7 +395,7 @@
       "imageUrl": "",
       "age": "21+",
       "ticketer": null,
-      "id": 19,
+      "id": 21,
       "ak": [
         "its been a year"
       ],
@@ -354,7 +414,7 @@
       "ticketUrl": "https://www.eventbrite.com/e/jesse-carter-live-at-liquid-laughs-underground-tickets-2006687696920?aff=liquid",
       "contentType": "comedy",
       "ticketer": "eventbrite",
-      "id": 20,
+      "id": 22,
       "ak": [
         "jesse carter"
       ],
@@ -371,9 +431,28 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793628626180-KEKBFE38V4DDFEU1NIT6/Web+pics+%2854%29.png",
       "age": "",
       "ticketer": null,
-      "id": 21,
+      "id": 23,
       "ak": [
         "tree city travelers"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Daniel Eachus",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-01-08",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/6f56386f-2978-4c6c-b2ea-8b6c69b4f62b/6+%283%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 24,
+      "ak": [
+        "daniel eachus"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -390,7 +469,7 @@
       "price": "$31.94",
       "ticketUrl": "https://dice.fm/event/6b03980629262e0001ab3745",
       "ticketer": "dice",
-      "id": 22,
+      "id": 25,
       "ak": [
         "6th annual country music roundup"
       ],
@@ -409,11 +488,29 @@
       "price": "$15",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 23,
+      "id": 26,
       "slugPin": "2027-01-09-9th-st-parallel-at-knitting-factory-withstand-the-sands-album-release-party",
       "keyPin": "9th St. Parallel at Knitting Factory|2027-01-09|Withstand The Sands Album Release Party",
       "ak": [
         "withstand the sands"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "ComedySportz",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-01-09",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/comedysportz",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17086/CSz_at_GR__6_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 27,
+      "ak": [
+        "comedysportz"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -428,7 +525,7 @@
       "imageUrl": "",
       "age": "21+",
       "ticketer": null,
-      "id": 24,
+      "id": 28,
       "ak": [
         "double pour vol 2"
       ],
@@ -447,7 +544,7 @@
       "ticketUrl": "https://tickets.boiseweekly.com/events/femme-fatale-monthly-comedy-show-2026-season-10-10-2026",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 25,
+      "id": 29,
       "ak": [
         "femme fatale"
       ],
@@ -466,7 +563,7 @@
       "price": "Free",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 26,
+      "id": 30,
       "firstSeen": "2027-01-02"
     },
     {
@@ -482,7 +579,7 @@
       "price": "$15",
       "ticketUrl": "https://www.ticketweb.com/event/falkons-sunsmith-neurolux-lounge-tickets/15107853?theme=nrlx",
       "ticketer": "ticketweb",
-      "id": 27,
+      "id": 31,
       "slugPin": "2027-01-09-neurolux-lounge-falkons-sunsmith",
       "keyPin": "Neurolux Lounge|2027-01-09|FALKONS, SUNSMITH",
       "ak": [
@@ -502,7 +599,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1791830955618-Z2CPI1L8RGIFW4LQBVRN/Web+pics+%2836%29.png",
       "age": "",
       "ticketer": null,
-      "id": 28,
+      "id": 32,
       "ak": [
         "afrosonics"
       ],
@@ -521,9 +618,28 @@
       "ticketUrl": "https://link.dice.fm/s2f2863350d2",
       "contentType": "other",
       "ticketer": "dice",
-      "id": 29,
+      "id": 33,
       "ak": [
         "broadway rave"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Daniel Eachus",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-01-09",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/6f56386f-2978-4c6c-b2ea-8b6c69b4f62b/6+%283%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 34,
+      "ak": [
+        "daniel eachus"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -539,7 +655,7 @@
       "age": "",
       "ticketUrl": "https://events.leapevents.com/event/candlelight-queen-vs-abba-01-09-27",
       "ticketer": null,
-      "id": 30,
+      "id": 35,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7283069&u=https%3A%2F%2Fwww.vividseats.com%2Fcandlelight-tickets-boise-egyptian-theatre---id-1-9-2027--concerts-blues-and-jazz%2Fproduction%2F7283069%3Futm_term%3Dproduction-7283069&intsrc=CATF_7904",
       "resaleFrom": "92.00",
       "ak": [
@@ -561,7 +677,7 @@
       "age": "",
       "ticketUrl": "https://events.leapevents.com/event/candlelight-tribute-to-adele-01-09-26",
       "ticketer": null,
-      "id": 31,
+      "id": 36,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7283069&u=https%3A%2F%2Fwww.vividseats.com%2Fcandlelight-tickets-boise-egyptian-theatre---id-1-9-2027--concerts-blues-and-jazz%2Fproduction%2F7283069%3Futm_term%3Dproduction-7283069&intsrc=CATF_7904",
       "resaleFrom": "92.00",
       "ak": [
@@ -584,7 +700,7 @@
       "ticketUrl": "https://link.dice.fm/cfb651d2a767",
       "contentType": "other",
       "ticketer": "dice",
-      "id": 32,
+      "id": 37,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7898689&u=https%3A%2F%2Fwww.vividseats.com%2Fkawaii-rave-tickets-boise-treefort-music-hall-1-9-2027%2Fproduction%2F7898689%3Futm_term%3Dproduction-7898689&intsrc=CATF_7904",
       "resaleFrom": "56.00",
       "ak": [
@@ -605,7 +721,7 @@
       "price": "$31.94",
       "ticketUrl": "https://dice.fm/event/6b03986829262e00014a1c24",
       "ticketer": "dice",
-      "id": 33,
+      "id": 38,
       "ak": [
         "6th annual country music roundup"
       ],
@@ -623,7 +739,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Kd6c638913cb",
       "ticketer": "dice",
-      "id": 34,
+      "id": 39,
       "firstSeen": "2027-01-02"
     },
     {
@@ -642,7 +758,7 @@
         "5:30 PM",
         "7:45 PM"
       ],
-      "id": 35,
+      "id": 40,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8098128&u=https%3A%2F%2Fwww.vividseats.com%2Fcandlelight---disney-love-songs-tickets-boise-egyptian-theatre---id-1-10-2027%2Fproduction%2F8098128%3Futm_term%3Dproduction-8098128&intsrc=CATF_7904",
       "resaleFrom": "100.00",
       "ak": [
@@ -664,7 +780,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/xdfe49e814f7",
       "ticketer": "dice",
-      "id": 36,
+      "id": 41,
       "ak": [
         "robo pumpkin",
         "women in peril",
@@ -686,7 +802,7 @@
       "price": "Free",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 37,
+      "id": 42,
       "firstSeen": "2027-01-02"
     },
     {
@@ -700,27 +816,9 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796748230625-0K6CQN2E3XBGIFM9DQ4U/Web+pics+%2890%29.png",
       "age": "",
       "ticketer": null,
-      "id": 38,
+      "id": 43,
       "ak": [
         "anyway you want it journey tribute and push2play"
-      ],
-      "firstSeen": "2027-01-02"
-    },
-    {
-      "title": "Patty Griffin & Rickie Lee Jones",
-      "venue": "The Egyptian Theatre",
-      "neighborhood": "Downtown",
-      "address": "700 W Main St, Boise, ID 83702",
-      "date": "2027-01-12",
-      "time": "8:00 PM",
-      "venueUrl": "https://events.leapevents.com/event/patty-griffin-rickie-lee-jones-01-12-27",
-      "imageUrl": "https://sc-events.s3.amazonaws.com/30691/10497305/7c0e22adfb64be4ec0da944d36bca1ffdc9753b060ec3c2ebed96fd2aa5b2281/42d97841-c844-4e88-a591-b54af22e37aa.png",
-      "age": "",
-      "ticketUrl": "https://events.leapevents.com/event/patty-griffin-rickie-lee-jones-01-12-27",
-      "ticketer": null,
-      "id": 39,
-      "ak": [
-        "patty griffin rickie lee jones"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -730,13 +828,13 @@
       "neighborhood": "Downtown",
       "address": "700 W Main St, Boise, ID 83702",
       "date": "2027-01-12",
-      "time": "7:00 PM",
+      "time": "8:00 PM",
       "venueUrl": "https://theduckclub.com/show/patty-griffin-2027/",
       "imageUrl": "https://theduckclub.com/wp-content/uploads/2023/06/1-12-27-PATTY-GRIFFIN-SQUARE-768x768.jpg",
       "age": "",
       "ticketUrl": "https://link.dice.fm/e7608ed4786f",
       "ticketer": "dice",
-      "id": 40,
+      "id": 44,
       "ak": [
         "patty griffin",
         "rickie lee jones"
@@ -757,7 +855,7 @@
       "ticketUrl": "https://www.eventbrite.com/e/laugh-your-tits-off-tickets-1991954498527?aff=oddtdtcreator",
       "contentType": "comedy",
       "ticketer": "eventbrite",
-      "id": 41,
+      "id": 45,
       "firstSeen": "2027-01-02"
     },
     {
@@ -771,7 +869,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1795389668525-59LGKI3UQMHE5EC7GJ11/Web+pics+%2875%29.png",
       "age": "",
       "ticketer": null,
-      "id": 42,
+      "id": 46,
       "ak": [
         "rockabetty"
       ],
@@ -790,7 +888,7 @@
       "price": "$10",
       "ticketUrl": "https://www.ticketweb.com/event/cross-country-j-killen-howlin-neurolux-lounge-tickets/15095133?theme=nrlx",
       "ticketer": "ticketweb",
-      "id": 43,
+      "id": 47,
       "ak": [
         "cross country j killen",
         "howlin squirrel"
@@ -808,7 +906,7 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 44,
+      "id": 48,
       "ak": [
         "jens jazz"
       ],
@@ -826,13 +924,47 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/s7cc67329797",
       "ticketer": "dice",
-      "id": 45,
+      "id": 49,
       "ak": [
         "skiimo",
         "cryshadow",
         "dead",
         "dumb blind"
       ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Wyatt Cote",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-01-14",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/dbc05184-272e-48a5-8e2d-c54509dafcce/7+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 50,
+      "ak": [
+        "wyatt cote"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Dungeon Crawler Comedy",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-01-15",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/dungeon-crawler-comedy",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17252/Dungeon_Crawler_Comedy__3_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 51,
       "firstSeen": "2027-01-02"
     },
     {
@@ -863,7 +995,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fhells-belles-boise-idaho-01-15-2027%2Fevent%2F1E006565A40737DB",
-      "id": 46,
+      "id": 52,
       "ak": [
         "hells belles"
       ],
@@ -884,7 +1016,7 @@
       "ticketUrl": "https://www.eventbrite.com/e/the-cheap-laughs-comedy-show-tickets-1980780078536?aff=liquidsite",
       "contentType": "comedy",
       "ticketer": "eventbrite",
-      "id": 47,
+      "id": 53,
       "firstSeen": "2027-01-02"
     },
     {
@@ -898,7 +1030,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796311936290-G58TKH3JH9OTNW9RPFMM/Web+pics+%2887%29.png",
       "age": "",
       "ticketer": null,
-      "id": 48,
+      "id": 54,
       "ak": [
         "crosscut saw"
       ],
@@ -917,7 +1049,26 @@
       "ticketUrl": "https://link.dice.fm/h9a1b7fabe26",
       "contentType": "other",
       "ticketer": "dice",
-      "id": 49,
+      "id": 55,
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Wyatt Cote",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-01-15",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/dbc05184-272e-48a5-8e2d-c54509dafcce/7+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 56,
+      "ak": [
+        "wyatt cote"
+      ],
       "firstSeen": "2027-01-02"
     },
     {
@@ -932,7 +1083,7 @@
       "age": "",
       "ticketUrl": "https://events.leapevents.com/event/candlelight-the-best-of-hans-zimmer-01-15-27",
       "ticketer": null,
-      "id": 50,
+      "id": 57,
       "ak": [
         "candlelight"
       ],
@@ -950,7 +1101,7 @@
       "age": "",
       "ticketUrl": "https://events.leapevents.com/event/candlelight-tribute-to-juan-gabriel-on-strings-01-15-27",
       "ticketer": null,
-      "id": 51,
+      "id": 58,
       "ak": [
         "candlelight"
       ],
@@ -968,9 +1119,27 @@
       "age": "21+",
       "ticketUrl": "https://link.dice.fm/Xbfb4da27b46",
       "ticketer": "dice",
-      "id": 52,
+      "id": 59,
       "ak": [
         "blade rave"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "ComedySportz",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-01-16",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/comedysportz",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17086/CSz_at_GR__6_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 60,
+      "ak": [
+        "comedysportz"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -987,7 +1156,7 @@
       "price": "$30–55",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 53,
+      "id": 61,
       "ak": [
         "wild rumours"
       ],
@@ -1006,7 +1175,7 @@
       "price": "Free",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 54,
+      "id": 62,
       "firstSeen": "2027-01-02"
     },
     {
@@ -1022,7 +1191,7 @@
       "ticketUrl": "https://www.eventbrite.com/e/stand-up-in-the-basement-tickets-2006210972023?aff=oddtdtcreator",
       "contentType": "comedy",
       "ticketer": "eventbrite",
-      "id": 55,
+      "id": 63,
       "firstSeen": "2027-01-02"
     },
     {
@@ -1036,7 +1205,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793021563563-XI19IWNPAUE9OAMQ8UUT/Web+pics+%2849%29.png",
       "age": "",
       "ticketer": null,
-      "id": 56,
+      "id": 64,
       "ak": [
         "anni piper"
       ],
@@ -1053,10 +1222,29 @@
       "imageUrl": "https://telayawine.com/wp-content/uploads/2024/05/Rhythm-on-the-River-2023-2.png",
       "age": "",
       "ticketer": null,
-      "id": 57,
+      "id": 65,
       "ak": [
         "pop up rhythm on the river",
         "sam henry"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Wyatt Cote",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-01-16",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/dbc05184-272e-48a5-8e2d-c54509dafcce/7+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 66,
+      "ak": [
+        "wyatt cote"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -1073,7 +1261,7 @@
       "ticketUrl": "https://events.leapevents.com/event/jamie-lissow-better-off-dad-01-16-27",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 58,
+      "id": 67,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7840685&u=https%3A%2F%2Fwww.vividseats.com%2Fjamie-lissow-tickets-boise-egyptian-theatre---id-1-16-2027%2Fproduction%2F7840685%3Futm_term%3Dproduction-7840685&intsrc=CATF_7904",
       "resaleFrom": "56.00",
       "ak": [
@@ -1093,7 +1281,7 @@
       "age": "18+",
       "ticketUrl": "https://eventim.us/YDGBOISE",
       "ticketer": "eventim",
-      "id": 59,
+      "id": 68,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7860164&u=https%3A%2F%2Fwww.vividseats.com%2Fydg-tickets-boise-treefort-music-hall-1-16-2027%2Fproduction%2F7860164%3Futm_term%3Dproduction-7860164&intsrc=CATF_7904",
       "resaleFrom": "47.00",
       "ak": [
@@ -1115,7 +1303,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/a81de30b68d7",
       "ticketer": "dice",
-      "id": 60,
+      "id": 69,
       "ak": [
         "howler honey",
         "aka belle",
@@ -1137,7 +1325,7 @@
       "age": "",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fthe-legend-of-korra-in-concert-boise-idaho-01-19-2027%2Fevent%2F1E00650DF6100C58",
-      "id": 61,
+      "id": 70,
       "slugPin": "2027-01-19-morrison-center-for-the-performing-arts-the-legend-of-korra-in-concert",
       "keyPin": "Morrison Center for the Performing Arts|2027-01-19|THE LEGEND OF KORRA IN CONCERT",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7310753&u=https%3A%2F%2Fwww.vividseats.com%2Flegend-of-korra-tickets-boise-morrison-center-1-19-2027--theater-arts-and-theater%2Fproduction%2F7310753%3Futm_term%3Dproduction-7310753&intsrc=CATF_7904",
@@ -1155,7 +1343,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1789515487890-5SPKVOC5WC64WW0GP92C/Web+pics+%2819%29.png",
       "age": "",
       "ticketer": null,
-      "id": 62,
+      "id": 71,
       "firstSeen": "2027-01-02"
     },
     {
@@ -1169,7 +1357,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1794605146366-8EXSA5WMX5HB0Y5HMP68/Web+pics+%2867%29.png",
       "age": "",
       "ticketer": null,
-      "id": 63,
+      "id": 72,
       "ak": [
         "andrew chappell"
       ],
@@ -1186,7 +1374,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/665f59015345cb4ea74107be/1798660007677-ZIFR5YP1S62LAFQR4FZB/WEBSITE+TCT.png",
       "age": "",
       "ticketer": null,
-      "id": 64,
+      "id": 73,
       "ak": [
         "tree city travelers"
       ],
@@ -1220,7 +1408,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fwhitey-morgan-the-78s-boise-idaho-01-21-2027%2Fevent%2F1E00654DF332EC0B",
-      "id": 65,
+      "id": 74,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7706400&u=https%3A%2F%2Fwww.vividseats.com%2Fwhitey-morgan-tickets-boise-knitting-factory-concert-house-boise-1-21-2027--concerts-country-and-folk%2Fproduction%2F7706400%3Futm_term%3Dproduction-7706400&intsrc=CATF_7904",
       "resaleFrom": "50.00",
       "ak": [
@@ -1239,7 +1427,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793629194790-BGA1Z3DOC7M9SUQ57NUP/Web+pics+%2856%29.png",
       "age": "",
       "ticketer": null,
-      "id": 66,
+      "id": 75,
       "ak": [
         "good vibrations beach boys tribute"
       ],
@@ -1257,7 +1445,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Md15f59d13f7",
       "ticketer": "dice",
-      "id": 67,
+      "id": 76,
       "ak": [
         "federalists",
         "tilted earth"
@@ -1276,11 +1464,29 @@
       "age": "all-ages",
       "ticketUrl": "https://link.dice.fm/sd1794a8e1d5",
       "ticketer": "dice",
-      "id": 68,
+      "id": 77,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7637253&u=https%3A%2F%2Fwww.vividseats.com%2Faj-mclean-tickets-boise-treefort-music-hall-1-21-2027--concerts-pop%2Fproduction%2F7637253%3Futm_term%3Dproduction-7637253&intsrc=CATF_7904",
       "resaleFrom": "139.00",
       "ak": [
         "aj mclean"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "ProAm",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-01-22",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/proam",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17085/ProAm__5_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 78,
+      "ak": [
+        "proam"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -1324,7 +1530,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fatmosphere-the-winter-carnival-tour-2027-boise-idaho-01-22-2027%2Fevent%2F1E006531B79E9ED1",
-      "id": 69,
+      "id": 79,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7588969&u=https%3A%2F%2Fwww.vividseats.com%2Fatmosphere-tickets-boise-knitting-factory-concert-house-boise-1-22-2027--concerts-rap-hip-hop%2Fproduction%2F7588969%3Futm_term%3Dproduction-7588969&intsrc=CATF_7904",
       "resaleFrom": "63.00",
       "ak": [
@@ -1345,7 +1551,7 @@
       "ticketUrl": "https://www.getdjd.com/shop/comedy-night-jan-22",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 70,
+      "id": 80,
       "firstSeen": "2027-01-02"
     },
     {
@@ -1361,7 +1567,7 @@
       "ticketUrl": "https://tickets.boiseweekly.com/events/secret-show-1-22-2027",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 71,
+      "id": 81,
       "firstSeen": "2027-01-02"
     },
     {
@@ -1378,7 +1584,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2F1E0064EF82CA3C9B",
-      "id": 72,
+      "id": 82,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7337772&u=https%3A%2F%2Fwww.vividseats.com%2Fryan-hamilton-tickets-boise-morrison-center-1-22-2027%2Fproduction%2F7337772%3Futm_term%3Dproduction-7337772&intsrc=CATF_7904",
       "resaleFrom": "69.00",
       "ak": [
@@ -1397,7 +1603,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793629194790-BGA1Z3DOC7M9SUQ57NUP/Web+pics+%2856%29.png",
       "age": "",
       "ticketer": null,
-      "id": 73,
+      "id": 83,
       "ak": [
         "good vibrations beach boys tribute"
       ],
@@ -1415,7 +1621,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/f93442fb5dd7",
       "ticketer": "dice",
-      "id": 74,
+      "id": 84,
       "ak": [
         "marinero",
         "red caroline",
@@ -1435,9 +1641,50 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/p4eaaa7ed8da",
       "ticketer": "dice",
-      "id": 75,
+      "id": 85,
       "ak": [
         "motet"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Jeffrey Keller",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-01-22",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/78fa10c9-9d16-45b2-a437-8955a7e61799/8+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "times": [
+        "7:00 PM",
+        "9:15 PM"
+      ],
+      "id": 86,
+      "ak": [
+        "jeffrey keller"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "ComedySportz",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-01-23",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/comedysportz",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17086/CSz_at_GR__6_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 87,
+      "ak": [
+        "comedysportz"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -1453,7 +1700,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=33401",
       "ticketer": null,
-      "id": 76,
+      "id": 88,
       "ak": [
         "boise phil"
       ],
@@ -1480,7 +1727,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 77,
+      "id": 89,
       "ak": [
         "larkspur",
         "dirt russell",
@@ -1499,7 +1746,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1792610761751-FH1OY8VCPBHKJ2BUSI9C/Web+pics+%2847%29.png",
       "age": "",
       "ticketer": null,
-      "id": 78,
+      "id": 90,
       "ak": [
         "tejano outlaw"
       ],
@@ -1517,9 +1764,32 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/v693a4a1ebcb",
       "ticketer": "dice",
-      "id": 79,
+      "id": 91,
       "ak": [
         "conveyor belt"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Jeffrey Keller",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-01-23",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/78fa10c9-9d16-45b2-a437-8955a7e61799/8+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "times": [
+        "7:00 PM",
+        "9:15 PM"
+      ],
+      "id": 92,
+      "ak": [
+        "jeffrey keller"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -1545,7 +1815,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 80,
+      "id": 93,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7962245&u=https%3A%2F%2Fwww.vividseats.com%2Fsnot---rapper-tickets-boise-knitting-factory-concert-house-boise-1-24-2027%2Fproduction%2F7962245%3Futm_term%3Dproduction-7962245&intsrc=CATF_7904",
       "resaleFrom": "46.00",
       "firstSeen": "2027-01-02"
@@ -1562,7 +1832,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=33401",
       "ticketer": null,
-      "id": 81,
+      "id": 94,
       "ak": [
         "boise phil"
       ],
@@ -1579,7 +1849,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1794950911140-U66BMYJX9VGKRO2YB47J/Web+pics+%2870%29.png",
       "age": "",
       "ticketer": null,
-      "id": 82,
+      "id": 95,
       "ak": [
         "problamatic"
       ],
@@ -1596,7 +1866,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1785772552736-FFMA53ZQYGNZ9FB7OCZ9/34.png",
       "age": "",
       "ticketer": null,
-      "id": 83,
+      "id": 96,
       "ak": [
         "idaho songwriters association forum"
       ],
@@ -1613,7 +1883,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793989618916-62HHX7SD4V5QW3ZTATPB/Web+pics+%2857%29.png",
       "age": "",
       "ticketer": null,
-      "id": 84,
+      "id": 97,
       "ak": [
         "tony furtado"
       ],
@@ -1631,7 +1901,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/pb495a2ca257",
       "ticketer": "dice",
-      "id": 85,
+      "id": 98,
       "ak": [
         "cultist",
         "reverie",
@@ -1650,7 +1920,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793461122135-KWNJOQG3YUDZ3D3HKBCN/Web+pics+%2852%29.png",
       "age": "",
       "ticketer": null,
-      "id": 86,
+      "id": 99,
       "ak": [
         "tribute to ritchie valens",
         "buddy holly",
@@ -1671,7 +1941,7 @@
       "price": "$28",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 87,
+      "id": 100,
       "slugPin": "2027-01-28-9th-st-parallel-at-knitting-factory-aaron-golay-the-original-sin-andrew-cahill",
       "keyPin": "9th St. Parallel at Knitting Factory|2027-01-28|Aaron Golay & The Original Sin, Andrew Cahill",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8044742&u=https%3A%2F%2Fwww.vividseats.com%2Faaron-golay-and-the-original-sin-tickets-boise-9th-st-parallel-at-knitting-factory-concert-house-boise-1-28-2027%2Fproduction%2F8044742%3Futm_term%3Dproduction-8044742&intsrc=CATF_7904",
@@ -1693,7 +1963,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/665f59015345cb4ea74107be/1798660537770-UJK8IEKFA8V0B193X98C/WEBSITE+Burton.png",
       "age": "",
       "ticketer": null,
-      "id": 88,
+      "id": 101,
       "ak": [
         "will j burton"
       ],
@@ -1710,7 +1980,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796311141110-SMHF24RWHUXTXG6N0LYP/Web+pics+%2886%29.png",
       "age": "",
       "ticketer": null,
-      "id": 89,
+      "id": 102,
       "ak": [
         "billy blues band"
       ],
@@ -1727,7 +1997,7 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 90,
+      "id": 103,
       "ak": [
         "jens jazz"
       ],
@@ -1745,7 +2015,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/s40766ebdec5",
       "ticketer": "dice",
-      "id": 91,
+      "id": 104,
       "ak": [
         "walsy",
         "buzz bomb 7 eleven",
@@ -1774,7 +2044,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 92,
+      "id": 105,
       "ak": [
         "fooz fighters"
       ],
@@ -1793,7 +2063,7 @@
       "price": "$15",
       "ticketUrl": "https://www.ticketweb.com/event/tylor-the-train-robbers-neurolux-lounge-tickets/15133003?theme=nrlx",
       "ticketer": "ticketweb",
-      "id": 93,
+      "id": 106,
       "ak": [
         "tylor"
       ],
@@ -1810,7 +2080,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793462049921-QKXD9A0AHGIZMMLS7X8H/Web+pics+%2853%29.png",
       "age": "",
       "ticketer": null,
-      "id": 94,
+      "id": 107,
       "ak": [
         "from waterloo to rio"
       ],
@@ -1829,7 +2099,7 @@
       "ticketUrl": "https://link.dice.fm/Leab4144280c",
       "contentType": "other",
       "ticketer": "dice",
-      "id": 95,
+      "id": 108,
       "firstSeen": "2027-01-02"
     },
     {
@@ -1844,10 +2114,29 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Kc1c66bb2a6f",
       "ticketer": "dice",
-      "id": 96,
+      "id": 109,
       "ak": [
         "girl of glass",
         "azshara"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Rudy Pavich",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-01-29",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/a1268179-aeb1-42b1-ba6a-ce19d018a693/9+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 110,
+      "ak": [
+        "rudy pavich"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -1863,7 +2152,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Dbf7d2422d10",
       "ticketer": "dice",
-      "id": 97,
+      "id": 111,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7597439&u=https%3A%2F%2Fwww.vividseats.com%2Fjohn-craigie-tickets-boise-egyptian-theatre---id-1-29-2027%2Fproduction%2F7597439%3Futm_term%3Dproduction-7597439&intsrc=CATF_7904",
       "resaleFrom": "209.00",
       "ak": [
@@ -1884,9 +2173,27 @@
       "age": "18+",
       "ticketUrl": "https://eventim.us/HOLBOISE",
       "ticketer": "eventim",
-      "id": 98,
+      "id": 112,
       "ak": [
         "hol"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "ComedySportz",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-01-30",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/comedysportz",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17086/CSz_at_GR__6_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 113,
+      "ak": [
+        "comedysportz"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -1902,7 +2209,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=35801",
       "ticketer": null,
-      "id": 99,
+      "id": 114,
       "ak": [
         "boise phil"
       ],
@@ -1919,9 +2226,28 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793462049921-QKXD9A0AHGIZMMLS7X8H/Web+pics+%2853%29.png",
       "age": "",
       "ticketer": null,
-      "id": 100,
+      "id": 115,
       "ak": [
         "from waterloo to rio"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Rudy Pavich",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-01-30",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/a1268179-aeb1-42b1-ba6a-ce19d018a693/9+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 116,
+      "ak": [
+        "rudy pavich"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -1936,7 +2262,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1795014472470-ZYTX4TEATWY9N6VZUNP5/Web+pics+%2871%29.png",
       "age": "",
       "ticketer": null,
-      "id": 101,
+      "id": 117,
       "ak": [
         "midnight jazz cats",
         "rebecca pearce"
@@ -1954,7 +2280,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793461497121-J0JG5WQCMD2Q6QFJSJFZ/Web+pics+%2850%29.png",
       "age": "",
       "ticketer": null,
-      "id": 102,
+      "id": 118,
       "ak": [
         "dave stamey"
       ],
@@ -1972,7 +2298,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/m991000c23b6",
       "ticketer": "dice",
-      "id": 103,
+      "id": 119,
       "ak": [
         "empty shell casing",
         "since my beloved"
@@ -2002,7 +2328,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fthe-piano-guys-boise-idaho-02-02-2027%2Fevent%2F1E006538B2E1B984",
-      "id": 104,
+      "id": 120,
       "slugPin": "2027-02-02-morrison-center-for-the-performing-arts-the-piano-guys",
       "keyPin": "Morrison Center for the Performing Arts|2027-02-02|The Piano Guys",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7625166&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-piano-guys-tickets-boise-morrison-center-2-2-2027%2Fproduction%2F7625166%3Futm_term%3Dproduction-7625166&intsrc=CATF_7904",
@@ -2023,7 +2349,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793461497121-J0JG5WQCMD2Q6QFJSJFZ/Web+pics+%2850%29.png",
       "age": "",
       "ticketer": null,
-      "id": 105,
+      "id": 121,
       "ak": [
         "dave stamey"
       ],
@@ -2041,7 +2367,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/a1473584cc59",
       "ticketer": "dice",
-      "id": 106,
+      "id": 122,
       "ak": [
         "twin fin",
         "john wood"
@@ -2059,7 +2385,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793461497121-J0JG5WQCMD2Q6QFJSJFZ/Web+pics+%2850%29.png",
       "age": "",
       "ticketer": null,
-      "id": 107,
+      "id": 123,
       "ak": [
         "dave stamey"
       ],
@@ -2076,7 +2402,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/665f59015345cb4ea74107be/1798660007677-ZIFR5YP1S62LAFQR4FZB/WEBSITE+TCT.png",
       "age": "",
       "ticketer": null,
-      "id": 108,
+      "id": 124,
       "ak": [
         "tree city travelers"
       ],
@@ -2097,7 +2423,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fjason-cheny-boise-idaho-02-04-2027%2Fevent%2F1E00654DD76FC10A",
-      "id": 109,
+      "id": 125,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7714322&u=https%3A%2F%2Fwww.vividseats.com%2Fjason-cheny-tickets-boise-knitting-factory-concert-house-boise-2-4-2027%2Fproduction%2F7714322%3Futm_term%3Dproduction-7714322&intsrc=CATF_7904",
       "resaleFrom": "64.00",
       "ak": [
@@ -2116,10 +2442,44 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796780059785-PQU1MM5CWKNKE8YUOV7E/Web+pics+%2891%29.png",
       "age": "",
       "ticketer": null,
-      "id": 110,
+      "id": 126,
       "ak": [
         "fabulous chancellors"
       ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Robert Baril",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-02-04",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/144bcb32-6fd1-4f55-b44a-466e5bd4961e/10+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 127,
+      "ak": [
+        "robert baril"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Musical Mischief",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-02-05",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/musical-mischief",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17157/Musical_Mischief___GR__1_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 128,
       "firstSeen": "2027-01-02"
     },
     {
@@ -2144,7 +2504,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 111,
+      "id": 129,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7700608&u=https%3A%2F%2Fwww.vividseats.com%2Frare-americans-tickets-boise-knitting-factory-concert-house-boise-2-5-2027--concerts-rock%2Fproduction%2F7700608%3Futm_term%3Dproduction-7700608&intsrc=CATF_7904",
       "resaleFrom": "53.00",
       "ak": [
@@ -2167,7 +2527,7 @@
       "age": "",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fkpop-superstars-boise-idaho-02-05-2027%2Fevent%2F1E006571E2B8AF3C",
-      "id": 112,
+      "id": 130,
       "slugPin": "2027-02-05-morrison-center-for-the-performing-arts-k-pop-superstars",
       "keyPin": "Morrison Center for the Performing Arts|2027-02-05|K-POP Superstars",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7912577&u=https%3A%2F%2Fwww.vividseats.com%2Fkpop-superstars-tickets-boise-morrison-center-2-5-2027%2Fproduction%2F7912577%3Futm_term%3Dproduction-7912577&intsrc=CATF_7904",
@@ -2190,7 +2550,7 @@
       "price": "$20",
       "ticketUrl": "https://www.ticketweb.com/event/haunt-me-midi-memory-neurolux-lounge-tickets/15133013?theme=nrlx",
       "ticketer": "ticketweb",
-      "id": 113,
+      "id": 131,
       "ak": [
         "haunt me",
         "midi memory",
@@ -2209,9 +2569,27 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1785770977935-P9QC7VL1NHT18LMJE6L5/Dance+%282%29.png",
       "age": "",
       "ticketer": null,
-      "id": 114,
+      "id": 132,
       "ak": [
         "guilty pleasure"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "ComedySportz",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-02-06",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/comedysportz",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17086/CSz_at_GR__6_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 133,
+      "ak": [
+        "comedysportz"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -2243,14 +2621,14 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fred-not-chili-peppers-boise-idaho-02-06-2027%2Fevent%2F1E00654E94444F65",
-      "id": 115,
+      "id": 134,
       "ak": [
         "red not chili peppers"
       ],
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Brainstory",
+      "title": "BRAINSTORY",
       "venue": "Neurolux",
       "neighborhood": "Downtown",
       "address": "111 N 11th St, Boise, ID 83702",
@@ -2262,7 +2640,7 @@
       "price": "$17",
       "ticketUrl": "https://www.ticketweb.com/event/brainstory-guests-neurolux-lounge-tickets/15133023?theme=nrlx",
       "ticketer": "ticketweb",
-      "id": 116,
+      "id": 135,
       "ak": [
         "brainstory"
       ],
@@ -2279,7 +2657,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793459966576-E9EWKMFABAFRRCFHTC8Y/Web+pics+%2849%29.png",
       "age": "",
       "ticketer": null,
-      "id": 117,
+      "id": 136,
       "ak": [
         "ty herndon"
       ],
@@ -2297,9 +2675,28 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Ub4099459863",
       "ticketer": "dice",
-      "id": 118,
+      "id": 137,
       "ak": [
         "idaho bluegrass association winterfest"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Robert Baril",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-02-06",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/144bcb32-6fd1-4f55-b44a-466e5bd4961e/10+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 138,
+      "ak": [
+        "robert baril"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -2316,7 +2713,7 @@
       "price": "$19.82",
       "ticketUrl": "https://dice.fm/event/6b29aa3bd4332b0001403969",
       "ticketer": "dice",
-      "id": 119,
+      "id": 139,
       "ak": [
         "floating witchs head"
       ],
@@ -2337,7 +2734,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Ftaylor-tomlinson-nobody-asked-you-to-boise-idaho-02-07-2027%2Fevent%2F1E00652BB11D928B",
-      "id": 120,
+      "id": 140,
       "slugPin": "2027-02-07-morrison-center-for-the-performing-arts-taylor-tomlinson-nobody-asked-you-to-do-that",
       "keyPin": "Morrison Center for the Performing Arts|2027-02-07|TAYLOR TOMLINSON: NOBODY ASKED YOU TO DO THAT",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7557999&u=https%3A%2F%2Fwww.vividseats.com%2Ftaylor-tomlinson-tickets-boise-morrison-center-2-7-2027--theater-comedy%2Fproduction%2F7557999%3Futm_term%3Dproduction-7557999&intsrc=CATF_7904",
@@ -2358,7 +2755,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1794429715487-IK98Q7MREUMQYT0TU20L/Web+pics+%2860%29.png",
       "age": "",
       "ticketer": null,
-      "id": 121,
+      "id": 141,
       "ak": [
         "musica brasileira"
       ],
@@ -2376,9 +2773,28 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/mf0272c8f6eb",
       "ticketer": "dice",
-      "id": 122,
+      "id": 142,
       "ak": [
         "remo drive"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Robert Baril",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-02-07",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/144bcb32-6fd1-4f55-b44a-466e5bd4961e/10+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 143,
+      "ak": [
+        "robert baril"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -2394,7 +2810,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Z04e57a29b92",
       "ticketer": "dice",
-      "id": 123,
+      "id": 144,
       "ak": [
         "jess williamson",
         "andrew sa"
@@ -2412,7 +2828,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1794428208167-1AXS4VFCVZWEZ9CF0898/Web+pics+%2859%29.png",
       "age": "",
       "ticketer": null,
-      "id": 124,
+      "id": 145,
       "ak": [
         "johnny wheels"
       ],
@@ -2429,7 +2845,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1794616178894-V9YCNKN5AD86IUWW0TLG/Web+pics+%2868%29.png",
       "age": "",
       "ticketer": null,
-      "id": 125,
+      "id": 146,
       "ak": [
         "hillfolk noir"
       ],
@@ -2447,7 +2863,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/a8e5603b764d",
       "ticketer": "dice",
-      "id": 126,
+      "id": 147,
       "ak": [
         "talbott brothers",
         "cody webb",
@@ -2483,7 +2899,7 @@
         }
       ],
       "ticketer": "dice",
-      "id": 127,
+      "id": 148,
       "slugPin": "2027-02-10-treefort-music-hall-little-stranger-w-shwayze",
       "keyPin": "Treefort Music Hall|2027-02-10|Little Stranger w/ Shwayze",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7703534&u=https%3A%2F%2Fwww.vividseats.com%2Flittle-stranger-tickets-boise-treefort-music-hall-2-10-2027%2Fproduction%2F7703534%3Futm_term%3Dproduction-7703534&intsrc=CATF_7904",
@@ -2506,7 +2922,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/665f59015345cb4ea74107be/1798661218925-GOW3XDSPVNMZ1DNTWXHB/WEBSITE+Andy+Porter.png",
       "age": "",
       "ticketer": null,
-      "id": 128,
+      "id": 149,
       "ak": [
         "andy porter"
       ],
@@ -2533,7 +2949,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 129,
+      "id": 150,
       "ak": [
         "mouse powell",
         "amp melo",
@@ -2552,7 +2968,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1794581316266-4R3ZHDTVGPVENBD7PL35/Web+pics+%2864%29.png",
       "age": "",
       "ticketer": null,
-      "id": 130,
+      "id": 151,
       "ak": [
         "dave fenley"
       ],
@@ -2570,11 +2986,30 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/cd9d68f01c8e",
       "ticketer": "dice",
-      "id": 131,
+      "id": 152,
       "ak": [
         "trestles",
         "tilted earth",
         "white hot velvet"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Jim Perry",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-02-11",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/8b4d83bb-d125-4b75-bb30-7d4e16b47bb9/11+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 153,
+      "ak": [
+        "jim perry"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -2600,13 +3035,31 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 132,
+      "id": 154,
       "slugPin": "2027-02-12-9th-st-parallel-at-knitting-factory-tim-montana-entire-state-tour",
       "keyPin": "9th St. Parallel at Knitting Factory|2027-02-12|Tim Montana - Entire State Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7726263&u=https%3A%2F%2Fwww.vividseats.com%2Ftim-montana-tickets-boise-9th-st-parallel-at-knitting-factory-concert-house-boise-2-12-2027--concerts-country-and-folk%2Fproduction%2F7726263%3Futm_term%3Dproduction-7726263&intsrc=CATF_7904",
       "resaleFrom": "64.00",
       "ak": [
         "tim montana"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Love Story",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-02-12",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/love-story",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17534/Love_Story-_Event_Cover.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 155,
+      "ak": [
+        "love story"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -2621,7 +3074,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1794581316266-4R3ZHDTVGPVENBD7PL35/Web+pics+%2864%29.png",
       "age": "",
       "ticketer": null,
-      "id": 133,
+      "id": 156,
       "ak": [
         "dave fenley"
       ],
@@ -2639,9 +3092,28 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/D438d5069361",
       "ticketer": "dice",
-      "id": 134,
+      "id": 157,
       "ak": [
         "john gorbus"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Jim Perry",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-02-12",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/8b4d83bb-d125-4b75-bb30-7d4e16b47bb9/11+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 158,
+      "ak": [
+        "jim perry"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -2658,7 +3130,7 @@
       "price": "$38.00",
       "ticketUrl": "https://dice.fm/event/6afb30e4c949cb0001fb2799",
       "ticketer": "dice",
-      "id": 135,
+      "id": 159,
       "ak": [
         "rebel yell"
       ],
@@ -2677,12 +3149,30 @@
       "price": "$0",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 136,
+      "id": 160,
       "slugPin": "2027-02-13-9th-st-parallel-at-knitting-factory-super-future-schmux",
       "keyPin": "9th St. Parallel at Knitting Factory|2027-02-13|Super Future, Schmux",
       "ak": [
         "super future",
         "schmux"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "ComedySportz",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-02-13",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/comedysportz",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17086/CSz_at_GR__6_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 161,
+      "ak": [
+        "comedysportz"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -2698,7 +3188,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=32401",
       "ticketer": null,
-      "id": 137,
+      "id": 162,
       "ak": [
         "boise phil"
       ],
@@ -2725,7 +3215,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 138,
+      "id": 163,
       "ak": [
         "wheres west"
       ],
@@ -2742,7 +3232,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796227284219-FRK9VE483JF0PAWPIAWS/Web+pics+%2883%29.png",
       "age": "",
       "ticketer": null,
-      "id": 139,
+      "id": 164,
       "ak": [
         "80s valentines prom",
         "casio dreams"
@@ -2760,9 +3250,28 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1785772535901-E7EZNO67IIFOR1XMIEXA/32.png",
       "age": "",
       "ticketer": null,
-      "id": 140,
+      "id": 165,
       "ak": [
         "frim fram 4"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Jim Perry",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-02-13",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/8b4d83bb-d125-4b75-bb30-7d4e16b47bb9/11+%282%29.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 166,
+      "ak": [
+        "jim perry"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -2787,7 +3296,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2F1E0065700A528AD7",
-      "id": 141,
+      "id": 167,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7887141&u=https%3A%2F%2Fwww.vividseats.com%2Fgreylan-james-tickets-boise-treefort-music-hall-2-13-2027%2Fproduction%2F7887141%3Futm_term%3Dproduction-7887141&intsrc=CATF_7904",
       "resaleFrom": "36.00",
       "ak": [
@@ -2808,7 +3317,7 @@
       "price": "$38.00",
       "ticketUrl": "https://dice.fm/event/6afb311c44f33000015023e0",
       "ticketer": "dice",
-      "id": 142,
+      "id": 168,
       "ak": [
         "rebel yell"
       ],
@@ -2825,7 +3334,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1788294616202-8J02DMEX9MMCPMOINMKU/Web+pics+%2812%29.png",
       "age": "",
       "ticketer": null,
-      "id": 143,
+      "id": 169,
       "ak": [
         "high street band",
         "emily stanton"
@@ -2843,7 +3352,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1791663199335-I7DAVRDOYUS4C8CBGDZ4/Web+pics+%2837%29.png",
       "age": "",
       "ticketer": null,
-      "id": 144,
+      "id": 170,
       "ak": [
         "nathan"
       ],
@@ -2860,7 +3369,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796487781511-UIBJEQDB8BUIT3HNTWX9/Web+pics+%2889%29.png",
       "age": "",
       "ticketer": null,
-      "id": 145,
+      "id": 171,
       "ak": [
         "tinsley ellis"
       ],
@@ -2878,7 +3387,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Ye45430d92ee",
       "ticketer": "dice",
-      "id": 146,
+      "id": 172,
       "ak": [
         "east nash grass"
       ],
@@ -2895,7 +3404,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/665f59015345cb4ea74107be/1798660007677-ZIFR5YP1S62LAFQR4FZB/WEBSITE+TCT.png",
       "age": "",
       "ticketer": null,
-      "id": 147,
+      "id": 173,
       "ak": [
         "tree city travelers"
       ],
@@ -2923,10 +3432,25 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fmania-the-abba-tribute-boise-idaho-02-18-2027%2Fevent%2F1E0064E67A3B2AF1",
-      "id": 148,
+      "id": 174,
       "ak": [
         "mania"
       ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Dungeon Crawler Comedy",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-02-19",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/dungeon-crawler-comedy",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17252/Dungeon_Crawler_Comedy__3_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 175,
       "firstSeen": "2027-01-02"
     },
     {
@@ -2952,7 +3476,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fzoso-the-ultimate-led-zeppelin-experience-boise-idaho-02-19-2027%2Fevent%2F1E006579BE714E0B",
-      "id": 149,
+      "id": 176,
       "ak": [
         "zoso the ultimate led zeppelin experience"
       ],
@@ -2969,14 +3493,14 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1795030818267-2XMWKES65ITQWE1Z2CIL/Web+pics+%2865%29.png",
       "age": "",
       "ticketer": null,
-      "id": 150,
+      "id": 177,
       "ak": [
         "tony suraci"
       ],
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Alt Bloom (w/ Doublecamp)",
+      "title": "Alt Bloom (w/ DOUBLECAMP)",
       "venue": "Shrine Social Club",
       "neighborhood": "Downtown",
       "address": "1118 W Idaho St, Boise, ID 83702",
@@ -2987,10 +3511,29 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/a63d8438c954",
       "ticketer": "dice",
-      "id": 151,
+      "id": 178,
       "ak": [
         "alt bloom",
         "doublecamp"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Michael Longfellow",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-02-19",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/9f6959e8-18cf-4467-9f6c-6e4d5b57e9dc/Michael+Longfellow+Square.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 179,
+      "ak": [
+        "michael longfellow"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -3007,9 +3550,27 @@
       "price": "$38.00",
       "ticketUrl": "https://dice.fm/event/6afb3151917ac900019ec893",
       "ticketer": "dice",
-      "id": 152,
+      "id": 180,
       "ak": [
         "rebel yell"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "ComedySportz",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-02-20",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/comedysportz",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17086/CSz_at_GR__6_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 181,
+      "ak": [
+        "comedysportz"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -3053,7 +3614,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fzingara-the-aliens-are-making-sounds-boise-idaho-02-20-2027%2Fevent%2F1E00654F3EA65579",
-      "id": 153,
+      "id": 182,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7758199&u=https%3A%2F%2Fwww.vividseats.com%2Fzingara-tickets-boise-knitting-factory-concert-house-boise-2-20-2027%2Fproduction%2F7758199%3Futm_term%3Dproduction-7758199&intsrc=CATF_7904",
       "resaleFrom": "50.00",
       "ak": [
@@ -3074,7 +3635,7 @@
       "price": "$12",
       "ticketUrl": "https://www.ticketweb.com/event/lena-marie-schiffer-the-neurolux-lounge-tickets/15133033?theme=nrlx",
       "ticketer": "ticketweb",
-      "id": 154,
+      "id": 183,
       "ak": [
         "lena marie schiffer",
         "maci mattravers"
@@ -3092,7 +3653,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1795030818267-2XMWKES65ITQWE1Z2CIL/Web+pics+%2865%29.png",
       "age": "",
       "ticketer": null,
-      "id": 155,
+      "id": 184,
       "ak": [
         "tony suraci"
       ],
@@ -3110,10 +3671,29 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/S012e36c7611",
       "ticketer": "dice",
-      "id": 156,
+      "id": 185,
       "ak": [
         "chloe kimes",
         "ruby emmen"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Michael Longfellow",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-02-20",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/9f6959e8-18cf-4467-9f6c-6e4d5b57e9dc/Michael+Longfellow+Square.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 186,
+      "ak": [
+        "michael longfellow"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -3130,7 +3710,7 @@
       "price": "$38.00",
       "ticketUrl": "https://dice.fm/event/6afb317761503f0001d41867",
       "ticketer": "dice",
-      "id": 157,
+      "id": 187,
       "ak": [
         "rebel yell"
       ],
@@ -3147,11 +3727,11 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1797264740186-E5SK1QBEMMACU7LMXOF0/Web+pics+%2895%29.png",
       "age": "",
       "ticketer": null,
-      "id": 158,
+      "id": 188,
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Codefendants (w/ Jakob Nowell and THE CASTLE)",
+      "title": "CODEFENDANTS (w/ Jakob Nowell and THE CASTLE)",
       "venue": "Shrine Social Club",
       "neighborhood": "Downtown",
       "address": "1118 W Idaho St, Boise, ID 83702",
@@ -3162,12 +3742,31 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/n29dc25813fe",
       "ticketer": "dice",
-      "id": 159,
+      "id": 189,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7776671&u=https%3A%2F%2Fwww.vividseats.com%2Fcodefendants-tickets-boise-shrine-social-club-2-21-2027--concerts-rock%2Fproduction%2F7776671%3Futm_term%3Dproduction-7776671&intsrc=CATF_7904",
       "resaleFrom": "67.00",
       "ak": [
         "codefendants",
         "jakob nowell"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Michael Longfellow",
+      "venue": "The Comedy Lounge",
+      "neighborhood": "Vista",
+      "address": "2417 Bank Dr, Boise, ID 83705",
+      "date": "2027-02-21",
+      "time": "7:00 PM",
+      "venueUrl": "https://comedyloungeboise.com/shows/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/9f6959e8-18cf-4467-9f6c-6e4d5b57e9dc/Michael+Longfellow+Square.png",
+      "age": "",
+      "ticketUrl": "https://comedyloungeboise.com/shows/",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 190,
+      "ak": [
+        "michael longfellow"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -3183,7 +3782,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/X7a78852b835",
       "ticketer": "dice",
-      "id": 160,
+      "id": 191,
       "ak": [
         "cloud nothings",
         "spite house"
@@ -3201,7 +3800,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796917577448-QYG5PXJDJB0WXEQWUXSV/Web+pics+%2893%29.png",
       "age": "",
       "ticketer": null,
-      "id": 161,
+      "id": 192,
       "ak": [
         "fomo music collective"
       ],
@@ -3219,7 +3818,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/gbd55a796522",
       "ticketer": "dice",
-      "id": 162,
+      "id": 193,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7665977&u=https%3A%2F%2Fwww.vividseats.com%2Feddie-9v-tickets-boise-shrine-social-club-2-23-2027--concerts-rock%2Fproduction%2F7665977%3Futm_term%3Dproduction-7665977&intsrc=CATF_7904",
       "resaleFrom": "84.00",
       "ak": [
@@ -3239,14 +3838,14 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/665f59015345cb4ea74107be/1798661628419-9WI8N2YXHU8YXQI6N1Q1/WEBSITE+Ragged+Coyote.png",
       "age": "",
       "ticketer": null,
-      "id": 163,
+      "id": 194,
       "ak": [
         "ragged coyote"
       ],
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Kream",
+      "title": "KREAM",
       "venue": "Knitting Factory",
       "neighborhood": "Downtown",
       "address": "416 S 9th St, Boise, ID 83702",
@@ -3258,7 +3857,7 @@
       "price": "$33–80",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 164,
+      "id": 195,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7728951&u=https%3A%2F%2Fwww.vividseats.com%2Fkream-tickets-boise-knitting-factory-concert-house-boise-2-25-2027--concerts-dance-electronica%2Fproduction%2F7728951%3Futm_term%3Dproduction-7728951&intsrc=CATF_7904",
       "resaleFrom": "61.00",
       "ak": [
@@ -3277,7 +3876,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796057724462-Y18GSB4W0I9NVI5GOYQN/Web+pics+%2882%29.png",
       "age": "",
       "ticketer": null,
-      "id": 165,
+      "id": 196,
       "ak": [
         "petty fever"
       ],
@@ -3295,7 +3894,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Je207445bcb2",
       "ticketer": "dice",
-      "id": 166,
+      "id": 197,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7566770&u=https%3A%2F%2Fwww.vividseats.com%2Fmarian-hill-tickets-boise-shrine-social-club-2-25-2027--concerts-pop%2Fproduction%2F7566770%3Futm_term%3Dproduction-7566770&intsrc=CATF_7904",
       "resaleFrom": "78.00",
       "ak": [
@@ -3316,12 +3915,30 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/u161657e4f3b",
       "ticketer": "dice",
-      "id": 167,
+      "id": 198,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7566770&u=https%3A%2F%2Fwww.vividseats.com%2Fmarian-hill-tickets-boise-shrine-social-club-2-25-2027--concerts-pop%2Fproduction%2F7566770%3Futm_term%3Dproduction-7566770&intsrc=CATF_7904",
       "resaleFrom": "78.00",
       "ak": [
         "powerplant",
         "faze"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "ProAm",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-02-26",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/proam",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17085/ProAm__5_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 199,
+      "ak": [
+        "proam"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -3340,7 +3957,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fdustin-nickerson-boise-idaho-02-26-2027%2Fevent%2F1E00651FF743EB33",
-      "id": 168,
+      "id": 200,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7513056&u=https%3A%2F%2Fwww.vividseats.com%2Fdustin-nickerson-tickets-boise-knitting-factory-concert-house-boise-2-26-2027%2Fproduction%2F7513056%3Futm_term%3Dproduction-7513056&intsrc=CATF_7904",
       "resaleFrom": "57.00",
       "ak": [
@@ -3363,7 +3980,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fgary-owen-no-hard-feelings-tour-boise-idaho-02-26-2027%2Fevent%2F1E006546A9EE7D3A",
-      "id": 169,
+      "id": 201,
       "slugPin": "2027-02-26-morrison-center-for-the-performing-arts-gary-owen-no-hard-feelings-tour",
       "keyPin": "Morrison Center for the Performing Arts|2027-02-26|Gary Owen: No Hard Feelings Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7729745&u=https%3A%2F%2Fwww.vividseats.com%2Fgary-owen-tickets-boise-morrison-center-2-26-2027%2Fproduction%2F7729745%3Futm_term%3Dproduction-7729745&intsrc=CATF_7904",
@@ -3384,7 +4001,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796057724462-Y18GSB4W0I9NVI5GOYQN/Web+pics+%2882%29.png",
       "age": "",
       "ticketer": null,
-      "id": 170,
+      "id": 202,
       "ak": [
         "petty fever"
       ],
@@ -3402,7 +4019,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/s2ce2b511565",
       "ticketer": "dice",
-      "id": 171,
+      "id": 203,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7806555&u=https%3A%2F%2Fwww.vividseats.com%2Fcaskets-tickets-boise-shrine-social-club-2-26-2027%2Fproduction%2F7806555%3Futm_term%3Dproduction-7806555&intsrc=CATF_7904",
       "resaleFrom": "52.00",
       "ak": [
@@ -3423,9 +4040,27 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/665f59015345cb4ea74107be/1798661769172-P8JDPVBQJLQN80LQX71B/WEBSITE+Wesley+George.png",
       "age": "",
       "ticketer": null,
-      "id": 172,
+      "id": 204,
       "ak": [
         "wesley george"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "ComedySportz",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-02-27",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/comedysportz",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17086/CSz_at_GR__6_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 205,
+      "ak": [
+        "comedysportz"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -3459,7 +4094,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Flennon-stella-boise-idaho-02-27-2027%2Fevent%2F1E006582F6DABD18",
-      "id": 173,
+      "id": 206,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7983412&u=https%3A%2F%2Fwww.vividseats.com%2Flennon-stella-tickets-boise-knitting-factory-concert-house-boise-2-27-2027--concerts-country-and-folk%2Fproduction%2F7983412%3Futm_term%3Dproduction-7983412&intsrc=CATF_7904",
       "resaleFrom": "50.00",
       "ak": [
@@ -3478,7 +4113,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1795467743232-LYO59B41844Y0E66MU15/Web+pics+%2876%29.png",
       "age": "",
       "ticketer": null,
-      "id": 174,
+      "id": 207,
       "ak": [
         "orale"
       ],
@@ -3507,7 +4142,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fsob-x-rbe-boise-idaho-02-28-2027%2Fevent%2F1E0065929BB84235",
-      "id": 175,
+      "id": 208,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8070449&u=https%3A%2F%2Fwww.vividseats.com%2Fsob-x-rbe-tickets-boise-knitting-factory-concert-house-boise-2-28-2027%2Fproduction%2F8070449%3Futm_term%3Dproduction-8070449&intsrc=CATF_7904",
       "resaleFrom": "59.00",
       "ak": [
@@ -3516,7 +4151,7 @@
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Chvrches - Live 2027",
+      "title": "CHVRCHES - Live 2027",
       "venue": "Knitting Factory",
       "neighborhood": "Downtown",
       "address": "416 S 9th St, Boise, ID 83702",
@@ -3538,7 +4173,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fchvrches-live-2027-boise-idaho-03-02-2027%2Fevent%2F1E006554C90A55E1",
-      "id": 176,
+      "id": 209,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7736442&u=https%3A%2F%2Fwww.vividseats.com%2Fchvrches-tickets-boise-knitting-factory-concert-house-boise-3-2-2027--concerts-pop%2Fproduction%2F7736442%3Futm_term%3Dproduction-7736442&intsrc=CATF_7904",
       "resaleFrom": "63.00",
       "ak": [
@@ -3558,7 +4193,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Ee5d00e5cee0",
       "ticketer": "dice",
-      "id": 177,
+      "id": 210,
       "ak": [
         "life of agony",
         "murphys law"
@@ -3588,7 +4223,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fblue-october-boise-idaho-03-03-2027%2Fevent%2F1E0064ABEDD1D125",
-      "id": 178,
+      "id": 211,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7025345&u=https%3A%2F%2Fwww.vividseats.com%2Fblue-october-tickets-boise-knitting-factory-concert-house-boise-3-3-2027%2Fproduction%2F7025345%3Futm_term%3Dproduction-7025345&intsrc=CATF_7904",
       "resaleFrom": "83.00",
       "ak": [
@@ -3607,7 +4242,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/665f59015345cb4ea74107be/1798660007677-ZIFR5YP1S62LAFQR4FZB/WEBSITE+TCT.png",
       "age": "",
       "ticketer": null,
-      "id": 179,
+      "id": 212,
       "ak": [
         "tree city travelers"
       ],
@@ -3636,7 +4271,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Ftrampled-by-turtles-boise-idaho-03-04-2027%2Fevent%2F1E006565A60D3B03",
-      "id": 180,
+      "id": 213,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7845618&u=https%3A%2F%2Fwww.vividseats.com%2Ftrampled-by-turtles-tickets-boise-knitting-factory-concert-house-boise-3-4-2027%2Fproduction%2F7845618%3Futm_term%3Dproduction-7845618&intsrc=CATF_7904",
       "resaleFrom": "69.00",
       "ak": [
@@ -3655,7 +4290,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1785772601759-2J4NMPR1TWMZZQ3676F4/21.png",
       "age": "",
       "ticketer": null,
-      "id": 181,
+      "id": 214,
       "ak": [
         "stef"
       ],
@@ -3673,7 +4308,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/W670b827cc2b",
       "ticketer": "dice",
-      "id": 182,
+      "id": 215,
       "ak": [
         "bonginator",
         "texas ketamine",
@@ -3684,7 +4319,22 @@
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Nghtmre",
+      "title": "Musical Mischief",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-03-05",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/musical-mischief",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17157/Musical_Mischief___GR__1_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 216,
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "NGHTMRE",
       "venue": "Knitting Factory",
       "neighborhood": "Downtown",
       "address": "416 S 9th St, Boise, ID 83702",
@@ -3705,7 +4355,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 183,
+      "id": 217,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8058085&u=https%3A%2F%2Fwww.vividseats.com%2Fnghtmre-tickets-boise-knitting-factory-concert-house-boise-3-5-2027%2Fproduction%2F8058085%3Futm_term%3Dproduction-8058085&intsrc=CATF_7904",
       "resaleFrom": "58.00",
       "ak": [
@@ -3728,7 +4378,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fhenry-cho-its-what-i-do-boise-idaho-03-05-2027%2Fevent%2F1E0065379E858D42",
-      "id": 184,
+      "id": 218,
       "slugPin": "2027-03-05-morrison-center-for-the-performing-arts-henry-cho-it-s-what-i-do",
       "keyPin": "Morrison Center for the Performing Arts|2027-03-05|Henry Cho: It's What I Do",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7625128&u=https%3A%2F%2Fwww.vividseats.com%2Fhenry-cho-tickets-boise-morrison-center-3-5-2027%2Fproduction%2F7625128%3Futm_term%3Dproduction-7625128&intsrc=CATF_7904",
@@ -3749,7 +4399,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1793628512204-FZYWG77U8XSH66CFP4W2/Web+pics+%2855%29.png",
       "age": "",
       "ticketer": null,
-      "id": 185,
+      "id": 219,
       "ak": [
         "hot 8 brass band"
       ],
@@ -3767,7 +4417,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=32402",
       "ticketer": null,
-      "id": 186,
+      "id": 220,
       "ak": [
         "boise phil"
       ],
@@ -3786,14 +4436,14 @@
       "price": "$20",
       "ticketUrl": "https://www.ticketweb.com/event/aj-lee-blue-summit-neurolux-lounge-tickets/15133063?theme=nrlxhttps://www.ticketweb.com/event/aj-lee-blue-summit-neurolux-lounge-tickets/15133063?theme=nrlx",
       "ticketer": "ticketweb",
-      "id": 187,
+      "id": 221,
       "ak": [
         "aj lee blue summit"
       ],
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Surfer Girl (w/ South Summit, Joby!)",
+      "title": "Surfer Girl (w/ South Summit, JOBY!)",
       "venue": "Shrine Social Club",
       "neighborhood": "Downtown",
       "address": "1118 W Idaho St, Boise, ID 83702",
@@ -3804,7 +4454,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/xf7cdfcd2018",
       "ticketer": "dice",
-      "id": 188,
+      "id": 222,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7628119&u=https%3A%2F%2Fwww.vividseats.com%2Fsurfer-girl-tickets-boise-shrine-social-club-3-6-2027--concerts-rock%2Fproduction%2F7628119%3Futm_term%3Dproduction-7628119&intsrc=CATF_7904",
       "resaleFrom": "60.00",
       "ak": [
@@ -3826,7 +4476,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/J27cda121a59",
       "ticketer": "dice",
-      "id": 189,
+      "id": 223,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7632053&u=https%3A%2F%2Fwww.vividseats.com%2Fyouth-fountain-tickets-boise-shrine-social-club-3-6-2027--concerts-alternative%2Fproduction%2F7632053%3Futm_term%3Dproduction-7632053&intsrc=CATF_7904",
       "resaleFrom": "126.00",
       "ak": [
@@ -3847,7 +4497,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=32402",
       "ticketer": null,
-      "id": 190,
+      "id": 224,
       "ak": [
         "boise phil"
       ],
@@ -3864,7 +4514,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1797265068176-LSSXMWOJLP8CF6M9NU34/Web+pics+%2896%29.png",
       "age": "",
       "ticketer": null,
-      "id": 191,
+      "id": 225,
       "ak": [
         "ronnie"
       ],
@@ -3898,7 +4548,7 @@
         }
       ],
       "ticketer": "dice",
-      "id": 192,
+      "id": 226,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7889962&u=https%3A%2F%2Fwww.vividseats.com%2Fcursive-tickets-boise-shrine-social-club-3-7-2027--concerts-rock%2Fproduction%2F7889962%3Futm_term%3Dproduction-7889962&intsrc=CATF_7904",
       "resaleFrom": "95.00",
       "ak": [
@@ -3919,7 +4569,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/xcc51e4cb4c9",
       "ticketer": "dice",
-      "id": 193,
+      "id": 227,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7768306&u=https%3A%2F%2Fwww.vividseats.com%2Fpenelope-road-tickets-boise-shrine-social-club-3-7-2027%2Fproduction%2F7768306%3Futm_term%3Dproduction-7768306&intsrc=CATF_7904",
       "resaleFrom": "82.00",
       "ak": [
@@ -3939,7 +4589,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796057036753-EYZ5FTOGBNPX988JMCLT/Web+pics+%2881%29.png",
       "age": "",
       "ticketer": null,
-      "id": 194,
+      "id": 228,
       "ak": [
         "deke dickerson rockabilly space force"
       ],
@@ -3957,7 +4607,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Ibe8d3bd8417",
       "ticketer": "dice",
-      "id": 195,
+      "id": 229,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8054320&u=https%3A%2F%2Fwww.vividseats.com%2Fbungalow-collect-tickets-boise-shrine-social-club-3-8-2027%2Fproduction%2F8054320%3Futm_term%3Dproduction-8054320&intsrc=CATF_7904",
       "resaleFrom": "43.00",
       "ak": [
@@ -3976,7 +4626,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1798498374610-FW9VNC1L5GE98R07R6JO/Web+pics+-+2026-12-28T144501.419.png",
       "age": "",
       "ticketer": null,
-      "id": 196,
+      "id": 230,
       "ak": [
         "emily braden"
       ],
@@ -4011,7 +4661,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fchelsea-cutler-is-this-the-end-boise-idaho-03-10-2027%2Fevent%2F1E00653CE2001EB3",
-      "id": 197,
+      "id": 231,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7637474&u=https%3A%2F%2Fwww.vividseats.com%2Fchelsea-cutler-tickets-boise-knitting-factory-concert-house-boise-3-10-2027%2Fproduction%2F7637474%3Futm_term%3Dproduction-7637474&intsrc=CATF_7904",
       "resaleFrom": "61.00",
       "ak": [
@@ -4040,7 +4690,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 198,
+      "id": 232,
       "ak": [
         "vincent lima"
       ],
@@ -4057,7 +4707,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1798498500465-VQROT3C1XGAPV3CIS94M/Web+pics+-+2026-12-28T144355.213.png",
       "age": "",
       "ticketer": null,
-      "id": 199,
+      "id": 233,
       "ak": [
         "emily braden"
       ],
@@ -4075,7 +4725,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/se238ba18d59",
       "ticketer": "dice",
-      "id": 200,
+      "id": 234,
       "ak": [
         "nervosa",
         "castrator",
@@ -4097,7 +4747,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2F1E006562C9E66022",
-      "id": 201,
+      "id": 235,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7842298&u=https%3A%2F%2Fwww.vividseats.com%2Fnurse-john-tickets-boise-morrison-center-3-11-2027%2Fproduction%2F7842298%3Futm_term%3Dproduction-7842298&intsrc=CATF_7904",
       "resaleFrom": "71.00",
       "ak": [
@@ -4126,7 +4776,7 @@
         }
       ],
       "ticketer": "evenue",
-      "id": 202,
+      "id": 236,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7446916&u=https%3A%2F%2Fwww.vividseats.com%2Fblack-jacket-symphony-tickets-nampa-nampa-civic-center-3-11-2027%2Fproduction%2F7446916%3Futm_term%3Dproduction-7446916&intsrc=CATF_7904",
       "resaleFrom": "123.00",
       "ak": [
@@ -4145,7 +4795,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1797867138778-BFWOBVFLKMMJNN2LI3ET/Web+pics+%2899%29.png",
       "age": "",
       "ticketer": null,
-      "id": 203,
+      "id": 237,
       "ak": [
         "kara grainger"
       ],
@@ -4164,7 +4814,7 @@
       "price": "$17–91",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 204,
+      "id": 238,
       "slugPin": "2027-03-12-9th-st-parallel-at-knitting-factory-graham-barham-hunt-pipkin",
       "keyPin": "9th St. Parallel at Knitting Factory|2027-03-12|Graham Barham, Hunt Pipkin",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7594928&u=https%3A%2F%2Fwww.vividseats.com%2Fgraham-barham-tickets-boise-9th-st-parallel-at-knitting-factory-concert-house-boise-3-12-2027%2Fproduction%2F7594928%3Futm_term%3Dproduction-7594928&intsrc=CATF_7904",
@@ -4198,7 +4848,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fgarth-brooks-blame-it-all-on-boise-idaho-03-12-2027%2Fevent%2F1E006581E1988716",
-      "id": 205,
+      "id": 239,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7961975&u=https%3A%2F%2Fwww.vividseats.com%2Fgarth-brooks-tickets-boise-extramile-arena-3-12-2027--concerts-country-and-folk%2Fproduction%2F7961975%3Futm_term%3Dproduction-7961975&intsrc=CATF_7904",
       "resaleFrom": "179.00",
       "ak": [
@@ -4217,7 +4867,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1796487469616-6OH26S75ZK66HUU7O5XL/Web+pics+%2888%29.png",
       "age": "",
       "ticketer": null,
-      "id": 206,
+      "id": 240,
       "ak": [
         "fire and rain"
       ],
@@ -4235,7 +4885,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/tc5db49de77d",
       "ticketer": "dice",
-      "id": 207,
+      "id": 241,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8035555&u=https%3A%2F%2Fwww.vividseats.com%2Fchamber---band-tickets-boise-shrine-social-club-3-12-2027--concerts-rock%2Fproduction%2F8035555%3Futm_term%3Dproduction-8035555&intsrc=CATF_7904",
       "resaleFrom": "138.00",
       "ak": [
@@ -4257,7 +4907,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Y1adf4264ce2",
       "ticketer": "dice",
-      "id": 208,
+      "id": 242,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8035555&u=https%3A%2F%2Fwww.vividseats.com%2Fchamber---band-tickets-boise-shrine-social-club-3-12-2027--concerts-rock%2Fproduction%2F8035555%3Futm_term%3Dproduction-8035555&intsrc=CATF_7904",
       "resaleFrom": "138.00",
       "ak": [
@@ -4279,7 +4929,7 @@
       "age": "all-ages",
       "ticketUrl": "https://link.dice.fm/y4913049f48a",
       "ticketer": "dice",
-      "id": 209,
+      "id": 243,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7561092&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-lemonheads-tickets-boise-treefort-music-hall-3-12-2027--concerts-rock%2Fproduction%2F7561092%3Futm_term%3Dproduction-7561092&intsrc=CATF_7904",
       "resaleFrom": "83.00",
       "ak": [
@@ -4311,7 +4961,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fgarth-brooks-blame-it-all-on-boise-idaho-03-13-2027%2Fevent%2F1E006581E258885F",
-      "id": 210,
+      "id": 244,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7961977&u=https%3A%2F%2Fwww.vividseats.com%2Fgarth-brooks-tickets-boise-extramile-arena-3-13-2027--concerts-country-and-folk%2Fproduction%2F7961977%3Futm_term%3Dproduction-7961977&intsrc=CATF_7904",
       "resaleFrom": "192.00",
       "ak": [
@@ -4355,7 +5005,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Ffrank-turner-the-sleeping-souls-last-boise-idaho-03-13-2027%2Fevent%2F1E00655ADD1F6D9D",
-      "id": 211,
+      "id": 245,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7761767&u=https%3A%2F%2Fwww.vividseats.com%2Ffrank-turner-tickets-boise-knitting-factory-concert-house-boise-3-13-2027--concerts-country-and-folk%2Fproduction%2F7761767%3Futm_term%3Dproduction-7761767&intsrc=CATF_7904",
       "resaleFrom": "62.00",
       "ak": [
@@ -4385,7 +5035,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 212,
+      "id": 246,
       "ak": [
         "noah gundersen",
         "nathan evans fox"
@@ -4403,14 +5053,14 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1797264301442-93NXZE1ZL9YJFQ6FEJQ1/Web+pics+%2894%29.png",
       "age": "",
       "ticketer": null,
-      "id": 213,
+      "id": 247,
       "ak": [
         "possibly irish"
       ],
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Bo Staloch (w/ Ryman)",
+      "title": "Bo Staloch (w/ RYMAN)",
       "venue": "Shrine Social Club",
       "neighborhood": "Downtown",
       "address": "1118 W Idaho St, Boise, ID 83702",
@@ -4421,7 +5071,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/f972aa998779",
       "ticketer": "dice",
-      "id": 214,
+      "id": 248,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7594026&u=https%3A%2F%2Fwww.vividseats.com%2Fbo-staloch-tickets-boise-shrine-social-club-3-13-2027--concerts-alternative%2Fproduction%2F7594026%3Futm_term%3Dproduction-7594026&intsrc=CATF_7904",
       "resaleFrom": "129.00",
       "ak": [
@@ -4444,7 +5094,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2F1E006569CDDB5B2F",
-      "id": 215,
+      "id": 249,
       "slugPin": "2027-03-13-the-egyptian-theatre-alfred-robles-vatos-with-gatos",
       "keyPin": "The Egyptian Theatre|2027-03-13|Alfred Robles: Vatos with Gatos",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7855171&u=https%3A%2F%2Fwww.vividseats.com%2Falfred-robles-tickets-boise-egyptian-theatre---id-3-13-2027%2Fproduction%2F7855171%3Futm_term%3Dproduction-7855171&intsrc=CATF_7904",
@@ -4477,7 +5127,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fgarth-brooks-blame-it-all-on-boise-idaho-03-14-2027%2Fevent%2F1E006588F4B3A1B5",
-      "id": 216,
+      "id": 250,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8034587&u=https%3A%2F%2Fwww.vividseats.com%2Fgarth-brooks-tickets-boise-extramile-arena-3-14-2027--concerts-country-and-folk%2Fproduction%2F8034587%3Futm_term%3Dproduction-8034587&intsrc=CATF_7904",
       "resaleFrom": "198.00",
       "ak": [
@@ -4513,7 +5163,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fbraxton-keith-boise-idaho-03-14-2027%2Fevent%2F1E0065310A440D89",
-      "id": 217,
+      "id": 251,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7587777&u=https%3A%2F%2Fwww.vividseats.com%2Fbraxton-keith-tickets-boise-knitting-factory-concert-house-boise-3-14-2027--concerts-country-and-folk%2Fproduction%2F7587777%3Futm_term%3Dproduction-7587777&intsrc=CATF_7904",
       "resaleFrom": "61.00",
       "ak": [
@@ -4532,7 +5182,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1798303153500-L89PRX36Q8D9H05POD2G/Web+pics+-+2026-12-26T083643.514.png",
       "age": "",
       "ticketer": null,
-      "id": 218,
+      "id": 252,
       "ak": [
         "helen sung quartet"
       ],
@@ -4552,7 +5202,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2F1E006539FA525BC7",
-      "id": 219,
+      "id": 253,
       "slugPin": "2027-03-14-the-egyptian-theatre-peter-antoniou-brain-teaser",
       "keyPin": "The Egyptian Theatre|2027-03-14|Peter Antoniou: Brain Teaser",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7620581&u=https%3A%2F%2Fwww.vividseats.com%2Fpeter-antoniou-tickets-boise-egyptian-theatre---id-3-14-2027%2Fproduction%2F7620581%3Futm_term%3Dproduction-7620581&intsrc=CATF_7904",
@@ -4584,7 +5234,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fbryce-crawford-not-your-average-jesus-boise-idaho-03-16-2027%2Fevent%2F1E00655DE7969C84",
-      "id": 220,
+      "id": 254,
       "slugPin": "2027-03-16-morrison-center-for-the-performing-arts-bryce-crawford-not-your-average-jesus-tour",
       "keyPin": "Morrison Center for the Performing Arts|2027-03-16|Bryce Crawford: Not Your Average Jesus Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7835506&u=https%3A%2F%2Fwww.vividseats.com%2Fbryce-crawford-tickets-boise-morrison-center-3-16-2027%2Fproduction%2F7835506%3Futm_term%3Dproduction-7835506&intsrc=CATF_7904",
@@ -4605,7 +5255,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1797866256305-C1QK5025684ZEC94C8NM/Web+pics+%2898%29.png",
       "age": "",
       "ticketer": null,
-      "id": 221,
+      "id": 255,
       "ak": [
         "imar"
       ],
@@ -4623,7 +5273,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Jfcd5ec36c23 ",
       "ticketer": "dice",
-      "id": 222,
+      "id": 256,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7661705&u=https%3A%2F%2Fwww.vividseats.com%2Fhans-williams-tickets-boise-shrine-social-club-3-16-2027--concerts-pop%2Fproduction%2F7661705%3Futm_term%3Dproduction-7661705&intsrc=CATF_7904",
       "resaleFrom": "72.00",
       "ak": [
@@ -4660,27 +5310,12 @@
         }
       ],
       "ticketer": "dice",
-      "id": 223,
+      "id": 257,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7848957&u=https%3A%2F%2Fwww.vividseats.com%2Fgrace-potter-tickets-boise-treefort-music-hall-3-16-2027%2Fproduction%2F7848957%3Futm_term%3Dproduction-7848957&intsrc=CATF_7904",
       "resaleFrom": "162.00",
       "ak": [
         "grace potter"
       ],
-      "firstSeen": "2027-01-02"
-    },
-    {
-      "title": "The Last Call- Halloween Party",
-      "venue": "Sapphire Room",
-      "neighborhood": "Garden City",
-      "address": "2900 W Chinden Blvd, Garden City, ID 83714",
-      "date": "2027-03-17",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.sapphireboise.com/events/stpattystlc",
-      "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1785772672417-20QSK2IG9HDBRR44WYTI/19.png",
-      "age": "",
-      "contentType": "other",
-      "ticketer": null,
-      "id": 224,
       "firstSeen": "2027-01-02"
     },
     {
@@ -4695,7 +5330,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Wce5e8858acd",
       "ticketer": "dice",
-      "id": 225,
+      "id": 258,
       "ak": [
         "jason joshua"
       ],
@@ -4713,7 +5348,7 @@
       "age": "all-ages",
       "ticketUrl": "https://link.dice.fm/W77da3d16fe3",
       "ticketer": "dice",
-      "id": 226,
+      "id": 259,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7893416&u=https%3A%2F%2Fwww.vividseats.com%2Fgrateful-shred-tickets-boise-treefort-music-hall-3-17-2027%2Fproduction%2F7893416%3Futm_term%3Dproduction-7893416&intsrc=CATF_7904",
       "resaleFrom": "93.00",
       "ak": [
@@ -4734,7 +5369,7 @@
       "price": "$0",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 227,
+      "id": 260,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7728709&u=https%3A%2F%2Fwww.vividseats.com%2Fdaniel-donato-tickets-boise-knitting-factory-concert-house-boise-3-18-2027--concerts-country-and-folk%2Fproduction%2F7728709%3Futm_term%3Dproduction-7728709&intsrc=CATF_7904",
       "resaleFrom": "57.00",
       "ak": [
@@ -4754,12 +5389,27 @@
       "age": "all-ages",
       "ticketUrl": "https://link.dice.fm/k2e19df21b31",
       "ticketer": "dice",
-      "id": 228,
+      "id": 261,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7961671&u=https%3A%2F%2Fwww.vividseats.com%2Fyoke-lore-tickets-boise-treefort-music-hall-3-18-2027%2Fproduction%2F7961671%3Futm_term%3Dproduction-7961671&intsrc=CATF_7904",
       "resaleFrom": "91.00",
       "ak": [
         "yoke lore"
       ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Dungeon Crawler Comedy",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-03-19",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/dungeon-crawler-comedy",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17252/Dungeon_Crawler_Comedy__3_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 262,
       "firstSeen": "2027-01-02"
     },
     {
@@ -4783,7 +5433,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 229,
+      "id": 263,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7799815&u=https%3A%2F%2Fwww.vividseats.com%2Fmicky-and-the-motorcars-tickets-boise-knitting-factory-concert-house-boise-3-19-2027%2Fproduction%2F7799815%3Futm_term%3Dproduction-7799815&intsrc=CATF_7904",
       "resaleFrom": "71.00",
       "ak": [
@@ -4803,7 +5453,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1798037852295-XN4JCKBMJP1SOK2DXE1D/Web+pics+%28100%29.png",
       "age": "",
       "ticketer": null,
-      "id": 230,
+      "id": 264,
       "ak": [
         "buddy devore"
       ],
@@ -4821,7 +5471,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/J0c69d081371",
       "ticketer": "dice",
-      "id": 231,
+      "id": 265,
       "ak": [
         "chloe gendrow"
       ],
@@ -4850,7 +5500,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fyoung-dubliners-boise-idaho-03-20-2027%2Fevent%2F1E00654D190373CD",
-      "id": 232,
+      "id": 266,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7741105&u=https%3A%2F%2Fwww.vividseats.com%2Fyoung-dubliners-tickets-boise-knitting-factory-concert-house-boise-3-20-2027--concerts-pop%2Fproduction%2F7741105%3Futm_term%3Dproduction-7741105&intsrc=CATF_7904",
       "resaleFrom": "36.00",
       "ak": [
@@ -4870,7 +5520,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/xa69f31cf5e2",
       "ticketer": "dice",
-      "id": 233,
+      "id": 267,
       "ak": [
         "victor jones"
       ],
@@ -4899,7 +5549,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fsouthall-hills-and-valleys-tour-boise-idaho-03-21-2027%2Fevent%2F1E006570CF995C16",
-      "id": 234,
+      "id": 268,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7895290&u=https%3A%2F%2Fwww.vividseats.com%2Fsouthall-tickets-boise-knitting-factory-concert-house-boise-3-21-2027--concerts-rock%2Fproduction%2F7895290%3Futm_term%3Dproduction-7895290&intsrc=CATF_7904",
       "resaleFrom": "44.00",
       "ak": [
@@ -4919,7 +5569,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/L4c9fd354822",
       "ticketer": "dice",
-      "id": 235,
+      "id": 269,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7707416&u=https%3A%2F%2Fwww.vividseats.com%2Fkashd-out-tickets-boise-shrine-social-club-3-21-2027--concerts-reggae%2Fproduction%2F7707416%3Futm_term%3Dproduction-7707416&intsrc=CATF_7904",
       "resaleFrom": "137.00",
       "ak": [
@@ -4952,7 +5602,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fbuena-vista-orchestra-boise-idaho-03-21-2027%2Fevent%2F1E006546F5B4EC31",
-      "id": 236,
+      "id": 270,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7724146&u=https%3A%2F%2Fwww.vividseats.com%2Fbuena-vista-orchestra-tickets-boise-egyptian-theatre---id-3-21-2027%2Fproduction%2F7724146%3Futm_term%3Dproduction-7724146&intsrc=CATF_7904",
       "resaleFrom": "68.00",
       "ak": [
@@ -4982,7 +5632,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2F1E0064C495256B88%20",
-      "id": 237,
+      "id": 271,
       "slugPin": "2027-03-21-treefort-music-hall-wheeler-walker-jr-pullin-out-the-farewell-tour",
       "keyPin": "Treefort Music Hall|2027-03-21|Wheeler Walker Jr. - Pullin' Out: The Farewell Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7133079&u=https%3A%2F%2Fwww.vividseats.com%2Fwheeler-walker-jr-tickets-boise-treefort-music-hall-3-21-2027%2Fproduction%2F7133079%3Futm_term%3Dproduction-7133079&intsrc=CATF_7904",
@@ -5004,7 +5654,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/G5fb0217e09a",
       "ticketer": "dice",
-      "id": 238,
+      "id": 272,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7955684&u=https%3A%2F%2Fwww.vividseats.com%2Frev3rent-tickets-boise-shrine-social-club-3-22-2027--concerts-hard-rock%2Fproduction%2F7955684%3Futm_term%3Dproduction-7955684&intsrc=CATF_7904",
       "resaleFrom": "50.00",
       "ak": [
@@ -5037,7 +5687,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 239,
+      "id": 273,
       "slugPin": "2027-03-24-9th-st-parallel-at-knitting-factory-grieves-out-cold-tour-5-with-horrorshow-and-street-sweepers",
       "keyPin": "9th St. Parallel at Knitting Factory|2027-03-24|GRIEVES - OUT COLD TOUR 5 with Horrorshow and Street Sweepers",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7839879&u=https%3A%2F%2Fwww.vividseats.com%2Fgrieves-tickets-boise-9th-st-parallel-at-knitting-factory-concert-house-boise-3-24-2027%2Fproduction%2F7839879%3Futm_term%3Dproduction-7839879&intsrc=CATF_7904",
@@ -5092,7 +5742,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2F1E00653E84B94351",
-      "id": 240,
+      "id": 274,
       "slugPin": "2027-03-24-extramile-arena-staind-break-the-cycle-25th-anniversary-tour",
       "keyPin": "ExtraMile Arena|2027-03-24|Staind: Break The Cycle 25th Anniversary Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7658945&u=https%3A%2F%2Fwww.vividseats.com%2Fstaind-tickets-boise-extramile-arena-3-24-2027%2Fproduction%2F7658945%3Futm_term%3Dproduction-7658945&intsrc=CATF_7904",
@@ -5114,7 +5764,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/p4e20f6fdc36",
       "ticketer": "dice",
-      "id": 241,
+      "id": 275,
       "ak": [
         "dogpark",
         "rose hips"
@@ -5122,7 +5772,7 @@
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "RICKSHAW BILLIE’S BURGER PATROL Ca$h Grab Tour (w/ Mkultra)",
+      "title": "RICKSHAW BILLIE’S BURGER PATROL Ca$h Grab Tour (w/ MKULTRA)",
       "venue": "Neurolux",
       "neighborhood": "Downtown",
       "address": "111 N 11th St, Boise, ID 83702",
@@ -5134,7 +5784,7 @@
       "price": "$15",
       "ticketUrl": "https://www.ticketweb.com/event/rickshaw-billies-burger-patrol-neurolux-lounge-tickets/14449574?theme=nrlx",
       "ticketer": "ticketweb",
-      "id": 242,
+      "id": 276,
       "ak": [
         "mkultra"
       ],
@@ -5151,7 +5801,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1798576685818-K1GQMJOLJMN6B7GZLLKQ/Web+pics+-+2026-12-29T123404.002.png",
       "age": "",
       "ticketer": null,
-      "id": 243,
+      "id": 277,
       "ak": [
         "will baxter bands tribute to neil diamond"
       ],
@@ -5169,7 +5819,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/O8e14220f17e",
       "ticketer": "dice",
-      "id": 244,
+      "id": 278,
       "ak": [
         "cory branan"
       ],
@@ -5187,7 +5837,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/p1beacc45088",
       "ticketer": "dice",
-      "id": 245,
+      "id": 279,
       "ak": [
         "winyah"
       ],
@@ -5206,7 +5856,7 @@
       "price": "$28",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 246,
+      "id": 280,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7709534&u=https%3A%2F%2Fwww.vividseats.com%2Fcyclops---dj-keith-palmieri-tickets-boise-knitting-factory-concert-house-boise-3-26-2027%2Fproduction%2F7709534%3Futm_term%3Dproduction-7709534&intsrc=CATF_7904",
       "resaleFrom": "56.00",
       "ak": [
@@ -5227,7 +5877,7 @@
       "age": "18+",
       "ticketUrl": "https://eventim.us/LIQUIDSTRANGERBOISE",
       "ticketer": "eventim",
-      "id": 247,
+      "id": 281,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7807276&u=https%3A%2F%2Fwww.vividseats.com%2Fliquid-stranger-tickets-boise-treefort-music-hall-3-26-2027%2Fproduction%2F7807276%3Futm_term%3Dproduction-7807276&intsrc=CATF_7904",
       "resaleFrom": "74.00",
       "ak": [
@@ -5271,7 +5921,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2F1E00654194226422",
-      "id": 248,
+      "id": 282,
       "slugPin": "2027-03-27-extramile-arena-greta-van-fleet-into-the-beginning",
       "keyPin": "ExtraMile Arena|2027-03-27|Greta Van Fleet - Into The Beginning",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7642160&u=https%3A%2F%2Fwww.vividseats.com%2Fgreta-van-fleet-tickets-boise-extramile-arena-3-27-2027%2Fproduction%2F7642160%3Futm_term%3Dproduction-7642160&intsrc=CATF_7904",
@@ -5311,7 +5961,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fthe-elovaters-shark-belly-motel-tour-boise-idaho-03-27-2027%2Fevent%2F1E00653EA77985AD",
-      "id": 249,
+      "id": 283,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7659846&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-elovaters-tickets-boise-knitting-factory-concert-house-boise-3-27-2027%2Fproduction%2F7659846%3Futm_term%3Dproduction-7659846&intsrc=CATF_7904",
       "resaleFrom": "68.00",
       "ak": [
@@ -5332,7 +5982,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/J37a0e8bf017",
       "ticketer": "dice",
-      "id": 250,
+      "id": 284,
       "ak": [
         "banshee tree"
       ],
@@ -5350,7 +6000,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=36001",
       "ticketer": null,
-      "id": 251,
+      "id": 285,
       "ak": [
         "boise phil"
       ],
@@ -5379,7 +6029,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fblack-violin-the-be-free-tour-boise-idaho-03-30-2027%2Fevent%2F1E00657C254AB586",
-      "id": 252,
+      "id": 286,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7970256&u=https%3A%2F%2Fwww.vividseats.com%2Fblack-violin-tickets-boise-egyptian-theatre---id-3-30-2027%2Fproduction%2F7970256%3Futm_term%3Dproduction-7970256&intsrc=CATF_7904",
       "resaleFrom": "62.00",
       "ak": [
@@ -5416,7 +6066,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fsullivan-king-anthems-of-the-afterlife-boise-idaho-03-31-2027%2Fevent%2F1E00656BBE078BB0",
-      "id": 253,
+      "id": 287,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7871512&u=https%3A%2F%2Fwww.vividseats.com%2Fsullivan-king-tickets-boise-knitting-factory-concert-house-boise-3-31-2027%2Fproduction%2F7871512%3Futm_term%3Dproduction-7871512&intsrc=CATF_7904",
       "resaleFrom": "78.00",
       "ak": [
@@ -5435,7 +6085,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1791663993665-0N6AL59XQARLRHB6DV2E/Web+pics+%2839%29.png",
       "age": "",
       "ticketer": null,
-      "id": 254,
+      "id": 288,
       "ak": [
         "sicard hollow"
       ],
@@ -5452,10 +6102,25 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1795468153020-GGWEHWMFLK26PMXJ659J/Web+pics+%2877%29.png",
       "age": "",
       "ticketer": null,
-      "id": 255,
+      "id": 289,
       "ak": [
         "aaron golay"
       ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Musical Mischief",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-04-02",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/musical-mischief",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17157/Musical_Mischief___GR__1_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 290,
       "firstSeen": "2027-01-02"
     },
     {
@@ -5493,7 +6158,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 256,
+      "id": 291,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7911516&u=https%3A%2F%2Fwww.vividseats.com%2Ffour-year-strong-tickets-boise-knitting-factory-concert-house-boise-4-2-2027%2Fproduction%2F7911516%3Futm_term%3Dproduction-7911516&intsrc=CATF_7904",
       "resaleFrom": "73.00",
       "ak": [
@@ -5522,7 +6187,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 257,
+      "id": 292,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7995845&u=https%3A%2F%2Fwww.vividseats.com%2Fgza-tickets-boise-knitting-factory-concert-house-boise-4-3-2027%2Fproduction%2F7995845%3Futm_term%3Dproduction-7995845&intsrc=CATF_7904",
       "resaleFrom": "69.00",
       "ak": [
@@ -5542,7 +6207,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/ufe9abec15b5",
       "ticketer": "dice",
-      "id": 258,
+      "id": 293,
       "ak": [
         "earth to eve"
       ],
@@ -5559,7 +6224,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1797555644805-VC00S162ILNPU6ZX2SCQ/Web+pics+%2897%29.png",
       "age": "",
       "ticketer": null,
-      "id": 259,
+      "id": 294,
       "ak": [
         "luke winslow king"
       ],
@@ -5577,7 +6242,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/cbdc9307e31e",
       "ticketer": "dice",
-      "id": 260,
+      "id": 295,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7628928&u=https%3A%2F%2Fwww.vividseats.com%2Fmoe-tickets-boise-treefort-music-hall-4-7-2027%2Fproduction%2F7628928%3Futm_term%3Dproduction-7628928&intsrc=CATF_7904",
       "resaleFrom": "71.00",
       "ak": [
@@ -5597,7 +6262,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/E414eabd2e8f",
       "ticketer": "dice",
-      "id": 261,
+      "id": 296,
       "ak": [
         "camping in alaska",
         "cowboys arent indians",
@@ -5627,7 +6292,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2F1E00658B90D05F2D",
-      "id": 262,
+      "id": 297,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8045359&u=https%3A%2F%2Fwww.vividseats.com%2Fhairball-tickets-boise-treefort-music-hall-4-8-2027%2Fproduction%2F8045359%3Futm_term%3Dproduction-8045359&intsrc=CATF_7904",
       "resaleFrom": "52.00",
       "ak": [
@@ -5664,7 +6329,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 263,
+      "id": 298,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7728514&u=https%3A%2F%2Fwww.vividseats.com%2Fmudhoney-tickets-boise-knitting-factory-concert-house-boise-4-9-2027--concerts-alternative%2Fproduction%2F7728514%3Futm_term%3Dproduction-7728514&intsrc=CATF_7904",
       "resaleFrom": "78.00",
       "ak": [
@@ -5685,7 +6350,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=32601",
       "ticketer": null,
-      "id": 264,
+      "id": 299,
       "ak": [
         "boise phil"
       ],
@@ -5703,7 +6368,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/r0f66cfd23e5",
       "ticketer": "dice",
-      "id": 265,
+      "id": 300,
       "ak": [
         "kumo 99"
       ],
@@ -5721,7 +6386,7 @@
       "age": "all-ages",
       "ticketUrl": "https://link.dice.fm/me9910210664",
       "ticketer": "dice",
-      "id": 266,
+      "id": 301,
       "ak": [
         "chats",
         "chain whip",
@@ -5741,7 +6406,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/C3e9238f96bf",
       "ticketer": "dice",
-      "id": 267,
+      "id": 302,
       "ak": [
         "drakulas"
       ],
@@ -5759,7 +6424,7 @@
       "age": "21+",
       "ticketUrl": "https://link.dice.fm/D47cb1041d81",
       "ticketer": "dice",
-      "id": 268,
+      "id": 303,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7465095&u=https%3A%2F%2Fwww.vividseats.com%2Fdad-rock-night-tickets-boise-treefort-music-hall-4-16-2027%2Fproduction%2F7465095%3Futm_term%3Dproduction-7465095&intsrc=CATF_7904",
       "resaleFrom": "113.00",
       "firstSeen": "2027-01-02"
@@ -5779,7 +6444,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fjerry-seinfeld-boise-idaho-04-17-2027%2Fevent%2F1E006562B6574D52",
-      "id": 269,
+      "id": 304,
       "slugPin": "2027-04-17-morrison-center-for-the-performing-arts-jerry-seinfeld",
       "keyPin": "Morrison Center for the Performing Arts|2027-04-17|Jerry Seinfeld",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8042974&u=https%3A%2F%2Fwww.vividseats.com%2Fjerry-seinfeld-tickets-boise-morrison-center-4-17-2027%2Fproduction%2F8042974%3Futm_term%3Dproduction-8042974&intsrc=CATF_7904",
@@ -5811,7 +6476,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 270,
+      "id": 305,
       "slugPin": "2027-04-17-the-brandt-center-at-northwest-nazarene-university-the-good-old-days-start-now",
       "keyPin": "The Brandt Center at Northwest Nazarene University|2027-04-17|The Good Old Days Start Now",
       "ak": [
@@ -5832,7 +6497,7 @@
       "price": "$50–119",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 271,
+      "id": 306,
       "slugPin": "2027-04-18-knitting-factory-raized-wrong-live-in-boise",
       "keyPin": "Knitting Factory|2027-04-18|Raized Wrong Live in Boise",
       "ak": [
@@ -5841,7 +6506,7 @@
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Sprints",
+      "title": "SPRINTS",
       "venue": "Shrine Social Club",
       "neighborhood": "Downtown",
       "address": "1118 W Idaho St, Boise, ID 83702",
@@ -5852,7 +6517,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Sf463643bf98",
       "ticketer": "dice",
-      "id": 272,
+      "id": 307,
       "ak": [
         "sprints"
       ],
@@ -5870,7 +6535,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/ybc96cadb900",
       "ticketer": "dice",
-      "id": 273,
+      "id": 308,
       "ak": [
         "peel dream magazine",
         "dari bay"
@@ -5889,7 +6554,7 @@
       "age": "all-ages",
       "ticketUrl": "https://link.dice.fm/B6ab369921d6",
       "ticketer": "dice",
-      "id": 274,
+      "id": 309,
       "ak": [
         "soulfly",
         "nailbomb",
@@ -5909,7 +6574,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/d60e94cf88f9",
       "ticketer": "dice",
-      "id": 275,
+      "id": 310,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7815649&u=https%3A%2F%2Fwww.vividseats.com%2Frec-hall-tickets-boise-shrine-social-club-4-20-2027%2Fproduction%2F7815649%3Futm_term%3Dproduction-7815649&intsrc=CATF_7904",
       "resaleFrom": "71.00",
       "ak": [
@@ -5930,7 +6595,7 @@
       "price": "$28",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 276,
+      "id": 311,
       "slugPin": "2027-04-22-9th-st-parallel-at-knitting-factory-warlord-colossus-the-castle-in-the-sky-tour",
       "keyPin": "9th St. Parallel at Knitting Factory|2027-04-22|Warlord Colossus - The Castle in the Sky Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8030550&u=https%3A%2F%2Fwww.vividseats.com%2Fwarlord-colossus-tickets-boise-9th-st-parallel-at-knitting-factory-concert-house-boise-4-22-2027%2Fproduction%2F8030550%3Futm_term%3Dproduction-8030550&intsrc=CATF_7904",
@@ -5941,7 +6606,7 @@
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Power Trip (w/ Nails, 200 Stab Wounds, Steel Bearing Hand)",
+      "title": "Power Trip (w/ NAILS, 200 Stab Wounds, Steel Bearing Hand)",
       "venue": "Treefort Music Hall",
       "neighborhood": "Downtown",
       "address": "722 W Broad St, Boise, ID 83702",
@@ -5952,7 +6617,7 @@
       "age": "all-ages",
       "ticketUrl": "https://link.dice.fm/W83fd74c4438",
       "ticketer": "dice",
-      "id": 277,
+      "id": 312,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7961663&u=https%3A%2F%2Fwww.vividseats.com%2Fpower-trip---rock-band-tickets-boise-treefort-music-hall-4-22-2027%2Fproduction%2F7961663%3Futm_term%3Dproduction-7961663&intsrc=CATF_7904",
       "resaleFrom": "65.00",
       "ak": [
@@ -5975,7 +6640,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/fb398c43e73b",
       "ticketer": "dice",
-      "id": 278,
+      "id": 313,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8008356&u=https%3A%2F%2Fwww.vividseats.com%2Fmacseal-tickets-boise-shrine-social-club-4-23-2027%2Fproduction%2F8008356%3Futm_term%3Dproduction-8008356&intsrc=CATF_7904",
       "resaleFrom": "80.00",
       "ak": [
@@ -6001,7 +6666,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fzoltan-kaszas-road-warrior-tour-boise-idaho-04-23-2027%2Fevent%2F1E00655DC5A279AB",
-      "id": 279,
+      "id": 314,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7841785&u=https%3A%2F%2Fwww.vividseats.com%2Fzoltan-kaszas-tickets-boise-egyptian-theatre---id-4-23-2027--theater-comedy%2Fproduction%2F7841785%3Futm_term%3Dproduction-7841785&intsrc=CATF_7904",
       "resaleFrom": "64.00",
       "ak": [
@@ -6010,7 +6675,7 @@
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Bunt.",
+      "title": "BUNT.",
       "venue": "Ford Idaho Center Arena",
       "neighborhood": "Nampa",
       "address": "16200 Idaho Center Blvd, Nampa, ID 83687",
@@ -6030,7 +6695,7 @@
         }
       ],
       "ticketer": null,
-      "id": 280,
+      "id": 315,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7758620&u=https%3A%2F%2Fwww.vividseats.com%2Fbunt-tickets-nampa-ford-idaho-center-arena-4-25-2027%2Fproduction%2F7758620%3Futm_term%3Dproduction-7758620&intsrc=CATF_7904",
       "resaleFrom": "78.00",
       "ak": [
@@ -6051,7 +6716,7 @@
       "price": "$24",
       "age": "",
       "ticketer": "ticketweb",
-      "id": 281,
+      "id": 316,
       "slugPin": "2027-04-27-9th-st-parallel-at-knitting-factory-magenta-wave",
       "keyPin": "9th St. Parallel at Knitting Factory|2027-04-27|Magenta Wave",
       "ak": [
@@ -6071,7 +6736,7 @@
       "age": "all-ages",
       "ticketUrl": "https://link.dice.fm/T6c3a8367efe",
       "ticketer": "dice",
-      "id": 282,
+      "id": 317,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8006157&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-longest-johns-tickets-boise-treefort-music-hall-4-27-2027%2Fproduction%2F8006157%3Futm_term%3Dproduction-8006157&intsrc=CATF_7904",
       "resaleFrom": "92.00",
       "ak": [
@@ -6091,7 +6756,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/U1130dfd94d6",
       "ticketer": "dice",
-      "id": 283,
+      "id": 318,
       "ak": [
         "chameleons",
         "deep heaven"
@@ -6119,7 +6784,7 @@
         }
       ],
       "ticketer": "dice",
-      "id": 284,
+      "id": 319,
       "slugPin": "2027-04-30-shrine-social-club-mei-semones",
       "keyPin": "Shrine Social Club|2027-04-30|Mei Semones",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7635745&u=https%3A%2F%2Fwww.vividseats.com%2Fmei-semones-tickets-boise-shrine-social-club-4-30-2027%2Fproduction%2F7635745%3Futm_term%3Dproduction-7635745&intsrc=CATF_7904",
@@ -6142,7 +6807,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=36201",
       "ticketer": null,
-      "id": 285,
+      "id": 320,
       "ak": [
         "boise phil"
       ],
@@ -6177,7 +6842,7 @@
         }
       ],
       "ticketer": null,
-      "id": 286,
+      "id": 321,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7368347&u=https%3A%2F%2Fwww.vividseats.com%2Fthird-day-tickets-nampa-ford-idaho-center-arena-5-2-2027%2Fproduction%2F7368347%3Futm_term%3Dproduction-7368347&intsrc=CATF_7904",
       "resaleFrom": "56.00",
       "ak": [
@@ -6209,9 +6874,11 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fjack-white-live-2027-boise-idaho-05-02-2027%2Fevent%2F1E006582A3F76001",
-      "id": 287,
+      "id": 322,
       "slugPin": "2027-05-02-outlaw-field-at-the-idaho-botanical-garden-jack-white-live-2027",
       "keyPin": "Outlaw Field at the Idaho Botanical Garden|2027-05-02|Jack White Live 2027",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7991623&u=https%3A%2F%2Fwww.vividseats.com%2Fjack-white-tickets-boise-outlaw-field-at-the-idaho-botanical-garden-5-2-2027--concerts-rock%2Fproduction%2F7991623%3Futm_term%3Dproduction-7991623&intsrc=CATF_7904",
+      "resaleFrom": "128.00",
       "ak": [
         "jack white live"
       ],
@@ -6229,13 +6896,28 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/he23e641edcb",
       "ticketer": "dice",
-      "id": 288,
+      "id": 323,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8059321&u=https%3A%2F%2Fwww.vividseats.com%2Fkorpiklaani-tickets-boise-shrine-social-club-5-2-2027--concerts-hard-rock%2Fproduction%2F8059321%3Futm_term%3Dproduction-8059321&intsrc=CATF_7904",
       "resaleFrom": "92.00",
       "ak": [
         "korpiklaani",
         "nine treasures"
       ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Musical Mischief",
+      "venue": "CSz Boise",
+      "neighborhood": "Morris Hill",
+      "address": "5420 W Franklin Rd, Boise, ID 83705",
+      "date": "2027-05-07",
+      "time": "7:30 PM",
+      "venueUrl": "https://www.crowdwork.com/e/musical-mischief",
+      "imageUrl": "https://cdn.fourthwalltickets.com/uploads/event/imgs/17157/Musical_Mischief___GR__1_.png",
+      "age": "",
+      "contentType": "comedy",
+      "ticketer": "crowdwork",
+      "id": 324,
       "firstSeen": "2027-01-02"
     },
     {
@@ -6265,7 +6947,7 @@
         }
       ],
       "ticketer": null,
-      "id": 289,
+      "id": 325,
       "ak": [
         "jon pardi",
         "alexandra kay"
@@ -6301,7 +6983,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fcavetown-running-with-scissors-north-america-boise-idaho-05-09-2027%2Fevent%2F1E006573B2606F97",
-      "id": 290,
+      "id": 326,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7954826&u=https%3A%2F%2Fwww.vividseats.com%2Fcavetown-tickets-boise-knitting-factory-concert-house-boise-5-9-2027%2Fproduction%2F7954826%3Futm_term%3Dproduction-7954826&intsrc=CATF_7904",
       "resaleFrom": "68.00",
       "ak": [
@@ -6322,7 +7004,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/eada246fa3dc",
       "ticketer": "dice",
-      "id": 291,
+      "id": 327,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7850998&u=https%3A%2F%2Fwww.vividseats.com%2Fconor-oberst-tickets-boise-shrine-social-club-5-10-2027%2Fproduction%2F7850998%3Futm_term%3Dproduction-7850998&intsrc=CATF_7904",
       "resaleFrom": "144.00",
       "ak": [
@@ -6351,7 +7033,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 292,
+      "id": 328,
       "slugPin": "2027-05-11-9th-st-parallel-at-knitting-factory-marc-scibilia-buffalo-summer-world-tour-2027",
       "keyPin": "9th St. Parallel at Knitting Factory|2027-05-11|MARC SCIBILIA - BUFFALO SUMMER WORLD TOUR 2027",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8021395&u=https%3A%2F%2Fwww.vividseats.com%2Fmarc-scibilia-tickets-boise-9th-st-parallel-at-knitting-factory-concert-house-boise-5-11-2027%2Fproduction%2F8021395%3Futm_term%3Dproduction-8021395&intsrc=CATF_7904",
@@ -6373,7 +7055,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/O4409fb2a2b5",
       "ticketer": "dice",
-      "id": 293,
+      "id": 329,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7974696&u=https%3A%2F%2Fwww.vividseats.com%2Fmeldrop-tickets-boise-shrine-social-club-5-13-2027--concerts-rock%2Fproduction%2F7974696%3Futm_term%3Dproduction-7974696&intsrc=CATF_7904",
       "resaleFrom": "138.00",
       "ak": [
@@ -6393,7 +7075,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Hd736b1e8b1e",
       "ticketer": "dice",
-      "id": 294,
+      "id": 330,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8008695&u=https%3A%2F%2Fwww.vividseats.com%2Fchuwi-tickets-boise-shrine-social-club-5-14-2027%2Fproduction%2F8008695%3Futm_term%3Dproduction-8008695&intsrc=CATF_7904",
       "resaleFrom": "134.00",
       "ak": [
@@ -6413,7 +7095,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=33801",
       "ticketer": null,
-      "id": 295,
+      "id": 331,
       "ak": [
         "boise phil"
       ],
@@ -6431,7 +7113,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/R680f60e63ed",
       "ticketer": "dice",
-      "id": 296,
+      "id": 332,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7772212&u=https%3A%2F%2Fwww.vividseats.com%2Fdiiv-tickets-boise-shrine-social-club-5-15-2027--concerts-alternative%2Fproduction%2F7772212%3Futm_term%3Dproduction-7772212&intsrc=CATF_7904",
       "resaleFrom": "148.00",
       "ak": [
@@ -6452,7 +7134,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/Jffa6b001369",
       "ticketer": "dice",
-      "id": 297,
+      "id": 333,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7772212&u=https%3A%2F%2Fwww.vividseats.com%2Fdiiv-tickets-boise-shrine-social-club-5-15-2027--concerts-alternative%2Fproduction%2F7772212%3Futm_term%3Dproduction-7772212&intsrc=CATF_7904",
       "resaleFrom": "148.00",
       "ak": [
@@ -6489,7 +7171,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Falaska-thunderfck-the-revolution-tour-boise-idaho-05-15-2027%2Fevent%2F1E00652BB40398B7",
-      "id": 298,
+      "id": 334,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7559716&u=https%3A%2F%2Fwww.vividseats.com%2Falaska-thunderfuck-tickets-boise-egyptian-theatre---id-5-15-2027%2Fproduction%2F7559716%3Futm_term%3Dproduction-7559716&intsrc=CATF_7904",
       "resaleFrom": "57.00",
       "ak": [
@@ -6509,7 +7191,7 @@
       "age": "",
       "ticketUrl": "https://tickets.boisephil.org/EventAvailability?EventId=33801",
       "ticketer": null,
-      "id": 299,
+      "id": 335,
       "ak": [
         "boise phil"
       ],
@@ -6526,7 +7208,7 @@
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/623101210646827c44a2878c/1795020590024-O2MLAXB2QDLXBPU75WC8/Web+pics+%2872%29.png",
       "age": "",
       "ticketer": null,
-      "id": 300,
+      "id": 336,
       "ak": [
         "augustana",
         "string quartet"
@@ -6545,7 +7227,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/U55587ff3dc7",
       "ticketer": "dice",
-      "id": 301,
+      "id": 337,
       "ak": [
         "runner and bobby"
       ],
@@ -6571,7 +7253,7 @@
         }
       ],
       "ticketer": "dice",
-      "id": 302,
+      "id": 338,
       "slugPin": "2027-05-17-treefort-music-hall-haute-and-freddy",
       "keyPin": "Treefort Music Hall|2027-05-17|Haute and Freddy",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7863107&u=https%3A%2F%2Fwww.vividseats.com%2Fhaute-and-freddy-tickets-boise-treefort-music-hall-5-17-2027%2Fproduction%2F7863107%3Futm_term%3Dproduction-7863107&intsrc=CATF_7904",
@@ -6593,7 +7275,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/qf9c847abcf9",
       "ticketer": "dice",
-      "id": 303,
+      "id": 339,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7673507&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-arcadian-wild-tickets-boise-shrine-social-club-5-18-2027--concerts-country-and-folk%2Fproduction%2F7673507%3Futm_term%3Dproduction-7673507&intsrc=CATF_7904",
       "resaleFrom": "136.00",
       "ak": [
@@ -6613,7 +7295,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/d5408c41aa90",
       "ticketer": "dice",
-      "id": 304,
+      "id": 340,
       "ak": [
         "kyle smith"
       ],
@@ -6641,7 +7323,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 305,
+      "id": 341,
       "ak": [
         "hurray for the riff raff utopian impulse",
         "brennan wedl"
@@ -6660,7 +7342,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/E03b8d57e707",
       "ticketer": "dice",
-      "id": 306,
+      "id": 342,
       "ak": [
         "babes in canyon",
         "smokey brights",
@@ -6680,7 +7362,7 @@
       "age": "all-ages",
       "ticketUrl": "https://link.dice.fm/Ba27cdf9cda9",
       "ticketer": "dice",
-      "id": 307,
+      "id": 343,
       "ak": [
         "hazlett",
         "lighthearted"
@@ -6715,7 +7397,7 @@
         }
       ],
       "ticketer": "evenue",
-      "id": 308,
+      "id": 344,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7698101&u=https%3A%2F%2Fwww.vividseats.com%2Fmatchbox-twenty-tickets-nampa-ford-idaho-center-amphitheater-5-27-2027%2Fproduction%2F7698101%3Futm_term%3Dproduction-7698101&intsrc=CATF_7904",
       "resaleFrom": "78.00",
       "ak": [
@@ -6735,7 +7417,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/s900fb448503",
       "ticketer": "dice",
-      "id": 309,
+      "id": 345,
       "ak": [
         "snot",
         "nonpoint",
@@ -6759,7 +7441,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fjim-jefferies-son-of-a-carpenter-boise-idaho-06-05-2027%2Fevent%2F1E006574B2306F3B",
-      "id": 310,
+      "id": 346,
       "slugPin": "2027-06-05-morrison-center-for-the-performing-arts-jim-jefferies-son-of-a-carpenter-tour",
       "keyPin": "Morrison Center for the Performing Arts|2027-06-05|Jim Jefferies: Son of A Carpenter Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8001229&u=https%3A%2F%2Fwww.vividseats.com%2Fjim-jefferies-tickets-boise-morrison-center-6-5-2027%2Fproduction%2F8001229%3Futm_term%3Dproduction-8001229&intsrc=CATF_7904",
@@ -6781,7 +7463,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/x8ec9b5ca969",
       "ticketer": "dice",
-      "id": 311,
+      "id": 347,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7761130&u=https%3A%2F%2Fwww.vividseats.com%2Fthey-might-be-giants-tickets-boise-treefort-music-hall-6-8-2027%2Fproduction%2F7761130%3Futm_term%3Dproduction-7761130&intsrc=CATF_7904",
       "resaleFrom": "105.00",
       "ak": [
@@ -6837,7 +7519,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fluke-combs-my-kinda-saturday-night-boise-idaho-06-12-2027%2Fevent%2F1E00650AC873E574",
-      "id": 312,
+      "id": 348,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7429053&u=https%3A%2F%2Fwww.vividseats.com%2Fluke-combs-tickets-boise-albertsons-stadium-6-12-2027--concerts-country-and-folk%2Fproduction%2F7429053%3Futm_term%3Dproduction-7429053&intsrc=CATF_7904",
       "resaleFrom": "106.00",
       "ak": [
@@ -6857,23 +7539,23 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/ie0c5cc2b681",
       "ticketer": "dice",
-      "id": 313,
+      "id": 349,
       "ak": [
         "felice brothers"
       ],
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Chicago - Garden Suite",
+      "title": "Chicago",
       "venue": "Outlaw Field",
       "neighborhood": "East End",
       "address": "2355 N Old Penitentiary Rd, Boise, ID 83712",
       "date": "2027-06-16",
-      "time": "6:59 PM",
-      "venueUrl": "https://www.ticketmaster.com/chicago-garden-suite-boise-idaho-06-16-2027/event/1E006569E38667A1",
-      "ticketUrl": "https://www.ticketmaster.com/chicago-garden-suite-boise-idaho-06-16-2027/event/1E006569E38667A1",
+      "time": "7:00 PM",
+      "venueUrl": "https://www.idahobotanicalgarden.org/series/outlaw-field-concert-series/",
+      "ticketUrl": "",
       "imageUrl": "https://s1.ticketm.net/dam/a/6ff/7d04b884-0a9f-4f74-a8e0-2f688c1536ff_RETINA_PORTRAIT_16_9.jpg",
-      "price": "",
+      "price": null,
       "age": "",
       "actsV": [
         {
@@ -6884,11 +7566,12 @@
           "web": "http://www.chicagotheband.com/"
         }
       ],
-      "ticketer": "ticketmaster",
-      "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fchicago-garden-suite-boise-idaho-06-16-2027%2Fevent%2F1E006569E38667A1",
-      "id": 314,
+      "ticketer": null,
+      "id": 350,
       "slugPin": "2027-06-16-outlaw-field-at-the-idaho-botanical-garden-chicago-garden-suite",
       "keyPin": "Outlaw Field at the Idaho Botanical Garden|2027-06-16|Chicago - Garden Suite",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7880295&u=https%3A%2F%2Fwww.vividseats.com%2Fchicago---band-tickets-boise-outlaw-field-at-the-idaho-botanical-garden-6-16-2027%2Fproduction%2F7880295%3Futm_term%3Dproduction-7880295&intsrc=CATF_7904",
+      "resaleFrom": "139.00",
       "ak": [
         "chicago"
       ],
@@ -6906,7 +7589,7 @@
       "age": "",
       "ticketUrl": "https://link.dice.fm/U7d498613b83",
       "ticketer": "dice",
-      "id": 315,
+      "id": 351,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7661765&u=https%3A%2F%2Fwww.vividseats.com%2Fvlad-holiday-tickets-boise-shrine-social-club-6-16-2027--concerts-alternative%2Fproduction%2F7661765%3Futm_term%3Dproduction-7661765&intsrc=CATF_7904",
       "resaleFrom": "135.00",
       "ak": [
@@ -6954,7 +7637,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Finfekt-port-zero-tour-2027-boise-idaho-06-19-2027%2Fevent%2F1E006588C9117119",
-      "id": 316,
+      "id": 352,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8022501&u=https%3A%2F%2Fwww.vividseats.com%2Finfekt-tickets-boise-knitting-factory-concert-house-boise-6-19-2027%2Fproduction%2F8022501%3Futm_term%3Dproduction-8022501&intsrc=CATF_7904",
       "resaleFrom": "50.00",
       "ak": [
@@ -6963,16 +7646,16 @@
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Cody Jinks - Garden Suite",
+      "title": "Cody Jinks",
       "venue": "Outlaw Field",
       "neighborhood": "East End",
       "address": "2355 N Old Penitentiary Rd, Boise, ID 83712",
       "date": "2027-06-19",
       "time": "7:00 PM",
-      "venueUrl": "https://www.ticketmaster.com/cody-jinks-garden-suite-boise-idaho-06-19-2027/event/1E006564D5DC555D",
-      "ticketUrl": "https://www.ticketmaster.com/cody-jinks-garden-suite-boise-idaho-06-19-2027/event/1E006564D5DC555D",
+      "venueUrl": "https://www.idahobotanicalgarden.org/series/outlaw-field-concert-series/",
+      "ticketUrl": "",
       "imageUrl": "https://s1.ticketm.net/dam/a/b04/919591ea-ab2d-491a-8535-8cfab256ab04_RETINA_PORTRAIT_16_9.jpg",
-      "price": "",
+      "price": null,
       "age": "",
       "actsV": [
         {
@@ -6983,11 +7666,12 @@
           "web": "https://codyjinks.com"
         }
       ],
-      "ticketer": "ticketmaster",
-      "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fcody-jinks-garden-suite-boise-idaho-06-19-2027%2Fevent%2F1E006564D5DC555D",
-      "id": 317,
+      "ticketer": null,
+      "id": 353,
       "slugPin": "2027-06-19-outlaw-field-at-the-idaho-botanical-garden-cody-jinks-garden-suite",
       "keyPin": "Outlaw Field at the Idaho Botanical Garden|2027-06-19|Cody Jinks - Garden Suite",
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7835520&u=https%3A%2F%2Fwww.vividseats.com%2Fcody-jinks-tickets-boise-outlaw-field-at-the-idaho-botanical-garden-6-19-2027%2Fproduction%2F7835520%3Futm_term%3Dproduction-7835520&intsrc=CATF_7904",
+      "resaleFrom": "116.00",
       "ak": [
         "cody jinks"
       ],
@@ -7016,7 +7700,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fa-heartwell-ending-boise-idaho-06-24-2027%2Fevent%2F1E00658ECAE9762B",
-      "id": 318,
+      "id": 354,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8054012&u=https%3A%2F%2Fwww.vividseats.com%2Fa-heartwell-ending-tickets-boise-knitting-factory-concert-house-boise-6-24-2027%2Fproduction%2F8054012%3Futm_term%3Dproduction-8054012&intsrc=CATF_7904",
       "resaleFrom": "76.00",
       "ak": [
@@ -7047,7 +7731,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fdonny-osmond-crazy-horses-2027-summer-boise-idaho-06-28-2027%2Fevent%2F1E006554E2DA6673",
-      "id": 319,
+      "id": 355,
       "slugPin": "2027-06-28-morrison-center-for-the-performing-arts-donny-osmond-crazy-horses-2027-summer-tour",
       "keyPin": "Morrison Center for the Performing Arts|2027-06-28|Donny Osmond - Crazy Horses 2027 Summer Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7762325&u=https%3A%2F%2Fwww.vividseats.com%2Fdonny-osmond-tickets-boise-morrison-center-6-28-2027--concerts-pop%2Fproduction%2F7762325%3Futm_term%3Dproduction-7762325&intsrc=CATF_7904",
@@ -7069,7 +7753,7 @@
       "age": "all-ages",
       "ticketUrl": "https://link.dice.fm/w48b30bca7c7",
       "ticketer": "dice",
-      "id": 320,
+      "id": 356,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7976639&u=https%3A%2F%2Fwww.vividseats.com%2Fjoshua-slone-tickets-boise-treefort-music-hall-7-26-2027%2Fproduction%2F7976639%3Futm_term%3Dproduction-7976639&intsrc=CATF_7904",
       "resaleFrom": "90.00",
       "ak": [
@@ -7113,7 +7797,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fzach-bryan-ymodo-boise-idaho-08-06-2027%2Fevent%2F1E00654CFAA9B55B",
-      "id": 321,
+      "id": 357,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7706959&u=https%3A%2F%2Fwww.vividseats.com%2Fzach-bryan-tickets-boise-albertsons-stadium-8-6-2027--concerts-country-and-folk%2Fproduction%2F7706959%3Futm_term%3Dproduction-7706959&intsrc=CATF_7904",
       "resaleFrom": "116.00",
       "ak": [
@@ -7151,7 +7835,7 @@
       ],
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fthe-red-clay-strays-boise-idaho-08-22-2027%2Fevent%2F1E0065399D9C8483",
-      "id": 322,
+      "id": 358,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7637020&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-red-clay-strays-tickets-boise-extramile-arena-8-22-2027%2Fproduction%2F7637020%3Futm_term%3Dproduction-7637020&intsrc=CATF_7904",
       "resaleFrom": "60.00",
       "ak": [
@@ -7180,14 +7864,14 @@
         }
       ],
       "ticketer": "dice",
-      "id": 323,
+      "id": 359,
       "ak": [
         "mat kearney"
       ],
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Forrest Frank: The Jesus Generation | Official Ticket + Hotel Packages",
+      "title": "Forrest Frank: The Jesus Generation",
       "venue": "Albertsons Stadium",
       "neighborhood": "Boise State",
       "address": "1400 Bronco Ln, Boise, ID 83706",
@@ -7215,7 +7899,9 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 324,
+      "id": 360,
+      "slugPin": "2027-09-05-albertsons-stadium-forrest-frank-the-jesus-generation-official-ticket-hotel-packages",
+      "keyPin": "Albertsons Stadium|2027-09-05|Forrest Frank: The Jesus Generation | Official Ticket + Hotel Packages",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7979481&u=https%3A%2F%2Fwww.vividseats.com%2Fforrest-frank-tickets-boise-albertsons-stadium-9-5-2027--concerts-pop%2Fproduction%2F7979481%3Futm_term%3Dproduction-7979481&intsrc=CATF_7904",
       "resaleFrom": "88.00",
       "ak": [
@@ -7238,7 +7924,7 @@
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "affiliateUrl": "https://ticketmaster.evyy.net/c/4969747/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fbrad-williams-the-big-small-tour-boise-idaho-09-16-2027%2Fevent%2F1E006563D1D15599",
-      "id": 325,
+      "id": 361,
       "slugPin": "2027-09-16-morrison-center-for-the-performing-arts-brad-williams-the-big-small-tour",
       "keyPin": "Morrison Center for the Performing Arts|2027-09-16|Brad Williams: The Big & Small Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7921917&u=https%3A%2F%2Fwww.vividseats.com%2Fbrad-williams-tickets-boise-morrison-center-9-16-2027%2Fproduction%2F7921917%3Futm_term%3Dproduction-7921917&intsrc=CATF_7904",
@@ -7269,7 +7955,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 326,
+      "id": 362,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8010057&u=https%3A%2F%2Fwww.vividseats.com%2Fcrucifix-tickets-boise-knitting-factory-concert-house-boise-9-17-2027%2Fproduction%2F8010057%3Futm_term%3Dproduction-8010057&intsrc=CATF_7904",
       "resaleFrom": "69.00",
       "ak": [
@@ -7314,7 +8000,7 @@
         }
       ],
       "ticketer": null,
-      "id": 327,
+      "id": 363,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7880510&u=https%3A%2F%2Fwww.vividseats.com%2Fmegadeth-tickets-nampa-ford-idaho-center-arena-9-28-2027%2Fproduction%2F7880510%3Futm_term%3Dproduction-7880510&intsrc=CATF_7904",
       "resaleFrom": "80.00",
       "ak": [
