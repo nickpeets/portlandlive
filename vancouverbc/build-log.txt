@@ -3,7 +3,7 @@ Vancouver BC: build for 2027-01-02
   The Pearl (TicketWeb): 51 shows
   Hollywood Theatre Vancouver (own list): 42 shows
   Harbour Event Centre (own list): 26 shows
-  WARN: Little Mountain Gallery (own list): ChallengeError: challenge status 202 from https://littlemountaingallery.ca/schedule/ (https://littlemountaingallery.ca/schedule/)
+  WARN: Little Mountain Gallery (own list): ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) (https://littlemountaingallery.ca/schedule/)
   Little Mountain Gallery (own list): 0 shows
   Mel Lehan Hall (Rogue Folk Club): 17 shows
   Fox Cabaret (Squarespace): 60 shows
@@ -22,168 +22,259 @@ Vancouver BC: build for 2027-01-02
   Blue Frog Studios (own shop): 29 shows
   Blue Light Studio (Eventbrite): 4 shows
   Comedy After Dark (own calendar): 58 shows
-  WARN: The Show Cellar (own page): ChallengeError: challenge status 202 from https://www.thecomedydepartment.com/vancouver-shows/ (https://www.thecomedydepartment.com/vancouver-shows/)
+  WARN: The Show Cellar (own page): ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) (https://www.thecomedydepartment.com/vancouver-shows/)
   The Show Cellar (own page): 0 shows
   Anvil Theatre (Massey's list): 3 shows
   note: next-month button failed (TimeoutError); kept 1 month(s)
-  Chilliwack Cultural Centre (own list): 22 shows
+  Chilliwack Cultural Centre (own list): 36 shows
   AdmitOne (the city's list): 112 shows
   Just For Laughs Vancouver (own list): 77 shows
+  Vancouver Civic Theatres (own list): 54 shows
   Infidels Jazz (own list): 39 shows
   Blueprint (own list): 44 shows
   Timbre Concerts (own list): 36 shows
+  KEPT: The Show Cellar -- scraped 0 today; showing 14 from the last good scrape (0 day(s) ago)
+  KEPT: Little Mountain Gallery -- scraped 4 (usually ~39); added back 39 (0 day(s) ago)
   Further Out: 0 Ticketmaster events; rooms we don't carry: Rogers Forum (Abbotsford) 5; Clarke Theatre (Mission) 2
   note: Ticketmaster says 2027-02-11 but The Pearl lists 2027-02-12 -- 'Jess Williamson with Andrew Sa'; keeping the venue's date
   Ticketmaster: 1 skipped as rescheduled (venue date kept), 8 skipped as cancelled/offsale
-  Ticketmaster: 366 events -> 159 matched to venue rows, 192 added
-  Not shows: 4 row(s) dropped
-      - Fox Cabaret: Chill Towards Enlightenment: A Stoke Seminar with Chad Goes Deep *2 Shows*
-      - Fox Cabaret: Chill Towards Enlightenment: A Stoke Seminar with Chad Goes Deep
-      - Fox Cabaret: Chill Towards Enlightenment: A Stoke Seminar with Chad Goes Deep
-      - The Pearl: MOOD II SWING & MR V  With support from Thomas Workshop & Luke McKeehan
-  Show kinds: {'other': 25, 'comedy': 37}
-  Same-act twins: 15 row(s) merged into the listing already there (one act, one room, one night)
-  Multi-show nights: 20 row(s) carry more than one show time (early + late)
+  Ticketmaster: 366 events -> 171 matched to venue rows, 182 added
+  Tidied titles: 1278 rows -> 1211
+  Show kinds: {'other': 25, 'comedy': 40}
+  Same-act twins: 2 row(s) merged into the listing already there (one act, one room, one night)
+  Multi-show nights: 21 row(s) carry more than one show time (early + late)
   dawn time: 'Darcy & Jer: Average At Best Tour' @ Bell Performing Arts Centre 2027-03-14 8:00 AM -> 8:00 PM
-  Further Out: 22 show(s) at 1 rooms
+  Festivals: 70 feed row(s) tagged, 7 set(s) added from festivals.json
+  Further Out: 36 show(s) at 1 rooms
   Address kept: 2027-01-02-commodore-ballroom-thievery-corporation-w-fort-knox-five -> 2027-01-02-commodore-ballroom-thievery-corporation
-  Address kept: 2027-01-09-fortune-sound-club-2000-y2k-hits-and-fits-4-year-anni-at-wya-saturdays -> 2027-01-09-fortune-sound-club-2000-y2k-hits-and-fits-4-year-anni
-  Address kept: 2027-01-22-commodore-ballroom-ydg-lucid-dreams-tour -> 2027-01-22-commodore-ballroom-ydg
-  Address kept: 2027-01-22-fortune-sound-club-jacques-greene -> 2027-01-22-fortune-sound-club-jacques-greene-jg-tour
-  Address kept: 2027-01-28-the-pearl-alien-ant-farm-with-moon-fever -> 2027-01-28-the-pearl-alien-ant-farm
-  Address kept: 2027-02-03-the-pearl-pratt-moody -> 2027-02-03-the-pearl-pratt-moody-2027-tour-with-ivan-hartle
-  Address kept: 2027-02-07-the-pearl-nero-s-day-at-disneyland-with-special-guests -> 2027-02-07-the-pearl-nero-s-day-at-disneyland
-  Address kept: 2027-02-10-the-pearl-greylan-james -> 2027-02-10-the-pearl-greylan-james-wedding-season-tour
-  Address kept: 2027-02-12-biltmore-cabaret-sawyer-hill -> 2027-02-12-biltmore-cabaret-sawyer-hill-everybody-s-home-nobody-s-happy-tour
-  Address kept: 2027-02-26-the-pearl-james-marriott-with-special-guests -> 2027-02-26-the-pearl-james-marriott
-  Address kept: 2027-02-27-village-studios-spencer-brown-nubreed-tour -> 2027-02-27-village-studios-spencer-brown-nubreed
-  Address kept: 2027-03-14-the-pearl-haken-in-a-fever-dream-tour-w-thank-you-scientist-einar-solberg -> 2027-03-14-the-pearl-haken-in-a-fever-dream-tour
-  Address kept: 2027-04-03-vogue-theatre-ty-myers -> 2027-04-03-vogue-theatre-ty-myers-the-legal-tour-2027
-  Address kept: 2027-04-04-vogue-theatre-ty-myers -> 2027-04-04-vogue-theatre-ty-myers-the-legal-tour-2027
-  Address kept: 2027-04-14-fortune-sound-club-kumo-99 -> 2027-04-14-fortune-sound-club-kumo-99-up-for-air-tour
-  Address kept: 2027-04-22-the-pearl-deca-joins-with-special-guests -> 2027-04-22-the-pearl-deca-joins
-  Address kept: 2027-04-24-fortune-sound-club-collect-200-live-new-date -> 2027-04-24-fortune-sound-club-collect-200
-  Address kept: 2027-04-25-commodore-ballroom-fkj -> 2027-04-25-commodore-ballroom-fkj-tyber-tour
-  Address kept: 2027-04-26-commodore-ballroom-fkj -> 2027-04-26-commodore-ballroom-fkj-tyber-tour
-  Address kept: 2027-05-10-freedom-mobile-arch-tinashe -> 2027-05-10-freedom-mobile-arch-tinashe-moved-to-freedom-mobile-arch
-  Address kept: 2027-05-16-rogers-arena-calvin-harris -> 2027-05-16-rogers-arena-calvin-harris-north-america-tour
-  Address kept: 2027-05-26-commodore-ballroom-hazlett-w-musical-guest-hunter-metts -> 2027-05-26-commodore-ballroom-hazlett
-  Address kept: 2027-05-29-vogue-theatre-snotty-nose-rez-kids -> 2027-05-29-vogue-theatre-snotty-nose-rez-kids-daddy-s-home-tour
-  Address kept: 2027-06-12-the-pearl-jessi-cruickshank-dj-s-evening-club-a-dance-party -> 2027-06-12-the-pearl-jessi-cruickshank-dj-s-evening-club-a-dance-party-7-10-pm
-  Address kept: 2027-06-18-commodore-ballroom-marsh-home-album-tour -> 2027-06-18-commodore-ballroom-marsh
   Address kept: 2027-01-02-fortune-sound-club-take-me-back-to-2017-soft-launch-at-wya-saturdays -> 2027-01-02-fortune-sound-club-take-me-back-to-2017-at-wya-saturdays
   Address kept: 2027-01-02-the-pearl-bridge-city-sinners -> 2027-01-02-the-pearl-the-bridge-city-sinners
   Address kept: 2027-01-09-celebrities-nightclub-local-love -> 2027-01-09-celebrities-nightclub-playhouse-pres-local-love
-  Address kept: 2027-01-09-commodore-ballroom-stacked-pres-nghtmre -> 2027-01-09-commodore-ballroom-nghtmre
+  Address kept: 2027-01-09-fortune-sound-club-2000-y2k-hits-and-fits-4-year-anni-at-wya-saturdays -> 2027-01-09-fortune-sound-club-2000-y2k-hits-and-fits-4-year-anni
   Address kept: 2027-01-15-the-pearl-tanika-charles-with-ahsia-dj-keith-mccafferty-burnign-hearts-soul-club -> 2027-01-15-the-pearl-tanika-charles-with-ahsia-dj-keith-mccafferty-burning-hearts-soul-club
-  Address kept: 2027-01-23-village-studios-arlo -> 2027-01-23-village-studios-apr-s-arlo-ski-tour
-  Address kept: 2027-01-29-fortune-sound-club-club-obsessed-2-year-anni-ft-bella-fiasco -> 2027-01-29-fortune-sound-club-club-obessed-2-year-anniversary-ft-bella-fiasco
-  Address kept: 2027-01-29-village-studios-taiki-nulight-full-circle-tour -> 2027-01-29-village-studios-stacked-presents-taiki-nulight-full-circle-tour
-  Address kept: 2027-02-13-village-studios-zorza-internet-niche-fame-tour -> 2027-02-13-village-studios-zorza-s-internet-niche-fame-tour
-  Address kept: 2027-02-20-pne-forum-stacked-pres-tape-b-guests -> 2027-02-20-pne-forum-tape-b
-  Address kept: 2027-02-27-pacific-coliseum-lsr-city-escape-the-vortex -> 2027-02-27-pacific-coliseum-gareth-emery-presents-lsr-city-escape-the-vortex
-  Address kept: 2027-03-13-pne-forum-stacked-pres-levity -> 2027-03-13-pne-forum-levity
-  Address kept: 2027-03-20-village-studios-twofaced -> 2027-03-20-village-studios-stacked-pres-twofaced
-  Address kept: 2027-04-03-commodore-ballroom-the-damned-w-special-guests-mudhoney -> 2027-04-03-commodore-ballroom-the-damned-final-damnation-50-with-mudhoney
-  Address kept: 2027-04-03-rickshaw-theatre-narrow-head-w-horse-jumper-of-love-knumears-worlds-worse -> 2027-04-03-rickshaw-theatre-narrow-head-horse-jumper-of-love-knumears-worlds-worst
-  Address kept: 2027-01-05-the-orpheum-an-evening-with-lord-huron -> 2027-01-05-orpheum-theatre-an-evening-with-lord-huron
-  Address kept: 2027-01-06-the-orpheum-an-evening-with-lord-huron -> 2027-01-06-orpheum-theatre-an-evening-with-lord-huron
   Address kept: 2027-01-17-rio-theatre-nurse-georgie-carroll -> 2027-01-17-rio-theatre-on-broadway-nurse-georgie-carroll
+  Address kept: 2027-01-18-the-pearl-bill-callahan -> 2027-01-18-the-pearl-bill-callahan-with-special-guests
+  Address kept: 2027-01-19-the-pearl-bill-callahan -> 2027-01-19-the-pearl-bill-callahan-with-special-guests
+  Address kept: 2027-01-22-commodore-ballroom-ydg-lucid-dreams-tour -> 2027-01-22-commodore-ballroom-ydg
+  Address kept: 2027-01-22-fortune-sound-club-jacques-greene -> 2027-01-22-fortune-sound-club-jacques-greene-jg-tour
   Address kept: 2027-01-22-river-rock-casino-young-moon-stand-up-comedy-special-renegade-vancouver -> 2027-01-22-river-rock-casino-resort-young-moon-stand-up-comedy-special-renegade-vancouver
   Address kept: 2027-01-23-fox-cabaret-tara-clerkin-trio -> 2027-01-23-the-fox-cabaret-tara-clerkin-trio
   Address kept: 2027-01-23-great-canadian-casino-vancouver-men-without-hats-spoons-you-can-dance-if-you-want-tour -> 2027-01-23-casino-vancouver-men-without-hats-spoons-you-can-dance-if-you-want-tour
+  Address kept: 2027-01-23-village-studios-arlo -> 2027-01-23-village-studios-apr-s-arlo-ski-tour
   Address kept: 2027-01-24-the-orpheum-tim-dillon -> 2027-01-24-orpheum-theatre-tim-dillon
+  Address kept: 2027-01-28-the-pearl-alien-ant-farm-with-moon-fever -> 2027-01-28-the-pearl-alien-ant-farm
+  Address kept: 2027-01-29-fortune-sound-club-club-obsessed-2-year-anni-ft-bella-fiasco -> 2027-01-29-fortune-sound-club-club-obessed-2-year-anniversary-ft-bella-fiasco
   Address kept: 2027-01-29-river-rock-casino-trooper -> 2027-01-29-river-rock-casino-resort-trooper
+  Address kept: 2027-01-29-village-studios-taiki-nulight-full-circle-tour -> 2027-01-29-village-studios-stacked-presents-taiki-nulight-full-circle-tour
   Address kept: 2027-01-30-celebrities-nightclub-swimming-paul -> 2027-01-30-celebrities-swimming-paul
   Address kept: 2027-01-30-great-canadian-casino-vancouver-trooper -> 2027-01-30-casino-vancouver-trooper
+  Address kept: 2027-02-03-the-pearl-pratt-moody -> 2027-02-03-the-pearl-pratt-moody-2027-tour-with-ivan-hartle
   Address kept: 2027-02-05-rio-theatre-watch-what-crappens-in-the-mix-tour -> 2027-02-05-rio-theatre-on-broadway-watch-what-crappens-in-the-mix-tour
   Address kept: 2027-02-06-wise-hall-mariel-buckley-with-janky-bungag -> 2027-02-06-the-wise-hall-mariel-buckley-with-janky-bungag
   Address kept: 2027-02-08-the-orpheum-silent-movie-mondays-my-best-girl -> 2027-02-08-orpheum-theatre-silent-movie-mondays-my-best-girl
   Address kept: 2027-02-10-fox-cabaret-romare-live -> 2027-02-10-the-fox-cabaret-romare-live
+  Address kept: 2027-02-10-the-pearl-greylan-james -> 2027-02-10-the-pearl-greylan-james-wedding-season-tour
+  Address kept: 2027-02-12-biltmore-cabaret-sawyer-hill -> 2027-02-12-biltmore-cabaret-sawyer-hill-everybody-s-home-nobody-s-happy-tour
   Address kept: 2027-02-12-great-canadian-casino-vancouver-prism-nick-gilder-sweeney-todd-group -> 2027-02-12-casino-vancouver-prism-nick-gilder-sweeney-todd-group
   Address kept: 2027-02-12-river-rock-casino-jess-lee-radiant-2027-north-america-tour-vancouver -> 2027-02-12-river-rock-casino-resort-jess-lee-radiant-2027-north-america-tour-vancouver
   Address kept: 2027-02-13-chan-centre-andrea-gibson-s-love-letter-from-the-afterlife -> 2027-02-13-chan-centre-for-the-performing-arts-andrea-gibson-s-love-letter-from-the-afterlife
+  Address kept: 2027-02-13-village-studios-zorza-internet-niche-fame-tour -> 2027-02-13-village-studios-zorza-s-internet-niche-fame-tour
   Address kept: 2027-02-14-hollywood-theatre-vancouver-vincen-garc-a -> 2027-02-14-hollywood-theatre-vincen-garc-a
+  Address kept: 2027-02-18-biltmore-cabaret-natalie-cuomo-just-for-laughs-vancouver -> 2027-02-18-biltmore-cabaret-natalie-cuomo
+  Address kept: 2027-02-18-fox-cabaret-sleepy-queers-productions-presents-titanic-a-drag-music-show-just-for-laughs-vancouver -> 2027-02-18-fox-cabaret-sleepy-queers-productions-presents-titanic-a-drag-music-show
+  Address kept: 2027-02-18-fox-cabaret-camp-comedy-just-for-laughs-vancouver -> 2027-02-18-fox-cabaret-camp-comedy
+  Address kept: 2027-02-18-rio-theatre-janine-harouni-just-for-laughs-vancouver -> 2027-02-18-rio-theatre-janine-harouni
+  Address kept: 2027-02-18-rio-theatre-rachel-williams-just-for-laughs-vancouver -> 2027-02-18-rio-theatre-rachel-williams
+  Address kept: 2027-02-18-the-improv-centre-blockbuster-musical-edition-just-for-laughs-vancouver -> 2027-02-18-the-improv-centre-blockbuster-musical-edition
+  Address kept: 2027-02-18-vancouver-playhouse-jason-cheny-just-for-laughs-vancouver -> 2027-02-18-vancouver-playhouse-jason-cheny
+  Address kept: 2027-02-18-vogue-theatre-alex-edelman-just-for-laughs-vancouver -> 2027-02-18-vogue-theatre-alex-edelman
+  Address kept: 2027-02-19-biltmore-cabaret-francisco-ramos-just-for-laughs-vancouver -> 2027-02-19-biltmore-cabaret-francisco-ramos
+  Address kept: 2027-02-19-china-cloud-the-james-lebuke-show-starring-james-lebuke-just-for-laughs-vancouver -> 2027-02-19-china-cloud-the-james-lebuke-show-starring-james-lebuke
+  Address kept: 2027-02-19-fox-cabaret-teen-angst-night-just-for-laughs-vancouver -> 2027-02-19-fox-cabaret-teen-angst-night
   Address kept: 2027-02-19-hollywood-theatre-vancouver-heated-dance-party-the-ultimate-rivalry-night -> 2027-02-19-hollywood-theatre-heated-dance-party-the-ultimate-rivalry-night
+  Address kept: 2027-02-19-revue-stage-rez-comedy-just-for-laughs-vancouver -> 2027-02-19-revue-stage-rez-comedy
+  Address kept: 2027-02-19-rio-theatre-liza-treyger-just-for-laughs-vancouver -> 2027-02-19-rio-theatre-liza-treyger
+  Address kept: 2027-02-19-rio-theatre-michael-yo-just-for-laughs-vancouver -> 2027-02-19-rio-theatre-michael-yo
+  Address kept: 2027-02-19-vancouver-playhouse-jeremy-hotz-just-for-laughs-vancouver -> 2027-02-19-vancouver-playhouse-jeremy-hotz
+  Address kept: 2027-02-20-china-cloud-treat-show-comedy-just-for-laughs-vancouver -> 2027-02-20-china-cloud-treat-show-comedy
+  Address kept: 2027-02-20-little-mountain-gallery-sean-mcdonnell-enemies-just-for-laughs-vancouver -> 2027-02-20-little-mountain-gallery-sean-mcdonnell-enemies
+  Address kept: 2027-02-20-little-mountain-gallery-what-else-just-for-laughs-vancouver -> 2027-02-20-little-mountain-gallery-what-else
+  Address kept: 2027-02-20-revue-stage-that-s-gay-comedy-just-for-laughs-vancouver -> 2027-02-20-revue-stage-that-s-gay-comedy
+  Address kept: 2027-02-20-rio-theatre-tracy-martina-just-for-laughs-vancouver -> 2027-02-20-rio-theatre-tracy-martina
+  Address kept: 2027-02-20-the-orpheum-sugar-sammy-just-for-laughs-vancouver -> 2027-02-20-the-orpheum-sugar-sammy
   Address kept: 2027-02-20-thunderbird-arena-a-lin-journey-world-tour-2027-vancouver -> 2027-02-20-ubc-doug-mitchell-thunderbird-sports-centre-a-lin-journey-world-tour-2027-vancouver
+  Address kept: 2027-02-20-vancouver-playhouse-phoebe-robinson-just-for-laughs-vancouver -> 2027-02-20-vancouver-playhouse-phoebe-robinson
+  Address kept: 2027-02-21-biltmore-cabaret-jay-jurden-just-for-laughs-vancouver -> 2027-02-21-biltmore-cabaret-jay-jurden
+  Address kept: 2027-02-21-chan-centre-peter-antoniou-brain-teaser-just-for-laughs-vancouver -> 2027-02-21-chan-centre-peter-antoniou-brain-teaser
+  Address kept: 2027-02-21-rio-theatre-beth-stelling-just-for-laughs-vancouver -> 2027-02-21-rio-theatre-beth-stelling
+  Address kept: 2027-02-21-vancouver-playhouse-jared-freid-just-for-laughs-vancouver -> 2027-02-21-vancouver-playhouse-jared-freid
+  Address kept: 2027-02-21-vogue-theatre-dave-attell-just-for-laughs-vancouver -> 2027-02-21-vogue-theatre-dave-attell
+  Address kept: 2027-02-22-rio-theatre-the-dollop-just-for-laughs-vancouver -> 2027-02-22-rio-theatre-the-dollop
+  Address kept: 2027-02-23-queen-elizabeth-theatre-the-basement-yard-live-just-for-laughs-vancouver -> 2027-02-23-queen-elizabeth-theatre-the-basement-yard-live
+  Address kept: 2027-02-24-fox-cabaret-mark-simmons-just-for-laughs-vancouver -> 2027-02-24-fox-cabaret-mark-simmons
+  Address kept: 2027-02-24-queen-elizabeth-theatre-the-basement-yard-live-just-for-laughs-vancouver -> 2027-02-24-queen-elizabeth-theatre-the-basement-yard-live
+  Address kept: 2027-02-24-rio-theatre-derrick-stroup-just-for-laughs-vancouver -> 2027-02-24-rio-theatre-derrick-stroup
+  Address kept: 2027-02-24-the-roxy-a-comedy-night-the-roxy-just-for-laughs-vancouver -> 2027-02-24-the-roxy-a-comedy-night-the-roxy
+  Address kept: 2027-02-24-vogue-theatre-chelsea-peretti-just-for-laughs-vancouver -> 2027-02-24-vogue-theatre-chelsea-peretti
+  Address kept: 2027-02-25-biltmore-cabaret-ian-fidance-just-for-laughs-vancouver -> 2027-02-25-biltmore-cabaret-ian-fidance
+  Address kept: 2027-02-25-fox-cabaret-brittany-lyseng-just-for-laughs-vancouver -> 2027-02-25-fox-cabaret-brittany-lyseng
+  Address kept: 2027-02-25-fox-cabaret-mark-simmons-just-for-laughs-vancouver -> 2027-02-25-fox-cabaret-mark-simmons
+  Address kept: 2027-02-25-rio-theatre-saaniya-abbas-hellarious-just-for-laughs-vancouver -> 2027-02-25-rio-theatre-saaniya-abbas-hellarious
+  Address kept: 2027-02-25-rio-theatre-timmy-no-brakes-just-for-laughs-vancouver -> 2027-02-25-rio-theatre-timmy-no-brakes
+  Address kept: 2027-02-25-the-centre-in-vancouver-richard-clayderman-eternal-love-tour -> 2027-02-25-the-centre-in-vancouver-richard-clayderman-eternal-love-tour-live-in-vancouver
+  Address kept: 2027-02-25-the-improv-centre-blockbuster-musical-edition-just-for-laughs-vancouver -> 2027-02-25-the-improv-centre-blockbuster-musical-edition
+  Address kept: 2027-02-25-tightrope-theatre-fistful-of-crime-an-improvised-80s-hong-kong-gangster-film-just-for-laughs-vancouver -> 2027-02-25-tightrope-theatre-fistful-of-crime-an-improvised-80s-hong-kong-gangster-film
+  Address kept: 2027-02-25-york-theatre-alyce-chan-just-for-laughs-vancouver -> 2027-02-25-york-theatre-alyce-chan
+  Address kept: 2027-02-25-york-theatre-chloe-radcliffe-just-for-laughs-vancouver -> 2027-02-25-york-theatre-chloe-radcliffe
+  Address kept: 2027-02-26-china-cloud-colin-cowan-s-comedy-world-just-for-laughs-vancouver -> 2027-02-26-china-cloud-colin-cowan-s-comedy-world
+  Address kept: 2027-02-26-little-mountain-gallery-pillow-talk-a-stand-up-show-just-for-laughs-vancouver -> 2027-02-26-little-mountain-gallery-pillow-talk-a-stand-up-show
+  Address kept: 2027-02-26-rio-theatre-alyce-chan-just-for-laughs-vancouver -> 2027-02-26-rio-theatre-alyce-chan
+  Address kept: 2027-02-26-rio-theatre-hassan-phills-just-for-laughs-vancouver -> 2027-02-26-rio-theatre-hassan-phills
+  Address kept: 2027-02-26-tightrope-theatre-love-unexpected-a-completely-improvised-rom-com-just-for-laughs-vancouver -> 2027-02-26-tightrope-theatre-love-unexpected-a-completely-improvised-rom-com
+  Address kept: 2027-02-26-vogue-theatre-jiaoying-summers-just-for-laughs-vancouver -> 2027-02-26-vogue-theatre-jiaoying-summers
+  Address kept: 2027-02-26-york-theatre-gabriella-lester-just-for-laughs-vancouver -> 2027-02-26-york-theatre-gabriella-lester
+  Address kept: 2027-02-26-york-theatre-malik-elassal-just-for-laughs-vancouver -> 2027-02-26-york-theatre-malik-elassal
   Address kept: 2027-02-27-celebrities-nightclub-what-so-not -> 2027-02-27-celebrities-what-so-not
+  Address kept: 2027-02-27-china-cloud-that-show-time-of-the-month-just-for-laughs-vancouver -> 2027-02-27-china-cloud-that-show-time-of-the-month
   Address kept: 2027-02-27-hollywood-theatre-vancouver-1tbsp -> 2027-02-27-hollywood-theatre-1tbsp
-  Address kept: 2027-03-02-the-orpheum-puppers-presents-letterkenny-live -> 2027-03-02-orpheum-theatre-puppers-presents-letterkenny-live
-  Address kept: 2027-03-03-the-orpheum-gerry-dee-the-new-stuff-tour -> 2027-03-03-orpheum-theatre-gerry-dee-the-new-stuff-tour
-  Address kept: 2027-03-05-wise-hall-the-bankes-brothers-with-special-guests -> 2027-03-05-the-wise-hall-the-bankes-brothers-with-special-guests
+  Address kept: 2027-02-27-little-mountain-gallery-group-chat-comedy-just-for-laughs-vancouver -> 2027-02-27-little-mountain-gallery-group-chat-comedy
+  Address kept: 2027-02-27-pacific-coliseum-lsr-city-escape-the-vortex -> 2027-02-27-pacific-coliseum-gareth-emery-presents-lsr-city-escape-the-vortex
+  Address kept: 2027-02-27-queen-elizabeth-theatre-ben-schwartz-and-friends-just-for-laughs-vancouver -> 2027-02-27-queen-elizabeth-theatre-ben-schwartz-and-friends
+  Address kept: 2027-02-27-revue-stage-puff-the-magic-improv-show-just-for-laughs-vancouver -> 2027-02-27-revue-stage-puff-the-magic-improv-show
+  Address kept: 2027-02-27-the-orpheum-war-on-the-catwalk-hosted-by-alyssa-edwards-just-for-laughs-vancouver -> 2027-02-27-the-orpheum-war-on-the-catwalk-hosted-by-alyssa-edwards
+  Address kept: 2027-02-27-village-studios-spencer-brown-nubreed-tour -> 2027-02-27-village-studios-spencer-brown-nubreed
+  Address kept: 2027-02-27-vogue-theatre-ivan-decker-just-for-laughs-vancouver -> 2027-02-27-vogue-theatre-ivan-decker
+  Address kept: 2027-02-27-vogue-theatre-tiffany-haddish-just-for-laughs-vancouver -> 2027-02-27-vogue-theatre-tiffany-haddish
+  Address kept: 2027-02-27-york-theatre-joe-wong-in-english-just-for-laughs-vancouver -> 2027-02-27-york-theatre-joe-wong-in-english
+  Address kept: 2027-02-27-york-theatre-joe-wong-in-mandarin-just-for-laughs-vancouver -> 2027-02-27-york-theatre-joe-wong-in-mandarin
+  Address kept: 2027-02-27-york-theatre-winston-hodges-just-for-laughs-vancouver -> 2027-02-27-york-theatre-winston-hodges
+  Address kept: 2027-02-28-hero-s-welcome-riot-vancouver-sketch-comedy-just-for-laughs-vancouver -> 2027-02-28-hero-s-welcome-riot-vancouver-sketch-comedy
+  Address kept: 2027-02-28-revue-stage-futureproof-just-for-laughs-vancouver -> 2027-02-28-revue-stage-futureproof
+  Address kept: 2027-03-03-the-orpheum-gerry-dee -> 2027-03-03-orpheum-theatre-gerry-dee-the-new-stuff-tour
+  Address kept: 2027-03-05-wise-hall-the-bankes-brothers -> 2027-03-05-the-wise-hall-the-bankes-brothers-with-special-guests
   Address kept: 2027-03-06-chan-centre-the-rankin-family-together-again-tour -> 2027-03-06-chan-centre-for-the-performing-arts-the-rankin-family-together-again-tour
   Address kept: 2027-03-11-fox-cabaret-hayden-coffman-s-new-bar-tour -> 2027-03-11-the-fox-cabaret-hayden-coffman-s-new-bar-tour
+  Address kept: 2027-03-11-the-pearl-dame-atlas -> 2027-03-11-the-pearl-dame-atlas-with-special-guests
+  Address kept: 2027-03-12-queen-elizabeth-theatre-tommy-emmanuel -> 2027-03-12-queen-elizabeth-theatre-tommy-emmanuel-cgp-w-very-special-guest-molly-tuttle
+  Address kept: 2027-03-14-the-pearl-haken-in-a-fever-dream-tour-w-thank-you-scientist-einar-solberg -> 2027-03-14-the-pearl-haken-in-a-fever-dream-tour
   Address kept: 2027-03-16-the-orpheum-my-hero-academia-in-concert -> 2027-03-16-orpheum-theatre-my-hero-academia-in-concert
   Address kept: 2027-03-20-great-canadian-casino-vancouver-the-irish-rovers -> 2027-03-20-casino-vancouver-the-irish-rovers
+  Address kept: 2027-03-20-village-studios-twofaced -> 2027-03-20-village-studios-stacked-pres-twofaced
   Address kept: 2027-03-21-great-canadian-casino-vancouver-gin-blossoms -> 2027-03-21-casino-vancouver-gin-blossoms
   Address kept: 2027-03-23-river-rock-casino-melissa-etheridge-rise-again-2027 -> 2027-03-23-river-rock-casino-resort-melissa-etheridge-rise-again-2027
+  Address kept: 2027-03-24-the-american-se-n-dagher -> 2027-03-24-the-american-se-n-dagher-with-special-guests
   Address kept: 2027-03-27-fox-cabaret-islandman -> 2027-03-27-the-fox-cabaret-islandman
   Address kept: 2027-04-01-wise-hall-hudson-freeman-this-tour-is-doomed -> 2027-04-01-the-wise-hall-hudson-freeman-this-tour-is-doomed
+  Address kept: 2027-04-03-commodore-ballroom-the-damned-w-special-guests-mudhoney -> 2027-04-03-commodore-ballroom-the-damned-final-damnation-50-with-mudhoney
+  Address kept: 2027-04-03-rickshaw-theatre-narrow-head-w-horse-jumper-of-love-knumears-worlds-worse -> 2027-04-03-rickshaw-theatre-narrow-head-horse-jumper-of-love-knumears-worlds-worst
+  Address kept: 2027-04-03-the-pearl-camping-in-alaska -> 2027-04-03-the-pearl-camping-in-alaska-with-special-guests
+  Address kept: 2027-04-03-vogue-theatre-ty-myers -> 2027-04-03-vogue-theatre-ty-myers-the-legal-tour-2027
+  Address kept: 2027-04-04-the-american-radio-free-alice -> 2027-04-04-the-american-radio-free-alice-with-special-guests
+  Address kept: 2027-04-04-vogue-theatre-ty-myers -> 2027-04-04-vogue-theatre-ty-myers-the-legal-tour-2027
   Address kept: 2027-04-11-mel-lehan-hall-charlie-cunningham -> 2027-04-11-st-james-community-square-charlie-cunningham
   Address kept: 2027-04-12-the-orpheum-silent-movie-mondays-the-kid-brother -> 2027-04-12-orpheum-theatre-silent-movie-mondays-the-kid-brother
   Address kept: 2027-04-13-thunderbird-arena-a-perfect-circle-with-special-guest-puscifer -> 2027-04-13-ubc-doug-mitchell-thunderbird-sports-centre-a-perfect-circle-with-special-guest-puscifer
+  Address kept: 2027-04-14-fortune-sound-club-kumo-99 -> 2027-04-14-fortune-sound-club-kumo-99-up-for-air-tour
   Address kept: 2027-04-16-hollywood-theatre-vancouver-alex-sampson -> 2027-04-16-hollywood-theatre-alex-sampson
+  Address kept: 2027-04-17-the-pearl-yasuaki-shimizu -> 2027-04-17-the-pearl-yasuaki-shimizu-with-special-guests
   Address kept: 2027-04-18-hollywood-theatre-vancouver-clap-your-hands-say-yeah -> 2027-04-18-hollywood-theatre-clap-your-hands-say-yeah
   Address kept: 2027-04-18-the-orpheum-carly-rae-jepsen-day-and-night-tour -> 2027-04-18-orpheum-theatre-carly-rae-jepsen-day-and-night-tour
+  Address kept: 2027-04-23-the-pearl-mass-of-fermenting-dregs -> 2027-04-23-the-pearl-mass-of-fermenting-dregs-with-special-guests
+  Address kept: 2027-04-24-fortune-sound-club-collect-200-live-new-date -> 2027-04-24-fortune-sound-club-collect-200
+  Address kept: 2027-04-25-commodore-ballroom-fkj -> 2027-04-25-commodore-ballroom-fkj-tyber-tour
+  Address kept: 2027-04-26-commodore-ballroom-fkj -> 2027-04-26-commodore-ballroom-fkj-tyber-tour
   Address kept: 2027-04-29-thunderbird-arena-lola-young-everything-begins -> 2027-04-29-ubc-doug-mitchell-thunderbird-sports-centre-lola-young-everything-begins
+  Address kept: 2027-04-30-the-pearl-earth-tongue -> 2027-04-30-the-pearl-earth-tongue-with-special-guests
   Address kept: 2027-05-05-thunderbird-arena-fontaines-d-c -> 2027-05-05-ubc-doug-mitchell-thunderbird-sports-centre-fontaines-d-c
   Address kept: 2027-05-06-thunderbird-arena-fontaines-d-c -> 2027-05-06-ubc-doug-mitchell-thunderbird-sports-centre-fontaines-d-c
+  Address kept: 2027-05-10-freedom-mobile-arch-tinashe -> 2027-05-10-freedom-mobile-arch-tinashe-moved-to-freedom-mobile-arch
   Address kept: 2027-05-10-the-orpheum-interpol-north-america-tour-2027 -> 2027-05-10-orpheum-theatre-interpol-north-america-tour-2027
   Address kept: 2027-05-11-hollywood-theatre-vancouver-racing-mount-pleasant -> 2027-05-11-hollywood-theatre-racing-mount-pleasant
   Address kept: 2027-05-12-hollywood-theatre-vancouver-leo-middea -> 2027-05-12-hollywood-theatre-leo-middea
-  Address kept: 2027-05-15-wise-hall-caiola-with-special-guests -> 2027-05-15-the-wise-hall-caiola-with-special-guests
+  Address kept: 2027-05-15-wise-hall-caiola -> 2027-05-15-the-wise-hall-caiola-with-special-guests
+  Address kept: 2027-05-16-rogers-arena-calvin-harris -> 2027-05-16-rogers-arena-calvin-harris-north-america-tour
+  Address kept: 2027-05-18-the-pearl-madra-salach -> 2027-05-18-the-pearl-madra-salach-with-special-guests
   Address kept: 2027-05-22-hollywood-theatre-vancouver-the-aces-the-kiss-tour -> 2027-05-22-hollywood-theatre-the-aces-the-kiss-tour
+  Address kept: 2027-05-25-the-pearl-john-splithoff -> 2027-05-25-the-pearl-john-splithoff-with-special-guests
+  Address kept: 2027-05-26-commodore-ballroom-hazlett-w-musical-guest-hunter-metts -> 2027-05-26-commodore-ballroom-hazlett
+  Address kept: 2027-05-29-vogue-theatre-snotty-nose-rez-kids -> 2027-05-29-vogue-theatre-snotty-nose-rez-kids-daddy-s-home-tour
+  Address kept: 2027-06-06-north-country-club-humbird -> 2027-06-06-north-country-club-humbird-with-special-guests
+  Address kept: 2027-06-12-the-pearl-jessi-cruickshank-dj-s-evening-club-a-dance-party -> 2027-06-12-the-pearl-jessi-cruickshank-dj-s-evening-club-a-dance-party-7-10-pm
+  Address kept: 2027-06-18-commodore-ballroom-marsh-home-album-tour -> 2027-06-18-commodore-ballroom-marsh
   Address kept: 2027-06-30-the-orpheum-bianca-del-rio-it-gets-bitter-world-comedy-tour -> 2027-06-30-orpheum-theatre-bianca-del-rio-it-gets-bitter-world-comedy-tour
   Address kept: 2027-07-11-thunderbird-arena-slayyyter-wor-t-man-in-the-world-tour -> 2027-07-11-ubc-doug-mitchell-thunderbird-sports-centre-slayyyter-wor-t-man-in-the-world-tour
   Address kept: 2027-07-24-the-orpheum-wicked-part-one-in-concert -> 2027-07-24-orpheum-theatre-wicked-part-one-in-concert
   Address kept: 2027-09-04-thunderbird-arena-sienna-spiro-my-house-tour-extended -> 2027-09-04-ubc-doug-mitchell-thunderbird-sports-centre-sienna-spiro-my-house-tour-extended
-  Addresses kept: 91 show(s) whose title changed since the last feed
-  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
-  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
-  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
-  WARN: Vivid: catalog didn't come; 86 resale links kept from 2027-01-02
-  Affiliate links: 0 Ticketmaster, 86 Vivid resale, of 1080 shows
+  Address kept: 2027-01-05-the-orpheum-lord-huron -> 2027-01-05-orpheum-theatre-an-evening-with-lord-huron
+  Address kept: 2027-01-06-comedy-after-dark-wednesday-stand-up-comedy -> 2027-01-06-comedy-after-dark-wednesday-wings-night-stand-up-comedy
+  Address kept: 2027-01-06-the-orpheum-lord-huron -> 2027-01-06-orpheum-theatre-an-evening-with-lord-huron
+  Address kept: 2027-01-13-comedy-after-dark-wednesday-stand-up-comedy -> 2027-01-13-comedy-after-dark-wednesday-wings-night-stand-up-comedy
+  Address kept: 2027-01-20-comedy-after-dark-wednesday-stand-up-comedy -> 2027-01-20-comedy-after-dark-wednesday-wings-night-stand-up-comedy
+  Address kept: 2027-01-27-comedy-after-dark-wednesday-stand-up-comedy -> 2027-01-27-comedy-after-dark-wednesday-wings-night-stand-up-comedy
+  Address kept: 2027-01-30-village-studios-richard-finger -> 2027-01-30-village-studios-stacked-pres-richard-finger
+  Address kept: 2027-02-03-comedy-after-dark-wednesday-stand-up-comedy -> 2027-02-03-comedy-after-dark-wednesday-wings-night-stand-up-comedy
+  Address kept: 2027-02-05-village-studios-know-good -> 2027-02-05-village-studios-stacked-pres-know-good
+  Address kept: 2027-02-10-comedy-after-dark-wednesday-stand-up-comedy -> 2027-02-10-comedy-after-dark-wednesday-wings-night-stand-up-comedy
+  Address kept: 2027-02-12-village-studios-tynan -> 2027-02-12-village-studios-stacked-pres-tynan
+  Address kept: 2027-02-19-village-studios-hans-glader-free-rsvp -> 2027-02-19-village-studios-stacked-pres-hans-glader-free-rsvp
+  Address kept: 2027-02-19-vogue-theatre-jason-cheny-just-for-laughs-vancouver -> 2027-02-19-vogue-theatre-jason-cheny
+  Address kept: 2027-02-20-biltmore-cabaret-emily-catalano-just-for-laughs-vancouver -> 2027-02-20-biltmore-cabaret-emily-catalano
+  Address kept: 2027-02-20-pne-forum-tape-b-guests -> 2027-02-20-pne-forum-tape-b
+  Address kept: 2027-02-23-rio-theatre-usama-siddiquee-just-for-laughs-vancouver -> 2027-02-23-rio-theatre-usama-siddiquee
+  Address kept: 2027-02-26-queen-elizabeth-theatre-seth-meyers-live-just-for-laughs-vancouver -> 2027-02-26-queen-elizabeth-theatre-seth-meyers-live
+  Address kept: 2027-02-27-fox-cabaret-malik-elassal-just-for-laughs-vancouver -> 2027-02-27-fox-cabaret-malik-elassal
+  Address kept: 2027-02-27-rio-theatre-rachel-scanlon-just-for-laughs-vancouver -> 2027-02-27-rio-theatre-rachel-scanlon
+  Address kept: 2027-03-02-the-orpheum-letterkenny-live -> 2027-03-02-orpheum-theatre-puppers-presents-letterkenny-live
+  Addresses kept: 179 show(s) whose title changed since the last feed
+  Vivid: 328 catalog nights at our rooms -> 199 resale links
+  Vivid venues we don't carry (top): Under the Big Top at Concord Pacific Place 11; Under the White Big Top Vancouver 1; Chan Centre for the Performing Arts 1
+  Affiliate links: 0 Ticketmaster, 199 Vivid resale, of 1169 shows
   Affiliate audit: 0 tracked link(s); 0 need a look
+  HEALTH: venue The Show Cellar, kind zero, scraped 0, shown 14, since 2027-01-02, drops 2027-01-10, days 0, why ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  HEALTH: venue Little Mountain Gallery, kind partial, scraped 4, usual 39, added 39, since 2027-01-02, drops 2027-01-10, days 0, why ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
   HEALTH: venue Frankie's Jazz Club, kind short, scraped 10, furthest 2027-01-30, days 28
-  HEALTH: venue Little Mountain Gallery, kind note, text its page could not be read today (ChallengeError: challenge status 202 from https://littlemountaingallery.ca/schedule/)
-  HEALTH: venue The Show Cellar, kind note, text its page could not be read today (ChallengeError: challenge status 202 from https://www.thecomedydepartment.com/vancouver-shows/)
-  HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 86 links kept from 2027-01-02, dropped after 3 days.
+  HEALTH: venue Little Mountain Gallery, kind note, text its page could not be read today (ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
   band edits: 5
-  Act keys: 914 rows with acts, 701 first seen today (701 upcoming)
+  Act keys: 971 rows with acts, 71 first seen today (71 upcoming)
   note: posters: www.commodoreballroom.com: ChallengeError: challenge status 429 from https://www.commodoreballroom.com/
+  note: posters: www.ticketweb.ca: TLSHTTPError: HTTP 530 from https://www.ticketweb.ca/event/mood-ii-swing-mr-the-pearl-tickets/
   note: posters: www.ticketmaster.ca: ChallengeError: challenge status 403 from https://www.ticketmaster.ca/strangelove-the-depeche-mo
-  note: posters: www.ticketweb.ca: ChallengeError: challenge status 403 from https://www.ticketweb.ca/event/mass-of-fermenting-dreg
+  note: posters: 9 show(s) left blank, the picture doesn't open: ['https://www.thecomedydepartment.com/wp-content/uploads/2026/07/saturday-night-laughs-comedy-show-9-30-01-1024x683.webp', 'https://www.thecomedydepartment.com/wp-content/uploads/2026/09/thursday-night-comedy-show-vancouver-the-anything-goes-comedy-show-02-1024x683.webp']
   note: posters: 3 show(s) had only a stock photo and get the default card
-  Posters: 106 show(s) had none, 108 still do; 69 page(s) opened; {"the show's own page": 36, "the room's page": 1}
-  Posters still missing: Comedy After Dark 58, The Heatley 42, Red Gate Arts Society 4, Commodore Ballroom 1, Guilt & Company 1, The Pearl 1, Rogers Arena 1
-  Picks: 2 candidates, 1 with a Deezer match; top buzz: 3 Inches of Blood (10,862); Stacked pres. NGHTMRE (0)
+  Posters: 120 show(s) had none, 114 still do; 51 page(s) opened; {"the show's own page": 43, "the room's page": 3}
+  Posters still missing: Comedy After Dark 52, The Heatley 40, The Show Cellar 14, Red Gate Arts Society 4, Commodore Ballroom 1, Guilt & Company 1, The Pearl 1, Rogers Arena 1
+  Picks: 5 candidates, 4 with a Deezer match; top buzz: Lord Huron (123,686); Lord Huron (123,686); NGHTMRE (27,872); 3 Inches of Blood (10,862); The Princess Proms Concert (0)
+  Map: York Theatre: address lookup failed (TimeoutError)
   Map: 33 of 61 rooms have a spot; none for: 2nd Floor Gastown, Anvil Theatre, ANZA Club, Blue Frog Studios, Blue Light Studio, BlueShore at CapU, Chilliwack Cultural Centre, China Cloud, Comedy After Dark, Donegal's Irish House, Frankie's Jazz Club, Guilt & Company, Harbour Event Centre, Hero's Welcome, Little Mountain Gallery, Moberly Arts Centre, Red Gate Arts Society, Revue Stage, Shadbolt Centre, The Heatley, The Improv Centre, The Painted Ship, The Roxy, The Show Cellar, The Stores, Tightrope Theatre, York Theatre, Zameen Art House
-  News: 2 new line(s): 37 new venues on the calendar: Guilt & Company, ANZA Club, Fox Cabaret and 34 more.; Further Out: Chilliwack Cultural Centre — new on the calendar. Tap Further Out.
-Archive: +13 new past show(s), 17 total in archive.json
-  Pages: 1081 show pages, 61 venue pages; 0 festival pages; hubs tonight 16, week 72, weekend 24 (/vancouverbc)
-Wrote 1080 Vancouver BC shows across 59 venues ({'venue feed': 890, 'ticketmaster': 190}); 61 rooms in venues.json
+  News: 1 new line(s): New venue: The Show Cellar — 14 shows on the calendar.
+Archive: +2 new past show(s), 19 total in archive.json
+  Pages: 1170 show pages, 61 venue pages; 1 festival pages; hubs tonight 18, week 84, weekend 27 (/vancouverbc)
+Wrote 1169 Vancouver BC shows across 60 venues ({'venue feed': 988, 'ticketmaster': 181}); 61 rooms in venues.json
      137  Guilt & Company
+      66  Fox Cabaret
       66  ANZA Club
       64  Commodore Ballroom
-      64  Fox Cabaret
       62  Vogue Theatre
-      58  Comedy After Dark
-      56  The Pearl
+      55  The Pearl
+      52  Comedy After Dark
       46  Rickshaw Theatre
-      44  Hollywood Theatre Vancouver
-      43  The Heatley
-      33  Fortune Sound Club
-      31  Biltmore Cabaret
+      43  Hollywood Theatre Vancouver
+      42  Little Mountain Gallery
+      41  The Heatley
+      36  Chilliwack Cultural Centre
+      35  The Orpheum
+      32  Biltmore Cabaret
+      27  Fortune Sound Club
       26  Harbour Event Centre
-      22  Chilliwack Cultural Centre
-      21  Queen Elizabeth Theatre
+      23  Queen Elizabeth Theatre
       21  Mel Lehan Hall
       20  Rogers Arena
       19  Celebrities Nightclub
+      19  Rio Theatre
+      19  Vancouver Playhouse
       18  Blue Frog Studios
-      17  The Orpheum
-      17  Rio Theatre
       17  Village Studios
+      14  The Show Cellar
       12  Hero's Welcome
       10  Frankie's Jazz Club
        9  The Roxy
@@ -199,6 +290,3 @@ Wrote 1080 Vancouver BC shows across 59 venues ({'venue feed': 890, 'ticketmaste
        6  Chan Centre
        6  BC Place
        5  Red Gate Arts Society
-       5  Great Canadian Casino Vancouver
-       5  China Cloud
-       5  Vancouver Playhouse
