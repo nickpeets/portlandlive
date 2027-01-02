@@ -265,7 +265,7 @@ def parse_liquid(text, today):
         if not d or not shows:
             continue
         href = c.get("href") or ""
-        slug = _re.search(r"/(?:e|events|shop)/([a-z0-9-]+)", href)
+        slug = _re.search(r"(?:/(?:e|events|shop)|humanitix\.com)/([a-z0-9-]+)", href)
         slug = _re.sub(r"-tickets-\d+$|-live-at-liquid-laughs-underground|-comes-to-boise|-monthly-comedy-show.*$|(?:-\d+)+$", "", slug.group(1)) if slug else ""
         slug = _re.sub(r"-tickets-\d+$|-live-at-liquid-laughs-underground|-comes-to-boise", "", slug)
         name = {"not-to-b-tch": "Not to B!tch", "comedy-night-jan": "Comedy Night", "": ""}.get(slug, " ".join(w if i and w in _SMALL else w.capitalize() for i, w in enumerate(slug.split("-"))))
@@ -343,7 +343,7 @@ SOURCES = [
     {"name": "CT Touring (calendar)", "parser": parse_cttouring, "urls": ["https://www.cttouringid.com/"]},
     {"name": "The Egyptian Theatre (browser)", "parser": parse_egyptian, "browser": True, "urls": ["https://egyptiantheatre.net/events/"]},
     {"name": "Boise Phil (calendar)", "parser": parse_phil, "urls": ["https://boisephil.org/calendar/"]},
-    {"name": "Sapphire Room (calendar)", "parser": squarespace("Sapphire Room", "https://www.sapphireboise.com"), "urls": ["https://www.sapphireboise.com/events?format=json"]},
+    {"name": "Sapphire Room (calendar)", "parser": squarespace("Sapphire Room", "https://www.sapphireboise.com", skip=_re.compile(r"(?i)halloween")), "urls": ["https://www.sapphireboise.com/events?format=json"]},
     {"name": "Boise Brewing (calendar)", "parser": squarespace("Boise Brewing", "https://boisebrewing.com", _re.compile(r"(?i)^live music:"), _re.compile(r"(?i)^live music:\s*")), "may_be_empty": True, "urls": ["https://boisebrewing.com/events?format=json"]},
     {"name": "Liquid Laughs Underground (calendar)", "parser": parse_liquid, "urls": ["https://www.liquidboise.com/"]},
     {"name": "Telaya Wine Co. (calendar)", "parser": parse_telaya, "may_be_empty": True, "urls": ["https://telayawine.com/wp-json/tribe/events/v1/events?per_page=50"]},
