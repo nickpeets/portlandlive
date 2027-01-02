@@ -45,7 +45,7 @@ VENUES = {
     "Chilliwack Cultural Centre": ("Chilliwack", "9201 Corbould St, Chilliwack, BC V2P 4A6", "https://www.chilliwackculturalcentre.ca/events"),
     "Clarke Theatre": ("Mission", "33700 Prentis Ave, Mission, BC V2V 2J7", ""),
     "LanaLou's": ("Railtown", "362 Powell St, Vancouver, BC V6A 1G4", ""),
-    "Rogers Forum": ("Abbotsford", "33800 King Rd, Abbotsford, BC V2S 8H8", "https://rogersforum.com/"),
+    "Rogers Forum": ("Abbotsford", "33800 King Rd, Abbotsford, BC V2S 8H8", ""),
     "Tradex": ("Abbotsford", "1190 Cornell St, Abbotsford, BC V2T 6H5", "https://tradex.ca/"),
     "China Cloud": ("Chinatown", "524 Main St, Vancouver, BC V6A 2T9", ""),
     "Comedy After Dark": ("Gastown", "117 W Pender St, Vancouver, BC V6B 1S4", "https://comedyafterdark.ca/upcoming-shows"),
