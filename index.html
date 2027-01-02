@@ -4721,6 +4721,14 @@ function verDrop(px, what){
     + '<path d="M50 3C44 16 10 50 10 78a40 40 0 0 0 80 0C90 50 56 16 50 3Z" fill="#1a5fb4"/>'
     + '<path d="M32 80 45 93 68 66" fill="none" stroke="#f3ead7" stroke-width="' + (px < 18 ? 14 : 10) + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
+// A name with its verified mark (Jan 2 2027, Nick: "the check mark should be next to the name"):
+// the last word and the mark stay on one line. A very long last word may still let go of it.
+function nameVer(name, mark){
+  if(!mark) return esc(name);
+  const m = /^([\s\S]*\s)?(\S+)\s*$/.exec(String(name));
+  if(!m || m[2].length > 12) return esc(name) + ' ' + mark;
+  return esc(m[1] || '') + '<span style="white-space:nowrap">' + esc(m[2]) + ' ' + mark + '</span>';
+}
 function showVerKeys(s){
   const out = new Set();
   (s && s.actsV || []).forEach(function(v){ try{ out.add(ArtistResolver.actKey(v.n)); }catch(_){} });
@@ -4862,7 +4870,7 @@ async function renderBandRoute(slug){
   let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')' + (prof && prof.photo && prof.focus ? ';background-position:' + esc(prof.focus) : '') + '"' : '') + '>'
     + (img ? '<button type="button" class="bp-zoom" data-bpzoom aria-label="See the whole photo"><span aria-hidden="true">See photo</span></button>' : '') + '<div class="bp-in">'
     + '<div class="bp-kick">' + [ver ? '<span class="bp-ver">Verified band</span>' : '', ver && ver.g ? esc(ver.g) : '', all.length ? '' : 'Festival act'].filter(Boolean).join(' \u00b7 ') + '</div>'
-    + '<h2 class="bp-name">' + esc(name) + (ver ? ' ' + verDrop(30) : '') + '</h2>'
+    + '<h2 class="bp-name">' + nameVer(name, ver ? verDrop(30) : '') + '</h2>'
     + '<div class="bp-btns">' + (prof && (prof.videos || []).length ? '<a class="bp-b bp-play bp-watch" href="https://www.youtube.com/watch?v=' + encodeURIComponent(prof.videos[0][0]) + '" target="_blank" rel="noopener">▶ Watch</a>'
       : '<button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>')
     + '<button type="button" class="bp-b bp-fol' + (followed() ? ' on' : '') + '" data-bpfollow>' + (followed() ? 'Following' : 'Follow') + '</button>'
@@ -5049,7 +5057,8 @@ async function venueClaimMark(name, h2, kick, host){
   const vs = venueSlug(name), ver = (await venuesVerified()).has(cityBase() + '/' + vs);
   if(state.selectedVenue !== name) return ver;
   if(ver && h2 && h2.isConnected && !h2.querySelector('.ver-drop')){
-    h2.insertAdjacentHTML('beforeend', ' ' + verDrop(26, 'venue'));
+    if(h2.children.length || h2.textContent.trim() !== name) h2.insertAdjacentHTML('beforeend', ' ' + verDrop(26, 'venue'));
+    else h2.innerHTML = nameVer(name, verDrop(26, 'venue'));
     if(kick) kick.textContent = kick.textContent.replace(/^Venue/, 'Verified venue');
   }
   if(!host) return ver;
@@ -18478,7 +18487,7 @@ html.ros-app.ros-rp #results .hs-page .rp-top .sr-title{font-size:27px;line-heig
 html.ros-app.ros-rp #results :is(.se-add button,.se-page>.se-upload,.se-bar button:not(.se-pub),.se-bar .se-btn,.se-cover button,.se-cover .se-upload){border-color:rgba(246,236,214,.6);color:#f6ecd6}
 html.ros-app .app-ppl{background:var(--px-bg)}
 html.ros-app :is(.pp-k,.pp-empty,.pp-empty b){color:#f6ecd6}
-html.ros-app #results .rp-hero{min-height:150px;padding-right:132px;background:var(--px-deep);color:#f6ecd6}.rp-hero .rp-drop{position:absolute;right:16px;top:50%;margin-top:-62px;width:100px;height:124px}
+html.ros-app #results .rp-hero{height:auto;min-height:132px;justify-content:center;padding:14px 120px 14px 16px;background:var(--px-deep);color:#f6ecd6}.rp-hero .rp-drop{position:absolute;right:16px;top:50%;margin-top:-54px;width:88px;height:108px}
 /* Swipe and the map: the same dark page behind the card */
 html.ros-app .sw-ov{background:var(--px-bg);overflow:hidden}
 /* Falling rain behind the cards (Jan 1 2027, Nick: "is the background supposed to be in motion?"). The same rain as on a card with no poster
@@ -20216,7 +20225,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     if(prof && prof.verified) ver = true;
     var html = '<div class="ap-hero rp-hero">' + rpDrop()
       + '<div class="ap-kick" style="font-family:Oswald,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase">Band</div>'
-      + '<h2 style="font-family:\'Alfa Slab One\',serif;font-weight:400;font-size:30px;line-height:1.08;margin:4px 0 0;color:inherit">' + e(name) + (ver && typeof verDrop === 'function' ? ' ' + verDrop(24) : '') + '</h2>'
+      + '<h2 style="font-family:\'Alfa Slab One\',serif;font-weight:400;font-size:30px;line-height:1.08;margin:4px 0 0;color:inherit">' + nameVer(name, ver ? verDrop(24) : '') + '</h2>'
       + '<div style="font-size:14px;margin-top:6px;opacity:.9">' + up.length + (up.length === 1 ? ' show coming up' : ' shows coming up') + '</div></div>'
       + (prof && prof.photo ? '<img class="ap-bpic" src="' + e(prof.photo) + '" alt="' + e(name) + '"' + (prof.focus ? ' style="object-position:' + e(prof.focus) + '"' : '') + '>' : '')
       + '<div class="ap-btns" style="margin-top:14px"><button type="button" class="ap-btn solid" style="flex:1" data-ap-bfav>' + ICON.smHeart + ' ' + (on ? 'Following' : 'Follow') + '</button>'
