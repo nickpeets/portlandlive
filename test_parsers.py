@@ -3050,6 +3050,44 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def losangeles_check():
+    """Jan 1 2027: Los Angeles' own readers, against pages saved that day; then its venue names and what it leaves out."""
+    import datetime as _dt
+    import city_losangeles as cl
+    T = _dt.date(2027, 1, 1)
+    want = {
+        'comedystore': (cl.parse_comedystore, (7, '2027-01-09', '7:00 PM', 'Best of the Store (w/ Vicki Barbolak, Sarah Tiana, Steph Tolev, Argus Hamilton)')),
+        'dynasty': (cl.parse_dynasty, (3, '2027-01-04', '7:00 PM', 'Benson Movie Interruption: Your Choice ft Jonathan Mangum, Bryan Fuller and Martha Kelly!')),
+        'flappers': (cl.parse_flappers, (3, '2027-02-01', '7:30 PM', 'Move Up Mondays')),
+        'haha': (cl.parse_haha, (24, '2027-01-02', '8:00 PM', 'Next Gen Comedy')),
+        'golddiggers': (cl.parse_golddiggers, (3, '2027-01-01', '7:00 PM', 'Travesura w/ Blaine Todd')),
+        'mccabes': (cl.parse_mccabes, (3, '2027-01-07', '8:00 PM', 'Nora Brown & Stephanie Coleman')),
+        'redwood-month': (cl.parse_redwood_month, (3, '2027-01-02', '', 'Pop-Punk and Pirates: Mason Zero · Jules · SoundVision · Palm Hours · Last Call Summer')),
+        'roadhouse': (cl.parse_roadhouse, (22, '2027-01-09', '6:00 PM', 'Dustin Wong, The Lentils, Pregnant')),
+        'westside': (cl.parse_westside, (20, '2027-01-01', '8:00 PM', 'The Friday Show (Stand-up Comedy)')),
+        'samfirst': (cl.parse_samfirst, (3, '2027-01-05', '', 'Tuesday Happenings: Hosted by Jermaine Paul')),
+        'troubadour': (cl.parse_troubadour, (3, '2027-01-08', '', 'Leroy from the North (w/ Matt Mann & The Shine Runners)')),
+    }
+    bad = []
+    for n, (f, w) in want.items():
+        rows = f(open(os.path.join(FIX, f"losangeles-{n}.html"), encoding="utf-8").read(), T)
+        got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
+        bad += [(n, got)] if got != w else []
+        bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cl.VENUES][:1]
+    for a, b in (("Greek Theatre", "Greek Theatre Los Angeles"), ("Whisky A Go GO", "Whisky A Go Go"), ("The Paramount", "The Paramount Boyle Heights")):
+        if cl.clean_tm_venue(a) != b or b not in cl.VENUES:
+            bad.append(("names", a, cl.clean_tm_venue(a)))
+    if not cl.EXCLUDE_VENUE.search("House of Blues Anaheim") or cl.EXCLUDE_VENUE.search("The Wiltern"):
+        bad.append(("Orange County",))
+    if [r["title"] for r in cl.tidy([{"title": t, "venue": "x", "date": "2027-02-0%d" % i, "time": "8:00 PM"} for i, t in ((1, "Brainstory Meet & Greet"), (2, "Brainstory"), (3, "Hadestown the Musical"))])] != ["Brainstory"]:
+        bad.append(("left out",))
+    if bad:
+        print(f"  FAIL losangeles                    {bad}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   losangeles                    {len(want)} readers and venue names")
+
+
 def denver_check():
     """Jan 1 2027: Denver's own readers, against pages saved that day; then its title rules and venue names."""
     import datetime as _dt
@@ -3747,6 +3785,7 @@ if __name__ == "__main__":
     austin_comedy_check()
     bayarea_check()
     denver_check()
+    losangeles_check()
     posters_check()
     last_year_rows_check()
     sorting_pins_check()

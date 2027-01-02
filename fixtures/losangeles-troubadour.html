@@ -1,0 +1,417 @@
+<!DOCTYPE html> <!--[if lt IE 7 ]><html lang="en" class="no-js ie6 ie"><![endif]-->
+<!--[if IE 7 ]><html lang="en" class="no-js ie7 ie"><![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+<head> <title>Events | Troubadour</title> <!-- Google tag (gtag.js) --> </head>
+<body class="index is-not-panel-page production_env" id="events">
+<div aria-label="Accessibility Toolbar" class="accessibility_links" data-options="default" role="complementary" style="width: 0px;height: 0;overflow: hidden;">
+<ul>
+<li><a class="skip_link" href="#content" id="skip_link">Skip to content</a></li>
+<li><a href="/accessibility">Accessibility</a></li>
+<li><a href="/events">Buy Tickets</a></li>
+<li><a href="/search">Search</a></li>
+</ul>
+</div>
+<div id="container">
+<div id="layout">
+<header class="header clearfix">
+<div class="header_inner clearfix">
+<div class="logo">
+<a href="https://www.troubadour.com/" title="Troubadour">Troubadour</a>
+</div>
+<button aria-expanded="false" aria-label="Toggle Navigation" id="nav-toggle">
+<span class="top"></span>
+<span class="mid"></span>
+<span class="mid2"></span>
+<span class="bottom"></span>
+</button>
+<div class="nav_wrapper">
+<nav class="main_nav" data-options="default">
+<ul>
+<li class="page_22 has-sub">
+<a class="page_22 active" href="https://www.troubadour.com/events">Events</a> <button aria-expanded="false" aria-label="Toggle Events Sub Menu" class="close-button level-1" data-level="level-1"></button>
+<div class="sub">
+<ul class="level_2">
+<li class="">
+<a class="page_38" href="https://www.troubadour.com/events">Upcoming Events</a> </li>
+<li class="">
+<a class="page_39" href="https://www.troubadour.com/events/this-week">This Week</a> </li>
+<li class="">
+<a class="page_69" href="https://www.troubadour.com/events/news">News</a> </li>
+</ul>
+</div>
+</li>
+<li class="page_40 has-sub">
+<a class="page_40" href="https://www.troubadour.com/visit">Visit</a> <button aria-expanded="false" aria-label="Toggle Visit Sub Menu" class="close-button level-1" data-level="level-1"></button>
+<div class="sub">
+<ul class="level_2">
+<li class="">
+<a class="page_41" href="https://www.troubadour.com/visit/faq">FAQ</a> </li>
+<li class="">
+<a class="page_71" href="https://www.troubadour.com/visit/directions">Directions</a> </li>
+<li class="">
+<a class="page_72" href="https://www.troubadour.com/visit">About</a> </li>
+<li class="">
+<a class="page_43" href="https://www.troubadour.com/visit/ada-inquiries">Accessibility</a> </li>
+</ul>
+</div>
+</li>
+<li class="page_45 no-sub">
+<a class="page_45" href="https://www.troubadour.com/history">History</a> </li>
+<li class="has_logo"><div class="logo">
+<a href="https://www.troubadour.com/" title="Troubadour">Troubadour</a>
+</div></li> <li class="page_55 no-sub">
+<a class="gh_page page_55 gh_page_redirect page_55" href="https://shop.troubadour.com/" rel="external" target="_blank">Store</a> </li>
+<li class="page_56 has-sub">
+<a class="page_56" href="https://www.troubadour.com/contact">Contact</a> <button aria-expanded="false" aria-label="Toggle Contact Sub Menu" class="close-button level-1" data-level="level-1"></button>
+<div class="sub">
+<ul class="level_2">
+<li class="">
+<a class="page_59" href="https://www.troubadour.com/contact/rental-information">Rental Information</a> </li>
+<li class="">
+<a class="page_70" href="https://www.troubadour.com/contact/general-inquiries">General Inquiries </a> </li>
+<li class="">
+<a class="page_60" href="https://www.troubadour.com/contact/booking-information">Booking Information</a> </li>
+<li class="">
+<a class="page_62" href="https://www.troubadour.com/contact/accessibility-1">Accessibility</a> </li>
+<li class="">
+<a class="page_75" href="https://www.troubadour.com/contact/intern">INTERN</a> </li>
+</ul>
+</div>
+</li>
+<li>
+<button aria-label="Toggle Search" class="search_toggle">Search</button>
+</li>
+</ul>
+</nav>
+</div>
+<button aria-label="Toggle Search" class="search_toggle search_toggle_mobile">Search</button></div>
+<div class="search_overlay">
+<div class="search_overlay_inner">
+<p class="h2">Search Troubadour</p>
+<div class="chsearch-app" data-options="default">
+</div>
+<template id="search_events_template">
+<div class="showtime-search-instant-result">
+<div class="spotlight content_item">
+<div class="list">
+<div class="entry">
+<div class="info">
+<a :href="data.full_url">
+<h3 class="title" v-html="decodeURI(data.name)"></h3>
+<div class="highlight" v-html="data.highlight"></div>
+<span class="full_url">{{data.full_url}}</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</template><template id="search_news_template">
+<div class="showtime-search-instant-result">
+<div class="spotlight content_item">
+<div class="list">
+<div class="entry">
+<div class="info">
+<a :href="data.full_url">
+<h3 class="title" v-html="decodeURI(data.name)"></h3>
+<div class="highlight" v-html="data.highlight"></div>
+<span class="full_url">{{data.full_url}}</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</template><template id="search_pages_template">
+<div class="showtime-search-instant-result">
+<div class="spotlight content_item">
+<div class="list">
+<div class="entry">
+<div class="info">
+<a :href="data.full_url">
+<h3 class="title" v-html="decodeURI(data.name)"></h3>
+<div class="highlight" v-html="data.highlight"></div>
+<span class="full_url">{{data.full_url}}</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</template><template id="search_venues_template">
+<div class="showtime-search-instant-result">
+<div class="spotlight content_item">
+<div class="list">
+<div class="entry">
+<div class="info">
+<a :href="data.full_url">
+<h3 class="title" v-html="decodeURI(data.name)"></h3>
+<div class="highlight" v-html="data.highlight"></div>
+<span class="full_url">{{data.full_url}}</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</template><template id="search_other_template">
+<div class="showtime-search-instant-result">
+<div class="spotlight content_item">
+<div class="list">
+<div class="entry">
+<div class="info">
+<a :href="data.full_url">
+<h3 class="title" v-html="decodeURI(data.name)"></h3>
+<div class="highlight" v-html="data.highlight"></div>
+<span class="full_url">{{data.full_url}}</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</template> <button aria-label="Close Search Overlay" class="close_overlay"></button>
+</div>
+</div> </header>
+<div aria-label="Main Content" class="clearfix" id="content" role="main" tabindex="0">
+<div class="full hybrid event_listing_page clearfix">
+<div class="full_column non-widget-area">
+<div class="event_list_header">
+<div class="page_header">
+<div class="breadcrumbs"><a href="https://www.troubadour.com/">Home</a><span class="breadcrumb_divider">/</span><span>Events</span></div></div> <div class="overview">
+<h1>Upcoming Events</h1>
+<div class="event_list_toggles" data-options="default">
+<button aria-label="Toggle to List View View" aria-pressed="true" class="toggle is-active" data-event-toggle="listing"> <span>List View</span>
+</button>
+<button aria-label="Toggle to Calendar View" aria-pressed="false" class="toggle calendar" data-event-toggle="calendar"> <span>Calendar</span>
+</button>
+<button aria-label="Toggle to Grid View View" aria-pressed="false" class="toggle" data-event-toggle="grid"> <span>Grid View</span>
+</button>
+</div>
+<div class="category-dropdown m-eventList__filter" data-options="filter_events">
+<div aria-label="Categories Are Loaded" aria-live="polite" class="alert" role="alert"></div>
+<button aria-expanded="false" aria-label="Toggle Filter Choices" class="select">
+<span class="select_text" data-original-text="Categories">Categories</span> </button>
+<div class="choices">
+<ul>
+<li><span aria-label="Filter Events by: All Categories" aria-pressed="false" class="event_filter_item display_all_events" data-category="0" data-increment="12" role="button" tabindex="0">All Categories</span></li><li><span aria-label="Filter Events by: Country" aria-pressed="false" class="event_filter_item" data-category="1" data-increment="12" role="button" tabindex="0">Country</span></li><li><span aria-label="Filter Events by: Alternative" aria-pressed="false" class="event_filter_item" data-category="2" data-increment="12" role="button" tabindex="0">Alternative</span></li><li><span aria-label="Filter Events by: Indie" aria-pressed="false" class="event_filter_item" data-category="5" data-increment="12" role="button" tabindex="0">Indie</span></li><li><span aria-label="Filter Events by: Pop" aria-pressed="false" class="event_filter_item" data-category="7" data-increment="12" role="button" tabindex="0">Pop</span></li><li><span aria-label="Filter Events by: R&amp;B" aria-pressed="false" class="event_filter_item" data-category="10" data-increment="12" role="button" tabindex="0">R&amp;B</span></li><li><span aria-label="Filter Events by: Rock" aria-pressed="false" class="event_filter_item" data-category="11" data-increment="12" role="button" tabindex="0">Rock</span></li><li><span aria-label="Filter Events by: Americana" aria-pressed="false" class="event_filter_item" data-category="14" data-increment="12" role="button" tabindex="0">Americana</span></li><li><span aria-label="Filter Events by: Soul" aria-pressed="false" class="event_filter_item" data-category="23" data-increment="12" role="button" tabindex="0">Soul</span></li> </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="eventList event_list_listing event_list">
+<div class="eventList__wrapper list" id="list">
+<div class="eventItem entry clearfix">
+<div class="thumb">
+<a href="https://www.troubadour.com/events/detail/leroy-from-the-north-1666258" tabindex="-1" title="More Info for Leroy from the North"><img alt="More Info for Leroy from the North" src="https://images.discovery-prod.axs.com/2026/12/uploadedimage_6b25b93832e2f.jpg"/></a>
+</div> <div class="info clearfix">
+<div class="date"> Fri. Jan 08 </div>
+<div class="presented-by">Troubadour Presents:</div>
+<h3 class="title title-withTagline">
+<a href="https://www.troubadour.com/events/detail/leroy-from-the-north-1666258" title="More Info">Leroy from the North</a> </h3>
+<h4 class="tagline"> Matt Mann &amp; The Shine Runners </h4>
+</div>
+<div class="buttons">
+<a class="tickets onsalenow" href="https://www.axs.com/events/1666258/leroy-from-the-north-tickets?skin=troubadour" target="_blank" title="Buy Tickets for Leroy from the North ">Buy Tickets</a><a class="more buttons-hide" href="https://www.troubadour.com/events/detail/leroy-from-the-north-1666258" title="Leroy from the North More Info">More Info</a></div>
+<span class="hidden" data-ticket-text=""></span> </div>
+<div class="eventItem entry alt clearfix">
+<div class="thumb">
+<a href="https://www.troubadour.com/events/detail/emo-kids-1633926" tabindex="-1" title="More Info for Emo Kids: The Nation's Top Emo Party Band"><img alt="More Info for Emo Kids: The Nation's Top Emo Party Band" src="https://images.discovery-prod.axs.com/2026/09/uploadedimage_6ab8482169115.jpg"/></a>
+</div> <div class="info clearfix">
+<div class="date"> Sat. Jan 09 </div>
+<div class="presented-by">Troubadour Presents:</div>
+<h3 class="title title-withTagline long_title">
+<a href="https://www.troubadour.com/events/detail/emo-kids-1633926" title="More Info">Emo Kids: The Nation's Top Emo Party Band</a> </h3>
+<h4 class="tagline"> My Side of Paradise / DJ Osh </h4>
+</div>
+<div class="buttons">
+<a class="tickets onsalenow" href="https://www.axs.com/events/1633926/emo-kids-tickets?skin=troubadour" target="_blank" title="Buy Tickets for Emo Kids: The Nation's Top Emo Party Band ">Buy Tickets</a><a class="more buttons-hide" href="https://www.troubadour.com/events/detail/emo-kids-1633926" title="Emo Kids: The Nation's Top Emo Party Band More Info">More Info</a></div>
+<span class="hidden" data-ticket-text=""></span> </div>
+<div class="eventItem entry home featured clearfix">
+<div class="thumb">
+<a href="https://www.troubadour.com/events/detail/the-band-feel-1695050" tabindex="-1" title="More Info for THE BAND FEEL"><img alt="More Info for THE BAND FEEL" src="https://www.troubadour.com/assets/img/image005-5798fb258e.jpg"/></a>
+</div> <div class="info clearfix">
+<div class="date"> Fri. Jan 15 </div>
+<div class="presented-by">Troubadour Presents:</div>
+<h3 class="title title-withTagline">
+<a href="https://www.troubadour.com/events/detail/the-band-feel-1695050" title="More Info">THE BAND FEEL</a> </h3>
+<h4 class="tagline"> Sacha Carlson </h4>
+</div>
+<div class="buttons">
+<a class="tickets onsalenow" href="https://www.axs.com/events/1695050/the-band-feel-tickets?skin=troubadour" target="_blank" title="Buy Tickets for THE BAND FEEL ">Buy Tickets</a><a class="more buttons-hide" href="https://www.troubadour.com/events/detail/the-band-feel-1695050" title="THE BAND FEEL More Info">More Info</a></div>
+<span class="hidden" data-ticket-text=""></span> </div> </div>
+<button class="eventList__showMore" data-camefrom="event-list-page" data-category="0" data-increment="12" data-offset="12" data-options="events" data-team="0" data-venue="0" disabled="disabled" id="loadMoreEvents"> Load More Events </button>
+</div>
+<div class="eventList event_list_listing event_list calendar_event_list">
+<div class="ch_calendar" data-options="full-page_hybrid"></div> </div>
+</div>
+<div class="widgets_area l-hybrid-widgets" id="venue_widgets_framework">
+<div class="content_item_sizer"></div>
+</div>
+</div> <button aria-label="Back to Top" class="back-to-top">
+<span class="icon">
+</span>
+<span class="text">Top</span>
+</button>
+</div>
+<footer class="footer">
+<div class="footer_holder">
+<div class="footer_faq_section">
+<h2><a href="/visit/faq">Frequently Asked Questions</a></h2>
+<div class="faq footer_faqs">
+<div class="dl" data-options="faq_accessible">
+<div class="faq_item_wrapper">
+<div class="faq_list_item faq_question">
+<p>How do I buy tickets?</p>
+</div>
+<div class="faq_answer">
+<div class="cms">
+<p dir="ltr" id="docs-internal-guid-a3782903-7fff-4684-32da-0f4369875d2f">Tickets for Troubadour shows are available through our ticketing partner <strong>AXS</strong>.</p>
+<p dir="ltr">Click <strong>BUY TICKETS</strong> on the individual event page to purchase tickets.</p>
+<p dir="ltr"><b id="docs-internal-guid-7431279a-7fff-6d0c-1464-4b25ab978e17">Tickets purchased through third-party sellers are not verified or guaranteed by the Troubadour, and we cannot guarantee that they are valid or will be accepted for entry.</b> We strongly recommend purchasing tickets directly through the Troubadour or AXS.</p>
+</div>
+</div>
+</div>
+<div class="faq_item_wrapper">
+<div class="faq_list_item faq_question">
+<p>What are the set times? </p>
+</div>
+<div class="faq_answer">
+<div class="cms">
+<p>Click<strong> <a href="https://troubadour.carbonhouse.live/events/this-week">HERE</a> </strong>for this week's set times. </p>
+<p dir="ltr">We also generally post day-of-show set times on our social media channels around <strong>1 PM.</strong></p>
+<p dir="ltr">If a set time has not been posted, it means the schedule has not yet been finalized.</p>
+<p dir="ltr">Set times are subject to change, but we make every effort to keep shows running on schedule.</p>
+</div>
+</div>
+</div>
+<div class="faq_item_wrapper">
+<div class="faq_list_item faq_question">
+<p>Where do I park?</p>
+</div>
+<div class="faq_answer">
+<div class="cms">
+<p dir="ltr"><strong>Parking is limited. </strong>We recommend rideshare or public transportation whenever possible.</p>
+<p dir="ltr"><br/>
+Street parking is available in the surrounding neighborhood. Please read all posted signs carefully, as restrictions and hours vary.</p>
+<p dir="ltr"><br/>
+Several paid parking options are also available within walking distance, including parking at West Hollywood Park and nearby private lots. The Troubadour does <strong>not </strong>operate or parking lots or valet services. Parking rates and hours are set by each operator, so please confirm details directly with the parking provider before leaving your vehicle.</p>
+</div>
+</div>
+</div>
+<div class="faq_item_wrapper">
+<div class="faq_list_item faq_question">
+<p>Where can I buy Troubadour merch? </p>
+</div>
+<div class="faq_answer">
+<div class="cms">
+<p>Troubadour merch is currently available online only. Check out our online shop here:</p>
+<div data-oembed-url="https://shop.troubadour.com/">
+<div>
+<div style="left: 0; width: 100%; height: 0; position: relative; padding-bottom: 52.3333%; padding-top: 120px;"></div>
+</div> </div>
+<p> </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sponsors_wrapper">
+<div class="sponsors">
+<div aria-label="Sponsors" class="splide" data-options="footer_sponsors">
+<div class="splide__track">
+<div class="splide__list">
+<div class="splide__slide"><a aria-label="NIVA " href="https://www.nivassoc.org/" target="_blank"><img alt="" src="https://www.troubadour.com/assets/img/NIVA_LOGO_2-961a8c2f0c.png"/></a></div><div class="splide__slide"><a aria-label="HENRY DILTZ PHOTOGRAPHY" href="https://henrydiltz.com/" target="_blank"><img alt="" src="https://www.troubadour.com/assets/img/HENRY-b2b0f64415.png"/></a></div><div class="splide__slide"><a aria-label="AXS" href="https://www.axs.com/venues/124927/troubadour-west-hollywood-tickets" target="_blank"><img alt="" src="https://www.troubadour.com/assets/img/AXS-94a56e80ca.png"/></a></div><div class="splide__slide"><a aria-label="L-ACOUSTICS" href="https://www.l-acoustics.com/" target="_blank"><img alt="" src="https://www.troubadour.com/assets/img/L-ACOUSTICS-0c7965d04c.png"/></a></div> </div>
+</div>
+</div>
+</div>
+</div>
+<div class="footer_bottom">
+<div class="footer_bottom_top">
+<div class="footer_logo">
+<div class="logo">
+<a href="https://www.troubadour.com/" title="Troubadour">Troubadour</a>
+</div> <div class="social">
+<a aria-label="Facebook" class="fa-brands fa-facebook-f" href="https://www.facebook.com/theTroub" target="_blank" title="Facebook"></a><a aria-label="Instagram" class="fa-brands fa-instagram" href="https://www.instagram.com/thetroubadour" target="_blank" title="Instagram"></a><a aria-label="Spotify" class="fa-brands fa-spotify" href="https://open.spotify.com/user/thetroubadour" target="_blank" title="Spotify"></a><a aria-label="Tiktok" class="fa-brands fa-tiktok" href="https://www.tiktok.com/@dougwestonstroubadour" target="_blank" title="Tiktok"></a><a aria-label="Twitter" class="fa-brands fa-x-twitter" href="https://www.twitter.com/theTroubadour" target="_blank" title="Twitter"></a>
+</div>
+</div>
+<div class="footer_address">
+<h2>Troubadour</h2>
+<p> 9081 Santa Monica Blvd <br/> West Hollywood, California 90069 </p>
+<h2>Box Office</h2>
+<p>Box office opens on show days at door time unless otherwise noted. </p>
+</div>
+<div class="newsletter">
+<h2>Newsletter</h2>
+<p>Don't miss a moment. Sign up to stay in the know for announcements, contests and more. </p>
+<div class="newsletter_block"> </div>
+</div>
+</div>
+<div class="footer_nav">
+<ul>
+<li class="page_22 has-sub">
+<a class="page_22 active" href="https://www.troubadour.com/events">Events</a> <div class="nav_sub">
+<ul>
+<li>
+<a class="page_38" href="https://www.troubadour.com/events">Upcoming Events</a> </li>
+<li>
+<a class="page_39" href="https://www.troubadour.com/events/this-week">This Week</a> </li>
+<li>
+<a class="page_69" href="https://www.troubadour.com/events/news">News</a> </li>
+</ul>
+</div>
+</li>
+<li class="page_40 has-sub">
+<a class="page_40" href="https://www.troubadour.com/visit">Visit</a> <div class="nav_sub">
+<ul>
+<li>
+<a class="page_41" href="https://www.troubadour.com/visit/faq">FAQ</a> </li>
+<li>
+<a class="page_71" href="https://www.troubadour.com/visit/directions">Directions</a> </li>
+<li>
+<a class="page_72" href="https://www.troubadour.com/visit">About</a> </li>
+<li>
+<a class="page_43" href="https://www.troubadour.com/visit/ada-inquiries">Accessibility</a> </li>
+</ul>
+</div>
+</li>
+<li class="page_45 no-sub">
+<a class="page_45" href="https://www.troubadour.com/history">History</a> </li>
+<li class="page_55 no-sub">
+<a class="gh_page page_55 gh_page_redirect page_55" href="https://shop.troubadour.com/" rel="external" target="_blank">Store</a> </li>
+<li class="page_56 has-sub">
+<a class="page_56" href="https://www.troubadour.com/contact">Contact</a> <div class="nav_sub">
+<ul>
+<li>
+<a class="page_59" href="https://www.troubadour.com/contact/rental-information">Rental Information</a> </li>
+<li>
+<a class="page_70" href="https://www.troubadour.com/contact/general-inquiries">General Inquiries </a> </li>
+<li>
+<a class="page_60" href="https://www.troubadour.com/contact/booking-information">Booking Information</a> </li>
+<li>
+<a class="page_62" href="https://www.troubadour.com/contact/accessibility-1">Accessibility</a> </li>
+<li>
+<a class="page_75" href="https://www.troubadour.com/contact/intern">INTERN</a> </li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="global-footer">
+<p> © 2027 Troubadour. <span class="delimiter first_delimiter">|</span>
+<a href="https://www.troubadour.com/sitemap">Site Map</a> <span class="delimiter">|</span>
+<a href="https://www.troubadour.com/terms-conditions">Terms &amp; Conditions</a> <span class="delimiter">|</span>
+<a href="https://www.troubadour.com/privacy-policy">Privacy Policy</a> <span class="delimiter">|</span>
+<a href="https://www.troubadour.com/accessibility">Accessibility</a> <a href="http://www.carbonhouse.com" id="carbonhouse" target="_blank" title="a carbonhouse experience">a <span class="carbon">carbon</span><span class="house">house</span> experience</a> </p>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<script type="application/ld+json">{ "@context": "https://schema.org", "@type": "Organization", "@id": "https://www.troubadour.com/#organization", "name": "Troubadour", "url": "https://www.troubadour.com/", "logo": "https://www.troubadour.com/assets/production/9efe1901e1/images/logo.png", "sameAs": [ "https://www.facebook.com/theTroub", "https://www.instagram.com/thetroubadour", "https://open.spotify.com/user/thetroubadour", "https://www.tiktok.com/@dougwestonstroubadour", "https://www.twitter.com/theTroubadour" ]
+}</script>
+</div> </body>
+</html>
