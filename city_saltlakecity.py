@@ -528,7 +528,8 @@ def tidy(rows):
     for r in rows:
         r["venue"] = clean_tm_venue(r.get("venue"))
         t = r.get("title") or ""
-        t = _re.sub(r"(?i)\s*(?:tour\s*)?\*+\s*moved to [^*]*\*+", "", t).replace("The HU & Apocalyptica", "The Hu (w/ Apocalyptica)")
+        t = _re.sub(r"(?i)\s*(?:tour\s*)?\*+\s*moved to [^*]*\*+", "", t).replace(": SLC NYE 1/2", "").replace("The HU & Apocalyptica", "The Hu (w/ Apocalyptica)")
+        t = _re.sub(r"(?i)^(?:rise up select|heroes off duty|bungalow collect) presents:?\s+", "", t)
         if t.strip().lower() == "utah symphony":      # Ticketmaster's nameless copy of a night the Symphony's own calendar names
             continue
         if _SKIP.search(t) or _re.search(r"(?i)nutcracker|\bballet\b", t):
