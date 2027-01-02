@@ -47,6 +47,10 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
   give the city `--sun-page` and `--px-bg` there, a `sky:` in assets/live-drop.js, and its own line beside Austin's in CSS in seo_pages.py.
   assets/page-stars.js draws them. Denver has light snow instead (Nick's pick, Jan 1 2027): assets/page-snow.js, and `snow: 1` in live-drop.js.
   The Bay Area has fog drifting through (Nick's pick, Jan 1 2027): assets/page-fog.js, and `fog:` with its sunset in live-drop.js.
+  Since Jan 2 2027 the site and app show each city's REAL weather (assets/page-sky.js draws every sky; those looks are what shows when the
+  weather isn't known, and what posts and newsletters use). Give a new city its airport, with its latitude and longitude, in `PLACE` there.
+  A sunny day is soft circles of light; only Seattle (sun on the water) and the Bay Area (gulls) have their own, in `DAY`.
+  Try any weather on the city's page with ?wx=sun, clouds, stars, rain, storm, hail, snow or fog.
 - Swap the dot color in `.city-dot-<code>` to match.
 - Photo listings (phones and member pages): the city's dark color, ticket and tape in the `html[data-px=...]` lines of index.html (and `--rp-tk` and `--rp-rain`, the ticket color on the app's Following, Board and You pages, at the top of RAIN PAGES),
   its name in the city list and `theme-color` map of `rosLook` at the top of index.html, and assets/drop-<key>.png (og/<key>/drop.png,
