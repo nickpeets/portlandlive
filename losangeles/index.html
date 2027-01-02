@@ -6,7 +6,7 @@
 <!-- Los Angeles (Dec 30 2026): this address runs the full Rain Or Shows site on Los Angeles's
      feed (losangeles/shows.json, written nightly by the Los Angeles workflow). It loads the site's own page, so it
      never falls behind Portland's. -->
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://rainorshows.com/losangeles/">
 <title>Rain Or Shows · Los Angeles</title>
 <meta name="description" content="Every live music show in Los Angeles, every night.">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@ fetch('/index.html?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
   .then(function (r) { return r.text(); })
   .then(function (t) {
     t = t.replace(/<title>[^<]*<\/title>/, '<title>Rain Or Shows · Los Angeles Live Music Tonight &amp; Every Night</title>')
-         .replace('<head>', '<head><meta name="robots" content="noindex, nofollow">');
+         .replace('<link rel="canonical" href="https://rainorshows.com/">', '<link rel="canonical" href="https://rainorshows.com/losangeles/">');
     document.open(); document.write(t); document.close();
   })
   .catch(function () { document.body.innerHTML = '<p style="color:#f3ead7;font-family:Georgia,serif;padding:24px">Can\u2019t load Rain Or Shows right now. <a style="color:#f3ead7" href="/losangeles/">Try again</a>.</p>'; });

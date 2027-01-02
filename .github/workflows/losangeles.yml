@@ -1,12 +1,11 @@
 name: Los Angeles listings
-# From new_city.py. On its private branch it runs when the build files change and commits only there. The nightly
-# schedule runs only from main, so it starts by itself the day Los Angeles is merged. It only ever commits losangeles/.
+# From new_city.py. Runs nightly, and when its build files change on main.
 "on":
   schedule:
     - cron: '55 11 * * *'
   workflow_dispatch:
   push:
-    branches: [main, claude/project-thread-vns409]
+    branches: [main]
     paths:
       - build_city.py
       - city_losangeles.py
@@ -53,7 +52,6 @@ jobs:
           git config user.name "portlandlive-bot"
           git config user.email "bot@portlandlive.local"
           git add losangeles
-          git reset -q losangeles/show losangeles/venue 2>/dev/null || true   # private build: the pages are not kept yet
           git diff --staged --quiet && echo "no changes" && exit 0
           git commit -m "Los Angeles listings $(date -u +%F)"
           pushed=0
