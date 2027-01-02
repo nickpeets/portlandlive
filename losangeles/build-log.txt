@@ -40,8 +40,8 @@ Los Angeles: build for 2027-01-01
   WARN: Ticketmaster losangeles|comedy: got 134 events (last good: 230) -- kept 96 from the last good pull (2027-01-01)
   Further Out: 44 Ticketmaster events; rooms we don't carry: Lands End Berth 60 at AltaSea (San Pedro) 1
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 11 skipped as cancelled/offsale
-  Ticketmaster: 1368 events -> 176 matched to venue rows, 1078 added
-  Tidied titles: 2575 rows -> 2530
+  Ticketmaster: 1389 events -> 176 matched to venue rows, 1099 added
+  Tidied titles: 2596 rows -> 2551
   Not shows: 6 row(s) dropped
       - The World Stage: Film Screening - "Up From the Ashes: The Fire This Time (William Roper on musicians impacted by Eaton Fires)
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
@@ -49,11 +49,11 @@ Los Angeles: build for 2027-01-01
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
-  Show kinds: {'music': 7, 'other': 45, 'comedy': 3}
+  Show kinds: {'music': 7, 'other': 66, 'comedy': 3}
   Ticketmaster: 134 resale-only links replaced with the venue's own page
   Multi-show nights: 12 row(s) carry more than one show time (early + late)
   dawn time: 'Clint Rosemond Presents Annual Dexter Gordon Birthday Concert' @ The World Stage 2027-02-26 8:00 AM -> 8:00 PM
-  Left out: 80 show(s) at excluded rooms
+  Left out: 101 show(s) at excluded rooms
   Further Out: 46 show(s) at 5 rooms
   Address kept: 2027-01-01-hollywood-improv-tonight-at-the-improv-ft-katherine-blanford-rachel-scanlon-kirk-fox-megan-gailey-simon-gibson-mike-estime-brent-weinbach-jay-washington-and-more-tba -> 2027-01-01-hollywood-improv-the-main-room-tonight-at-the-improv-ft-katherine-blanford-rachel-scanlon-kirk-fox-megan-gailey-simon-gibson-mike-estime-brent-weinbach-jay-washington-and-more-tba
   Address kept: 2027-01-01-hollywood-improv-tonight-at-the-improv-ft-nikki-glaser-charles-fleischer-erica-rhodes-kira-soltanovich-brian-monarch-eric-freedman-and-more-tba -> 2027-01-01-hollywood-improv-the-main-room-tonight-at-the-improv-ft-nikki-glaser-charles-fleischer-erica-rhodes-kira-soltanovich-brian-monarch-eric-freedman-and-more-tba
@@ -188,9 +188,9 @@ Los Angeles: build for 2027-01-01
   Address kept: 2027-11-19-the-queen-mary-dreamstate -> 2027-11-19-the-queen-mary-dreamstate-socal
   Address kept: 2027-11-20-the-queen-mary-dreamstate -> 2027-11-20-the-queen-mary-dreamstate-socal
   Addresses kept: 132 show(s) whose title changed since the last feed
-  Vivid: 1165 catalog nights at our rooms -> 607 resale links
+  Vivid: 1167 catalog nights at our rooms -> 609 resale links
   Vivid venues we don't carry (top): Pantages Theatre - CA 250; Los Angeles Convention Center 96; La Mirada Theatre for the Performing Arts 88; Ahmanson Theatre 88; Santa Anita Park 82; Pasadena Playhouse 81; Morongo Field 66; ONT Field 65; Geffen Playhouse - Gil Cates Theater 63; The Hotel Cafe 58; Dignity Health Sports Park 57; Bank Of America Performing Arts Center - Fred Kavli Theatre 50; Toyota Arena - CA 50; Blair Field 49; Galen Center 49; Mark Taper Forum 47; Dorothy Chandler Pavilion 40; Alamitos Beach 39; A Noise Within 36; Kirk Douglas Theatre 34; Long Beach Aquatics Center 32; Lewis Family Playhouse 29; Pomona Fairplex 28; Exposition Park 27; 6007 Telegraph Road 27; Peacock Theater 27; Bank Of America Performing Arts Center - Scherr Forum 23; Lisa Smith Wengler Center For The Arts - Smothers Theatre 22; Pauley Pavilion - UCLA 22; The Canyon Agoura Hills 21
-  Affiliate links: 590 Ticketmaster, 607 Vivid resale, of 2432 shows
+  Affiliate links: 590 Ticketmaster, 609 Vivid resale, of 2432 shows
   Affiliate audit: 590 tracked link(s); 0 need a look
   HEALTH: venue Laugh Factory, kind zero, scraped 0, shown 18, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge status 403 from https://www.laughfactory.com/hollywood
   HEALTH: venue Redwood Bar, kind short, scraped 25, furthest 2027-01-30, days 29
@@ -200,10 +200,13 @@ Los Angeles: build for 2027-01-01
   HEALTH: venue UCB Theatre, kind note, text its page could not be read today (HTTPError: 520 Server Error: <none> for url: https://ucbcomedy.com/shows/los-angeles/)
   HEALTH: venue Ticketmaster losangeles|comedy, kind tm, scraped 134, usual 230, added 96, since 2027-01-01
   band edits: 5
-  Act keys: 2011 rows with acts, 4 first seen today (4 upcoming)
-  Posters: 379 show(s) had none, 225 still do; 0 page(s) opened; {"the show's own page": 283, "the act's own photo": 2, 'the same show on another night': 1}
-  Posters still missing: Flappers Comedy Club 168, Permanent Records Roadhouse 22, The Comedy Store 20, The World Stage 7, The Elysian 7, The Bellwether 1
-  Picks: 16 candidates, 11 with a Deezer match; top buzz: Olivia Rodrigo: The Unravele (1,894,770); Olivia Rodrigo: The Unravele (1,894,770); Jodeci - 35th Anniversary To (147,667); Neurosis (31,733); Wonho (22,580)
+  Act keys: 2011 rows with acts, 0 first seen today (0 upcoming)
+  note: posters: peppermintclub.com: ChallengeError: challenge status 429 from https://peppermintclub.com/
+  note: posters: www.regenttheaterla.com: DNSError: Failed to perform, curl: (6) Could not resolve host: www.regenttheaterla.com (Do
+  note: posters: www.thebelasco.com: ChallengeError: challenge status 429 from https://www.thebelasco.com/
+  Posters: 368 show(s) had none, 179 still do; 39 page(s) opened; {"the show's own page": 283, "the room's page": 5, "the comic's own photo": 34, 'the same show on another night': 1}
+  Posters still missing: Flappers Comedy Club 137, The Comedy Store 17, Permanent Records Roadhouse 11, The World Stage 7, The Elysian 7
+  Picks: 16 candidates, 11 with a Deezer match; top buzz: Olivia Rodrigo: The Unravele (1,894,785); Olivia Rodrigo: The Unravele (1,894,785); Jodeci - 35th Anniversary To (147,667); Neurosis (31,733); Wonho (22,580)
   Map: 96 of 96 rooms have a spot
 Archive: +0 new past show(s), 25 total in archive.json
   SEO page skipped (name too long): show/2027-01-15-hollywood-improv-the-lab-horror-nerd-ft-samantha-hale-dana-gould...
