@@ -654,6 +654,13 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
             give(s, min(same_name), "the same show on another night")
         elif len(head.split()) >= 2 and head in acts:
             give(s, acts[head], "the act's own photo")
+    # 7. a site that didn't answer today: the picture an earlier build found for this very show
+    mark = lambda s: "show " + "|".join(s.get(k) or "" for k in ("venue", "date", "title"))
+    kept = set()
+    for s in left:
+        if not usable(s.get("imageUrl")) and f.fresh(mark(s)) and f.image(mark(s)):
+            give(s, f.image(mark(s)), "found by an earlier build")
+            kept.add(id(s))
     for s in shows:
         s.pop("_actPhoto", None)
     new = {s["imageUrl"] for s in shows if id(s) in was}
@@ -676,7 +683,13 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
             dead += 1
     if dead:
         print(f"  note: posters: {dead} show(s) left blank, the picture doesn't open: {sorted(new - good)[:6]}")
-    f.save(set(jobs) | {"img " + u for u in new})
+    found_now = set()
+    for s in shows:
+        if id(s) in was and usable(s.get("imageUrl")) and "rainorshows.com/" not in s["imageUrl"]:
+            if id(s) not in kept:
+                f.cache[mark(s)] = {"img": s["imageUrl"], "read": today.isoformat()}
+            found_now.add(mark(s))
+    f.save(set(jobs) | {"img " + u for u in new} | found_now)
     stock = 0
     for s in shows:   # Nick, Jan 1 2027: the default card, never Ticketmaster's stock singer or crowd
         if STOCK.search(s.get("imageUrl") or ""):

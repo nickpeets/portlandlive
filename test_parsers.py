@@ -3310,7 +3310,7 @@ def posters_check():
                copy=lambda u, folder, base: base + u.rsplit("/", 1)[-1] if u == "http://r.com/dead-old.jpg" else "")
         before = dict(pages)
         pages.clear()   # the second build opens nothing it already knows
-        again = [dict(s, imageUrl="") for s in shows[:2]]
+        again = [dict(s, imageUrl="") for s in shows[:2] + [x for x in shows if x["title"] in ("Meadow Larks", "Red Door")]]
         p.fill(again, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin")
         pages.update(before)
     want = ["https://a.com/one.jpg", "https://a.com/two.webp", "", "", "", "", "", "", "https://frankkohl.com/frank.jpg", "https://chipparkersings.com/chip.jpg", "", "", "https://a.com/saas/logos/image_179.webp",
@@ -3339,7 +3339,7 @@ def posters_check():
     right = [["https://cdn.filepicker.io/api/file/R"], ["https://f.com/p.png"], ["https://hideouttheatre.com/n.jpg"],
              ["https://files.elfsightcdn.com/2.jpg", "https://files.elfsightcdn.com/3.jpg"], ["https://t.ly/dale.jpg"]]
     ca._TIMELY_ART.clear()
-    if have != want or [s["imageUrl"] for s in again] != want[:2] or imgs != right:
+    if have != want or [s["imageUrl"] for s in again] != want[:2] + ["https://r.com/p/lark.jpg", ""] or imgs != right:
         print("  FAIL posters                       " + "; ".join(f"{s['title']}: {h!r} not {w!r}" for s, h, w in zip(shows, have, want) if h != w)
               + f"; cached {[s['imageUrl'] for s in again]}; readers {imgs}")
         print("GATE FAILURE")
