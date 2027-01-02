@@ -375,8 +375,9 @@
         '<label class="av-edit-note" style="padding:2px 0 0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-pymk-pref="show_card" checked> Show People you may know</label>' +
         // Message emails (Sep 22 2026): one email per unread conversation.
         '<label class="av-edit-note" style="padding:2px 0 0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-dm-email checked> Email me about messages and follow requests</label>' +
-        // Which cities' newsletter: the same checkboxes as #/newsletter, right here (Jan 1 2027).
-        '<div data-nl hidden><div class="av-edit-note" style="padding:12px 0 0">Thursday newsletter for</div><div class="set-nl"></div>' +
+        // Which cities' newsletter: a drop-down (Nick, Jan 1 2027) holding the same checkboxes as #/newsletter.
+        '<div data-nl hidden><div class="av-edit-note" style="padding:10px 0 0">Thursday newsletter</div>' +
+        '<details class="set-dd"><summary><span data-nl-now></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="set-nl"></div></details>' +
         '<div class="handle-edit-msg" data-nl-msg role="status">The week\u2019s shows by email. Free-ticket alerts follow the same choice.</div></div>' +
       "</div>";
     const sel = slot.querySelector("[data-vis-select]");
@@ -409,7 +410,9 @@
       const nl = slot.querySelector("[data-nl]");
       Promise.resolve(sb.rpc("newsletter_cities_get")).then(function (r) {
         if (!r || r.error || !Array.isArray(r.data) || !r.data.length) return;
-        newsletterBoxes(nl.querySelector(".set-nl"), nl.querySelector("[data-nl-msg]"), r.data);
+        newsletterBoxes(nl.querySelector(".set-nl"), nl.querySelector("[data-nl-msg]"), r.data, function (names) {
+          nl.querySelector("[data-nl-now]").textContent = names.join(", ") || "None";
+        });
         nl.hidden = false;
       }).catch(function () {});
     };

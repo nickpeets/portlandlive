@@ -1161,8 +1161,15 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .sub-page{max-width:560px;margin:0 auto;padding:8px 0 32px}
   .nl-cities{display:flex;flex-direction:column;gap:8px;margin:18px 0 10px}
   .nl-city{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;background:#fff;border:1px solid rgba(var(--forest-rgb),.25);border-radius:10px;font-size:17px;color:var(--ink,#4a3526);cursor:pointer}
-  .set-nl{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin-top:4px}
-  .set-nl .nl-city{min-height:40px;padding:0;gap:8px;background:none;border:0;border-radius:0;font:15px/1.2 'Bitter',Georgia,serif;color:#4a3526}
+  /* Settings: the newsletter drop-down. It looks like the lists above it; open, each city has a checkbox, since someone can want two. */
+  .set-dd{margin-top:6px;background:#fff;border:1px solid rgba(74,53,38,.16);border-radius:8px;color:var(--ink,#4a3526)}
+  .set-dd summary{display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;min-height:36px;padding:6px 8px;font:13px/1.3 'Bitter',Georgia,serif;cursor:pointer;list-style:none}
+  .set-dd summary::-webkit-details-marker{display:none}
+  .set-dd summary:focus-visible{outline:2px solid var(--water-d);outline-offset:1px}
+  .set-dd summary svg{width:12px;height:12px;flex:0 0 auto}.set-dd[open] summary svg{transform:rotate(180deg)}
+  html:is(.tb-on,.ros-app) .set-dd summary{font-size:16px;min-height:42px;padding-left:12px}
+  .set-nl{border-top:1px solid rgba(74,53,38,.16);padding:4px 0}
+  .set-nl .nl-city{min-height:42px;padding:0 10px;gap:10px;background:none;border:0;border-radius:0;font:15px/1.2 'Bitter',Georgia,serif}
   .nl-city input{width:20px;height:20px;accent-color:var(--rust)}
   .nl-msg{min-height:1.4em;font-size:15px}
   .nlb{--nl-bg:#2f4539;--nl-soft:#dfe5d3;--nl-dim:#b9c8b6;display:flex;background:var(--nl-bg);border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25);margin:14px 0;grid-column:1/-1}
@@ -6689,10 +6696,12 @@ async function renderNewsletterRoute(){
   newsletterBoxes(wrap.querySelector('.nl-cities'), wrap.querySelector('.nl-msg'), res.data);
 }
 // The city checkboxes, here and in Settings (auth.js). Each tap saves.
-function newsletterBoxes(box, msg, cities){
+function newsletterBoxes(box, msg, cities, saved){   // saved(names): told after each save, and once at the start
   box.innerHTML = cities.map(function(c){
     return '<label class="nl-city"><input type="checkbox" value="' + esc(c.city) + '"' + (c.on ? ' checked' : '') + '><span>' + esc(c.name) + '</span></label>'; }).join('');
   const boxes = Array.from(box.querySelectorAll('input'));
+  const tell = function(){ if(saved) saved(boxes.filter(function(x){ return x.checked; }).map(function(x){ return x.nextElementSibling.textContent; })); };
+  tell();
   boxes.forEach(function(b){ b.addEventListener('change', async function(){
     const on = boxes.filter(function(x){ return x.checked; });
     boxes.forEach(function(x){ x.disabled = true; });
@@ -6701,6 +6710,7 @@ function newsletterBoxes(box, msg, cities){
     boxes.forEach(function(x){ x.disabled = false; });
     if(r.error || r.data !== true){ b.checked = !b.checked; msg.textContent = 'Couldn\u2019t save. Try again.'; return; }
     msg.textContent = !on.length ? 'Saved. No newsletter or free-ticket emails.' : 'Saved. You get ' + on.map(function(x){ return x.nextElementSibling.textContent; }).join(' and ') + '.';
+    tell();
   }); });
 }
 
