@@ -4,6 +4,11 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-01 -- Los Angeles opens
+Nick: "Open today. What are we waiting on? Let's go." rainorshows.com/losangeles, website and app: 2,409 shows at 92 rooms within about 15 miles of downtown.
+A pink sunset fading to night with blinking stars in place of rain. Gaps: Largo and the Peacock Theater turn our reader away or list elsewhere, the
+Groundlings' page lists nothing readable, the Comedy Store's calendar stopped answering on Jan 1 (its kept shows last until Jan 9), UCB's site was down.
+
 ### 2027-01-02 -- Fans are asked about everything a band sells, not only shirts
 Nick: "why is specific to shirt?" The claim form adds "Other merch". After I'm going, a fan sees one question with only what that band sells: a band with
 one thing gets a plain yes or no, shirts ask a size. The band's private page counts each kind and has a button per kind; the email names them.
