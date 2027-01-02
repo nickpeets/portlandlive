@@ -18,7 +18,7 @@ css.textContent = 'html.raining{background:var(--water,#5b8a76)}html.raining.px-
 // Airports near the music, best first, and where the sun is asked about. A new city: add a line here.
 var PLACE = {
   pdx: [['KPDX'], 45.52, -122.68], sea: [['KBFI', 'KSEA'], 47.61, -122.33], bay: [['KSFO', 'KOAK'], 37.78, -122.42], aus: [['KATT', 'KAUS'], 30.27, -97.74],
-  den: [['KDEN', 'KBKF'], 39.74, -104.99], lax: [['KLAX', 'KBUR'], 34.05, -118.24], slc: [['KSLC'], 40.76, -111.89], boi: [['KBOI'], 43.62, -116.2], van: [['CYVR'], 49.28, -123.12]
+  den: [['KDEN', 'KBKF'], 39.74, -104.99], lax: [['KLAX', 'KBUR'], 34.05, -118.24], slc: [['KSLC'], 40.76, -111.89], boi: [['KBOI'], 43.62, -116.2], yvr: [['CYVR'], 49.28, -123.12]
 };
 var RANK = ['storm', 'hail', 'snow', 'rain', 'fog'];   // any airport's storm, rain or fog counts; for clouds or clear, the first airport's word is taken
 function kindOf(p, city){

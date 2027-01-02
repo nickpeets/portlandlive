@@ -153,6 +153,25 @@ function saltlakeArt(){   // snowy Wasatch peaks at the head of a canyon, pale g
     + '<path d="M330 520L344 640M356 600L366 720M402 640L410 740M740 560L728 660M706 620L698 720M676 650L664 760" fill="none" stroke="#7d6668" stroke-width="3" opacity=".6"/>'
     + path('M270 870V760Q380 738 460 766T640 764T810 752V870Z', '#5d3a4d') + sk + lt + path('M270 870V792Q400 772 540 788T810 784V870Z', '#33222f') ];
 }
+function vancouverArt(){   // blue hour on the inlet: glass towers with their lights on, the North Shore mountains and a ski hill's lamps, a freighter at anchor (Jan 2 2027); made-up towers, no named landmark
+  var W = 690, sk = '', lt = '', re = '', x = 0, R = rng(5), GL = ['#4fa3a8', '#6fc0bd', '#3a8792', '#5bb0b2', '#2f7683'], tr = '';
+  [[20,66],[17,104],[22,84],[16,138],[20,112],[15,176],[22,128],[17,196],[20,150],[16,114],[22,164],[17,92],[20,126],[18,74],[22,54]].forEach(function(b, i){
+    var c = GL[i % 5], X = 372 + x, T = W - b[1], k, j, n = Math.floor(b[1] / 11);
+    sk += rect(X, T, b[0] - 1.5, b[1], c) + rect(X, T, 4, b[1], '#a9e0d8') + (i % 3 === 1 ? path('M' + X + ' ' + (T + .5) + 'L' + (X + b[0] - 1.5) + ' ' + (T - 9) + 'V' + (T + 1) + 'Z', c) : '') + (i === 7 ? rect(X + 7, T - 24, 2, 26, '#a9e0d8') : '');
+    for(k = 0; k < n; k++) for(j = 0; j < 2; j++) if(R() < .52) lt += rect(X + 6.5 + j * 5.5, T + 6 + k * 11, 3.6, 4.6, R() < .8 ? '#ffe3a0' : '#fff6dd');
+    if(i % 2) re += rect(X + 3, W + 5, 6, 20 + R() * 34, i % 4 === 1 ? '#ffd98a' : '#7ccbc4', 3); x += b[0]; });
+  for(x = 274; x < 386; x += 11) { var h = 40 + R() * 26 - Math.max(0, x - 344) * .5; tr += path('M' + x + ' ' + (W - h) + 'L' + (x + 11) + ' ' + (W + 2) + 'H' + (x - 11) + 'Z', '#0a3038'); }
+  for(x = 716; x < 812; x += 12) { h = 22 + R() * 18; tr += path('M' + x + ' ' + (W - h) + 'L' + (x + 10) + ' ' + (W + 2) + 'H' + (x - 10) + 'Z', '#0a3038'); }
+  return [ rect(280, 160, 520, 190, '#123a63') + rect(280, 345, 520, 70, '#1c5a7c') + rect(280, 410, 520, 70, '#2f8397') + rect(280, 475, 520, 230, '#7fc8bd'),
+    path('M270 700V520L330 474L372 500L420 424L462 452L512 380L548 426L580 404L636 470L684 436L730 484L764 462L812 506V700Z', '#22607a')
+      + path('M420 424L462 452L448 462L432 450L414 470L402 454ZM512 380L548 426L580 404L606 436L588 434L570 452L550 436L528 462L508 430L490 446L484 420ZM684 436L730 484L712 480L696 492L680 470L662 474L656 457ZM330 474L372 500L352 502L336 492L316 504L310 490Z', '#e9f7f3')
+      + path('M270 704V596Q350 560 430 590T600 580T812 600V704Z', '#17495c')
+      + '<g fill="#fff3c4">' + [[642,486],[650,498],[655,511],[664,522],[668,535],[677,546]].map(function(p){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.3"/>'; }).join('') + '</g>',
+    sk + lt + tr + rect(270, W - 3, 540, 8, '#0a3038') + rect(270, W + 3, 540, 200, '#0e3c58') + '<g opacity=".5">' + re + '</g>',
+    path('M402 758H690L676 792Q674 798 666 798H428Q418 798 414 790Z', '#d8452b') + path('M409 774H683L676 792Q674 798 666 798H428Q418 798 414 790Z', '#9f2c1b') + rect(402, 754, 288, 5, '#f3ead7')
+      + rect(424, 716, 46, 40, '#f3ead7') + rect(418, 712, 58, 7, '#f3ead7') + rect(430, 724, 34, 5, '#123a63') + rect(430, 736, 34, 4, '#8fb9b6') + rect(436, 698, 16, 16, '#d8452b')
+      + '<g stroke="#f3ead7" stroke-width="3.5" fill="none"><path d="M510 756V714L540 732M570 756V714L600 732M630 756V714L660 732"/></g>' + rect(484, 748, 192, 7, '#8a3a2b') + '<circle cx="672" cy="744" r="2.6" fill="#ffe3a0"/>' ];
+}
 // A palm: its trunk leans, its crown sways a little in the wind.
 function palm(g, x, y, h, lean, k, t){
   var w = sin(t * .9 + x) * 5 * k, tx = x + lean + w, ty = y - h; g.lineCap = 'round'; g.lineWidth = 9 * k; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + lean * .2, y - h * .55, tx, ty); g.stroke();
@@ -179,6 +198,10 @@ var CITY = {
     L(2); } },
   slc: { sky: ['#56808f', '#264653', '#122730'], bg: '#1f3f4c', rain: '#7fa3af', art: saltlakeArt, draw: function(g, t, L, r){   // clouds drift behind the peaks, a hawk turns between the cliffs
     L(0); clouds(g, t, '#fff0e2', .7); L(1); g.fillStyle = '#45283f'; var a = t * .34; bird(g, 545 + cos(a) * 52, 300 + sin(a) * 14, 1.05, -sin(a) * .35, .25 + .12 * sin(t * 2)); L(2); } },
+  yvr: { bg: '#0f3b50', rain: '#7cc0bf', out: '#a9e0d8', art: vancouverArt, draw: function(g, t, L, r){   // the crows fly home at dusk, every night; the freighter rides at anchor
+    L(0); clouds(g, t, '#bfe6df', .5); L(1); g.fillStyle = '#071f33';
+    for(var i = 0; i < 9; i++){ var x = 250 + mod(t * 17 + i * 67 + (i % 3) * 21, 600), y = 352 - (i % 4) * 27 + sin(t * .7 + i * 1.7) * 7; bird(g, x, y, .5 + (i % 3) * .09, -.06, .2 + .3 * sin(t * 6 + i * 2)); }
+    L(2); water(g, t, '#4f9fb0', [[346,722,54],[700,718,60],[330,812,60]]); g.save(); g.translate(0, sin(t * .9) * 2); L(3); g.restore(); water(g, t, '#4f9fb0', [[546,808,210],[470,822,60],[620,824,80]]); } },
   aus: { sky: ['#a04a12', '#53290f', '#21130b'], bg: '#53290f', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
     L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } },
   lax: { sky: ['#a8428a', '#4a2570', '#170f33'], bg: '#4a2570', rain: '#c987b4', art: losangelesArt, draw: function(g, t, L, r){   // palms sway, gulls drift home, the sun lies on the water

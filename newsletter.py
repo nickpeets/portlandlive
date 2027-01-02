@@ -31,6 +31,7 @@ LOOKS = {
     "denver": {"page": "#e6f0f7", "main": "#155a8f", "accent": "#a63f26", "soft": "#f2f7fb", "line": "#cfe0ec", "date": "#ffd66e"},
     "losangeles": {"page": "#f8e9f0", "main": "#4a1c4f", "accent": "#b3264f", "soft": "#fdf4f8", "line": "#ecd2df", "date": "#ffd0b0"},
     "saltlakecity": {"page": "#e6eff1", "main": "#1f4654", "accent": "#b0202f", "soft": "#f2f7f8", "line": "#cfe0e4", "date": "#f6c3a6"},
+    "vancouverbc": {"page": "#e3f0ef", "main": "#0c2c52", "accent": "#bf3a22", "soft": "#f1f8f7", "line": "#c9e0de", "date": "#aee4da"},
     "austin": {"page": "#f8ebdd", "main": "#4a2c1a", "accent": "#17606d", "soft": "#fdf4ea", "line": "#ecd8c2", "date": "#ffcf8f"},
 }
 INK, GREY = "#2b2b2b", "#666666"
