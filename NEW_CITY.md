@@ -48,7 +48,8 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
   assets/page-stars.js draws them. Denver has light snow instead (Nick's pick, Jan 1 2027): assets/page-snow.js, and `snow: 1` in live-drop.js.
   The Bay Area has fog drifting through (Nick's pick, Jan 1 2027): assets/page-fog.js, and `fog:` with its sunset in live-drop.js.
   Since Jan 2 2027 the site and app show each city's REAL weather (assets/page-sky.js draws every sky; those looks are what shows when the
-  weather isn't known, and what posts and newsletters use). Give a new city its airport, with its latitude and longitude, in `PLACE` there.
+  weather isn't known, and what posts and newsletters use). Give a new city its airport, with its latitude and longitude, in `PLACE` there,
+  and its own sunny day in `DAY` (Seattle has sun on the water, Portland rose petals); without one it gets soft circles of light.
   Try any weather on the city's page with ?wx=sun, clouds, stars, rain, storm, hail, snow or fog.
 - Swap the dot color in `.city-dot-<code>` to match.
 - Photo listings (phones and member pages): the city's dark color, ticket and tape in the `html[data-px=...]` lines of index.html (and `--rp-tk` and `--rp-rain`, the ticket color on the app's Following, Board and You pages, at the top of RAIN PAGES),

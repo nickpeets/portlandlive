@@ -226,11 +226,10 @@ function fog(g, w, h, t, r, much, loop){
   if(loop){ t = mod(t, loop); at(t, 1 - u); at(t - loop, u); } else at(t, 1); g.globalAlpha = 1;
 }
 // A sunny or a cloudy sky behind the drop, on the site and in the app only (the page's are in assets/page-sky.js).
-function shine(g, w, h, t, sun){
+function shine(g, w, h, t, sun, r){
   var i;
   if(!sun){ g.fillStyle = '#fff'; for(i = 0; i < 3; i++){ var s = w / 360 * (.8 + i * .2), W = w + 130 * s; g.globalAlpha = .09; cloud(g, mod((i + .5) / 3 * W + t * (4 + i), W) - 125 * s, h * [.1, .46, .24][i], s); } g.globalAlpha = 1; return; }
-  for(i = 0; i < 6; i++){ var r = w / 360 * [44, 24, 62, 30, 52, 20][i], V = w + 2 * r; g.globalAlpha = .07 + .05 * sin(t * .45 + i * 2); g.fillStyle = '#ffe2a0'; g.beginPath(); g.arc(mod((i * .382 + .1) * V + t * (3 + i % 3 * 2), V) - r, h * [.12, .3, .52, .07, .78, .6][i] + sin(t * .2 + i) * 12, r, 0, TAU); g.fill(); }
-  g.globalAlpha = 1;
+  if(window.PageRain && PageRain.sunny) PageRain.sunny(g, w, h, t, r);   // the city's own sunny day
 }
 // Lightning behind the drop, once every 9 seconds: one soft glow that rises and fades, never a strobe.
 function bolt(g, w, h, t, r){
@@ -245,7 +244,7 @@ function paint(g, city, w, h, o, t, r, A){
   var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), W = o.wx || (C.snow ? 'snow' : C.fog ? 'fog' : C.sky && !o.clear ? 'stars' : 'rain'), ice = W === 'hail', n = o.rain === 0 || !/rain|storm|hail/.test(W) ? 0 : Math.round(w * h / (W === 'storm' ? 1000 : ice ? 2200 : 1500) * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
   if(o.clear) g.clearRect(0, 0, w, h); else if(C.sky) night(g, C.sky, w, h, t, W !== 'stars'); else if(C.fog){ var b = g.createLinearGradient(0, 0, 0, h); C.fog.forEach(function(c, i){ b.addColorStop(i / (C.fog.length - 1), c); }); g.fillStyle = b; g.fillRect(0, 0, w, h); } else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
   if(W === 'stars' && !C.sky && !o.clear) stars(g, w, h, t);
-  if(/sun|clouds/.test(W) && o.rain !== 0) shine(g, w, h, t, W === 'sun');
+  if(/sun|clouds/.test(W) && o.rain !== 0) shine(g, w, h, t, W === 'sun', r);
   if(W === 'snow' && o.rain !== 0) snow(g, w, h, t, r, o.rain || 1, o.loop);
   if(W === 'fog' && o.rain !== 0) fog(g, w, h, t, r, o.rain || 1, o.loop);
   g.strokeStyle = g.fillStyle = ice ? '#fff' : C.rain; g.lineCap = 'round';
