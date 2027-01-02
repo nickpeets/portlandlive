@@ -1,8 +1,7 @@
 Los Angeles: build for 2027-01-01
-  WARN: The Comedy Store (calendar): ChallengeError: challenge signature 'One moment' from https://thecomedystore.com/calendar/by-month/2027-01 (https://thecomedystore.com/calendar/by-month/2027-01)
-  WARN: The Comedy Store (calendar): ChallengeError: challenge signature 'One moment' from https://thecomedystore.com/calendar/by-month/2027-02 (https://thecomedystore.com/calendar/by-month/2027-02)
-  The Comedy Store (calendar): 0 shows
-  Laugh Factory (calendar): 18 shows
+  The Comedy Store (calendar): 269 shows
+  WARN: Laugh Factory (calendar): ChallengeError: challenge status 403 from https://www.laughfactory.com/hollywood (https://www.laughfactory.com/hollywood)
+  Laugh Factory (calendar): 0 shows
   WARN: UCB Theatre (calendar): HTTPError: 520 Server Error: <none> for url: https://ucbcomedy.com/shows/los-angeles/ (https://ucbcomedy.com/shows/los-angeles/)
   UCB Theatre (calendar): 0 shows
   Dynasty Typewriter (calendar): 35 shows
@@ -19,8 +18,7 @@ Los Angeles: build for 2027-01-01
   note: next-month button failed (TimeoutError); kept 3 month(s)
   Sid The Cat Auditorium (DICE): 31 shows
   Gold-Diggers (calendar): 42 shows
-  WARN: Permanent Records Roadhouse (calendar): ChallengeError: challenge signature 'One moment' from http://roadhouse.permanentrecordsla.com/ (http://roadhouse.permanentrecordsla.com/)
-  Permanent Records Roadhouse (calendar): 0 shows
+  Permanent Records Roadhouse (calendar): 22 shows
   The Mint (calendar): 17 shows
   McCabe's Guitar Shop (calendar): 22 shows
   Sam First (calendar): 18 shows
@@ -38,38 +36,14 @@ Los Angeles: build for 2027-01-01
   The Paramount Boyle Heights (DICE): 2 shows
   note: next-month button failed (TimeoutError); kept 1 month(s)
   The Goldfish (DICE): 1 shows
-  KEPT: Permanent Records Roadhouse -- scraped 0 today; showing 22 from the last good scrape (0 day(s) ago)
-  KEPT: The Comedy Store -- scraped 0 today; showing 269 from the last good scrape (0 day(s) ago)
+  KEPT: Laugh Factory -- scraped 0 today; showing 18 from the last good scrape (0 day(s) ago)
   WARN: Ticketmaster losangeles|comedy: got 134 events (last good: 230) -- kept 96 from the last good pull (2027-01-01)
   Further Out: 44 Ticketmaster events; rooms we don't carry: Lands End Berth 60 at AltaSea (San Pedro) 1
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 11 skipped as cancelled/offsale
   Ticketmaster: 1368 events -> 176 matched to venue rows, 1078 added
   Tidied titles: 2575 rows -> 2530
-  Not shows: 29 row(s) dropped
+  Not shows: 6 row(s) dropped
       - The World Stage: Film Screening - "Up From the Ashes: The Fire This Time (William Roper on musicians impacted by Eaton Fires)
-      - The Comedy Store: Sunday Potluck Hosted by Mikey McDonald (w/ Mikey McDonald)
-      - The Comedy Store: Monday Potluck Hosted by Jeremiah Watkins (w/ Jeremiah Watkins)
-      - The Comedy Store: Potluck: Friends & Family (w/ Jeremiah Watkins)
-      - The Comedy Store: Sunday Potluck Hosted by Shane Bianchi (w/ Shane Bianchi)
-      - The Comedy Store: Potluck: Friends & Family
-      - The Comedy Store: Monday Potluck
-      - The Comedy Store: Sunday Potluck
-      - The Comedy Store: Potluck: Friends & Family
-      - The Comedy Store: Monday Potluck
-      - The Comedy Store: Sunday Potluck
-      - The Comedy Store: Potluck: Friends & Family
-      - The Comedy Store: Monday Potluck
-      - The Comedy Store: Sunday Potluck
-      - The Comedy Store: Potluck: Friends & Family
-      - The Comedy Store: Monday Potluck
-      - The Comedy Store: Potluck: Friends & Family
-      - The Comedy Store: Monday Potluck
-      - The Comedy Store: Potluck: Friends & Family
-      - The Comedy Store: Monday Potluck
-      - The Comedy Store: Sunday Potluck
-      - The Comedy Store: Potluck: Friends & Family
-      - The Comedy Store: Monday Potluck
-      - The Comedy Store: Sunday Potluck
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
       - The Regent Theater: Emo Night Karaoke
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
@@ -214,36 +188,34 @@ Los Angeles: build for 2027-01-01
   Address kept: 2027-11-19-the-queen-mary-dreamstate -> 2027-11-19-the-queen-mary-dreamstate-socal
   Address kept: 2027-11-20-the-queen-mary-dreamstate -> 2027-11-20-the-queen-mary-dreamstate-socal
   Addresses kept: 132 show(s) whose title changed since the last feed
-  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
-  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
-  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
-  WARN: Vivid: catalog didn't come; 607 resale links kept from 2027-01-01
-  Affiliate links: 590 Ticketmaster, 607 Vivid resale, of 2409 shows
+  Vivid: 1165 catalog nights at our rooms -> 607 resale links
+  Vivid venues we don't carry (top): Pantages Theatre - CA 250; Los Angeles Convention Center 96; La Mirada Theatre for the Performing Arts 88; Ahmanson Theatre 88; Santa Anita Park 82; Pasadena Playhouse 81; Morongo Field 66; ONT Field 65; Geffen Playhouse - Gil Cates Theater 63; The Hotel Cafe 58; Dignity Health Sports Park 57; Bank Of America Performing Arts Center - Fred Kavli Theatre 50; Toyota Arena - CA 50; Blair Field 49; Galen Center 49; Mark Taper Forum 47; Dorothy Chandler Pavilion 40; Alamitos Beach 39; A Noise Within 36; Kirk Douglas Theatre 34; Long Beach Aquatics Center 32; Lewis Family Playhouse 29; Pomona Fairplex 28; Exposition Park 27; 6007 Telegraph Road 27; Peacock Theater 27; Bank Of America Performing Arts Center - Scherr Forum 23; Lisa Smith Wengler Center For The Arts - Smothers Theatre 22; Pauley Pavilion - UCLA 22; The Canyon Agoura Hills 21
+  Affiliate links: 590 Ticketmaster, 607 Vivid resale, of 2432 shows
   Affiliate audit: 590 tracked link(s); 0 need a look
-  HEALTH: venue Permanent Records Roadhouse, kind zero, scraped 0, shown 22, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge signature 'One moment' from http://roadhouse.permanentrecordsla.com/
-  HEALTH: venue The Comedy Store, kind zero, scraped 0, shown 269, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge signature 'One moment' from https://thecomedystore.com/calendar/by-month/2027-02
-  HEALTH: venue Laugh Factory, kind short, scraped 18, furthest 2027-01-11, days 10
+  HEALTH: venue Laugh Factory, kind zero, scraped 0, shown 18, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge status 403 from https://www.laughfactory.com/hollywood
   HEALTH: venue Redwood Bar, kind short, scraped 25, furthest 2027-01-30, days 29
   HEALTH: venue Sam First, kind short, scraped 18, furthest 2027-01-28, days 27
   HEALTH: venue The Mint, kind short, scraped 17, furthest 2027-01-24, days 23
   HEALTH: venue Westside Comedy Theater, kind short, scraped 20, furthest 2027-01-15, days 14
   HEALTH: venue UCB Theatre, kind note, text its page could not be read today (HTTPError: 520 Server Error: <none> for url: https://ucbcomedy.com/shows/los-angeles/)
   HEALTH: venue Ticketmaster losangeles|comedy, kind tm, scraped 134, usual 230, added 96, since 2027-01-01
-  HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 607 links kept from 2027-01-01, dropped after 3 days.
   band edits: 5
-  Act keys: 2007 rows with acts, 0 first seen today (0 upcoming)
-  Posters: 379 show(s) had none, 225 still do; 54 page(s) opened; {"the show's own page": 283, "the act's own photo": 2, 'the same show on another night': 1}
+  Act keys: 2011 rows with acts, 4 first seen today (4 upcoming)
+  Posters: 379 show(s) had none, 225 still do; 0 page(s) opened; {"the show's own page": 283, "the act's own photo": 2, 'the same show on another night': 1}
   Posters still missing: Flappers Comedy Club 168, Permanent Records Roadhouse 22, The Comedy Store 20, The World Stage 7, The Elysian 7, The Bellwether 1
-  Picks: 16 candidates, 0 with a Deezer match; top buzz: Azyr (0); Neurosis (0); HIERO DAY L.A. 2027 (0); CID (0); Missing Persons w/ Prescott  (0)
+  Picks: 16 candidates, 11 with a Deezer match; top buzz: Olivia Rodrigo: The Unravele (1,894,770); Olivia Rodrigo: The Unravele (1,894,770); Jodeci - 35th Anniversary To (147,667); Neurosis (31,733); Wonho (22,580)
   Map: 96 of 96 rooms have a spot
 Archive: +0 new past show(s), 25 total in archive.json
   SEO page skipped (name too long): show/2027-01-15-hollywood-improv-the-lab-horror-nerd-ft-samantha-hale-dana-gould...
   SEO page skipped (name too long): show/2027-01-15-whisky-a-go-go-the-iron-maidens-the-world-s-only-all-female-trib...
   SEO page skipped (name too long): show/2027-01-30-lodge-room-rock-lottery-la-w-aaron-paris-anthony-anzaldo-of-cere...
   SEO page skipped (name too long): show/2027-03-20-lodge-room-tmotv-the-music-of-tom-verlaine-w-performed-by-jimmy-...
-  Pages: 2414 show pages, 96 venue pages; 0 festival pages; hubs tonight 20, week 187, weekend 91 (/losangeles)
-Wrote 2409 Los Angeles shows across 92 venues ({'venue feed': 1418, 'ticketmaster': 991}); 96 rooms in venues.json
-     246  The Comedy Store
+  Pages: 2437 show pages, 96 venue pages; 0 festival pages; hubs tonight 20, week 190, weekend 92 (/losangeles)
+  Sitemap: 2529 urls
+Wrote losangeles/newsletter/latest.html (7 nights, 3 pictures, 4 comedy, 0 Liner Notes)
+Wrote losangeles/tonight/posts.json (8 nights)
+Wrote 2432 Los Angeles shows across 92 venues ({'venue feed': 1441, 'ticketmaster': 991}); 96 rooms in venues.json
+     269  The Comedy Store
      168  Flappers Comedy Club
      136  The Ice House
      128  The Elysian
