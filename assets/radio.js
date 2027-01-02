@@ -25,7 +25,7 @@
     + 'html.ros-thread #rdo,html.ros-thread #rdoV,html.ros-thread #rdoL{display:none}'
     + 'html.ros-app.rdo .sw-ov{bottom:calc(var(--tabbar) + 60px)}html.ros-app.rdo-v .sw-ov{bottom:calc(var(--tabbar) + 268px)}'
     + '@media(max-width:699px){#rdo{--rb:60px;padding:0 8px;gap:6px}#rdo .go,#rdo .tx em{display:none}#rdo .tx b{font-size:17px}#rdo button:not(.pp){width:40px}#rdoV{left:auto;right:8px;bottom:calc(var(--rbot,0px) + 64px);width:200px}#rdoL{left:8px;right:8px;width:auto;bottom:calc(var(--rbot,0px) + 66px)}html.rdo-v #rdoL{bottom:calc(var(--rbot,0px) + 272px);max-height:46vh}'
-    + 'html.ros-app.rdo-v:has(.sw-ov.on) #rdoV{left:8px;width:auto;box-shadow:0 0 0 12px #16201b}}';
+    + 'html:has(#a2hsBar:not([hidden])) :is(#rdo,#rdoV,#rdoL){--rbot:52px}html.ros-app.rdo-v:has(.sw-ov.on) #rdoV{left:8px;width:auto;box-shadow:0 0 0 12px #16201b}}';
 
   // Only bands with a show still to come this month; each song carries that show.
   function build(rows){
