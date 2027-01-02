@@ -35,6 +35,8 @@ import os
 import re
 import urllib.parse
 
+from show_names import no_slashes
+
 try:
     from zoneinfo import ZoneInfo
     PT = ZoneInfo("America/Los_Angeles")
@@ -327,7 +329,7 @@ class Pages:
                 "</body></html>")
 
     def title_of(self, s):
-        return self.clean_title(s.get("title") or "")
+        return no_slashes(self.clean_title(s.get("title") or ""))
 
     def li(self, s, show_date=False, with_venue=True):
         slug = self.make_slug(s)

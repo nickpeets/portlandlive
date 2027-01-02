@@ -13,6 +13,8 @@ import math
 import os
 import re
 
+from show_names import no_slashes
+
 SITE = "https://rainorshows.com"
 SKIPS_IN_POSTS = True  # schema-fb-skip-reason.sql is live (Dec 16 2026 alert used its wording)
 
@@ -356,7 +358,7 @@ def headline(title):
     """'Saosin: 20 Years of Self-Titled (w/ Silent Planet, Like Moths To
     Flames, & Save Us)' -> 'Saosin w/ Silent Planet, Like Moths To Flames &
     Save Us'."""
-    t = re.sub(r"\s+", " ", title or "").strip()
+    t = no_slashes(re.sub(r"\s+", " ", title or "").strip())
     # "Taylor Fest *RESCHEDULED DATE*" (Dec 14 2026): status notes aren't the act
     t = re.sub(r"\s*\*[^*]{2,40}\*\s*", " ", t).strip()
     # "THIRSTY CITY (8pm Doors)", "(Upstairs Pub; 9pm Doors)": not the act
