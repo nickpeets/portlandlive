@@ -40,8 +40,7 @@ Los Angeles: build for 2027-01-01
   The Goldfish (DICE): 1 shows
   KEPT: Permanent Records Roadhouse -- scraped 0 today; showing 22 from the last good scrape (0 day(s) ago)
   KEPT: The Comedy Store -- scraped 0 today; showing 269 from the last good scrape (0 day(s) ago)
-  WARN: Ticketmaster: fetch failed on page 0: HTTPError: HTTP Error 429: Too Many Requests
-  WARN: Ticketmaster losangeles|comedy: got 0 events (last good: 230) -- kept 230 from the last good pull (2027-01-01)
+  WARN: Ticketmaster losangeles|comedy: got 134 events (last good: 230) -- kept 96 from the last good pull (2027-01-01)
   Further Out: 44 Ticketmaster events; rooms we don't carry: Lands End Berth 60 at AltaSea (San Pedro) 1
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 11 skipped as cancelled/offsale
   Ticketmaster: 1368 events -> 176 matched to venue rows, 1078 added
@@ -215,8 +214,10 @@ Los Angeles: build for 2027-01-01
   Address kept: 2027-11-19-the-queen-mary-dreamstate -> 2027-11-19-the-queen-mary-dreamstate-socal
   Address kept: 2027-11-20-the-queen-mary-dreamstate -> 2027-11-20-the-queen-mary-dreamstate-socal
   Addresses kept: 132 show(s) whose title changed since the last feed
-  Vivid: 1165 catalog nights at our rooms -> 607 resale links
-  Vivid venues we don't carry (top): Pantages Theatre - CA 250; Los Angeles Convention Center 96; La Mirada Theatre for the Performing Arts 88; Ahmanson Theatre 88; Santa Anita Park 82; Pasadena Playhouse 81; Morongo Field 66; ONT Field 65; Geffen Playhouse - Gil Cates Theater 63; The Hotel Cafe 58; Dignity Health Sports Park 57; Bank Of America Performing Arts Center - Fred Kavli Theatre 50; Toyota Arena - CA 50; Blair Field 49; Galen Center 49; Mark Taper Forum 47; Dorothy Chandler Pavilion 40; Alamitos Beach 39; A Noise Within 36; Kirk Douglas Theatre 34; Long Beach Aquatics Center 32; Lewis Family Playhouse 29; Pomona Fairplex 28; Exposition Park 27; 6007 Telegraph Road 27; Peacock Theater 27; Bank Of America Performing Arts Center - Scherr Forum 23; Lisa Smith Wengler Center For The Arts - Smothers Theatre 22; Pauley Pavilion - UCLA 22; The Canyon Agoura Hills 21
+  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
+  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
+  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
+  WARN: Vivid: catalog didn't come; 607 resale links kept from 2027-01-01
   Affiliate links: 590 Ticketmaster, 607 Vivid resale, of 2409 shows
   Affiliate audit: 590 tracked link(s); 0 need a look
   HEALTH: venue Permanent Records Roadhouse, kind zero, scraped 0, shown 22, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge signature 'One moment' from http://roadhouse.permanentrecordsla.com/
@@ -227,15 +228,14 @@ Los Angeles: build for 2027-01-01
   HEALTH: venue The Mint, kind short, scraped 17, furthest 2027-01-24, days 23
   HEALTH: venue Westside Comedy Theater, kind short, scraped 20, furthest 2027-01-15, days 14
   HEALTH: venue UCB Theatre, kind note, text its page could not be read today (HTTPError: 520 Server Error: <none> for url: https://ucbcomedy.com/shows/los-angeles/)
-  HEALTH: venue Ticketmaster losangeles|comedy, kind tm, scraped 0, usual 230, added 230, since 2027-01-01
+  HEALTH: venue Ticketmaster losangeles|comedy, kind tm, scraped 134, usual 230, added 96, since 2027-01-01
+  HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 607 links kept from 2027-01-01, dropped after 3 days.
   band edits: 5
-  Act keys: 2007 rows with acts, 58 first seen today (58 upcoming)
-  note: posters: www.ticketweb.com: ChallengeError: challenge status 403 from https://www.ticketweb.com/event/80s-with-knyght-ryder-
-  Posters: 379 show(s) had none, 225 still do; 155 page(s) opened; {"the show's own page": 236, "the act's own photo": 2, 'the same show on another night': 12}
+  Act keys: 2007 rows with acts, 0 first seen today (0 upcoming)
+  Posters: 379 show(s) had none, 225 still do; 54 page(s) opened; {"the show's own page": 283, "the act's own photo": 2, 'the same show on another night': 1}
   Posters still missing: Flappers Comedy Club 168, Permanent Records Roadhouse 22, The Comedy Store 20, The World Stage 7, The Elysian 7, The Bellwether 1
-  Picks: 16 candidates, 11 with a Deezer match; top buzz: Olivia Rodrigo: The Unravele (1,894,749); Olivia Rodrigo: The Unravele (1,894,749); Jodeci - 35th Anniversary To (147,666); Neurosis (31,733); Wonho (22,580)
+  Picks: 16 candidates, 0 with a Deezer match; top buzz: Azyr (0); Neurosis (0); HIERO DAY L.A. 2027 (0); CID (0); Missing Persons w/ Prescott  (0)
   Map: 96 of 96 rooms have a spot
-  News: 1 new line(s): New venue: Laugh Factory — 14 shows on the calendar.
 Archive: +0 new past show(s), 25 total in archive.json
   SEO page skipped (name too long): show/2027-01-15-hollywood-improv-the-lab-horror-nerd-ft-samantha-hale-dana-gould...
   SEO page skipped (name too long): show/2027-01-15-whisky-a-go-go-the-iron-maidens-the-world-s-only-all-female-trib...
