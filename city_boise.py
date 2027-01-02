@@ -110,9 +110,9 @@ _SMALL = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "t
 def _name(t):
     """'CROSS COUNTRY J. KILLEN' -> 'Cross Country J. Killen'; a name that isn't shouting is left alone."""
     t = _re.sub(r"\s+", " ", t or "").strip(" -\u2013:")
-    if t != t.upper() or len(t) < 5 or not _re.search(r"[A-Z]{4}", t):
+    if t != t.upper() or " " not in t or not _re.search(r"[A-Z]{4}", t):
         return t
-    words = [w if _re.fullmatch(r"(?:DJ|MC|AJ|TRL|USA|II|III|UK|TV)", w) else w.lower() if i and w.lower() in _SMALL else _re.sub(r"[A-Z]+(?:[\u2019'][A-Z]+)?", lambda m: m.group(0).capitalize(), w) for i, w in enumerate(t.split())]
+    words = [w if _re.fullmatch(r"(?:DJ|MC|AJ|TRL|USA|II|III|UK|TV|CHVRCHES|KREAM|NGHTMRE|INFEKT|DIIV|YDG|HOL!|GZA)", w) else w.lower() if i and w.lower() in _SMALL else _re.sub(r"[A-Z]+(?:[\u2019'][A-Z]+)?", lambda m: m.group(0).capitalize(), w) for i, w in enumerate(t.split())]
     return " ".join(words)
 
 

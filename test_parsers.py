@@ -3050,6 +3050,49 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def boise_check():
+    """Jan 2 2027: Boise's own readers, against pages saved that day; then its venue names, and one row for a show two sources list."""
+    import datetime as _dt
+    import city_boise as cb
+    T = _dt.date(2027, 1, 2)
+    cb._DUCK_PICS.clear()
+    want = {
+        'duckclub': (cb.parse_duckclub, (7, '2027-01-09', '8:00 PM', 'Broadway Rave')),
+        'tmh': (cb.parse_tmh, (5, '2027-01-09', '9:00 PM', 'Kawaii Rave')),
+        'shrine': (cb.parse_shrine, (3, '2027-01-03', '5:00 PM', 'Ava Honey Birthday Party + Square Dance & Old-Time Jam')),
+        'haphap': (cb.parse_haphap, (4, '2027-01-02', '10:00 PM', 'Casual Frequencies')),
+        'neurolux': (cb.parse_neurolux, (8, '2027-01-02', '7:00 PM', 'Braided Waves (w/ Night Skill, The Street Echos)')),
+        'cttouring': (cb.parse_cttouring, (7, '2027-01-22', '7:30 PM', 'Ryan Hamilton')),
+        'egyptian': (cb.parse_egyptian, (7, '2027-01-09', '5:30 PM', 'Candlelight: Tribute to Adele')),
+        'phil': (cb.parse_phil, (4, '2027-01-23', '7:30 PM', 'Boise Phil: Enigma Variations')),
+        'liquid': (cb.parse_liquid, (4, '2027-01-02', '8:00 PM', 'Not to B!tch')),
+        'comedylounge': (cb.parse_comedylounge, (21, '2027-01-07', '7:00 PM', 'Daniel Eachus')),   # its builder's sample shows are skipped
+        'vac': (cb.parse_dice("Visual Arts Collective"), (2, '2027-01-08', '6:00 PM', 'The 6th Annual Country Music Roundup - Night One')),
+        'telaya': (cb.parse_telaya, (1, '2027-01-16', '1:00 PM', 'Pop-up Rhythm on the River with Sam Henry')),
+        'brewing': (next(x for x in cb.SOURCES if x["name"].startswith("Boise Brewing"))["parser"], (2, '2027-01-02', '6:00 PM', 'Nick Mattera')),
+    }
+    bad = []
+    for n, (f, w) in want.items():
+        rows = f(open(os.path.join(FIX, f"boise-{n}.html"), encoding="utf-8").read(), T)
+        got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
+        bad += [(n, got)] if got != w else []
+        bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cb.VENUES][:1]
+    for a, b in (("Neurolux Lounge", "Neurolux"), ("Shrine Social Club [Basement]", "Shrine Social Club"), ("Egyptian Theatre", "The Egyptian Theatre"), ("Morrison Center for the Performing Arts", "Morrison Center")):
+        if cb.clean_tm_venue(a) != b or b not in cb.VENUES:
+            bad.append(("names", a, cb.clean_tm_venue(a)))
+    got = [(r["title"], r["time"]) for r in cb.tidy([
+        {"title": "Patty Griffin & Rickie Lee Jones", "venue": "The Egyptian Theatre", "date": "2027-01-12", "time": "8:00 PM", "ticketUrl": "https://events.leapevents.com/x"},
+        {"title": "Patty Griffin (w/ Rickie Lee Jones)", "venue": "The Egyptian Theatre", "date": "2027-01-12", "time": "7:00 PM", "ticketUrl": "https://link.dice.fm/x"},
+        {"title": "Chicago - Garden Suite", "venue": "Outlaw Field", "date": "2027-06-16", "time": "6:59 PM", "ticketUrl": "https://www.ticketmaster.com/x"}])]
+    if got != [("Patty Griffin (w/ Rickie Lee Jones)", "8:00 PM"), ("Chicago", "7:00 PM")]:
+        bad.append(("one row", got))
+    if bad:
+        print(f"  FAIL boise                         {bad}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   boise                         {len(want)} readers and venue names")
+
+
 def saltlakecity_check():
     """Jan 2 2027: Salt Lake City's own readers, against pages saved that day; then its venue names and what it leaves out."""
     import datetime as _dt
@@ -3860,6 +3903,7 @@ if __name__ == "__main__":
     denver_check()
     losangeles_check()
     saltlakecity_check()
+    boise_check()
     posters_check()
     last_year_rows_check()
     sorting_pins_check()
