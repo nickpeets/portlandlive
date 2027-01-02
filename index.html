@@ -2266,7 +2266,7 @@ html[data-sky="stars"] .results-wrap{background:none}
   // "I had to hard-refresh every time"). trackView(path) is called from
   // render() and the routes with a virtual path, and counts once per change.
   // no_onload: the first count comes from the app too, so nothing double-counts.
-  window.goatcounter = { no_onload: true };
+  window.goatcounter = { no_onload: true, allow_frame: true };   // allow_frame: a city opened under the music player
   var _gcLast = '';
   // Where a visitor came from (Sep 22 2026): rainorshows.com/?ref=fb-weekend.
   // The first ref wins and is kept 30 days on this device; it's counted in
@@ -6785,7 +6785,7 @@ async function cityWithShow(slug){
 }
 // Open a show in another city: the app switches city and reloads, the website goes to that city's page.
 function goCityShow(slug, k){
-  if(!document.documentElement.classList.contains('ros-app')){ location.assign(CITIES[k].base + '/show/' + encodeURIComponent(slug) + '/'); return; }
+  if(!document.documentElement.classList.contains('ros-app')){ const u = CITIES[k].base + '/show/' + encodeURIComponent(slug) + '/'; if(!(window.ROS_RADIO && ROS_RADIO.travel(CITIES[k].base + '/#/show/' + encodeURIComponent(slug)))) location.assign(u); return; }
   lookAtCity(k);
   const u = '/' + location.search + '#/show/' + encodeURIComponent(slug);
   if(location.pathname !== '/') location.replace(u);
@@ -14350,7 +14350,7 @@ $('#browseSelect').addEventListener('change', e => {
     var b = e.target.closest('.city-opt'); if(!b) return;
     var c = b.getAttribute('data-city');
     if(c === cur){ close(); return; }
-    if(web){ location.assign(CITIES[c].base + '/'); return; }
+    if(web){ close(); if(!(window.ROS_RADIO && ROS_RADIO.travel(CITIES[c].base + '/'))) location.assign(CITIES[c].base + '/'); return; }   // travel: with music on, the song keeps playing
     lookAtCity(c);
     location.replace('/' + location.search);
   });
@@ -20877,6 +20877,6 @@ button.wy-ph{cursor:pointer}
   };
 })();
 </script>
-<script src="/assets/radio.js?v=20270104" defer></script>
+<script src="/assets/radio.js?v=20270105" defer></script>
 </body>
 </html>
