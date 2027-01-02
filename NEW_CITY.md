@@ -47,6 +47,8 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
   give the city `--sun-page` and `--px-bg` there, a `sky:` in assets/live-drop.js, and its own line beside Austin's in CSS in seo_pages.py.
   assets/page-stars.js draws them. Denver has light snow instead (Nick's pick, Jan 1 2027): assets/page-snow.js, and `snow: 1` in live-drop.js.
 - Swap the dot color in `.city-dot-<code>` to match.
+- The tour game (#/tour, assets/tour-game.js) picks the city up once it is in CITIES and has assets/drop-<key>.png. Salt Lake City (`slc`), Boise (`boi`)
+  and Vancouver (`van`) are already on its map; for another city, or another key, add its place to MAP and its roads to ROADS there.
 - Photo listings (phones and member pages): the city's dark color, ticket and tape in the `html[data-px=...]` lines of index.html (and `--rp-tk` and `--rp-rain`, the ticket color on the app's Following, Board and You pages, at the top of RAIN PAGES),
   its name in the city list and `theme-color` map of `rosLook` at the top of index.html, and assets/drop-<key>.png (og/<key>/drop.png,
   248 px wide), used when a show has no picture. The same colors go in `CSS`, `PX` and `theme-color` in seo_pages.py (the search pages). Without them the city gets Portland's green.
