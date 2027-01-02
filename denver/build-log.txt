@@ -39,7 +39,7 @@ Denver: build for 2027-01-01
   Not shows: 2 row(s) dropped
       - HQ: 4130 Management Holiday Party (w/ Free Entry! Open To The Public! Potluck Style!)
       - RISE Comedy: Potluck! & The Storytelling Crew
-  Show kinds: {'other': 20, 'comedy': 9}
+  Show kinds: {'other': 20, 'comedy': 10}
   Ticketmaster: 308 resale-only links replaced with the venue's own page
   Multi-show nights: 131 row(s) carry more than one show time (early + late)
   Left out: 160 show(s) at excluded rooms
@@ -393,13 +393,18 @@ Denver: build for 2027-01-01
   Affiliate audit: 212 tracked link(s); 0 need a look
   HEALTH: venue Swallow Hill Music, kind note, text some of its pages could not be read today (ChallengeError: challenge status 429 from https://swallowhillmusic.org/concerts/?_paged=8)
   band edits: 5
-  Act keys: 1674 rows with acts, 0 first seen today (0 upcoming)
-  Posters: 167 show(s) had none, 1 still do; 0 page(s) opened; {"the show's own page": 209, "the act's own photo": 38}
+  Act keys: 1674 rows with acts, 1 first seen today (1 upcoming)
+  note: posters: www.marquistheaterdenver.com: DNSError: Failed to perform, curl: (6) Could not resolve host: www.marquistheaterdenver.co
+  note: posters: coclubs.com: HTTPError: 404 Client Error: Not Found for url: https://www.coclubs.com/club-vinyl
+  note: posters: coclubs.com: HTTPError: 404 Client Error: Not Found for url: https://www.coclubs.com/the-church
+  note: posters: www.summitdenver.com: ChallengeError: challenge status 429 from https://www.summitdenver.com/
+  note: posters: newmancenterpresents.com: ChallengeError: challenge status 403 from https://newmancenterpresents.com/
+  Posters: 167 show(s) had none, 1 still do; 22 page(s) opened; {"the show's own page": 209, "the room's page": 13, "the act's own photo": 38}
   Posters still missing: Comedy Works South 1
-  Picks: 16 candidates, 12 with a Deezer match; top buzz: The Temptations (618,753); Pretty Lights (41,760); Pretty Lights (41,760); Umphrey's McGee (3,536); The Disco Biscuits (1,834)
+  Picks: 16 candidates, 12 with a Deezer match; top buzz: The Temptations (618,754); Pretty Lights (41,760); Pretty Lights (41,760); Umphrey's McGee (3,536); The Disco Biscuits (1,834)
   Map: 61 of 62 rooms have a spot; none for: The Caribou Room
-Archive: +0 new past show(s), 24 total in archive.json
-  Pages: 2030 show pages, 62 venue pages; 0 festival pages; hubs tonight 21, week 107, weekend 68 (/denver)
+Archive: +1 new past show(s), 25 total in archive.json
+  Pages: 2030 show pages, 62 venue pages; 0 festival pages; hubs tonight 22, week 108, weekend 69 (/denver)
   Sitemap: 2096 urls
 Wrote denver/newsletter/latest.html (7 nights, 3 pictures, 4 comedy, 0 Liner Notes)
 Wrote denver/tonight/posts.json (8 nights)
