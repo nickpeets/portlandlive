@@ -140,6 +140,10 @@ function bank(seed){   // smooth noise that meets itself left to right, thinned 
 }
 
 /* ---- each sky: make(k) sets its parts for a screen, draw(k, seconds, ts, dt) draws a frame ---- */
+function warm(k, t){   // a little warmth at the top of the page
+  var g = k.g, L = Math.max(k.w * .75, k.h * .8), q; g.save(); g.translate(k.w * .5, -k.h * .12); g.scale(k.w / L * .85, 1); q = g.createRadialGradient(0, 0, 0, 0, 0, L);
+  q.addColorStop(0, 'rgba(255,226,150,.14)'); q.addColorStop(.5, 'rgba(255,222,145,.056)'); q.addColorStop(1, 'rgba(255,214,130,0)'); g.globalAlpha = .82 + .18 * Math.sin(t * .6); g.fillStyle = q; g.fillRect(-L, 0, 2 * L, L * 1.2); g.restore();
+}
 function area(k, a, b, max){ return Math.min(max, Math.round(k.w * k.h / (k.m ? a : b))); }
 var SKY = {
   rain: { make: function(k){ k.p = many(area(k, 4200, 4200, 190), function(){ return drop(k, true); }); }, draw: function(k, t, ts, dt){ fall(k, ts, dt, 0, 1); } },
@@ -156,12 +160,11 @@ var SKY = {
       var bh = b[2] * k.h, bw = Math.max(bh * TW / TH * b[3] * .8, k.w * .9), x = (t * b[4] + i * 388) % bw - bw, y = (b[1] + Math.sin(t / 9 + i * 2) * .012) * k.h;
       k.g.globalAlpha = b[5] * (.85 + .15 * Math.sin(t / 7 + i * 1.7)); for(; x < k.w; x += bw) k.g.drawImage(BANK[b[0]], x, y, bw, bh); }); } },
   clouds: { make: function(k){ puffs(k, k.m ? 4 : 5); }, draw: function(k, t){ drift(k, t % 1e5, .15, 1); } },
-  sun: { make: function(){}, draw: function(k, t){   // a warm glow from the corner and a few wide, faint beams; no sun drawn, so the city's color stays in front (Nick: "a little less in your face")
-      var g = k.g, m = k.m, x = k.w * (m ? .86 : .97), y = -30, L = Math.max(k.w, k.h), q = g.createRadialGradient(x, y, 0, x, y, L * .8), i, a, w;
-      q.addColorStop(0, 'rgba(255,232,170,.4)'); q.addColorStop(.3, 'rgba(255,224,150,.17)'); q.addColorStop(1, 'rgba(255,214,130,0)'); g.globalAlpha = .92 + .08 * Math.sin(t * .5); g.fillStyle = q; g.fillRect(0, 0, k.w, k.h);
-      q = g.createRadialGradient(x, y, 30, x, y, L * .85); q.addColorStop(0, 'rgba(255,238,190,.1)'); q.addColorStop(1, 'rgba(255,238,190,0)'); g.fillStyle = q;
-      for(i = 0; i < 5; i++){ a = 1.75 + i * .33 + Math.sin(t * .07 + i * 1.9) * .1; w = .05 + .025 * Math.sin(t * .23 + i * 2.1); g.globalAlpha = .7 + .3 * Math.sin(t * .31 + i * 1.3);
-        [1, .62, .3].forEach(function(f){ g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a - w * f) * L, y + Math.sin(a - w * f) * L); g.lineTo(x + Math.cos(a + w * f) * L, y + Math.sin(a + w * f) * L); g.fill(); }); } } }   // three widths on top of each other: a beam with no hard edge
+  // Nick's pick, by card, Jan 1 2027, after a drawn sun and beams were "in your face": big, faint circles of light drifting by, as in a photo taken toward the sun.
+  sun: { make: function(k){ var n = k.m ? 9 : 15; k.p = many(n, function(i){ return { x: (i + R() * .6) / n, y: ((i * 5 % 9) + R() * .7) / 9, z: R(), p: R() * TAU }; }); },
+    draw: function(k, t){ var g = k.g; warm(k, t);
+      k.p.forEach(function(f){ var r = (k.m ? 20 : 30) + f.z * (k.m ? 34 : 62), W = k.w + 2 * r, x = (f.x * W + t * (3 + f.z * 5)) % W - r, y = f.y * k.h + Math.sin(t * .2 + f.p) * 22;
+        g.globalAlpha = .06 + .07 * (.5 + .5 * Math.sin(t * .45 + f.p)); g.fillStyle = '#ffe2a0'; dot(g, x, y, r); g.globalAlpha *= .8; g.lineWidth = 1.5; g.strokeStyle = '#fff0c8'; g.beginPath(); g.arc(x, y, r - 1, 0, TAU); g.stroke(); }); } }
 };
 function draw(k, ts, dt){ k.g.globalAlpha = 1; k.g.clearRect(0, 0, k.w, k.h); SKY[kind].draw(k, ts / 1000, ts, dt); }
 function tick(ts){   // about 30 frames a second; a sky nobody sees (Swipe is closed) is skipped, and if none is seen it only looks again now and then
