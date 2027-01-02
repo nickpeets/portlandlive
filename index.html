@@ -6371,6 +6371,7 @@ async function router(){
   // Leaving a ghost page puts the tab title back (Sep 26 2026: it kept saying
   // "The Green Room (gone, not forgotten)" on the home feed).
   if(route.type !== 'ghost' && /gone, not forgotten/.test(document.title)) document.title = 'Rain Or Shows \u2014 ' + CITIES[currentCity()].name + ' Live Music Listings';
+  var _from = NAV.length ? NAV[NAV.length - 1].hash : null;
   var _back = navNote();
   syncSharePath(route);
   _routedHref = location.href;
@@ -6381,8 +6382,8 @@ async function router(){
   if(route.type === 'show' || route.type === 'profile' || route.type === 'festival' || route.type === 'venue' || route.type === 'band'){
     try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); }
     // ...and stays there while the page fills in: an iPhone could still leave you down at the comments (Jan 1 2027, Nick). Stops the
-    // moment you touch the screen. Not on a first visit, where a link may point further down the page.
-    if(NAV.length > 1 && !(_back && _back.y > 0)) pageRestore(0, appHash());
+    // moment you touch the screen. Not on a first visit, a redraw of the same page, or a link to the Miracles, which is further down.
+    if(_from !== null && _from !== appHash() && !window.__goMiracles && !(_back && _back.y > 0)) pageRestore(0, appHash());
   }
   if(route.type === 'show'){ await renderShowRoute(route.slug); return; }
   if(route.type === 'profile'){ await renderProfileRoute(route.handle); return; }
