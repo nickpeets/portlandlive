@@ -56,7 +56,7 @@ L.setItem('ros:pick','1');if(/^(#\/?)?$/.test(location.hash))h.classList.add('ro
    anything is drawn: by the address on the website, by the chosen city in the app (which reloads on a switch). */
 (function(){try{var h=document.documentElement,p={seattle:'sea',austin:'aus',bayarea:'bay',denver:'den'},m=/^\/([a-z-]+)(\/|$)/.exec(location.pathname),c=m&&p[m[1]];
 if(!c&&h.classList.contains('ros-app'))c=sessionStorage.getItem('ros:look')||localStorage.getItem('ros:city');
-var t={sea:'#4b2e83',aus:'#994400',bay:'#e3a72f',den:'#1b6ca8'}[c];if(!t)return;h.setAttribute('data-city',c);if({aus:1}[c])h.setAttribute('data-sky','stars');
+var t={sea:'#4b2e83',aus:'#994400',bay:'#e3a72f',den:'#1b6ca8'}[c];if(!t)return;h.setAttribute('data-city',c);var k={aus:'stars',den:'snow'}[c];if(k)h.setAttribute('data-sky',k);
 document.addEventListener('DOMContentLoaded',function(){var e=document.querySelector('meta[name="theme-color"]');if(e)e.content=t;});}catch(_){}})();</script>
 <style>
 html[data-city="bay"]{--forest:#0a3a66;--water:#2a6496;--water-d:#1d5482;--water-dd:#003262;--water-img:url('/water_bg-bayarea.png');--forest-rgb:10,58,102;--water-rgb:0,50,98;--forest-ink:#00284f;--forest-dk:#00284f;--forest-tint:#dfeaf3}
@@ -2281,14 +2281,15 @@ html[data-sky="stars"] .results-wrap{background:none}
 // The website only (Nick: "I kind of want the background of the entire thing to be raining"): rain behind the whole page, so the
 // no-poster pictures keep their birds and boats but not their own rain.
 // A star city (data-sky="stars", set at the top of the page) has a sunset with stars there. Same switches, another sky.
-function skySrc(){ return document.documentElement.getAttribute('data-sky') === 'stars' ? '/assets/page-stars.js?v=20270101a' : '/assets/page-rain.js?v=20270101b'; }
-if(document.documentElement.classList.contains('ros-app') && document.documentElement.getAttribute('data-sky') === 'stars')
+// Denver (data-sky="snow") has light snow.
+function skySrc(){ return { stars: '/assets/page-stars.js?v=20270101a', snow: '/assets/page-snow.js?v=20270101a' }[document.documentElement.getAttribute('data-sky')] || '/assets/page-rain.js?v=20270101b'; }
+if(document.documentElement.classList.contains('ros-app') && document.documentElement.getAttribute('data-sky'))
   document.addEventListener('DOMContentLoaded', function(){ var s = document.createElement('script'); s.src = skySrc(); s.onload = function(){ var d = document.getElementById('swOv'); if(d) PageRain.into(d); }; document.head.appendChild(s); });   // behind the Swipe cards
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
   (function(s){ s.src = skySrc(); s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more,.bd-card,.bd-write,.dm-card,.dm-msg,.wy-ph,.wy-stats,.wy-t,.fest-card,.sub-form'); document.head.appendChild(s); })(document.createElement('script'));
 }
 </script>
-<script src="/assets/live-drop.js?v=20270101d" defer></script>
+<script src="/assets/live-drop.js?v=20270101e" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -17850,7 +17851,8 @@ html.ros-app .sw-ov{background:var(--px-bg);overflow:hidden}
 html{--rp-rain:#6f9482}html[data-city="sea"]{--rp-rain:#7a5cc0}html[data-city="aus"]{--rp-rain:#8a5230}html[data-city="den"]{--rp-rain:#9a7468}
 html.ros-app .sw-ov::before,html.ros-app .sw-ov::after{content:"";position:absolute;z-index:-1;inset:-640px -40% -25%;pointer-events:none;rotate:15deg;background:var(--rp-rain);--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23000' stroke-opacity='0.5' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M123 107v13M372 492v14M82 70v11M13 564v14M151 62v17M116 551v15M187 178v13M57 221v13M16 268v17M142 170v12M161 383v13M47 347v17M346 520v14M130 255v12M245 93v13M283 309v17M6 588v13M363 522v13M102 435v14M309 443v13M234 240v12M159 46v13M44 475v11M323 533v13M276 484v16M361 150v13M347 70v12M214 453v12M144 366v12M226 330v16M327 205v15M168 65v11M365 286v12M301 245v15M65 183v13M151 28v14M24 86v13M149 336v16M12 297v13M167 422v12M320 81v16M153 198v15M230 141v13M131 164v14M172 11v15M189 467v11M89 373v13M151 101v15M227 436v12M109 62v11M34 174v11M307 155v16M313 561v11M254 257v15M167 127v11M273 421v13M336 491v12M106 451v12M213 39v14M115 456v14M130 440v16M113 194v14M19 262v11M132 540v12M109 239v17M216 269v17M75 54v13M164 121v15M294 43v14M256 97v14M223 588v12M87 305v13M339 324v14M218 222v15M338 276v17M176 510v14M41 288v17M324 197v16M25 132v14M140 63v16'/%3E%3C/svg%3E");-webkit-mask:var(--t);mask:var(--t);animation:swRain 4s linear infinite}
 html.ros-app .sw-ov::after{--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23000' stroke-opacity='0.75' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M88 477v23M294 415v21M202 5v19M111 15v19M315 120v20M205 392v24M116 56v22M106 340v19M290 484v24M272 29v21M43 117v18M253 265v22M314 144v24M24 83v20M270 306v18M180 78v24M46 466v22M198 320v19M201 500v19M207 81v18M61 376v22M265 427v21M367 456v24M37 202v23M329 492v20M219 573v18M88 168v20M93 154v23M170 348v21M135 6v22M366 7v19M334 125v20M282 500v18M369 497v22M272 535v18M128 302v21M185 186v19M323 56v18M315 559v20M242 583v24M159 520v24M228 454v22M203 259v19M308 350v20M71 86v21M313 183v19M149 204v20M297 360v24M348 97v22M42 185v21M171 382v23M170 309v19M14 22v22M271 92v24M186 102v24M84 509v19M341 80v22M62 492v19M348 229v23M319 312v24M355 245v21M253 228v23M161 237v20M384 552v20M323 464v22M207 412v22M163 450v20M213 15v22M131 555v19M237 576v23M317 375v24M209 30v21M82 71v22M237 357v23M312 321v24'/%3E%3C/svg%3E");animation-duration:2.8s}
-html.ros-app[data-sky="stars"] .sw-ov{background:var(--sun-page) 0 0/100% 100% no-repeat,var(--px-bg)}html.ros-app[data-sky="stars"] .sw-ov::before,html.ros-app[data-sky="stars"] .sw-ov::after{display:none}
+html.ros-app[data-sky="stars"] .sw-ov{background:var(--sun-page) 0 0/100% 100% no-repeat,var(--px-bg)}html.ros-app[data-sky] .sw-ov::before,html.ros-app[data-sky] .sw-ov::after{display:none}
+html.ros-app[data-sky="snow"] .sw-ov{background:linear-gradient(180deg,#2f80b9 0,#457ba3 26%,#7f625c 62%,#763928 80%,#4a241b 100%)}
 html.ros-app .sw-ov:not(.on)::before,html.ros-app .sw-ov:not(.on)::after{animation:none}
 @keyframes swRain{to{transform:translateY(620px)}}
 @media(prefers-reduced-motion:reduce){html.ros-app .sw-ov::before,html.ros-app .sw-ov::after{animation:none}}
