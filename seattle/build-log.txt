@@ -29,6 +29,7 @@ Seattle: build for 2027-01-01
   Sea Monster Lounge (Wix Events): 93 shows
   The Vera Project (its calendar): 43 shows
   Add-a-Ball (VenuePilot): 25 shows
+  note: Clock-Out Lounge (TicketWeb list): second try worked (ReadTimeout on the first)
   Clock-Out Lounge (TicketWeb list): 24 shows
   Conor Byrne Pub (its calendar): 45 shows
   Slim's Last Chance (VenuePilot): 16 shows
@@ -48,13 +49,14 @@ Seattle: build for 2027-01-01
       - The Funhouse: KARAOKE
       - The Funhouse: KARAOKE
       - The Royal Room: The Bushwick Book Club Seattle: Homer’s The Odyssey
-  Show kinds: {'other': 51, 'comedy': 14, 'music': 1}
+  Show kinds: {'other': 51, 'comedy': 15, 'music': 1}
   Ticketmaster: 58 resale-only links replaced with the venue's own page
   Title renames: 1 row(s) renamed from TITLE_RENAMES
   Multi-show nights: 65 row(s) carry more than one show time (early + late)
   dawn time: '3l3d3p' @ Barboza 2027-02-13 6:30 AM -> 6:30 PM
   Left out: 35 show(s) at excluded rooms
   Further Out: 48 show(s) at 14 rooms
+  Address kept: 2027-01-01-central-saloon-dilly-disco-2027 -> 2027-01-01-central-saloon-the-unofficial-fisher-afterparty-w-dilly-disco
   Address kept: 2027-01-09-el-corazon-for-the-love-invitational-w-con-crete-dyspherix-forced-to-watch-hillside-77-hell-awaits-the-slayer-tribute-lilith-re-buried-karaoke -> 2027-01-09-el-corazon-for-the-love-invitational-w-con-crete-dyspherix-forced-to-watch-hillside-77-hell-awaits-the-slayer-tribute-lilith-karaoke
   Address kept: 2027-01-23-tractor-tavern-city-of-the-sun -> 2027-01-23-tractor-tavern-the-crocodile-presents-city-of-the-sun
   Address kept: 2027-01-28-tractor-tavern-kbcs-presents-an-evening-with-steve-poltz-partially-seated-winter-tour-2027 -> 2027-01-28-tractor-tavern-an-evening-with-steve-poltz-partially-seated-winter-tour-2027
@@ -81,23 +83,23 @@ Seattle: build for 2027-01-01
   Address kept: 2027-04-13-neumos-destroy-boys-w-illuminati-hotties-the-rat-utopia-experiment -> 2027-04-13-neumos-destroy-boys
   Address kept: 2027-04-15-the-rabbit-box-alberto-lombardi -> 2027-04-15-the-rabbit-box-alberto-lombardi-at-the-rabbit-box
   Address kept: 2027-05-06-clock-out-lounge-sex-mex-w-wimps-killbuzz -> 2027-05-06-clock-out-lounge-clock-out-lounge-presents-sex-mex-w-wimps-killbuzz
-  Address kept: 2027-01-01-central-saloon-dilly-disco-2027 -> 2027-01-01-central-saloon-the-unofficial-fisher-afterparty-w-dilly-disco
-  Addresses kept: 27 show(s) whose title changed since the last feed
+  Address kept: 2027-01-03-the-funhouse-minor-keys-seismic-shift-blighter -> 2027-01-03-the-funhouse-sick-moranis-minor-keys-seismic-shift-blighter
+  Addresses kept: 28 show(s) whose title changed since the last feed
   Vivid: 1105 catalog nights at our rooms -> 598 resale links
   Vivid venues we don't carry (top): Tacoma Comedy Club - 6th and Proctor 86; Cheney Stadium 75; ACT Theatre 67; Everett Memorial Stadium 66; Tacoma Comedy Club - Downtown 46; ShoWare Center 28; Q Nightclub - Seattle 25; Town Toyota Center 18; Alaska Airlines Arena 18; Edmonds Center for the Arts 16; Arctic Club Hotel 16; Seattle University Redhawk Center 15; Tacoma Little Theatre 14; Numerica Performing Arts Center 13; Federal Way Performing Arts Center 13; Bagley Wright Theatre 12; Baba Yaga 11; National Nordic Museum 10; Muckleshoot Events Center 8; Nate Jacksons Super Funny Comedy Club 8; Suquamish Clearwater Casino 7; Starfire Sports Complex 7; Woodland Park Zoo 7; McMenamins Elks Temple 6; Seattle Public Library 6; The Skookum Creek Event Center 6; APEX Art and Culture Center 5; Emerald Queen Casino 5; Bainbridge Performing Arts 5; Seattle Repertory Theatre 5
   Affiliate links: 237 Ticketmaster, 598 Vivid resale, of 2000 shows
   Affiliate audit: 237 tracked link(s); 0 need a look
   HEALTH: venue Easy Street Records, kind note, text some of its pages could not be read today (ChallengeError: challenge status 202 from https://easystreetonline.com/InStores)
   band edits: 5
-  Act keys: 1757 rows with acts, 1 first seen today (1 upcoming)
-  note: posters: www.unexpectedproductions.org: HTTPError: 404 Client Error: Not Found for url: https://www.eventbrite.com/e/2007932951510/
+  Act keys: 1757 rows with acts, 0 first seen today (0 upcoming)
+  note: posters: www.littleredhen.com: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: certificate
   note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/ray-lau-neptune-theatre-tickets/14
-  note: posters: 7 show(s) left blank, the picture doesn't open: ['https://centralsaloon.com/events/bugs-eep-oop-the-disorderlies/', 'https://dakotapoorman.com/wp-content/uploads/2026/12/12.2026_ProfilePhoto.jpg', 'https://www.littleredhen.com/pages/poster/showcase.jpg']
-  Posters: 228 show(s) had none, 80 still do; 10 page(s) opened; {"the show's own page": 244, "the band's own site": 9, "the room's page": 0, 'a band photo picked by hand': 11, 'the same show on another night': 1}
-  Posters still missing: Little Red Hen 22, Egan's Ballard Jam House 18, Blue Moon Tavern 18, Darrell's Tavern 15, Unexpected Productions 5, Sea Monster Lounge 1, Central Saloon 1
-  Picks: 25 candidates, 19 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,990); Brandi Carlile: Burn The Set (52,990); Brandi Carlile: Burn The Set (52,990); Brandi Carlile: Burn The Set (52,990); High On Fire (18,651)
-  Map: Easy Street Records: address lookup failed (TimeoutError)
-  Map: 80 of 81 rooms have a spot; none for: Easy Street Records
+  note: posters: www.unexpectedproductions.org: HTTPError: 404 Client Error: Not Found for url: https://www.eventbrite.com/e/2007932951510/
+  note: posters: 5 show(s) left blank, the picture doesn't open: ['https://centralsaloon.com/events/bugs-eep-oop-the-disorderlies/', 'https://dakotapoorman.com/wp-content/uploads/2026/12/12.2026_ProfilePhoto.jpg', 'https://www.littleredhen.com/pages/poster/showcase.jpg', 'https://www.seattlesymphony.org/media/nxvf1hh0/2627-singletix-specials-dolly-web-1200-x-800-1.jpg?width=640&height=427&format=webp&quality=80&v=1dd4c6bcd5f4f10&hmac=23e6dc8161b65a01225e85e84677dcf9c949a81416b2cbcffc1cf1516d440886', 'https://www.stgpresents.org/wp-content/uploads/2026/12/Mark-Lanegan-2027-Showpage.jpg']
+  Posters: 228 show(s) had none, 75 still do; 36 page(s) opened; {"the show's own page": 244, "the band's own site": 9, "the room's page": 7, 'a band photo picked by hand': 11, "the comic's own photo": 1, 'the same show on another night': 1}
+  Posters still missing: Egan's Ballard Jam House 18, Blue Moon Tavern 18, Little Red Hen 17, Darrell's Tavern 15, Unexpected Productions 5, Sea Monster Lounge 1, Central Saloon 1
+  Picks: 25 candidates, 19 with a Deezer match; top buzz: Brandi Carlile: Burn The Set (52,991); Brandi Carlile: Burn The Set (52,991); Brandi Carlile: Burn The Set (52,991); Brandi Carlile: Burn The Set (52,991); High On Fire (18,652)
+  Map: 81 of 81 rooms have a spot
 Archive: +0 new past show(s), 188 total in archive.json
   SEO page skipped (name too long): show/2026-12-18-el-corazon-rain-city-doom-fest-2026-w-yob-king-woman-earthless-c...
   Pages: 2172 show pages, 81 venue pages; 5 festival pages; hubs tonight 16, week 118, weekend 60 (/seattle)
