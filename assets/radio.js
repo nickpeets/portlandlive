@@ -63,6 +63,7 @@
   }
   window.ROS_RADIO = { hush: hush };   // Listen, elsewhere on the site, quiets the bar first
   (async function(){
+    if(root.classList.contains('ros-app')) return;   // website only for now; not yet tried inside the phone apps
     try{ if(sessionStorage.getItem('ros:radio') === 'off') return; }catch(_){}
     for(var i = 0; i < 80 && !(typeof state !== 'undefined' && state.shows && state.shows.length); i++) await new Promise(function(r){ setTimeout(r, 250); });
     try{ var r = await fetch('/assets/radio/' + currentCity() + '.json?v=' + Math.floor(Date.now() / 600000)); if(!r.ok) return; list = build((await r.json()).bands); if(list.length > 2) mount(); }catch(e){ console.warn('[radio]', e); }
