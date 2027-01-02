@@ -3294,9 +3294,15 @@ def posters_check():
              row("San Jac Saloon", "Holyce Trio", ak=["holyce trio"]), row("San Jac Saloon", "Holyce Smith"), row("Funhouse Lounge", "USS Improvise, the Next Generation, the Musical"),
              row("E", "Stocky", imageUrl="https://s1.ticketm.net/dam/c/1/x.jpg"),
              *[row("R", t, "https://r.com/cal") for t in ("Meadow Larks", "Nightjar Duo", "Quiet Giants", "Red Door", "Blue Lamp", "Tin Hearts", "Silver Foxes")],
+             row("F", "Jay Leno", contentType="comedy"), row("F", "Joe Hill", contentType="comedy"), row("G", "Jay Leno"), row("F", "Comedy Showcase", contentType="comedy"),
              row("R", "Old Site", imageUrl="http://r.com/dead-old.jpg")]
+    act = lambda n, im, g="Comedy": {"name": n, "classifications": [{"genre": {"name": g}}], "images": [{"url": im, "ratio": "16_9", "width": 1024}]}
+    a1 = "https://s1.ticketm.net/dam/a/1/"
+    tm = {"Jay Leno": [act("Jay Leno", a1 + "leno.jpg"), act("Jay Leno Tribute", a1 + "no.jpg")],
+          "Joe Hill": [act("Joe Hill", a1 + "h1.jpg"), act("Joe Hill", a1 + "h2.jpg")]}   # two people, one name: neither
+    comics = lambda who: p.comic_photo(who, get=lambda n: {"_embedded": {"attractions": tm.get(n, [])}})
     with tempfile.TemporaryDirectory() as tmp:
-        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin",
+        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin", comics=comics,
                copy=lambda u, folder, base: base + u.rsplit("/", 1)[-1] if u == "http://r.com/dead-old.jpg" else "")
         before = dict(pages)
         pages.clear()   # the second build opens nothing it already knows
@@ -3308,7 +3314,7 @@ def posters_check():
             "https://static.spotapps.co/spots/1/full", "https://static.spotapps.co/spots/1/full", "", "https://static.spotapps.co/spots/2/full",
             "https://c.com/old-band-dec-12-flyer.jpg", "", "https://static.spotapps.co/spots/3/full", "https://static.spotapps.co/spots/3/full", "",
             "https://holyce.com/hero.jpg", "", "https://www.funhouselounge.com/wp/uss-improvise-logo-4.jpg", "https://s1.ticketm.net/dam/c/1/x.jpg",
-            "https://r.com/p/lark.jpg", "", "https://r.com/p/quiet-giants.png", "", "", "https://r.com/p/tin.jpg", "", "https://rainorshows.com/austin/pics/dead-old.jpg"]
+            "https://r.com/p/lark.jpg", "", "https://r.com/p/quiet-giants.png", "", "", "https://r.com/p/tin.jpg", "", "https://s1.ticketm.net/dam/a/1/leno.jpg", "", "", "", "https://rainorshows.com/austin/pics/dead-old.jpg"]
     have = [s["imageUrl"] for s in shows]
     # Pictures the Austin readers used to walk past.
     strip = ca.parse_sunset('<button class="squadup-checkout-event-box"><img src="https://cdn.filepicker.io/api/file/R"><div>Thursday, Dec 31, 2026, 8:00 PM</div>'

@@ -24,6 +24,7 @@ jobs:
     env:
       BRANCH: ${{ github.ref_name }}
       CITY: ${{ matrix.city }}
+      TM_API_KEY: ${{ secrets.TM_API_KEY }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

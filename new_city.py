@@ -324,6 +324,27 @@ def readers_for(key):
     return 0
 
 
+def pictures(key):
+    """(ready, what) for show pictures. Every room is checked against its own site before a city opens (Nick, Jan 1 2027,
+    after Los Angeles opened with no pictures at Flappers): python3 poster_audit.py <key>, in the Poster audit workflow."""
+    if not os.path.exists(P(key, "shows.json")):
+        return False, "show pictures: no listings yet"
+    by = {}
+    for x in json.load(open(P(key, "shows.json"), encoding="utf-8")).get("shows") or []:
+        by.setdefault(x.get("venue"), []).append(bool(x.get("imageUrl")))
+    n, have = sum(map(len, by.values())), sum(map(sum, by.values()))
+    say = f"show pictures: {have:,} of {n:,} shows"
+    if not os.path.exists(P("og", "poster-audit", key + ".json")):
+        return False, say + "; rooms not checked against their own sites (run the Poster audit workflow for this city)"
+    audit = json.load(open(P("og", "poster-audit", key + ".json"), encoding="utf-8"))
+    new = sorted(v for v, h in by.items() if not all(h) and v not in audit)
+    missed = sorted(v for v, h in by.items() if len(h) >= 5 and not any(h) and audit.get(v, {}).get("result") == "pictures we miss")
+    shut = sorted(f"{v} ({len(h)})" for v, h in by.items() if len(h) >= 5 and not any(h) and audit.get(v, {}).get("result") == "site says no")
+    say += "; the site keeps us out, no pictures at all, tell Nick: " + ", ".join(shut) if shut else ""
+    return not new and not missed, say + ("; not checked yet: " + ", ".join(new[:8]) if new else "") + (
+        "; pictures on their site, none here: " + ", ".join(missed) if missed else "")
+
+
 def state_of(key):
     """[(ok, needed before opening, what)] from the files alone."""
     s, page, out = rd("index.html"), rd(key, "index.html") if os.path.exists(P(key, "index.html")) else "", []
@@ -348,6 +369,8 @@ def state_of(key):
     import same_names
     bad = [f"{n} {what}" for _c, n, what in same_names.wrong_city(same_names.rooms(HERE), only=key)]
     add(not bad and same_names.one_room_matches(HERE), True, "rooms that share a name with another city's have their own address" + "".join("; " + b for b in bad))
+    ok, what = pictures(key)
+    add(ok, True, what)
     add(has(key, "archive.json"), True, "past shows kept")
     add(re.search(r"(?m)^MIN_SHOWS\s*=", rd(f"city_{key}.py")), True, "feed alarm floor (MIN_SHOWS)")
     add(re.search(r'SOURCES = \[\n\s+[^\s\]]', rd(f"city_{key}.py")), True, "rooms' own calendars (SOURCES)")

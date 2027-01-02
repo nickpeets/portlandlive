@@ -7,7 +7,8 @@ one, and tries in order:
   3. the room's page: a poster beside the show's name, or the band's own site when the room links it (ROOM_PAGES), or
      the one picture in a card with the show's name and date (any page that several blank shows share: room_cards)
   4. band_photos.json: regulars at rooms that post none, looked at by hand
-  5. the same act's own picture from another listing in this city (never a dated poster from another night)
+  5. a comic's own photo from Ticketmaster's list of comedy acts, when the name is exactly theirs (comic_photo)
+  6. the same act's own picture from another listing in this city (never a dated poster from another night)
 A picture is only used when it belongs to that show or act: logos, site-wide pictures and one picture shared by many
 different pages are thrown out. No picture is better than a wrong one: the site draws the name instead.
 Pages are remembered in the cache file, so a build only opens new ones. Any failure leaves the row blank.
@@ -60,6 +61,9 @@ _VAGUE = frozenset("music band bands dj djs night party tba tbd private event sp
 RULES = 2                           # raise it when the rules above change: every page is read afresh
 GOOD_DAYS, NONE_DAYS = 14, 3        # how long a found picture / an empty page is believed
 PER_HOST, GIVE_UP, PAUSE, BUDGET_S = 90, 12, 0.7, 420
+
+
+_NOT_A_NAME = frozenset("comedy show showcase night mic open live standup improv contest stand up hour special presents friends tour".split())
 
 
 def usable(u):
@@ -264,6 +268,34 @@ def band_photos(city):
         return {}
 
 
+def comic_photo(name, get=None):
+    """A comic's own photo from Ticketmaster's comedy acts (Jay Leno at Flappers, Jan 1 2027: the club's site keeps readers out).
+    Only when exactly one act has exactly this name and a picture of its own, not a stock one. None: couldn't ask."""
+    key = os.environ.get("TM_API_KEY")
+    if not key and not get:
+        return None
+    try:
+        if get:
+            d = get(name)
+        else:
+            import requests
+            r = requests.get("https://app.ticketmaster.com/discovery/v2/attractions.json", timeout=15,
+                             params={"apikey": key, "keyword": name, "classificationName": "comedy", "size": 20})
+            if not r.ok:
+                return None
+            d = r.json()
+    except Exception:   # the message could hold the key
+        return None
+    plain = lambda x: " ".join(re.findall(r"[^\W_]+", re.sub(r"['\u2019]", "", x or "").lower()))
+    acts = [a for a in (d.get("_embedded") or {}).get("attractions") or [] if plain(a.get("name")) == plain(name)
+            and any(((c.get("genre") or {}).get("name") or "") == "Comedy" for c in a.get("classifications") or [])]
+    own = [[i for i in a.get("images") or [] if "/dam/a/" in (i.get("url") or "") and not i.get("fallback")] for a in acts]
+    own = [x for x in own if x]
+    if len(own) != 1:
+        return ""
+    return min(own[0], key=lambda i: (i.get("ratio") != "16_9", abs((i.get("width") or 0) - 1024)))["url"]
+
+
 def lead(show):
     """The headliner's words: the title up to the first support marker."""
     return words(re.split(r"(?i)\s+(?:w/|with|feat\.?|featuring)\s*|\s*[,(:\u2022|]|\s+[-\u2013]\s+", show.get("title") or "")[0])
@@ -335,7 +367,7 @@ class Finder:
             fetchers = (sv.fetch, sv.fetch_tls)
             self.browser = lambda u: fh.fetch_headless(u, settle_s=6)
         self.fetchers, self.robots, self.end = fetchers, {}, time.time() + BUDGET_S
-        self.opened = 0
+        self.opened = self.asked = 0
 
     def get(self, url):
         err = None
@@ -452,7 +484,7 @@ def own_page(show, titles):
             yield u
 
 
-def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, city="", homes=None, copy=keep_copy):
+def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, city="", homes=None, copy=keep_copy, comics=comic_photo):
     """Give pictures to the shows that have none. homes: {room: its site}. Returns {how: count}."""
     blank = [s for s in shows if not (s.get("imageUrl") or "").startswith("http") or STOCK.search(s["imageUrl"])]
     before, done = sum(1 for s in shows if not s.get("imageUrl")), collections.Counter()
@@ -557,7 +589,26 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
             rest.append(s)
     left = rest
 
-    # 5. the same act's own picture elsewhere in this city, and the same show on another night in the same room
+    # 5. a comic's photo from Ticketmaster: a title that is one person's name, or nearly (two to four words)
+    names = collections.OrderedDict()
+    for s in left:
+        who = re.sub(r"\s+(?:TBD|LIVE)$", "", s.get("title") or "", flags=re.I).strip()
+        if s.get("contentType") == "comedy" and 2 <= len(who.split()) <= 4 and not (words(who) & _NOT_A_NAME) and not re.search(r"[\d:!&]|\b(and|with|the|of|at|in)\b", who, re.I):
+            names.setdefault(who, []).append(s)
+    for who, rows in names.items():
+        k = "comic " + who.lower()
+        if not f.fresh(k) and f.asked < 120:
+            u = comics(who)
+            f.asked += 1
+            if u is not None:
+                f.cache[k] = {"img": u, "read": today.isoformat()}
+            time.sleep(0.25 if pause else 0)
+        jobs[k] = True   # kept in the cache
+        for s in rows if f.image(k) else ():
+            give(s, f.image(k), "the comic's own photo")
+            left = [x for x in left if x is not s]
+
+    # 6. the same act's own picture elsewhere in this city, and the same show on another night in the same room
     acts, nights, shown = {}, {}, collections.defaultdict(set)
     for s in shows:
         shown[s.get("imageUrl") or ""].add(words(s.get("title")))
