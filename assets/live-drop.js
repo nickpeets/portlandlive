@@ -5,6 +5,7 @@
    It draws only what is on screen, 30 frames a second, and stops when the page is hidden or the phone asks for less motion.
    When the page itself rains (assets/page-rain.js), <html data-drop-rain="off"> keeps the scene moving but takes the rain out of it.
    A city whose sky has stars (its entry has sky:) gets its sunset and blinking stars there instead of rain; one with snow: gets light snow; one with fog: (its sunset) gets fog drifting through.
+   On the site and in the app the weather is the city's real one (data-wx on <html>, from assets/page-sky.js); posts and videos keep the city's own look.
    A new city: add its colors and scene to CITY below (scenes are in 1080x1350 units, the drop is D).
    Scenes match og/austin/raindrop_scene.js and the Instagram cards. */
 (function(){
@@ -138,15 +139,19 @@ function losangelesArt(){   // the sun going down behind downtown and the hills,
     path('M270 660V566Q340 528 404 560T520 590T640 574T736 540T810 560V670Z', '#c9527a') + sk + path('M270 668V620Q360 596 450 626T640 628T810 606V672Z', '#6a2a62'),
     rect(280, 660, 520, 200, '#5c3c94') + rect(280, 660, 520, 8, '#ffb58f') + path('M270 776Q420 748 560 768T810 750V870H270Z', '#f0a07c') ];
 }
-function saltlakeArt(){   // the last sun on the Wasatch, the town below it, the Great Salt Lake with its salt shore in front; plain towers, no named landmark (Jan 2 2027)
-  var W = 646, x = 0, sk = '', lt = '', PK = '#d9786b', SD = '#a84a58', P = 'M262 640V540L318 492L352 520L404 446L432 470L486 384L514 414L540 396L584 462L612 444L662 508L700 462L744 500L818 430V640Z',
-    S = 'M486 384L514 414L540 396L566 434L548 430L534 450L516 426L502 456L488 424L470 446L456 430ZM404 446L432 470L422 484L408 468L394 486L380 480ZM612 444L640 480L624 476L612 490L598 470L590 468ZM700 462L730 488L714 488L702 480L688 494L676 490ZM318 492L342 512L328 514L316 506L302 516L292 514Z',
-    DK = 'M486 384L514 414L502 456L520 520L476 560L460 640H560L548 560L584 462L612 444L598 520L640 640H680L662 508L700 462L690 540L740 640H790L744 500L818 430V640H262V600L318 492L330 560L352 520L380 600L404 446L432 470L426 540L450 600Z';
-  [[18,16],[14,28],[20,22],[12,44],[18,34],[14,62],[20,48],[16,74],[18,40],[14,56],[20,30],[16,42],[18,20],[14,26],[20,14]].forEach(function(b, i){ sk += rect(414 + x, W - 6 - b[1], b[0] + .6, b[1] + 10, '#3a2a3f'); for(var k = 0; k < b[1] / 12 - 1; k++) lt += rect(418 + x + (i * 5 + k * 7) % 9, W - 1 - b[1] + k * 12, 3, 4, '#ffd98f'); x += b[0]; });
-  function mtn(){ return path(P, PK) + '<g opacity=".55">' + path(DK, SD) + '</g>' + path(S, '#fff3ea'); }
-  return [ rect(280, 160, 520, 190, '#8fb4bd') + rect(280, 320, 520, 90, '#c9cfc4') + rect(280, 400, 520, 90, '#f3cfae') + rect(280, 480, 520, 180, '#f6b596'),
-    mtn() + path('M270 650V604Q350 578 420 606T560 602T690 606T810 590V650Z', '#5d3a4d') + sk + lt,
-    rect(280, W, 520, 220, '#2f6273') + '<g transform="translate(0 ' + W * 1.52 + ') scale(1 -.52)" opacity=".42">' + mtn() + '</g>' + rect(280, W - 1, 520, 4, '#f6d2b4') + path('M270 800Q380 772 470 792T660 786T810 770V870H270Z', '#f2ebe0') + path('M270 818Q400 796 520 812T810 796V870H270Z', '#ddd0c2') ];
+function saltlakeArt(){   // snowy Wasatch peaks at the head of a canyon, pale granite cliffs either side, the town below; plain towers, no named landmark (Nick's pick, Jan 2 2027)
+  var B = 780, x = 0, sk = '', lt = ''; function op(o, s){ return '<g opacity="' + o + '">' + s + '</g>'; }
+  [[16,20],[14,34],[18,28],[12,56],[18,44],[14,80],[20,62],[16,98],[18,54],[14,72],[20,40],[16,54],[18,28],[14,36],[18,18]].forEach(function(b, i){ sk += rect(417 + x, B - b[1], b[0] + .6, b[1] + 10, '#3a2a3f'); for(var k = 0; k < b[1] / 12 - 1; k++) lt += rect(421 + x + (i * 5 + k * 7) % 8, B - b[1] + 6 + k * 12, 3, 4, '#ffd98f'); x += b[0]; });
+  return [ rect(280, 160, 520, 200, '#8fb4bd') + rect(280, 330, 520, 80, '#c9cfc4') + rect(280, 400, 520, 90, '#f0c9a6') + rect(280, 480, 520, 380, '#f3ab8b'),
+    path('M262 800V560L392 500L448 408L482 440L530 352L566 398L596 376L650 462L690 440L760 510L818 470V800Z', '#d9786b')
+    + op(.55, path('M530 352L566 398L552 470L584 560L520 720L500 560L516 470ZM448 408L482 440L470 520L490 620L430 700L424 560ZM650 462L690 440L676 540L700 640L640 690Z', '#a84a58'))
+    + path('M530 352L566 398L596 376L628 426L608 420L594 440L576 418L558 446L542 408L524 432L506 404ZM448 408L482 440L472 454L456 440L440 462L424 448ZM690 440L724 474L706 470L692 484L674 458Z', '#fff3ea'),
+    path('M270 870V430L322 448L352 500L372 508L392 566L418 590L430 648L462 690L476 760L500 870Z', '#e3d3c2')
+    + op(.75, path('M352 500L372 508L392 566L418 590L430 648L462 690L476 760L500 870H430L408 740L384 690L378 610L352 570ZM300 440L322 448L330 560L316 640L338 720L320 860H296L304 700L290 600Z', '#a98f8c'))
+    + path('M810 870V410L766 436L738 488L712 500L694 560L664 588L652 650L622 694L606 762L584 870Z', '#d6c3b3')
+    + op(.72, path('M766 436L738 488L712 500L694 560L664 588L652 650L622 694L606 762L584 870H640L664 748L690 700L696 620L724 572L732 500ZM790 424L776 560L792 640L770 730L786 870H760L744 730L764 640L752 560Z', '#98807f'))
+    + '<path d="M330 520L344 640M356 600L366 720M402 640L410 740M740 560L728 660M706 620L698 720M676 650L664 760" fill="none" stroke="#7d6668" stroke-width="3" opacity=".6"/>'
+    + path('M270 870V760Q380 738 460 766T640 764T810 752V870Z', '#5d3a4d') + sk + lt + path('M270 870V792Q400 772 540 788T810 784V870Z', '#33222f') ];
 }
 // A palm: its trunk leans, its crown sways a little in the wind.
 function palm(g, x, y, h, lean, k, t){
@@ -172,9 +177,8 @@ var CITY = {
     L(0); clouds(g, t, '#fff6e6', .8); L(1); g.fillStyle = '#4a2018';
     for(var i = 0; i < 2; i++){ var a = t * (.34 + i * .07) + i * 2.6; bird(g, 520 + i * 54 + cos(a) * 74, 318 + i * 44 + sin(a) * 20, 1.15 - i * .3, -sin(a) * .35, .25 + .12 * sin(t * 2 + i)); }
     L(2); } },
-  slc: { sky: ['#56808f', '#264653', '#122730'], lake: 1, bg: '#1f3f4c', rain: '#7fa3af', art: saltlakeArt, draw: function(g, t, L, r){   // gulls over the lake, light moving on the water
-    L(0); clouds(g, t, '#fff0e2', .7); L(1); L(2); water(g, t, '#f6c3a6', [[500,668,90],[360,682,60],[640,690,76],[440,712,110],[586,728,60],[340,742,70],[520,758,96],[680,752,54]]);
-    g.fillStyle = '#45283f'; gulls(g, t, r); } },
+  slc: { sky: ['#56808f', '#264653', '#122730'], bg: '#1f3f4c', rain: '#7fa3af', art: saltlakeArt, draw: function(g, t, L, r){   // clouds drift behind the peaks, a hawk turns between the cliffs
+    L(0); clouds(g, t, '#fff0e2', .7); L(1); g.fillStyle = '#45283f'; var a = t * .34; bird(g, 545 + cos(a) * 52, 300 + sin(a) * 14, 1.05, -sin(a) * .35, .25 + .12 * sin(t * 2)); L(2); } },
   aus: { sky: ['#a04a12', '#53290f', '#21130b'], bg: '#53290f', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
     L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } },
   lax: { sky: ['#a8428a', '#4a2570', '#170f33'], bg: '#4a2570', rain: '#c987b4', art: losangelesArt, draw: function(g, t, L, r){   // palms sway, gulls drift home, the sun lies on the water
@@ -196,22 +200,17 @@ function art(c, px){   // the still layers, painted once per size and shared by 
   return A;
 }
 // A star city's card: its own sunset with blinking stars, and no rain (the page's stars are assets/page-stars.js).
-function night(g, sky, w, h, t){
-  var b = g.createLinearGradient(0, 0, 0, h), R = rng(77), n = Math.min(150, w * h / 2400), i; sky.forEach(function(c, k){ b.addColorStop(k / (sky.length - 1), c); });
-  g.fillStyle = b; g.fillRect(0, 0, w, h);
+function night(g, sky, w, h, t, bare){
+  var b = g.createLinearGradient(0, 0, 0, h); sky.forEach(function(c, k){ b.addColorStop(k / (sky.length - 1), c); });
+  g.fillStyle = b; g.fillRect(0, 0, w, h); if(!bare) stars(g, w, h, t);
+}
+function stars(g, w, h, t){
+  var R = rng(77), n = Math.min(150, w * h / 2400), i;
   for(i = 0; i < n; i++){
     var x = R() * w, y = R() * h, a = .5 + .5 * sin(t * TAU / [2, 3, 3, 6][i % 4] + R() * TAU), s = .9 + R() * 1.2, L; a *= a; L = 4 + 7 * a;
     g.globalAlpha = .2 + .75 * a; g.fillStyle = i % 5 ? '#fff' : '#ffe2b0'; g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill();
     if(i % 8 === 0){ g.beginPath(); g.moveTo(x, y - L); g.quadraticCurveTo(x, y, x + L, y); g.quadraticCurveTo(x, y, x, y + L); g.quadraticCurveTo(x, y, x - L, y); g.quadraticCurveTo(x, y, x, y - L); g.fill(); }
   }
-  g.globalAlpha = 1;
-}
-// Salt Lake City's card: the lake at dusk, slow ripples of light and no rain (the page's is assets/page-gulls.js).
-function lake(g, sky, w, h, t){
-  var b = g.createLinearGradient(0, 0, 0, h), R = rng(91), n = Math.min(90, w * h / 3200), i; sky.forEach(function(c, k){ b.addColorStop(k / (sky.length - 1), c); });
-  g.fillStyle = b; g.fillRect(0, 0, w, h);
-  for(i = 0; i < n; i++){ var d = Math.pow(R(), .8), x = R() * w, y = h * (.16 + .84 * d), l = (10 + 40 * d) * (.5 + R()), p = R() * TAU, a = .5 + .5 * sin(t * TAU / [3, 4, 6][i % 3] + p);
-    g.globalAlpha = (.05 + .3 * a * a) * (.45 + .55 * d); g.fillStyle = i % 6 ? '#d9eef2' : '#ffc9b0'; g.beginPath(); g.ellipse(x + sin(t * TAU / 12 + p) * 8, y, l * (.55 + .45 * a) / 2, .6 + 1.1 * d, 0, 0, TAU); g.fill(); }
   g.globalAlpha = 1;
 }
 // A snow city has light snow in place of rain (the page's is assets/page-snow.js). much: 1 = normal. loop: seconds; then each flake comes as a
@@ -242,22 +241,38 @@ function fog(g, w, h, t, r, much, loop){
     var bh = b[2] * h, bw = Math.max(bh * 2.7, w * .9); g.globalAlpha = b[4] * Math.min(1, much) * a; for(var x = mod(t * b[3] + i * 97 + r * 61, bw) - bw; x < w; x += bw) g.drawImage(HAZE[b[0]], x, b[1] * h, bw, bh); }); }
   if(loop){ t = mod(t, loop); at(t, 1 - u); at(t - loop, u); } else at(t, 1); g.globalAlpha = 1;
 }
+// A sunny or a cloudy sky behind the drop, on the site and in the app only (the page's are in assets/page-sky.js).
+function shine(g, w, h, t, sun, r){
+  var i;
+  if(!sun){ g.fillStyle = '#fff'; for(i = 0; i < 3; i++){ var s = w / 360 * (.8 + i * .2), W = w + 130 * s; g.globalAlpha = .09; cloud(g, mod((i + .5) / 3 * W + t * (4 + i), W) - 125 * s, h * [.1, .46, .24][i], s); } g.globalAlpha = 1; return; }
+  if(window.PageRain && PageRain.sunny) PageRain.sunny(g, w, h, t, r);   // the city's own sunny day
+}
+// Lightning behind the drop, once every 9 seconds: one soft glow that rises and fades, never a strobe.
+function bolt(g, w, h, t, r){
+  var u = mod(t, 9), R = rng(r + Math.floor(t / 9) * 131), x = w * (R() < .5 ? .06 + R() * .16 : .78 + R() * .16), y = 0, a = u < .09 ? u / .09 : Math.pow(Math.max(0, 1 - (u - .09) / 1), 2), p = [[x, 0]], i; if(u > 1.09) return;
+  while(y < h * .62){ y += h * (.03 + R() * .05); x += (R() - .5) * w * .1; p.push([x, y]); }
+  g.globalAlpha = a * .24; g.fillStyle = '#e2e8ff'; g.fillRect(0, 0, w, h); g.lineJoin = g.lineCap = 'round';
+  [[11, 'rgba(190,205,255,.3)'], [3.2, '#fffdf2']].forEach(function(l){ g.globalAlpha = a; g.lineWidth = l[0]; g.strokeStyle = l[1]; g.beginPath(); for(i = 0; i < p.length; i++) g.lineTo(p[i][0], p[i][1]); g.stroke(); });
+}
 // w, h: css px. o: { cx, cy, h } where the drop sits (0-1 of the box, h = its height); for social videos also
-// clear (nothing behind the drop), rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ.
+// clear (nothing behind the drop), rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ. wx: another weather than the city's own look.
 function paint(g, city, w, h, o, t, r, A){
-  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 || C.snow || C.fog || (C.sky && !o.clear) ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
-  if(o.clear) g.clearRect(0, 0, w, h); else if(C.lake) lake(g, C.sky, w, h, t); else if(C.sky) night(g, C.sky, w, h, t); else if(C.fog){ var b = g.createLinearGradient(0, 0, 0, h); C.fog.forEach(function(c, i){ b.addColorStop(i / (C.fog.length - 1), c); }); g.fillStyle = b; g.fillRect(0, 0, w, h); } else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
-  if(C.snow && o.rain !== 0) snow(g, w, h, t, r, o.rain || 1, o.loop);
-  if(C.fog && o.rain !== 0) fog(g, w, h, t, r, o.rain || 1, o.loop);
-  g.strokeStyle = g.fillStyle = C.rain; g.lineCap = 'round';
+  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), W = o.wx || (C.snow ? 'snow' : C.fog ? 'fog' : C.sky && !o.clear ? 'stars' : 'rain'), ice = W === 'hail', n = o.rain === 0 || !/rain|storm|hail/.test(W) ? 0 : Math.round(w * h / (W === 'storm' ? 1000 : ice ? 2200 : 1500) * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
+  if(o.clear) g.clearRect(0, 0, w, h); else if(C.sky) night(g, C.sky, w, h, t, W !== 'stars'); else if(C.fog){ var b = g.createLinearGradient(0, 0, 0, h); C.fog.forEach(function(c, i){ b.addColorStop(i / (C.fog.length - 1), c); }); g.fillStyle = b; g.fillRect(0, 0, w, h); } else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
+  if(W === 'stars' && !C.sky && !o.clear) stars(g, w, h, t);
+  if(/sun|clouds/.test(W) && o.rain !== 0) shine(g, w, h, t, W === 'sun', r);
+  if(W === 'snow' && o.rain !== 0) snow(g, w, h, t, r, o.rain || 1, o.loop);
+  if(W === 'fog' && o.rain !== 0) fog(g, w, h, t, r, o.rain || 1, o.loop);
+  g.strokeStyle = g.fillStyle = ice ? '#fff' : C.rain; g.lineCap = 'round';
   for(i = 0; i < n; i++){
-    var z = rr(), l = (11 + z * 13) * S, v = (120 + z * 130) * S, run = h + 90; if(o.loop) v = Math.max(1, Math.round(v * o.loop / run)) * run / o.loop; var d = mod(rr() * run + t * v, run), x0 = rr() * (w + h * .3), y = d - 40, x = x0 - y * .27;
+    var z = rr(), l = (11 + z * 13) * S, v = (120 + z * 130) * S * (ice ? 1.8 : W === 'storm' ? 1.5 : 1), run = h + 90; if(o.loop) v = Math.max(1, Math.round(v * o.loop / run)) * run / o.loop; var d = mod(rr() * run + t * v, run), x0 = rr() * (w + h * .3), y = d - 40, x = x0 - y * .27;
     var ux = Math.round((x - ox) / k / 4) * 4, hit = E[ux], hy = hit === undefined ? 1e9 : hit * k + oy;
     if(z > .45 && y > hy - 2){ // it reached the drop: a small splash, then gone
       var a = (y - hy) / (26 * S); if(a < 1 && hit < 560){ g.globalAlpha = (1 - a) * .95; for(var j = -1; j < 2; j++){ g.beginPath(); g.arc(x + (y - hy) * .27 + j * 9 * a * S, hy - 3 * S - sin(a * Math.PI) * (j ? 7 : 11) * S, 1.5 * S, 0, TAU); g.fill(); } }
       continue; }
-    g.globalAlpha = .35 + z * .5; g.lineWidth = (1.2 + z * 1.1) * S; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l * .27, y - l); g.stroke();
+    g.globalAlpha = .35 + z * .5; if(ice){ g.globalAlpha *= .35; g.lineWidth = (1.6 + z * 2.4) * S; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l * .3, y - l * 1.6); g.stroke(); g.globalAlpha = .5 + z * .5; g.beginPath(); g.arc(x, y, (1.4 + z * 2) * S, 0, TAU); g.fill(); continue; } g.lineWidth = (1.2 + z * 1.1) * S; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l * .27, y - l); g.stroke();
   }
+  if(W === 'storm' && n && !calm.matches) bolt(g, w, h, t, r);
   g.globalAlpha = 1; g.save(); g.translate(ox, oy); g.scale(k, k);
   if(C.fly && C.out){ g.fillStyle = C.out; C.fly(g, t, r); }   // where the flock leaves the drop it turns pale
   g.save(); g.clip(DP); C.draw(g, t, function(i){ g.drawImage(A.im[i], 280, 160, 520, 690); }, r);
@@ -283,7 +298,7 @@ function start(el){
 }
 function stop(el){ var s = on.get(el); if(!s) return; on.delete(el); s.cv.remove(); s.cv.width = 0; el.classList.remove('has-drop'); }
 function now(){ return (performance.now() - t0) / 1000; }
-function draw(el, s, t){ paint(s.g, s.c, s.w, s.h, document.documentElement.getAttribute('data-drop-rain') === 'off' ? Object.assign({}, s.o, { rain: 0 }) : s.o, t + s.seed % 40 * (s.c === 'sea' ? 0 : 1), s.seed, s.A); s.done = 1; }
+function draw(el, s, t){ var R = document.documentElement, o = Object.assign({ wx: R.getAttribute('data-wx') }, s.o); if(R.getAttribute('data-drop-rain') === 'off') o.rain = 0; paint(s.g, s.c, s.w, s.h, o, t + s.seed % 40 * (s.c === 'sea' ? 0 : 1), s.seed, s.A); s.done = 1; }
 function go(){ if(!raf && !document.hidden) raf = requestAnimationFrame(tick); }
 function tick(ts){
   raf = 0; var any = false, due = ts - last > 31; if(due) last = ts;
