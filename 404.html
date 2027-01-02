@@ -15,7 +15,7 @@ a{display:inline-block;background:#b5562b;color:#f3ead7;text-decoration:none;fon
     var b = location.pathname.match(/^\/band\/([a-z0-9-]{1,120})\/?$/);
     if(b) location.replace('/' + location.search + '#/band/' + b[1]);
     // Another city's address with no page of its own (Dec 31 2026): open it in that city's site.
-    var CITIES = ['seattle','austin','bayarea','denver','losangeles'], c = location.pathname.match(/^\/([a-z-]+)\/(show|venue|band|festival)\/([a-z0-9-]{1,200})\/?$/);
+    var CITIES = ['seattle','austin','bayarea','denver','losangeles','saltlakecity'], c = location.pathname.match(/^\/([a-z-]+)\/(show|venue|band|festival)\/([a-z0-9-]{1,200})\/?$/);
     if(c && CITIES.indexOf(c[1]) >= 0) location.replace('/' + c[1] + '/' + location.search + '#/' + c[2] + '/' + c[3]);
     // Links shared from the app's Seattle side before Dec 31 2026 left /seattle out: find the city that has the page.
     var s = location.pathname.match(/^\/show\/([a-z0-9-]{1,200})\/?$/);

@@ -1,0 +1,64 @@
+name: Salt Lake City listings
+# From new_city.py. On its own branch it runs when the build files change and commits only there. The nightly
+# schedule runs only from main, so it starts by itself the day Salt Lake City is merged. It only ever commits saltlakecity/.
+"on":
+  schedule:
+    - cron: '16 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, claude/project-thread-rsfc78]
+    paths:
+      - build_city.py
+      - city_saltlakecity.py
+      - fetch_headless.py
+      - .github/workflows/saltlakecity.yml
+permissions:
+  contents: write
+concurrency:
+  group: refresh-saltlakecity
+  cancel-in-progress: false
+jobs:
+  saltlakecity:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The branch as it is now, not as it was when this build was queued: a build that waited behind
+          # another one started from the old listings and could not push (Jan 1 2027).
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install requests beautifulsoup4 python-dateutil curl_cffi pillow playwright
+      - name: Install headless Chromium (Continental and C-Boy's calendars are drawn by script)
+        continue-on-error: true
+        run: python3 -m playwright install chromium --with-deps
+      - name: Look at the pages in CAPTURE (saved to saltlakecity/captures)
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
+        run: python3 build_city.py saltlakecity --probe
+      - name: Build saltlakecity/shows.json
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
+          IMPACT_FTP_USER: ${{ secrets.IMPACT_FTP_USER }}
+          IMPACT_FTP_PASS: ${{ secrets.IMPACT_FTP_PASS }}
+        run: mkdir -p saltlakecity && python3 build_city.py saltlakecity 2>&1 | tee saltlakecity/build-log.txt
+      - name: Commit if changed
+        run: |
+          git config user.name "portlandlive-bot"
+          git config user.email "bot@portlandlive.local"
+          git add saltlakecity
+          git diff --staged --quiet && echo "no changes" && exit 0
+          git commit -m "Salt Lake City listings $(date -u +%F)"
+          pushed=0
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then pushed=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed, retrying"; sleep 5
+          done
+          if [ "$pushed" -ne 1 ]; then echo "::error::push failed after 3 attempts"; exit 1; fi
