@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T04:12:52+00:00",
+  "at": "2027-01-02T04:19:00+00:00",
   "center": "40.7608,-111.8910",
   "radius": {
     "15": {
@@ -121,25 +121,12 @@
       }
     }
   },
-  "aeg_ids": [
-    "376"
-  ],
+  "aeg_ids": [],
   "captures": {
-    "sands-utah": {
-      "url": "https://www.sartainandsaunders.com/",
-      "bytes": 92186,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
     "kilby": {
       "url": "https://www.kilbycourt.com/",
-      "bytes": 82064,
-      "via": "plain",
+      "bytes": 214238,
+      "via": "browser",
       "hints": [
         "squarespace",
         "squarespace",
@@ -149,8 +136,8 @@
     },
     "urbanlounge": {
       "url": "https://www.theurbanloungeslc.com/",
-      "bytes": 84880,
-      "via": "plain",
+      "bytes": 183744,
+      "via": "browser",
       "hints": [
         "squarespace",
         "squarespace",
@@ -160,7 +147,77 @@
     },
     "metro": {
       "url": "https://www.metromusichall.com/",
-      "bytes": 81249,
+      "bytes": 194150,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "bluegenes": {
+      "url": "https://www.bluegenesslc.com/",
+      "bytes": 147412,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "tix-intl": {
+      "url": "https://www.24tix.com/venue/2wyc2qkxdneinjqaxfl2agbnjm",
+      "bytes": 53269,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "tix-dlc": {
+      "url": "https://www.24tix.com/venue/daemnhnduracjklhmlzcfoqtgq",
+      "bytes": 63728,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "dlc-calendar": {
+      "url": "https://www.quartersslc.com/calendar",
+      "bytes": 764613,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "soundwell-events": {
+      "url": "https://www.soundwellslc.com/events/",
+      "bytes": 74512,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "sky-events": {
+      "url": "https://skyslc.com/events/",
+      "bytes": 47061,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "stateroom-full": {
+      "url": "https://thestateroompresents.com/full-calendar",
+      "error": "TLSHTTPError: HTTP 404 from https://thestateroompresents.com/full-calendar"
+    },
+    "hopkins-music": {
+      "url": "https://www.hopkinsbrewingcompany.com/music-events/",
+      "bytes": 37539,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "liquidjoes-events": {
+      "url": "https://www.liquidjoes.net/upcoming-events",
+      "bytes": 145294,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -169,277 +226,33 @@
       ],
       "aeg_ids": []
     },
-    "soundwell": {
-      "url": "https://www.soundwellslc.com/",
-      "bytes": 61713,
+    "westerner-tribe": {
+      "url": "https://westernerslc.com/wp-json/tribe/events/v1/events?per_page=50",
+      "bytes": 205035,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "sandspresents": {
-      "url": "https://sandspresents.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: sandspresents.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
-    },
-    "stateroom": {
-      "url": "https://thestateroompresents.com/",
-      "bytes": 86406,
-      "via": "plain",
-      "hints": [
-        "axs.com",
-        "axs.com"
-      ],
-      "aeg_ids": []
-    },
-    "stateroom-room": {
-      "url": "https://thestateroompresents.com/the-state-room",
-      "bytes": 86121,
-      "via": "plain",
-      "hints": [
-        "axs.com",
-        "axs.com"
-      ],
-      "aeg_ids": []
-    },
-    "commonwealth": {
-      "url": "https://thestateroompresents.com/the-commonwealth-room",
-      "bytes": 66989,
-      "via": "plain",
-      "hints": [
-        "axs.com",
-        "axs.com"
-      ],
-      "aeg_ids": []
-    },
-    "depot": {
-      "url": "https://www.depotslc.com/shows",
-      "error": "ChallengeError: challenge status 429 from https://www.depotslc.com/shows"
-    },
-    "complex": {
-      "url": "https://www.thecomplexslc.com/",
-      "bytes": 187252,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": [
-        "376"
-      ]
-    },
-    "complex-events": {
-      "url": "https://www.thecomplexslc.com/events",
-      "error": "ChallengeError: challenge status 403 from https://www.thecomplexslc.com/events"
-    },
-    "union": {
-      "url": "https://www.theunioneventcenter.com/",
-      "bytes": 116161,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "granary": {
-      "url": "https://www.granarylive.com/",
-      "bytes": 1100095,
+    "aceshigh-tribe": {
+      "url": "https://aceshighsaloon.com/wp-json/tribe/events/v1/events?per_page=50",
+      "bytes": 44848,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "aceshigh": {
-      "url": "https://www.aceshighsaloon.com/",
-      "bytes": 322961,
-      "via": "plain",
-      "hints": [
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "aceshigh-events": {
-      "url": "https://www.aceshighsaloon.com/events",
-      "bytes": 432283,
-      "via": "plain",
-      "hints": [
-        "google.com/calendar",
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "hogwallow": {
-      "url": "https://www.thehogwallow.com/",
-      "error": "ChallengeError: challenge status 429 from https://www.thehogwallow.com/"
-    },
-    "hogwallow-music": {
-      "url": "https://www.thehogwallow.com/music",
-      "error": "ChallengeError: challenge status 429 from https://www.thehogwallow.com/music"
-    },
-    "barnamedsue": {
-      "url": "https://www.abarnamedsue.com/events",
-      "bytes": 530801,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "dlc": {
-      "url": "https://www.quartersslc.com/the-dlc",
-      "bytes": 758994,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "quarters": {
-      "url": "https://www.quartersslc.com/",
-      "bytes": 1036520,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "royal": {
-      "url": "https://www.theroyalslc.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.theroyalslc.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
-    },
-    "royal-events": {
-      "url": "http://www.theroyalslc.com/upcoming-events.html",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.theroyalslc.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
-    },
-    "tailgate": {
-      "url": "https://www.tailgatetavernslc.com/",
-      "bytes": 51478,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "lakeeffect": {
-      "url": "https://lakeeffectslc.com/calendar/",
-      "bytes": 65414,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "greenpig": {
-      "url": "https://thegreenpigpub.com/events/",
-      "error": "TLSHTTPError: HTTP 404 from https://thegreenpigpub.com/events/"
-    },
-    "piperdown": {
-      "url": "https://www.piperdownpub.com/",
-      "bytes": 158304,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "piperdown-events": {
-      "url": "https://www.piperdownpub.com/events",
-      "bytes": 368408,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "gracies": {
-      "url": "https://www.graciesslc.com/",
-      "bytes": 817208,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "gracies-events": {
-      "url": "https://www.graciesslc.com/events",
-      "error": "TLSHTTPError: HTTP 404 from https://www.graciesslc.com/events"
-    },
-    "midway": {
-      "url": "https://www.themidwaybar.com/events",
-      "error": "TLSHTTPError: HTTP 404 from https://www.themidwaybar.com/events"
-    },
-    "keysonmain": {
-      "url": "https://saltlakecity.keysonmain.com/calendar/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: saltlakecity.keysonmain.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html firs"
-    },
-    "tavernacle": {
-      "url": "https://www.tavernacle.com/",
-      "bytes": 121888,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "twist": {
-      "url": "https://twistslc.com/events/list/",
-      "error": "TLSHTTPError: HTTP 404 from https://twistslc.com/events/list/"
-    },
-    "pearl": {
-      "url": "https://thepearlonmain.com/",
-      "bytes": 109323,
-      "via": "plain",
-      "hints": [
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "pearl-calendar": {
-      "url": "https://thepearlonmain.com/pearl-calendar/",
-      "bytes": 154781,
+    "pearl-tribe": {
+      "url": "https://thepearlonmain.com/wp-json/tribe/events/v1/events?per_page=50",
+      "bytes": 162390,
       "via": "plain",
       "hints": [
         "eventbrite.com",
-        "ticketweb.com",
-        "tribe-events",
-        "wp-json/tribe"
+        "ticketweb.com"
       ],
       "aeg_ids": []
     },
-    "twilite": {
-      "url": "https://www.twilitelounge.com/",
-      "bytes": 4289,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "icehaus": {
-      "url": "https://icehausbar.com/",
-      "bytes": 160559,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "icehaus-events": {
-      "url": "https://icehausbar.com/events",
-      "bytes": 602801,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "leatherheads": {
-      "url": "https://www.leatherheadssportsbar.com/",
-      "bytes": 89782,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "barbarycoast": {
-      "url": "https://www.barbarycoastsaloon.com/",
-      "error": "ChallengeError: challenge status 429 from https://www.barbarycoastsaloon.com/"
-    },
-    "liquidjoes": {
-      "url": "https://www.liquidjoes.net/",
-      "bytes": 229876,
+    "handlebar-music": {
+      "url": "https://www.handlebarslc.com/live-music-new",
+      "bytes": 133266,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -448,318 +261,167 @@
       ],
       "aeg_ids": []
     },
-    "westerner": {
-      "url": "https://www.westernerslc.com/",
-      "bytes": 224849,
+    "handlebar-up": {
+      "url": "https://www.handlebarslc.com/upcoming-events",
+      "bytes": 151448,
       "via": "plain",
       "hints": [
-        "tribe-events",
-        "wp-json/tribe"
+        "squarespace",
+        "squarespace",
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "westerner2": {
-      "url": "https://www.thewesternerslc.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.thewesternerslc.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first fo"
+    "icehaus-api": {
+      "url": "https://www.spothopperapp.com/api/spots/287705/events",
+      "bytes": 89687,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
-    "skyslc": {
-      "url": "https://www.skyslc.com/",
-      "bytes": 52228,
+    "piperdown-api": {
+      "url": "https://www.spothopperapp.com/api/spots/73206/events",
+      "bytes": 25372,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "sayonara-api": {
+      "url": "https://www.spothopperapp.com/api/spots/136521/events",
+      "bytes": 51680,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "sayonara-events": {
+      "url": "https://www.sayonaraslc.com/salt-lake-city-sayonara-events",
+      "bytes": 64653,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
+    },
+    "barnamedsue-json": {
+      "url": "https://www.abarnamedsue.com/events?format=json",
+      "bytes": 229319,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "cabin-events": {
+      "url": "https://www.thecabinparkcity.com/events?format=json",
+      "bytes": 66427,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "spur-cal": {
+      "url": "https://www.thespurbarandgrill.com/park-city-live-music-calendar?format=json",
+      "bytes": 92483,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "lakeeffect-up": {
+      "url": "https://lakeeffectslc.com/upcoming-events",
+      "bytes": 22537,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "tavernacle-sched": {
+      "url": "https://www.tavernacle.com/schedule",
+      "bytes": 101697,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "tailgate-live": {
+      "url": "https://www.tailgatetavernslc.com/music/live/",
+      "bytes": 48471,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "tailgate-events": {
+      "url": "https://www.tailgatetavernslc.com/events/",
+      "bytes": 48405,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "velour-shows": {
+      "url": "https://velourlive.com/shows",
+      "bytes": 258068,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "egyptian-up": {
+      "url": "https://parkcityshows.com/shows-ticketing/upcoming-shows/events",
+      "bytes": 99311,
+      "via": "plain",
+      "hints": [
+        "holdmyticket"
+      ],
+      "aeg_ids": []
+    },
+    "marquis-events": {
+      "url": "https://www.themarquispc.com/events/",
+      "bytes": 81613,
       "via": "plain",
       "hints": [
         "tixr.com"
       ],
       "aeg_ids": []
     },
-    "intlbar": {
-      "url": "https://www.internationalbarslc.com/",
-      "bytes": 803901,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "intlbar2": {
-      "url": "https://www.theinternationalslc.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.theinternationalslc.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html firs"
-    },
-    "clubverse": {
-      "url": "https://www.clubverse.org/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.clubverse.org (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
-    },
-    "handlebar": {
-      "url": "https://www.handlebarslc.com/",
-      "bytes": 154971,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "hopkins": {
-      "url": "https://www.hopkinsbrewingcompany.com/",
-      "bytes": 41770,
+    "yeshell-cal": {
+      "url": "https://theyeshell.com/live-music/",
+      "bytes": 33111,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "hopkins-events": {
-      "url": "https://www.hopkinsbrewingcompany.com/events",
-      "error": "TLSHTTPError: HTTP 404 from https://www.hopkinsbrewingcompany.com/events"
-    },
-    "barx": {
-      "url": "https://www.barxslc.com/",
-      "bytes": 123408,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "whykiki": {
-      "url": "https://www.whykikislc.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.whykikislc.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mor"
-    },
-    "alibi": {
-      "url": "https://www.alibislc.com/",
-      "bytes": 52192,
+    "yeshell-events": {
+      "url": "https://theyeshell.com/events/",
+      "bytes": 29397,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "sayonara": {
-      "url": "https://www.sayonaraslc.com/",
-      "bytes": 72097,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "shades": {
-      "url": "https://www.shadesbrewing.beer/",
-      "bytes": 316964,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "blacklung": {
-      "url": "https://www.blacklungsociety.com/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.blacklungsociety.com/"
-    },
-    "diabolical": {
-      "url": "https://www.diabolicalrecords.com/",
-      "error": "ConnectionError: Failed to perform, curl: (7) Failed to connect to www.diabolicalrecords.com:443 after 250 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl"
-    },
-    "beehive": {
-      "url": "https://www.slcbeehive.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.slcbeehive.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mor"
-    },
-    "excellence": {
-      "url": "https://www.excellenceconcerts.org/",
-      "bytes": 9205,
+    "wiseguys-calendar": {
+      "url": "https://www.wiseguyscomedy.com/utah/calendar",
+      "bytes": 496973,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "gallivan": {
-      "url": "https://www.thegallivancenter.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.thegallivancenter.com (DNS server returned answer with no data). See https://curl.se/libcurl/c/libcurl-"
-    },
-    "redbutte": {
-      "url": "https://redbuttegarden.org/concerts/",
-      "bytes": 37952,
+    "wiseguys-rickles": {
+      "url": "https://www.wiseguyscomedy.com/utah/salt-lake-city/the-rickles-room",
+      "bytes": 238417,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "redbutte2": {
-      "url": "https://www.redbuttegarden.org/outdoor-concert-series/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.redbuttegarden.org/outdoor-concert-series/"
-    },
-    "kingsbury": {
-      "url": "https://utahpresents.org/",
-      "bytes": 161180,
+    "wiseguys-ogden": {
+      "url": "https://www.wiseguyscomedy.com/utah/ogden/historic-ogden",
+      "bytes": 172792,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "utahpresents": {
-      "url": "https://utahpresents.org/events/",
-      "bytes": 85229,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+    "quickwits-shows": {
+      "url": "https://www.qwcomedy.com/shows",
+      "error": "TLSHTTPError: HTTP 404 from https://www.qwcomedy.com/shows"
     },
-    "utahsymphony": {
-      "url": "https://utahsymphony.org/",
-      "bytes": 266059,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "saltlakearts": {
-      "url": "https://saltlakecountyarts.org/",
-      "bytes": 398637,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "arttix": {
-      "url": "https://arttix.org/",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.h"
-    },
-    "eccles": {
-      "url": "https://saltlakecountyarts.org/events/",
-      "bytes": 458853,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "sandyamp": {
-      "url": "https://www.sandyamp.com/",
-      "bytes": 679042,
-      "via": "plain",
-      "hints": [
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "draperamp": {
-      "url": "https://draperamphitheater.com/",
-      "bytes": 84327,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "maverik": {
-      "url": "https://www.maverikcenter.com/events",
-      "bytes": 417247,
-      "via": "tls",
-      "hints": [
-        "ticketmaster.com",
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "saltair": {
-      "url": "https://www.thesaltair.com/",
-      "bytes": 145655,
-      "via": "plain",
-      "hints": [
-        "tixr.com",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "jazzslc": {
-      "url": "https://www.jazzslc.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "wiseguys": {
-      "url": "https://www.wiseguyscomedy.com/utah",
-      "bytes": 425170,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "wiseguys-slc": {
-      "url": "https://www.wiseguyscomedy.com/utah/salt-lake-city/the-showroom",
-      "bytes": 326665,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "wiseguys-cabaret": {
-      "url": "https://www.wiseguyscomedy.com/utah/salt-lake-city/the-cabaret",
-      "bytes": 263660,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "wiseguys-wj": {
-      "url": "https://www.wiseguyscomedy.com/utah/west-jordan",
-      "bytes": 425170,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "wiseguys-openmic": {
-      "url": "https://www.wiseguyscomedy.com/open-mic",
-      "bytes": 44509,
-      "via": "plain",
-      "hints": [
-        "eventim"
-      ],
-      "aeg_ids": []
-    },
-    "se-downtown": {
-      "url": "https://downtown-slc-wiseguyscomedy-com.seatengine.com/events",
-      "bytes": 624544,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "se-jordan": {
-      "url": "https://jordanlanding-wiseguyscomedy-com.seatengine.com/events",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.jordanlanding-wiseguyscomedy-com.seatengine.com'. See ht"
-    },
-    "se-ogden": {
-      "url": "https://historicogden-wiseguyscomedy-com.seatengine.com/events",
-      "bytes": 86215,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "crowdsourced": {
-      "url": "https://www.crowdwork.com/v/crowdsourced/shows",
-      "bytes": 13276,
-      "via": "plain",
-      "hints": [
-        "crowdwork",
-        "crowdwork",
-        "crowdwork"
-      ],
-      "aeg_ids": []
-    },
-    "crowdsourced-site": {
-      "url": "https://www.crowdsourcedcomedy.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.crowdsourcedcomedy.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first"
-    },
-    "quickwits": {
-      "url": "https://www.qwcomedy.com/",
-      "bytes": 1094368,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "drybar": {
-      "url": "https://www.drybarcomedy.com/",
-      "bytes": 131113,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "drybar-live": {
-      "url": "https://www.drybarcomedy.com/live",
-      "bytes": 107299,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "improvbroadway": {
+    "improvbroadway-events": {
       "url": "https://www.improvbroadway.com/",
       "bytes": 1332005,
       "via": "plain",
@@ -768,50 +430,108 @@
       ],
       "aeg_ids": []
     },
-    "velour": {
-      "url": "https://velourlive.com/",
-      "bytes": 452675,
+    "laughingstock": {
+      "url": "https://www.theobt.org/laughing-stock",
+      "bytes": 188708,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "velour-shows": {
-      "url": "http://velourlive.com/pages/shows.php",
-      "error": "TLSHTTPError: HTTP 404 from http://velourlive.com/pages/shows.php"
-    },
-    "egyptian": {
-      "url": "https://parkcityshows.com/",
-      "bytes": 101959,
+    "comedybox": {
+      "url": "https://www.comedyboxutah.com/",
+      "bytes": 1235924,
       "via": "plain",
       "hints": [
-        "holdmyticket"
+        "static.wixstatic"
       ],
       "aeg_ids": []
     },
-    "marquis": {
-      "url": "https://www.themarquispc.com/",
-      "bytes": 119308,
-      "via": "plain",
+    "livecomedyutah": {
+      "url": "https://livecomedyutah.com/",
+      "bytes": 567945,
+      "via": "plain-only",
       "hints": [
-        "tixr.com"
+        "eventbrite.com",
+        "ticketmaster.com"
       ],
       "aeg_ids": []
     },
-    "thecabin": {
-      "url": "https://www.thecabinparkcity.com/",
-      "bytes": 374789,
-      "via": "plain",
+    "crowdsourced": {
+      "url": "https://www.crowdwork.com/v/crowdsourced/shows",
+      "bytes": 70458,
+      "via": "browser",
       "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace",
-        "tixr.com"
+        "crowdwork",
+        "crowdwork",
+        "crowdwork"
       ],
       "aeg_ids": []
     },
-    "spur": {
-      "url": "https://www.thespurbarandgrill.com/",
-      "bytes": 87888,
+    "crowd-api": {
+      "url": "https://crowdwork.com/api/v2/crowdsourced/shows",
+      "error": "TLSHTTPError: HTTP 404 from https://crowdwork.com/api/v2/crowdsourced/shows"
+    },
+    "kingsbury-all": {
+      "url": "https://utahpresents.org/events/all-upcoming-events",
+      "bytes": 133108,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "eccles-p2": {
+      "url": "https://saltlakecountyarts.org/events/?paged=2",
+      "bytes": 283730,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "liveeccles": {
+      "url": "https://www.live-at-the-eccles.com/events",
+      "bytes": 55711,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "symphony-cal": {
+      "url": "https://utahsymphony.org/calendar/",
+      "bytes": 308359,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "redbutte-amp": {
+      "url": "https://redbuttegarden.org/outdoor-concert-series/",
+      "error": "TLSHTTPError: HTTP 404 from https://redbuttegarden.org/outdoor-concert-series/"
+    },
+    "gallivan": {
+      "url": "https://www.slc.gov/gallivan/",
+      "error": "ChallengeError: challenge status 403 from https://www.slc.gov/gallivan/"
+    },
+    "gallivan2": {
+      "url": "https://thegallivancenter.com/events/",
+      "bytes": 160618,
+      "via": "plain",
+      "hints": [
+        "google.com/calendar",
+        "tribe-events",
+        "wp-json/tribe"
+      ],
+      "aeg_ids": []
+    },
+    "granaryopen": {
+      "url": "https://granarylive.com/events",
+      "error": "TLSHTTPError: HTTP 404 from https://granarylive.com/events"
+    },
+    "whykiki": {
+      "url": "https://www.whykikibar.com/",
+      "bytes": 3201,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "clubhouse": {
+      "url": "https://www.clubhouseslc.com/",
+      "bytes": 115378,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -820,51 +540,173 @@
       ],
       "aeg_ids": []
     },
-    "dejoria": {
-      "url": "https://www.dejoriacenter.com/",
-      "error": "TLSHTTPError: HTTP 522 from https://www.dejoriacenter.com/"
+    "clubhouse-events": {
+      "url": "https://www.clubhouseslc.com/events",
+      "bytes": 113842,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
     },
-    "yeshell": {
-      "url": "https://theyeshell.com/",
-      "bytes": 25190,
+    "masonic": {
+      "url": "https://www.saltlakemasonictemple.org/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.saltlakemasonictemple.org (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html fi"
+    },
+    "scera": {
+      "url": "https://scera.org/events/",
+      "bytes": 166408,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "ogdentheatre": {
-      "url": "https://www.ogdenamphitheater.com/",
-      "error": "SSLError: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "sandyamp-events": {
+      "url": "https://www.sandyamp.com/events",
+      "error": "TLSHTTPError: HTTP 404 from https://www.sandyamp.com/events"
+    },
+    "murraytheater": {
+      "url": "https://murray.utah.gov/2192/Murray-Theater",
+      "bytes": 135836,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "showpass-murray": {
+      "url": "https://www.showpass.com/o/murray-theater/",
+      "error": "TLSHTTPError: HTTP 404 from https://www.showpass.com/o/murray-theater/"
+    },
+    "dejoria": {
+      "url": "https://dejoriacenter.com/events/",
+      "error": "TLSHTTPError: HTTP 522 from https://dejoriacenter.com/events/"
+    },
+    "ogdenamp": {
+      "url": "https://www.ogdencity.com/1379/Ogden-Twilight",
+      "error": "TLSHTTPError: HTTP 404 from https://www.ogdencity.com/1379/Ogden-Twilight"
+    },
+    "peerys": {
+      "url": "https://www.ogdenpet.com/",
+      "bytes": 260989,
+      "via": "plain",
+      "hints": [
+        "etix.com",
+        "rhp-event"
+      ],
+      "aeg_ids": []
     },
     "lighthouse": {
-      "url": "https://lighthouseogden.com/",
+      "url": "https://lighthouseogden.com/the-entertainment",
       "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to lighthouseogden.com:443."
     },
-    "slackwater": {
-      "url": "https://slackwaterpizzeria.com/events/",
-      "error": "TLSHTTPError: HTTP 404 from https://slackwaterpizzeria.com/events/"
+    "alleged": {
+      "url": "https://www.alleged.com/",
+      "error": "SSLError: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    },
+    "funkdive": {
+      "url": "https://www.funkndive.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.funkndive.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
     },
     "club90": {
       "url": "https://www.club90slc.com/",
-      "bytes": 1514061,
+      "bytes": 1540250,
+      "via": "browser",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "leatherheads": {
+      "url": "https://www.leatherheadsbar.com/",
+      "bytes": 595,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "twist": {
+      "url": "https://twistslc.com/",
+      "error": "TLSHTTPError: HTTP 404 from https://twistslc.com/"
+    },
+    "greenpig": {
+      "url": "https://thegreenpigpub.com/",
+      "bytes": 144831,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
+    },
+    "midway": {
+      "url": "https://www.themidwaybar.com/",
+      "error": "TLSHTTPError: HTTP 404 from https://www.themidwaybar.com/"
+    },
+    "blacklung": {
+      "url": "https://www.blacklungsociety.com/events",
+      "error": "TLSHTTPError: HTTP 404 from https://www.blacklungsociety.com/events"
+    },
+    "graywhale": {
+      "url": "https://graywhaleslc.com/",
+      "bytes": 398884,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "drift": {
+      "url": "https://www.driftloungeslc.com/",
+      "bytes": 1967488,
       "via": "plain",
       "hints": [
         "static.wixstatic"
       ],
       "aeg_ids": []
     },
-    "gatewayroom": {
-      "url": "https://www.atthegateway.com/events",
-      "bytes": 90110,
+    "gracies-music": {
+      "url": "https://www.graciesslc.com/livemusic",
+      "error": "TLSHTTPError: HTTP 404 from https://www.graciesslc.com/livemusic"
+    },
+    "rosewagner": {
+      "url": "https://saltlakecountyarts.org/events/?paged=3",
+      "bytes": 295772,
       "via": "plain",
-      "hints": [
-        "tribe-events",
-        "wp-json/tribe"
-      ],
+      "hints": [],
       "aeg_ids": []
     },
-    "lucky13": {
-      "url": "https://www.soundandfogslc.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.soundandfogslc.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for"
+    "jazzslc": {
+      "url": "https://jazzslc.com/",
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    },
+    "imaslc": {
+      "url": "https://www.iamaslc.org/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.iamaslc.org (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more d"
+    },
+    "intermountain": {
+      "url": "https://www.intermountainacoustic.org/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.intermountainacoustic.org (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html fi"
+    },
+    "folkcity": {
+      "url": "https://www.utahbluegrass.org/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.utahbluegrass.org (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
+    },
+    "thirstysq": {
+      "url": "https://www.solitudemountain.com/things-to-do/events-and-activities",
+      "bytes": 438683,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "snowbird": {
+      "url": "https://www.snowbird.com/events/",
+      "bytes": 497596,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "deervalley": {
+      "url": "https://www.deervalley.com/things-to-do/events",
+      "bytes": 359023,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     }
   }
 }
