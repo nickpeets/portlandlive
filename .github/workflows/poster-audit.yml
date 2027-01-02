@@ -8,7 +8,7 @@ name: Poster audit
         default: '["portland","seattle","austin","bayarea","denver","losangeles"]'
   push:
     branches: [claude/project-thread-pmzjn0]
-    paths: [poster_audit.py]
+    paths: [posters.py]
 permissions:
   contents: write
 concurrency:
@@ -31,7 +31,9 @@ jobs:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4 python-dateutil curl_cffi pillow playwright
       - run: python3 -m playwright install chromium --with-deps
-      - run: python3 poster_audit.py "$CITY"
+      - if: github.event_name == 'workflow_dispatch'
+        run: python3 poster_audit.py "$CITY"
+      - run: python3 posters.py "$CITY"
       - name: Save the findings
         run: |
           git config user.name "portlandlive-bot"
