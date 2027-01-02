@@ -592,7 +592,7 @@ def _tidy_title(t, venue):
     t = _re.sub(r"(?i)^chill towards enlightenment: a stoke seminar with (chad goes deep).*$", r"\1: Chill Towards Enlightenment", t)   # a comedy show, not a seminar
     t = _re.sub(r"(?i)\s+with support from .*\bworkshop\b.*$", "", t)   # a DJ named Workshop isn't a workshop
     t = _re.sub(r"\s+\(w/ (?:special )?guests?\)$", "", _PRES.sub("", _PRES.sub("", t)))
-    if venue in ("Comedy After Dark", "Frankie's Jazz Club") and t.isupper():
+    if venue in ("Comedy After Dark", "Frankie's Jazz Club") and sum(c.isupper() for c in t) > .7 * sum(c.isalpha() for c in t):
         import string
         t = string.capwords(_re.sub(r"(?i)wings night & ", "", t))
     return t.strip(" -\u2013")
@@ -660,8 +660,8 @@ SOURCES = [
     {"name": "ANZA Club (Squarespace)", "parser": _squarespace("ANZA Club", "https://www.anzaclub.org/new-events", r"(?i)^booked|bcmc|private|rental", winter=True), "urls": ["https://www.anzaclub.org/new-events?format=json"]},
     {"name": "The Heatley (own calendar)", "parser": parse_sqs_month("The Heatley", "https://heatley.ca"), "urls": _months("https://heatley.ca", "61b26b73f88b8c55e846f7b2")},
     {"name": "The Cobalt Cabaret (own calendar)", "parser": parse_sqs_month("The Cobalt Cabaret", "https://www.thecobalt.ca"), "urls": _months("https://www.thecobalt.ca", "69db31d7c5c83b60b217c85c"), "may_be_empty": True},
-    {"name": "Guilt & Company (Tockify)", "parser": lambda t, d: _clean_titles(_b().tockify("Guilt & Company", "guiltandcompany", "https://www.guiltandcompany.com/"))(t, d), "urls": lambda d: [_tockify_url("guiltandcompany", d)]},
-    {"name": "2nd Floor Gastown (Tockify)", "parser": lambda t, d: _clean_titles(_b().tockify("2nd Floor Gastown", "2ndfloorgastown", "https://www.waterstreetcafe.ca/2nd-floor-gastown"), r"(?i)giving january|dine out")(t, d), "urls": lambda d: [_tockify_url("2ndfloorgastown", d)]},
+    {"name": "Guilt & Company (Tockify)", "parser": lambda t, d: _clean_titles(_b().tockify("Guilt & Company", "guiltandcompany", "https://www.guiltandcompany.com/", TZ))(t, d), "urls": lambda d: [_tockify_url("guiltandcompany", d)]},
+    {"name": "2nd Floor Gastown (Tockify)", "parser": lambda t, d: _clean_titles(_b().tockify("2nd Floor Gastown", "2ndfloorgastown", "https://www.waterstreetcafe.ca/2nd-floor-gastown", TZ), r"(?i)giving january|dine out")(t, d), "urls": lambda d: [_tockify_url("2ndfloorgastown", d)]},
     {"name": "Frankie's Jazz Club (Turntable)", "parser": _clean_titles(readers.turntable("Frankie's Jazz Club", "https://frankiesjazzclub.turntabletickets.com")), "urls": ["https://frankiesjazzclub.turntabletickets.com/"]},
     {"name": "Donegal's Irish House (SpotHopper)", "parser": _clean_titles(readers.spothopper("Donegal's Irish House", "https://donegals.pub/live-music"), r"(?i)^sunday night blues$"), "urls": ["https://www.spothopperapp.com/api/spots/891323/events"]},
     {"name": "Red Gate Arts Society (own list)", "parser": parse_redgate, "urls": ["https://redgate.tv/tickets/"]},

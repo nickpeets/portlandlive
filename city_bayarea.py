@@ -473,7 +473,7 @@ def door_price(title):
     return title[:m.start()], " - ".join(dict.fromkeys(d[:2])) if d else "Free"
 
 
-def tockify(room, cal, page):
+def tockify(room, cal, page, tz=""):   # tz: another city's clock, when it borrows this reader
     def read(text, today):
         import json as _json
         from zoneinfo import ZoneInfo
@@ -484,7 +484,7 @@ def tockify(room, cal, page):
             ms, title = (when.get("start") or {}).get("millis"), ((c.get("summary") or {}).get("text") or "").strip()
             if not ms or when.get("allDay") or not title:
                 continue
-            t, uid, pic = _dt.datetime.fromtimestamp(ms / 1000, tz=ZoneInfo(TZ)), e.get("eid") or {}, (c.get("imageSets") or [{}])[0]
+            t, uid, pic = _dt.datetime.fromtimestamp(ms / 1000, tz=ZoneInfo(tz or TZ)), e.get("eid") or {}, (c.get("imageSets") or [{}])[0]
             img = f"https://d3flpus5evl89n.cloudfront.net/{pic['ownerId']}/{pic['id']}/scaled_640.jpg" if pic.get("id") and pic.get("ownerId") else ""
             link = c.get("customButtonLink") or ""
             title, price = door_price(title)

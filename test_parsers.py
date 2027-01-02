@@ -3122,6 +3122,9 @@ def vancouverbc_check():
         "comedydept": (cv.parse_comedydept, (14, '2027-01-09', '7:30 PM', 'Saturday Night Laughs')),
         "pearl": (cb.ticketweb("The Pearl"), (3, '2027-01-02', '7:00 PM', 'Bridge City Sinners')),
     }
+    # 2nd Floor Gastown, January 2 2027: its flyer says 6:30. British Columbia no longer changes its clocks.
+    gas = cb.tockify("2nd Floor Gastown", "x", "https://x", cv.TZ)('{"events": [{"content": {"summary": {"text": "Khamisa Wilsher"}}, "when": {"start": {"millis": 1798939800000}}}]}', T)
+    assert gas[0]["time"] == "6:30 PM", gas
     bad = []
     for n, (f, w) in want.items():
         rows = f(open(os.path.join(FIX, f"vancouverbc-{n}.html"), encoding="utf-8").read(), T)
