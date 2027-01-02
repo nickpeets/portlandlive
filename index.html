@@ -483,14 +483,16 @@ button.bp-claim{border:0;cursor:pointer}button.bp-claim:disabled{opacity:.6}
 .mi-card .cl-pick[aria-pressed=true]{background:#2f453a;border-color:#2f453a;color:#f3ead7}
 .sub-page .cl-form .bp-claim{justify-content:center;margin-top:8px;padding:15px 24px;font-size:18px}
 .cl-msg{font-size:16px;min-height:1.3em}
-.mw-card .mw-sizes{display:flex;gap:8px;margin:18px 0}
+.mw-card .mw-sizes{display:flex;gap:8px;margin:18px 0}.mw-card .cl-items{margin:18px 0}.mw-card .cl-items+.mw-sizes{margin-top:12px}.mw-card [hidden]{display:none}
+.mw-card .cl-pick:last-child:nth-child(odd){grid-column:1/-1}
 .mi-card.mw-card .mw-sizes button{flex:1;height:56px;border:2px solid #4a3526;border-radius:12px;background:none;color:#4a3526;font-size:20px;padding:0}
 .mi-card.mw-card .mw-sizes button[aria-pressed=true]{background:#2f453a;border-color:#2f453a;color:#f3ead7}
 .mi-card .mi-yes:disabled{opacity:.5}
 .mw-line{color:var(--cream);margin:12px 0;font-family:'Bitter',Georgia,serif;font-size:16px}
 .mw-line button{border:0;background:none;padding:6px 0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 html.ros-app .mw-line{color:#3a2a1e}
-.sub-page .cl-pick{color:var(--cream)}
+.sub-page .cl-pick{color:var(--cream)}.sub-page .cl-pick[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:#2f453a}
+.cl-pick[data-cl=""]{grid-column:1/-1}
 .mt-show{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px 20px;margin:0 0 16px}
 .mt-when{font-family:'Oswald',sans-serif;font-size:16px;color:var(--rust)}
 .mt-n{font-family:'Alfa Slab One',serif;font-size:26px;margin:2px 0 12px}
@@ -2293,7 +2295,7 @@ if(!document.documentElement.classList.contains('ros-app')){ document.documentEl
   (function(s){ s.src = skySrc(); s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more,.bd-card,.bd-write,.dm-card,.dm-msg,.wy-ph,.wy-stats,.wy-t,.fest-card,.sub-form'); document.head.appendChild(s); })(document.createElement('script'));
 }
 </script>
-<script src="/assets/live-drop.js?v=20270101e" defer></script>
+<script src="/assets/live-drop.js?v=20270101f" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -4960,10 +4962,12 @@ function claimBoxHtml(type, name, url){
     + '<div class="bp-claim-sub">Tell us who you are and help keep your calendar right.</div>'
     + '<div class="bp-claim-sub">The button opens an email to us. No mail app? Write to <b>corrections@rainorshows.com</b>.</div>';
 }
-// ===== BAND CLAIMS AND SAVED SHIRTS (Jan 1 2027) =====
+// ===== BAND CLAIMS AND SAVED MERCH (Jan 1 2027) =====
 // Nick: ask about merch "when we are verifying the band", then "do you plan on buying merch? Let the band know"
-// right after I'm going. Fans pay at the merch table; nothing is sold here. supabase/schema-band-claims.sql.
-const MERCH_KINDS = [['shirts', 'Shirts'], ['records', 'Vinyl, CDs'], ['posters', 'Posters'], ['', 'Not yet']];
+// right after I'm going, about whatever the band says it sells. Fans pay at the merch table; nothing is sold here. supabase/schema-band-claims.sql.
+// [key, the band's button, the fan's button, in a sentence]
+const MERCH_KINDS = [['shirts', 'Shirts', 'Shirt', 'a shirt'], ['records', 'Vinyl, CDs', 'Vinyl or CD', 'vinyl or a CD'], ['posters', 'Posters', 'Poster', 'a poster'], ['other', 'Other merch', 'Other merch', 'other merch'], ['', 'Not yet']];
+const merchKinds = have => MERCH_KINDS.filter(k => k[0] && (have || []).includes(k[0]));
 const MERCH_SIZES = ['S', 'M', 'L', 'XL', '2X'];
 let CLAIM_OPENED = false;
 let CLAIM_DRAFT = null;   // {slug, v: [name, email, proof], merch: null | []}: kept if the popup is closed half filled in
@@ -5043,7 +5047,7 @@ async function renderClaimRoute(route){
   const page = '<a href="' + esc(c.base + '/#/band/' + encodeURIComponent(c.slug)) + '" style="color:inherit">See the page</a>';
   const done = st => subPage(st === 'approved' ? esc(c.band_name) + ' is verified ' + verDrop(26) : 'You said no to this one', '<p class="sub-lead">We emailed ' + esc(c.contact_name) + '. ' + page + '</p>');
   if(c.status !== 'pending'){ done(c.status); return; }
-  const kinds = MERCH_KINDS.filter(k => k[0] && (c.merch || []).includes(k[0])).map(k => k[1]).join(', ');
+  const kinds = merchKinds(c.merch).map(k => k[1]).join(', ');
   const proof = /^https?:\/\/\S+$/i.test(c.proof) ? c.proof : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(c.proof) ? 'https://' + c.proof : '';
   subPage(esc(c.band_name), '<div class="mt-show" style="font:400 18px/1.6 \'Bitter\',Georgia,serif;overflow-wrap:anywhere"><b>' + esc(c.contact_name) + '</b><br>' + esc(c.email) + '<br>'
     + (proof ? '<a href="' + esc(proof) + '" target="_blank" rel="noopener noreferrer" style="color:var(--rust)">' + esc(c.proof) + '</a>' : esc(c.proof)) + '<br>Merch: ' + (kinds || 'not yet') + '</div>'
@@ -5057,7 +5061,7 @@ async function renderClaimRoute(route){
     await loadBandEdits(); if(parseRoute().type === 'claim') done(q.data);
   });
 }
-// #/merch/<token>: a band's private page. How many of each size, per show; never who.
+// #/merch/<token>: a band's private page. How many of each thing, per show; never who.
 async function renderMerchRoute(token){
   subPage('One moment\u2026', '');
   const sb = await laterClient(), r = sb ? await safeRpc(sb.rpc('merch_table', { p_token: token })) : {error: true};
@@ -5065,75 +5069,106 @@ async function renderMerchRoute(token){
   if(r.error){ subPage('Couldn\u2019t reach the server', '<p class="sub-lead">Reload and try the link again.</p>'); return; }
   const m = r.data;
   if(!m){ subPage('That link didn\u2019t work', '<p class="sub-lead">Use the one in the email that said you\u2019re verified.</p>'); return; }
-  const on = (m.items || []).includes('shirts'), by = {}, t = cityToday();
-  (m.wants || []).forEach(w => { if(w.slug.slice(0, 10) >= t) (by[w.slug] = by[w.slug] || {})[w.size] = w.n; });
+  const on = merchKinds(m.items), by = {}, t = cityToday();
+  (m.wants || []).forEach(w => { if(w.slug.slice(0, 10) >= t) (by[w.slug] = by[w.slug] || {})[w.item + w.size] = w.n; });
   // Their dates: this city's are loaded, the other cities' are fetched.
   const mine = s => (s.date || '') >= t && showActs(s).some(n => ArtistResolver.actKey(n) === m.key);
   const far = await Promise.all(Object.keys(CITIES).filter(k => k !== currentCity()).map(k => fetch(CITIES[k].base + '/shows.json').then(x => x.json()).then(x => x.shows || []).catch(() => [])));
   if(parseRoute().type !== 'merch') return;
   const shows = sortShows([].concat.apply(state.shows, far).filter(mine));
-  subPage(esc(m.band), '<p class="sub-lead" style="font-size:18px">' + (on ? 'Fans who tap I\u2019m going tell you their size. They pay at your table.' : 'The shirt question is off.') + '</p>'
-    + (!on ? '' : shows.length ? shows.map(function(s){
-        const c = by[s._slug || makeSlug(s)] || {}, tot = MERCH_SIZES.reduce((a, z) => a + (c[z] || 0), 0), top = Math.max(1, ...MERCH_SIZES.map(z => c[z] || 0));
-        return '<div class="mt-show"><div class="mt-when">' + esc(bpShortDate(s.date)) + ' \u00b7 ' + esc(s.venue || '') + '</div><div class="mt-n">' + (tot ? tot + (tot === 1 ? ' wants a shirt' : ' want a shirt') : 'No shirts yet') + '</div>'
-          + (tot ? MERCH_SIZES.map(z => '<div class="mt-row"><span>' + z + '</span><i style="width:' + Math.round((c[z] || 0) / top * 100) + '%"></i><span>' + (c[z] || 0) + '</span></div>').join('') : '') + '</div>';
-      }).join('') : '<p class="sub-lead">No shows coming up yet. Counts show here once one is listed.</p>')
-    + '<button type="button" class="cl-pick" style="padding:0 22px" data-mt>' + (on ? 'Stop asking about shirts' : 'Ask fans about shirts') + '</button><div class="cl-msg sub-lead" role="status"></div>');
-  $('#results [data-mt]').addEventListener('click', async function(e){
-    e.target.disabled = true;
-    const q = await safeRpc(sb.rpc('merch_table_shirts', { p_token: token, p_on: !on }));
-    if(q.error || !q.data){ e.target.disabled = false; $('#results .cl-msg').textContent = 'That didn\u2019t save. Try again.'; return; }
+  const count = function(s){
+    const c = by[s._slug || makeSlug(s)] || {}, top = Math.max(1, ...MERCH_SIZES.map(z => c['shirts' + z] || 0));
+    return on.map(function(k){
+      const shirt = k[0] === 'shirts', n = shirt ? MERCH_SIZES.reduce((x, z) => x + (c['shirts' + z] || 0), 0) : c[k[0]] || 0;
+      return !n ? '' : '<div class="mt-n">' + n + (n === 1 ? ' wants ' : ' want ') + k[3] + '</div>'
+        + (shirt ? '<div style="margin-bottom:20px">' + MERCH_SIZES.map(z => '<div class="mt-row"><span>' + z + '</span><i style="width:' + Math.round((c['shirts' + z] || 0) / top * 100) + '%"></i><span>' + (c['shirts' + z] || 0) + '</span></div>').join('') + '</div>' : '');
+    }).join('') || '<div class="mt-n">Nobody yet</div>';
+  };
+  subPage(esc(m.band), '<p class="sub-lead" style="font-size:18px">' + (on.length ? 'Fans who tap I\u2019m going tell you what they want. They pay at your table.' : 'Fans aren\u2019t being asked about merch. Tap what you sell.') + '</p>'
+    + (!on.length ? '' : shows.length ? shows.map(s => '<div class="mt-show"><div class="mt-when">' + esc(bpShortDate(s.date)) + ' \u00b7 ' + esc(s.venue || '') + '</div>' + count(s) + '</div>').join('')
+      : '<p class="sub-lead">No shows coming up yet. Counts show here once one is listed.</p>')
+    + '<div class="cl-h" id="mtAsk" style="margin:24px 0 12px;color:var(--cream)">Ask fans about</div><div class="cl-items" style="max-width:460px" role="group" aria-labelledby="mtAsk">'
+    + MERCH_KINDS.filter(k => k[0]).map(k => '<button type="button" class="cl-pick" data-mt="' + k[0] + '" aria-pressed="' + on.includes(k) + '">' + k[1] + '</button>').join('') + '</div><div class="cl-msg sub-lead" role="status"></div>');
+  $('#results .cl-items').addEventListener('click', async function(e){
+    const b = e.target.closest('[data-mt]'); if(!b) return;
+    const all = [...this.children], k = b.getAttribute('data-mt'), had = on.map(x => x[0]);
+    all.forEach(x => { x.disabled = true; });
+    const q = await safeRpc(sb.rpc('merch_table_items', { p_token: token, p_items: had.includes(k) ? had.filter(x => x !== k) : had.concat(k) }));
+    if(q.error || !q.data){ all.forEach(x => { x.disabled = false; }); $('#results .cl-msg').textContent = 'That didn\u2019t save. Try again.'; return; }
     MERCH_BANDS = null; if(parseRoute().type === 'merch') renderMerchRoute(token);
   });
 }
 let MERCH_BANDS = null;
 function merchBands(){
-  const sb = txClient(); if(!sb) return Promise.resolve(new Set());
+  const sb = txClient(); if(!sb) return Promise.resolve(new Map());
   if(!MERCH_BANDS) MERCH_BANDS = safeRpc(sb.rpc('merch_bands')).then(function(r){
-    if(r.error || !Array.isArray(r.data)){ MERCH_BANDS = null; return new Set(); }
-    return new Set(r.data.map(x => x.act_key));
+    if(r.error || !Array.isArray(r.data)){ MERCH_BANDS = null; return new Map(); }
+    return new Map(r.data.map(x => [x.act_key, merchKinds(x.items)]));
   });
   return MERCH_BANDS;
 }
-// The bands on this show that sell shirts, with the size you already picked: [{key, name, size}]. Upcoming shows only.
+// The bands on this show that sell something, with what you already asked for: [{key, name, kinds, want: [key], size}].
+// Upcoming shows only.
 async function merchForShow(slug){
   const s = state.shows.find(x => (x._slug || makeSlug(x)) === slug);
   if(!s || (s.date || '') < cityToday()) return [];
-  const set = await merchBands(), out = showActs(s).map(n => ({key: ArtistResolver.actKey(n), name: n, size: ''})).filter(a => set.has(a.key));
+  const sell = await merchBands(), out = showActs(s).map(n => ({key: ArtistResolver.actKey(n), name: n, want: [], size: ''})).filter(a => (a.kinds = sell.get(a.key) || []).length);
   if(!out.length) return out;
   const r = await safeRpc(txClient().rpc('merch_want_mine', { p_slug: slug }));
-  (!r.error && r.data || []).forEach(w => out.forEach(a => { if(a.key === w.act_key) a.size = w.size; }));
+  (!r.error && r.data || []).forEach(w => out.forEach(a => { if(a.key === w.act_key && a.kinds.some(k => k[0] === w.item)){ a.want.push(w.item); a.size = w.size || a.size; } }));
   return out;
 }
-// Asked once, right after I'm going; each band on the bill in turn. The line in Who's Going changes it later.
+// Nick, Jan 1 2027: "I don't want it to be something that happens like every time." So never on a heart, only after I'm
+// going, only for a band that says it sells something, and then: one pop-up per show, once ever per band, and at most one
+// a week on this phone. Every other time there is just the line in Who's Going.
+const MERCH_ASK_DAYS = 7;
 async function merchAsk(slug){
-  for(const a of await merchForShow(slug)) if(!a.size) await merchPop(slug, a);
+  let seen = {}; try{ seen = JSON.parse(localStorage.getItem('ros_merch_asked')) || {}; }catch(_){}
+  if(Date.now() - (seen.at || 0) < MERCH_ASK_DAYS * 864e5) return;
+  const list = await merchForShow(slug), had = seen.bands || [];
+  const a = list.some(x => x.want.length) ? null : list.find(x => !had.includes(x.key));
+  if(!a || document.querySelector('.mi-ov')) return;
+  try{ localStorage.setItem('ros_merch_asked', JSON.stringify({at: Date.now(), bands: had.concat(a.key)})); }catch(_){ return; }
+  await merchPop(slug, a);
 }
+// One question. A band with one thing to sell gets a plain yes or no (a shirt asks the size); more than one, tap what you want.
 function merchPop(slug, a){
   return new Promise(function(done){
     if(document.querySelector('.mi-ov')){ done(); return; }
-    const back = document.activeElement, ov = document.createElement('div'); ov.className = 'mi-ov';
-    ov.innerHTML = '<div class="mi-card mw-card" role="dialog" aria-modal="true" aria-labelledby="mwT" tabindex="-1"><h3 id="mwT">Want a shirt?</h3><div class="mi-w" style="font-size:18px">We\u2019ll let ' + esc(a.name) + ' know. Pay at the show.</div>'
-      + '<div class="mw-sizes" role="group" aria-label="Size">' + MERCH_SIZES.map(z => '<button type="button" data-z="' + z + '" aria-pressed="' + (z === a.size) + '">' + z + '</button>').join('') + '</div>'
-      + '<button type="button" class="mi-yes"' + (a.size ? '' : ' disabled') + '>Save me one</button><button type="button" class="mi-later" style="font-size:17px">' + (a.size ? 'Never mind the shirt' : 'Just the music') + '</button><div class="cl-msg" role="status"></div></div>';
+    const back = document.activeElement, ov = document.createElement('div'), one = a.kinds.length === 1, had = a.want.length; ov.className = 'mi-ov';
+    ov.innerHTML = '<div class="mi-card mw-card" role="dialog" aria-modal="true" aria-labelledby="mwT" tabindex="-1"><h3 id="mwT">Want ' + (one && a.kinds[0][0] !== 'other' ? a.kinds[0][3] : 'some merch') + '?</h3><div class="mi-w" style="font-size:18px">We\u2019ll let ' + esc(a.name) + ' know. Pay at the show.</div>'
+      + (one ? '' : '<div class="cl-items" role="group" aria-labelledby="mwT">' + a.kinds.map(k => '<button type="button" class="cl-pick" data-k="' + k[0] + '">' + k[2] + '</button>').join('') + '</div>')
+      + '<div class="mw-sizes" role="group" aria-label="Shirt size">' + MERCH_SIZES.map(z => '<button type="button" data-z="' + z + '">' + z + '</button>').join('') + '</div>'
+      + '<button type="button" class="mi-yes"></button><button type="button" class="mi-later" style="font-size:17px">' + (had ? 'Never mind' : 'Just the music') + '</button><div class="cl-msg" role="status"></div></div>';
     document.body.appendChild(ov);
-    let size = a.size; const yes = ov.querySelector('.mi-yes'), msg = ov.querySelector('.cl-msg');
+    let size = a.size, want = one ? [a.kinds[0][0]] : a.want.slice(); const yes = ov.querySelector('.mi-yes'), msg = ov.querySelector('.cl-msg');
+    const paint = function(){
+      const shirt = want.includes('shirts');
+      ov.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', String(want.includes(x.getAttribute('data-k')))));
+      ov.querySelectorAll('[data-z]').forEach(x => x.setAttribute('aria-pressed', String(x.getAttribute('data-z') === size)));
+      ov.querySelector('.mw-sizes').hidden = !shirt;
+      yes.disabled = !want.length || (shirt && !size);
+      yes.textContent = shirt && !size ? 'Pick a size' : want.length > 1 ? 'Save me one of each' : 'Save me one';
+    };
+    paint();
     const key = function(e){ if(e.key === 'Escape') close(); };
     const close = function(){ document.removeEventListener('keydown', key); ov.remove(); try{ if(back && back.isConnected) back.focus({preventScroll: true}); }catch(_){} done(); };
-    const save = async function(z){
+    const save = async function(items){
       ov.querySelectorAll('button').forEach(b => { b.disabled = true; });
-      const r = await safeRpc(txClient().rpc('merch_want_set', { p_slug: slug, p_key: a.key, p_size: z }));
-      if(r.error || r.data !== true){ ov.querySelectorAll('button').forEach(b => { b.disabled = false; }); msg.textContent = 'That didn\u2019t save. Try again.'; return; }
-      a.size = z || ''; close(); merchLines(slug);
+      const r = await safeRpc(txClient().rpc('merch_want_save', { p_slug: slug, p_key: a.key, p_items: items, p_size: size }));
+      if(r.error || r.data !== true){ ov.querySelectorAll('button').forEach(b => { b.disabled = false; }); paint(); msg.textContent = 'That didn\u2019t save. Try again.'; return; }
+      close(); merchLines(slug);
     };
     document.addEventListener('keydown', key);
     ov.addEventListener('click', function(e){
       e.stopPropagation();
       if(e.target === ov){ close(); return; }
       const b = e.target.closest('button'); if(!b) return;
-      if(b.hasAttribute('data-z')){ size = b.getAttribute('data-z'); yes.disabled = false; ov.querySelectorAll('[data-z]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
-      else if(b === yes) save(size);
-      else if(a.size) save(null);
+      const k = b.getAttribute('data-k');
+      if(k){ want = want.includes(k) ? want.filter(x => x !== k) : want.concat(k); paint(); }
+      else if(b.hasAttribute('data-z')){ size = b.getAttribute('data-z'); paint(); }
+      else if(b === yes) save(want);
+      else if(had) save([]);
       else close();
     });
     ov.querySelector('.mi-card').focus({preventScroll: true});
@@ -5143,10 +5178,12 @@ function merchPop(slug, a){
 async function merchLines(slug){
   const host = document.querySelector('.wg [data-mw="' + CSS.escape(slug) + '"]'); if(!host) return;
   const list = await merchForShow(slug); if(!host.isConnected) return;
-  host.innerHTML = list.map((a, i) => '<div class="mw-line">' + (a.size ? esc(a.name) + ' knows you want a shirt, size ' + a.size + '. <button type="button" data-i="' + i + '">Change</button>' : '<button type="button" data-i="' + i + '">Want a ' + esc(a.name) + ' shirt?</button>') + '</div>').join('');
+  const said = a => a.kinds.filter(k => a.want.includes(k[0])).map(k => k[3] + (k[0] === 'shirts' ? ' (' + a.size + ')' : ''));
+  const and = l => l.length < 3 ? l.join(' and ') : l.slice(0, -1).join(', ') + ', and ' + l[l.length - 1];
+  host.innerHTML = list.map((a, i) => '<div class="mw-line">' + (a.want.length ? esc(a.name) + ' knows you want ' + and(said(a)) + '. <button type="button" data-i="' + i + '">Change</button>' : '<button type="button" data-i="' + i + '">Want ' + (a.kinds.length === 1 && a.kinds[0][0] === 'shirts' ? 'a ' + esc(a.name) + ' shirt' : esc(a.name) + ' merch') + '?</button>') + '</div>').join('');
   host.onclick = function(e){ const b = e.target.closest('[data-i]'); if(b){ e.preventDefault(); e.stopPropagation(); merchPop(slug, list[+b.getAttribute('data-i')]); } };
 }
-// ===== END BAND CLAIMS AND SAVED SHIRTS =====
+// ===== END BAND CLAIMS AND SAVED MERCH =====
 // Save one edit (moderators only; the RPC refuses anyone else), then reload
 // the edits so every page agrees.
 async function bandEditSave(key, newName, hidden){

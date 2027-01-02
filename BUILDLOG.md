@@ -4,6 +4,14 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-02 -- Fans are asked about everything a band sells, not only shirts
+Nick: "why is specific to shirt?" The claim form adds "Other merch". After I'm going, a fan sees one question with only what that band sells: a band with
+one thing gets a plain yes or no, shirts ask a size. The band's private page counts each kind and has a button per kind; the email names them.
+Nick: not "every time ... you get some lame ass pop up". Never on a heart; one pop-up per show, once ever per band, at most one a week on a phone
+(`MERCH_ASK_DAYS`, localStorage `ros_merch_asked`). Otherwise only the line in Who's Going.
+`show_merch_wants` has one row per kind (`item`); `merch_want_save` replaces `merch_want_set`, `merch_table_items` replaces `merch_table_shirts`.
+Re-run `supabase/schema-band-claims.sql` in full BEFORE this goes out (re-running is safe; no band had merch on yet).
+
 ### 2027-01-01 -- "In a band?": a card in the app's Swipe, a note on the website's list
 Nick: musicians should see the site is for them too, without fans being "bombarded with ads"; picked the Swipe card, which "should fill the area" and be
 "slightly different than the no poster card". App: a paper card after the sixth show of a plain day list, grown over the round buttons. At most three different
@@ -1896,3 +1904,5 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 - 2027-01-01: Austin's pictures match its sunset and stars (Nick picked "Stars on all of them"): Facebook cover, newsletter top, TONIGHT, On This Day (raindrop, ticket and setlist unchanged) and the launch posts. og/austin/sky.js draws the sky.
 
 - 2027-01-01: Denver has light snow in place of rain (Nick's pick on a card), on the website, in the app and on the show and venue pages. Portland, Seattle and the Bay Area keep their rain; Austin keeps its stars.
+
+- 2027-01-01: Denver's pictures have light snow in place of rain: launch posts, cover, link preview, newsletter top, TONIGHT and On This Day. og/denver/snow.js draws it; live-drop.js makes it move and loop.
