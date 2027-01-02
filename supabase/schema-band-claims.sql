@@ -346,7 +346,7 @@ create or replace function public.claims_auto_set(p_on boolean)
 returns boolean language plpgsql security definer set search_path = public as $$
 begin
   if not public.is_moderator() then raise exception 'not a moderator' using errcode = 'insufficient_privilege'; end if;
-  update public.claim_settings set auto = coalesce(p_on, false);
+  update public.claim_settings set auto = coalesce(p_on, false) where one;   -- the API refuses an update with no WHERE
   return coalesce(p_on, false);
 end; $$;
 revoke all on function public.claims_auto_set(boolean) from public, anon;
