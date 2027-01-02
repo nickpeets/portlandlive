@@ -357,9 +357,11 @@ def parse_rancho(text, today):
     a, items = _a(), []
     for c in a._soup(text).select("article.tribe_events"):
         link, t, im = c.select_one("h3 a[href]"), c.select_one("time[datetime]"), c.select_one("img[class*=featured]")
-        tm = _re.search(r"(?i)music @ (\d{1,2}(?::\d{2})?\s*[ap]m)", a._txt(c))
+        # "Music @7:30", no am or pm typed: an evening or afternoon, except that 10 and 11 could be a brunch, so those stay blank.
+        tm = _re.search(r"(?i)music\s*@\s*(\d{1,2}(?::\d{2})?)\s*([ap]m)?", a._txt(c))
+        tm = tm and (tm.group(2) or _re.match(r"(?:[1-9]|12)(?::|$)", tm.group(1))) and tm.group(1) + (tm.group(2) or "pm")
         if link and t:
-            items.append(("Rancho Nicasio", a._day(_re.sub(r"^\w+day ", "", a._txt(t)), today), a._clock(tm.group(1)) if tm else "", a._txt(link), "https://ranchonicasio.com/", im.get("data-lazy-src", "") if im else "", "", "", link["href"]))
+            items.append(("Rancho Nicasio", a._day(_re.sub(r"^\w+day ", "", a._txt(t)), today), a._clock(tm) if tm else "", a._txt(link), "https://ranchonicasio.com/", im.get("data-lazy-src", "") if im else "", "", "", link["href"]))
     return _out(items, today)
 
 
@@ -400,6 +402,11 @@ def parse_cheaper(text, today):
             items.append(("Cheaper Than Therapy", a._day(m.group(1), today), m.group(2), "Cheaper Than Therapy: " + (what or "Stand-Up Comedy"), "https://tickets.cttcomedy.com" + b["href"], "", "18+",
                           (_re.search(r"\$\d+", a._txt(h)) or [""])[0] if h else "", ""))
     return _out(items, today, True)
+
+
+def _d():
+    import city_denver
+    return city_denver
 
 
 def parse_hopmonk(text, today):
@@ -574,7 +581,7 @@ SOURCES = [
     {"name": "Paramount Theatre Oakland (calendar)", "parser": parse_paramount_oakland, "urls": ["https://www.paramountoakland.org/events"]},
     {"name": "Rancho Nicasio (Tribe)", "parser": parse_rancho, "urls": ["https://ranchonicasio.com/", "https://ranchonicasio.com/events/list/page/2/?shortcode=f0b1cb7d"]},
     {"name": "Bankhead Theater (calendar)", "parser": parse_bankhead, "urls": ["https://livermorearts.org/event-list/"]},
-    {"name": "HopMonk Tavern Novato (Eventim)", "browser": {"settle_s": 5, "click_next": ".pagination li.active + li a", "times": 5}, "parser": parse_hopmonk, "urls": ["https://wl.eventim.us/HopMonkNovato"]},
+    {"name": "HopMonk Tavern Novato (Eventim)", "browser": {"settle_s": 5, "click_next": ".pagination li.active + li a", "times": 5}, "parser": lambda t, d: _d().timed(parse_hopmonk, r"(?i)\bshow:\s*(\d{1,2}:\d\d\s*[ap]m)")(t, d), "urls": ["https://wl.eventim.us/HopMonkNovato"]},
     {"name": "Presidio Theatre (calendar)", "parser": parse_presidio, "urls": ["https://www.presidiotheatre.org/shows/"]},
     {"name": "Keys Jazz Bistro (tickets)", "parser": parse_keys, "urls": ["https://keysjazzbistro.com/upcoming-shows/"]},
     {"name": "Cheaper Than Therapy (calendar)", "parser": parse_cheaper, "urls": ["https://tickets.cttcomedy.com/events/"]},

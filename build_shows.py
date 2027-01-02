@@ -1004,6 +1004,9 @@ TITLE_RENAMES = {
         "ALL OUT & NOT HERE \u2013 Double Album Release with Proleterror & Scontro",
     # Dec 31 2026 (sorting check): one show listed twice under two spellings.
     ("Aladdin Theater", "Rising Appalachia", "2027-03-20"): "Rising Appalachia - Trade My Troubles Tour (Early Show)",   # the 9:30 is its own row
+    # Jan 2 2027 (sorting check): a dash and a degree sign that came through as question marks.
+    ("Boettcher Concert Hall", "The Lord of the Rings: The Return of the King ??? In Concert"): "The Lord of the Rings: The Return of the King \u2013 In Concert",
+    ("Exchange LA", "Miss Bashful 360??"): "Miss Bashful 360\u00b0",
     ("El Corazon", "Aesthertic Perfection - Ages 21+", "2027-04-12"): "Aesthetic Perfection",   # Ticketmaster's typo
 }
 
@@ -1314,6 +1317,7 @@ def _tm_normalize(ev, venue_info):
 # dropped before the archive so they leave the past too. Add a line, run the
 # workflow; remove the line once the source has caught up.
 DROP_SHOWS = [
+    ("August Hall", "2027-06-01", "the pre-show speakeasy"),   # an add-on to Hazlett's concert, which has its own row
     ("The Guild Theatre", "2027-01-09", "la guns"),   # the same night as "L.A. Guns (w/ Red Voodoo)", 8 PM
     ("Keller Auditorium", "2026-09-19", "beck"),   # moved to Nov 10 2026; the evenue list kept the old date
 ]
@@ -1478,6 +1482,41 @@ KIND_PINS = [
     ("savior complex", "comedy"),         # Funhouse Lounge: a monthly late show at a comedy theater (Jan 1 2027)
     ("all trans & non-binary", "other"),  # Kremwerk's T4T: a drag night; the venue's own address says so
     ("acupuncture celebration", "other"), # Sahara Lounge: a clinic's party, no one on the bill
+    # Jan 2 2027 sorting check, the first with the Bay Area, Denver, Los Angeles and Salt Lake City in it.
+    ("mortified", "comedy"),              # people read their teenage diaries out loud; rooms in three cities type only the name
+    ("stamptown", "comedy"),              # Zach Zucker's comedy show
+    ("karlous miller", "comedy"),         # Bimbo's: a stand-up special's taping, Ticketmaster says music
+    ("#imomsohard", "comedy"),            # two stand-ups, at a theater with no kind in its list
+    ("colfax gong show", "comedy"),       # Lion's Lair (Denver), in Westword's list of places to see comedy
+    ("funny little feeling", "music"),    # Alfie Jukes, a singer: the tour's name
+    ("robert earl keen", "music"),        # "An Evening of Music and Storytelling"
+    ("divas dance party", "music"),       # the Long Beach Symphony's pops concert
+    ("just b kpop rave", "music"),        # JUST B, a K-pop group: the tour's name
+    ("justb kpop rave", "music"),
+    ("cass clayton band", "music"),
+    ("road to memphis send-off", "music"),   # Buffalo Rose: the blues society's bands before the Memphis contest
+    ("tribute petty party", "music"),     # Gaslamp Long Beach: a Tom Petty tribute band
+    ("torcha:", "music"),                 # The Black Box: an album release night
+    ("dj susan", "music"),                # Club Vinyl's headliners, touring producers
+    ("dj sliink", "music"),
+    ("gimme gimme disco", "other"),       # touring dance parties, no band
+    ("earlybirds club", "other"),
+    ("electric feels", "other"),
+    ("heated dance party", "other"),
+    ("house of heavy", "other"),
+    ("the weeknd vs drake", "other"),
+    ("paradise 54 free dance party", "other"),
+    ("slayyyter party 4 u", "other"),
+    ("el 7hara", "other"),                # El Rio's DJ parties
+    ("mango! every 4th", "other"),
+    ("motown on mondays", "other"),       # Madrone: a weekly DJ night, says the room
+    ("madrone open decks", "other"),
+    ("live model tuesday sketch", "other"),   # Madrone is an art bar: figure drawing, filed as sketch comedy
+    ("big brain: beyond csi", "other"),   # a science talk
+    ("thirst draft:", "other"),           # a writing night
+    ("blind book art challenge", "other"),
+    ("madrone artist grant", "other"),
+    ("family night fast pass", "other"),  # Grizzly Rose: a line-skipping ticket
 ]
 _TM_KIND_OTHER = {"film", "sports"}
 
@@ -1541,6 +1580,7 @@ _NOT_CONCERT = re.compile(r"""(?ix)
   | \bplay-?a-?thon\b | \bstories\s+by\s+urbanwork\b | \bpoetry\s+(?:and\s+arts|night|slam|reading|open\s+mic)\b
   | \b(?:academy|school|studio|company)\b.*\bdance\s+(?:concert|recital|showcase)\b | \bdance\s+company\b(?!.*\b(?:band|orchestra|live\s+music)\b)
   | \bacademy\s+of\s+(?:irish\s+)?dance\b | \bbelly\s?dancers?\b
+  | \bline\s+dancing\b | \bcountry\s+dancing\s+night\b | ^\W*latin\s+night\W*$
   | ^\W*vinyl\s+night\W*$ | \bmarket\s+with\s+.*\bvendors\b | \bvendor\s+market\b | ^\W*(?:new\s+year'?’?s?\s+(?:day|eve)|christmas(?:\s+(?:day|eve))?|thanksgiving)\s*[-–—:]\s*closed\W*$
 """)
 _NOT_MUSIC_TALK = re.compile(r"(?i)\bin\s+conversation\b|\bconversation\s+with\b|\bbook\s+(?:launch|signing|reading|faire?)\b|"

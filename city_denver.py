@@ -470,9 +470,10 @@ def _months(pattern, ahead=4):
     return out
 
 
-def timed(read):
+def timed(read, first=""):
     """A list that leaves out set times: open each show's own page for it. Comedy Works runs two shows some nights,
-    so a page can give more than one. A page that doesn't answer leaves the show as it was."""
+    so a page can give more than one. A page that doesn't answer leaves the show as it was.
+    first: a pattern to try before the usual ones, for a page that prints a doors time too."""
     def go(text, today):
         rows, out, pages, failed = read(text, today), [], {}, 0
         for r in rows:
@@ -485,17 +486,18 @@ def timed(read):
                     pages[url] = _a()._sv().fetch(url)
                 except Exception:
                     pages[url], failed = "", failed + 1
-            times = _page_times(pages[url], r["date"])
+            times = _page_times(pages[url], r["date"], first)
             out += [dict(r, time=t) for t in times] or [r]
         return out
     return go
 
 
-def _page_times(page, date):
+def _page_times(page, date, first=""):
     """Set times for one date on a show's page, as "7:30 PM"."""
     import datetime as _dt
     a, d = _a(), _dt.date.fromisoformat(date)
-    found = _re.findall(d.strftime(r"%b 0?") + str(d.day) + r",? " + str(d.year) + r"\s+(\d{1,2}:\d\d\s*[AP]M)", page, _re.I)           # Comedy Works
+    found = _re.findall(first, a._txt(a._soup(page)))[:1] if first and page else []
+    found = found or _re.findall(d.strftime(r"%b 0?") + str(d.day) + r",? " + str(d.year) + r"\s+(\d{1,2}:\d\d\s*[AP]M)", page, _re.I)           # Comedy Works
     if not found:
         found = [f"{int(h) % 12 or 12}:{m} {'PM' if int(h) >= 12 else 'AM'}" for h, m in _re.findall(r'"startDate"\s*:\s*"' + date + r"[T ](\d\d):(\d\d)", page)]
     if not found:

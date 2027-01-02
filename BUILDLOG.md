@@ -4,6 +4,14 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-02 -- Daily sorting check: diary readings are comedy, touring dance parties are out, three rooms get start times
+Seven cities, 203 titles judged. **Comedy, was music:** Mortified, Stamptown, Karlous Miller, #IMOMSOHARD, Denver's Colfax Gong Show. **Back in, was hidden:**
+Robert Earl Keen, JUST B, the Long Beach Symphony's pops night, Cass Clayton Band, two Club Vinyl headliners, a Tom Petty tribute. **Out:** the touring dance
+parties (Gimme Gimme Disco, Earlybirds Club, Electric Feels, Heated Dance Party), line dancing, and Madrone Art Bar's drawing nights (filed as sketch comedy).
+Pins: `KIND_PINS`, tests in `sorting/pins.json`. Seventeen band names read right (`VERIFIED_ACTS`).
+Rancho Nicasio, HopMonk Novato and Sam First had no start time on any show. Rancho types "Music @7:30" with no pm; the other two print it on each show's own
+page, read with Denver's `timed()`. Those two were written from the pages' text, not raw HTML: check their times on the first build.
+
 ### 2027-01-02 -- Claims: a phone alert, one list to answer them, venues on the same form, and good matches that verify themselves
 Nick: "I want to be able to verify people like quickly, and I should get a notification on my phone whenever a verification request comes in, and then
 we'll have to come up with some way to verify without me having to press buttons all day ... Same with bands on Rainer shows and venues."
