@@ -10,12 +10,13 @@ final class T: XCTestCase {
   func testFlick(){
     s.activate(); sleep(3); note("top"); shot("a-top")
     for i in 1...3 { note("flick \(i)"); flick(0.65, 0.4, .fast); sleep(2); if i < 3 { shot("b\(i)") } }
+    s.buttons["Close"].firstMatch.exists ? s.buttons["Close"].firstMatch.tap() : ()
     for i in 1...2 { note("down \(i)"); flick(0.45, 0.7, .fast); sleep(2) }
     shot("c-back")
     note("search in header"); type("resol", "d")
     let r = s.webViews.firstMatch.links.containing(NSPredicate(format: "label CONTAINS[c] 'Resolectrics'")).firstMatch
     note("row \(r.exists)"); if r.exists { r.tap(); sleep(4); shot("e-picked"); note("picked") }
-    s.open(URL(string: "http://localhost:8123/?noapp=1")!); sleep(14); note("search at top"); type("blue", "f")
+    s.terminate(); sleep(1); s.open(URL(string: "http://localhost:8123/losangeles/?noapp=1")!); sleep(16); note("search at top"); type("loud", "f")
     s.typeText("\n"); sleep(3); shot("g-enter"); note("entered")
   }
 }
