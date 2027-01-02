@@ -7,6 +7,8 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 ### 2027-01-02 -- Fans are asked about everything a band sells, not only shirts
 Nick: "why is specific to shirt?" The claim form adds "Other merch". After I'm going, a fan sees one question with only what that band sells: a band with
 one thing gets a plain yes or no, shirts ask a size. The band's private page counts each kind and has a button per kind; the email names them.
+Nick: not "every time ... you get some lame ass pop up". Never on a heart; one pop-up per show, once ever per band, at most one a week on a phone
+(`MERCH_ASK_DAYS`, localStorage `ros_merch_asked`). Otherwise only the line in Who's Going.
 `show_merch_wants` has one row per kind (`item`); `merch_want_save` replaces `merch_want_set`, `merch_table_items` replaces `merch_table_shirts`.
 Re-run `supabase/schema-band-claims.sql` in full BEFORE this goes out (re-running is safe; no band had merch on yet).
 

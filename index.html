@@ -5109,9 +5109,18 @@ async function merchForShow(slug){
   (!r.error && r.data || []).forEach(w => out.forEach(a => { if(a.key === w.act_key && a.kinds.some(k => k[0] === w.item)){ a.want.push(w.item); a.size = w.size || a.size; } }));
   return out;
 }
-// Asked once, right after I'm going; each band on the bill in turn. The line in Who's Going changes it later.
+// Nick, Jan 1 2027: "I don't want it to be something that happens like every time." So never on a heart, only after I'm
+// going, only for a band that says it sells something, and then: one pop-up per show, once ever per band, and at most one
+// a week on this phone. Every other time there is just the line in Who's Going.
+const MERCH_ASK_DAYS = 7;
 async function merchAsk(slug){
-  for(const a of await merchForShow(slug)) if(!a.want.length) await merchPop(slug, a);
+  let seen = {}; try{ seen = JSON.parse(localStorage.getItem('ros_merch_asked')) || {}; }catch(_){}
+  if(Date.now() - (seen.at || 0) < MERCH_ASK_DAYS * 864e5) return;
+  const list = await merchForShow(slug), had = seen.bands || [];
+  const a = list.some(x => x.want.length) ? null : list.find(x => !had.includes(x.key));
+  if(!a || document.querySelector('.mi-ov')) return;
+  try{ localStorage.setItem('ros_merch_asked', JSON.stringify({at: Date.now(), bands: had.concat(a.key)})); }catch(_){ return; }
+  await merchPop(slug, a);
 }
 // One question. A band with one thing to sell gets a plain yes or no (a shirt asks the size); more than one, tap what you want.
 function merchPop(slug, a){
