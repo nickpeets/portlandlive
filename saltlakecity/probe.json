@@ -1,39 +1,36 @@
 {
-  "at": "2027-01-02T04:19:00+00:00",
+  "at": "2027-01-02T04:29:58+00:00",
   "center": "40.7608,-111.8910",
   "radius": {
     "15": {
       "events": 253,
-      "rooms": 27,
+      "rooms": 24,
       "towns": {
         "Salt Lake City": 221,
         "West Valley City": 16,
         "Sandy": 16
       },
       "top_rooms": {
+        "The Complex": 49,
         "Kilby Court": 38,
         "The Depot": 35,
-        "Rockwell at The Complex": 24,
         "The Union": 16,
         "Delta Center": 16,
         "Eccles Theater": 14,
-        "The Grand at The Complex": 13,
-        "The Complex": 12,
         "Soundwell": 11,
-        "Canyon View Credit Union Stage at Maverik Center": 9,
+        "Maverik Center": 9,
         "Abravanel Hall": 8,
         "The Theater at Mount Jordan": 8,
         "Wiseguys Comedy Club": 7,
         "Utah First Credit Union Amphitheatre": 7,
+        "Kingsbury Hall": 6,
         "Metro Music Hall": 6,
         "The Urban Lounge": 5,
-        "Kingsbury Hall": 4,
         "Sandy Amphitheater": 4,
         "The Commonwealth Room": 3,
         "Rice-Eccles Stadium": 3,
         "America First Field": 2,
         "The Plaza at America First Field": 2,
-        "Kingsbury Hall Salt Lake City": 2,
         "Aces High Saloon": 1,
         "801 Event Center": 1,
         "The State Room": 1,
@@ -42,7 +39,7 @@
     },
     "25": {
       "events": 254,
-      "rooms": 28,
+      "rooms": 25,
       "towns": {
         "Salt Lake City": 221,
         "West Valley City": 16,
@@ -50,39 +47,36 @@
         "Midvale": 1
       },
       "top_rooms": {
+        "The Complex": 49,
         "Kilby Court": 38,
         "The Depot": 35,
-        "Rockwell at The Complex": 24,
         "The Union": 16,
         "Delta Center": 16,
         "Eccles Theater": 14,
-        "The Grand at The Complex": 13,
-        "The Complex": 12,
         "Soundwell": 11,
-        "Canyon View Credit Union Stage at Maverik Center": 9,
+        "Maverik Center": 9,
         "Abravanel Hall": 8,
         "The Theater at Mount Jordan": 8,
         "Wiseguys Comedy Club": 7,
         "Utah First Credit Union Amphitheatre": 7,
+        "Kingsbury Hall": 6,
         "Metro Music Hall": 6,
         "The Urban Lounge": 5,
-        "Kingsbury Hall": 4,
         "Sandy Amphitheater": 4,
         "The Commonwealth Room": 3,
         "Rice-Eccles Stadium": 3,
         "America First Field": 2,
         "The Plaza at America First Field": 2,
-        "Kingsbury Hall Salt Lake City": 2,
         "Aces High Saloon": 1,
         "801 Event Center": 1,
-        "Pearl on Main": 1,
+        "The Pearl on Main": 1,
         "The State Room": 1,
         "Fellowship Hall": 1
       }
     },
     "35": {
       "events": 254,
-      "rooms": 28,
+      "rooms": 25,
       "towns": {
         "Salt Lake City": 221,
         "West Valley City": 16,
@@ -90,32 +84,29 @@
         "Midvale": 1
       },
       "top_rooms": {
+        "The Complex": 49,
         "Kilby Court": 38,
         "The Depot": 35,
-        "Rockwell at The Complex": 24,
         "The Union": 16,
         "Delta Center": 16,
         "Eccles Theater": 14,
-        "The Grand at The Complex": 13,
-        "The Complex": 12,
         "Soundwell": 11,
-        "Canyon View Credit Union Stage at Maverik Center": 9,
+        "Maverik Center": 9,
         "Abravanel Hall": 8,
         "The Theater at Mount Jordan": 8,
         "Wiseguys Comedy Club": 7,
         "Utah First Credit Union Amphitheatre": 7,
+        "Kingsbury Hall": 6,
         "Metro Music Hall": 6,
         "The Urban Lounge": 5,
-        "Kingsbury Hall": 4,
         "Sandy Amphitheater": 4,
         "The Commonwealth Room": 3,
         "Rice-Eccles Stadium": 3,
         "America First Field": 2,
         "The Plaza at America First Field": 2,
-        "Kingsbury Hall Salt Lake City": 2,
         "Aces High Saloon": 1,
         "801 Event Center": 1,
-        "Pearl on Main": 1,
+        "The Pearl on Main": 1,
         "The State Room": 1,
         "Fellowship Hall": 1
       }
@@ -123,416 +114,86 @@
   },
   "aeg_ids": [],
   "captures": {
-    "kilby": {
-      "url": "https://www.kilbycourt.com/",
-      "bytes": 214238,
-      "via": "browser",
+    "wg-page": {
+      "url": "https://www.wiseguyscomedy.com/utah/salt-lake-city/the-rickles-room/e/hassan-phills",
+      "bytes": 81960,
+      "via": "plain",
       "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
+        "eventim"
       ],
       "aeg_ids": []
     },
-    "urbanlounge": {
-      "url": "https://www.theurbanloungeslc.com/",
-      "bytes": 183744,
-      "via": "browser",
+    "stateroom-page": {
+      "url": "https://thestateroompresents.com/state-room-presents/the-discographers-bowie-birthday-bash",
+      "bytes": 49273,
+      "via": "plain",
       "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
+        "axs.com",
+        "axs.com"
       ],
       "aeg_ids": []
     },
-    "metro": {
-      "url": "https://www.metromusichall.com/",
-      "bytes": 194150,
-      "via": "browser",
+    "comedybar": {
+      "url": "https://www.eventbrite.com/o/121782882296",
+      "bytes": 321000,
+      "via": "plain",
       "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
+        "eventbrite.com"
       ],
       "aeg_ids": []
     },
-    "bluegenes": {
-      "url": "https://www.bluegenesslc.com/",
-      "bytes": 147412,
-      "via": "browser",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "tix-intl": {
-      "url": "https://www.24tix.com/venue/2wyc2qkxdneinjqaxfl2agbnjm",
-      "bytes": 53269,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "tix-dlc": {
-      "url": "https://www.24tix.com/venue/daemnhnduracjklhmlzcfoqtgq",
-      "bytes": 63728,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "dlc-calendar": {
-      "url": "https://www.quartersslc.com/calendar",
-      "bytes": 764613,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "soundwell-events": {
-      "url": "https://www.soundwellslc.com/events/",
-      "bytes": 74512,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "sky-events": {
-      "url": "https://skyslc.com/events/",
-      "bytes": 47061,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "stateroom-full": {
-      "url": "https://thestateroompresents.com/full-calendar",
-      "error": "TLSHTTPError: HTTP 404 from https://thestateroompresents.com/full-calendar"
-    },
-    "hopkins-music": {
-      "url": "https://www.hopkinsbrewingcompany.com/music-events/",
-      "bytes": 37539,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "liquidjoes-events": {
+    "liquidjoes-ts": {
       "url": "https://www.liquidjoes.net/upcoming-events",
-      "bytes": 145294,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "westerner-tribe": {
-      "url": "https://westernerslc.com/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 205035,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "aceshigh-tribe": {
-      "url": "https://aceshighsaloon.com/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 44848,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "pearl-tribe": {
-      "url": "https://thepearlonmain.com/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 162390,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com",
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "handlebar-music": {
-      "url": "https://www.handlebarslc.com/live-music-new",
-      "bytes": 133266,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "handlebar-up": {
-      "url": "https://www.handlebarslc.com/upcoming-events",
-      "bytes": 151448,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "icehaus-api": {
-      "url": "https://www.spothopperapp.com/api/spots/287705/events",
-      "bytes": 89687,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "piperdown-api": {
-      "url": "https://www.spothopperapp.com/api/spots/73206/events",
-      "bytes": 25372,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "sayonara-api": {
-      "url": "https://www.spothopperapp.com/api/spots/136521/events",
-      "bytes": 51680,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "sayonara-events": {
-      "url": "https://www.sayonaraslc.com/salt-lake-city-sayonara-events",
-      "bytes": 64653,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "barnamedsue-json": {
-      "url": "https://www.abarnamedsue.com/events?format=json",
-      "bytes": 229319,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "cabin-events": {
-      "url": "https://www.thecabinparkcity.com/events?format=json",
-      "bytes": 66427,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "spur-cal": {
-      "url": "https://www.thespurbarandgrill.com/park-city-live-music-calendar?format=json",
-      "bytes": 92483,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "lakeeffect-up": {
-      "url": "https://lakeeffectslc.com/upcoming-events",
-      "bytes": 22537,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "tavernacle-sched": {
-      "url": "https://www.tavernacle.com/schedule",
-      "bytes": 101697,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "tailgate-live": {
-      "url": "https://www.tailgatetavernslc.com/music/live/",
-      "bytes": 48471,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "tailgate-events": {
-      "url": "https://www.tailgatetavernslc.com/events/",
-      "bytes": 48405,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "velour-shows": {
-      "url": "https://velourlive.com/shows",
-      "bytes": 258068,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "egyptian-up": {
-      "url": "https://parkcityshows.com/shows-ticketing/upcoming-shows/events",
-      "bytes": 99311,
-      "via": "plain",
-      "hints": [
-        "holdmyticket"
-      ],
-      "aeg_ids": []
-    },
-    "marquis-events": {
-      "url": "https://www.themarquispc.com/events/",
-      "bytes": 81613,
-      "via": "plain",
-      "hints": [
-        "tixr.com"
-      ],
-      "aeg_ids": []
-    },
-    "yeshell-cal": {
-      "url": "https://theyeshell.com/live-music/",
-      "bytes": 33111,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "yeshell-events": {
-      "url": "https://theyeshell.com/events/",
-      "bytes": 29397,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "wiseguys-calendar": {
-      "url": "https://www.wiseguyscomedy.com/utah/calendar",
-      "bytes": 496973,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "wiseguys-rickles": {
-      "url": "https://www.wiseguyscomedy.com/utah/salt-lake-city/the-rickles-room",
-      "bytes": 238417,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "wiseguys-ogden": {
-      "url": "https://www.wiseguyscomedy.com/utah/ogden/historic-ogden",
-      "bytes": 172792,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "quickwits-shows": {
-      "url": "https://www.qwcomedy.com/shows",
-      "error": "TLSHTTPError: HTTP 404 from https://www.qwcomedy.com/shows"
-    },
-    "improvbroadway-events": {
-      "url": "https://www.improvbroadway.com/",
-      "bytes": 1332005,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "laughingstock": {
-      "url": "https://www.theobt.org/laughing-stock",
-      "bytes": 188708,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "comedybox": {
-      "url": "https://www.comedyboxutah.com/",
-      "bytes": 1235924,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "livecomedyutah": {
-      "url": "https://livecomedyutah.com/",
-      "bytes": 567945,
-      "via": "plain-only",
-      "hints": [
-        "eventbrite.com",
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "crowdsourced": {
-      "url": "https://www.crowdwork.com/v/crowdsourced/shows",
-      "bytes": 70458,
+      "bytes": 172734,
       "via": "browser",
       "hints": [
-        "crowdwork",
-        "crowdwork",
-        "crowdwork"
+        "squarespace",
+        "squarespace",
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "crowd-api": {
-      "url": "https://crowdwork.com/api/v2/crowdsourced/shows",
-      "error": "TLSHTTPError: HTTP 404 from https://crowdwork.com/api/v2/crowdsourced/shows"
-    },
-    "kingsbury-all": {
-      "url": "https://utahpresents.org/events/all-upcoming-events",
-      "bytes": 133108,
+    "velour-api": {
+      "url": "https://api.eventcalendarapp.com/events?id=10761&page=1&widgetUuid=02e112b7-44aa-41fc-9d2d-1d0fe0e960d0",
+      "bytes": 8869,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "eccles-p2": {
-      "url": "https://saltlakecountyarts.org/events/?paged=2",
-      "bytes": 283730,
+    "velour-drawn": {
+      "url": "https://velourlive.com/shows",
+      "bytes": 304872,
+      "via": "browser",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "arttix-1": {
+      "url": "https://saltlakecountyarts.org/events/",
+      "bytes": 458853,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "liveeccles": {
-      "url": "https://www.live-at-the-eccles.com/events",
-      "bytes": 55711,
+    "arttix-9": {
+      "url": "https://saltlakecountyarts.org/events/?paged=9",
+      "bytes": 310855,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "symphony-cal": {
-      "url": "https://utahsymphony.org/calendar/",
-      "bytes": 308359,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "redbutte-amp": {
-      "url": "https://redbuttegarden.org/outdoor-concert-series/",
-      "error": "TLSHTTPError: HTTP 404 from https://redbuttegarden.org/outdoor-concert-series/"
-    },
-    "gallivan": {
-      "url": "https://www.slc.gov/gallivan/",
-      "error": "ChallengeError: challenge status 403 from https://www.slc.gov/gallivan/"
-    },
-    "gallivan2": {
-      "url": "https://thegallivancenter.com/events/",
-      "bytes": 160618,
+    "clubhouse-up": {
+      "url": "https://www.clubhouseslc.com/upcoming-events?format=json",
+      "bytes": 100198,
       "via": "plain",
       "hints": [
-        "google.com/calendar",
-        "tribe-events",
-        "wp-json/tribe"
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "granaryopen": {
-      "url": "https://granarylive.com/events",
-      "error": "TLSHTTPError: HTTP 404 from https://granarylive.com/events"
-    },
-    "whykiki": {
-      "url": "https://www.whykikibar.com/",
-      "bytes": 3201,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "clubhouse": {
-      "url": "https://www.clubhouseslc.com/",
-      "bytes": 115378,
-      "via": "plain",
+    "handlebar-home": {
+      "url": "https://www.handlebarslc.com/live-music-new",
+      "bytes": 135900,
+      "via": "browser",
       "hints": [
         "squarespace",
         "squarespace",
@@ -540,172 +201,62 @@
       ],
       "aeg_ids": []
     },
-    "clubhouse-events": {
-      "url": "https://www.clubhouseslc.com/events",
-      "bytes": 113842,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
+    "covey": {
+      "url": "https://www.provo.gov/448/Covey-Center-for-the-Arts",
+      "error": "ChallengeError: challenge status 403 from https://www.provo.gov/448/Covey-Center-for-the-Arts"
     },
-    "masonic": {
-      "url": "https://www.saltlakemasonictemple.org/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.saltlakemasonictemple.org (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html fi"
-    },
-    "scera": {
-      "url": "https://scera.org/events/",
-      "bytes": 166408,
+    "covey-tix": {
+      "url": "https://covey-tickets.provo.gov/Events",
+      "bytes": 1117,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "sandyamp-events": {
-      "url": "https://www.sandyamp.com/events",
-      "error": "TLSHTTPError: HTTP 404 from https://www.sandyamp.com/events"
-    },
-    "murraytheater": {
-      "url": "https://murray.utah.gov/2192/Murray-Theater",
-      "bytes": 135836,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "showpass-murray": {
-      "url": "https://www.showpass.com/o/murray-theater/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.showpass.com/o/murray-theater/"
-    },
-    "dejoria": {
-      "url": "https://dejoriacenter.com/events/",
-      "error": "TLSHTTPError: HTTP 522 from https://dejoriacenter.com/events/"
-    },
-    "ogdenamp": {
-      "url": "https://www.ogdencity.com/1379/Ogden-Twilight",
-      "error": "TLSHTTPError: HTTP 404 from https://www.ogdencity.com/1379/Ogden-Twilight"
-    },
-    "peerys": {
-      "url": "https://www.ogdenpet.com/",
-      "bytes": 260989,
-      "via": "plain",
+    "peerys-all": {
+      "url": "https://ogdenpet.com/events/",
+      "bytes": 858088,
+      "via": "browser",
       "hints": [
         "etix.com",
-        "rhp-event"
+        "rhp-event",
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "lighthouse": {
-      "url": "https://lighthouseogden.com/the-entertainment",
-      "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to lighthouseogden.com:443."
-    },
-    "alleged": {
-      "url": "https://www.alleged.com/",
-      "error": "SSLError: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "funkdive": {
-      "url": "https://www.funkndive.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.funkndive.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
-    },
-    "club90": {
-      "url": "https://www.club90slc.com/",
-      "bytes": 1540250,
-      "via": "browser",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "leatherheads": {
-      "url": "https://www.leatherheadsbar.com/",
-      "bytes": 595,
+    "redbutte-up": {
+      "url": "https://redbuttegarden.org/concerts/",
+      "bytes": 37952,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "twist": {
-      "url": "https://twistslc.com/",
-      "error": "TLSHTTPError: HTTP 404 from https://twistslc.com/"
+    "murray-tix": {
+      "url": "https://www.showpass.com/w/tickets/events/list/15795/",
+      "bytes": 378719,
+      "via": "browser",
+      "hints": [],
+      "aeg_ids": []
     },
-    "greenpig": {
-      "url": "https://thegreenpigpub.com/",
-      "bytes": 144831,
+    "greenpig-ev": {
+      "url": "https://thegreenpigpub.com/salt-lake-city-downtown-salt-lake-city-the-green-pig-pub-events",
+      "bytes": 74173,
       "via": "plain",
       "hints": [
         "spothopperapp"
       ],
       "aeg_ids": []
     },
-    "midway": {
-      "url": "https://www.themidwaybar.com/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.themidwaybar.com/"
-    },
-    "blacklung": {
-      "url": "https://www.blacklungsociety.com/events",
-      "error": "TLSHTTPError: HTTP 404 from https://www.blacklungsociety.com/events"
-    },
-    "graywhale": {
-      "url": "https://graywhaleslc.com/",
-      "bytes": 398884,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "drift": {
-      "url": "https://www.driftloungeslc.com/",
-      "bytes": 1967488,
-      "via": "plain",
+    "union-ev": {
+      "url": "https://www.theunioneventcenter.com/",
+      "bytes": 133155,
+      "via": "browser",
       "hints": [
-        "static.wixstatic"
+        "squarespace",
+        "squarespace",
+        "eventbrite.com",
+        "squarespace",
+        "ticketmaster.com"
       ],
-      "aeg_ids": []
-    },
-    "gracies-music": {
-      "url": "https://www.graciesslc.com/livemusic",
-      "error": "TLSHTTPError: HTTP 404 from https://www.graciesslc.com/livemusic"
-    },
-    "rosewagner": {
-      "url": "https://saltlakecountyarts.org/events/?paged=3",
-      "bytes": 295772,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "jazzslc": {
-      "url": "https://jazzslc.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "imaslc": {
-      "url": "https://www.iamaslc.org/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.iamaslc.org (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more d"
-    },
-    "intermountain": {
-      "url": "https://www.intermountainacoustic.org/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.intermountainacoustic.org (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html fi"
-    },
-    "folkcity": {
-      "url": "https://www.utahbluegrass.org/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.utahbluegrass.org (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
-    },
-    "thirstysq": {
-      "url": "https://www.solitudemountain.com/things-to-do/events-and-activities",
-      "bytes": 438683,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "snowbird": {
-      "url": "https://www.snowbird.com/events/",
-      "bytes": 497596,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "deervalley": {
-      "url": "https://www.deervalley.com/things-to-do/events",
-      "bytes": 359023,
-      "via": "plain",
-      "hints": [],
       "aeg_ids": []
     }
   }
