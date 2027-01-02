@@ -1682,8 +1682,9 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
   .px #results>.daygroup>.dayhead{display:none}
   /* The search row hangs under the header instead of making it taller: that used to shove the page 56px in the middle of a flick. */
   html:not(.ros-app) #siteHeader .mast-search:not([hidden]){position:absolute;left:0;right:0;top:100%;margin:0;padding:0 16px 10px;box-sizing:border-box;background:var(--px-deep)}
-  .px #results>.daygroup+.daygroup{margin-top:26px}
-  .px .list:not(.plain){gap:26px}
+  /* 72: Safari's bar floats over the page, which shows for 58 more below lvh; a smaller gap let the next show peek out there. */
+  .px #results>.daygroup+.daygroup{margin-top:72px}
+  .px .list:not(.plain){gap:72px}
   html:not(.ros-app) .controls{padding:12px 0 8px}
   html:not(.ros-app) .results-wrap{padding-top:4px}
   .px .list:not(.plain) .scard:not(.promo){position:relative;display:block;height:calc(100vh - 136px);height:calc(100lvh - 136px);min-height:400px;background:#20130c;border-radius:18px}
@@ -13583,7 +13584,7 @@ const phoneMatches = (function(){
     if(!f.value.trim()){ close(); return !state.q; }   // emptied: a page that was showing a search goes back to everything
     if(!box) start();
     field = f; box.hidden = false; root.classList.add('sx-on'); place();
-    clearTimeout(timer); timer = setTimeout(draw, 120);
+    clearTimeout(timer); timer = setTimeout(draw, 120); setTimeout(place, 350);   // again once the keyboard is up
     return true;
   };
 })();
