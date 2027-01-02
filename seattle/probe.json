@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T01:27:21+00:00",
+  "at": "2027-01-02T02:15:33+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -204,7 +204,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 59394,
+      "bytes": 59187,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -339,7 +339,7 @@
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1112327,
+      "bytes": 1112099,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -359,7 +359,7 @@
     },
     "substation": {
       "url": "https://www.substationseattle.com/",
-      "bytes": 150937,
+      "bytes": 150939,
       "via": "plain",
       "hints": [
         "eventbrite.com"
@@ -452,7 +452,7 @@
     },
     "townhall": {
       "url": "https://townhallseattle.org/events/",
-      "bytes": 205292,
+      "bytes": 205782,
       "via": "plain",
       "hints": [
         "tribe-events",
@@ -478,17 +478,11 @@
     },
     "chopsuey-wpjson": {
       "url": "https://chopsuey.com/wp-json/",
-      "bytes": 295991,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+      "error": "TLSHTTPError: HTTP 504 from https://chopsuey.com/wp-json/"
     },
     "clockout-wpjson": {
       "url": "https://clockoutlounge.com/wp-json/",
-      "bytes": 282583,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
+      "error": "TLSHTTPError: HTTP 504 from https://clockoutlounge.com/wp-json/"
     },
     "royalroom-wpjson": {
       "url": "https://theroyalroomseattle.com/wp-json/",
@@ -539,7 +533,7 @@
     },
     "kremwerk-sqs": {
       "url": "https://www.kremwerk.com/upcoming-events?format=json",
-      "bytes": 151058,
+      "bytes": 145962,
       "via": "plain",
       "hints": [
         "squarespace"
@@ -832,7 +826,7 @@
     },
     "darrells": {
       "url": "https://www.darrellstavern.com/",
-      "bytes": 146622,
+      "bytes": 146496,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
