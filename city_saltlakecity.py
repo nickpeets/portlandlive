@@ -72,6 +72,7 @@ VENUES = {
     "Sandy Amphitheater": ("Sandy", "1245 E 9400 S, Sandy, UT 84094", "https://www.sandyamp.com/"),
     "Sky SLC": ("Downtown", "149 W Pierpont Ave, Salt Lake City, UT 84101", "https://skyslc.com/"),
     "Soundwell": ("Downtown", "149 W 200 S, Salt Lake City, UT 84101", "https://www.soundwellslc.com/"),
+    "Clubhouse on South Temple": ("East Downtown", "850 E South Temple, Salt Lake City, UT 84102", "https://www.clubhouseslc.com/upcoming-events"),
     "The State Room": ("Downtown", "638 S State St, Salt Lake City, UT 84111", "https://thestateroompresents.com/"),
     "The Tavernacle": ("Downtown", "50 W Broadway, Salt Lake City, UT 84101", "https://www.tavernacle.com/"),
     "The Union": ("Fairpark", "235 N 500 W, Salt Lake City, UT 84116", "https://www.theunioneventcenter.com/"),
@@ -508,6 +509,7 @@ SOURCES = [
     {"name": "The Comedy Bar Park City (Eventbrite)", "parser": parse_comedybar, "urls": ["https://www.eventbrite.com/o/121782882296"]},
     {"name": "Velour Live Music Gallery (calendar)", "parser": parse_velour, "urls": [_VELOUR.format(1)], "may_be_empty": True},
     {"name": "The Tavernacle (calendar)", "parser": parse_tavernacle, "urls": ["https://www.tavernacle.com/schedule"]},
+    {"name": "Clubhouse on South Temple (calendar)", "parser": readers.squarespace("Clubhouse on South Temple", "https://www.clubhouseslc.com/upcoming-events"), "may_be_empty": True, "urls": ["https://www.clubhouseslc.com/upcoming-events?format=json"]},
     {"name": "Hopkins Brewing Company (calendar)", "parser": parse_hopkins, "urls": ["https://www.hopkinsbrewingcompany.com/music-events/"]},
 ]
 
@@ -515,6 +517,10 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # saltlakecity/captures/, and `python3 new_city.py readers saltlakecity` says which reader fits.
 CAPTURE = [
+    ("leatherheads-24tix", "https://www.24tix.com/events/7p3cd6bgfnbahi4avk53qeie5e"),
+    ("clubhouse", "https://www.clubhouseslc.com/upcoming-events?format=json"),
+    ("aces", "https://aceshighsaloon.com/wp-json/tribe/events/v1/events?per_page=50"),
+    ("pearl", "https://thepearlonmain.com/wp-json/tribe/events/v1/events?per_page=50"),
     ("state-room-full", "https://thestateroompresents.com/state-room-presents"),
 ]
 
