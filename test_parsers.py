@@ -3109,6 +3109,7 @@ def vancouverbc_check():
         "blueprint": (cv.parse_blueprint, (4, '2027-02-28', '', 'Beverly Glenn-Copeland')),
         "rogue": (cv.parse_rogue, (3, '2027-01-08', '8:00 PM', 'Jake Soberlak Trio')),
         "civic": (cv.parse_civic, (6, '2027-01-03', '', 'The Princess Proms Concert')),
+        "improv": (cv.parse_improv, (10, '2027-01-26', '7:00 PM', 'The Heat: All Teams Play!')),
         "redgate": (cv.parse_redgate, (5, '2027-01-03', '8:00 PM', "PHROG (w/ BLEAKO'S NUCLEAR DISCO, PRINCESS AVENUE, LONELY CROWD)")),
         "jfl": (cv.parse_jfl, (5, '2027-02-18', '7:00 PM', 'Alex Edelman: What Are You Going To Do')),
         "massey": (cv.parse_massey, (2, '2027-01-15', '7:00 PM', 'The Elvis Concert with Pete Paquette')),

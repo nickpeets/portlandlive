@@ -27,5 +27,7 @@ def one(u):
 
 os.makedirs(OUT, exist_ok=True)
 urls = sorted({s["imageUrl"] for s in json.load(open("vancouverbc/shows.json"))["shows"] if (s.get("imageUrl") or "").startswith("http")})
+if os.path.exists("vancouverbc/look.json"):   # flyers to look at before they go anywhere
+    urls += json.load(open("vancouverbc/look.json"))
 with ThreadPoolExecutor(12) as ex:
     print("preview pictures:", sum(ex.map(one, urls)), "new of", len(urls))

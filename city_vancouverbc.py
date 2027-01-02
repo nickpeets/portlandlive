@@ -365,6 +365,9 @@ def parse_infidels(text, today):
 def parse_redgate(text, today):
     """Red Gate's ticket page: one box a show."""
     a, items = _a(), []
+    pics = {}   # its flyers are named for their night: "jan_3_nuclear_disco_phrog.png"
+    for m in _re.finditer(r"media/posters/([A-Za-z]{3})[a-z]*_(\d{1,2})_[^\"'\s>]+", text):
+        pics.setdefault(a._day(f"{m.group(1).title()} {m.group(2)}", today), "https://redgate.tv/" + m.group(0))
     for c in a._soup(text).select("td"):
         h = c.select("h2")
         m = _re.match(r"(?i)\w+day,? (\w+ \d{1,2})(?:st|nd|rd|th)?:\s*(.+)", a._txt(h[0])) if len(h) == 1 else None
@@ -375,8 +378,34 @@ def parse_redgate(text, today):
         price, buy, name = _re.search(r"\$\d+", " ".join(lines)), c.select_one("a[href*='paypal.com']"), c.select_one("a[name]")
         title = m.group(2).strip()
         items.append(("Red Gate Arts Society", a._day(m.group(1), today), a._clock(doors), _with(title if title.isupper() is False or len(title) < 6 else title.title(), sup.title() if sup.isupper() else sup),
-                      "https://redgate.tv/tickets/" + (f"#{name['name']}" if name else ""), "", "", price.group(0) if price else "", buy["href"] if buy else ""))
+                      "https://redgate.tv/tickets/" + (f"#{name['name']}" if name else ""), pics.get(a._day(m.group(1), today), ""), "", price.group(0) if price else "", buy["href"] if buy else ""))
     return _out(items, today)
+
+
+SHOP = "https://purchase.theimprovcentre.ca/EventAvailability?EventId="
+IMPROV = [618, 671, 655, 7001, 651, 657, 11001, 4801, 5001, 4201]   # The Improv Centre's shows, by their number in its ticket shop. A new show needs its number here.
+
+
+def parse_improv(text, today, number=""):
+    """One show's page in The Improv Centre's ticket shop: every night it runs."""
+    a, items = _a(), []
+    soup = a._soup(text)
+    h1 = soup.select_one("h1")
+    name = _re.sub(r"[\u2122\u00ae]|\s+20\d\d$", "", a._txt(h1)).strip() if h1 else ""
+    pic = next((i["src"] for i in soup.select("img[src*='system.spektrix.com']")), "")
+    hs = soup.select("h2.event-item-title")
+    for h in hs:
+        near = []   # the words from this day to the next one
+        for t in h.find_all_next(string=True):
+            if t.find_parent("h2") in hs and t.find_parent("h2") is not h:
+                break
+            near.append(" ".join(t.split()))
+        m = _re.search(r"(\w+ \d{1,2}, 20\d\d)\s*\|\s*(\d{1,2}:\d\d [AP]M)", " ".join(near))
+        if not m or not name:
+            continue
+        which = next((x for x in near if _re.search(r"(?i)all teams|showcase| & ", x)), "") if name == "The Heat" else ""
+        items.append(("The Improv Centre", a._day(m.group(1), today), a._clock(m.group(2)), name + (": " + _re.split(r" \| |: Players", _re.sub(r" \([^)]*\)", "", which))[0] if which else ""), SHOP + str(number), pic, "", "", ""))
+    return _out(items, today, True)
 
 
 def parse_roxy(text, today):
@@ -606,6 +635,7 @@ SOURCES = [
     {"name": "Blue Light Studio (Eventbrite)", "parser": parse_bluelight, "urls": ["https://www.eventbrite.ca/o/blue-light-sessions-and-jumpattack-records-11058569886"], "may_be_empty": True},
     {"name": "Comedy After Dark (own calendar)", "parser": lambda t, d: _comedy(_clean_titles(readers.google_calendar("Comedy After Dark", "https://comedyafterdark.ca/upcoming-shows"), r"(?i)no shows|cancelled|closed"))(t, d), "urls": ["https://calendar.google.com/calendar/ical/comedy2go.ca%40gmail.com/public/basic.ics"], "may_be_empty": True},
     {"name": "The Show Cellar (own page)", "parser": parse_comedydept, "urls": ["https://www.thecomedydepartment.com/vancouver-shows/"]},
+    *[{"name": f"The Improv Centre (ticket shop, show {n})", "parser": lambda t, d, n=n: parse_improv(t, d, n), "urls": [SHOP + str(n)], "browser": True, "may_be_empty": True} for n in IMPROV],
     {"name": "Anvil Theatre (Massey's list)", "parser": parse_massey, "urls": ["https://www.masseytheatre.com/events/category/theatre-events/"], "may_be_empty": True},
     {"name": "Chilliwack Cultural Centre (own list)", "parser": parse_chilliwack, "urls": ["https://www.chilliwackculturalcentre.ca/events"], "browser": True},
     {"name": "AdmitOne (the city's list)", "parser": parse_admitone, "urls": ["https://gateway.admitone.com/embed/live-events?city=Vancouver"]},
@@ -618,9 +648,4 @@ SOURCES = [
 
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # vancouverbc/captures/, and `python3 new_city.py readers vancouverbc` says which reader fits.
-CAPTURE = [
-    ("improv-l", "https://purchase.theimprovcentre.ca/"),
-    ("improv-618", "https://purchase.theimprovcentre.ca/EventAvailability?EventId=618"),
-    ("improv-671b", "https://purchase.theimprovcentre.ca/EventAvailability?EventId=671", "browser"),
-    ("improv-heat", "https://purchase.theimprovcentre.ca/EventAvailability?EventId=11001", "browser"),
-]
+CAPTURE = []
