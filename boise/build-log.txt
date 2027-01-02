@@ -12,13 +12,15 @@ Boise: build for 2027-01-02
   Sapphire Room (calendar): 64 shows
   Boise Brewing (calendar): 10 shows
   Liquid Laughs Underground (calendar): 15 shows
+  The Comedy Lounge (calendar): 21 shows
+  CSz Boise (Crowdwork): 19 shows
   Telaya Wine Co. (calendar): 1 shows
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
   Ticketmaster: 124 events -> 39 matched to venue rows, 80 added
-  Tidied titles: 368 rows -> 330
+  Tidied titles: 408 rows -> 369
   Show kinds: {'other': 5, 'comedy': 1}
   Ticketmaster: 4 resale-only links replaced with the venue's own page
-  Multi-show nights: 1 row(s) carry more than one show time (early + late)
+  Multi-show nights: 3 row(s) carry more than one show time (early + late)
   Address kept: 2027-01-08-9th-st-parallel-shrek-rave -> 2027-01-08-9th-st-parallel-at-knitting-factory-shrek-rave
   Address kept: 2027-01-09-9th-st-parallel-withstand-the-sands-album-release-party -> 2027-01-09-9th-st-parallel-at-knitting-factory-withstand-the-sands-album-release-party
   Address kept: 2027-01-09-neurolux-falkons-sunsmith -> 2027-01-09-neurolux-lounge-falkons-sunsmith
@@ -50,35 +52,39 @@ Boise: build for 2027-01-02
   Address kept: 2027-05-11-9th-st-parallel-marc-scibilia-buffalo-summer-world-tour-2027 -> 2027-05-11-9th-st-parallel-at-knitting-factory-marc-scibilia-buffalo-summer-world-tour-2027
   Address kept: 2027-05-17-treefort-music-hall-haute-freddy -> 2027-05-17-treefort-music-hall-haute-and-freddy
   Address kept: 2027-06-05-morrison-center-jim-jefferies-son-of-a-carpenter-tour -> 2027-06-05-morrison-center-for-the-performing-arts-jim-jefferies-son-of-a-carpenter-tour
-  Address kept: 2027-06-16-outlaw-field-chicago-garden-suite -> 2027-06-16-outlaw-field-at-the-idaho-botanical-garden-chicago-garden-suite
-  Address kept: 2027-06-19-outlaw-field-cody-jinks-garden-suite -> 2027-06-19-outlaw-field-at-the-idaho-botanical-garden-cody-jinks-garden-suite
+  Address kept: 2027-06-16-outlaw-field-chicago -> 2027-06-16-outlaw-field-at-the-idaho-botanical-garden-chicago-garden-suite
+  Address kept: 2027-06-19-outlaw-field-cody-jinks -> 2027-06-19-outlaw-field-at-the-idaho-botanical-garden-cody-jinks-garden-suite
   Address kept: 2027-06-28-morrison-center-donny-osmond-crazy-horses-2027-summer-tour -> 2027-06-28-morrison-center-for-the-performing-arts-donny-osmond-crazy-horses-2027-summer-tour
+  Address kept: 2027-09-05-albertsons-stadium-forrest-frank-the-jesus-generation -> 2027-09-05-albertsons-stadium-forrest-frank-the-jesus-generation-official-ticket-hotel-packages
   Address kept: 2027-09-16-morrison-center-brad-williams-the-big-small-tour -> 2027-09-16-morrison-center-for-the-performing-arts-brad-williams-the-big-small-tour
-  Addresses kept: 35 show(s) whose title changed since the last feed
-  Vivid: 229 catalog nights at our rooms -> 121 resale links
-  Vivid venues we don't carry (top): Memorial Stadium Boise 48; Idaho Central Arena 28; Boise Little Theater 22; Music Theatre of Idaho 17; D&B Supply Arena 5; Outlaw Field at the Idaho Botanical Garden 3; Roadhouse at The Mill 2; The Comedy Lounge - Boise 2; Canyon County Fairgrounds 2
-  Affiliate links: 57 Ticketmaster, 121 Vivid resale, of 326 shows
-  Affiliate audit: 57 tracked link(s); 0 need a look
+  Addresses kept: 36 show(s) whose title changed since the last feed
+  Vivid: 234 catalog nights at our rooms -> 125 resale links
+  Vivid venues we don't carry (top): Memorial Stadium Boise 48; Idaho Central Arena 28; Boise Little Theater 22; Music Theatre of Idaho 17; D&B Supply Arena 5; Roadhouse at The Mill 2; Canyon County Fairgrounds 2
+  Affiliate links: 55 Ticketmaster, 125 Vivid resale, of 363 shows
+  Affiliate audit: 55 tracked link(s); 0 need a look
   HEALTH: venue Liquid Laughs Underground, kind short, scraped 15, furthest 2027-01-22, days 20
   band edits: 5
-  Act keys: 304 rows with acts, 1 first seen today (1 upcoming)
+  Act keys: 334 rows with acts, 31 first seen today (31 upcoming)
   note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/braided-waves-night-skill-the-neur
   note: posters: 8 show(s) had only a stock photo and get the default card
   Posters: 60 show(s) had none, 16 still do; 30 page(s) opened; {"the room's page": 13, "the show's own page": 52}
   Posters still missing: Hap Hap Lounge 4, Shrine Social Club 4, Knitting Factory 4, 9th St. Parallel 3, Morrison Center 1
   Picks: 5 candidates, 5 with a Deezer match; top buzz: YDG (1,271); Candlelight: Queen vs ABBA (1,054); Candlelight: Tribute to Adel (1,054); Candlelight: Disney Love Son (1,054); Hell's Belles (172)
-  Map: 25 of 25 rooms have a spot
-Archive: +1 new past show(s), 7 total in archive.json
-  Pages: 328 show pages, 25 venue pages; 0 festival pages; hubs tonight 5, week 22, weekend 8 (/boise)
-Wrote 326 Boise shows across 22 venues ({'venue feed': 246, 'ticketmaster': 80}); 25 rooms in venues.json
+  Map: 26 of 26 rooms have a spot
+  News: 1 new line(s): 2 new venues on the calendar: CSz Boise and The Comedy Lounge.
+Archive: +1 new past show(s), 8 total in archive.json
+  Pages: 365 show pages, 26 venue pages; 1 festival pages; hubs tonight 6, week 25, weekend 9 (/boise)
+Wrote 363 Boise shows across 24 venues ({'venue feed': 283, 'ticketmaster': 80}); 26 rooms in venues.json
       78  Shrine Social Club
       64  Sapphire Room
       37  Knitting Factory
       26  Treefort Music Hall
       21  Morrison Center
-      16  The Egyptian Theatre
+      19  CSz Boise
+      19  The Comedy Lounge
       15  Liquid Laughs Underground
       15  Neurolux
+      15  The Egyptian Theatre
       10  Boise Brewing
       10  9th St. Parallel
        7  Visual Arts Collective
