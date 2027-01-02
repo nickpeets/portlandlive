@@ -164,7 +164,7 @@ def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and 
     def line(t, y, mk, n, fill, mw=920):
         while n > 20 and d.textlength(t, font=mk(n)) > mw: n -= 1
         d.text((540, y), t, font=mk(n), fill=fill, anchor="ms")
-    line(f"On this day in {the(i['city'].title())}", 564, bar, 42, AMB)
+    line(f"On this day in {the(proper(i['city']))}", 564, bar, 42, AMB)
     ws = i["artist"].split()
     if d.textlength(i["artist"], font=tp._font(64)) > 936 and len(ws) > 1:
         k = min(range(1, len(ws)), key=lambda k: max(d.textlength(" ".join(q), font=tp._font(60)) for q in (ws[:k], ws[k:])))
