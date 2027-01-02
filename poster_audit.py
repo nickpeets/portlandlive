@@ -82,8 +82,10 @@ def sources(i):
     for k in ("data-src", "data-lazy-src", "data-image", "data-original", "src"):
         if i.get(k) and not i[k].startswith("data:"):
             yield i[k]
-    if i.get("srcset") or i.get("data-srcset"):
-        yield (i.get("srcset") or i["data-srcset"]).split(",")[0].split()[0]
+    for k in ("srcset", "data-srcset"):
+        first = (i.get(k) or "").split(",")[0].split()
+        if first and not first[0].startswith("data:"):
+            yield first[0]
 
 
 def look(text, url, shows):
@@ -165,9 +167,18 @@ def room(name, rows, home):
             break
     st = [x.get("status") or "" for x in site.pages]
     out["result"] = ("pictures we miss" if found else "no match found" if "read" in st
-                     else "site says no" if any(x in ("robots.txt says no", "refused", "left alone") for x in st) else "could not open")
+                     else "site says no" if any(x in ("robots.txt says no", "refused") for x in st) else "left alone" if "left alone" in st else "could not open")
     seen = list({e[0]: e for e in every}.values())
     return dict(out, found=found, pages=site.pages, gaps=names[:8], pictures=seen[:40])
+
+
+def one(name, rows, home):
+    """One room's trouble never stops the rest."""
+    try:
+        return room(name, rows, home)
+    except Exception as e:
+        return {"shows": len(rows), "none": sum(blank(s) == "none" for s in rows), "stock": sum(blank(s) == "stock" for s in rows),
+                "result": "could not open", "found": {}, "pages": [], "pictures": [], "error": f"{type(e).__name__}: {str(e)[:120]}"}
 
 
 def main(key):
@@ -181,7 +192,7 @@ def main(key):
     for s in rows:
         by[s["venue"]].append(s)
     with ThreadPoolExecutor(6) as ex:
-        res = dict(zip(by, ex.map(lambda v: room(v, by[v], homes.get(v) or ""), by)))
+        res = dict(zip(by, ex.map(lambda v: one(v, by[v], homes.get(v) or ""), by)))
     os.makedirs(os.path.join(HERE, "og", "poster-audit"), exist_ok=True)
     with open(os.path.join(HERE, "og", "poster-audit", key + ".json"), "w", encoding="utf-8") as f:
         json.dump(dict(sorted(res.items())), f, indent=1, ensure_ascii=False)
