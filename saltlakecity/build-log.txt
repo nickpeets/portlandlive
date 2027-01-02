@@ -22,7 +22,7 @@ Salt Lake City: build for 2027-01-02
   Aces High Saloon (calendar): 21 shows
   The Pearl on Main (calendar): 30 shows
   The Westerner (calendar): 3 shows
-  A Bar Named Sue + A Bar Named Sue on State (calendar): 26 shows
+  A Bar Named Sue + A Bar Named Sue on State (calendar): 14 shows
   note: next-month button failed (TimeoutError); kept 1 month(s)
   Liquid Joe's (browser): 9 shows
   The Comedy Bar Park City (Eventbrite): 12 shows
@@ -31,10 +31,11 @@ Salt Lake City: build for 2027-01-02
   Clubhouse on South Temple (calendar): 6 shows
   Hopkins Brewing Company (calendar): 10 shows
   AEG feed 376: 76 shows
+  WARN: Ticketmaster: fetch failed on page 0: HTTPError: HTTP Error 429: Too Many Requests
   Further Out: 0 Ticketmaster events; rooms we don't carry: 
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 1 skipped as cancelled/offsale
   Ticketmaster: 264 events -> 109 matched to venue rows, 144 added
-  Tidied titles: 1203 rows -> 1015
+  Tidied titles: 1191 rows -> 1003
   Show kinds: {'other': 14, 'comedy': 5}
   Ticketmaster: 23 resale-only links replaced with the venue's own page
   Multi-show nights: 80 row(s) carry more than one show time (early + late)
@@ -53,21 +54,21 @@ Salt Lake City: build for 2027-01-02
   Addresses kept: 10 show(s) whose title changed since the last feed
   Vivid: 594 catalog nights at our rooms -> 400 resale links
   Vivid venues we don't carry (top): Young Living Centre Stage - Hale Centre Theatre 251; The Ballpark at America First Square 78; Ruth and Nathan Hale Theater - Lindsay Legacy Theater 65; Sorensen Legacy Jewel Box Stage 51; Lindquist Field 48; Miller Family Beehive Stage - Hale Centre Theatre 47; Peery's Egyptian Theatre 42; SCERA Center for the Arts 32; Pioneer Theatre Company 29; Rose Wagner Performing Arts Center - Jeanne Wagner Theatre 26; The Theater at Mount Jordan 24; Huntsman Center 22; Ruth and Nathan Hale Theater - Grand Theater 18; Salt Lake Masonic Temple 14; Weber County Ice Sheet 11; Lifetime Activities Center Bruin Arena 10; UCCU Center 8; Dee Events Center 8; Utah State Fairgrounds - Days of 47 Arena 5; Weber State University - Val A Browning Center for the Performing Arts 5; The Great Saltair 4; The Grand America Hotel 4; Lehi Round-Up Rodeo Grounds 4; Noorda Center for the Performing Arts 3; Mountain America Exposition Center 3; Uintah County Western Park 3; Ogden Amphitheatre 2; Eccles Center 2; W M Butterfield Park 2; Austad Auditorium 2
-  Affiliate links: 70 Ticketmaster, 400 Vivid resale, of 925 shows
+  Affiliate links: 70 Ticketmaster, 400 Vivid resale, of 913 shows
   Affiliate audit: 70 tracked link(s); 0 need a look
   band edits: 5
-  Act keys: 863 rows with acts, 11 first seen today (11 upcoming)
+  Act keys: 852 rows with acts, 0 first seen today (0 upcoming)
   note: posters: 3 show(s) had only a stock photo and get the default card
-  Posters: 45 show(s) had none, 42 still do; 10 page(s) opened; {"the room's page": 4, "the show's own page": 2}
-  Posters still missing: Aces High Saloon 21, Hopkins Brewing Company 10, A Bar Named Sue 6, A Bar Named Sue on State 3, Kingsbury Hall 2
+  Posters: 37 show(s) had none, 37 still do; 8 page(s) opened; {"the room's page": 3}
+  Posters still missing: Aces High Saloon 21, Hopkins Brewing Company 10, A Bar Named Sue 3, Kingsbury Hall 2, A Bar Named Sue on State 1
   Picks: 8 candidates, 3 with a Deezer match; top buzz: Wolves in the Throne Room (w (12,736); Video Games Live (39); Burial Site (w/ Moon Wizard, (2); Club 90s Presents The Body B (0); Rachmaninoff's Symphony No.  (0)
   Map: 44 of 44 rooms have a spot
 Archive: +0 new past show(s), 30 total in archive.json
-  Pages: 935 show pages, 44 venue pages; 0 festival pages; hubs tonight 17, week 53, weekend 18 (/saltlakecity)
-  Sitemap: 974 urls
+  Pages: 923 show pages, 44 venue pages; 0 festival pages; hubs tonight 17, week 53, weekend 18 (/saltlakecity)
+  Sitemap: 962 urls
 Wrote saltlakecity/newsletter/latest.html (6 nights, 3 pictures, 4 comedy, 0 Liner Notes)
 Wrote saltlakecity/tonight/posts.json (8 nights)
-Wrote 925 Salt Lake City shows across 44 venues ({'venue feed': 832, 'ticketmaster': 93}); 44 rooms in venues.json
+Wrote 913 Salt Lake City shows across 44 venues ({'venue feed': 820, 'ticketmaster': 93}); 44 rooms in venues.json
      155  Wiseguys Comedy Club
       87  Kilby Court
       72  The Complex
@@ -86,15 +87,15 @@ Wrote 925 Salt Lake City shows across 44 venues ({'venue feed': 832, 'ticketmast
       17  International Artist Lounge
       17  The Commonwealth Room
       16  The Union
-      14  A Bar Named Sue
-      12  A Bar Named Sue on State
       12  The Comedy Bar Park City
       10  Hopkins Brewing Company
       10  Kingsbury Hall
        9  Liquid Joe's
        9  Maverik Center
        9  Delta Center
+       8  A Bar Named Sue
        7  Utah First Credit Union Amphitheatre
+       6  A Bar Named Sue on State
        6  Clubhouse on South Temple
        5  Leatherheads Sports Bar
        4  Velour Live Music Gallery
