@@ -2,7 +2,7 @@
 --
 -- A member asks for a band to come play the city they live in. One per person per band, and it counts only for their
 -- own home city, so "12 people in Seattle asked" is 12 members who call Seattle home. It's interest, not attendance:
--- never word it as "would go". The tour game (assets/tour-game.js) and band pages both use it. Playing the game saves nothing.
+-- never word it as "would go". Band pages use it.
 --
 -- Nobody sees who asked, only how many. Deleting an account takes its rows.
 -- Run once, in full, in the Supabase SQL Editor, BEFORE the site code goes out. Re-running is safe.

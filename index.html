@@ -534,7 +534,6 @@ html.ros-app .mw-line{color:#3a2a1e}
 .bp-bar{height:12px;border-radius:6px;background:var(--rust);display:block}
 .bp-rc{font-family:'Oswald',sans-serif;font-size:13px;color:var(--cream);opacity:.85}
 .bask{margin:12px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;color:var(--cream);font:400 17px/1.4 Bitter,Georgia,serif}.bask p{flex-basis:100%;margin:4px 0 0;color:inherit}.bask p:empty{display:none}.bask-b{min-height:44px;border:1.5px solid currentColor;border-radius:22px;background:none;color:inherit;font:600 17px/1.2 Oswald,sans-serif;cursor:pointer;padding:6px 16px}.bask-b.on{background:#1f6a45;border-color:#1f6a45;color:#fff}
-.tstrip{display:block;max-width:560px;margin:22px 0;padding:16px 18px;border-radius:14px;background:#ead9b0;color:#2b2420;text-decoration:none}.tstrip b{display:block;font:400 21px/1.15 'Alfa Slab One',serif}.tstrip-r{display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;background:radial-gradient(circle,#7a5b3a 2px,transparent 2.5px) 0 50%/11px 6px repeat-x}.tstrip-r img{width:32px;height:auto;padding:0 3px;background:#ead9b0;box-sizing:content-box}.tstrip-t{font:600 19px/1.2 Oswald,sans-serif;color:#9a3c17}.tstrip:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .bp-chips{display:flex;flex-wrap:wrap;gap:8px}
 .bp-chip{background:var(--cream);color:var(--forest);border-radius:999px;padding:6px 14px;font-family:'Alfa Slab One',serif;font-size:14px;text-decoration:none;box-shadow:0 3px 8px rgba(20,40,30,.15)}
 .bp-chip:hover{background:#fff8ea}
@@ -2106,7 +2105,6 @@ html[data-sky="stars"] .results-wrap{background:none}
           <option value="outoftown" id="phoneBrowseFar">Further Out</option>
           <option value="history">On This Day</option>
           <option value="stories" id="phoneBrowseStories" hidden>Liner Notes</option>
-          <option value="tour">Plan a tour</option>
           <option value="heat" id="phoneBrowseHeat" hidden>Heating Up</option>
           <optgroup label="Go to a day" id="phoneBrowseDays"></optgroup>
         </select>
@@ -2183,7 +2181,6 @@ html[data-sky="stars"] .results-wrap{background:none}
           <option value="allages">All Ages</option>
           <option value="festivals" id="browseFestivals" hidden>Festivals</option>
           <option value="outoftown" id="browseFar">Further Out</option>
-          <option value="tour">Plan a tour</option>
         </select>
       </div>
       </div>
@@ -4860,7 +4857,6 @@ async function renderBandRoute(slug){
     + '<div class="bp-stat"><b>' + roomList.length + '</b><span>room' + (roomList.length === 1 ? '' : 's') + ' played</span></div>'
     + '<div class="bp-stat"><b>' + rooms[roomList[0]] + '×</b><span>at ' + esc(bpShortVenue(roomList[0]) || roomList[0]) + '</span></div>'
     + '</div>';
-  h += tourStrip(name, slug);
   if(roomList.length > 1){
     const max = rooms[roomList[0]];
     h += '<h3 class="bp-sec">Where they play</h3><div class="bp-rooms">'
@@ -5033,10 +5029,10 @@ async function venueClaimMark(name, h2, kick, host){
   if(CLAIM_FOR === 'venue:' + vs && !CLAIM_OPENED){ CLAIM_OPENED = true; claimPop(name, vs, 'venue'); }
   return ver;
 }
-// ===== BRING THEM HERE, AND THE TOUR PLANNER (Jan 1 2027) =====
+// ===== BRING THEM HERE (Jan 1 2027) =====
 // Nick, on regional bands touring: "I think it needs to be a feature". A member asks for a band to play the city they call
 // home; the page shows how many asked, by city. It's interest, so never "would go". supabase/schema-band-asks.sql.
-// The planner is assets/tour-game.js. Until that SQL is run the ask buttons stay hidden and the planner still works.
+// Fans ask, bands plan (Nick): nothing here lets a fan plan a tour. Until that SQL is run the button stays hidden.
 async function bandAsks(name){
   const sb = await laterClient(); if(!sb) return null;
   const r = await safeRpc(sb.rpc('band_asks_for', { p_key: ArtistResolver.actKey(name) }));
@@ -5068,46 +5064,6 @@ async function mountBandAsk(host, name, slug, upHere){
     if(say === 'ok'){ await mountBandAsk(host, name, slug, upHere); const n = host.querySelector('.bask-b'); if(n) n.focus({preventScroll: true}); return; }
     b.disabled = false; host.querySelector('.bask-m').textContent = say;
   });
-}
-// The way in from a band page: a small piece of road with the open cities on it (Nick wasn't sure about a plain link).
-function tourStrip(name, slug){
-  const k = Object.keys(CITIES), at = Math.max(0, k.indexOf(currentCity()));
-  return '<a class="tstrip" href="#/tour/' + encodeURIComponent(slug) + '"><b>Where should they play next?</b><span class="tstrip-r" aria-hidden="true">' + k.slice(at).concat(k.slice(0, at)).slice(0, 5).map(c => '<img src="/assets/drop-' + c + '.png" alt="">').join('') + '</span><span class="tstrip-t">Plan a tour \u2192</span></a>';
-}
-let TOUR_JS = null;
-function loadTourGame(){
-  if(!TOUR_JS) TOUR_JS = new Promise(function(ok, no){
-    const s = document.createElement('script'); s.src = '/assets/tour-game.js?v=20270101b'; s.onload = ok; s.onerror = function(){ TOUR_JS = null; s.remove(); no(); };
-    document.head.appendChild(s);
-  });
-  return TOUR_JS;
-}
-async function renderTourRoute(slug){
-  $('#resultCount').textContent = ''; clearTogglePills();
-  try{ document.title = 'Plan a tour \u2014 Rain Or Shows'; }catch(_){}
-  const wrap = $('#results'), here = () => { const r = parseRoute(); return r.type === 'tour' && r.slug === slug; };
-  try{ await loadTourGame(); }catch(_){ if(here()) subPage('The map didn\u2019t load', '<p class="sub-lead">Check your connection and reload.</p>'); return; }
-  const find = list => { for(const s of list) for(const n of showActs(s)) if(bandSlug(n) === slug) return n; return ''; };
-  let band = slug ? find(state.shows) : '';
-  if(slug && !band){ try{ band = find(((await loadArchive()) || {}).shows || []); }catch(_){} }
-  if(slug && !band) band = slug.replace(/-/g, ' ').slice(0, 40).replace(/\b[a-z]/g, c => c.toUpperCase());   // a band only another city lists
-  if(!here()) return;
-  TourGame.mount(wrap, { cities: CITIES, band: band, end: function(box, run){
-    const city = homeCity(), canAsk = run.named, s = run.named ? bandSlug(run.band) : '';
-    box.innerHTML = '<h2>' + (canAsk ? 'Now make it real' : 'Now pass it on') + '</h2><p>' + (canAsk ? 'Ask for ' + esc(run.band) + ' where you live. Bands can see how many people asked.' : 'Send it to friends in other towns. They can ask for the band where they live.') + '</p>'
-      + (canAsk ? '<button type="button" class="tg-go" data-ask>Bring them to ' + esc(cityThe(city)) + '</button><p class="tg-msg" role="status"></p>' : '')
-      + '<button type="button" class="' + (canAsk ? 'tg-ghost' : 'tg-go') + '" data-share>Share this tour</button>';
-    const ask = box.querySelector('[data-ask]'), msg = box.querySelector('.tg-msg');
-    const done = () => { ask.textContent = 'You asked for them \u2713'; ask.classList.add('done'); ask.disabled = true; msg.textContent = ''; };
-    if(ask) bandAsks(run.band).then(function(rows){ if(!rows) ask.hidden = true; else if(rows.some(x => x.mine)) done(); });
-    if(ask) ask.addEventListener('click', async function(){
-      ask.disabled = true; const say = await bandAskSet(run.band, true);
-      if(say === 'ok') done(); else { ask.disabled = false; msg.textContent = say; }
-    });
-    box.querySelector('[data-share]').addEventListener('click', function(){
-      shareUrl('https://rainorshows.com' + cityBase() + '/#/tour' + (s ? '/' + encodeURIComponent(s) : ''), (run.named ? run.band + ' on tour' : 'A tour') + ': ' + run.names.join(', '), 'Share this tour');
-    });
-  } });
 }
 // ===== BAND CLAIMS AND SAVED MERCH (Jan 1 2027) =====
 // Nick: ask about merch "when we are verifying the band", then "do you plan on buying merch? Let the band know"
@@ -6235,9 +6191,6 @@ function parseRoute(){
   // Band pages (Dec 11 2026): #/band/<slug>, every act in the feed and archive.
   m = /^#\/band\/([^?#\/]+)/.exec(h);
   if(m) return {type:'band', slug: decodeURIComponent(m[1])};
-  // The tour planner (Jan 1 2027): #/tour, or #/tour/<band slug> for that band.
-  m = /^#\/tour(?:\/([^?#\/]+))?\/?$/.exec(h);
-  if(m) return {type:'tour', slug: decodeURIComponent(m[1] || '')};
   if(/^#\/festivals\/?$/.test(h)) return {type:'festivals'};
   if(/^#\/venues\/?$/.test(h)) return {type:'venues'};
   // Profile pages (Stage 10 Part 2): #/u/<handle>. The handle charset is
@@ -6477,7 +6430,6 @@ async function router(){
   if(route.type === 'terms'){ renderStaticPage('terms'); return; }
   if(route.type === 'festival'){ await renderFestivalRoute(route.slug); return; }
   if(route.type === 'band'){ await renderBandRoute(route.slug); return; }
-  if(route.type === 'tour'){ await renderTourRoute(route.slug); return; }
   if(route.type === 'festivals'){
     if(!state.festivals && $('#festivalsToggle')) $('#festivalsToggle').click(); else render();
     return;
@@ -14010,7 +13962,6 @@ $('#phoneBrowse').addEventListener('change', e => {
   if(v === 'all' || !v){ goHome(); return; }
   if(v === 'stories'){ location.hash = '#/stories'; return; }
   if(v === 'history'){ location.hash = '#/history'; return; }
-  if(v === 'tour'){ e.target.value = ''; location.hash = '#/tour'; return; }
   if(v === 'heat'){ e.target.value = ''; const b = document.querySelector('#results [data-heat-on]'); if(b) b.click(); return; }
   if(/^day:/.test(v)){ e.target.value = ''; goToDay(v.slice(4)); return; }
   const t = ids[v] && document.getElementById(ids[v]);
@@ -14019,7 +13970,6 @@ $('#phoneBrowse').addEventListener('change', e => {
 $('#browseSelect').addEventListener('change', e => {
   const v = e.target.value;
   const on = id => $('#' + id).classList.contains('on');
-  if(v === 'tour'){ e.target.value = ''; location.hash = '#/tour'; return; }
   if(v === 'picks'){ if(!on('picksToggle')) $('#picksToggle').click(); }
   else if(v === 'allages'){ if(!on('allAgesToggle')) $('#allAgesToggle').click(); }
   else if(v === 'festivals'){ if(!on('festivalsToggle')) $('#festivalsToggle').click(); }
@@ -14380,10 +14330,6 @@ function rosShareShow(show){
   var url = rosShowUrl(show);
   var when = show.date ? (typeof wiFriendlyDate === 'function' ? wiFriendlyDate(show.date) : show.date) : '';
   var text = (show.title || 'Live music') + (show.venue ? ' at ' + show.venue : '') + (when ? ', ' + when : '');
-  shareUrl(url, show.title || 'Rain Or Shows', 'Share this show');
-}
-// The app's share sheet, the browser's, or a copied link.
-function shareUrl(url, title, dialog){
   function say(m){ if(typeof flashStub === 'function') flashStub(m); }
   function copy(){
     var done = function(){ say('Link copied — paste it anywhere.'); };
@@ -14399,12 +14345,12 @@ function shareUrl(url, title, dialog){
   }
   var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
   if(P && typeof P.share === 'function'){
-    P.share({ title: title, url: url, dialogTitle: dialog })
+    P.share({ title: show.title || 'Rain Or Shows', url: url, dialogTitle: 'Share this show' })
       .catch(function(err){ if(!/cancel/i.test(String(err && (err.message || err)))) copy(); });
     return;
   }
   if(navigator.share){
-    navigator.share({ title: title, url: url })
+    navigator.share({ title: show.title || 'Rain Or Shows', url: url })
       .catch(function(err){ if(!(err && err.name === 'AbortError')) copy(); });
     return;
   }
@@ -19938,7 +19884,6 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No ' + e(CITIES[currentCity()].name) + ' dates right now. Follow and we’ll tell you when they add one.</div>')
       + festBandHtml(fests, name)
-      + tourStrip(name, slug)
       + '<div data-ap-bphotos></div>'
       // Past shows live on the website's band page (Dec 29 2026, Nick: the list "doesn't look good on the app").
       + (past.length && appWebUrl() ? '<a class="ap-web" href="' + e(appWebUrl('#/band/' + slug)) + '" target="_blank" rel="noopener">See ' + past.length + ' past show' + (past.length === 1 ? '' : 's') + ' on rainorshows.com <span aria-hidden="true">↗</span></a>' : '')
