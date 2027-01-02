@@ -15,7 +15,7 @@ LISTED = False              # new_city.py open turns this on
 VIVID_ZIPS = ('836', '837')   # resale links: ticket catalog rows in these ZIP areas
 VIVID_ALIASES = {          # the ticket catalog's spelling -> ours, from the build log
     "Knitting Factory Concert House Boise": "Knitting Factory", "9th St Parallel at Knitting Factory Concert House Boise": "9th St. Parallel", "Boise State University Special Events Center": "Special Events Center",
-    "The Comedy Lounge - Boise": "The Comedy Lounge", "Swayne Auditorium at Northwest Nazarene University": "The Brandt Center",
+    "The Comedy Lounge - Boise": "The Comedy Lounge", "Outlaw Field at the Idaho Botanical Garden": "Outlaw Field", "Swayne Auditorium at Northwest Nazarene University": "The Brandt Center",
 }
 PICK_ROOMS = {"ExtraMile Arena", "Albertsons Stadium", "Idaho Central Arena", "Ford Idaho Center Arena", "Ford Idaho Center Amphitheater", "Morrison Center", "Outlaw Field", "Knitting Factory", "Revolution Concert House",
               "Treefort Music Hall", "The Egyptian Theatre", "Shrine Social Club", "Neurolux", "9th St. Parallel", "Visual Arts Collective", "The Comedy Lounge"}          # the big rooms, for Nick's Picks
@@ -41,6 +41,7 @@ VENUES = {
     "Albertsons Stadium": ("Boise State", "1400 Bronco Ln, Boise, ID 83706", "https://broncosports.com/"),
     "Boise Brewing": ("Downtown", "521 W Broad St, Boise, ID 83702", "https://boisebrewing.com/"),
     "The Brandt Center": ("Nampa", "707 Fern St, Nampa, ID 83686", "https://nnu.edu/brandt-center/"),
+    "CSz Boise": ("Morris Hill", "5420 W Franklin Rd, Boise, ID 83705", "https://www.boisecomedy.com/"),
     "The Comedy Lounge": ("Vista", "2417 Bank Dr, Boise, ID 83705", "https://comedyloungeboise.com/shows/"),
     "The Egyptian Theatre": ("Downtown", "700 W Main St, Boise, ID 83702", "https://egyptiantheatre.net/"),
     "ExtraMile Arena": ("Boise State", "1401 Bronco Ln, Boise, ID 83706", "https://www.extramilearena.com/"),
@@ -279,6 +280,49 @@ def parse_liquid(text, today):
     return _out(items, today, comedy=True)
 
 
+_CL_IMG = "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/"
+# The Comedy Lounge moved to a new website on Jan 2 2027, and only the first of these was on it yet. The rest are the headliners its
+# old page was selling that day: (name, month, days, times, picture). Drop the list once the new site has them.
+_CL = [
+    ("Daniel Eachus", 1, (7, 8, 9), ("7:00 PM",), "6f56386f-2978-4c6c-b2ea-8b6c69b4f62b/6+%283%29.png"),
+    ("Wyatt Cote", 1, (14, 15, 16), ("7:00 PM",), "dbc05184-272e-48a5-8e2d-c54509dafcce/7+%282%29.png"),
+    ("Jeffrey Keller", 1, (22, 23), ("7:00 PM", "9:15 PM"), "78fa10c9-9d16-45b2-a437-8955a7e61799/8+%282%29.png"),
+    ("Rudy Pavich", 1, (29, 30), ("7:00 PM",), "a1268179-aeb1-42b1-ba6a-ce19d018a693/9+%282%29.png"),
+    ("Robert Baril", 2, (4, 6, 7), ("7:00 PM",), "144bcb32-6fd1-4f55-b44a-466e5bd4961e/10+%282%29.png"),
+    ("Jim Perry", 2, (11, 12, 13), ("7:00 PM",), "8b4d83bb-d125-4b75-bb30-7d4e16b47bb9/11+%282%29.png"),
+    ("Michael Longfellow", 2, (19, 20, 21), ("7:00 PM",), "9f6959e8-18cf-4467-9f6c-6e4d5b57e9dc/Michael+Longfellow+Square.png"),
+]
+
+
+def parse_comedylounge(text, today):
+    """The Comedy Lounge's list: each show with its nights. Its new site still holds the builder's sample shows; those are skipped."""
+    import datetime as _dt
+    a, items, page = _a(), [], "https://comedyloungeboise.com/shows/"
+    pics = {n: _CL_IMG + p for n, _, _, _, p in _CL}
+    for c in a._soup(text).select("li.show-single"):
+        link, im, price = c.select_one("h2 a[href]"), c.select_one("img[src]"), _re.search(r"\$[\d.]+", a._txt(c.select_one(".show-price")))
+        t = a._txt(link)
+        if not link or _re.search(r"(?i)sample|^(?:postponed|cancel)", t + " " + link["href"]):
+            continue
+        for w in c.select(".show-dates span > time[datetime]"):
+            if _re.search(r"(?i)postponed|cancel", " ".join(w.parent.get("class") or [])):
+                continue
+            d, when = _iso(w["datetime"])
+            pic = im["src"] if im and "show-missing" not in im["src"] else pics.get(t, "")
+            items.append(("The Comedy Lounge", d, when, t, link["href"], pic, "", price.group(0) if price else "", link["href"]))
+    have = {(i[3].lower(), i[1]) for i in items}
+    for n, mon, days, times, pic in _CL:
+        for d in (_dt.date(2027, mon, x) for x in days):
+            if (n.lower(), d) not in have:
+                items += [("The Comedy Lounge", d, t, n, page, _CL_IMG + pic, "", "", page) for t in times]
+    return _out(items, today, comedy=True)
+
+
+def parse_csz(text, today):
+    """CSz Boise (ComedySportz and friends), from its ticket seller's list."""
+    return [r for r in _a()._sv()._crowdwork_rows(text, today, "CSz Boise") if not _re.search(r"(?i)\bclass|workshop|tryout|camp\b|audition|private|donat", r["title"])]
+
+
 _PHIL = {"the morrison center for the performing arts": "Morrison Center", "boise state special events center (spec)": "Special Events Center", "the egyptian theatre": "The Egyptian Theatre", "the hemingway center": "Hemingway Center"}
 
 
@@ -346,6 +390,8 @@ SOURCES = [
     {"name": "Sapphire Room (calendar)", "parser": squarespace("Sapphire Room", "https://www.sapphireboise.com", skip=_re.compile(r"(?i)halloween")), "urls": ["https://www.sapphireboise.com/events?format=json"]},
     {"name": "Boise Brewing (calendar)", "parser": squarespace("Boise Brewing", "https://boisebrewing.com", _re.compile(r"(?i)^live music:"), _re.compile(r"(?i)^live music:\s*")), "may_be_empty": True, "urls": ["https://boisebrewing.com/events?format=json"]},
     {"name": "Liquid Laughs Underground (calendar)", "parser": parse_liquid, "urls": ["https://www.liquidboise.com/"]},
+    {"name": "The Comedy Lounge (calendar)", "parser": parse_comedylounge, "urls": ["https://comedyloungeboise.com/shows/"]},
+    {"name": "CSz Boise (Crowdwork)", "parser": parse_csz, "urls": ["https://crowdwork.com/api/v2/cszboise/shows"]},
     {"name": "Telaya Wine Co. (calendar)", "parser": parse_telaya, "may_be_empty": True, "urls": ["https://telayawine.com/wp-json/tribe/events/v1/events?per_page=50"]},
 ]
 
@@ -353,25 +399,17 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # boise/captures/, and `python3 new_city.py readers boise` says which reader fits.
 CAPTURE = [
-    ('cl-shows', 'https://comedyloungeboise.com/shows/'),
-    ('cl-cal', 'https://comedyloungeboise.com/shows/calendar/'),
-    ('egyptian-js', 'https://egyptiantheatre.net/wp-content/themes/Divi_Child/showclixSettings/assets/js/script-front.js?ver=1.0.0'),
-    ('csz3', 'https://cszboise.com/'),
-    ('csz4', 'https://www.comedysportzboise.com/'),
-    ('pengilly2', 'https://pengillysboise.com/'),
-    ('bw-tix3', 'https://tickets.boiseweekly.com/category/live-music'),
-    ('opera2', 'https://operaidaho.org/'),
-    ('vin61ev', 'https://www.vintage61winebar.com/events'),
-    ('siren2', 'https://sirensongwinery.com/events'),
-    ('maddies2', 'https://maddieswineandwhiskey.com/'),
-    ('players2', 'https://www.playerspubandgrill.com/'),
-    ('revolution2', 'https://www.cttouringid.com/venues/'),
-    ('cowboy2', 'https://www.cowboyroomcomedy.com/', 'browser'),
-    ('voodoo', 'https://www.voodoobrewery.com/meridian'),
-    ('olympic3', 'https://theolympicvenue.com/', 'browser'),
-    ('bjs2', 'https://www.boisejazzsociety.org/'),
-    ('hemingway', 'https://www.boisestate.edu/hemingway/'),
+    ('csz-api', 'https://crowdwork.com/api/v2/cszboise/shows'),
+    ('csz-shows', 'https://www.boisecomedy.com/upcomingshows'),
+    ('morrison2', 'https://www.morrisoncenter.com/events/all'),
+    ('neuro-one', 'https://www.neurolux.com/falkons-sunsmith/'),
+    ('cl-one', 'https://comedyloungeboise.com/show/daniel-eachus-2027-01-07/'),
 ]
+
+
+def _first(t):
+    """The first act on a bill, for telling that two sources mean the same show."""
+    return _key(_re.split(r"\s*(?:\(w/|&|,|:|\+| - | and | w/ | with )", t or "")[0])
 
 
 def tidy(rows):
@@ -382,7 +420,19 @@ def tidy(rows):
         t = r.get("title") or ""
         if _SKIP.search(t):
             continue
-        t = _re.sub(r"(?i)\s+live in boise$|\s+in boise$", "", t)
+        t = _re.sub(r"(?i)\s+live in boise$|\s+in boise$|\s*\|\s*official ticket.*$", "", t)
+        if _re.search(r"(?i)\s*-\s*garden suite$", t):      # Ticketmaster sells only the suites for these; the garden sells the show
+            t = _re.sub(r"(?i)\s*-\s*garden suite$", "", t)
+            r["ticketUrl"], r["venueUrl"], r["price"] = "", "https://www.idahobotanicalgarden.org/series/outlaw-field-concert-series/", None
+            r["time"] = "7:00 PM"
         r["title"] = _re.sub(r"\s+", " ", _name(t)).strip()
         keep.append(r)
-    return _a().tidy(keep)
+    # The Egyptian's list has set times; the promoter's copy of the same night has the doors.
+    eg = {(r["date"], _first(r["title"])): r for r in keep if r["venue"] == "The Egyptian Theatre" and "leapevents" in (r.get("ticketUrl") or "")}
+    drop = []
+    for r in keep:
+        o = eg.get((r["date"], _first(r["title"])))
+        if r["venue"] == "The Egyptian Theatre" and o is not None and o is not r and "leapevents" not in (r.get("ticketUrl") or ""):
+            r["time"] = o["time"]
+            drop.append(id(o))
+    return _a().tidy([r for r in keep if id(r) not in drop])
