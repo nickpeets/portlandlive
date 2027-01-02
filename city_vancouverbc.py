@@ -520,6 +520,68 @@ def _tockify_url(cal, today):
     return f"https://tockify.com/api/ngevent?max=200&calname={cal}&startms={int(_dt.datetime(today.year, today.month, today.day, 7, tzinfo=_dt.timezone.utc).timestamp() * 1000)}"
 
 
+def parse_civic(text, today):
+    """Vancouver Civic Theatres (Orpheum, Queen Elizabeth, Playhouse): music, comedy and the symphony; no films, talks or musicals.
+    "JAN 15-16" is both nights; a longer run gives only its first, because the page doesn't say which nights it plays."""
+    import datetime as _dt
+    a, items, site = _a(), [], "https://vancouvercivictheatres.com"
+    for c in a._soup(text).select(".featured__item"):
+        link, im, kind = c.select_one("a.featured__poster[href]"), c.select_one("img[src]"), a._txt(c.select_one(".featured__cat"))
+        m = _re.match(r"(?i)([a-z]{3}) (\d{1,2})(?:-(\d{1,2}))?$", a._txt(c.select_one(".featured__date")))
+        room = clean_tm_venue(_re.sub(r"^at\s+", "", a._txt(c.select_one(".featured__venue"))))
+        t, buy = a._txt(c.select_one(".featured__title")), c.select_one("a.featured__button--tickets[href]")
+        if not (link and m and room in VENUES) or not _re.search(r"(?i)popular music|comedy|classical|jazz|folk|world", kind) or _re.search(r"(?i)children|film|speaker", kind) or _re.search(r"(?i)\bkids\b", t):
+            continue
+        d = a._day(f"{m.group(1)} {m.group(2)}", today)
+        for x in [0, 1] if m.group(3) and int(m.group(3)) - int(m.group(2)) == 1 else [0]:
+            items.append((room, d and d + _dt.timedelta(x), "", t, site + link["href"], (site + im["src"].split("?")[0]) if im and im["src"].startswith("/media") else "", "", "", buy["href"] if buy else ""))
+    return _out(items, today)
+
+
+_PRES = _re.compile(r"(?i)^(?:playhouse|blueprint|propagate|stacked|mrg live|live nation|timbre concerts)\s+pres(?:ents?|\.)?\s*:?\s*(?=\S)|\s*\*+\s*sold out\s*\*+|\s*\(sold out\)$|\s*[-\u2013,]?\s*(?:live )?in vancouver$|\s+with (?:special )?guests?$")
+_PROMOTER = _re.compile(r"timbreconcerts\.com|thisisblueprint\.com|theinfidelsjazz\.ca|vancouvercivictheatres\.com")
+_COMMON = set("the a an and of at in on for with w feat ft live tour presents pres night party show dj set band trio quartet music special guest guests vancouver 2027 concert dance".split())
+
+
+def _tidy_title(t, venue):
+    t = _re.sub(r"\s+", " ", t or "").strip()
+    t = _re.sub(r"(?i)apr\u00e3\u00a8s", "Apr\u00e8s", t)   # the promoter's own garbled accent
+    t = _re.sub(r"(?i)^chill towards enlightenment: a stoke seminar with (chad goes deep).*$", r"\1: Chill Towards Enlightenment", t)   # a comedy show, not a seminar
+    t = _re.sub(r"(?i)\s+with support from .*\bworkshop\b.*$", "", t)   # a DJ named Workshop isn't a workshop
+    t = _re.sub(r"\s+\(w/ (?:special )?guests?\)$", "", _PRES.sub("", _PRES.sub("", t)))
+    if venue in ("Comedy After Dark", "Frankie's Jazz Club") and t.isupper():
+        import string
+        t = string.capwords(_re.sub(r"(?i)wings night & ", "", t))
+    return t.strip(" -\u2013")
+
+
+def tidy(rows):
+    """The city's own title rules, and a promoter's listing joined to the room's own when both have the night."""
+    words = lambda t: {w for w in _re.findall(r"[a-z0-9\u00c0-\u024f@]+", (t or "").lower()) if w not in _COMMON}
+    keep, nights = [], {}
+    for r in rows:
+        r["title"] = _tidy_title(r.get("title"), r.get("venue"))
+        if r["title"] and not _re.search(r"(?i)^dinner show$|heatley-oke|no shows?\b", r["title"]):
+            nights.setdefault((r.get("venue"), r.get("date")), []).append(r)
+    for (venue, _d), rs in nights.items():
+        own = [r for r in rs if not _PROMOTER.search(r.get("venueUrl") or "")]
+        for r in [x for x in rs if x not in own]:
+            w = words(r["title"])
+            twin = next((o for o in own if w & words(o["title"]) and (len(w & words(o["title"])) >= min(2, len(w), len(words(o["title"]))))), None)
+            if twin is None and venue == "The Heatley":
+                twin = next((o for o in own if "INFIDELS" in o["title"].upper()), None)
+                if twin:
+                    twin["title"] = r["title"]
+            if twin is None:
+                own.append(r)
+                continue
+            for f in ("time", "imageUrl", "ticketUrl", "age", "price", "contentType"):
+                if r.get(f) and not twin.get(f):
+                    twin[f] = r[f]
+        keep += own
+    return keep
+
+
 SOURCES = [
     {"name": "Rickshaw Theatre (own list)", "parser": parse_rickshaw, "urls": ["https://rickshawtheatre.com/"]},
     {"name": "The Pearl (TicketWeb)", "parser": lambda t, d: _b().ticketweb("The Pearl")(t, d), "urls": ["https://thepearlvancouver.com/"]},
@@ -548,6 +610,7 @@ SOURCES = [
     {"name": "Chilliwack Cultural Centre (own list)", "parser": parse_chilliwack, "urls": ["https://www.chilliwackculturalcentre.ca/events"], "browser": True},
     {"name": "AdmitOne (the city's list)", "parser": parse_admitone, "urls": ["https://gateway.admitone.com/embed/live-events?city=Vancouver"]},
     {"name": "Just For Laughs Vancouver (own list)", "parser": parse_jfl, "urls": ["https://jflvancouver.com/tickets/"], "may_be_empty": True},
+    {"name": "Vancouver Civic Theatres (own list)", "parser": parse_civic, "urls": ["https://vancouvercivictheatres.com/events/"], "browser": {"click_next": "button:has-text('Load More')", "times": 6}, "may_be_empty": True},
     {"name": "Infidels Jazz (own list)", "parser": parse_infidels, "urls": ["https://theinfidelsjazz.ca/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Blueprint (own list)", "parser": parse_blueprint, "urls": ["https://thisisblueprint.com/events"]},
     {"name": "Timbre Concerts (own list)", "parser": parse_timbre, "urls": ["https://www.timbreconcerts.com/shows"]},
@@ -556,7 +619,8 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # vancouverbc/captures/, and `python3 new_city.py readers vancouverbc` says which reader fits.
 CAPTURE = [
-    ("improv-p", "https://purchase.theimprovcentre.ca/", "browser"),
-    ("heatley-m", "https://heatley.ca/api/open/GetItemsByMonth?month=01-2027&collectionId=61b26b73f88b8c55e846f7b2"),
-    ("civic-b", "https://vancouvercivictheatres.com/events/", "browser"),
+    ("improv-l", "https://purchase.theimprovcentre.ca/"),
+    ("improv-618", "https://purchase.theimprovcentre.ca/EventAvailability?EventId=618"),
+    ("improv-671b", "https://purchase.theimprovcentre.ca/EventAvailability?EventId=671", "browser"),
+    ("improv-heat", "https://purchase.theimprovcentre.ca/EventAvailability?EventId=11001", "browser"),
 ]

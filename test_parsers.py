@@ -3108,6 +3108,7 @@ def vancouverbc_check():
         "timbre": (cv.parse_timbre, (3, '2027-01-02', '', 'Thievery Corporation (w/ Fort Knox Five)')),
         "blueprint": (cv.parse_blueprint, (4, '2027-02-28', '', 'Beverly Glenn-Copeland')),
         "rogue": (cv.parse_rogue, (3, '2027-01-08', '8:00 PM', 'Jake Soberlak Trio')),
+        "civic": (cv.parse_civic, (6, '2027-01-03', '', 'The Princess Proms Concert')),
         "redgate": (cv.parse_redgate, (5, '2027-01-03', '8:00 PM', "PHROG (w/ BLEAKO'S NUCLEAR DISCO, PRINCESS AVENUE, LONELY CROWD)")),
         "jfl": (cv.parse_jfl, (5, '2027-02-18', '7:00 PM', 'Alex Edelman: What Are You Going To Do')),
         "massey": (cv.parse_massey, (2, '2027-01-15', '7:00 PM', 'The Elvis Concert with Pete Paquette')),
@@ -3126,6 +3127,11 @@ def vancouverbc_check():
         got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
         bad += [(n, got)] if got != w else []
         bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cv.VENUES][:1]
+    two = [{"venue": "The Pearl", "date": "2027-01-15", "time": "8:00 PM", "title": "PURITY RING (DJ SET)", "venueUrl": "https://thepearlvancouver.com/x"},
+           {"venue": "The Pearl", "date": "2027-01-15", "time": "", "title": "Purity Ring (w/ Guests)", "venueUrl": "https://www.timbreconcerts.com/x", "imageUrl": "p.jpg"},
+           {"venue": "The Pearl", "date": "2027-01-15", "time": "11:00 PM", "title": "Stacked Pres. Somebody Else", "venueUrl": "https://thepearlvancouver.com/y"}]
+    got = [(r["title"], r.get("imageUrl", "")) for r in cv.tidy(two)]
+    bad += [("tidy", got)] if got != [("PURITY RING (DJ SET)", "p.jpg"), ("Somebody Else", "")] else []
     bad += [("names", a, b) for a, b in {**cv.TM_ALIASES, **cv.VIVID_ALIASES}.items() if b not in cv.VENUES and b not in cv.MINOR]
     for t, w in (("19+", "19+"), ("Ages 19 and over", "19+"), ("All Ages / 19+ to drink", "all-ages"), ("$19 advance", ""), ("Jan 19, 2027", ""), ("21+", "21+"), ("18+", "18+")):
         if sv._norm_age(t) != w:
