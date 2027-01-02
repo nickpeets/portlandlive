@@ -33,7 +33,7 @@ FAR_ROOMS = set()          # ...and the rooms there; the build log lists the one
 FAR_NEAR = set()           # small rooms 20+ miles out that are already in the feed
 CENTER = "43.6166,-116.2009"
 RADIUS = 25
-MIN_SHOWS = 120             # the feed alarm's floor: raise to about half a normal night once the rooms are in
+MIN_SHOWS = 170             # the feed alarm's floor: about half a normal night (327 to 350 shows, Jan 2 2027)
 
 # name -> (neighborhood, address, home page)
 VENUES = {
