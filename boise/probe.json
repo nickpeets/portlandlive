@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T09:01:11+00:00",
+  "at": "2027-01-02T09:04:21+00:00",
   "center": "43.6166,-116.2009",
   "radius": {
     "15": {
@@ -74,479 +74,318 @@
   },
   "aeg_ids": [],
   "captures": {
-    "olympicvenue": {
-      "url": "https://theolympicvenue.com/",
-      "bytes": 138821,
+    "rogue-live": {
+      "url": "https://gorogue365.com/live-music",
+      "bytes": 1874877,
       "via": "plain",
       "hints": [
+        "dice.fm",
         "eventbrite.com",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "olympic-eb": {
-      "url": "http://theolympicvenue.eventbrite.com/",
-      "bytes": 176054,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "duckclub-shows": {
-      "url": "https://theduckclub.com/shows/",
-      "bytes": 3596881,
-      "via": "plain",
-      "hints": [
-        "dice.fm",
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "tmh-shows": {
-      "url": "https://treefortmusichall.com/shows/",
-      "bytes": 100281,
-      "via": "plain",
-      "hints": [
-        "dice.fm",
         "eventim",
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "haphap-shows": {
-      "url": "https://treefortmusichall.com/hap-hap/",
-      "bytes": 204027,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
-    },
-    "shrine-shows": {
-      "url": "https://shrinesocialclub.com/shows/",
-      "bytes": 101860,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
-    },
-    "neurolux-live": {
-      "url": "https://www.neurolux.com/live-music/",
-      "bytes": 41663,
-      "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "knit-cal": {
-      "url": "https://bo.knittingfactory.com/calendar/",
-      "bytes": 144868,
-      "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "vac-events": {
-      "url": "https://visualartscollective.com/events/",
-      "bytes": 25493,
-      "via": "plain",
-      "hints": [
-        "dice.fm"
-      ],
-      "aeg_ids": []
-    },
-    "rev-tribe": {
-      "url": "https://www.cttouringid.com/wp-json/tribe/events/v1/events?per_page=50",
-      "error": "TLSHTTPError: HTTP 404 from https://www.cttouringid.com/wp-json/tribe/events/v1/events?per_page=50"
-    },
-    "ct-venues": {
-      "url": "https://www.cttouringid.com/venues/",
-      "bytes": 98833,
-      "via": "plain",
-      "hints": [
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "ibg-tribe": {
-      "url": "https://www.idahobotanicalgarden.org/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 14130,
-      "via": "plain",
-      "hints": [
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "visit-tribe": {
-      "url": "https://visitboise.com/wp-json/tribe/events/v1/events?per_page=100",
-      "error": "TLSHTTPError: HTTP 404 from https://visitboise.com/wp-json/tribe/events/v1/events?per_page=100"
-    },
-    "visit-tribe2": {
-      "url": "https://visitboise.com/wp-json/tribe/events/v1/events?per_page=50&page=2",
-      "error": "TLSHTTPError: HTTP 404 from https://visitboise.com/wp-json/tribe/events/v1/events?per_page=50&page=2"
-    },
-    "visit-tribe3": {
-      "url": "https://visitboise.com/wp-json/tribe/events/v1/events?per_page=50&page=3",
-      "error": "TLSHTTPError: HTTP 404 from https://visitboise.com/wp-json/tribe/events/v1/events?per_page=50&page=3"
-    },
-    "visit-venues": {
-      "url": "https://visitboise.com/wp-json/tribe/events/v1/venues?per_page=50",
-      "error": "TLSHTTPError: HTTP 404 from https://visitboise.com/wp-json/tribe/events/v1/venues?per_page=50"
-    },
-    "sapphire-events": {
-      "url": "https://www.sapphireboise.com/events",
-      "bytes": 816236,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "eventbrite.com",
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "sapphire-json": {
-      "url": "https://www.sapphireboise.com/events?format=json",
-      "bytes": 893126,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "sapphire-live": {
-      "url": "https://www.sapphireboise.com/live-music",
-      "bytes": 222472,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "riverside-live": {
-      "url": "https://www.riversideboise.com/hotelevents",
-      "bytes": 179302,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "riverside-json": {
-      "url": "https://www.riversideboise.com/hotelevents?format=json",
-      "bytes": 20039,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "bboise-json": {
-      "url": "https://boisebrewing.com/events?format=json",
-      "bytes": 287688,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "bboise-ev": {
-      "url": "https://boisebrewing.com/events",
-      "bytes": 423871,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "payette-json": {
-      "url": "https://www.payettebrewing.com/taproom-events?format=json",
-      "bytes": 10182,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "indian-json": {
-      "url": "https://www.indiancreekplaza.com/calendar?format=json",
-      "bytes": 192713,
-      "via": "plain",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "telaya-tribe": {
-      "url": "https://telayawine.com/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 38675,
-      "via": "plain",
-      "hints": [
-        "eventbrite.com"
-      ],
-      "aeg_ids": []
-    },
-    "egyptian-cal": {
-      "url": "https://egyptiantheatre.net/events/",
-      "bytes": 169226,
-      "via": "plain",
-      "hints": [
-        "showclix"
-      ],
-      "aeg_ids": []
-    },
-    "egyptian-cal2": {
-      "url": "https://egyptiantheatre.net/calendar/",
-      "bytes": 162842,
-      "via": "plain",
-      "hints": [
-        "showclix"
-      ],
-      "aeg_ids": []
-    },
-    "nampa-cal": {
-      "url": "https://nampaciviccenter.com/calendar/",
-      "bytes": 506866,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "dt-cal": {
-      "url": "https://downtownboise.org/events/events-calendar",
-      "bytes": 616656,
-      "via": "browser",
-      "hints": [
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "dt-venues": {
-      "url": "https://downtownboise.org/events/entertainment-venues",
-      "bytes": 40018,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "bw-tix": {
-      "url": "https://tickets.boiseweekly.com/",
-      "bytes": 135682,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "bw-cal": {
-      "url": "https://www.boiseweekly.com/calendar/",
-      "bytes": 208286,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "madswede2": {
-      "url": "https://madswedebrewing.com/events",
-      "error": "ChallengeError: challenge status 403 from https://madswedebrewing.com/events"
-    },
-    "end2": {
-      "url": "https://www.loungeattheendoftheuniverse.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.loungeattheendoftheuniverse.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.h"
-    },
-    "end3": {
-      "url": "https://endoftheuniverse.live/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: endoftheuniverse.live (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
-    },
-    "pengilly2": {
-      "url": "https://pengillyssaloon.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: pengillyssaloon.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
-    },
-    "grainey2": {
-      "url": "https://www.tomgraineys.com/",
-      "error": "SSLError: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "whiskeyriver": {
-      "url": "https://www.whiskeyrivernampa.com/",
-      "bytes": 327181,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "bogus": {
-      "url": "https://bogusbasin.org/events/",
-      "bytes": 1079175,
-      "via": "plain",
-      "hints": [
-        "google.com/calendar",
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "chandlers2": {
-      "url": "https://www.chandlersboise.com/category/live-music/",
-      "bytes": 130704,
-      "via": "plain",
-      "hints": [
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "chandlers3": {
-      "url": "https://www.chandlersboise.com/",
-      "bytes": 130538,
-      "via": "plain",
-      "hints": [
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "jump2": {
-      "url": "https://jumpboise.org/calendar/",
-      "error": "TLSHTTPError: HTTP 404 from https://jumpboise.org/calendar/"
-    },
-    "outlaw2": {
-      "url": "https://outlawfieldboise.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: outlawfieldboise.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for m"
-    },
-    "boiselittle": {
-      "url": "https://boiselittletheater.org/",
-      "bytes": 82826,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "comedylounge": {
-      "url": "https://www.thecomedyloungeboise.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.thecomedyloungeboise.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html fir"
-    },
-    "comedylounge2": {
-      "url": "https://www.comedyloungeboise.com/",
-      "bytes": 351583,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "boisecomedy": {
-      "url": "https://www.boisecomedyclub.com/",
-      "bytes": 23574,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "recordx": {
-      "url": "https://www.therecordexchange.com/events/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.therecordexchange.com/events/"
-    },
-    "flyingm-ev": {
-      "url": "https://www.flyingmcoffee.com/pages/events",
-      "bytes": 258223,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "bjs": {
-      "url": "https://www.boisejazzsociety.org/2026-2027",
-      "error": "TLSHTTPError: HTTP 404 from https://www.boisejazzsociety.org/2026-2027"
-    },
-    "eagle": {
-      "url": "https://www.cityofeagle.org/",
-      "bytes": 161024,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "roguetv": {
-      "url": "https://gorogue365.com/",
-      "bytes": 1609933,
-      "via": "plain",
-      "hints": [
-        "dice.fm",
         "squarespace",
         "static.wixstatic",
+        "ticketmaster.com",
         "ticketweb.com"
       ],
       "aeg_ids": []
     },
-    "fromboise": {
-      "url": "https://fromboise.com/",
-      "bytes": 283085,
+    "rogue-comedy": {
+      "url": "https://gorogue365.com/activities/comedy",
+      "bytes": 721589,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic",
+        "ticketmaster.com"
+      ],
+      "aeg_ids": []
+    },
+    "rogue-json": {
+      "url": "https://gorogue365.com/events?format=json",
+      "bytes": 152000,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "roadhouse": {
-      "url": "https://www.themillboise.com/",
-      "error": "ChallengeError: challenge status 403 from https://www.themillboise.com/"
-    },
-    "dice-tmh": {
-      "url": "https://dice.fm/venue/treefort-music-hall-8qlw",
-      "bytes": 418966,
-      "via": "plain",
-      "hints": [
-        "eventim",
-        "dice.fm"
-      ],
-      "aeg_ids": []
-    },
-    "dice-vac": {
-      "url": "https://dice.fm/venue/visual-arts-collective-3rdp?lng=en-US",
-      "bytes": 374185,
-      "via": "plain",
-      "hints": [
-        "eventim",
-        "dice.fm"
-      ],
-      "aeg_ids": []
-    },
-    "brandt": {
-      "url": "https://www.nnu.edu/brandt/",
-      "bytes": 187982,
-      "via": "tls",
-      "hints": [
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "revhouse": {
-      "url": "https://www.revolutionconcerthouse.com/",
-      "error": "SSLError: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "barbarian": {
-      "url": "https://www.barbarianbrewing.com/",
-      "bytes": 380676,
+    "whiskey-ev": {
+      "url": "https://www.whiskeyrivernampa.com/events",
+      "bytes": 122064,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "motherearth": {
-      "url": "https://www.motherearthbrewco.com/nampa/",
-      "bytes": 976316,
+    "barbarian-tribe": {
+      "url": "https://barbarianbrewing.com/wp-json/tribe/events/v1/events?per_page=50",
+      "error": "ChallengeError: challenge status 403 from https://barbarianbrewing.com/wp-json/tribe/events/v1/events?per_page=50"
+    },
+    "barbarian-ev": {
+      "url": "https://barbarianbrewing.com/events/",
+      "bytes": 382031,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "bogus-tribe": {
+      "url": "https://bogusbasin.org/wp-json/tribe/events/v1/events?per_page=50",
+      "bytes": 733721,
+      "via": "plain",
+      "hints": [
+        "tribe-events"
+      ],
+      "aeg_ids": []
+    },
+    "comedylounge-tix": {
+      "url": "https://www.comedyloungeboise.com/tickets",
+      "bytes": 63765,
+      "via": "plain",
+      "hints": [
+        "opendate.io"
+      ],
+      "aeg_ids": []
+    },
+    "comedylounge-json": {
+      "url": "https://www.comedyloungeboise.com/tickets?format=json",
+      "bytes": 63765,
+      "via": "plain",
+      "hints": [
+        "opendate.io"
+      ],
+      "aeg_ids": []
+    },
+    "comedylounge-one": {
+      "url": "https://www.comedyloungeboise.com/tickets/p/daniel-eachus-jan-2027",
+      "error": "TLSHTTPError: HTTP 404 from https://www.comedyloungeboise.com/tickets/p/daniel-eachus-jan-2027"
+    },
+    "csz": {
+      "url": "https://www.cszboise.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.cszboise.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more "
+    },
+    "csz2": {
+      "url": "https://www.cszboise.com/shows",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.cszboise.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more "
+    },
+    "cowboyroom": {
+      "url": "https://www.cowboyroomcomedy.com/",
+      "bytes": 1453969,
       "via": "plain",
       "hints": [
         "static.wixstatic"
       ],
       "aeg_ids": []
     },
-    "crescent": {
-      "url": "https://www.crescentnolawyers.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.crescentnolawyers.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first "
+    "maddies": {
+      "url": "https://www.maddiesmeridian.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.maddiesmeridian.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first fo"
+    },
+    "vintage61": {
+      "url": "https://www.vintage61winebar.com/",
+      "bytes": 176079,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "siren": {
+      "url": "https://sirensongwinery.com/",
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    },
+    "westys": {
+      "url": "https://www.westysgardenlanes.com/",
+      "bytes": 37661,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "playerspub": {
+      "url": "https://playerspubboise.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: playerspubboise.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
+    },
+    "shredder": {
+      "url": "https://www.shredderboise.com/",
+      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.shredderboise.com'. See https://curl.se/libcurl/c/libcur"
+    },
+    "shredder2": {
+      "url": "https://theshredderboise.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: theshredderboise.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for m"
+    },
+    "piglatin": {
+      "url": "https://www.piglatineagle.com/",
+      "bytes": 584624,
+      "via": "plain",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "hannahs": {
+      "url": "https://www.humpinhannahs.com/",
+      "bytes": 176916,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "pengilly-ig": {
+      "url": "https://www.pengillys.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.pengillys.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
+    },
+    "opera": {
+      "url": "https://www.operaidaho.org/calendar",
+      "error": "TLSHTTPError: HTTP 404 from https://www.operaidaho.org/calendar"
+    },
+    "nampa-ev": {
+      "url": "https://nampaciviccenter.com/events/",
+      "bytes": 265771,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "fromboise-ev": {
+      "url": "https://fromboise.com/events/",
+      "bytes": 194182,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "upcoming-eb": {
+      "url": "https://www.eventbrite.com/o/the-olympic-venue-29988411867",
+      "error": "TLSHTTPError: HTTP 404 from https://www.eventbrite.com/o/the-olympic-venue-29988411867"
+    },
+    "bjs-home": {
+      "url": "https://www.boisejazzsociety.org/artists",
+      "bytes": 204037,
+      "via": "plain",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "egyptian-home2": {
+      "url": "https://egyptiantheatre.net/",
+      "bytes": 201462,
+      "via": "plain",
+      "hints": [
+        "showclix"
+      ],
+      "aeg_ids": []
+    },
+    "egyptian-etix": {
+      "url": "https://egyptiantheatre.net/events/",
+      "bytes": 179377,
+      "via": "browser",
+      "hints": [
+        "showclix"
+      ],
+      "aeg_ids": []
+    },
+    "bogus-music": {
+      "url": "https://bogusbasin.org/things-to-do/summer/music-on-the-mountain/",
+      "error": "TLSHTTPError: HTTP 404 from https://bogusbasin.org/things-to-do/summer/music-on-the-mountain/"
+    },
+    "bw-tix2": {
+      "url": "https://tickets.boiseweekly.com/?page=2",
+      "bytes": 135673,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "dudedewalt": {
+      "url": "https://www.dudedewaltcellars.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.dudedewaltcellars.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first "
+    },
+    "boran": {
+      "url": "https://www.borancoffee.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.borancoffee.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
+    },
+    "lounge-eou": {
+      "url": "https://www.facebook.com/loungeattheendoftheuniverse",
+      "bytes": 366879,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "hap-dice": {
+      "url": "https://dice.fm/venue/hap-hap-lounge",
+      "error": "TLSHTTPError: HTTP 404 from https://dice.fm/venue/hap-hap-lounge"
+    },
+    "shrine-dice": {
+      "url": "https://dice.fm/venue/shrine-social-club",
+      "error": "TLSHTTPError: HTTP 404 from https://dice.fm/venue/shrine-social-club"
+    },
+    "sttreefort": {
+      "url": "https://treefortmusicfest.com/lineup/",
+      "bytes": 375096,
+      "via": "plain",
+      "hints": [
+        "dice.fm"
+      ],
+      "aeg_ids": []
+    },
+    "stbrandt": {
+      "url": "https://nnu.edu/about/events/",
+      "bytes": 362355,
+      "via": "tls",
+      "hints": [
+        "google.com/calendar",
+        "tribe-events",
+        "wp-json/tribe"
+      ],
+      "aeg_ids": []
+    },
+    "amphi": {
+      "url": "https://www.fordidahocenter.com/events/event-listing",
+      "bytes": 77164,
+      "via": "tls",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "bsu-music": {
+      "url": "https://www.boisestate.edu/music/calendar/",
+      "error": "TLSHTTPError: HTTP 404 from https://www.boisestate.edu/music/calendar/"
+    },
+    "jewett": {
+      "url": "https://www.collegeofidaho.edu/jewett-auditorium",
+      "error": "TLSHTTPError: HTTP 404 from https://www.collegeofidaho.edu/jewett-auditorium"
+    },
+    "caldwell-fine": {
+      "url": "https://www.caldwellfinearts.org/",
+      "bytes": 123661,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "mccall": {
+      "url": "https://www.thealpineplayhouse.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.thealpineplayhouse.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first"
+    },
+    "dewaltm": {
+      "url": "https://www.cindercreek.com/events",
+      "bytes": 114,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "stechap": {
+      "url": "https://www.stechapelle.com/concert-series",
+      "error": "TLSHTTPError: HTTP 404 from https://www.stechapelle.com/concert-series"
+    },
+    "sawtooth": {
+      "url": "https://www.sawtoothwinery.com/events",
+      "error": "TLSHTTPError: HTTP 404 from https://www.sawtoothwinery.com/events"
+    },
+    "roots": {
+      "url": "https://www.idahobotanicalgarden.org/great-garden-escape/",
+      "bytes": 177262,
+      "via": "plain",
+      "hints": [
+        "google.com/calendar",
+        "tribe-events",
+        "wp-json/tribe"
+      ],
+      "aeg_ids": []
     }
   }
 }
