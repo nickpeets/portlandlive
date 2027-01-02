@@ -49,11 +49,11 @@
 if(/^\/[a-z-]+\/$/.test(c||'')&&!document.documentElement.classList.contains('ros-app')&&location.pathname==='/'&&!location.search&&!location.hash&&!document.referrer)location.replace(c);}catch(_){}})();</script>
 <script>/* A new install opens on its own city (Jan 1 2027, Nick, on a post that said "tap PDX, then Denver": "it should already be on Denver").
    The stores don't say which link someone came from, so the phone's clock decides where only one city fits:
-   Central is Austin. Pacific and Mountain have several cities, so those phones (and any other) get one question, asked once: ros-pick, near "CITY SWITCH".
+   Central is Austin; British Columbia keeps its own clock, so that is Vancouver BC. Pacific and Mountain have several cities, so those phones (and any other) get one question, asked once: ros-pick, near "CITY SWITCH".
    Phones that had the app before this are left as they are. */
 (function(){try{var h=document.documentElement,L=localStorage,k,i;if(!h.classList.contains('ros-app')||L.getItem('ros:city'))return;
 if(!L.getItem('ros:pick'))for(i=0;i<L.length;i++){k=L.key(i);if(/^(ros[:_]|pl_|sb-)/.test(k))return;}
-var c={'America/Chicago':'aus'}[Intl.DateTimeFormat().resolvedOptions().timeZone];
+var c={'America/Chicago':'aus','America/Vancouver':'yvr'}[Intl.DateTimeFormat().resolvedOptions().timeZone];
 if(c){L.setItem('ros:city',c);return;}
 L.setItem('ros:pick','1');if(/^(#\/?)?$/.test(location.hash))h.classList.add('ros-pick');}catch(_){}})();</script>
 <script>/* Each city wears its own color (Dec 31 2026, Nick: Seattle purple, Austin burnt orange with teal buttons, Portland green). Set before
@@ -2904,7 +2904,7 @@ async function mountShowEditor(card, show, slug){
     f.innerHTML = '<label>Title<input name="title" maxlength="200" value="' + val('title', b.title) + '"></label>'
       + '<div class="se-row"><label>Time<input name="time" maxlength="30" placeholder="8:00 PM" value="' + val('time', b.time) + '"></label>'
       + '<label>Price<input name="price" maxlength="40" placeholder="Free, $15" value="' + val('price', b.price) + '"></label>'
-      + '<label>Age<select name="age">' + [['', 'Not listed'], ['21+', '21+'], ['18+', '18+'], ['all-ages', 'All Ages']].map(function(o){
+      + '<label>Age<select name="age">' + [['', 'Not listed'], CITIES[currentCity()].country ? ['19+', '19+'] : ['21+', '21+'], ['18+', '18+'], ['all-ages', 'All Ages']].map(function(o){
           return '<option value="' + o[0] + '"' + ((cur.age || b.age || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>'
       + '<label>Link (Tickets button)<input name="link" type="url" maxlength="500" placeholder="https://" value="' + val('link', b.venueUrl) + '"></label>'
       + '<label>About<textarea name="about" maxlength="600" placeholder="A line about the act (optional)">' + val('about', b.about) + '</textarea></label>'
@@ -3825,6 +3825,7 @@ function filtered(){
     q = ' ' + q + ' ';
     if(/\sall[\s-]?ages?\s/.test(q)){ _age = 'all-ages'; q = q.replace(/\sall[\s-]?ages?\s/, ' '); }
     else if(/\s21\s*(\+|plus|and\s+(?:over|up))\s/.test(q)){ _age = '21+'; q = q.replace(/\s21\s*(\+|plus|and\s+(?:over|up))\s/, ' '); }
+    else if(/\s19\s*(\+|plus|and\s+(?:over|up))\s/.test(q)){ _age = '19+'; q = q.replace(/\s19\s*(\+|plus|and\s+(?:over|up))\s/, ' '); }
     else if(/\s18\s*(\+|plus|and\s+(?:over|up))\s/.test(q)){ _age = '18+'; q = q.replace(/\s18\s*(\+|plus|and\s+(?:over|up))\s/, ' '); }
     if(/\s(free|no\s+cover)\s/.test(q)){ _free = true; q = q.replace(/\s(free|no\s+cover)\s/, ' '); }
     q = q.trim();
@@ -6933,7 +6934,7 @@ function renderSubmitRoute(){
     + '<label>Time<input type="text" name="time" placeholder="8:00 PM" maxlength="10"></label>'
     + '</div>'
     + '<label>Link<input type="url" name="url" placeholder="https://\u2026 event or ticket page" maxlength="500"></label>'
-    + '<label>Ages<select name="age"><option value="">Not sure</option><option value="all-ages">All ages</option><option value="21+">21+</option><option value="18+">18+</option></select></label>'
+    + '<label>Ages<select name="age"><option value="">Not sure</option><option value="all-ages">All ages</option>' + (CITIES[currentCity()].country ? '<option value="19+">19+</option>' : '<option value="21+">21+</option>') + '<option value="18+">18+</option></select></label>'
     + '<label>Anything else<textarea name="notes" maxlength="1000" placeholder="Support acts, cover, a note for us \u2014 not published"></textarea></label>'
     + '<label>Your email<input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="254" placeholder="So we can follow up if something\u2019s unclear" required></label>'
     + '<div class="sub-actions"><button type="submit" class="tx-submit" id="subSend">Send it in</button></div>'

@@ -63,6 +63,7 @@ def clean_title(t):
 # age information at all, and a filter that quietly treats unknown as either
 # answer would be lying about coverage.
 _AGE_21 = re.compile(r"(?:^|[\s\-\u2013\u2014(\[])(?:21\s*\+|21\s*(?:&|and)\s*over|21\s*and\s*up)", re.I)
+_AGE_19 = re.compile(r"(?:^|[\s\-\u2013\u2014(\[])19\s*\+", re.I)   # British Columbia
 _AGE_18 = re.compile(r"(?:^|[\s\-\u2013\u2014(\[])18\s*\+", re.I)
 _AGE_ALL = re.compile(r"(?:^|[\s\-\u2013\u2014(\[])all\s*ages", re.I)
 
@@ -79,6 +80,8 @@ def detect_age(title):
     # as all-ages.
     if _AGE_21.search(t):
         return "21+"
+    if _AGE_19.search(t):
+        return "19+"
     if _AGE_18.search(t):
         return "18+"
     if _AGE_ALL.search(t):

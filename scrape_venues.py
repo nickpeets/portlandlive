@@ -369,6 +369,7 @@ _AGE_SEL = ".event-age-restriction, .eventAgeRestriction, .age-restriction, .rhp
 # "" is already a first-class state everywhere downstream.
 _AGE_ALL_RE = re.compile(r"\ball\s*ages\b", re.I)
 _AGE_21_RE = re.compile(r"(?<![$\d.])\b(?:ages?\s*)?21\s*(?:\+|&|and)?\s*(?:over|up|plus)?\b", re.I)
+_AGE_19_RE = re.compile(r"(?<![$\d.])\b(?:ages?\s*)?19\s*(?:\+|&|and)\s*(?:over|up|plus)?(?!\w)", re.I)   # British Columbia's bars
 _AGE_18_RE = re.compile(r"(?<![$\d.])\b(?:ages?\s*)?18\s*(?:\+|&|and)?\s*(?:over|up|plus)?\b", re.I)
 
 
@@ -378,7 +379,7 @@ _AGE_18_RE = re.compile(r"(?<![$\d.])\b(?:ages?\s*)?18\s*(?:\+|&|and)?\s*(?:over
 # is cut before any age is read, so what's left decides ("All Ages to
 # Enter," -> all-ages; a bare "21+ to drink" -> unknown).
 _AGE_DRINK_ONLY = re.compile(
-    r"\b(?:ages?\s*)?21\s*(?:\+|&(?:amp;)?\s*(?:over|up)|and\s*(?:over|up)|or\s*over|over|plus)?\s*"
+    r"\b(?:ages?\s*)?(?:21|19)\s*(?:\+|&(?:amp;)?\s*(?:over|up)|and\s*(?:over|up)|or\s*over|over|plus)?\s*"
     r"(?:(?:w/?|with)\s*(?:valid\s*)?id\s*)?"
     r"(?:to\s+(?:drink|purchase\s+alcohol|consume\s+alcohol|buy\s+alcohol)|for\s+alcohol)\b", re.I)
 
@@ -399,7 +400,7 @@ _AGE_CONDITIONAL = re.compile(
 def _norm_age(text):
     """Normalize a venue's printed age restriction to the feed's vocabulary.
 
-    Returns '21+', '18+', 'all-ages', or '' (unknown). Checked most-restrictive
+    Returns '21+', '19+' (British Columbia), '18+', 'all-ages', or '' (unknown). Checked most-restrictive
     first so a string carrying both ("All Ages / 21+ to drink") resolves to the
     restriction on ENTRY, which is what the field means."""
     t = clean(_cut_drink_rule(text or ""))
@@ -409,6 +410,8 @@ def _norm_age(text):
         return ""
     if _AGE_21_RE.search(t):
         return "21+"
+    if _AGE_19_RE.search(t):
+        return "19+"
     if _AGE_18_RE.search(t):
         return "18+"
     if _AGE_ALL_RE.search(t):
@@ -427,6 +430,7 @@ def _norm_age(text):
 # require an explicit marker, so only a real age statement matches.
 _AGE_TXT_ALL = re.compile(r"\ball\s*ages\b", re.I)
 _AGE_TXT_21 = re.compile(r"(?<![$\d.])\b(?:ages?\s*)?21\s*(?:\+|&\s*(?:over|up)|and\s+(?:over|up)|\s*over)", re.I)
+_AGE_TXT_19 = re.compile(r"(?<![$\d.])\b(?:ages?\s*)?19\s*(?:\+|&\s*(?:over|up)|and\s+(?:over|up)|\s*over)", re.I)
 _AGE_TXT_18 = re.compile(r"(?<![$\d.])\b(?:ages?\s*)?18\s*(?:\+|&\s*(?:over|up)|and\s+(?:over|up)|\s*over)", re.I)
 
 
@@ -479,7 +483,7 @@ def _age_in_text(text):
     t = clean(_cut_drink_rule(text or ""))
     if not t:
         return ""
-    for rx, val in ((_AGE_TXT_21, "21+"), (_AGE_TXT_18, "18+"), (_AGE_TXT_ALL, "all-ages")):
+    for rx, val in ((_AGE_TXT_21, "21+"), (_AGE_TXT_19, "19+"), (_AGE_TXT_18, "18+"), (_AGE_TXT_ALL, "all-ages")):
         m = rx.search(t)
         if not m:
             continue

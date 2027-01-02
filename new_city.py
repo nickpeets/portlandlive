@@ -366,7 +366,8 @@ def state_of(key):
         resale, tm = sum(bool(x.get("resaleUrl")) for x in shows), sum(bool(x.get("affiliateUrl")) for x in shows)
     import cities
     add(n >= cities.min_shows(key, HERE), True, f"listings: {n:,} shows at {rooms} rooms")
-    add(resale and tm, True, f"paid ticket links: {tm} Ticketmaster, {resale} resale")
+    ca = bool(re.search(rf"(?m)^  {code}: .*country: 'CA'", s))   # ticketmaster.ca links stay plain until our account is known to be paid for them
+    add(resale and (tm or ca), True, f"paid ticket links: {tm} Ticketmaster, {resale} resale" + (" (ticketmaster.ca: plain links, not confirmed as paid)" if ca and not tm else ""))
     import same_names
     bad = [f"{n} {what}" for _c, n, what in same_names.wrong_city(same_names.rooms(HERE), only=key)]
     add(not bad and same_names.one_room_matches(HERE), True, "rooms that share a name with another city's have their own address" + "".join("; " + b for b in bad))
