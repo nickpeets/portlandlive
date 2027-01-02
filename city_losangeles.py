@@ -581,6 +581,11 @@ def _next_months(url, n, fmt="{y}-{m:02d}"):
     return [url + fmt.format(y=y, m=m) for m, y in _month_pairs(n)]
 
 
+def _d():
+    import city_denver
+    return city_denver
+
+
 def _b():
     import city_bayarea
     return city_bayarea
@@ -624,7 +629,7 @@ SOURCES = [
     {"name": "Permanent Records Roadhouse (calendar)", "parser": parse_roadhouse, "urls": ["http://roadhouse.permanentrecordsla.com/"]},
     {"name": "The Mint (calendar)", "parser": parse_mint, "browser": {"settle_s": 6}, "urls": ["https://themintla.com/events/"]},
     {"name": "McCabe's Guitar Shop (calendar)", "parser": parse_mccabes, "urls": ["https://www.mccabes.com/concerts-landing/"]},
-    {"name": "Sam First (calendar)", "parser": parse_samfirst, "urls": ["https://www.samfirstbar.com/upcoming-shows"]},
+    {"name": "Sam First (calendar)", "parser": lambda t, d: _d().timed(parse_samfirst, r"\b[A-Z][a-z]{2} \d\d, \d{4}, (\d{1,2}:\d\d [AP]M)")(t, d), "urls": ["https://www.samfirstbar.com/upcoming-shows"]},
     {"name": "Vibrato Grill Jazz (calendar)", "parser": readers.squarespace("Vibrato Grill Jazz", "https://www.vibratogrilljazz.com/music"), "urls": ["https://www.vibratogrilljazz.com/music?format=json"]},
     {"name": "The World Stage (Tockify)", "parser": _stage, "urls": _tock_url("the.world.stage")},
     {"name": "Harvelle's (calendar)", "parser": parse_harvelles, "urls": ["https://santamonica.harvelles.com/events"]},

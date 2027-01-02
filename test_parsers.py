@@ -3213,7 +3213,7 @@ def bayarea_check():
         'augusthall': (3, '2027-01-13', '', 'AJ McLean presents Alexander James: The Better Man Tour'),
         'warfield': (3, '2027-01-21', '8:00 PM', 'ALLEYCVT (w/ Sippy, MACHAKI, SHRIKE!)'),
         'paramountoakland': (3, '2027-01-17', '4:00 PM', '23rd Annual IN THE NAME OF LOVE: TRIBUTE TO DR. MARTIN LUTHER KING JR.'),
-        'ranchonicasio': (2, '2027-01-02', '', 'COMPLETE UNKNOWNS- A TRIBUTE TO BOB DYLAN'),
+        'ranchonicasio': (2, '2027-01-02', '7:30 PM', 'COMPLETE UNKNOWNS- A TRIBUTE TO BOB DYLAN'),
         'bankhead': (2, '2027-01-02', '8:00 PM', "Mads Tolling & John R. Burr Ramblin' AND Matt Finders & Friends"),
         'keysjazz': (3, '2027-01-06', '7:00 PM', 'Jules Broussard'),
         'clubfox': (16, '2027-01-07', '7:30 PM', 'Kirk Fletcher'),
@@ -3234,6 +3234,18 @@ def bayarea_check():
         bad.append(("titles", t))
     if (cb.clean_tm_venue("Warfield"), cb.clean_tm_venue("Paramount Theatre")) != ("The Warfield", "Paramount Theatre Oakland"):
         bad.append(("names",))
+    # Jan 2 2027: three rooms had no start times at all. Rancho types "Music @7:30"; the other two print it on the show's own page.
+    import city_denver as cd
+    ranch = lambda m: (cb.parse_rancho('<article class="tribe_events"><h3><a href="https://x/">A Band</a></h3><time datetime="2027-01-08">Friday January 8, 2027</time>'
+                                       f"<p>Dinner reservations 6pm-8pm / Music {m}</p></article>", T) or [{}])[0].get("time")
+    got = [ranch(m) for m in ("@7:30", "@ 8:00", "@12:00", "@11:00", "@11:00 am", "TBA")]
+    if got != ["7:30 PM", "8:00 PM", "12:00 PM", "", "11:00 AM", ""]:
+        bad.append(("rancho times", got))
+    show, wix = r"(?i)\bshow:\s*(\d{1,2}:\d\d\s*[ap]m)", r"\b[A-Z][a-z]{2} \d\d, \d{4}, (\d{1,2}:\d\d [AP]M)"
+    got = (cd._page_times("<p>Friday, Jan 08, 2027 Doors: 7:00PM | Show: 8:00PM</p>", "2027-01-08", show), cd._page_times("<p>Jan 05, 2027, 7:30 PM – 10:30 PM</p>", "2027-01-05", wix),
+           cd._page_times("", "2027-01-05", wix))
+    if got != (["8:00 PM"], ["7:30 PM"], []):
+        bad.append(("page times", got))
     for a, b in (("Mike Dillon (w/ genre - soul, punk)", "Mike Dillon"), ("FANGS (w/ DJ L (BESTIAL) - BDAY SHOW (genre - darkwave))", "FANGS (w/ DJ L (BESTIAL) - BDAY SHOW)"),
                  ("The Genre Benders (w/ Cobra)", "The Genre Benders (w/ Cobra)")):
         bad += [(a, cb.no_genre(a))] if cb.no_genre(a) != b else []

@@ -333,7 +333,11 @@ var VERIFIED_ACTS = [
   'Trabants', 'Six Sundays', "Mr. Vale's Math Class", 'Mr. Vale\u2019s Math Class', 'Carrie Clark and the Lonesome Lovers',
   'The Saloon Ensemble', 'Kris Deelane and The Hurt',
   'Eric Blu & The Soul Revue', "Come On, Let's Go!", 'Come On, Let\u2019s Go!',
-  'Lydia Lunch', 'OC34N', 'SoRIAH', 'Patrick Stilwell', 'Big White Cloud', 'True Friend', 'Constant Lovers', 'Martyr Party', 'Taken by the Sky'
+  'Lydia Lunch', 'OC34N', 'SoRIAH', 'Patrick Stilwell', 'Big White Cloud', 'True Friend', 'Constant Lovers', 'Martyr Party', 'Taken by the Sky',
+  // Jan 2 2027
+  'Three Dog Night', 'Our Last Night', 'The Bright Light Social Hour', 'The Mystery Lights', '$NOT', 'Marilyn Maye', 'Song Dongye', 'Club Nouveau',
+  'Deborah Stafford & The Night Stalkers', 'The Traveling Wilburys Revue', 'The West Coast Blues Revue', 'The Burbank Police Department',
+  "Andrew & Courtney's Mystery Box", 'Andrew & Courtney\u2019s Mystery Box', 'Knyght Ryder', 'Alfie Jukes', 'Gilles Vonsattel', 'Amps for Christ'
 ];
 var VERIFIED_RE = new RegExp('(^|[^\\w])(' + VERIFIED_ACTS.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=$|[^\\w])', 'ig');
 // The parts of a title that say something about the night, not who plays.
