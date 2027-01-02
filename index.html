@@ -533,7 +533,7 @@ html.ros-app .mw-line{color:#3a2a1e}
 .bp-rn:hover{text-decoration:underline}
 .bp-bar{height:12px;border-radius:6px;background:var(--rust);display:block}
 .bp-rc{font-family:'Oswald',sans-serif;font-size:13px;color:var(--cream);opacity:.85}
-.bask{margin:14px 0 4px;color:var(--cream);font:400 17px/1.4 Bitter,Georgia,serif}.bask p{margin:10px 0 0;color:inherit}.bask p:empty{display:none}.bask-b{display:block;width:100%;min-height:54px;border:0;border-radius:28px;background:var(--cream);color:var(--forest);font:600 20px/1.2 Oswald,sans-serif;cursor:pointer;padding:8px 18px}.bask-b.on{background:#1f6a45;color:#fff}.bask a{display:inline-block;padding:12px 0;color:inherit;text-underline-offset:3px}
+.bask{margin:12px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;color:var(--cream);font:400 17px/1.4 Bitter,Georgia,serif}.bask p{flex-basis:100%;margin:4px 0 0;color:inherit}.bask p:empty{display:none}.bask-b{min-height:44px;border:1.5px solid currentColor;border-radius:22px;background:none;color:inherit;font:600 17px/1.2 Oswald,sans-serif;cursor:pointer;padding:6px 16px}.bask-b.on{background:#1f6a45;border-color:#1f6a45;color:#fff}.bask a{display:inline-block;padding:11px 0;color:inherit;text-underline-offset:3px}
 .bp-chips{display:flex;flex-wrap:wrap;gap:8px}
 .bp-chip{background:var(--cream);color:var(--forest);border-radius:999px;padding:6px 14px;font-family:'Alfa Slab One',serif;font-size:14px;text-decoration:none;box-shadow:0 3px 8px rgba(20,40,30,.15)}
 .bp-chip:hover{background:#fff8ea}
@@ -4728,10 +4728,6 @@ function showMatchesBand(s, set){
   for(var i = 0; i < a.length; i++){ try{ if(set.has('act:' + ArtistResolver.actKey(a[i]))) return true; }catch(_){} }
   return false;
 }
-function bpMonthYear(iso){
-  var d = new Date(iso + 'T12:00:00');
-  return d.toLocaleDateString('en-US', {month:'short', year:'numeric'});
-}
 function bpShortDate(iso){
   var d = new Date(iso + 'T12:00:00');
   return d.toLocaleDateString('en-US', {month:'short', day:'numeric'});
@@ -4829,7 +4825,6 @@ async function renderBandRoute(slug){
     co[k] = (co[k] || 0) + 1; if(!coName[k] || n.length > coName[k].length) coName[k] = n;
   }));
   const coList = Object.keys(co).sort((a, b) => co[b] - co[a] || coName[a].localeCompare(coName[b])).slice(0, 14);
-  const first = all.reduce((m, s) => (!m || s.date < m) ? s.date : m, '');
   const favKey = 'band::' + name;
   const followed = () => state.favorites.has(favKey) || bandFollowSet().has('act:' + (ArtistResolver.actKey ? ArtistResolver.actKey(name) : ''));
 
@@ -4837,8 +4832,7 @@ async function renderBandRoute(slug){
   head.className = 'bp';
   let h = '<div class="bp-hero' + (img ? '' : ' bp-noimg') + '"' + (img ? ' style="background-image:url(\'' + esc(img).replace(/'/g, '%27') + '\')' + (prof && prof.photo && prof.focus ? ';background-position:' + esc(prof.focus) : '') + '"' : '') + '>'
     + (img ? '<button type="button" class="bp-zoom" data-bpzoom aria-label="See the whole photo"><span aria-hidden="true">See photo</span></button>' : '') + '<div class="bp-in">'
-    + '<div class="bp-kick">' + (ver ? '<span class="bp-ver">Verified band</span> \u00b7 ' : '')
-      + (ver && ver.g ? esc(ver.g) + ' \u00b7 ' : '') + (first ? 'On Rain Or Shows since ' + esc(bpMonthYear(first)) : 'Festival act') + '</div>'
+    + '<div class="bp-kick">' + [ver ? '<span class="bp-ver">Verified band</span>' : '', ver && ver.g ? esc(ver.g) : '', all.length ? '' : 'Festival act'].filter(Boolean).join(' \u00b7 ') + '</div>'
     + '<h2 class="bp-name">' + esc(name) + (ver ? ' ' + verDrop(30) : '') + '</h2>'
     + '<div class="bp-btns">' + (prof && (prof.videos || []).length ? '<a class="bp-b bp-play bp-watch" href="https://www.youtube.com/watch?v=' + encodeURIComponent(prof.videos[0][0]) + '" target="_blank" rel="noopener">▶ Watch</a>'
       : '<button type="button" class="bp-b bp-play listen" data-title="' + esc(name) + '" data-venue="">▶ Listen</button>')
@@ -5064,7 +5058,7 @@ async function mountBandAsk(host, name, slug, upHere){
   if(!rows || !host.isConnected) return;
   const mine = rows.some(x => x.mine), counts = askCounts(rows);
   host.innerHTML = '<div class="bask">' + (ask ? '<button type="button" class="bask-b' + (mine ? ' on' : '') + '" aria-pressed="' + mine + '">' + (mine ? 'You asked for them \u2713' : 'Bring them to ' + esc(cityThe(here))) + '</button>' : '')
-    + (counts ? '<p>' + esc(counts) + '</p>' : '') + '<p class="bask-m" role="status"></p><a href="#/tour/' + encodeURIComponent(slug) + '">Plan their tour</a></div>';
+    + '<a href="#/tour/' + encodeURIComponent(slug) + '">Plan their tour</a>' + (counts ? '<p>' + esc(counts) + '</p>' : '') + '<p class="bask-m" role="status"></p></div>';
   const b = host.querySelector('.bask-b');
   if(b) b.addEventListener('click', async function(e){
     e.preventDefault(); e.stopPropagation(); b.disabled = true;
