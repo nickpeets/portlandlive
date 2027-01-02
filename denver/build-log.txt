@@ -1,50 +1,48 @@
-Denver: build for 2027-01-01
+Denver: build for 2027-01-02
   Cervantes' Masterpiece Ballroom (RHP): 45 shows
   Cervantes' Other Side (RHP): 47 shows
-  Larimer Lounge (RHP): 47 shows
-  Lost Lake (RHP): 48 shows
+  Larimer Lounge (RHP): 46 shows
+  Lost Lake (RHP): 47 shows
   Globe Hall (RHP): 46 shows
-  Denver Comedy Underground (SeatEngine): 70 shows
+  Denver Comedy Underground (SeatEngine): 66 shows
   Comedy Works (calendar): 243 shows
-  Oriental Theater (calendar): 40 shows
-  HQ (Hold My Ticket): 35 shows
-  Boulder Theater and Fox Theatre (calendar): 191 shows
+  Oriental Theater (calendar): 39 shows
+  HQ (Hold My Ticket): 34 shows
+  Boulder Theater and Fox Theatre (calendar): 193 shows
   Nissi's (calendar): 20 shows
   Buffalo Rose (calendar): 30 shows
   Lone Tree Arts Center (calendar): 3 shows
-  Dazzle (VenuePilot): 184 shows
+  Dazzle (VenuePilot): 180 shows
   The Federal Theatre (Hold My Ticket): 28 shows
   Grizzly Rose (TicketWeb): 10 shows
   RISE Comedy (calendar): 116 shows
   Chautauqua Auditorium (calendar): 7 shows
-  Herb's (calendar): 76 shows
-  Lion's Lair (calendar): 61 shows
+  Herb's (calendar): 75 shows
+  Lion's Lair (calendar): 60 shows
   Skylark Lounge (calendar): 0 shows
   The Caribou Room (calendar): 2 shows
   Chaos Bloom Theater (calendar): 170 shows
   note: next-month button failed (TimeoutError); kept 1 month(s)
   The Black Box (browser): 20 shows
-  Seventh Circle (calendar): 6 shows
+  Seventh Circle (calendar): 5 shows
   Denver Comedy Lounge (calendar): 67 shows
   Velvet Elk Lounge (calendar): 9 shows
   Arvada Center (calendar): 5 shows
+  WARN: Swallow Hill Music (calendar): ChallengeError: challenge status 429 from https://swallowhillmusic.org/concerts/?_paged=7 (https://swallowhillmusic.org/concerts/?_paged=7)
   WARN: Swallow Hill Music (calendar): ChallengeError: challenge status 429 from https://swallowhillmusic.org/concerts/?_paged=8 (https://swallowhillmusic.org/concerts/?_paged=8)
-  Swallow Hill Music (calendar): 57 shows
+  Swallow Hill Music (calendar): 50 shows
   Further Out: 0 Ticketmaster events; rooms we don't carry: 
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
-  Ticketmaster: 984 events -> 83 matched to venue rows, 876 added
-  Tidied titles: 2559 rows -> 2345
+  Ticketmaster: 977 events -> 83 matched to venue rows, 869 added
+  Tidied titles: 2532 rows -> 2318
   Not shows: 2 row(s) dropped
       - HQ: 4130 Management Holiday Party (w/ Free Entry! Open To The Public! Potluck Style!)
       - RISE Comedy: Potluck! & The Storytelling Crew
   Show kinds: {'other': 20, 'comedy': 10}
-  Ticketmaster: 308 resale-only links replaced with the venue's own page
-  Multi-show nights: 131 row(s) carry more than one show time (early + late)
+  Ticketmaster: 306 resale-only links replaced with the venue's own page
+  Multi-show nights: 129 row(s) carry more than one show time (early + late)
   Left out: 160 show(s) at excluded rooms
   Further Out: 2 show(s) at 1 rooms
-  Address kept: 2027-01-01-dazzle-keith-oxman-quartet-w-dave-hanson-piano-patrick-mcdevitt-bass-harold-summey-drums -> 2027-01-01-dazzle-keith-oxman-quartet-w-with-dave-hanson-piano-patrick-mcdevitt-bass-harold-summey-drums
-  Address kept: 2027-01-01-mission-ballroom-pretty-lights -> 2027-01-01-mission-ballroom-pretty-lights-16-and-over
-  Address kept: 2027-01-01-ogden-theatre-umphrey-s-mcgee -> 2027-01-01-ogden-theatre-umphrey-s-mcgee-16-and-over
   Address kept: 2027-01-02-cervantes-masterpiece-ballroom-itchy-o-w-legs-the-band -> 2027-01-02-cervantes-masterpiece-ballroom-itchy-o-w-legs-the-band-ages-16
   Address kept: 2027-01-02-club-vinyl-dr-gabba -> 2027-01-02-the-basement-at-club-vinyl-dr-gabba
   Address kept: 2027-01-02-marquis-theater-indie-102-3-presents-bruha -> 2027-01-02-marquis-indie-102-3-presents-bruha
@@ -384,70 +382,68 @@ Denver: build for 2027-01-01
   Address kept: 2027-09-19-buell-theatre-roger-waters-presents-legacy-a-pink-floyd-tribute-show -> 2027-09-19-the-buell-theatre-roger-waters-presents-legacy-a-pink-floyd-tribute-show
   Address kept: 2027-10-16-mission-ballroom-medeski-martin-and-wood -> 2027-10-16-mission-ballroom-medeski-martin-and-wood-16-and-over
   Address kept: 2027-10-17-mission-ballroom-medeski-martin-and-wood -> 2027-10-17-mission-ballroom-medeski-martin-and-wood-16-and-over
-  Addresses kept: 342 show(s) whose title changed since the last feed
-  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
-  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
-  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
-  WARN: Vivid: catalog didn't come; 658 resale links kept from 2027-01-01
-  Affiliate links: 212 Ticketmaster, 658 Vivid resale, of 2044 shows
+  Addresses kept: 339 show(s) whose title changed since the last feed
+  Vivid: 1052 catalog nights at our rooms -> 655 resale links
+  Vivid venues we don't carry (top): Garner Galleria Theatre at Denver Center for the Performing Arts 51; Lakewood Cultural Center 40; Kilstrom Theatre at Denver Center for the Performing Arts 40; Denver Coliseum 37; Trinity United Methodist Church 31; Parsons Theatre 27; The Marvin and Judi Wolf Theatre at Denver Center for the Performing Arts 26; Cervantes Masterpiece and The Other Side 18; Magness Arena 17; CU Events Center 17; Hamilton Gym - Denver 16; Singleton Theatre at Denver Center for the Performing Arts 15; NW Events Center/Cinch Arena 14; Strings Music Pavilion 12; Arvada Center - Main Stage Theatre 12; eTown Hall 9; National Western Complex 8; Asterisk 6; Ritz Carlton - Denver 5; 10 Mile Music Hall 5; Casey Jones Park 4; Parker Arts Culture and Events Center 3; Dillon Amphitheater 3; The Perplexiplex At Meow Wolf Convergence Station 3; St. John's Episcopal Church of Boulder 2; Parfet Park 1; CoBank Arena - National Western Center 1; Kirk of Highland 1; MCA Denver at the Holiday Theater 1; Macky Auditorium 1
+  Affiliate links: 212 Ticketmaster, 655 Vivid resale, of 2019 shows
   Affiliate audit: 212 tracked link(s); 0 need a look
   HEALTH: venue Swallow Hill Music, kind note, text some of its pages could not be read today (ChallengeError: challenge status 429 from https://swallowhillmusic.org/concerts/?_paged=8)
-  HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 658 links kept from 2027-01-01, dropped after 3 days.
   band edits: 5
-  Act keys: 1689 rows with acts, 15 first seen today (15 upcoming)
+  Act keys: 1664 rows with acts, 4 first seen today (4 upcoming)
   note: posters: www.marquistheaterdenver.com: DNSError: Failed to perform, curl: (6) Could not resolve host: www.marquistheaterdenver.co
   note: posters: coclubs.com: HTTPError: 404 Client Error: Not Found for url: https://www.coclubs.com/club-vinyl
   note: posters: coclubs.com: HTTPError: 404 Client Error: Not Found for url: https://www.coclubs.com/the-church
   note: posters: newmancenterpresents.com: ChallengeError: challenge status 403 from https://newmancenterpresents.com/
   note: posters: www.summitdenver.com: ChallengeError: challenge status 429 from https://www.summitdenver.com/
-  note: posters: 35 show(s) had only a stock photo and get the default card
-  Posters: 167 show(s) had none, 36 still do; 21 page(s) opened; {"the show's own page": 209, "the room's page": 13, "the act's own photo": 38}
-  Posters still missing: Mission Ballroom 10, Bluebird Theater 7, Marquis Theater 5, Boettcher Concert Hall 5, Ogden Theatre 2, Summit 2, Holiday Theater - MCA Denver 1, Comedy Works South 1, Newman Center 1, Gothic Theatre 1, Red Rocks Amphitheatre 1
-  Picks: 16 candidates, 12 with a Deezer match; top buzz: The Temptations (618,757); Pretty Lights (41,760); Pretty Lights (41,760); Umphrey's McGee (3,536); The Disco Biscuits (1,834)
+  note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/dr-gabba-the-basement-at-club-viny
+  note: posters: 34 show(s) had only a stock photo and get the default card
+  Posters: 167 show(s) had none, 35 still do; 126 page(s) opened; {"the show's own page": 207, "the room's page": 14, "the act's own photo": 38}
+  Posters still missing: Mission Ballroom 10, Bluebird Theater 7, Marquis Theater 5, Boettcher Concert Hall 5, Summit 2, Holiday Theater - MCA Denver 1, Comedy Works South 1, Ogden Theatre 1, Newman Center 1, Gothic Theatre 1, Red Rocks Amphitheatre 1
+  Picks: 13 candidates, 9 with a Deezer match; top buzz: The Temptations (618,785); Pretty Lights (41,762); The Disco Biscuits (1,834); The Disco Biscuits (1,834); The Disco Biscuits (1,834)
   Map: 61 of 62 rooms have a spot; none for: The Caribou Room
-Archive: +0 new past show(s), 25 total in archive.json
-  Pages: 2045 show pages, 62 venue pages; 0 festival pages; hubs tonight 22, week 108, weekend 69 (/denver)
-  Sitemap: 2111 urls
+Archive: +34 new past show(s), 59 total in archive.json
+  Pages: 2042 show pages, 62 venue pages; 0 festival pages; hubs tonight 34, week 134, weekend 47 (/denver)
+  Sitemap: 2086 urls
 Wrote denver/newsletter/latest.html (7 nights, 3 pictures, 4 comedy, 0 Liner Notes)
 Wrote denver/tonight/posts.json (8 nights)
-Wrote 2044 Denver shows across 62 venues ({'ticketmaster': 652, 'venue feed': 1392}); 62 rooms in venues.json
+Wrote 2019 Denver shows across 62 venues ({'venue feed': 1373, 'ticketmaster': 646}); 62 rooms in venues.json
      158  Chaos Bloom Theater
-     134  Dazzle
+     130  Dazzle
      115  RISE Comedy
       86  Comedy Works Downtown
       82  Comedy Works South
       82  Red Rocks Amphitheatre
-      76  Herb's
+      75  Herb's
       64  Denver Comedy Lounge
-      61  Lion's Lair
-      59  Mission Ballroom
-      57  Swallow Hill Music
+      60  Lion's Lair
+      58  Mission Ballroom
       50  Boettcher Concert Hall
-      48  Lost Lake
+      50  Swallow Hill Music
       48  Cervantes' Other Side
       48  Bluebird Theater
-      47  Larimer Lounge
+      47  Lost Lake
       46  Globe Hall
+      46  Larimer Lounge
       46  Marquis Theater
       46  Paramount Theatre Denver
       46  Summit
       45  Cervantes' Masterpiece Ballroom
-      44  Denver Comedy Underground
-      40  Oriental Theater
+      42  Denver Comedy Underground
+      39  Oriental Theater
       38  Fox Theatre Boulder
-      34  HQ
-      34  Ogden Theatre
-      30  Club Vinyl
-      30  Denver Improv
+      33  HQ
+      33  Ogden Theatre
+      31  Boulder Theater
       30  Buffalo Rose
-      30  Boulder Theater
+      29  Club Vinyl
+      29  Denver Improv
       29  The Federal Theatre
       29  Fillmore Auditorium Denver
       27  Ophelia's Electric Soapbox
       23  Gothic Theatre
       22  Meow Wolf Denver
-      20  The Black Box
       20  Nissi's
-      16  The Church Nightclub
+      20  The Black Box
+      15  The Church Nightclub
       14  Ball Arena
       10  Grizzly Rose
