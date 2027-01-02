@@ -3066,7 +3066,6 @@ def boise_check():
         'egyptian': (cb.parse_egyptian, (7, '2027-01-09', '5:30 PM', 'Candlelight: Tribute to Adele')),
         'phil': (cb.parse_phil, (4, '2027-01-23', '7:30 PM', 'Boise Phil: Enigma Variations')),
         'liquid': (cb.parse_liquid, (4, '2027-01-02', '8:00 PM', 'Not to B!tch')),
-        'comedylounge': (cb.parse_comedylounge, (21, '2027-01-07', '7:00 PM', 'Daniel Eachus')),   # its builder's sample shows are skipped
         'vac': (cb.parse_dice("Visual Arts Collective"), (2, '2027-01-08', '6:00 PM', 'The 6th Annual Country Music Roundup - Night One')),
         'telaya': (cb.parse_telaya, (1, '2027-01-16', '1:00 PM', 'Pop-up Rhythm on the River with Sam Henry')),
         'brewing': (next(x for x in cb.SOURCES if x["name"].startswith("Boise Brewing"))["parser"], (2, '2027-01-02', '6:00 PM', 'Nick Mattera')),

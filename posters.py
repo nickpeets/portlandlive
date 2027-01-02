@@ -55,7 +55,7 @@ ACT_PHOTO = re.compile(r"//s1\.ticketm\.net/dam/a/|static\.spotapps\.co/|files\.
 SOCIAL = re.compile(r"(?i)(^|\.)(facebook|fb|instagram|twitter|x|tiktok|youtube|youtu|spotify|google|apple|yelp|linktr|threads|soundcloud|"
                     r"wordpress|statcounter|ticketmaster|goo|bit)\.(com|be|me|net|ee|gl|ly|gle)$")
 _STOP = set("a an and at by feat featuring for from in live of on presents show the to tonight w with 2026 2027 2028".split())
-CLOSED = {"comedymothership.com",   # turns automatic readers away: its pictures come with the hand-read list (mothership_read.js)
+CLOSED = {"comedyloungeboise.com", "comedymothership.com",   # turns automatic readers away: its pictures come with the hand-read list (mothership_read.js)
           "theelrey.com", "fondatheatre.com", "theroxy.com", "shrineauditorium.com", "thenovodtla.com", "theecho.com", "largo-la.com"}   # turned our reader away: left alone
 BROWSER_ROOMS = {"Bluebird Theater", "Ogden Theatre", "Gothic Theatre", "The Regency Ballroom"}   # their list is drawn by script
 _SIZE = frozenset("band duo trio quartet friends".split())   # one act in several sizes

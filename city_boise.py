@@ -280,42 +280,8 @@ def parse_liquid(text, today):
     return _out(items, today, comedy=True)
 
 
-_CL_IMG = "https://images.squarespace-cdn.com/content/v1/5e823e192500a005168eb519/"
-# The Comedy Lounge moved to a new website on Jan 2 2027, and only the first of these was on it yet. The rest are the headliners its
-# old page was selling that day: (name, month, days, times, picture). Drop the list once the new site has them.
-_CL = [
-    ("Daniel Eachus", 1, (7, 8, 9), ("7:00 PM",), "6f56386f-2978-4c6c-b2ea-8b6c69b4f62b/6+%283%29.png"),
-    ("Wyatt Cote", 1, (14, 15, 16), ("7:00 PM",), "dbc05184-272e-48a5-8e2d-c54509dafcce/7+%282%29.png"),
-    ("Jeffrey Keller", 1, (22, 23), ("7:00 PM", "9:15 PM"), "78fa10c9-9d16-45b2-a437-8955a7e61799/8+%282%29.png"),
-    ("Rudy Pavich", 1, (29, 30), ("7:00 PM",), "a1268179-aeb1-42b1-ba6a-ce19d018a693/9+%282%29.png"),
-    ("Robert Baril", 2, (4, 6, 7), ("7:00 PM",), "144bcb32-6fd1-4f55-b44a-466e5bd4961e/10+%282%29.png"),
-    ("Jim Perry", 2, (11, 12, 13), ("7:00 PM",), "8b4d83bb-d125-4b75-bb30-7d4e16b47bb9/11+%282%29.png"),
-    ("Michael Longfellow", 2, (19, 20, 21), ("7:00 PM",), "9f6959e8-18cf-4467-9f6c-6e4d5b57e9dc/Michael+Longfellow+Square.png"),
-]
-
-
-def parse_comedylounge(text, today):
-    """The Comedy Lounge's list: each show with its nights. Its new site still holds the builder's sample shows; those are skipped."""
-    import datetime as _dt
-    a, items, page = _a(), [], "https://comedyloungeboise.com/shows/"
-    pics = {n: _CL_IMG + p for n, _, _, _, p in _CL}
-    for c in a._soup(text).select("li.show-single"):
-        link, im, price = c.select_one("h2 a[href]"), c.select_one("img[src]"), _re.search(r"\$[\d.]+", a._txt(c.select_one(".show-price")))
-        t = a._txt(link)
-        if not link or _re.search(r"(?i)sample|^(?:postponed|cancel)", t + " " + link["href"]):
-            continue
-        for w in c.select(".show-dates span > time[datetime]"):
-            if _re.search(r"(?i)postponed|cancel", " ".join(w.parent.get("class") or [])):
-                continue
-            d, when = _iso(w["datetime"])
-            pic = im["src"] if im and "show-missing" not in im["src"] else pics.get(t, "")
-            items.append(("The Comedy Lounge", d, when, t, link["href"], pic, "", price.group(0) if price else "", link["href"]))
-    have = {(i[3].lower(), i[1]) for i in items}
-    for n, mon, days, times, pic in _CL:
-        for d in (_dt.date(2027, mon, x) for x in days):
-            if (n.lower(), d) not in have:
-                items += [("The Comedy Lounge", d, t, n, page, _CL_IMG + pic, "", "", page) for t in times]
-    return _out(items, today, comedy=True)
+# The Comedy Lounge: its robots.txt asks automatic readers to stay out (checked Jan 2 2027), so it is never fetched. Its headliners are
+# kept by hand in boise/hand_shows.json; add new ones from what the club announces.
 
 
 def parse_csz(text, today):
@@ -390,7 +356,6 @@ SOURCES = [
     {"name": "Sapphire Room (calendar)", "parser": squarespace("Sapphire Room", "https://www.sapphireboise.com", skip=_re.compile(r"(?i)halloween")), "urls": ["https://www.sapphireboise.com/events?format=json"]},
     {"name": "Boise Brewing (calendar)", "parser": squarespace("Boise Brewing", "https://boisebrewing.com", _re.compile(r"(?i)^live music:"), _re.compile(r"(?i)^live music:\s*")), "may_be_empty": True, "urls": ["https://boisebrewing.com/events?format=json"]},
     {"name": "Liquid Laughs Underground (calendar)", "parser": parse_liquid, "urls": ["https://www.liquidboise.com/"]},
-    {"name": "The Comedy Lounge (calendar)", "parser": parse_comedylounge, "urls": ["https://comedyloungeboise.com/shows/"]},
     {"name": "CSz Boise (Crowdwork)", "parser": parse_csz, "urls": ["https://crowdwork.com/api/v2/cszboise/shows"]},
     {"name": "Telaya Wine Co. (calendar)", "parser": parse_telaya, "may_be_empty": True, "urls": ["https://telayawine.com/wp-json/tribe/events/v1/events?per_page=50"]},
 ]
@@ -398,9 +363,7 @@ SOURCES = [
 
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # boise/captures/, and `python3 new_city.py readers boise` says which reader fits.
-CAPTURE = [
-    ('cl-robots', 'https://comedyloungeboise.com/robots.txt'),
-]
+CAPTURE = []
 
 
 def _first(t):
