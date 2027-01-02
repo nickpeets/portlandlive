@@ -1942,11 +1942,8 @@ html[data-sky="stars"] .results-wrap{background:none}
              signed-in user) and show_threads (fellow attendees) -- because from
              the reader's side that distinction is an implementation detail.
              Hidden entirely when signed out. -->
-        <!-- The Board's own way in (Jan 1 2027, Nick: "cumbersome on the website ... to get to the message board"): signed in or
-             out, on every page. In words on phones, where a speech bubble beside an envelope would say nothing. The apps have a tab. -->
-        <a class="board-link" id="boardLink" href="#/board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Board</a>
         <div class="inbox" id="inbox" hidden>
-          <button class="auth-pill inbox-btn" id="inboxBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Messages">
+          <button class="auth-pill inbox-btn" id="inboxBtn" type="button" aria-label="Messages">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14.5" rx="2"/><path d="M3 7l9 6.5L21 7"/></svg>
             <span class="tb-w">Messages</span>
             <span class="inbox-badge" id="inboxBadge" hidden>0</span>
@@ -6721,7 +6718,7 @@ function dmClearPills(){
     .forEach(id => { const el = document.getElementById(id); if(el) el.classList.remove('on'); });
 }
 async function renderMessagesRoute(){
-  // The app's Board | Private switch (Dec 15 2026) sits on top of the inbox; the inbox itself is unchanged.
+  // The Board | Private switch (Dec 15 2026) sits on top of the inbox; the inbox itself is unchanged.
   let SEG = typeof rosBoardSeg === 'function' ? rosBoardSeg('direct') : ''; if(window.rosRainTop) SEG = rosRainTop('Messages', SEG);
   try{ localStorage.setItem('ros_msg_tab', 'direct'); }catch(_){}
   const wrap = $('#results'); wrap.innerHTML = SEG; dmClearPills();
@@ -6822,7 +6819,24 @@ async function renderThreadRoute(handle){
     + '<form class="dm-compose" id="dmCompose"><textarea id="dmBody" rows="1" maxlength="2000" placeholder="Message ' + esc((p.display_name || p.handle).split(' ')[0]) + '\u2026"></textarea><button type="submit" class="tx-send" aria-label="Send">Send</button></form>';
   wrap.appendChild(page);
   // Block from inside the conversation (Sep 22 2026).
+  // Deleting a conversation, or one of your own messages, came from the website's old pop-up (Jan 1 2027).
+  const WEB = !document.documentElement.classList.contains('ros-app');
+  if(WEB) p.onDelete = async function(){
+    if(!confirm('Delete this conversation? It disappears from your inbox; ' + (p.display_name || 'they') + ' keeps their copy.')) return;
+    const rr = await dmSafe(sb.rpc('dm_delete_thread', { p_thread: threadId }));
+    if(rr && rr.error){ console.warn('[dm] delete thread:', rr.error.message || rr.error); if(typeof flashStub === 'function') flashStub('Couldn\u2019t delete. Try again.'); return; }
+    if(typeof inboxLoad === 'function') inboxLoad();
+    location.hash = '#/messages';
+  };
   blockMenu(page.querySelector('.dm-head'), p, function(){ location.hash = '#/messages'; });
+  if(WEB) document.getElementById('dmMsgs').addEventListener('click', async function(e){
+    const b = e.target.closest('[data-dm-del]'); if(!b) return;
+    if(!confirm('Delete this message?')) return;
+    b.disabled = true;
+    const rr = await dmSafe(sb.rpc('dm_delete', { p_id: parseInt(b.getAttribute('data-dm-del'), 10) }));
+    if(rr && rr.error){ console.warn('[dm] delete:', rr.error.message || rr.error); b.disabled = false; return; }
+    load(true);
+  });
   // Feels like texting (Nick, Sep 2026): new messages appear on their own
   // while the thread is open (a poll every 4s, only repainting when
   // something changed), day dividers, and "Seen" under your last message
@@ -6856,7 +6870,7 @@ async function renderThreadRoute(handle){
       if(day !== lastDay){ html += '<div class="dm-day">' + esc(day) + '</div>'; lastDay = day; }
       const mine = m.sender_id === myId;
       const seenTag = (mine && i === lastMineIdx && seenAt >= new Date(m.created_at).getTime()) ? '<div class="dm-seen">Seen</div>' : '';
-      html += '<div class="dm-msg' + (mine ? ' dm-mine' : '') + '"><div class="dm-body">' + esc(m.body) + '</div><div class="dm-time">' + esc(dmWhen(m.created_at)) + (mine || typeof rpButton !== 'function' ? '' : ' ' + rpButton('dm_message', String(m.id), false, true)) + '</div></div>' + seenTag;
+      html += '<div class="dm-msg' + (mine ? ' dm-mine' : '') + '"><div class="dm-body">' + esc(m.body) + '</div><div class="dm-time">' + esc(dmWhen(m.created_at)) + (mine && WEB ? ' <button type="button" class="dm-del" data-dm-del="' + esc(String(m.id)) + '" title="Delete message" aria-label="Delete message">&times;</button>' : '') + (mine || typeof rpButton !== 'function' ? '' : ' ' + rpButton('dm_message', String(m.id), false, true)) + '</div></div>' + seenTag;
     });
     const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
     box.innerHTML = html || '<div class="empty">Say hello.</div>';
@@ -8281,10 +8295,12 @@ function blockMenu(anchor, person, onBlocked){
     const personItem = (typeof RP_MINE !== 'undefined' && RP_MINE.has(person.id))
       ? '<button type="button" class="blk-item" disabled>@' + esc(person.handle) + ' reported</button>'
       : '<button type="button" class="blk-item" data-rp-type="profile" data-rp-id="' + esc(person.id) + '">Report @' + esc(person.handle) + '</button>';
-    panel.innerHTML = reportItem + personItem + '<button type="button" class="blk-item" data-blk-ask>Block @' + esc(person.handle) + '</button>';
+    panel.innerHTML = reportItem + personItem + '<button type="button" class="blk-item" data-blk-ask>Block @' + esc(person.handle) + '</button>'
+      + (person.onDelete ? '<button type="button" class="blk-item" data-dm-del-convo>Delete conversation</button>' : '');
     wrap.appendChild(panel);
   });
   wrap.addEventListener('click', async function(e){
+    if(e.target.closest('[data-dm-del-convo]')){ e.preventDefault(); e.stopPropagation(); close(); person.onDelete(); return; }
     if(e.target.closest('[data-blk-ask]')){
       e.preventDefault(); e.stopPropagation();
       panel.innerHTML = '<div class="blk-confirm"><b>Block @' + esc(person.handle) + '?</b>'
@@ -10336,7 +10352,7 @@ function inboxBtnEl(which){
 }
 function inboxClose(){
   ['inboxList','notifList'].forEach(function(id){ const el = document.getElementById(id); if(el) el.hidden = true; });
-  ['inboxBtn','notifBtn'].forEach(function(id){ const el = document.getElementById(id); if(el) el.setAttribute('aria-expanded', 'false'); });
+  { const el = document.getElementById('notifBtn'); if(el) el.setAttribute('aria-expanded', 'false'); }
   INBOX.open = null; INBOX.viewing = null;
 }
 
@@ -10783,8 +10799,8 @@ function inboxRenderList(){
     +   (which === 'notif' && all.length ? '<button type="button" class="inbox-tab inbox-clear" data-inbox-clear title="Clear notifications">Clear</button>' : '')
     + '</span></div>'
     // Site parity with the app's Messages tab (Dec 15 2026, Nick: the website has to do what the app does,
-    // in the site's own look): the mail panel opens the full Messages page (the Board has its own link in the bar).
-    + (which === 'mail' ? '<div class="inbox-go"><a href="#/messages" data-inbox-go>All messages</a><a href="#/messages" data-inbox-go data-dm-new-go>+ New message</a></div>' : '')
+    // in the site's own look): the mail panel opens the full Board and Direct pages.
+    + (which === 'mail' ? '<div class="inbox-go"><a href="#/board" data-inbox-go>Board</a><a href="#/messages" data-inbox-go>Direct messages</a><a href="#/messages" data-inbox-go data-dm-new-go>+ New message</a></div>' : '')
     ;
   if(!pool.length){
     list.innerHTML = head + '<div class="inbox-state">' + (tab === 'unread' ? 'Nothing unread.' : (which === 'mail' ? 'No messages yet.' : 'No notifications yet.')) + '</div>';
@@ -11244,6 +11260,13 @@ function inboxWire(){
       const wasOpen = INBOX.open === which;
       inboxClose();
       if(typeof window.quickMenuClose === 'function') window.quickMenuClose();
+      // Messages opens the page itself, like the app's tab (Jan 1 2027, Nick: the pop-up was "cumbersome" and hid the Board):
+      // the Board first, with Private beside it. A waiting private message opens on Private, since that's what the red number counts.
+      if(which === 'mail'){
+        const to = INBOX.items.some(function(i){ return i.unread && inboxIsMail(i); }) ? '#/messages' : '#/board';
+        if(location.hash === to) window.scrollTo(0, 0); else location.hash = to;
+        return;
+      }
       if(!wasOpen){
         INBOX.open = which; list.hidden = false; btn.setAttribute('aria-expanded', 'true');
         // Phones: the panel is pinned full-width just under the button (Dec 11 2026).
@@ -15303,6 +15326,7 @@ a.inbox-thread-who:hover{text-decoration:underline}
 .dm-head-name{color:var(--ink);text-decoration:none;font-family:'Bitter',Georgia,serif;font-weight:600;font-size:16px}
 .dm-msgs{display:flex;flex-direction:column;gap:6px;max-height:60vh;min-height:180px;overflow-y:auto;padding:14px 14px 8px;background:#f7f2e6}
 .dm-msg{max-width:78%;align-self:flex-start;background:#fff;color:var(--ink);border-radius:14px 14px 14px 4px;padding:8px 12px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.dm-del{border:0;background:none;color:inherit;font-size:18px;line-height:1;padding:4px 6px;margin:-4px -6px -4px 0;cursor:pointer}
 .dm-msg.dm-mine{align-self:flex-end;background:var(--rust);color:var(--cream);border-radius:14px 14px 4px 14px;box-shadow:none}
 .dm-body{font-family:'Bitter',Georgia,serif;font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
 .dm-time{font-family:'Oswald',sans-serif;font-size:11px;opacity:.6;margin-top:3px}
@@ -15565,8 +15589,7 @@ html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
 @media(max-width:600px){
   html:not(.ros-app) .masthead-brand{flex:1 1 0;max-width:none;container-type:inline-size}
   html:not(.ros-app) .masthead-word{font-size:14.5px;white-space:normal;width:86px;line-height:1.08}
-  @container (max-width:125px){html:not(.ros-app) .masthead-logo{display:none}}
-  @container (max-width:85px){html:not(.ros-app) .masthead-logo{display:grid}html:not(.ros-app) .masthead-word{display:none}}
+  @container (max-width:120px){html:not(.ros-app) .masthead-word{display:none}}
 }
 
 .auth-overlay{position:fixed;inset:0;background:rgba(36,26,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:80}
@@ -16056,7 +16079,7 @@ function ugcErrText(err){
 })();
 </script>
 <!-- THE BOARD (Dec 15 2026; Anita: a message board "like Music Friends on FB"; Nick: inside Messages as
-     Board | Direct; Private since Jan 1 2027, app only). Site and app. #/board is the list, #/board/<id> a thread; #/messages stays the DM
+     Board | Direct). Site and app. #/board is the list, #/board/<id> a thread; #/messages stays the DM
      inbox. Everything goes through supabase/schema-board.sql's functions (board_list / board_thread /
      board_post / board_reply / board_heart / board_delete_own); the language filter, reports and blocks
      apply there. Free tickets live on Miracles: a post can point at a show's Miracle, never sell. -->
@@ -16404,10 +16427,8 @@ html.ros-app.ros-thread .bd-thread{padding-bottom:90px}
       + (ct !== currentCity() && p.show_slug ? '<div class="bd-xshow">' + (s ? showChip(s, '', ct) : '') + '</div>' : s ? showChip(s) : '') + (p.show_slug && ct === currentCity() ? mirLine(p.show_slug) : '')
       + foot + '</div>';
   }
-  // The app's Board | Private switch, on both Messages screens (Jan 1 2027, Nick: "direct might be confusing"). The website has
-  // none: Board and Messages each have their own place in the top bar.
+  // The Board | Private switch (Direct until Jan 1 2027), on both Messages screens.
   function seg(which){
-    if(!document.documentElement.classList.contains('ros-app')) return '';
     var b = document.getElementById('inboxBadge'), n = b && !b.hidden ? (b.textContent || '') : '';
     return '<nav class="bd-seg" aria-label="Messages"><a href="#/board" class="' + (which === 'board' ? 'on' : '') + '">Board</a>'
       + '<a href="#/messages" class="' + (which === 'direct' ? 'on' : '') + '">Private<i' + (n && n !== '0' ? '' : ' hidden') + '>' + esc(n) + '</i></a></nav>';
@@ -19988,22 +20009,7 @@ html.tb-on .qm-set input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;acc
 .qm-back{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 16px;border:0;background:var(--px-bg);color:#f6ecd6;font:400 19px 'Alfa Slab One',serif;cursor:pointer;text-align:left}
 .qm-back svg{width:22px;height:22px}
 @media(max-width:1000px) and (min-width:601px){html.tb-on .inbox-btn .tb-w{display:none}}
-/* The Board's link. Same height as its neighbors, so the header stays 56 on a phone and 62 on a computer. */
-.board-link{display:flex;align-items:center;gap:8px;flex:0 0 auto;height:44px;margin:-5px 0;padding:0 12px;box-sizing:border-box;border-radius:23px;color:var(--sun-ink,var(--cream));font:500 16px/1 'Oswald',sans-serif;letter-spacing:.2px;white-space:nowrap;text-decoration:none}
-.board-link:hover{background:rgba(255,255,255,.12)}
-.board-link.here{box-shadow:inset 0 0 0 2px currentColor}
-.board-link svg{width:23px;height:23px;flex:0 0 auto}
-html.ros-app .board-link{display:none}
-@media(min-width:1001px){html.tb-on #headerUtility{gap:2px}html.tb-on #headerUtility :is(.board-link,.inbox-btn){padding:0 9px}html.tb-on #tbName{max-width:78px}}   /* a long first name still ends with the page's edge */
-/* Scrolled down, the header also holds the search box: the envelope, bell and your picture drop their words to leave it room. */
-@media(min-width:1001px){html.tb-on .mast-search:not([hidden])~.header-utility .tb-w{display:none!important}}
-@media(max-width:700px){.board-link svg{display:none}}
-/* Tablets: no room for the search box in the bar, so it hangs under it, as on phones. */
-@media(min-width:601px) and (max-width:1000px){html:not(.ros-app) :is(.masthead-inner,.mast-search){background:inherit}html:not(.ros-app) .mast-search:not([hidden]){position:absolute;left:0;right:0;top:100%;max-width:none;margin:0;padding:0 28px 10px;box-sizing:border-box}}
-@media(max-width:600px){.board-link{padding:0 7px}}
-/* Smaller phones, signed in: everything sits a little closer, and when it's still tight the raindrop goes before the name does. */
-@media(max-width:400px){html.tb-on .masthead-inner{gap:4px;padding:0 12px}html.tb-on .mast-city{margin-right:-4px;padding-right:4px}html.tb-on .board-link{padding:0 4px}html.tb-on #headerUtility .inbox-btn{width:37px}html.tb-on #headerUtility .quick-menu-btn{padding:0 0 0 2px}html.tb-on .tb-me,html.tb-on .tb-me .av{width:34px;height:34px;min-width:34px}}
-@media(max-width:860px){html.tb-on #tbName,html.tb-on .quick-menu-caret{display:none}html.tb-on #headerUtility .quick-menu-btn{padding:0 5px}}
+@media(max-width:760px){html.tb-on #tbName,html.tb-on .quick-menu-caret{display:none}html.tb-on #headerUtility .quick-menu-btn{padding:0 5px}}
 @media(max-width:600px){
   html.tb-on .tb-w{display:none}
   html.tb-on #headerUtility{gap:0}
@@ -20091,6 +20097,7 @@ button.wy-ph{cursor:pointer}
   var I = {
     tix: svg('<path d="M3 7h18v3.5a1.8 1.8 0 0 0 0 3.5V17H3v-3a1.8 1.8 0 0 0 0-3.5z"/><path d="M15 7v10" stroke-dasharray="2 2.4"/>'),
     star: svg('<path d="m12 3.5 2.6 5.5 6 .8-4.4 4.1 1.1 6L12 17l-5.300 2.900 1.100-6L3.400 9.800l6-.8z"/>'),
+    board: svg('<path d="M4 5h16v11H10l-5 4v-4H4z"/>'),
     gear: svg('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/>'),
     out: svg('<path d="M14 4H5v16h9M10 12h11M17.500 8.500 21 12l-3.500 3.500"/>'),
     phone: svg('<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'),
@@ -20114,6 +20121,7 @@ button.wy-ph{cursor:pointer}
       ? '<button type="button" class="qm-back" data-qm="back">' + I.back + 'Settings</button>'
       : '<a class="qm-who" href="' + (h ? '#/u/' + encodeURIComponent(h) : '#') + '" data-qm="me">' + pic + '<span><b>' + esc(nm) + '</b><em>See your page</em></span></a>'
         + '<div class="qm-rows"><button type="button" data-qm="following">' + I.star + 'Shows from who you follow</button>'
+        + '<a href="#/board" data-qm="go">' + I.board + 'The Board</a>'
         + (a2 && !a2.hidden ? '<button type="button" data-qm="a2hs">' + I.phone + esc(a2.textContent.trim()) + '</button>' : '')
         + '<button type="button" data-qm="settings">' + I.gear + 'Settings</button><hr>'
         + '<button type="button" data-qm="out">' + I.out + 'Log out</button></div>');
@@ -20144,7 +20152,7 @@ button.wy-ph{cursor:pointer}
   mo.observe(signIn, { attributes: true, attributeFilter: ['hidden'] });
   [nameEl, handleEl, $i('avEditor')].forEach(function(x){ if(x) mo.observe(x, { childList: true, characterData: true, subtree: true }); });
   function here(){
-    var at = location.hash; $i('inboxBtn').classList.toggle('here', /^#\/messages(\/|\?|$)/.test(at)); $i('boardLink').classList.toggle('here', /^#\/board(\/|\?|$)/.test(at));
+    var at = location.hash; $i('inboxBtn').classList.toggle('here', /^#\/(messages|board)(\/|\?|$)/.test(at));
   }
   window.addEventListener('hashchange', here); window.addEventListener('popstate', here); here(); loadMe();
 
