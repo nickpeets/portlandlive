@@ -43,6 +43,10 @@
   document.documentElement.classList.add('ros-city-path');
 }catch(_){}})();
 </script>
+<script>/* The website opens on your own city too (Jan 1 2027, Nick: "There should be a default city"): only when someone types or bookmarks
+   plain rainorshows.com. A link, a search result, a tap on Portland or any longer address still opens exactly what it says. */
+(function(){try{var c=localStorage.getItem('ros:home');   // setHomeCity keeps it: the city's own path, nothing for Portland
+if(/^\/[a-z-]+\/$/.test(c||'')&&!document.documentElement.classList.contains('ros-app')&&location.pathname==='/'&&!location.search&&!location.hash&&!document.referrer)location.replace(c);}catch(_){}})();</script>
 <script>/* A new install opens on its own city (Jan 1 2027, Nick, on a post that said "tap PDX, then Denver": "it should already be on Denver").
    The stores don't say which link someone came from, so the phone's clock decides where only one city fits: Mountain time is Denver,
    Central is Austin. Pacific has three cities, so those phones (and any other) get one question, asked once: ros-pick, near "CITY SWITCH".
@@ -1155,6 +1159,8 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .sub-page{max-width:560px;margin:0 auto;padding:8px 0 32px}
   .nl-cities{display:flex;flex-direction:column;gap:8px;margin:18px 0 10px}
   .nl-city{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;background:#fff;border:1px solid rgba(var(--forest-rgb),.25);border-radius:10px;font-size:17px;color:var(--ink,#4a3526);cursor:pointer}
+  .set-nl{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin-top:4px}
+  .set-nl .nl-city{min-height:40px;padding:0;gap:8px;background:none;border:0;border-radius:0;font:15px/1.2 'Bitter',Georgia,serif;color:#4a3526}
   .nl-city input{width:20px;height:20px;accent-color:var(--rust)}
   .nl-msg{min-height:1.4em;font-size:15px}
   .nlb{--nl-bg:#2f4539;--nl-soft:#dfe5d3;--nl-dim:#b9c8b6;display:flex;background:var(--nl-bg);border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25);margin:14px 0;grid-column:1/-1}
@@ -3532,10 +3538,12 @@ function currentCity(){
   }catch(_){ return homeCity(); }
 }
 // The app has a home city (ros:city) and, while someone looks around, another one (ros:look). Closing the app forgets ros:look,
-// so it always reopens at home (Jan 1 2027, Nick). Home only changes in the city menu, the first question, or on joining.
+// so it always reopens at home (Jan 1 2027, Nick). Home only changes in the city menu, Settings, the first question, or on joining.
+// The website has the same home: typing rainorshows.com opens it (ros:home, top of this file). Signed in, it is kept
+// on the account (saveHomeCity in auth.js), so phone and computer agree. It never touches anyone's newsletters.
 function homeCity(){ try{ const c = localStorage.getItem('ros:city'); return CITIES[c] ? c : 'pdx'; }catch(_){ return 'pdx'; } }
 function lookAtCity(c){ try{ if(c === homeCity()) sessionStorage.removeItem('ros:look'); else sessionStorage.setItem('ros:look', c); }catch(_){} }
-function setHomeCity(c){ try{ localStorage.setItem('ros:city', c); localStorage.removeItem('ros:pick'); sessionStorage.removeItem('ros:look'); }catch(_){} }
+function setHomeCity(c){ try{ localStorage.setItem('ros:city', c); localStorage.setItem('ros:home', CITIES[c].base + '/'); localStorage.removeItem('ros:pick'); sessionStorage.removeItem('ros:look'); }catch(_){} document.dispatchEvent(new Event('ros:home')); }
 function cityBase(){ return CITIES[currentCity()].base; }
 // A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
 // with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
@@ -6669,10 +6677,14 @@ async function renderNewsletterRoute(){
   if(!here()) return;
   if(res.error || !Array.isArray(res.data)){ page('<p class="sub-lead">Couldn\u2019t load your choice. Reload and try again.</p>'); return; }
   page('<p class="sub-lead">Every Thursday, the week\u2019s music and comedy. Pick the cities you want, or none. Free-ticket alerts follow the same choice.</p>'
-    + '<div class="nl-cities">' + res.data.map(function(c){
-        return '<label class="nl-city"><input type="checkbox" value="' + esc(c.city) + '"' + (c.on ? ' checked' : '') + '><span>' + esc(c.name) + '</span></label>'; }).join('')
-    + '</div><p class="sub-lead nl-msg" role="status"></p>');
-  const boxes = Array.from(wrap.querySelectorAll('.nl-city input')), msg = wrap.querySelector('.nl-msg');
+    + '<div class="nl-cities"></div><p class="sub-lead nl-msg" role="status"></p>');
+  newsletterBoxes(wrap.querySelector('.nl-cities'), wrap.querySelector('.nl-msg'), res.data);
+}
+// The city checkboxes, here and in Settings (auth.js). Each tap saves.
+function newsletterBoxes(box, msg, cities){
+  box.innerHTML = cities.map(function(c){
+    return '<label class="nl-city"><input type="checkbox" value="' + esc(c.city) + '"' + (c.on ? ' checked' : '') + '><span>' + esc(c.name) + '</span></label>'; }).join('');
+  const boxes = Array.from(box.querySelectorAll('input'));
   boxes.forEach(function(b){ b.addEventListener('change', async function(){
     const on = boxes.filter(function(x){ return x.checked; });
     boxes.forEach(function(x){ x.disabled = true; });
@@ -13800,21 +13812,23 @@ $('#browseSelect').addEventListener('change', e => {
     lookAtCity(c);
     location.replace('/' + location.search);
   });
-  // The app: which city is yours, and the one place to change it.
+  // Which city is yours, and a button to change it (app and website; also in Settings).
+  var mine = document.createElement('button');
+  mine.type = 'button'; mine.className = 'city-mine'; menu.insertBefore(mine, menu.querySelector('.city-more'));
+  var paintHome = function(){
+    var h = homeCity(), set = true;
+    if(web) try{ set = !!localStorage.getItem('ros:city'); }catch(_){ set = false; }   // the website only says "Your city" once someone has picked
+    menu.querySelectorAll('.city-opt').forEach(function(b){
+      var t = b.querySelector('.city-home');
+      if(!set || b.getAttribute('data-city') !== h){ if(t) t.remove(); return; }
+      if(!t){ t = document.createElement('span'); t.className = 'city-home'; t.textContent = 'Your city'; b.querySelector('.city-txt').after(t); }
+    });
+    mine.hidden = h === cur; mine.textContent = 'Make ' + cityThe(cur) + ' my city';
+  };
+  mine.addEventListener('click', function(){ (window.saveHomeCity || setHomeCity)(cur); var o = menu.querySelector('.city-opt[data-city="' + cur + '"]'); if(o) o.focus({ preventScroll: true }); });
+  document.addEventListener('ros:home', paintHome);
+  paintHome();
   if(!web){
-    var mine = document.createElement('button');
-    mine.type = 'button'; mine.className = 'city-mine'; menu.insertBefore(mine, menu.querySelector('.city-more'));
-    var paintHome = function(){
-      var h = homeCity();
-      menu.querySelectorAll('.city-opt').forEach(function(b){
-        var t = b.querySelector('.city-home');
-        if(b.getAttribute('data-city') !== h){ if(t) t.remove(); return; }
-        if(!t){ t = document.createElement('span'); t.className = 'city-home'; t.textContent = 'Your city'; b.querySelector('.city-txt').after(t); }
-      });
-      mine.hidden = h === cur; mine.textContent = 'Make ' + cityThe(cur) + ' my city';
-    };
-    mine.addEventListener('click', function(){ setHomeCity(cur); paintHome(); var o = menu.querySelector('.city-opt[data-city="' + cur + '"]'); if(o) o.focus({ preventScroll: true }); });
-    paintHome();
     // Left in the background for hours counts as closed: back to your own city.
     var left = 0;
     document.addEventListener('visibilitychange', function(){

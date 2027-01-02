@@ -312,8 +312,40 @@
     if (qb) qb.addEventListener("click", function () {
       const vs = el.visibilityEditor;
       if (vs && !vs.hidden && typeof vs._readPymk === "function") vs._readPymk();
+      if (vs && !vs.hidden && typeof vs._readCities === "function") vs._readCities();
     });
   })();
+
+  // Your city: on this device at once, and on the account when signed in, so the website and the app agree. What's on
+  // screen doesn't change, and neither do newsletters. Resolves false (and puts it back) if the account didn't take it.
+  let savingHome = false;
+  window.saveHomeCity = async function (c) {
+    let was = null;
+    try { was = localStorage.getItem("ros:city"); } catch (_) {}
+    keepHome(c);
+    savingHome = true;
+    try {
+      const { data } = await sb.auth.getSession();
+      if (!data || !data.session) return true;
+      const { error } = await sb.auth.updateUser({ data: { home_city: c } });
+      if (!error) return true;
+    } catch (_) {} finally { savingHome = false; }
+    if (was) keepHome(was);
+    else { try { localStorage.removeItem("ros:city"); localStorage.removeItem("ros:home"); } catch (_) {} document.dispatchEvent(new Event("ros:home")); }
+    return false;
+  };
+  function keepHome(c) {
+    const cur = currentCity();
+    setHomeCity(c);
+    if (document.documentElement.classList.contains("ros-app")) lookAtCity(cur);
+  }
+  // Picked on another device: it's home here too, from the next time this one opens.
+  function homeFromAccount(session) {
+    const c = session && session.user && (session.user.user_metadata || {}).home_city;
+    if (savingHome || typeof CITIES === "undefined" || !CITIES[c]) return;
+    let has = null; try { has = localStorage.getItem("ros:city"); } catch (_) {}
+    if (has !== c) keepHome(c);
+  }
 
   function renderVisibilityEditor(visibility, userId) {
     const slot = el.visibilityEditor;
@@ -326,6 +358,11 @@
     slot.hidden = false;
     slot.innerHTML =
       '<div class="handle-edit">' +
+        // Your city (Jan 1 2027, Nick: "There should be a default city"). The list is the city menu's.
+        '<label class="av-edit-note" style="padding:0" for="pfCitySelect">Your city</label>' +
+        '<select id="pfCitySelect" data-city-select>' + Array.from(document.querySelectorAll("#cityMenu .city-opt")).filter((o) => !o.hidden).map((o) =>
+          '<option value="' + o.getAttribute("data-city") + '">' + CITIES[o.getAttribute("data-city")].name + "</option>").join("") + "</select>" +
+        '<div class="handle-edit-msg" data-city-msg role="status" style="margin-bottom:10px">Rain Or Shows opens here. You can still look at any city.</div>' +
         '<label class="av-edit-note" style="padding:0" for="pfVisSelect">Shows & stubs visible to</label>' +
         '<select id="pfVisSelect" data-vis-select>' +
           '<option value="followers">Followers only</option>' +
@@ -338,8 +375,9 @@
         '<label class="av-edit-note" style="padding:2px 0 0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-pymk-pref="show_card" checked> Show People you may know</label>' +
         // Message emails (Sep 22 2026): one email per unread conversation.
         '<label class="av-edit-note" style="padding:2px 0 0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-dm-email checked> Email me about messages and follow requests</label>' +
-        // Which cities' newsletter (Dec 31 2026): its own small page, also linked from every newsletter.
-        '<a class="av-edit-note" style="padding:6px 0 0;display:inline-block;text-decoration:underline" href="#/newsletter">Newsletter city</a>' +
+        // Which cities' newsletter: the same checkboxes as #/newsletter, right here (Jan 1 2027).
+        '<div data-nl hidden><div class="av-edit-note" style="padding:12px 0 0">Thursday newsletter for</div><div class="set-nl"></div>' +
+        '<div class="handle-edit-msg" data-nl-msg role="status">The week\u2019s shows by email. Free-ticket alerts follow the same choice.</div></div>' +
       "</div>";
     const sel = slot.querySelector("[data-vis-select]");
     const msg = slot.querySelector("[data-vis-msg]");
@@ -355,7 +393,27 @@
       }).catch(function () {});
     };
     slot._readPymk();
-    slot.querySelector('a[href="#/newsletter"]').addEventListener("click", function () { if (window.quickMenuClose) window.quickMenuClose(); });
+    const citySel = slot.querySelector("[data-city-select]"), cityMsg = slot.querySelector("[data-city-msg]");
+    citySel.value = homeCity();
+    citySel.addEventListener("change", async () => {
+      const c = citySel.value;
+      citySel.disabled = true;
+      cityMsg.textContent = "Saving\u2026";
+      const ok = await window.saveHomeCity(c);
+      citySel.disabled = false;
+      citySel.value = homeCity();
+      cityMsg.textContent = ok ? "Saved. Rain Or Shows opens on " + cityThe(c) + " from now on." : "Couldn\u2019t save. Try again.";
+    });
+    slot._readCities = function () {
+      citySel.value = homeCity();
+      const nl = slot.querySelector("[data-nl]");
+      Promise.resolve(sb.rpc("newsletter_cities_get")).then(function (r) {
+        if (!r || r.error || !Array.isArray(r.data) || !r.data.length) return;
+        newsletterBoxes(nl.querySelector(".set-nl"), nl.querySelector("[data-nl-msg]"), r.data);
+        nl.hidden = false;
+      }).catch(function () {});
+    };
+    slot._readCities();
     const dmEmailBox = slot.querySelector("[data-dm-email]");
     Promise.resolve(sb.rpc("dm_email_pref_get")).then(function (r) {
       if (r && !r.error && dmEmailBox) dmEmailBox.checked = r.data !== false;
@@ -878,6 +936,8 @@
   });
 
   sb.auth.onAuthStateChange((_event, _session) => {
+    if (_event === "USER_UPDATED" && savingHome) return;   // only the city changed; redrawing would shut the box being used
+    homeFromAccount(_session);
     refreshAuthUI();
     // Arrived from a password-reset email: ask for the new password.
     if (_event === "PASSWORD_RECOVERY") setTimeout(() => openSheet("newpass"), 300);
