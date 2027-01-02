@@ -821,7 +821,7 @@ def build(key):
         ov = bs.fetch_show_overrides()   # a poster a moderator set on a show's page wins, as in Portland
         for r in pub if ov else ():
             r["imageUrl"] = ov.get(bs.make_slug(r)) or r.get("imageUrl") or ""
-        posters.fill(pub, os.path.join(out_dir, "posters.json"), today)
+        posters.fill(pub, os.path.join(out_dir, "posters.json"), today, homes={k: v[2] for k, v in city.VENUES.items() if len(v) > 2})
     except Exception as e:
         print(f"  WARN: posters skipped ({type(e).__name__}: {e})")
     if getattr(city, "PICK_ROOMS", None):

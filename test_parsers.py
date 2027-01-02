@@ -3266,7 +3266,11 @@ def posters_check():
         "https://r.com/cal": '<main><div><a href="/1"><img src="/p/lark.jpg"></a><h3>Meadow Larks</h3><p>Fri, Jan 8, 2027</p></div>'
                              '<div><img src="/p/larks-old.jpg"><h3>Meadow Larks</h3><p>Dec 30</p></div><div><img src="/p/room.jpg"><p>Nightjar Duo plays here often</p></div>'
                              '<div><img data-src="/p/quiet-giants.png" src="data:x"><p>Every month</p></div>'
+                             '<div><p>Fri Jan 8</p><a href="/e/tin-hearts">Tin Hearts with Oak</a></div>'
+                             '<div><p>Sat Jan 9</p><a href="/e/wrong">Silver Foxes</a></div>'
                              '<div><img src="/p/flyer.jpg"><p>Jan 8 Red Door Blue Lamp</p></div></main>',
+        "https://r.com/e/tin-hearts": '<meta property="og:image" content="/p/tin.jpg">',
+        "https://r.com/e/wrong": '<meta property="og:image" content="/p/foxes.jpg">',
         "http://www.littleredhen.com/pages/cal.html": '<table><tr><td>2 Santa Poco $5 cover <a href="poster/1.jpg">poster</a></td><td>3 Jukebox $5 cover</td></tr></table>',
     }
 
@@ -3289,9 +3293,11 @@ def posters_check():
              row("D", "Ann Bee", ak=["ann bee"]),
              row("San Jac Saloon", "Holyce Trio", ak=["holyce trio"]), row("San Jac Saloon", "Holyce Smith"), row("Funhouse Lounge", "USS Improvise, the Next Generation, the Musical"),
              row("E", "Stocky", imageUrl="https://s1.ticketm.net/dam/c/1/x.jpg"),
-             *[row("R", t, "https://r.com/cal") for t in ("Meadow Larks", "Nightjar Duo", "Quiet Giants", "Red Door", "Blue Lamp")]]
+             *[row("R", t, "https://r.com/cal") for t in ("Meadow Larks", "Nightjar Duo", "Quiet Giants", "Red Door", "Blue Lamp", "Tin Hearts", "Silver Foxes")],
+             row("R", "Old Site", imageUrl="http://r.com/dead-old.jpg")]
     with tempfile.TemporaryDirectory() as tmp:
-        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin")
+        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin",
+               copy=lambda u, folder, base: base + u.rsplit("/", 1)[-1] if u == "http://r.com/dead-old.jpg" else "")
         before = dict(pages)
         pages.clear()   # the second build opens nothing it already knows
         again = [dict(s, imageUrl="") for s in shows[:2]]
@@ -3302,7 +3308,7 @@ def posters_check():
             "https://static.spotapps.co/spots/1/full", "https://static.spotapps.co/spots/1/full", "", "https://static.spotapps.co/spots/2/full",
             "https://c.com/old-band-dec-12-flyer.jpg", "", "https://static.spotapps.co/spots/3/full", "https://static.spotapps.co/spots/3/full", "",
             "https://holyce.com/hero.jpg", "", "https://www.funhouselounge.com/wp/uss-improvise-logo-4.jpg", "https://s1.ticketm.net/dam/c/1/x.jpg",
-            "https://r.com/p/lark.jpg", "", "https://r.com/p/quiet-giants.png", "", ""]
+            "https://r.com/p/lark.jpg", "", "https://r.com/p/quiet-giants.png", "", "", "https://r.com/p/tin.jpg", "", "https://rainorshows.com/austin/pics/dead-old.jpg"]
     have = [s["imageUrl"] for s in shows]
     # Pictures the Austin readers used to walk past.
     strip = ca.parse_sunset('<button class="squadup-checkout-event-box"><img src="https://cdn.filepicker.io/api/file/R"><div>Thursday, Dec 31, 2026, 8:00 PM</div>'

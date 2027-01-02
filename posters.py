@@ -35,11 +35,8 @@ ROOM_PAGES = {
     "Egan's Ballard Jam House": ["https://www.ballardjamhouse.com/schedule.html"],
 }
 CARD_PAGES = {   # where a room's shows have pictures when the address we list them under doesn't
-    "Arlene Schnitzer Concert Hall": ["https://www.orsymphony.org/concerts-tickets/", "https://www.portland5.com/arlene-schnitzer-concert-hall/events"],
-    "Taper Auditorium": ["https://www.seattlesymphony.org/en/concerttickets/calendar"],
-    "Benaroya Hall": ["https://www.seattlesymphony.org/en/concerttickets/calendar"],
+    "Arlene Schnitzer Concert Hall": ["https://www.orsymphony.org/concerts-tickets/"],
     "Boettcher Concert Hall": ["https://coloradosymphony.org/events/"],
-    "Mission Ballroom": ["https://www.missionballroom.com/events"],
     "3TEN ACL Live": ["https://www.acllive.com/events"],
     "ACL Live at the Moody Theater": ["https://www.acllive.com/events"],
     "The Showbox": ["https://www.showboxpresents.com/events"],
@@ -56,7 +53,7 @@ SOCIAL = re.compile(r"(?i)(^|\.)(facebook|fb|instagram|twitter|x|tiktok|youtube|
 _STOP = set("a an and at by feat featuring for from in live of on presents show the to tonight w with 2026 2027 2028".split())
 CLOSED = {"comedymothership.com",   # turns automatic readers away: its pictures come with the hand-read list (mothership_read.js)
           "theelrey.com", "fondatheatre.com", "theroxy.com", "shrineauditorium.com", "thenovodtla.com", "theecho.com", "largo-la.com"}   # turned our reader away: left alone
-BROWSER_ROOMS = {"Bluebird Theater", "Ogden Theatre", "Gothic Theatre"}   # their list is drawn by script
+BROWSER_ROOMS = {"Bluebird Theater", "Ogden Theatre", "Gothic Theatre", "The Regency Ballroom"}   # their list is drawn by script
 _SIZE = frozenset("band duo trio quartet friends".split())   # one act in several sizes
 _VAGUE = frozenset("music band bands dj djs night party tba tbd private event special guest guests".split())   # not a show's name
 
@@ -172,12 +169,17 @@ def room_pictures(text, url):
 
 
 _MON = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
-_DAY = re.compile(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*,?\s*(\d{1,2})(?:st|nd|rd|th)?\b(?!\s*[:\d])|\b(\d{1,2})/(\d{1,2})(?:/\d{2,4})?\b")
+_DAY = re.compile(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*,?\s*(\d{1,2})(?:st|nd|rd|th)?\b(?!\s?:\d)|\b(\d{1,2})/(\d{1,2})(?:/\d{2,4})?\b"
+                  r"|\b(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s+(\d{1,2})\.(\d{1,2})\b")
+
+
+_SIZES = re.compile(r"_\d\d_[0-9a-f]{10,}(?=\.)|-\d+x\d+(?=\.)|\?.*$")
 
 
 def days(text):
     """{(month, day)} named in a card's words."""
-    return {(_MON[m.group(1).lower()], int(m.group(2))) if m.group(1) else (int(m.group(3)), int(m.group(4))) for m in _DAY.finditer(text or "")}
+    return {(_MON[m.group(1).lower()], int(m.group(2))) if m.group(1) else (int(m.group(3) or m.group(5)), int(m.group(4) or m.group(6)))
+            for m in _DAY.finditer(text or "")}
 
 
 def _src(i):
@@ -209,16 +211,46 @@ def room_cards(text, url):
     return out
 
 
+def card_links(text, url):
+    """[(words, days around it, address)]: each link whose own words could be a show's name."""
+    s, out = _soup(text), []
+    for a in s.select("a[href]"):
+        u = up.urljoin(url, a["href"]).split("#")[0]
+        w = words(a.get_text(" ")) or words(a.get("aria-label") or a.get("title"))
+        if not w or len(w) > 25 or not u.startswith("http") or u.rstrip("/") == url.rstrip("/"):
+            continue
+        box = a
+        while box.parent is not None and box.parent.name not in ("body", "html", "[document]") and len(box.parent.get_text(" ", strip=True)) < 400:
+            box = box.parent
+            if days(box.get_text(" ")):
+                break
+        out.append((w, days(box.get_text(" ")), u))
+    return out
+
+
+def link_match(show, links):
+    """The page linked under this show's name on this night, or ''."""
+    first, d = lead(show) - words(show.get("venue")), show.get("date") or "0000-00-00"
+    if not first or (len(first) == 1 and (len(next(iter(first))) < 6 or first <= _VAGUE)):
+        return ""
+    fits = {u for w, on, u in links if first <= w and (int(d[5:7]), int(d[8:10])) in on}
+    return fits.pop() if len(fits) == 1 else ""
+
+
 def card_match(show, cards):
     """The picture whose card has this show's headliner and this night. A card with no date counts only when the picture
     itself is named for the act. Two different pictures that both fit: can't tell, so none."""
     first = lead(show) - words(show.get("venue"))
-    if not first or (len(first) == 1 and (len(next(iter(first))) < 6 or first <= _VAGUE)):
+    if not first or first <= _VAGUE:
         return ""
+    short = len(first) == 1 and len(next(iter(first))) < 6   # "Fly", "CID": the picture must carry the name too
     d = show.get("date") or ""
     night = (int(d[5:7]), int(d[8:10])) if re.match(r"\d{4}-\d\d-\d\d", d) else None
-    fits = {u for w, on, name, u in cards if (night in on and first <= w) or (not on and first <= name)}
-    return fits.pop() if len(fits) == 1 else ""
+    fits = {}
+    for w, on, name, u in cards:
+        if (night in on and first <= (name & w if short else w)) or (not on and not short and first <= name):
+            fits.setdefault(_SIZES.sub("", u), u)   # one poster in two sizes is one poster
+    return next(iter(fits.values())) if len(fits) == 1 else ""
 
 
 def band_photos(city):
@@ -260,6 +292,30 @@ def _alive(u):
         return r.status_code in (401, 403, 406, 429, 503) or (r.ok and not kind.startswith("text/"))
     except requests.RequestException:
         return False
+
+
+def keep_copy(u, folder, base):
+    """A picture its site serves only over http, which a phone or browser won't show on our https page: a small copy on
+    ours. Returns its address, or '' if it can't be read."""
+    import hashlib, io
+    name = hashlib.sha1(u.encode()).hexdigest()[:16] + ".jpg"
+    path = os.path.join(folder, name)
+    if not os.path.exists(path):
+        import requests
+        from PIL import Image
+        try:
+            r = requests.get(u, timeout=20, headers={"User-Agent": "Mozilla/5.0 (compatible; PortlandLive/1.0; listings aggregator)"})
+            r.raise_for_status()
+            im = Image.open(io.BytesIO(r.content)).convert("RGB")
+            if min(im.size) < 80:
+                return ""
+            im.thumbnail((900, 900))
+            os.makedirs(folder, exist_ok=True)
+            im.save(path, "JPEG", quality=82)
+        except Exception as e:
+            print(f"  note: posters: no copy of {u}: {type(e).__name__}: {str(e)[:80]}")
+            return ""
+    return base + name
 
 
 class Finder:
@@ -344,7 +400,7 @@ class Finder:
 
     def read_cards(self, pages):
         """Shared calendar pages, read afresh each build (they change), one at a time per site. {page: drawn by script}"""
-        self.cards = {}
+        self.cards, self.links = {}, {}
         by = collections.defaultdict(list)
         for u, browser in pages.items():
             by[up.urlparse(u).netloc].append((u, browser))
@@ -357,9 +413,9 @@ class Finder:
                     if not self.allowed(u):
                         continue
                     t = self.get(u)
-                    self.cards[u] = room_cards(t, u)
                     if browser and self.browser:
-                        self.cards[u] += room_cards(self.browser(u), u)
+                        t = self.browser(u)
+                    self.cards[u], self.links[u] = room_cards(t, u), card_links(t, u)
                 except Exception as e:
                     print(f"  note: posters: {up.urlparse(u).netloc}: {type(e).__name__}: {str(e)[:80]}")
                 time.sleep(self.pause)
@@ -396,16 +452,24 @@ def own_page(show, titles):
             yield u
 
 
-def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, city=""):
-    """Give pictures to the shows that have none. Returns {how: count}."""
+def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, city="", homes=None, copy=keep_copy):
+    """Give pictures to the shows that have none. homes: {room: its site}. Returns {how: count}."""
     blank = [s for s in shows if not (s.get("imageUrl") or "").startswith("http") or STOCK.search(s["imageUrl"])]
     before, done = sum(1 for s in shows if not s.get("imageUrl")), collections.Counter()
-    was = {}
+    was, plain = {}, {}
     city = city or os.path.basename(os.path.dirname(os.path.abspath(cache_path)))   # austin/, seattle/, og/ (Portland)
+    for s in shows:   # a reader's own picture on a site with no https
+        if (s.get("imageUrl") or "").startswith("http://"):
+            u = s["imageUrl"]
+            s["imageUrl"] = "https://" + u[7:]
+            plain[s["imageUrl"]] = u
+            was[id(s)] = ("", "its calendar's own picture")
 
     def give(s, u, how):
         was.setdefault(id(s), (s.get("imageUrl") or "", how))
         s["imageUrl"] = re.sub(r"^http://", "https://", u)   # a phone or browser won't show an http picture on our https page
+        if u.startswith("http://"):
+            plain[s["imageUrl"]] = u
         done[how] += 1
 
     todo = []
@@ -441,7 +505,7 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
     # a page several shows share (the room's calendar or home page): cards with one picture, the name and the night
     shared = collections.defaultdict(list)
     for s in todo:
-        for u in [s.get("venueUrl") or ""] + CARD_PAGES.get(s.get("venue"), []):
+        for u in dict.fromkeys([s.get("venueUrl") or "", (homes or {}).get(s.get("venue")) or ""] + CARD_PAGES.get(s.get("venue"), [])):
             p_ = up.urlparse(u)
             if id(s) not in sites and u not in pages[id(s)] and p_.scheme in ("http", "https") and not SOCIAL.search(p_.netloc) \
                     and p_.netloc.removeprefix("www.") not in CLOSED | {"ticketmaster.com", "ticketweb.com"}:
@@ -457,6 +521,11 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
         for s in rows:
             if hits[id(s)] and id(s) not in sites and related(by[hits[id(s)]]):   # one picture on unrelated shows is a month's flyer
                 sites[id(s)] = ("poster", hits[id(s)])
+            link = "" if id(s) in sites else link_match(s, f.links.get(u) or [])
+            host = up.urlparse(link).netloc.removeprefix("www.")
+            if link and link not in pages[id(s)] and host not in CLOSED and not SOCIAL.search(host):
+                pages[id(s)].append(link)
+                jobs[link] = True
     f.read(jobs)
     # one picture on several different shows' pages is the site's, not theirs
     users = collections.defaultdict(set)
@@ -515,6 +584,17 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
         s.pop("_actPhoto", None)
     new = {s["imageUrl"] for s in shows if id(s) in was}
     good, dead = f.check(new), 0
+    folder = os.path.join(os.path.dirname(os.path.abspath(cache_path)), "pics")
+    where = f"https://rainorshows.com/{'og' if city in ('og', 'portland') else city}/pics/"
+    copies = {u: copy(plain[u], folder, where) for u in sorted(new - good) if u in plain}
+    for s in shows:
+        if id(s) in was and copies.get(s["imageUrl"]):
+            s["imageUrl"] = copies[s["imageUrl"]]
+            good.add(s["imageUrl"])
+    used = {os.path.basename(c) for c in copies.values() if c}
+    for n in os.listdir(folder) if os.path.isdir(folder) else ():   # a past show's copy goes
+        if n not in used:
+            os.remove(os.path.join(folder, n))
     for s in shows:
         if id(s) in was and s["imageUrl"] not in good:
             s["imageUrl"], how = was[id(s)]
@@ -538,7 +618,11 @@ def main(city):
     folder = "" if city == "portland" else city
     shows = json.load(open(os.path.join(here, folder, "shows.json"), encoding="utf-8"))["shows"]
     was = [s.get("imageUrl") or "" for s in shows]
-    fill(shows, os.path.join("/tmp", f"{city}-posters.json"), datetime.date.today(), city=city)
+    homes = {}
+    if folder:
+        import importlib
+        homes = {k: v[2] for k, v in importlib.import_module("city_" + city).VENUES.items() if len(v) > 2}
+    fill(shows, os.path.join("/tmp", f"{city}-posters.json"), datetime.date.today(), city=city, homes=homes)
     new = [[s["venue"], s["date"], s["title"], s["imageUrl"]] for s, w in zip(shows, was) if s.get("imageUrl") and s["imageUrl"] != w]
     out = os.path.join(here, "og", "poster-audit")
     os.makedirs(out, exist_ok=True)
