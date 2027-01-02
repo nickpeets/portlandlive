@@ -63,6 +63,7 @@ _VAGUE = frozenset("music band bands dj djs night party tba tbd private event sp
 
 RULES = 2                           # raise it when the rules above change: every page is read afresh
 GOOD_DAYS, NONE_DAYS = 14, 3        # how long a found picture / an empty page is believed
+LOOK_AGAIN = 1                      # a page that had a picture is read again each day, in case the poster changed (Nick, Jan 1 2027)
 PER_HOST, GIVE_UP, PAUSE, BUDGET_S = 90, 12, 0.7, 420
 
 
@@ -413,7 +414,7 @@ class Finder:
         if not c:
             return False
         age = (self.today - datetime.date.fromisoformat(c["read"])).days
-        return age < (GOOD_DAYS if c.get("img") else NONE_DAYS)
+        return age < (NONE_DAYS if not c.get("img") else LOOK_AGAIN if url.startswith("http") else GOOD_DAYS)
 
     def _host(self, jobs):
         """One site, one page at a time. A site whose first pages all come back empty is left alone until next build."""
@@ -435,7 +436,7 @@ class Finder:
         """jobs: {page: is it an event's page}. Fills the cache for the ones not known yet."""
         self.note = {}
         by = collections.OrderedDict()
-        for url, event in jobs.items():
+        for url, event in sorted(jobs.items(), key=lambda j: bool(self.image(j[0]))):   # pages without a picture yet go first
             if not self.fresh(url):
                 by.setdefault(up.urlparse(url).netloc, []).append((url, event))
         if by:
@@ -654,11 +655,11 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
             give(s, min(same_name), "the same show on another night")
         elif len(head.split()) >= 2 and head in acts:
             give(s, acts[head], "the act's own photo")
-    # 7. a site that didn't answer today: the picture an earlier build found for this very show
+    # 7. nothing found today: the picture an earlier build found for this very show stays until a new one turns up
     mark = lambda s: "show " + "|".join(s.get(k) or "" for k in ("venue", "date", "title"))
     kept = set()
     for s in left:
-        if not usable(s.get("imageUrl")) and f.fresh(mark(s)) and f.image(mark(s)):
+        if not usable(s.get("imageUrl")) and f.image(mark(s)):
             give(s, f.image(mark(s)), "found by an earlier build")
             kept.add(id(s))
     for s in shows:

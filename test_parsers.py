@@ -3312,6 +3312,11 @@ def posters_check():
         pages.clear()   # the second build opens nothing it already knows
         again = [dict(s, imageUrl="") for s in shows[:2] + [x for x in shows if x["title"] in ("Meadow Larks", "Red Door")]]
         p.fill(again, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin")
+        # weeks later: a changed poster is picked up, a page that stopped answering keeps its old one
+        later = [dict(s, imageUrl="") for s in shows[:2] + [x for x in shows if x["title"] == "Meadow Larks"]]
+        pages["https://a.com/shows/one"] = '<meta property="og:image" content="https://a.com/one-new.jpg">'
+        p.fill(later, os.path.join(tmp, "c.json"), T + _dt.timedelta(days=20), fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin")
+        assert [s["imageUrl"] for s in later] == ["https://a.com/one-new.jpg", "https://a.com/two.webp", "https://r.com/p/lark.jpg"], [s["imageUrl"] for s in later]
         pages.update(before)
     want = ["https://a.com/one.jpg", "https://a.com/two.webp", "", "", "", "", "", "", "https://frankkohl.com/frank.jpg", "https://chipparkersings.com/chip.jpg", "", "", "https://a.com/saas/logos/image_179.webp",
             "https://www.funhouselounge.com/wp/couch.jpg", "", "https://www.littleredhen.com/pages/poster/1.jpg", "", "", "", "", p.SERIES["Esther's Follies"],
