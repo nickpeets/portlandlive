@@ -1,8 +1,0 @@
-name: S
-options: {bundleIdPrefix: t.s, deploymentTarget: {iOS: "17.0"}}
-settings: {GENERATE_INFOPLIST_FILE: YES, CODE_SIGNING_ALLOWED: NO}
-targets:
-  H: {type: application, platform: iOS, sources: [H]}
-  U: {type: bundle.ui-testing, platform: iOS, sources: [T], dependencies: [{target: H}]}
-schemes:
-  S: {build: {targets: {H: all, U: all}}, test: {targets: [U]}}

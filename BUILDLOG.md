@@ -131,6 +131,15 @@ and picked this one over the old page. The whole poster (or the city's moving ra
 a phone, one cream card has the name, when, where and the buttons. Miracles and Who's Going come next; the bill, story and street address
 are last. `showPageTop` builds it from the same parts as before. The apps keep their own show page.
 
+### 2027-01-01 -- Search you can pick from on phones; one show per screen; room for the header's search box
+Nick, four screenshots. (1) The header's search box had shrunk to a circle for signed-in members in every city: while it shows, Messages
+and Notifications are icons and you are your picture; at 601-900px wide it hangs under the bar. (2) Typing on a phone refiltered the page
+under the keyboard and left you at the bottom: now a list of matches covers the page (phoneMatches) and nothing behind it changes until
+you pick, press Search or "See all". Also, the box sat inside scroll-padding-top, so Safari moved the page 60px on every letter: no
+padding or snapping while a search box has focus. (3) One show per screen: cards are sized by lvh, the words clear Safari's open bar
+(--bar), and the gap is 72 because Safari 26 shows 58px of page below lvh, behind its floating bar. (4) A tapped show is held at its top
+while it fills in. Checked in real Safari on iPhone 17 and SE simulators.
+
 ### 2027-01-01 -- The flick, working in Safari; the name on two lines
 Nick: "Swipe isn't working on Safari." assets/flick.js moved the page itself, and Safari cancelled the first quick flicks. It's gone;
 the phone's own snapping does it again, without the two things that spoiled it before (the search row that grew the header mid-flick,
