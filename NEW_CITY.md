@@ -43,9 +43,9 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
   `.hs-new[data-city=...]` in index.html. The layout stays the same for every city (Nick's standing rule).
 - The moving raindrop on shows with no picture: the city's colors and scene in `CITY` in assets/live-drop.js, its color in `DROP_BG`
   in index.html, and the still drop, assets/drop-<key>.png. Without them the app keeps its plain colored stand-in.
-- Stars in place of rain (Austin, Jan 1 2027; ask Nick per city): add the code to `{aus:1}` where `data-sky` is set at the top of index.html,
+- Stars in place of rain (Austin, Jan 1 2027; ask Nick per city): add the code to `{aus:'stars',den:'snow'}` where `data-sky` is set at the top of index.html,
   give the city `--sun-page` and `--px-bg` there, a `sky:` in assets/live-drop.js, and its own line beside Austin's in CSS in seo_pages.py.
-  assets/page-stars.js draws them.
+  assets/page-stars.js draws them. Denver has light snow instead (Nick's pick, Jan 1 2027): assets/page-snow.js, and `snow: 1` in live-drop.js.
 - Swap the dot color in `.city-dot-<code>` to match.
 - Photo listings (phones and member pages): the city's dark color, ticket and tape in the `html[data-px=...]` lines of index.html (and `--rp-tk` and `--rp-rain`, the ticket color on the app's Following, Board and You pages, at the top of RAIN PAGES),
   its name in the city list and `theme-color` map of `rosLook` at the top of index.html, and assets/drop-<key>.png (og/<key>/drop.png,
