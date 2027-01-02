@@ -1803,6 +1803,9 @@ html:not(.ros-app) #results :is(.empty a,.sr-desk-note a,.sub-lead a){color:var(
 .sp-drop{position:relative;width:100%;height:var(--ph);background:var(--still) 50% 50%/auto 84% no-repeat}.sp-drop.has-drop{background:none}
 .sp-sheet{position:relative;box-sizing:border-box;background:#f8f1e0;color:var(--ink);border-radius:20px;padding:24px 20px 22px;box-shadow:0 -6px 26px rgba(0,0,0,.28)}
 .sp-sheet .venue-header{margin:0 0 20px;padding:0;border:0;color:var(--ink)}
+.bill-top,.bill-with{display:block}
+.bill-with{font-size:.72em;line-height:1.2;margin-top:4px}
+.sp-sheet .bill-top{font-size:1.15em}
 .sp-sheet .venue-name{margin:0 0 12px!important;font-size:30px!important;line-height:1.08;color:var(--ink);text-wrap:balance}
 .sp-sheet .venue-info{font-size:16px!important;line-height:1.45;margin:0 0 5px;color:var(--ink);opacity:1}
 .sp-sheet .venue-when{font:600 18px/1.35 'Oswald',sans-serif!important;color:var(--rust-deep)}
@@ -4139,7 +4142,7 @@ async function mountPromo(wrap){
     title.innerHTML = '<a class="rtitle promo-all" href="#/venue/' + encodeURIComponent(venueSlug(p.venue)) + '" data-venue="' + esc(p.venue) + '">' + esc(p.venue) + '</a>';
     box.querySelectorAll('.s-tk,.s-go,.s-sub,.s-tally,.s-foot').forEach(function(x){ x.remove(); });
     title.insertAdjacentHTML('afterend', '<div class="promo-list">' + shows.slice(0, 3).map(function(x){
-      return '<a class="promo-r" href="#/show/' + encodeURIComponent(x._slug) + '"><span>' + esc(promoWhen(x)) + '</span>' + esc(x.title) + '</a>'; }).join('') + '</div>');
+      return '<a class="promo-r" href="#/show/' + encodeURIComponent(x._slug) + '"><span>' + esc(promoWhen(x)) + '</span>' + esc(noSlashes(x.title)) + '</a>'; }).join('') + '</div>');
   }
   const foot = box.querySelector('.s-foot');
   if(foot && tix) foot.firstElementChild.insertAdjacentHTML('afterend', '<a class="promo-x" href="' + esc(tix) + '" target="_blank" rel="noopener sponsored">Tickets</a>');
@@ -6254,8 +6257,8 @@ function listOf(items, showDate){
     // the one element people actually aim at from being the one that leaves
     // the site. The outbound link lives on the show page's Tickets button.
     const titleHtml = (s._slug
-      ? `<a class="rtitle" href="#/show/${encodeURIComponent(s._slug)}">${formatTitle(soldStrip(s.title))}</a>`
-      : `<span class="rtitle">${formatTitle(soldStrip(s.title))}</span>`);
+      ? `<a class="rtitle" href="#/show/${encodeURIComponent(s._slug)}">${formatTitle(soldStrip(s.title),s.title)}</a>`
+      : `<span class="rtitle">${formatTitle(soldStrip(s.title),s.title)}</span>`);
     const venueLink = `<a class="s-venue" href="#" data-venue="${esc(s.venue)}" title="View this venue">${esc(s.venue)}</a>`;
     const nb = s.neighborhood ? `<span class="s-nb">${esc(s.neighborhood)}</span>` : '';
     // Age chip. Rendered ONLY when the build actually resolved one -- most
@@ -6349,7 +6352,7 @@ function aboutHtml(show){
 }
 
 function esc(x){return (x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-        function formatTitle(t){t=t||'';if(t.length<=50)return esc(t);const find=(re)=>{let m,c=[];re.lastIndex=0;while((m=re.exec(t))){c.push(m.index+1);}return c;};let c=find(/\s(\/\/)\s/g);if(!c.length)c=find(/\s(&|\+|and)\s/g);if(!c.length)return esc(t);const mid=t.length/2;let b=c[0];for(const p of c)if(Math.abs(p-mid)<Math.abs(b-mid))b=p;return esc(t.slice(0,b)).replace(/\s+$/,'')+'<br>'+esc(t.slice(b));}
+        function formatTitle(t,raw){t=t||'';if(t.length<=50||(raw&&/\s\/+\s/.test(raw)))return esc(t);const find=(re)=>{let m,c=[];re.lastIndex=0;while((m=re.exec(t))){c.push(m.index+1);}return c;};let c=find(/\s(\/\/)\s/g);if(!c.length)c=find(/\s(&|\+|and)\s/g);if(!c.length)return esc(t);const mid=t.length/2;let b=c[0];for(const p of c)if(Math.abs(p-mid)<Math.abs(b-mid))b=p;return esc(t.slice(0,b)).replace(/\s+$/,'')+'<br>'+esc(t.slice(b));}
 /* ============================================================
    PERMANENT SHOW PAGES — slug identity.
    JS port of make_slug()/_norm_key()/clean_title() in build_shows.py.
@@ -9186,10 +9189,38 @@ function mapsHref(address, venue){
 // OUT)") are shown without the words -- the chip says it instead. Display
 // only: the page address and stubs still use the title as the venue wrote it.
 const _SOLD_RE = /(^\s*sold[\s-]*out\s*[:!\-\u2013\u2014|]+\s*)|(\s*[\-\u2013\u2014(\[|]\s*sold[\s-]*out\s*[\-\u2013\u2014)\]!]*\s*$)|(^\s*[(\[]\s*sold[\s-]*out\s*[)\]]\s*)/i;
-function soldStrip(t){ const out = String(t || '').replace(_SOLD_RE, '').trim(); return out || String(t || ''); }
+function soldStrip(t){ const out = String(t || '').replace(_SOLD_RE, '').trim(); return noSlashes(out || String(t || '')); }
+// Venues type a bill as "The Hugs // Brites // Tradie" (Jan 2 2027, Nick: the
+// slashes look "kind of stupid"). Shown as commas. Display only: links, hearts
+// and band matching keep the venue's own title. A single slash stays when it
+// isn't between acts: clock times, tours, quoted titles, parentheses, a name
+// explained after the slash ("Night / Shift: ...").
+function noSlashes(t){
+  t = String(t || '');
+  if(t.indexOf('/') < 0) return t;
+  let out = t.replace(/\s*\/\/+\s+(?=with\b|w\/)/gi, ' ');
+  const single = !/@|\d\s*[AP]M\b|\btour\b|["\u201c]|half empty|jobim \/ getz|^Yusuf \/ Cat Stevens$|\s\/\s.*:\s/i.test(t);
+  let depth = 0, r = '';
+  out.split(/(\s+\/+\s+|[()])/).forEach(function(x){
+    if(x === '(') depth++; else if(x === ')') depth = Math.max(0, depth - 1);
+    if(/^\s+\/+\s+$/.test(x) && !depth && (x.trim().length === 2 || (x.trim().length === 1 && single))) r = r.replace(/[-,\s]+$/, '') + ', ';
+    else r += x;
+  });
+  return r;
+}
 // A sold-out show with a tracked resale link (Dec 31 2026, Nick): the box office
 // has nothing left to sell, so resale is the main button and the venue page is
 // the small link under it. Every other show keeps its Tickets button.
+// The show page's name (Jan 2 2027): first band big, "with" the others under it.
+// Only a plain list of acts; an event title, a "w/" or a subtitle stays one line.
+function billName(t){
+  const raw = String(t || ''), flat = soldStrip(raw);
+  if(!/\s\/+\s/.test(raw) || /:\s|\s[-\u2013\u2014]\s|\bw\/|\bwith\b|\/\/\//i.test(raw)) return esc(flat);
+  const a = raw.split(/\s+\/+\s+/).map(function(x){ return soldStrip(x).replace(/[-,\s]+$/, ''); }).filter(Boolean);
+  if(a.length < 2 || a.join(', ') !== flat) return esc(flat);
+  const rest = a.slice(1), last = rest.pop();
+  return '<span class="bill-top">' + esc(a[0]) + '</span> <span class="bill-with">with ' + esc(rest.length ? rest.join(', ') + ' and ' + last : last) + '</span>';
+}
 function resaleIsMain(show){
   return !!(show && show.soldOut && /^https:\/\/vivid-seats\.pxf\.io\//.test(show.resaleUrl || ''));
 }
@@ -9284,7 +9315,7 @@ function renderShowDetail(wrap, show, kind){
     + (show.price ? ' \u00b7 ' + esc(show.price) : '');
   var _m = mapsHref(show.address, show.venue);
   var head = '<div class="venue-header">'
-    + '<h2 class="venue-name">' + esc(soldStrip(show.title||'')) + (show.soldOut && kind === 'upcoming' ? ' <span class="s-age s-sold s-sold-lg">Sold out</span>' : '') + '</h2>'
+    + '<h2 class="venue-name">' + billName(show.title) + (show.soldOut && kind === 'upcoming' ? ' <span class="s-age s-sold s-sold-lg">Sold out</span>' : '') + '</h2>'
     + '<div class="venue-info venue-when">' + when + '</div>'
     + (where ? '<div class="venue-info venue-where">' + where + '</div>' : '')
     + (_m ? '<div class="venue-info venue-addr">'
@@ -13596,7 +13627,7 @@ function favKey(s){ return s.keyPin || ((s.venue||'') + '|' + (s.date||'') + '|'
        +'<div class="stub-core">'
          +'<div class="stub-band"><span class="pres">RAIN OR SHOWS</span><span class="code">'+esc(code)+'</span></div>'
          +'<div class="stub-body">'
-           +'<div class="stub-title">'+esc(o.title||'')+'</div>'
+           +'<div class="stub-title">'+esc(noSlashes(o.title||''))+'</div>'
            +(o.venue?'<div class="stub-venue">'+esc(String(o.venue).toUpperCase())+'</div>':'')
            +(o.address?'<div class="stub-addr">'+esc(String(o.address).toUpperCase())+'</div>':'')
            +(dl?'<div class="stub-dt">'+esc(dl)+'</div>':'')
@@ -14581,7 +14612,7 @@ function rosShareShow(show){
   if(!show) return;
   var url = rosShowUrl(show);
   var when = show.date ? (typeof wiFriendlyDate === 'function' ? wiFriendlyDate(show.date) : show.date) : '';
-  var text = (show.title || 'Live music') + (show.venue ? ' at ' + show.venue : '') + (when ? ', ' + when : '');
+  var text = (noSlashes(show.title) || 'Live music') + (show.venue ? ' at ' + show.venue : '') + (when ? ', ' + when : '');
   function say(m){ if(typeof flashStub === 'function') flashStub(m); }
   function copy(){
     var done = function(){ say('Link copied — paste it anywhere.'); };
@@ -16449,7 +16480,7 @@ function madeItSheet(list){
     const s = list[i], when = new Date(s.date + 'T12:00:00').toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
     card.innerHTML = '<h3>Did you make it?</h3>' + (list.length > 1 ? '<div class="mi-n">' + (i + 1) + ' of ' + list.length + '</div>' : '')
       + '<div class="mi-pic"><span aria-hidden="true">\uD83C\uDF9F\uFE0F</span></div>'
-      + '<div class="mi-t">' + esc(s.title) + '</div><div class="mi-w">' + esc(s.venue) + '<br>' + esc(when) + '</div>'
+      + '<div class="mi-t">' + esc(noSlashes(s.title)) + '</div><div class="mi-w">' + esc(s.venue) + '<br>' + esc(when) + '</div>'
       + '<p class="mi-why">' + (s.going ? 'You said you were going.' : 'You hearted this show.') + ' If you were there, you keep the ticket stub.</p>'
       + '<button type="button" class="mi-yes">I was there</button><button type="button" class="mi-no">Didn\u2019t make it</button><button type="button" class="mi-later">Ask me later</button>';
     if(s.imageUrl){
@@ -18922,7 +18953,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     var lb = document.getElementById('swLight');
     document.getElementById('swLightImg').src = s.imageUrl;
     document.getElementById('swLightImg').alt = (s.title || 'Show') + ' poster';
-    document.getElementById('swLightT').textContent = s.title || '';
+    document.getElementById('swLightT').textContent = noSlashes(s.title);
     document.getElementById('swLightS').textContent = (s.venue || '') + (s.date ? ' \u00b7 ' + (typeof fmtShort === 'function' ? fmtShort(s.date) : s.date) : '') + (s.time ? ' \u00b7 ' + s.time : '');
     lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false');
     LBZ.reset(); var im = document.getElementById('swLightImg'); if(im.complete && im.naturalWidth) LBZ.fit();
@@ -19804,7 +19835,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
         + '<button type="button" class="ad-back" aria-label="Back to shows">' + ICON.back + '<span>Back</span></button>'
         + (drop ? '' : '<div class="txt"' + ' style="--hink:' + p[1] + '"' + '><span class="k">' + e(s.venue || '') + (s.venue ? ' presents' : '') + '</span><span class="b">' + e(headliner(s)) + '</span></div>') + '</div>'
       + '<div class="ad-sheet"><div class="ad-grab"></div>'
-        + '<div class="ad-top" data-pick-slug="' + e(sl) + '"><h1>' + e(typeof soldStrip === 'function' ? soldStrip(s.title || '') : s.title) + '</h1>'
+        + '<div class="ad-top" data-pick-slug="' + e(sl) + '"><h1>' + (typeof billName === 'function' ? billName(s.title) : e(s.title)) + '</h1>'
           + '<div class="ad-where">' + (s.venue ? '<a href="#" data-venue="' + e(s.venue) + '">' + e(s.venue) + '</a>' : '') + (hood(s) ? ' · ' + e(hood(s)) : '') + '</div>'
           + '<div class="ad-when"><b>' + e(dl + (s.time ? ' · ' + (typeof showTimes === 'function' ? showTimes(s) : s.time) : '')) + '</b>' + chips + '</div></div>'
         // Tickets live on the page, not the bottom bar (Nick, Dec 15 2026): the bar is Listen / Heart / I'm going.
