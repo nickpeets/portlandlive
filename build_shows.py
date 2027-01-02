@@ -2199,14 +2199,11 @@ def _sv():
     return _sv.mod
 
 
-def tm_fetch(today, days=730, classification="music", latlong="45.5152,-122.6784", radius=35, status=None):
+def _tm_fetch_window(start, end, classification, latlong, radius, status):
+    """One stretch of dates. Ticketmaster hands out only the first 1,000 events of a question (Los Angeles has more, Jan 1
+    2027), so a longer answer is asked again as two shorter stretches."""
     key = os.environ.get("TM_API_KEY", "").strip()
-    if not key:
-        print("  note: Ticketmaster: TM_API_KEY not set; pass skipped")
-        if status is not None: status["skipped"] = True
-        return []
     import urllib.request, urllib.parse
-    end = today + datetime.timedelta(days=days)
     out, page = [], 0
     while page < 10:
         # A radius around downtown Portland, not city=Portland/OR: the city
@@ -2220,7 +2217,7 @@ def tm_fetch(today, days=730, classification="music", latlong="45.5152,-122.6784
             "apikey": key, "latlong": latlong, "radius": radius, "unit": "miles",
             "classificationName": classification,
             "size": 200, "page": page, "sort": "date,asc",
-            "startDateTime": today.isoformat() + "T00:00:00Z",
+            "startDateTime": start.isoformat() + "T00:00:00Z",
             "endDateTime": end.isoformat() + "T23:59:59Z"})
         try:
             with urllib.request.urlopen("https://app.ticketmaster.com/discovery/v2/events.json?" + q, timeout=30) as r:
@@ -2229,6 +2226,10 @@ def tm_fetch(today, days=730, classification="music", latlong="45.5152,-122.6784
             print(f"  WARN: Ticketmaster: fetch failed on page {page}: {type(e).__name__}: {e}")
             if status is not None: status["failed"] = True
             break
+        if page == 0 and ((d.get("page") or {}).get("totalElements") or 0) > 1000 and start < end:
+            mid = start + (end - start) // 2
+            return (_tm_fetch_window(start, mid, classification, latlong, radius, status)
+                    + _tm_fetch_window(mid + datetime.timedelta(days=1), end, classification, latlong, radius, status))
         ev = ((d.get("_embedded") or {}).get("events")) or []
         for x in ev:
             x["_ros_class"] = classification
@@ -2237,6 +2238,18 @@ def tm_fetch(today, days=730, classification="music", latlong="45.5152,-122.6784
             break
         page += 1
     return out
+
+
+def tm_fetch(today, days=730, classification="music", latlong="45.5152,-122.6784", radius=35, status=None):
+    if not os.environ.get("TM_API_KEY", "").strip():
+        print("  note: Ticketmaster: TM_API_KEY not set; pass skipped")
+        if status is not None: status["skipped"] = True
+        return []
+    got, seen = [], set()
+    for e in _tm_fetch_window(today, today + datetime.timedelta(days=days), classification, latlong, radius, status):
+        if e.get("id") not in seen:      # UTC edges: an evening can answer to two stretches
+            seen.add(e.get("id")); got.append(e)
+    return got
 
 
 # Last good Ticketmaster pull, per area and kind (Sep 23 2026: one morning's
