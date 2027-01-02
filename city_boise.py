@@ -399,6 +399,7 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # boise/captures/, and `python3 new_city.py readers boise` says which reader fits.
 CAPTURE = [
+    ('cl-robots', 'https://comedyloungeboise.com/robots.txt'),
 ]
 
 
