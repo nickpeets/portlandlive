@@ -140,26 +140,12 @@ function bank(seed){   // smooth noise that meets itself left to right, thinned 
 }
 
 /* ---- each sky: make(k) sets its parts for a screen, draw(k, seconds, ts, dt) draws a frame ---- */
-// A sunny day is the city's own (Nick, Jan 1 2027: "you could also do like Puget Sound... little things that are glittering across the screen. So I
-// think it should fit the city that we're in"): sun on the Sound in Seattle, rose petals in Portland, aspen leaves in Denver, jacaranda blossoms in
-// Los Angeles, monarchs in Austin, gulls over the Bay. A city with nothing of its own gets soft circles of light. A new city: a line in DAY.
+// A sunny day is soft circles of light (Nick's pick by card, Jan 1 2027), except where a city has its own in DAY: sun on the water in Seattle
+// ("you could also do like Puget Sound"), gulls over the Bay ("or could be birds"). Petals, leaves and butterflies were tried the same night and
+// were too much ("we're getting out over our skis here"). Keep it simple.
 // Everything is worked out from the time and a seed, so live-drop.js can draw the same behind a raindrop: sunny(g, w, h, seconds, seed).
 function num(i, j, s){ var v = Math.sin(i * 127.1 + j * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); }
 function wrap(a, n){ return ((a % n) + n) % n; }
-// n little things that fall and turn over as they go. put(g, size, i) draws one at 0,0.
-function falling(g, w, h, t, s, n, size, v, put){
-  for(var i = 0; i < n; i++){ var z = num(i, 1, s), p = num(i, 2, s) * TAU, y = wrap(num(i, 3, s) * (h + 60) + t * v * (.6 + z * .8), h + 60) - 30, x = wrap(num(i, 4, s) * (w + 60) - t * v * .35 + Math.sin(t * (.5 + z * .4) + p) * 26, w + 60) - 30;
-    g.save(); g.translate(x, y); g.rotate(p + Math.sin(t * .7 + p) * .9 + t * .15 * (i % 2 ? 1 : -1)); g.scale(1, .35 + .65 * Math.abs(Math.cos(t * (.8 + z * .5) + p))); g.globalAlpha = .5 + z * .4; put(g, size * (.65 + z * .7), i); g.restore(); }
-}
-function petal(g, r, i){ g.fillStyle = ['#f7c3c8', '#fbdcd8', '#ee9fac'][i % 3]; g.beginPath(); g.moveTo(0, r); g.bezierCurveTo(-r * 1.25, r * .2, -r * .95, -r, -r * .1, -r * .78); g.quadraticCurveTo(0, -r * .66, r * .1, -r * .78); g.bezierCurveTo(r * .95, -r, r * 1.25, r * .2, 0, r); g.fill(); }
-function aspen(g, r, i){ g.fillStyle = g.strokeStyle = ['#ffd257', '#f7bd3c', '#ffe291'][i % 3]; g.beginPath(); g.moveTo(0, -r * 1.15); g.bezierCurveTo(r * .5, -r * .8, r * 1.15, -r * .3, r * .95, r * .3); g.bezierCurveTo(r * .8, r * .85, r * .2, r * .9, 0, r * .72); g.bezierCurveTo(-r * .2, r * .9, -r * .8, r * .85, -r * .95, r * .3); g.bezierCurveTo(-r * 1.15, -r * .3, -r * .5, -r * .8, 0, -r * 1.15); g.fill();
-  g.lineWidth = r * .16; g.beginPath(); g.moveTo(0, r * .6); g.quadraticCurveTo(r * .1, r * 1.2, r * .4, r * 1.7); g.stroke(); g.strokeStyle = 'rgba(122,62,10,.4)'; g.lineWidth = r * .1; g.beginPath(); g.moveTo(0, -r * .8); g.lineTo(0, r * .7); g.stroke(); }
-function jacaranda(g, r, i){ g.fillStyle = ['#d3bcff', '#ebdfff', '#bda0f5'][i % 3]; for(var j = 0; j < 5; j++){ var a = j * TAU / 5; g.beginPath(); g.ellipse(Math.cos(a) * r * .58, Math.sin(a) * r * .58, r * .55, r * .36, a, 0, TAU); g.fill(); } g.fillStyle = '#fff4cf'; dot(g, 0, 0, r * .24); }
-function monarch(g, x, y, r, a, f){   // f: how open the wings are, 0 to 1
-  g.save(); g.translate(x, y); g.rotate(a); for(var d = -1; d < 2; d += 2){ g.save(); g.scale(d * (.18 + .82 * f), 1); g.fillStyle = '#ffb24d'; g.strokeStyle = '#3a1a08'; g.lineWidth = r * .1; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(0, -r * .1); g.bezierCurveTo(r * .4, -r * 1.1, r * 1.5, -r * 1.25, r * 1.35, -r * .5); g.quadraticCurveTo(r * 1.15, 0, 0, r * .12); g.fill(); g.stroke(); g.beginPath(); g.moveTo(0, r * .05); g.bezierCurveTo(r * .9, 0, r * 1.2, r * .55, r * .7, r * .95); g.quadraticCurveTo(r * .2, r * .95, 0, r * .2); g.fill(); g.stroke();
-    g.restore(); }
-  g.fillStyle = '#2a1206'; g.beginPath(); g.ellipse(0, r * .1, r * .1, r * .55, 0, 0, TAU); g.fill(); g.restore(); }
 function gull(g, x, y, s, a, f){ var t = -9 * f; g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); g.beginPath(); g.moveTo(-24, t); g.quadraticCurveTo(-10, t * .5 - 8, 0, 0); g.quadraticCurveTo(10, t * .5 - 8, 24, t); g.quadraticCurveTo(10, t * .4 - 1, 0, 7); g.quadraticCurveTo(-10, t * .4 - 1, -24, t); g.fill(); g.restore(); }
 function gulls(g, w, h, t, s, n, k){   // mostly gliding, with a few wingbeats now and then
   g.fillStyle = '#fff6e0'; g.globalAlpha = .62; for(var i = 0; i < n; i++){ var z = num(i, 5, s), x = wrap((i + num(i, 6, s) * .8) / n * (w + 120) + t * (11 + z * 11), w + 120) - 60, y = h * (.06 + .84 * wrap(i * .382 + .03, 1)) + Math.sin(t * .5 + i * 1.7) * 16, beat = Math.sin(t * .55 + i * 2.3) > .6 ? Math.sin(t * 9 + i) : .3 + .1 * Math.sin(t * 1.3 + i); gull(g, x, y, k * (.6 + z * .5), Math.cos(t * .5 + i * 1.7) * .12, .35 + beat * .6); } }
@@ -175,11 +161,7 @@ function circles(g, w, h, t, s, n, m){ for(var i = 0; i < n; i++){ var z = num(i
 // few: how many little things suit this much screen.
 var DAY = {
   sea: function(g, w, h, t, s, few){ water(g, w, h, t, s, few * 1.5); },
-  pdx: function(g, w, h, t, s, few, m){ falling(g, w, h, t, s, few * .8, m ? 7 : 9, 22, petal); },
-  den: function(g, w, h, t, s, few, m){ falling(g, w, h, t, s, few * .7, m ? 7 : 9, 26, aspen); },
-  lax: function(g, w, h, t, s, few, m){ falling(g, w, h, t, s, few * .8, m ? 6.5 : 8, 20, jacaranda); },
-  bay: function(g, w, h, t, s, few, m){ gulls(g, w, h, t, s, m ? 5 : 9, m ? .75 : 1); },
-  aus: function(g, w, h, t, s, few, m){ for(var i = 0, n = m ? 5 : 9; i < n; i++){ var z = num(i, 1, s), p = num(i, 2, s) * TAU, v = 13 + z * 9, W = w + 80, x = wrap((i + num(i, 3, s) * .7) / n * W + t * v + Math.sin(t * .7 + p) * 30, W) - 40, y = h * (.07 + .82 * wrap(i * .618 + .05, 1)) + Math.sin(t * .9 + p) * 24 + Math.sin(t * 2.3 + p) * 6, glide = Math.sin(t * .6 + p) > .55; g.globalAlpha = .9; monarch(g, x, y, (m ? 10 : 14) * (.75 + z * .5), 1.1 + Math.cos(t * .9 + p) * .4, glide ? .9 : .5 + .5 * Math.sin(t * (8 + z * 3) + p)); } }
+  bay: function(g, w, h, t, s, few, m){ gulls(g, w, h, t, s, m ? 5 : 9, m ? .75 : 1); }
 };
 function sunny(g, w, h, t, s){
   var m = w < 700, few = Math.min(60, Math.round(w * h / (m ? 15000 : 24000)) + 4), L = Math.max(w * .75, h * .8), q, c = H.getAttribute('data-city') || city(); g.globalAlpha = 1;
