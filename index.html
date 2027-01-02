@@ -1694,7 +1694,7 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
   @supports(height:1lvh){html.px{--bar:calc(100lvh - 100svh)}}
   /* The very first show is already on screen at the top of the page: it fits whole there. */
   .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child{height:calc(100vh - 154px);height:calc(100lvh - 154px);min-height:340px}
-  .px #results>.venue-chips~.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child{height:calc(100lvh - 214px)}   /* a search: the band and venue links are above it */
+  .px #results>.venue-chips~.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child{height:calc(100lvh - 214px);scroll-snap-align:start}   /* a search: the band and venue links are above it */
   .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child .s-body{padding-bottom:calc(40px + var(--bar))!important}   /* room for the news line when it shows */
   .px .list:not(.plain) .scard:not(.promo) .s-media{position:absolute;inset:0;height:100%;aspect-ratio:auto}
   .px .list:not(.plain) .scard:not(.promo) .s-img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
