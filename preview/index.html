@@ -7,5 +7,7 @@
   t = t.replace(/\/\/gc\.zgo\.at\/count\.js/g, '').replace(/(["'`(])\/(?=(?:assets|mast|history|og|logos|sampler|mural|hero|logo|icon|favicon|apple-touch|water_bg|manifest|auth\.js|band_profiles|band_photos|promoted|news|festivals|festival_past|archive|shows)[\/.\w-])/g, '$1' + B + '/')
        .replace("fetch(cityBase() + '/shows.json", "fetch('" + B + "/shows.json");
   var f = window.fetch; window.fetch = function(u, o){ if(typeof u === 'string' && /^\/(?!\/)/.test(u)) u = B + u; return f.call(this, u, o); };
+  // The address stays on this page, so a reload comes back here.
+  var P = location.pathname; ['pushState', 'replaceState'].forEach(function(n){ var o = history[n].bind(history); history[n] = function(a, b, u){ if(typeof u === 'string'){ var x = new URL(u, location.href); if(x.origin === location.origin) u = P + x.hash; } return o(a, b, u); }; });
   document.open(); document.write(t); document.close();
 })();</script>
