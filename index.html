@@ -5089,7 +5089,8 @@ async function mountBandAsk(host, name, slug, upHere){
 // Nick: fans ask, bands plan. A verified band has no account of its own; it shows up in its members' menu (You in the app).
 // #/my-band/<slug> is the dashboard and .../tour the calendar. Only members can open either. supabase/schema-band-desk.sql.
 // [a, b, miles, hours]: by road, roughly. A city missing here just has no drive counted, so add a row or two when one opens.
-// Off until Nick says: the dashboard opens for Jester Brown only, and nobody outside a band sees the ask button, "On tour" or the Swipe card.
+// Nick turns the dashboard on one band at a time (band_desks in the SQL). While this is false, nobody outside those bands sees the ask
+// button, "On tour" or the Swipe card.
 const BANDS_OPEN = false;
 const bandsOpen = async () => BANDS_OPEN || (await myBands()).length > 0;
 const ROADS = [['sea', 'pdx', 175, 3], ['pdx', 'bay', 635, 10], ['bay', 'lax', 380, 6], ['den', 'aus', 930, 14], ['lax', 'aus', 1380, 20], ['pdx', 'den', 1260, 19], ['bay', 'den', 1250, 19], ['lax', 'den', 1015, 15]];
@@ -5477,7 +5478,7 @@ async function renderMerchRoute(token){
   if(!m){ subPage('That link didn\u2019t work', '<p class="sub-lead">Use the one in the email that said you\u2019re verified.</p>'); return; }
   const on = merchKinds(m.items), by = {}, t = cityToday();
   (m.wants || []).forEach(w => { if(w.slug.slice(0, 10) >= t) (by[w.slug] = by[w.slug] || {})[w.item + w.size] = w.n; });
-  const shows = (await bandShowsEverywhere(m.key)).map(x => x.s);
+  const both = await Promise.all([bandShowsEverywhere(m.key), safeRpc(sb.rpc('band_desk_on', { p_key: m.key }))]), shows = both[0].map(x => x.s), desk = both[1];
   if(parseRoute().type !== 'merch') return;
   const count = function(s){
     const c = by[s._slug || makeSlug(s)] || {}, top = Math.max(1, ...MERCH_SIZES.map(z => c['shirts' + z] || 0));
@@ -5491,7 +5492,7 @@ async function renderMerchRoute(token){
     + (!on.length ? '' : shows.length ? shows.map(s => '<div class="mt-show"><div class="mt-when">' + esc(bpShortDate(s.date)) + ' \u00b7 ' + esc(s.venue || '') + '</div>' + count(s) + '</div>').join('')
       : '<p class="sub-lead">No shows coming up yet. Counts show here once one is listed.</p>')
     + '<div class="cl-h" id="mtAsk" style="margin:24px 0 12px;color:var(--cream)">Ask fans about</div><div class="cl-items" style="max-width:460px" role="group" aria-labelledby="mtAsk">'
-    + MERCH_KINDS.filter(k => k[0]).map(k => '<button type="button" class="cl-pick" data-mt="' + k[0] + '" aria-pressed="' + on.includes(k) + '">' + k[1] + '</button>').join('') + '</div><div class="cl-msg sub-lead" role="status"></div>' + (BANDS_OPEN || m.key === 'jester brown' ? '<a class="my-go" href="#/band-join/' + esc(token) + '">Your band\u2019s dashboard</a>' : ''));
+    + MERCH_KINDS.filter(k => k[0]).map(k => '<button type="button" class="cl-pick" data-mt="' + k[0] + '" aria-pressed="' + on.includes(k) + '">' + k[1] + '</button>').join('') + '</div><div class="cl-msg sub-lead" role="status"></div>' + (desk && !desk.error && desk.data === true ? '<a class="my-go" href="#/band-join/' + esc(token) + '">Your band\u2019s dashboard</a>' : ''));
   $('#results .cl-items').addEventListener('click', async function(e){
     const b = e.target.closest('[data-mt]'); if(!b) return;
     const all = [...this.children], k = b.getAttribute('data-mt'), had = on.map(x => x[0]);

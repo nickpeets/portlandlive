@@ -51,6 +51,19 @@ alter table public.band_dates enable row level security;
 alter table public.band_homes enable row level security;
 revoke all on public.band_members, public.band_invites, public.band_towns, public.band_dates, public.band_homes from anon, authenticated;
 
+-- Which bands have it. Nick, Jan 2 2027: "just for me. And if I want to turn it on for another band, I'll let you know."
+-- To turn one on: insert into public.band_desks values ('<its act_key in band_merch>');
+create table if not exists public.band_desks (act_key text primary key);
+alter table public.band_desks enable row level security;
+revoke all on public.band_desks from anon, authenticated;
+insert into public.band_desks values ('jester brown') on conflict do nothing;
+create or replace function public.band_desk_on(p_key text)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.band_desks where act_key = p_key);
+$$;
+revoke all on function public.band_desk_on(text) from public;
+grant execute on function public.band_desk_on(text) to anon, authenticated;
+
 create or replace function public._in_band(p_key text)
 returns boolean language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.band_members where act_key = p_key and user_id = auth.uid());
@@ -72,7 +85,7 @@ declare v_key text; v_uid uuid := auth.uid();
 begin
   if v_uid is null then raise exception 'not signed in' using errcode = 'insufficient_privilege'; end if;
   delete from public.band_invites where created_at < now() - interval '7 days';
-  select act_key into v_key from public.band_merch where token = p_token for update;
+  select act_key into v_key from public.band_merch where token = p_token and public.band_desk_on(act_key) for update;
   if found then
     if public._in_band(v_key) then return v_key; end if;
     if exists (select 1 from public.band_members where act_key = v_key) then return 'asked'; end if;
