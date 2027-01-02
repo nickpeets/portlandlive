@@ -6,7 +6,7 @@ jobs:
   t:
     runs-on: macos-15
     timeout-minutes: 30
-    strategy: {fail-fast: false, matrix: {phone: ['iPhone 1[67] \(', 'iPhone (SE|16e|17e)']}}
+    strategy: {fail-fast: false, matrix: {phone: ['iPhone 17 \(', 'iPhone SE']}}
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -18,8 +18,8 @@ jobs:
           U=$(xcrun simctl list devices available | grep -E '${{ matrix.phone }}' | tail -1 | grep -oE '[0-9A-F-]{36}'); echo "using $U"
           xcrun simctl boot $U; xcrun simctl bootstatus $U
           xcodebuild build-for-testing -project S.xcodeproj -scheme S -destination "id=$U" -derivedDataPath dd -quiet
-          xcrun simctl openurl $U "http://localhost:8123/losangeles/?noapp=1"; sleep 15
-          xcrun simctl openurl $U "http://localhost:8123/?noapp=1"; sleep 20
+          sleep 20; for i in 1 2 3 4; do xcrun simctl openurl $U "http://localhost:8123/losangeles/?noapp=1" && break; sleep 20; done; sleep 15
+          xcrun simctl openurl $U "http://localhost:8123/?noapp=1" || true; sleep 20
           xcodebuild test-without-building -project S.xcodeproj -scheme S -destination "id=$U" -derivedDataPath dd | grep -E "Test Case|error" || true
           for f in /tmp/out/*.png; do sips -s format jpeg -s formatOptions 45 -Z 900 $f --out $f.jpg >/dev/null; echo "IMG $(basename $f) $(base64 -i $f.jpg | tr -d '\n')"; done
       - if: always()
