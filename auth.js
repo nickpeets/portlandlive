@@ -436,6 +436,7 @@
     // as a visitor does. setModTools() in index.html hides or shows the rest.
     slot.innerHTML =
       '<button type="button" class="mod-sw" role="switch" data-mod-sw><span><b>Moderator tools</b><em></em></span><i aria-hidden="true"></i></button>' +
+      '<a class="quick-menu-pill" href="#/claims">Band and venue claims</a>' +
       '<button type="button" class="quick-menu-pill ticker-head" data-tk-toggle aria-expanded="false">Ticker <span class="ticker-caret">&#9656;</span></button>' +
       '<div class="handle-edit ticker-edit" hidden>' +
         '<input id="tkText" type="text" maxlength="200" placeholder="A line for the bar\u2026" data-tk-text>' +
