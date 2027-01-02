@@ -62,6 +62,13 @@ Tried for real on Denver, Dec 31 2026: 949 shows at 48 rooms, 232 Ticketmaster a
 says what is ready and what is missing. Then try it by hand on the website and in the app view (`/?app=1`): tap a show,
 reload, share link, Back, a venue page, a past show, the big ticket button, the resale link.
 
+**Every room's pictures** (Nick, Jan 1 2027, after Los Angeles opened with no pictures at Flappers: "check each and every
+one of these venues"). Run the **Poster audit** workflow with `["<key>"]`. It opens the site of every room that has shows
+without a picture and writes og/poster-audit/<key>.json: has it, pictures we miss, no match found, site says no, could not open.
+`check` fails until every room with a gap has been looked at and no room with 5 or more shows is blank while its site has pictures.
+Fix a miss in the room's reader, or with `CARD_PAGES` or `BROWSER_ROOMS` in posters.py. A room whose robots.txt says no is left
+alone: tell Nick, and ask the room.
+
 **The walk-through** (Nick, Dec 31 2026, after Portland's ticket giveaway turned up on Seattle: "these are the kind of
 things that need to get worked out when we're opening a new city"). `check` ends with it and `open` refuses without it:
 

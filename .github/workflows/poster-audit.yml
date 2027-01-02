@@ -1,0 +1,45 @@
+name: Poster audit
+# Opens the rooms whose shows have no picture, city by city, and writes what it finds (poster_audit.py).
+"on":
+  workflow_dispatch:
+    inputs:
+      cities:
+        description: City keys, as a JSON list
+        default: '["portland","seattle","austin","bayarea","denver","losangeles"]'
+permissions:
+  contents: write
+concurrency:
+  group: poster-audit
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        city: ${{ fromJSON(inputs.cities || '["portland","seattle","austin","bayarea","denver","losangeles"]') }}
+    env:
+      BRANCH: ${{ github.ref_name }}
+      CITY: ${{ matrix.city }}
+      TM_API_KEY: ${{ secrets.TM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 python-dateutil curl_cffi pillow playwright
+      - run: python3 -m playwright install chromium --with-deps
+      - run: python3 poster_audit.py "$CITY"
+      - run: python3 posters.py "$CITY"
+      - name: Save the findings
+        run: |
+          git config user.name "portlandlive-bot"
+          git config user.email "bot@portlandlive.local"
+          git add og/poster-audit
+          git diff --staged --quiet && exit 0
+          git commit -m "Poster audit: $CITY $(date -u +%F)"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0
+            sleep $((RANDOM % 8 + 2))
+          done
+          exit 1

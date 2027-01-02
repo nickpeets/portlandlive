@@ -3074,6 +3074,8 @@ def losangeles_check():
         got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
         bad += [(n, got)] if got != w else []
         bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cl.VENUES][:1]
+    road = [r["imageUrl"] for r in cl.parse_roadhouse(open(os.path.join(FIX, "losangeles-roadhouse.html"), encoding="utf-8").read(), T)]
+    bad += [] if road[0].endswith("/2027/01jan/preg.jpg") and not any("temp" in u or "hold" in u for u in road) else [("roadhouse posters", road[:3])]
     for a, b in (("Greek Theatre", "Greek Theatre Los Angeles"), ("Whisky A Go GO", "Whisky A Go Go"), ("The Paramount", "The Paramount Boyle Heights")):
         if cl.clean_tm_venue(a) != b or b not in cl.VENUES:
             bad.append(("names", a, cl.clean_tm_venue(a)))
@@ -3261,6 +3263,14 @@ def posters_check():
         "https://a.com/shows/sauce": '<meta property="og:image" content="https://a.com/saas/logos/image_179.webp">',
         "https://www.funhouselounge.com/": '<img src="/wp/roast.jpg" alt="Roast Battle Portland"><img src="/wp/header.png" alt="Funhouse Lounge">'
                                            '<img src="/wp/couch.jpg" alt="Couch Change: A Comedy Show"><img src="/wp/uss-improvise-logo-4.jpg" alt="USS Improvise: The Next Generation: The Musical">',
+        "https://r.com/cal": '<main><div><a href="/1"><img src="/p/lark.jpg"></a><h3>Meadow Larks</h3><p>Fri, Jan 8, 2027</p></div>'
+                             '<div><img src="/p/larks-old.jpg"><h3>Meadow Larks</h3><p>Dec 30</p></div><div><img src="/p/room.jpg"><p>Nightjar Duo plays here often</p></div>'
+                             '<div><img data-src="/p/quiet-giants.png" src="data:x"><p>Every month</p></div>'
+                             '<div><p>Fri Jan 8</p><a href="/e/tin-hearts">Tin Hearts with Oak</a></div>'
+                             '<div><p>Sat Jan 9</p><a href="/e/wrong">Silver Foxes</a></div>'
+                             '<div><img src="/p/flyer.jpg"><p>Jan 8 Red Door Blue Lamp</p></div></main>',
+        "https://r.com/e/tin-hearts": '<meta property="og:image" content="/p/tin.jpg">',
+        "https://r.com/e/wrong": '<meta property="og:image" content="/p/foxes.jpg">',
         "http://www.littleredhen.com/pages/cal.html": '<table><tr><td>2 Santa Poco $5 cover <a href="poster/1.jpg">poster</a></td><td>3 Jukebox $5 cover</td></tr></table>',
     }
 
@@ -3282,9 +3292,19 @@ def posters_check():
              row("C", "Ann Bee", ak=["ann bee"], imageUrl="https://static.spotapps.co/spots/3/full"), row("C", "Cee Dee", ak=["cee dee"], imageUrl="https://static.spotapps.co/spots/3/full"),
              row("D", "Ann Bee", ak=["ann bee"]),
              row("San Jac Saloon", "Holyce Trio", ak=["holyce trio"]), row("San Jac Saloon", "Holyce Smith"), row("Funhouse Lounge", "USS Improvise, the Next Generation, the Musical"),
-             row("E", "Stocky", imageUrl="https://s1.ticketm.net/dam/c/1/x.jpg")]
+             row("E", "Stocky", imageUrl="https://s1.ticketm.net/dam/c/1/x.jpg"),
+             *[row("R", t, "https://r.com/cal") for t in ("Meadow Larks", "Nightjar Duo", "Quiet Giants", "Red Door", "Blue Lamp", "Tin Hearts", "Silver Foxes", "Quiet Giants: Valentine's Edition")],
+             row("F", "Jay Leno", contentType="comedy"), row("F", "Joe Hill", contentType="comedy"), row("G", "Jay Leno"), row("F", "Comedy Showcase", contentType="comedy"),
+             row("DNA Lounge", "Solo"), row("DNA Lounge", "Early", date="2027-01-09"), row("DNA Lounge", "Late", date="2027-01-09"),
+             row("R", "Old Site", imageUrl="http://r.com/dead-old.jpg")]
+    act = lambda n, im, g="Comedy": {"name": n, "classifications": [{"genre": {"name": g}}], "images": [{"url": im, "ratio": "16_9", "width": 1024}]}
+    a1 = "https://s1.ticketm.net/dam/a/1/"
+    tm = {"Jay Leno": [act("Jay Leno", a1 + "leno.jpg"), act("Jay Leno Tribute", a1 + "no.jpg")],
+          "Joe Hill": [act("Joe Hill", a1 + "h1.jpg"), act("Joe Hill", a1 + "h2.jpg")]}   # two people, one name: neither
+    comics = lambda who: p.comic_photo(who, get=lambda n: {"_embedded": {"attractions": tm.get(n, [])}})
     with tempfile.TemporaryDirectory() as tmp:
-        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin")
+        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin", comics=comics,
+               copy=lambda u, folder, base: base + u.rsplit("/", 1)[-1] if u == "http://r.com/dead-old.jpg" else "")
         before = dict(pages)
         pages.clear()   # the second build opens nothing it already knows
         again = [dict(s, imageUrl="") for s in shows[:2]]
@@ -3294,7 +3314,8 @@ def posters_check():
             "https://www.funhouselounge.com/wp/couch.jpg", "", "https://www.littleredhen.com/pages/poster/1.jpg", "", p.SERIES["Esther's Follies"],
             "https://static.spotapps.co/spots/1/full", "https://static.spotapps.co/spots/1/full", "", "https://static.spotapps.co/spots/2/full",
             "https://c.com/old-band-dec-12-flyer.jpg", "", "https://static.spotapps.co/spots/3/full", "https://static.spotapps.co/spots/3/full", "",
-            "https://holyce.com/hero.jpg", "", "https://www.funhouselounge.com/wp/uss-improvise-logo-4.jpg", "https://s1.ticketm.net/dam/c/1/x.jpg"]
+            "https://holyce.com/hero.jpg", "", "https://www.funhouselounge.com/wp/uss-improvise-logo-4.jpg", "https://s1.ticketm.net/dam/c/1/x.jpg",
+            "https://r.com/p/lark.jpg", "", "https://r.com/p/quiet-giants.png", "", "", "https://r.com/p/tin.jpg", "", "", "https://s1.ticketm.net/dam/a/1/leno.jpg", "", "", "", "https://cdn.dnalounge.com/flyers/2027/01/08-1.jpg", "", "", "https://rainorshows.com/austin/pics/dead-old.jpg"]
     have = [s["imageUrl"] for s in shows]
     # Pictures the Austin readers used to walk past.
     strip = ca.parse_sunset('<button class="squadup-checkout-event-box"><img src="https://cdn.filepicker.io/api/file/R"><div>Thursday, Dec 31, 2026, 8:00 PM</div>'
