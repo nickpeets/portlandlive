@@ -50,7 +50,7 @@ CONTENT_IMG = {"laughscomedyclub.com": "img[src*='/uploads/']"}   # sites with n
 
 JUNK = re.compile(r"(?i)logo[^/]*$|partner-logos/|sitesv-images-rt/|favicon|placeholder|branding|wordmark|empty_image|default[-_.]|/icons?[/_-]|site-?icon|loading|blank\.|spinner|twitter-card|hawkshead|/og-image\.|[-_]share\.\w+$|/tr\?id=|"
                   r"avatar|gravatar|pixel|\.svg(\?|$)|\.gif(\?|$)|cropped-\d+x\d+")
-STOCK = re.compile(r"//s1\.ticketm\.net/dam/c/")      # Ticketmaster's stock crowd shot, not a poster
+STOCK = re.compile(r"//s1\.ticketm\.net/dam/c/|/30691/10336969/")      # Ticketmaster's stock crowd shot, not a poster; Jamie Lissow's old poster with another date (Boise, Jan 2 2027)
 ACT_PHOTO = re.compile(r"//s1\.ticketm\.net/dam/a/|static\.spotapps\.co/|files\.elfsightcdn\.com/|timelyapp-static\.time\.ly/|images\.zoogletools\.com/")
 SOCIAL = re.compile(r"(?i)(^|\.)(facebook|fb|instagram|twitter|x|tiktok|youtube|youtu|spotify|google|apple|yelp|linktr|threads|soundcloud|"
                     r"wordpress|statcounter|ticketmaster|goo|bit)\.(com|be|me|net|ee|gl|ly|gle)$")
