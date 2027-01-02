@@ -13,7 +13,7 @@
   var css = '#rdo{--rb:64px;--rbot:0px;position:fixed;left:0;right:0;bottom:var(--rbot);height:var(--rb);z-index:44;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 20px;background:color-mix(in srgb,var(--water-dd) 45%,#0b0d0c);color:#f6ecd6;box-shadow:0 -3px 14px rgba(0,0,0,.35);font-family:Bitter,Georgia,serif}'
     + '#rdo button{border:0;background:none;color:inherit;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;flex:none}'
     + '#rdo button:focus-visible,#rdo a:focus-visible{outline:3px solid #f2b46a;outline-offset:1px}'
-    + '#rdo .pp{background:#f6ecd6;color:#22352c}#rdo .tx{flex:1;min-width:0;text-align:left}#rdo .tx b,#rdo .tx span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + '#rdo .pp{background:#f6ecd6;color:#22352c}#rdo .tx{flex:1;margin:0;min-width:0;text-align:left}#rdo .tx b,#rdo .tx span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
     + '#rdo .tx b{font:400 18px/1.25 "Alfa Slab One",serif}#rdo .tx span{font-size:15px;line-height:1.3;opacity:.88}'
     + '#rdo .tx em,#rdo .tx u{font-style:normal;text-decoration:none}#rdo .go{color:#fff;background:var(--rust);text-decoration:none;font:500 15px Oswald,sans-serif;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:0 16px;height:40px;display:flex;align-items:center;white-space:nowrap}'
     + '#rdo.idle .rl,#rdo:not(.idle) .ri{display:none}'
