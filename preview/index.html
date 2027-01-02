@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Trying something</title>
+<body style="background:#2f4539;color:#f6ecd6;font:20px Georgia;padding:40px">Loading…
+<script>/* Opens this branch's site from a folder address, for trying a change before it is live. Visits aren't counted. */
+(async function(){
+  var B = location.href.replace(/[?#].*$/, '').replace(/preview\/(index\.html)?$/, '').replace(/\/$/, '');
+  var t = await (await fetch(B + '/index.html', { cache: 'no-store' })).text();
+  t = t.replace(/\/\/gc\.zgo\.at\/count\.js/g, '').replace(/(["'`(])\/(?=(?:assets|mast|history|og|logos|sampler|mural|hero|logo|icon|favicon|apple-touch|water_bg|manifest|auth\.js|band_profiles|band_photos|promoted|news|festivals|festival_past|archive|shows)[\/.\w-])/g, '$1' + B + '/')
+       .replace("fetch(cityBase() + '/shows.json", "fetch('" + B + "/shows.json");
+  var f = window.fetch; window.fetch = function(u, o){ if(typeof u === 'string' && /^\/(?!\/)/.test(u)) u = B + u; return f.call(this, u, o); };
+  document.open(); document.write(t); document.close();
+})();</script>
