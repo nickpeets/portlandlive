@@ -35,6 +35,9 @@ ROOM_PAGES = {
     "Darrell's Tavern": ["https://darrellstavern.com/live-music-calendar/"],
     "Egan's Ballard Jam House": ["https://www.ballardjamhouse.com/schedule.html"],
 }
+FLYERS = {   # rooms that name each night's flyer by its date; used on nights with one show, and opened once like the rest
+    "DNA Lounge": "https://cdn.dnalounge.com/flyers/{y}/{m}/{d}-1.jpg",
+}
 CARD_PAGES = {   # where a room's shows have pictures when the address we list them under doesn't
     "Arlene Schnitzer Concert Hall": ["https://www.orsymphony.org/concerts-tickets/"],
     "Boettcher Concert Hall": ["https://coloradosymphony.org/events/"],
@@ -505,8 +508,11 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
             plain[s["imageUrl"]] = u
         done[how] += 1
 
-    todo = []
+    todo, nightly = [], collections.Counter((s.get("venue"), s.get("date")) for s in shows)
     for s in blank:
+        if s.get("venue") in FLYERS and nightly[(s["venue"], s.get("date"))] == 1 and len(s.get("date") or "") == 10:
+            give(s, FLYERS[s["venue"]].format(y=s["date"][:4], m=s["date"][5:7], d=s["date"][8:]), "the night's flyer")
+            continue
         if s.get("venue") in SERIES and not s.get("imageUrl"):
             give(s, SERIES[s["venue"]], "the club's own picture")
         else:
