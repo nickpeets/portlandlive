@@ -35,6 +35,7 @@ F = lambda n: tp._font(int(n * S)); B = lambda n: tp._sans(int(n * S))
 BAR = lambda n: ImageFont.truetype(os.path.join(REPO, "assets/BarlowCondensed-SemiBold.ttf"), int(n * S))
 
 NAMES = {"bayarea": "Bay Area", "losangeles": "Los Angeles", "saltlakecity": "Salt Lake City", "vancouverbc": "Vancouver BC"}   # cities whose name isn't their address
+def proper(s): return re.sub(r"\bBc\b", "BC", s.title())   # "Vancouver BC"
 def name(city): return NAMES.get(city.lower(), city.title())
 def the(t): return "the " + t if t.lower().endswith(" area") else t   # "in the Bay Area"
 
