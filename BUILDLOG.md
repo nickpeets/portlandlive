@@ -4,6 +4,10 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-02 -- High Limit Room taken off: its ticket site refuses us
+Afton answered every build since the venue was added (5 of 5, Jan 1-2) with a bot check, so its page said nothing was on when shows are. A refusal
+is noted, not worked around: source, reader, venue entry and fixture removed; verdict "blocked" in `sorting/venues.json`. It never had a listing.
+
 ### 2027-01-02 -- Claims: a phone alert, one list to answer them, venues on the same form, and good matches that verify themselves
 Nick: "I want to be able to verify people like quickly, and I should get a notification on my phone whenever a verification request comes in, and then
 we'll have to come up with some way to verify without me having to press buttons all day ... Same with bands on Rainer shows and venues."
