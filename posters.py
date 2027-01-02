@@ -677,6 +677,16 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
     if dead:
         print(f"  note: posters: {dead} show(s) left blank, the picture doesn't open: {sorted(new - good)[:6]}")
     f.save(set(jobs) | {"img " + u for u in new})
+    stock = 0
+    for s in shows:   # Nick, Jan 1 2027: the default card, never Ticketmaster's stock singer or crowd
+        if STOCK.search(s.get("imageUrl") or ""):
+            s["imageUrl"] = ""
+            stock += 1
+        for a in s.get("actsV") or []:   # the band and festival pages read these
+            if STOCK.search(a.get("img") or ""):
+                a["img"] = ""
+    if stock:
+        print(f"  note: posters: {stock} show(s) had only a stock photo and get the default card")
     now = sum(1 for s in shows if not s.get("imageUrl"))
     print(f"  Posters: {before} show(s) had none, {now} still do; {f.opened} page(s) opened; {dict(done)}")
     rooms = collections.Counter(s.get("venue") for s in shows if not s.get("imageUrl"))
