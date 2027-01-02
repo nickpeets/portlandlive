@@ -28,14 +28,12 @@ Denver: build for 2027-01-01
   Denver Comedy Lounge (calendar): 67 shows
   Velvet Elk Lounge (calendar): 9 shows
   Arvada Center (calendar): 5 shows
-  WARN: Swallow Hill Music (calendar): ChallengeError: challenge status 429 from https://swallowhillmusic.org/concerts/?_paged=6 (https://swallowhillmusic.org/concerts/?_paged=6)
-  WARN: Swallow Hill Music (calendar): ChallengeError: challenge status 429 from https://swallowhillmusic.org/concerts/?_paged=7 (https://swallowhillmusic.org/concerts/?_paged=7)
   WARN: Swallow Hill Music (calendar): ChallengeError: challenge status 429 from https://swallowhillmusic.org/concerts/?_paged=8 (https://swallowhillmusic.org/concerts/?_paged=8)
-  Swallow Hill Music (calendar): 42 shows
+  Swallow Hill Music (calendar): 57 shows
   Further Out: 0 Ticketmaster events; rooms we don't carry: 
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 4 skipped as cancelled/offsale
   Ticketmaster: 984 events -> 83 matched to venue rows, 876 added
-  Tidied titles: 2544 rows -> 2330
+  Tidied titles: 2559 rows -> 2345
   Not shows: 2 row(s) dropped
       - HQ: 4130 Management Holiday Party (w/ Free Entry! Open To The Public! Potluck Style!)
       - RISE Comedy: Potluck! & The Storytelling Crew
@@ -387,28 +385,32 @@ Denver: build for 2027-01-01
   Address kept: 2027-10-16-mission-ballroom-medeski-martin-and-wood -> 2027-10-16-mission-ballroom-medeski-martin-and-wood-16-and-over
   Address kept: 2027-10-17-mission-ballroom-medeski-martin-and-wood -> 2027-10-17-mission-ballroom-medeski-martin-and-wood-16-and-over
   Addresses kept: 342 show(s) whose title changed since the last feed
-  Vivid: 1059 catalog nights at our rooms -> 658 resale links
-  Vivid venues we don't carry (top): Garner Galleria Theatre at Denver Center for the Performing Arts 52; Lakewood Cultural Center 41; Kilstrom Theatre at Denver Center for the Performing Arts 40; Denver Coliseum 37; Trinity United Methodist Church 31; Parsons Theatre 27; The Marvin and Judi Wolf Theatre at Denver Center for the Performing Arts 26; Cervantes Masterpiece and The Other Side 19; Magness Arena 17; CU Events Center 17; Hamilton Gym - Denver 16; Singleton Theatre at Denver Center for the Performing Arts 15; NW Events Center/Cinch Arena 14; Strings Music Pavilion 12; Arvada Center - Main Stage Theatre 12; National Western Complex 8; Asterisk 6; Kirk of Highland 6; Ritz Carlton - Denver 5; 10 Mile Music Hall 5; Casey Jones Park 4; Dillon Amphitheater 3; The Perplexiplex At Meow Wolf Convergence Station 3; St. John's Episcopal Church of Boulder 2; Parker Arts Culture and Events Center 2; Parfet Park 1; CoBank Arena - National Western Center 1; eTown Hall 1; MCA Denver at the Holiday Theater 1; Macky Auditorium 1
-  Affiliate links: 212 Ticketmaster, 658 Vivid resale, of 2029 shows
+  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
+  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
+  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
+  WARN: Vivid: catalog didn't come; 658 resale links kept from 2027-01-01
+  Affiliate links: 212 Ticketmaster, 658 Vivid resale, of 2044 shows
   Affiliate audit: 212 tracked link(s); 0 need a look
   HEALTH: venue Swallow Hill Music, kind note, text some of its pages could not be read today (ChallengeError: challenge status 429 from https://swallowhillmusic.org/concerts/?_paged=8)
+  HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 658 links kept from 2027-01-01, dropped after 3 days.
   band edits: 5
-  Act keys: 1674 rows with acts, 1 first seen today (1 upcoming)
+  Act keys: 1689 rows with acts, 15 first seen today (15 upcoming)
   note: posters: www.marquistheaterdenver.com: DNSError: Failed to perform, curl: (6) Could not resolve host: www.marquistheaterdenver.co
   note: posters: coclubs.com: HTTPError: 404 Client Error: Not Found for url: https://www.coclubs.com/club-vinyl
   note: posters: coclubs.com: HTTPError: 404 Client Error: Not Found for url: https://www.coclubs.com/the-church
-  note: posters: www.summitdenver.com: ChallengeError: challenge status 429 from https://www.summitdenver.com/
   note: posters: newmancenterpresents.com: ChallengeError: challenge status 403 from https://newmancenterpresents.com/
-  Posters: 167 show(s) had none, 1 still do; 22 page(s) opened; {"the show's own page": 209, "the room's page": 13, "the act's own photo": 38}
-  Posters still missing: Comedy Works South 1
-  Picks: 16 candidates, 12 with a Deezer match; top buzz: The Temptations (618,754); Pretty Lights (41,760); Pretty Lights (41,760); Umphrey's McGee (3,536); The Disco Biscuits (1,834)
+  note: posters: www.summitdenver.com: ChallengeError: challenge status 429 from https://www.summitdenver.com/
+  note: posters: 35 show(s) had only a stock photo and get the default card
+  Posters: 167 show(s) had none, 36 still do; 21 page(s) opened; {"the show's own page": 209, "the room's page": 13, "the act's own photo": 38}
+  Posters still missing: Mission Ballroom 10, Bluebird Theater 7, Marquis Theater 5, Boettcher Concert Hall 5, Ogden Theatre 2, Summit 2, Holiday Theater - MCA Denver 1, Comedy Works South 1, Newman Center 1, Gothic Theatre 1, Red Rocks Amphitheatre 1
+  Picks: 16 candidates, 12 with a Deezer match; top buzz: The Temptations (618,757); Pretty Lights (41,760); Pretty Lights (41,760); Umphrey's McGee (3,536); The Disco Biscuits (1,834)
   Map: 61 of 62 rooms have a spot; none for: The Caribou Room
-Archive: +1 new past show(s), 25 total in archive.json
-  Pages: 2030 show pages, 62 venue pages; 0 festival pages; hubs tonight 22, week 108, weekend 69 (/denver)
-  Sitemap: 2096 urls
+Archive: +0 new past show(s), 25 total in archive.json
+  Pages: 2045 show pages, 62 venue pages; 0 festival pages; hubs tonight 22, week 108, weekend 69 (/denver)
+  Sitemap: 2111 urls
 Wrote denver/newsletter/latest.html (7 nights, 3 pictures, 4 comedy, 0 Liner Notes)
 Wrote denver/tonight/posts.json (8 nights)
-Wrote 2029 Denver shows across 62 venues ({'ticketmaster': 652, 'venue feed': 1377}); 62 rooms in venues.json
+Wrote 2044 Denver shows across 62 venues ({'ticketmaster': 652, 'venue feed': 1392}); 62 rooms in venues.json
      158  Chaos Bloom Theater
      134  Dazzle
      115  RISE Comedy
@@ -419,6 +421,7 @@ Wrote 2029 Denver shows across 62 venues ({'ticketmaster': 652, 'venue feed': 13
       64  Denver Comedy Lounge
       61  Lion's Lair
       59  Mission Ballroom
+      57  Swallow Hill Music
       50  Boettcher Concert Hall
       48  Lost Lake
       48  Cervantes' Other Side
@@ -430,7 +433,6 @@ Wrote 2029 Denver shows across 62 venues ({'ticketmaster': 652, 'venue feed': 13
       46  Summit
       45  Cervantes' Masterpiece Ballroom
       44  Denver Comedy Underground
-      42  Swallow Hill Music
       40  Oriental Theater
       38  Fox Theatre Boulder
       34  HQ
