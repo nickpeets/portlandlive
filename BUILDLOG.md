@@ -4,6 +4,15 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-02 -- Claims: a phone alert, one list to answer them, venues on the same form, and good matches that verify themselves
+Nick: "I want to be able to verify people like quickly, and I should get a notification on my phone whenever a verification request comes in, and then
+we'll have to come up with some way to verify without me having to press buttons all day ... Same with bands on Rainer shows and venues."
+Every claim sends a push to moderators' phones that opens `#/claims`: everything waiting, with Approve / Not them, and Undo on the month's yeses. Nick's
+email stays as a backup. Venues use the bands' form instead of an email to corrections@, and a verified venue gets the raindrop (by city and slug).
+Good matches: an email at the venue's own website (`supabase/schema-claim-sites.sql`, 265 venues picked by hand), or at a website named exactly after
+the band, can verify itself once the sender presses a button in our email. OFF by default; the switch is on `#/claims`.
+Run `supabase/schema-band-claims.sql`, then `supabase/schema-claim-sites.sql`, in full BEFORE the site code goes out. The live site's old call still works.
+
 ### 2027-01-01 -- Los Angeles opens
 Nick: "Open today. What are we waiting on? Let's go." rainorshows.com/losangeles, website and app: 2,409 shows at 92 rooms within about 15 miles of downtown.
 A pink sunset fading to night with blinking stars in place of rain. Gaps: Largo and the Peacock Theater turn our reader away or list elsewhere, the
