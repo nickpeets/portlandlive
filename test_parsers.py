@@ -3608,7 +3608,7 @@ def dec29_crystal_fill_check():
 
 
 def venue_hunt_portland_check():
-    """Jan 1 2027 venue hunt: Rose City Book Pub, High Limit Room, High Water Mark, Rock Creek Tavern, and the house music at
+    """Jan 1 2027 venue hunt: Rose City Book Pub, High Water Mark, Rock Creek Tavern, and the house music at
     Edgefield and Grand Lodge."""
     import datetime as _dt
     T, bad = _dt.date(2027, 1, 1), []
@@ -3631,16 +3631,6 @@ def venue_hunt_portland_check():
         bad.append(f"book pub {len(rows)} {asked} {sorted(got)}")
     if len(sv.parse_rosecitybookpub(json.dumps(months["01-2027"]), T, down)) != 12:
         bad.append("book pub: a month that fails should leave the months already read")
-    rows = sv.parse_highlimit(rd("highlimit-afton-jan2027.json"), T, down)
-    by = {(r["date"], r["title"]): r for r in rows}
-    if (len(rows) != 13 or by[("2027-01-01", "One Gladiator Fifty Leopards, Claire, Talking Doll, Dial")]["time"] != "7:30 PM"
-            or by[("2027-01-10", "Red Room Fest")]["time"] or by[("2027-01-09", "Red Room Fest")]["price"] != "$25\u201335"
-            or ("2027-01-14", "UnderRuneStuck #3") in by or ("2027-02-07", "Riley!") not in by
-            or by[("2027-03-02", "DYING FETUS")]["price"] != "$49.50" or not by[("2027-03-02", "DYING FETUS")].get("soldOut")
-            or ("2027-01-23", "Death Parade, Mu\u00f1eca, & Orc") not in by or ("2027-01-26", "Girl of Glass, Azshara, Surfaced & guests") not in by
-            or ("2027-03-16", "HAYWIRE SHOW ONE") not in by or ("2027-03-16", "HAYWIRE SHOW TWO") not in by
-            or any(r["age"] for r in rows)):
-        bad.append(f"high limit {len(rows)} {sorted(by)}")
     opened = []
 
     def night(u):
@@ -3685,7 +3675,7 @@ def venue_hunt_portland_check():
         print("  FAIL venue hunt portland:", *bad, sep="\n    ")
         print("GATE FAILURE")
         sys.exit(1)
-    print("  ok   venue hunt portland            Book Pub months, High Limit's Afton list, High Water Mark's TreeTix nights, Rock Creek, Edgefield and Grand Lodge house music")
+    print("  ok   venue hunt portland            Book Pub months, High Water Mark's TreeTix nights, Rock Creek, Edgefield and Grand Lodge house music")
 
 
 def city_clock_check():

@@ -120,7 +120,6 @@ VENUE_INFO = {
     "McMenamins Hotel Oregon": ("McMinnville", "310 NE Evans St, McMinnville, OR 97128"),
     "McMenamins Rock Creek Tavern": ("Hillsboro", "10000 NW Old Cornelius Pass Rd, Hillsboro, OR 97124"),
     "High Water Mark": ("Woodlawn", "6800 NE Martin Luther King Jr Blvd, Portland, OR 97211"),
-    "High Limit Room": ("Central Eastside", "720 SE Hawthorne Blvd, Portland, OR 97214"),
     "Rose City Book Pub": ("Sabin", "1329 NE Fremont St, Portland, OR 97212"),
     "McMenamins Wilsonville Old Church & Pub": ("Wilsonville", "30340 SW Boones Ferry Rd, Wilsonville, OR 97070"),
     "Funhouse Lounge": ("Hosford-Abernethy", "2432 SE 11th Ave, Portland, OR 97214"),
@@ -9400,66 +9399,6 @@ def parse_rosecitybookpub(text, today, fetcher=None):
     return out
 
 
-# High Limit Room (720 SE Hawthorne, 2nd floor): all-ages hardcore, metal and indie. Its shows page embeds Afton's list,
-# and that list is plain JSON at Afton for the page's public embed id. The list gives no age, so age stays blank.
-_HLR_API = "https://aftontickets.com/api/get-events?key=7b6b6d028dabac2aebba5acdff518c91&per_page=50&page=%d"
-_HLR_TAIL = re.compile(r"(?i)\s*(?:\blive\s+)?(?:@|\bat)\s+the\s+(?:high limit room|hlr)\b|\s*@\s*(?:high limit room|hlr)\b|"
-                       r"\s*\(\s*\d{1,2}(?::\d{2})?\s*[ap]m doors\s*\)")
-
-
-def parse_highlimit(text, today, fetcher=None):
-    fetcher = fetcher or fetch
-    horizon = today + datetime.timedelta(days=HORIZON_DAYS)
-    events, page = [], 1
-    while True:
-        try:
-            data = json.loads(text)
-        except Exception:
-            break
-        events += [e for e in (data.get("data") or []) if isinstance(e, dict)]
-        page += 1
-        if not data.get("next_page_url") or page > 6:
-            break
-        try:
-            text = fetcher(_HLR_API % page)
-        except Exception as e:
-            print(f"  note: High Limit Room: page {page} not read ({type(e).__name__})")
-            break
-    out, seen = [], set()
-    for e in events:
-        raw = _unhtml(e.get("event_name"))
-        try:
-            start = datetime.datetime.fromisoformat(str(e.get("start_time")))
-        except ValueError:
-            continue
-        if not raw or "high limit" not in (e.get("venue_name") or "").lower() or re.search(r"(?i)\b(karaoke|trivia|bingo|cancell?ed)\b", raw):
-            continue
-        title = re.sub(r"\s+", " ", _HLR_TAIL.sub("", raw)).strip(" -@") or raw
-        days = [start.date()]
-        try:            # a fest sold as one ticket runs on to a later day; a show that ends at 2 AM does not
-            end = datetime.datetime.fromisoformat(str(e.get("end_time")))
-            while end.hour >= 12 and days[-1] < end.date() and len(days) < 4:
-                days.append(days[-1] + datetime.timedelta(days=1))
-        except ValueError:
-            pass
-        try:
-            lo, hi = float(e.get("min_price")), float(e.get("max_price"))
-            price = ("$" + _fmt_money(f"{lo:.2f}") + (f"\u2013{_fmt_money(f'{hi:.2f}')}" if hi > lo else "")) if lo > 0 else ""
-        except (TypeError, ValueError):
-            price = ""
-        for d in days:
-            if not (today <= d <= horizon) or (d, start.time(), title.lower()) in seen:
-                continue
-            seen.add((d, start.time(), title.lower()))
-            tm = _pt_clock(start) if d == start.date() and e.get("hide_start_time") != "yes" else ""
-            row = _batch_row("High Limit Room", d.isoformat(), tm, title, e.get("buy_ticket_url") or "https://highlimitroompdx.com/shows/",
-                             e.get("event_img_url") or "", price=price)
-            if e.get("sold_out") is True:
-                row["soldOut"] = True
-            out.append(row)
-    return out
-
-
 # High Water Mark (6800 NE MLK, Woodlawn): punk and metal bar. Its home page lists every night as one TreeTix link whose
 # text is the date (with its weekday, no year) and then the bands, one a line. Time, price, age and poster are on each
 # night's TreeTix page. TreeTix's robots.txt asks for 30 seconds between requests, so a build opens only a few new ones,
@@ -9556,7 +9495,6 @@ def parse_highwatermark(html, today, fetcher=None, known=None, pause_s=None):
 
 SOURCES = [
     {"name": "Rose City Book Pub (rosecitybookpub.com)", "parser": parse_rosecitybookpub, "urls": [_RCBP_URL]},
-    {"name": "High Limit Room (Afton)", "parser": parse_highlimit, "urls": [_HLR_API % 1]},
     {"name": "High Water Mark (highwatermarklounge.com)", "parser": parse_highwatermark, "urls": ["https://www.highwatermarklounge.com/"]},
     {"name": "Stumptown Music Hall (AEG feed)", "parser": parse_stumptown_music_hall,
      "urls": [SMH_FEED]},
