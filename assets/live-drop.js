@@ -138,6 +138,16 @@ function losangelesArt(){   // the sun going down behind downtown and the hills,
     path('M270 660V566Q340 528 404 560T520 590T640 574T736 540T810 560V670Z', '#c9527a') + sk + path('M270 668V620Q360 596 450 626T640 628T810 606V672Z', '#6a2a62'),
     rect(280, 660, 520, 200, '#5c3c94') + rect(280, 660, 520, 8, '#ffb58f') + path('M270 776Q420 748 560 768T810 750V870H270Z', '#f0a07c') ];
 }
+function saltlakeArt(){   // the last sun on the Wasatch, the town below it, the Great Salt Lake with its salt shore in front; plain towers, no named landmark (Jan 2 2027)
+  var W = 646, x = 0, sk = '', lt = '', PK = '#d9786b', SD = '#a84a58', P = 'M262 640V540L318 492L352 520L404 446L432 470L486 384L514 414L540 396L584 462L612 444L662 508L700 462L744 500L818 430V640Z',
+    S = 'M486 384L514 414L540 396L566 434L548 430L534 450L516 426L502 456L488 424L470 446L456 430ZM404 446L432 470L422 484L408 468L394 486L380 480ZM612 444L640 480L624 476L612 490L598 470L590 468ZM700 462L730 488L714 488L702 480L688 494L676 490ZM318 492L342 512L328 514L316 506L302 516L292 514Z',
+    DK = 'M486 384L514 414L502 456L520 520L476 560L460 640H560L548 560L584 462L612 444L598 520L640 640H680L662 508L700 462L690 540L740 640H790L744 500L818 430V640H262V600L318 492L330 560L352 520L380 600L404 446L432 470L426 540L450 600Z';
+  [[18,16],[14,28],[20,22],[12,44],[18,34],[14,62],[20,48],[16,74],[18,40],[14,56],[20,30],[16,42],[18,20],[14,26],[20,14]].forEach(function(b, i){ sk += rect(414 + x, W - 6 - b[1], b[0] + .6, b[1] + 10, '#3a2a3f'); for(var k = 0; k < b[1] / 12 - 1; k++) lt += rect(418 + x + (i * 5 + k * 7) % 9, W - 1 - b[1] + k * 12, 3, 4, '#ffd98f'); x += b[0]; });
+  function mtn(){ return path(P, PK) + '<g opacity=".55">' + path(DK, SD) + '</g>' + path(S, '#fff3ea'); }
+  return [ rect(280, 160, 520, 190, '#8fb4bd') + rect(280, 320, 520, 90, '#c9cfc4') + rect(280, 400, 520, 90, '#f3cfae') + rect(280, 480, 520, 180, '#f6b596'),
+    mtn() + path('M270 650V604Q350 578 420 606T560 602T690 606T810 590V650Z', '#5d3a4d') + sk + lt,
+    rect(280, W, 520, 220, '#2f6273') + '<g transform="translate(0 ' + W * 1.52 + ') scale(1 -.52)" opacity=".42">' + mtn() + '</g>' + rect(280, W - 1, 520, 4, '#f6d2b4') + path('M270 800Q380 772 470 792T660 786T810 770V870H270Z', '#f2ebe0') + path('M270 818Q400 796 520 812T810 796V870H270Z', '#ddd0c2') ];
+}
 // A palm: its trunk leans, its crown sways a little in the wind.
 function palm(g, x, y, h, lean, k, t){
   var w = sin(t * .9 + x) * 5 * k, tx = x + lean + w, ty = y - h; g.lineCap = 'round'; g.lineWidth = 9 * k; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + lean * .2, y - h * .55, tx, ty); g.stroke();
@@ -162,6 +172,9 @@ var CITY = {
     L(0); clouds(g, t, '#fff6e6', .8); L(1); g.fillStyle = '#4a2018';
     for(var i = 0; i < 2; i++){ var a = t * (.34 + i * .07) + i * 2.6; bird(g, 520 + i * 54 + cos(a) * 74, 318 + i * 44 + sin(a) * 20, 1.15 - i * .3, -sin(a) * .35, .25 + .12 * sin(t * 2 + i)); }
     L(2); } },
+  slc: { sky: ['#56808f', '#264653', '#122730'], lake: 1, bg: '#1f3f4c', rain: '#7fa3af', art: saltlakeArt, draw: function(g, t, L, r){   // gulls over the lake, light moving on the water
+    L(0); clouds(g, t, '#fff0e2', .7); L(1); L(2); water(g, t, '#f6c3a6', [[500,668,90],[360,682,60],[640,690,76],[440,712,110],[586,728,60],[340,742,70],[520,758,96],[680,752,54]]);
+    g.fillStyle = '#45283f'; gulls(g, t, r); } },
   aus: { sky: ['#a04a12', '#53290f', '#21130b'], bg: '#53290f', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
     L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } },
   lax: { sky: ['#a8428a', '#4a2570', '#170f33'], bg: '#4a2570', rain: '#c987b4', art: losangelesArt, draw: function(g, t, L, r){   // palms sway, gulls drift home, the sun lies on the water
@@ -193,6 +206,14 @@ function night(g, sky, w, h, t){
   }
   g.globalAlpha = 1;
 }
+// Salt Lake City's card: the lake at dusk, slow ripples of light and no rain (the page's is assets/page-gulls.js).
+function lake(g, sky, w, h, t){
+  var b = g.createLinearGradient(0, 0, 0, h), R = rng(91), n = Math.min(90, w * h / 3200), i; sky.forEach(function(c, k){ b.addColorStop(k / (sky.length - 1), c); });
+  g.fillStyle = b; g.fillRect(0, 0, w, h);
+  for(i = 0; i < n; i++){ var d = Math.pow(R(), .8), x = R() * w, y = h * (.16 + .84 * d), l = (10 + 40 * d) * (.5 + R()), p = R() * TAU, a = .5 + .5 * sin(t * TAU / [3, 4, 6][i % 3] + p);
+    g.globalAlpha = (.05 + .3 * a * a) * (.45 + .55 * d); g.fillStyle = i % 6 ? '#d9eef2' : '#ffc9b0'; g.beginPath(); g.ellipse(x + sin(t * TAU / 12 + p) * 8, y, l * (.55 + .45 * a) / 2, .6 + 1.1 * d, 0, 0, TAU); g.fill(); }
+  g.globalAlpha = 1;
+}
 // A snow city has light snow in place of rain (the page's is assets/page-snow.js). much: 1 = normal. loop: seconds; then each flake comes as a
 // column of equal ones that step into each other's place, so the last frame meets the first.
 function snow(g, w, h, t, r, much, loop){
@@ -207,7 +228,7 @@ function snow(g, w, h, t, r, much, loop){
 // clear (nothing behind the drop), rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ.
 function paint(g, city, w, h, o, t, r, A){
   var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 || C.snow || (C.sky && !o.clear) ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
-  if(o.clear) g.clearRect(0, 0, w, h); else if(C.sky) night(g, C.sky, w, h, t); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
+  if(o.clear) g.clearRect(0, 0, w, h); else if(C.lake) lake(g, C.sky, w, h, t); else if(C.sky) night(g, C.sky, w, h, t); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
   if(C.snow && o.rain !== 0) snow(g, w, h, t, r, o.rain || 1, o.loop);
   g.strokeStyle = g.fillStyle = C.rain; g.lineCap = 'round';
   for(i = 0; i < n; i++){

@@ -58,14 +58,16 @@ if(c){L.setItem('ros:city',c);return;}
 L.setItem('ros:pick','1');if(/^(#\/?)?$/.test(location.hash))h.classList.add('ros-pick');}catch(_){}})();</script>
 <script>/* Each city wears its own color (Dec 31 2026, Nick: Seattle purple, Austin burnt orange with teal buttons, Portland green). Set before
    anything is drawn: by the address on the website, by the chosen city in the app (which reloads on a switch). */
-(function(){try{var h=document.documentElement,p={seattle:'sea',austin:'aus',bayarea:'bay',denver:'den',losangeles:'lax'},m=/^\/([a-z-]+)(\/|$)/.exec(location.pathname),c=m&&p[m[1]];
+(function(){try{var h=document.documentElement,p={seattle:'sea',austin:'aus',bayarea:'bay',denver:'den',losangeles:'lax',saltlakecity:'slc'},m=/^\/([a-z-]+)(\/|$)/.exec(location.pathname),c=m&&p[m[1]];
 if(!c&&h.classList.contains('ros-app'))c=sessionStorage.getItem('ros:look')||localStorage.getItem('ros:city');
-var t={sea:'#4b2e83',aus:'#994400',bay:'#e3a72f',den:'#1b6ca8',lax:'#a62f6b'}[c];if(!t)return;h.setAttribute('data-city',c);var k={aus:'stars',lax:'stars',den:'snow'}[c];if(k)h.setAttribute('data-sky',k);
+var t={sea:'#4b2e83',aus:'#994400',bay:'#e3a72f',den:'#1b6ca8',lax:'#a62f6b',slc:'#9e1b32'}[c];if(!t)return;h.setAttribute('data-city',c);var k={aus:'stars',lax:'stars',den:'snow',slc:'gulls'}[c];if(k)h.setAttribute('data-sky',k);
 document.addEventListener('DOMContentLoaded',function(){var e=document.querySelector('meta[name="theme-color"]');if(e)e.content=t;});}catch(_){}})();</script>
 <style>
 html[data-city="bay"]{--forest:#0a3a66;--water:#2a6496;--water-d:#1d5482;--water-dd:#003262;--water-img:url('/water_bg-bayarea.png');--forest-rgb:10,58,102;--water-rgb:0,50,98;--forest-ink:#00284f;--forest-dk:#00284f;--forest-tint:#dfeaf3}
 html[data-city="lax"]{--forest:#4a1c4f;--water:#7c3f86;--water-d:#6a3474;--water-dd:#a62f6b;--forest-rgb:74,28,79;--water-rgb:166,47,107;--forest-ink:#4a1c4f;--forest-dk:#4a1c4f;--forest-tint:#f5e1ea;
 --rust:#b3264f;--rust-deep:#82183a;--rust-rgb:179,38,79;--rust-tint:#fbdfe6;--rust-line:#e39db2;--rust-text:#b3264f;--rp-tk:#b3264f}
+html[data-city="slc"]{--forest:#1f4654;--water:#3f6a79;--water-d:#335968;--water-dd:#9e1b32;--forest-rgb:31,70,84;--water-rgb:158,27,50;--forest-ink:#1f4654;--forest-dk:#1f4654;--forest-tint:#e1ecef;
+--rust:#b0202f;--rust-deep:#7d1420;--rust-rgb:176,32,47;--rust-tint:#f9dfe0;--rust-line:#dc9aa0;--rust-text:#a81d2c;--rp-tk:#b0202f}
 html[data-city="den"]{--forest:#123f66;--water:#2d6f9f;--water-d:#245a82;--water-dd:#1b6ca8;--water-img:url('/water_bg-denver.png');--forest-rgb:18,63,102;--water-rgb:27,108,168;--forest-ink:#123f66;--forest-dk:#123f66;--forest-tint:#e2eef6;
   --rust:#a63f26;--rust-deep:#7e2d1a;--rust-rgb:166,63,38;--rust-tint:#f6e3da;--rust-line:#d9a08c;--rust-text:#a63f26}
 html[data-city="sea"]{--forest:#3d2670;--water:#6b55a6;--water-d:#5a4396;--water-dd:#4b2e83;--water-img:url('/water_bg-seattle.png');--forest-rgb:61,38,112;--water-rgb:75,46,131;--forest-ink:#33206b;--forest-dk:#33206b;--forest-tint:#e8e2f3}
@@ -79,18 +81,18 @@ html[data-city="aus"]{--forest:#5a2503;--water:#4a2c1a;--water-d:#3d2314;--water
 (function(){try{
   var h = document.documentElement, mq = matchMedia('(max-width:600px)');
   if(h.classList.contains('ros-app')) return;
-  var m = /^\/(seattle|austin|bayarea|denver|losangeles)(\/|$)/.exec(location.pathname), city = m ? { losangeles: 'lax' }[m[1]] || m[1].slice(0, 3) : 'pdx';
+  var m = /^\/(seattle|austin|bayarea|denver|losangeles|saltlakecity)(\/|$)/.exec(location.pathname), city = m ? { losangeles: 'lax', saltlakecity: 'slc' }[m[1]] || m[1].slice(0, 3) : 'pdx';
   h.setAttribute('data-px', city);
   window.rosLook = function(){
     // A page about one member, venue or band lists its shows as photos on a computer too; the pages around them share the dark page.
-    var at = /^#\//.test(location.hash) ? location.hash.slice(1) : location.pathname.replace(/^\/(seattle|austin|bayarea|denver|losangeles)(?=\/)/, ''),
+    var at = /^#\//.test(location.hash) ? location.hash.slice(1) : location.pathname.replace(/^\/(seattle|austin|bayarea|denver|losangeles|saltlakecity)(?=\/)/, ''),
       me = /^\/(u|venue|band)\/./.test(at), wb = /^\/(board|messages)(\/|\?|$)/.test(at), page = me || wb || /^\/(venues|show|festivals?|about|privacy|terms|submit|giveaway|stories|story|history|newsletter|ghost|requests|review|unsubscribe)(\/|\?|$)/.test(at);
-    h.classList.toggle('ros-home', !at || /^\/((seattle|austin|bayarea|denver|losangeles)\/?)?(\?|$)/.test(at));   // the city's own front page (the Bay Area's sunset is gold only here)
+    h.classList.toggle('ros-home', !at || /^\/((seattle|austin|bayarea|denver|losangeles|saltlakecity)\/?)?(\?|$)/.test(at));   // the city's own front page (the Bay Area's sunset is gold only here)
     h.classList.toggle('ros-wb', wb);   // the Board and Messages: RAIN PAGES, near the end of the styles
     h.classList.toggle('px-bg', mq.matches || page);
     h.classList.toggle('px', mq.matches || me);
     var t = document.querySelector('meta[name="theme-color"]');
-    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400', bay: '#e3a72f', den: '#1b6ca8', lax: '#a62f6b' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400', bay: '#e3a72f', den: '#1b6ca8', lax: '#a62f6b' }[city];
+    if(t) t.content = mq.matches ? { pdx: '#263a2f', sea: '#2f1c58', aus: '#994400', bay: '#e3a72f', den: '#1b6ca8', lax: '#a62f6b', slc: '#9e1b32' }[city] : { pdx: '#3f6555', sea: '#4b2e83', aus: '#994400', bay: '#e3a72f', den: '#1b6ca8', lax: '#a62f6b', slc: '#9e1b32' }[city];
   };
   rosLook();
   // The top of the Board and Messages: the page's name with the city's raindrop beside it (the app has its own copy, rpTop).
@@ -432,6 +434,7 @@ a.fav-band-name{color:inherit;text-decoration:underline;text-decoration-style:do
 .bp{margin-bottom:6px}
 .bp-hero{position:relative;height:340px;border-radius:9px;overflow:hidden;background:var(--forest) center 30%/cover no-repeat;box-shadow:0 6px 14px rgba(20,40,30,.25)}
 .bp-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(30,45,38,.94) 0%,rgba(30,45,38,.4) 45%,rgba(0,0,0,0) 72%)}
+html[data-city="slc"] .bp-hero:after{background:linear-gradient(to top,rgba(18,39,48,.94) 0%,rgba(18,39,48,.4) 45%,rgba(0,0,0,0) 72%)}
 html[data-city="den"] .bp-hero:after{background:linear-gradient(to top,rgba(74,36,27,.94) 0%,rgba(74,36,27,.4) 45%,rgba(0,0,0,0) 72%)}
 .bp-hero.bp-noimg{height:auto;min-height:170px}
 .bp-zoom{position:absolute;inset:0;z-index:1;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
@@ -1188,6 +1191,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
   .nlb[data-city="sea"]{--nl-bg:#33206b;--nl-soft:#e4dcf3;--nl-dim:#c3b3e2}
   .nlb[data-city="bay"]{--nl-bg:#003262;--nl-soft:#dfeaf3;--nl-dim:#a9c6de}
   .nlb[data-city="den"]{--nl-bg:#8a3722;--nl-soft:#f6e3da;--nl-dim:#ecc5b4}
+  .nlb[data-city="slc"]{--nl-bg:#8a1a2c;--nl-soft:#f8e1e1;--nl-dim:#ecbfc2}
   .nlb[data-city="lax"]{--nl-bg:#8f2a63;--nl-soft:#f8e3ec;--nl-dim:#edc3d6}
   .nlb[data-city="aus"]{--nl-bg:#8f3f05;--nl-soft:#fbe6d0;--nl-dim:#f0c79c}
   .nlb-pic{flex:0 0 168px;position:relative}
@@ -1589,6 +1593,7 @@ body.flyer-mode .masthead-logo img{filter:grayscale(1) contrast(2)}
 html{--px-bg:#2f4539;--px-deep:#263a2f;--px-tk:#b5562b;--px-tape:rgba(235,155,95,.9)}
 html[data-px="bay"],html[data-city="bay"]{--px-bg:#0a2c4f;--px-deep:#003262;--px-tk:#c4472a;--px-tape:rgba(253,196,80,.9)}
 html[data-px="lax"],html[data-city="lax"]{--px-bg:#170f33;--px-deep:#a62f6b;--px-tk:#b3264f;--px-tape:rgba(255,190,215,.9)}
+html[data-px="slc"],html[data-city="slc"]{--px-bg:#122730;--px-deep:#9e1b32;--px-tk:#b0202f;--px-tape:rgba(205,228,233,.9)}
 html[data-px="den"],html[data-city="den"]{--px-bg:#4a241b;--px-deep:#1b6ca8;--px-tk:#a63f26;--px-tape:rgba(245,205,110,.9)}
 html[data-px="sea"],html[data-city="sea"]{--px-bg:#3d2670;--px-deep:#2f1c58;--px-tk:#7a5bc4;--px-tape:rgba(196,178,236,.9)}
 html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px-tk:#17606d;--px-tape:rgba(240,163,95,.9)}
@@ -1609,6 +1614,7 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
 .px .list:not(.plain) .s-tile{background:url(/assets/drop-pdx.png?v=2) center/auto 86% no-repeat!important}
 .px[data-px="bay"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-bay.png)!important}
 .px[data-px="lax"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-lax.png)!important}
+.px[data-px="slc"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-slc.png)!important}
 .px[data-px="den"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-den.png)!important}
 .px[data-px="sea"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-sea.png?v=2)!important}
 .px[data-px="aus"] .list:not(.plain) .s-tile{background-image:url(/assets/drop-aus.png?v=2)!important}
@@ -1906,6 +1912,12 @@ html[data-city="den"].ros-home:not(.ros-app){--sun-page:linear-gradient(180deg,#
 html[data-city="den"]{background:var(--sun-page) 0 0/100% 1000px no-repeat,#4a241b!important}
 html[data-city="den"] :is(body,.controls){background:none}
 html[data-city="den"] .results-wrap{background-color:transparent}html[data-city="den"]:not(.px-bg) .results-wrap{background-image:none}
+/* ===== SALT LAKE CITY: THE LAKE AT DUSK (Jan 2 2027) ===== A crimson header over the Great Salt Lake going dark, gulls and slow
+   ripples in place of rain (assets/page-gulls.js). */
+html[data-city="slc"]{--sun-page:linear-gradient(180deg,#56808f 0,#3d6473 240px,#264653 520px,#122730 900px)}
+html[data-sky="gulls"]{background:var(--sun-page) 0 0/100% 1000px no-repeat,var(--px-bg)!important}
+html[data-sky="gulls"] :is(body,.controls){background:none}
+html[data-sky="gulls"] .results-wrap{background:none}
 /* ===== A SUNSET WITH STARS IN PLACE OF RAIN (Jan 1 2027, Nick: "instead of raining, it's like sunset with the stars kind of blinking",
    picked for Austin) ===== A star city gives its sunset as --sun-page and its night as --px-bg. html[data-sky="stars"] is
    set with the city at the top of the page; assets/page-stars.js draws the stars, and live-drop.js puts them behind the city's raindrop. */
@@ -1942,7 +1954,7 @@ html[data-sky="stars"] .results-wrap{background:none}
       <button type="button" class="mast-city" id="mastCity" aria-haspopup="true" aria-expanded="false" hidden></button>
       <script>(function(){try{
         var app = document.documentElement.classList.contains('ros-app');
-        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17], austin: ['Austin', 61, 26, 27, 21], bayarea: ['Bay Area', 87, 26, 25, 21], denver: ['Denver', 80, 26, 31, 21], losangeles: ['Los Angeles', 112, 26, 18, 21] };   // name, then width and height of the full and short lettering
+        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17], austin: ['Austin', 61, 26, 27, 21], bayarea: ['Bay Area', 87, 26, 25, 21], denver: ['Denver', 80, 26, 31, 21], losangeles: ['Los Angeles', 112, 26, 18, 21], saltlakecity: ['Salt Lake City', 98, 26, 18, 21] };   // name, then width and height of the full and short lettering
         var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
         // The app's city button wears the same short lettering (Jan 1 2027, Nick: "stylized, like on the website"); the switch code below puts it in.
         if(app){ window.rosMast = MAST; return; }
@@ -2338,7 +2350,7 @@ html[data-sky="stars"] .results-wrap{background:none}
 // no-poster pictures keep their birds and boats but not their own rain.
 // A star city (data-sky="stars", set at the top of the page) has a sunset with stars there. Same switches, another sky.
 // Denver (data-sky="snow") has light snow.
-function skySrc(){ return { stars: '/assets/page-stars.js?v=20270101a', snow: '/assets/page-snow.js?v=20270101a' }[document.documentElement.getAttribute('data-sky')] || '/assets/page-rain.js?v=20270101b'; }
+function skySrc(){ return { stars: '/assets/page-stars.js?v=20270101a', snow: '/assets/page-snow.js?v=20270101a', gulls: '/assets/page-gulls.js?v=20270102a' }[document.documentElement.getAttribute('data-sky')] || '/assets/page-rain.js?v=20270101b'; }
 if(document.documentElement.classList.contains('ros-app') && document.documentElement.getAttribute('data-sky'))
   document.addEventListener('DOMContentLoaded', function(){ var s = document.createElement('script'); s.src = skySrc(); s.onload = function(){ var d = document.getElementById('swOv'); if(d) PageRain.into(d); }; document.head.appendChild(s); });   // behind the Swipe cards
 if(!document.documentElement.classList.contains('ros-app')){ document.documentElement.setAttribute('data-drop-rain', 'off');
@@ -3600,7 +3612,7 @@ function setHomeCity(c){ try{ localStorage.setItem('ros:city', c); localStorage.
 function cityBase(){ return CITIES[currentCity()].base; }
 // A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
 // with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
-const DROP_BG = { den: '#1f6698', bay: '#0a2c4f', pdx: '#2f4539', sea: '#33206b', aus: '#53290f', lax: '#4a2570' };
+const DROP_BG = { slc: '#1f3f4c', den: '#1f6698', bay: '#0a2c4f', pdx: '#2f4539', sea: '#33206b', aus: '#53290f', lax: '#4a2570' };
 function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png?v=2) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
 // The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
 // from a setting, not the address).
@@ -6720,7 +6732,7 @@ async function renderUnsubscribeRoute(route){
 // The email box in the show list (Dec 31 2026, Nick picked it over a popup): the Thursday letter without an account.
 // After the third show, on the website only, for people not signed in. The address does nothing until its owner taps
 // the link we mail (supabase/schema-newsletter-signup.sql). A new city needs a line here and its header picture.
-const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin', bay: 'bayarea', den: 'denver', lax: 'losangeles' };
+const NL_BOX = { pdx: 'portland', sea: 'seattle', aus: 'austin', bay: 'bayarea', den: 'denver', lax: 'losangeles', slc: 'saltlakecity' };
 const NLB = { draft: '', sent: false };
 function nlBoxWanted(){
   try{
@@ -17391,7 +17403,7 @@ html.ros-app .masthead-word{font-size:16px;letter-spacing:.4px}
 .city-dot-bay{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%2300284f'/%3E%3C/svg%3E") center/12px 15px no-repeat,linear-gradient(#e3a72f 55%,#a2604a)}
 .city-dot-den{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f0cf86'/%3E%3C/svg%3E") center/12px 15px no-repeat,#1b6ca8}
 .city-dot-lax{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23ffe3c2'/%3E%3C/svg%3E") center/12px 15px no-repeat,linear-gradient(#d4568c,#4a2570)}
-.city-dot-slc{background-color:#7a5c2e}
+.city-dot-slc{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%23f4ead6'/%3E%3C/svg%3E") center/12px 15px no-repeat,linear-gradient(#9e1b32 50%,#264653 50%)}
 .city-txt{flex:1 1 auto;display:flex;flex-direction:column}
 .city-txt b{font-family:'Bitter',serif;font-weight:700;font-size:17px}
 .city-txt em{font-style:normal;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.04em;color:#6b5444}
@@ -18155,6 +18167,7 @@ html{--rp-rain:#6f9482}html[data-city="sea"]{--rp-rain:#7a5cc0}html[data-city="a
 html.ros-app .sw-ov::before,html.ros-app .sw-ov::after{content:"";position:absolute;z-index:-1;inset:-640px -40% -25%;pointer-events:none;rotate:15deg;background:var(--rp-rain);--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23000' stroke-opacity='0.5' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M123 107v13M372 492v14M82 70v11M13 564v14M151 62v17M116 551v15M187 178v13M57 221v13M16 268v17M142 170v12M161 383v13M47 347v17M346 520v14M130 255v12M245 93v13M283 309v17M6 588v13M363 522v13M102 435v14M309 443v13M234 240v12M159 46v13M44 475v11M323 533v13M276 484v16M361 150v13M347 70v12M214 453v12M144 366v12M226 330v16M327 205v15M168 65v11M365 286v12M301 245v15M65 183v13M151 28v14M24 86v13M149 336v16M12 297v13M167 422v12M320 81v16M153 198v15M230 141v13M131 164v14M172 11v15M189 467v11M89 373v13M151 101v15M227 436v12M109 62v11M34 174v11M307 155v16M313 561v11M254 257v15M167 127v11M273 421v13M336 491v12M106 451v12M213 39v14M115 456v14M130 440v16M113 194v14M19 262v11M132 540v12M109 239v17M216 269v17M75 54v13M164 121v15M294 43v14M256 97v14M223 588v12M87 305v13M339 324v14M218 222v15M338 276v17M176 510v14M41 288v17M324 197v16M25 132v14M140 63v16'/%3E%3C/svg%3E");-webkit-mask:var(--t);mask:var(--t);animation:swRain 4s linear infinite}
 html.ros-app .sw-ov::after{--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='620' stroke='%23000' stroke-opacity='0.75' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M88 477v23M294 415v21M202 5v19M111 15v19M315 120v20M205 392v24M116 56v22M106 340v19M290 484v24M272 29v21M43 117v18M253 265v22M314 144v24M24 83v20M270 306v18M180 78v24M46 466v22M198 320v19M201 500v19M207 81v18M61 376v22M265 427v21M367 456v24M37 202v23M329 492v20M219 573v18M88 168v20M93 154v23M170 348v21M135 6v22M366 7v19M334 125v20M282 500v18M369 497v22M272 535v18M128 302v21M185 186v19M323 56v18M315 559v20M242 583v24M159 520v24M228 454v22M203 259v19M308 350v20M71 86v21M313 183v19M149 204v20M297 360v24M348 97v22M42 185v21M171 382v23M170 309v19M14 22v22M271 92v24M186 102v24M84 509v19M341 80v22M62 492v19M348 229v23M319 312v24M355 245v21M253 228v23M161 237v20M384 552v20M323 464v22M207 412v22M163 450v20M213 15v22M131 555v19M237 576v23M317 375v24M209 30v21M82 71v22M237 357v23M312 321v24'/%3E%3C/svg%3E");animation-duration:2.8s}
 html.ros-app[data-sky="stars"] .sw-ov{background:var(--sun-page) 0 0/100% 100% no-repeat,var(--px-bg)}html.ros-app[data-sky] .sw-ov::before,html.ros-app[data-sky] .sw-ov::after{display:none}
+html.ros-app[data-sky="gulls"] .sw-ov{background:var(--sun-page) 0 0/100% 100% no-repeat,var(--px-bg)}
 html.ros-app[data-sky="snow"] .sw-ov{background:linear-gradient(180deg,#2f80b9 0,#457ba3 26%,#7f625c 62%,#763928 80%,#4a241b 100%)}
 html.ros-app .sw-ov:not(.on)::before,html.ros-app .sw-ov:not(.on)::after{animation:none}
 @keyframes swRain{to{transform:translateY(620px)}}
