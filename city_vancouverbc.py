@@ -602,6 +602,16 @@ _BLANK_PIC = _re.compile(r"static1\.squarespace\.com/static/58fe878cbf629aa913a4
 _CLUB_NIGHT = _re.compile(r"(?i)^(?:for real fridays|wya\?|heart beatz|club for a cause|happy ending fridays)")   # its ticket page shows only the promoter's logo
 
 
+# Comedy After Dark's own flyers for its weekly nights, looked at by hand: none names a date. (title, picture)
+_CAD_FLYERS = [
+    (r"(?i)^late night comedy", "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/SATURDAY%20RYAN%20MAR%2026-1%20(22).jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true"),
+    (r"(?i)^wednesday|^thursday", "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/WEDNESDAY%20SQUARE-1%20(96).jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true"),
+    (r"(?i)^friday night", "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/FRIDAY-1%20(4).jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true"),
+    (r"(?i)^saturday night", "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/FRIDAY-1%20(2)-1dd6528.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true"),
+    (r"(?i)^sunday night", "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/SUNDAY-1%20(1)-c9e0187.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true"),
+]
+
+
 def _wrong(r):
     """A listing that is a mistake: on the room's own page, or sold at two rooms after a move."""
     t, v, u = r.get("title") or "", r.get("venue"), r.get("venueUrl") or ""
@@ -625,6 +635,8 @@ def tidy(rows):
         if _BLANK_PIC.search(pic) or ("i.ticketweb.com" in pic and _CLUB_NIGHT.search(r.get("title") or "")):
             r["imageUrl"] = ""
         r["title"] = _tidy_title(r.get("title"), r.get("venue"))
+        if r.get("venue") == "Comedy After Dark" and not r.get("imageUrl"):
+            r["imageUrl"] = next((u for rx, u in _CAD_FLYERS if _re.search(rx, r["title"])), "")
         if r["title"] and not _re.search(r"(?i)^dinner show$|heatley-oke|no shows?\b", r["title"]):
             nights.setdefault((r.get("venue"), r.get("date")), []).append(r)
     for (venue, _d), rs in nights.items():
