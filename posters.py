@@ -520,7 +520,9 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
     todo, nightly = [], collections.Counter((s.get("venue"), s.get("date")) for s in shows)
     for s in blank:
         if s.get("venue") in FLYERS and nightly[(s["venue"], s.get("date"))] == 1 and len(s.get("date") or "") == 10:
-            give(s, FLYERS[s["venue"]].format(y=s["date"][:4], m=s["date"][5:7], d=s["date"][8:]), "the night's flyer")
+            flyer = lambda also="": FLYERS[s["venue"]].format(y=s["date"][:4], m=s["date"][5:7], d=s["date"][8:] + also)
+            if not any(alive(flyer(x)) for x in "bcd"):   # a second flyer that night is for a show we don't list: can't tell whose is whose
+                give(s, flyer(), "the night's flyer")
             continue
         if s.get("venue") in SERIES and not s.get("imageUrl"):
             give(s, SERIES[s["venue"]], "the club's own picture")
