@@ -5,17 +5,20 @@ Vancouver BC: build for 2027-01-02
       - The Pearl: MOOD II SWING & MR V  With support from Thomas Workshop & Luke McKeehan
   Show kinds: {'other': 6}
   dawn time: 'Darcy & Jer: Average At Best Tour' @ Bell Performing Arts Centre 2027-03-14 8:00 AM -> 8:00 PM
-  Vivid: 158 catalog nights at our rooms -> 89 resale links
-  Vivid venues we don't carry (top): Queen Elizabeth Theatre - Vancouver 82; Orpheum Theatre - Vancouver 53; BC Place Stadium 16; Under the Big Top at Concord Pacific Place 11; Doug Mitchell Thunderbird Sports Centre 8; The Centre in Vancouver for Performing Arts 7; Harbour Event Centre 6; Great Canadian Casino Vancouver 5; River Rock Casino 5; Hollywood Theatre - Vancouver 3; Malkin Bowl - Stanley Park 3; Holland Park - Surrey 2; Under the White Big Top Vancouver 1; The Show Theatre at River Rock Casino Resort 1
+  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
+  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
+  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
+  WARN: Vivid: catalog didn't come; 89 resale links kept from 2027-01-02
   Affiliate links: 0 Ticketmaster, 89 Vivid resale, of 350 shows
   Affiliate audit: 0 tracked link(s); 0 need a look
+  HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 89 links kept from 2027-01-02, dropped after 3 days.
   band edits: 5
   Act keys: 316 rows with acts, 0 first seen today (0 upcoming)
-  note: posters: www.ticketweb.ca: TLSHTTPError: HTTP 530 from https://www.ticketweb.ca/event/playhouse-pres-brandon-celebrities-
   note: posters: www.ticketmaster.ca: ChallengeError: challenge status 403 from https://www.ticketmaster.ca/strangelove-the-depeche-mo
-  note: posters: 96 show(s) had only a stock photo and get the default card
-  Posters: 0 show(s) had none, 96 still do; 28 page(s) opened; {"the act's own photo": 3}
-  Posters still missing: The Pearl 29, Fortune Sound Club 18, Village Studios 16, Celebrities Nightclub 9, The Fox Cabaret 7, The American 5, The WISE Hall 4, Hollywood Theatre 3, Celebrities 1, Cobalt 1, Commodore Ballroom 1, Hilton Vancouver Metrotown 1, Rogers Arena 1
+  note: posters: www.ticketweb.ca: ChallengeError: challenge status 403 from https://www.ticketweb.ca/event/wya-saturdays-fortune-s
+  note: posters: 45 show(s) had only a stock photo and get the default card
+  Posters: 0 show(s) had none, 45 still do; 128 page(s) opened; {"the show's own page": 50, 'the same show on another night': 4}
+  Posters still missing: The Pearl 15, Village Studios 7, The Fox Cabaret 5, The American 5, Fortune Sound Club 4, The WISE Hall 3, Hollywood Theatre 2, Commodore Ballroom 1, Hilton Vancouver Metrotown 1, Celebrities Nightclub 1, Rogers Arena 1
   Map: 35 of 35 rooms have a spot
 Archive: +0 new past show(s), 4 total in archive.json
   Pages: 350 show pages, 35 venue pages; 0 festival pages; hubs tonight 4, week 13, weekend 5 (/vancouverbc)
