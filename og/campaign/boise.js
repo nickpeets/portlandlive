@@ -1,5 +1,5 @@
 // Boise's launch campaign (Jan 2 2027, a draft until Nick approves it). Recheck every show and count here the day before its post.
-module.exports={key:'boise',name:'Boise',bg:'#0b3bb0',footBg:'linear-gradient(180deg,#08206b,#071c60)',accent:'#ffd59a',drop:'og/boise/raindrop-bg.jpg',plain:'og/boise/tonight-bg.jpg',bigDrop:'og/boise/raindrop-big.jpg',posts:[
+module.exports={key:'boise',name:'Boise',bg:'#0b3bb0',footBg:'linear-gradient(180deg,#081b5f,#07195b)',accent:'#ffd59a',drop:'og/boise/raindrop-bg.jpg',plain:'og/boise/tonight-bg.jpg',bigDrop:'og/boise/raindrop-big.jpg',posts:[
  {file:'1-now-in-boise',big:1,title:'Now in Boise',size:72,sub:'Live music and comedy, every night',text:"Knitting Factory &nbsp;·&nbsp; Treefort Music Hall &nbsp;·&nbsp; Neurolux<br>Shrine Social Club &nbsp;·&nbsp; The Egyptian &nbsp;·&nbsp; Sapphire Room<br>20+ venues in all",tsize:34},
  {file:'2-comedy',foot:'GO SEE COMEDY!',scene:'comedy',title:'Boise comedy,|all in one place',size:58,text:"The Comedy Lounge, off Vista<br>Liquid Laughs Underground, downtown<br>ComedySportz at CSz Boise<br>Morrison Center<br>The Egyptian Theatre",tsize:46},
  {file:'3-boise-in-your-pocket',phone:1,screen:'og/campaign/app-boise.png',title:'Boise, in your pocket',size:60,sub:'Every show tonight, one swipe at a time',text:'Free on iPhone and Android',tsize:40},

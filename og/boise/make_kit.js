@@ -1,7 +1,7 @@
 // Boise Facebook cover, newsletter header, link preview and profile picture. Run after raindrop_scene.js:
-// node og/boise/make_kit.js ["25+ venues in all"]
+// node og/boise/make_kit.js ["20+ venues in all"]
 const {chromium}=require('playwright');const fs=require('fs');const R=require('path').join(__dirname,'../../');
-const b64=f=>fs.readFileSync(R+f).toString('base64');const ROOMS=process.argv[2]||'25+ venues in all';
+const b64=f=>fs.readFileSync(R+f).toString('base64');const ROOMS=process.argv[2]||'20+ venues in all';
 const INK='#ffe2b8',D="M540 176C598 300 784 412 784 590A244 244 0 0 1 296 590C296 412 482 300 540 176Z";
 const S=require('../austin/sky.js');const stars=(w,h,n,seed,clear)=>S.svg(S.stars(w,h,n,seed,clear).filter(t=>t.y<h*.84));
 const sky=(w,h)=>`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6fe0"/><stop offset=".4" stop-color="#0b3bb0"/><stop offset="1" stop-color="#07195a"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/>`;
