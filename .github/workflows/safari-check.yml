@@ -10,7 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p /tmp/out; (python3 ci-safari/serve.py >/tmp/out/srv.txt 2>&1 &)
+          mkdir -p /tmp/out; (python3 ci-safari/serve.py 8123 >/tmp/out/srv.txt 2>&1 &)
+          git fetch -q --depth 1 origin main; git worktree add -q /tmp/old FETCH_HEAD; S=$PWD/ci-safari/serve.py; (cd /tmp/old && python3 $S 8124 >/tmp/out/srv2.txt 2>&1 &)
           command -v xcodegen || brew install xcodegen
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
           cd ci-safari && xcodegen -q
@@ -20,7 +21,7 @@ jobs:
           xcodebuild build-for-testing -project S.xcodeproj -scheme S -destination "id=$U" -derivedDataPath dd -quiet
           sleep 20; for i in 1 2 3 4; do xcrun simctl openurl $U "http://localhost:8123/losangeles/?noapp=1" && break; sleep 20; done; sleep 15
           xcrun simctl openurl $U "http://localhost:8123/?noapp=1" || true; sleep 20
-          xcodebuild test-without-building -project S.xcodeproj -scheme S -destination "id=$U" -derivedDataPath dd | grep -E "Test Case|error" || true
+          xcodebuild test-without-building -project S.xcodeproj -scheme S -destination "id=$U" -derivedDataPath dd -only-testing:U/T/testOld -only-testing:U/T/testNew | grep -E "Test Case|error" || true
           for f in /tmp/out/*.png; do sips -s format jpeg -s formatOptions 45 -Z 900 $f --out $f.jpg >/dev/null; echo "IMG $(basename $f) $(base64 -i $f.jpg | tr -d '\n')"; done
       - if: always()
         run: cut -c1-500 /tmp/out/log.txt | head -400

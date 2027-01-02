@@ -19,4 +19,14 @@ final class T: XCTestCase {
     s.terminate(); sleep(1); s.open(URL(string: "http://localhost:8123/losangeles/?noapp=1")!); sleep(16); note("search at top"); type("loud", "f")
     s.typeText("\n"); sleep(3); shot("g-enter"); note("entered")
   }
+  func tapShow(_ port: Int, _ n: String){
+    s.terminate(); sleep(1); s.open(URL(string: "http://localhost:\(port)/?noapp=1")!); sleep(16)
+    for (k, deep) in [3, 5].enumerated() {
+      for _ in 1...deep { flick(0.65, 0.4, .fast); usleep(1300000) }
+      sleep(1); note("\(n) tap show \(k)"); s.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)).tap(); sleep(4); shot("\(n)\(k)-open"); note("\(n) opened")
+      s.buttons["BackButton"].firstMatch.exists ? s.buttons["BackButton"].firstMatch.tap() : s.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.0, dy: 0.5)).press(forDuration: 0.05, thenDragTo: s.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))); sleep(4); note("\(n) back"); shot("\(n)\(k)-back")
+    }
+  }
+  func testOld(){ tapShow(8124, "old") }
+  func testNew(){ tapShow(8123, "new") }
 }

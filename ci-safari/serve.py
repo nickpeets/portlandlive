@@ -1,4 +1,4 @@
-import http.server
+import http.server,sys
 D=b"""<script>(function(){var q=[];function L(m){q.push(m)}setInterval(function(){if(q.length)fetch('/__log',{method:'POST',body:q.splice(0).join('\\n')})},300);
 window.onerror=function(m,u,l){L('ERR '+m+' '+l)};
 function u(h){var d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:'+h;document.body.appendChild(d);var v=d.offsetHeight;d.remove();return v}
@@ -14,4 +14,4 @@ class H(http.server.SimpleHTTPRequestHandler):
             b=open('.'+u+'index.html','rb').read().replace(b'<head>',b'<head>'+D,1); s.send_response(200); s.send_header('content-type','text/html; charset=utf-8'); s.send_header('content-length',str(len(b))); s.end_headers(); s.wfile.write(b)
         else: super().do_GET()
     def log_message(s,*a): pass
-http.server.ThreadingHTTPServer(('',8123),H).serve_forever()
+http.server.ThreadingHTTPServer(('',int(sys.argv[1])),H).serve_forever()
