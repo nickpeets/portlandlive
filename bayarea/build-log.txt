@@ -33,6 +33,7 @@ Bay Area: build for 2027-01-01
   The Castro Theatre (music): 35 shows
   note: The Warfield (calendar): second try worked (HTTPError on the first)
   The Warfield (calendar): 20 shows
+  note: Paramount Theatre Oakland (calendar): second try worked (HTTPError on the first)
   Paramount Theatre Oakland (calendar): 4 shows
   Rancho Nicasio (Tribe): 31 shows
   Bankhead Theater (calendar): 25 shows
@@ -41,10 +42,10 @@ Bay Area: build for 2027-01-01
   Keys Jazz Bistro (tickets): 14 shows
   Cheaper Than Therapy (calendar): 14 shows
   Tommy T's (SeatEngine): 76 shows
-  Madrone Art Bar (Tribe): 44 shows
+  WARN: Madrone Art Bar (Tribe): ConnectTimeout: HTTPSConnectionPool(host='www.madroneartbar.com', port=443): Max retries exceeded with url: /wp-json/tribe/events/v1/events?per_page=50 (Caused by ConnectTimeou (https://www.madroneartbar.com/wp-json/tribe/events/v1/events?per_page=50)
+  Madrone Art Bar (Tribe): 0 shows
   Firehouse Arts Center (Tribe): 31 shows
-  WARN: Ticketmaster: fetch failed on page 0: HTTPError: HTTP Error 429: Too Many Requests
-  WARN: Ticketmaster bayarea|far|Livermore|music: got 0 events (last good: 5) -- kept 5 from the last good pull (2027-01-01)
+  KEPT: Madrone Art Bar -- scraped 0 today; showing 44 from the last good scrape (0 day(s) ago)
   Further Out: 73 Ticketmaster events; rooms we don't carry: 
   note: Ticketmaster says 2027-01-29 but The Chapel lists 2027-01-28 -- 'Ty Segall'; keeping the venue's date
   note: Ticketmaster says 2027-01-30 but The Chapel lists 2027-01-28 -- 'Ty Segall'; keeping the venue's date
@@ -416,27 +417,29 @@ Bay Area: build for 2027-01-01
   Address kept: 2027-01-27-the-lost-church-locals-only-sf-sketchfest -> 2027-01-27-the-lost-church-sketchfest-2027
   Address kept: 2027-01-28-the-lost-church-standup-showcase-sf-sketchfest -> 2027-01-28-the-lost-church-sketchfest-2027
   Addresses kept: 350 show(s) whose title changed since the last feed
-  Vivid: 1335 catalog nights at our rooms -> 811 resale links
-  Vivid venues we don't carry (top): San Francisco Playhouse 227; American Conservatory Theater - Toni Rembe Theater 72; War Memorial Opera House 70; Coastal Repertory Theatre 57; Hillbarn Theatre 51; Lesher Center for the Arts - Margaret Lesher Theatre 44; Klein Field At Sunken Diamond 35; American Conservatory Theater - The Strand Theater 34; Zellerbach Hall 32; Lesher Center for the Arts - Hofmann Theatre 30; Cardinal Softball Stadium 29; Fox Theatre Redwood City 29; Presidio Theatre Performing Arts Center 25; Weill Hall at Sonoma State University 23; Maples Pavilion 23; Marin Theatre Company 22; War Memorial Gymnasium 17; Haas Pavilion 16; Berkeley Playhouse 16; The Event at Graton Resort and Casino 15; SF Jazz Center - Miner Auditorium 15; Temple Emanu-El San Francisco 14; Audio 13; Stanford Bing Concert Hall 11; Public Works 11; Contra Costa Civic Theatre 10; Berkeley Repertory - Peets Theatre 9; Contra Costa County Event Center 8; Freight and Salvage 8; St. Ignatius Church - San Francisco 8
+  note: Vivid: FTP fetch failed (try 1 of 3): TimeoutError: timed out
+  note: Vivid: FTP fetch failed (try 2 of 3): TimeoutError: timed out
+  WARN: Vivid: FTP fetch failed (try 3 of 3): TimeoutError: timed out
+  WARN: Vivid: catalog didn't come; 811 resale links kept from 2027-01-01
   Affiliate links: 555 Ticketmaster, 811 Vivid resale, of 1854 shows
   Affiliate audit: 555 tracked link(s); 1 need a look
       [off-program domain] Cobb's Comedy Club 2027-01-23 | Celebrity Autobiography — SF Sketchfest | https://www.ticketmaster.com/sf-sketchfest-presents-janeane-garofalo-san-francis
+  HEALTH: venue Madrone Art Bar, kind zero, scraped 0, shown 44, since 2027-01-01, drops 2027-01-09, days 0, why ConnectTimeout: HTTPSConnectionPool(host='www.madroneartbar.com', port=443): Max retries exceeded with url: /wp-json/tribe/events/v1/events?per_page=50 (Caused by ConnectTimeou
   HEALTH: venue The Function, kind empty, why fetched OK but the reader found no events
   HEALTH: venue Cheaper Than Therapy, kind short, scraped 14, furthest 2027-01-14, days 13
   HEALTH: venue Dawn Club, kind short, scraped 21, furthest 2027-01-29, days 28
   HEALTH: venue Great American Music Hall, kind short, scraped 12, furthest 2027-01-22, days 21
   HEALTH: venue Keys Jazz Bistro, kind short, scraped 14, furthest 2027-01-22, days 21
-  HEALTH: venue Madrone Art Bar, kind short, scraped 44, furthest 2027-01-26, days 25
   HEALTH: venue The Lost Church, kind short, scraped 20, furthest 2027-01-29, days 28
-  HEALTH: venue Ticketmaster bayarea|far|Livermore|music, kind tm, scraped 0, usual 5, added 5, since 2027-01-01
+  HEALTH: venue Resale ticket list, kind note, text Vivid's list didn't come; 811 links kept from 2027-01-01, dropped after 3 days.
   band edits: 5
   Act keys: 1592 rows with acts, 0 first seen today (0 upcoming)
   note: posters: rickshawstop.com: ChallengeError: challenge status 403 from https://rickshawstop.com/
-  note: posters: wl.eventim.us: ChallengeError: challenge status 403 from https://wl.eventim.us/
   note: posters: www.punchlinecomedyclub.com: ChallengeError: challenge status 429 from https://www.punchlinecomedyclub.com/
   note: posters: www.cobbscomedy.com: ChallengeError: challenge status 429 from https://www.cobbscomedy.com/
   note: posters: www.dnalounge.com: Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See
-  note: posters: www.dnalounge.com: Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See
+  note: posters: www.madroneartbar.com: Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See
+  note: posters: www.dnalounge.com: Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See
   note: posters: www.dnalounge.com: Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See
   note: posters: www.dnalounge.com: Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See
   note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/sts9-the-independent-tickets/14287

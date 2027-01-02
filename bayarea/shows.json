@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02T01:36:10+00:00",
+  "generated": "2027-01-02T01:56:39+00:00",
   "city": "Bay Area",
   "source": "Ticketmaster + venue feeds",
   "counts": {
@@ -9,6 +9,16 @@
   "health": {
     "checked": "2027-01-01",
     "items": [
+      {
+        "venue": "Madrone Art Bar",
+        "kind": "zero",
+        "scraped": 0,
+        "shown": 44,
+        "since": "2027-01-01",
+        "drops": "2027-01-09",
+        "days": 0,
+        "why": "ConnectTimeout: HTTPSConnectionPool(host='www.madroneartbar.com', port=443): Max retries exceeded with url: /wp-json/tribe/events/v1/events?per_page=50 (Caused by ConnectTimeou"
+      },
       {
         "venue": "The Function",
         "kind": "empty",
@@ -43,13 +53,6 @@
         "days": 21
       },
       {
-        "venue": "Madrone Art Bar",
-        "kind": "short",
-        "scraped": 44,
-        "furthest": "2027-01-26",
-        "days": 25
-      },
-      {
         "venue": "The Lost Church",
         "kind": "short",
         "scraped": 20,
@@ -57,12 +60,9 @@
         "days": 28
       },
       {
-        "venue": "Ticketmaster bayarea|far|Livermore|music",
-        "kind": "tm",
-        "scraped": 0,
-        "usual": 5,
-        "added": 5,
-        "since": "2027-01-01"
+        "venue": "Resale ticket list",
+        "kind": "note",
+        "text": "Vivid's list didn't come; 811 links kept from 2027-01-01, dropped after 3 days."
       }
     ]
   },
@@ -2118,9 +2118,16 @@
       "time": "8:00 PM",
       "venueUrl": "https://livermorearts.org/",
       "ticketUrl": "",
-      "imageUrl": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_RETINA_LANDSCAPE_16_9.jpg",
+      "imageUrl": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_RETINA_PORTRAIT_16_9.jpg",
       "price": "",
       "age": "",
+      "actsV": [
+        {
+          "n": "In Conversation with The Sopranos",
+          "id": "Z7r9jZaGcu",
+          "img": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_TABLET_LANDSCAPE_16_9.jpg"
+        }
+      ],
       "ticketer": null,
       "id": 100,
       "outOfTown": true,
@@ -11617,6 +11624,14 @@
       "imageUrl": "https://livermorearts.org/wp-content/uploads/2026/06/Revisiting-Creedence-Red-160x90-1.png",
       "age": "",
       "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1A7PEqd",
+      "actsV": [
+        {
+          "n": "Revisiting Creedence",
+          "id": "K8vZ917Qzp7",
+          "g": "Rock",
+          "img": "https://s1.ticketm.net/dam/a/b03/b6678ca1-9b45-4e18-a7e4-1f71dfb81b03_TABLET_LANDSCAPE_16_9.jpg"
+        }
+      ],
       "ticketer": null,
       "id": 551,
       "outOfTown": true,
@@ -14540,6 +14555,13 @@
       "imageUrl": "https://livermorearts.org/wp-content/uploads/2026/04/LP-and-The-Vinyl-160x90-1.png",
       "age": "",
       "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1A7Px4Y",
+      "actsV": [
+        {
+          "n": "LP and The Vinyl",
+          "id": "Z7r9jZa2qI",
+          "img": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_TABLET_LANDSCAPE_16_9.jpg"
+        }
+      ],
       "ticketer": null,
       "id": 681,
       "outOfTown": true,
@@ -20670,6 +20692,15 @@
       "imageUrl": "https://livermorearts.org/wp-content/uploads/2026/04/The-Wailin-Jennys-160x90-1.png",
       "age": "",
       "ticketUrl": "https://www.ticketmaster.com/event/Z7r9jZ1A7Pe0f",
+      "actsV": [
+        {
+          "n": "Wailin' Jennys",
+          "id": "K8vZ9175rWf",
+          "g": "Folk",
+          "img": "https://s1.ticketm.net/dam/a/252/2b4bf880-8228-4187-8b76-e41171906252_1113471_TABLET_LANDSCAPE_16_9.jpg",
+          "web": "https://www.thewailinjennys.com"
+        }
+      ],
       "ticketer": null,
       "id": 934,
       "outOfTown": true,
