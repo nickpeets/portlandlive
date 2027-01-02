@@ -1,47 +1,47 @@
-Los Angeles: build for 2027-01-01
-  The Comedy Store (calendar): 269 shows
+Los Angeles: build for 2027-01-02
+  The Comedy Store (calendar): 268 shows
   WARN: Laugh Factory (calendar): ChallengeError: challenge status 403 from https://www.laughfactory.com/hollywood (https://www.laughfactory.com/hollywood)
   Laugh Factory (calendar): 0 shows
-  WARN: UCB Theatre (calendar): HTTPError: 520 Server Error: <none> for url: https://ucbcomedy.com/shows/los-angeles/ (https://ucbcomedy.com/shows/los-angeles/)
+  WARN: UCB Theatre (calendar): ChallengeError: challenge status 202 from https://ucbcomedy.com/shows/los-angeles/ (https://ucbcomedy.com/shows/los-angeles/)
   UCB Theatre (calendar): 0 shows
   Dynasty Typewriter (calendar): 35 shows
-  Flappers (calendar): 180 shows
+  Flappers (calendar): 177 shows
   HaHa Comedy Club (calendar): 24 shows
   The Ice House (Tockify): 144 shows
-  The Elysian (calendar): 145 shows
-  The Comedy Chateau (calendar): 31 shows
+  The Elysian (calendar): 144 shows
+  The Comedy Chateau (calendar): 30 shows
   The Crow (Eventbrite): 0 shows
   Westside Comedy Theater (calendar): 20 shows
   Lodge Room (calendar): 76 shows
-  note: next-month button failed (TimeoutError); kept 4 month(s)
+  note: next-month button failed (TimeoutError); kept 3 month(s)
   Zebulon (DICE): 72 shows
   note: next-month button failed (TimeoutError); kept 3 month(s)
   Sid The Cat Auditorium (DICE): 31 shows
-  Gold-Diggers (calendar): 43 shows
+  Gold-Diggers (calendar): 41 shows
   Permanent Records Roadhouse (calendar): 22 shows
-  The Mint (calendar): 17 shows
+  The Mint (calendar): 18 shows
   McCabe's Guitar Shop (calendar): 22 shows
   Sam First (calendar): 18 shows
   Vibrato Grill Jazz (calendar): 26 shows
   The World Stage (Tockify): 94 shows
-  Harvelle's (calendar): 26 shows
+  Harvelle's (calendar): 25 shows
   Redwood Bar (calendar): 6 shows
   Redwood Bar (month): 19 shows
-  1720 (RHP): 22 shows
+  1720 (RHP): 21 shows
   The Bellwether (calendar): 33 shows
-  Whisky A Go Go (TicketWeb): 89 shows
+  Whisky A Go Go (TicketWeb): 88 shows
   note: next-month button failed (TimeoutError); kept 1 month(s)
-  Catch One (DICE): 13 shows
+  Catch One (DICE): 12 shows
   note: next-month button failed (TimeoutError); kept 1 month(s)
   The Paramount Boyle Heights (DICE): 2 shows
   note: next-month button failed (TimeoutError); kept 1 month(s)
   The Goldfish (DICE): 1 shows
-  KEPT: Laugh Factory -- scraped 0 today; showing 18 from the last good scrape (0 day(s) ago)
-  WARN: Ticketmaster losangeles|comedy: got 134 events (last good: 230) -- kept 96 from the last good pull (2027-01-01)
+  KEPT: Laugh Factory -- scraped 0 today; showing 18 from the last good scrape (1 day(s) ago)
+  WARN: Ticketmaster losangeles|comedy: got 133 events (last good: 227) -- kept 95 from the last good pull (2027-01-01)
   Further Out: 44 Ticketmaster events; rooms we don't carry: Lands End Berth 60 at AltaSea (San Pedro) 1
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 11 skipped as cancelled/offsale
-  Ticketmaster: 1389 events -> 176 matched to venue rows, 1099 added
-  Tidied titles: 2597 rows -> 2552
+  Ticketmaster: 1380 events -> 175 matched to venue rows, 1093 added
+  Tidied titles: 2580 rows -> 2536
   Not shows: 6 row(s) dropped
       - The World Stage: Film Screening - "Up From the Ashes: The Fire This Time (William Roper on musicians impacted by Eaton Fires)
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
@@ -49,14 +49,12 @@ Los Angeles: build for 2027-01-01
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
       - The Moroccan Lounge: Karaoke Time Machines Presents: Emo Karaoke
-  Show kinds: {'music': 7, 'other': 66, 'comedy': 3}
+  Show kinds: {'music': 7, 'other': 64, 'comedy': 3}
   Ticketmaster: 134 resale-only links replaced with the venue's own page
   Multi-show nights: 12 row(s) carry more than one show time (early + late)
   dawn time: 'Clint Rosemond Presents Annual Dexter Gordon Birthday Concert' @ The World Stage 2027-02-26 8:00 AM -> 8:00 PM
-  Left out: 101 show(s) at excluded rooms
+  Left out: 100 show(s) at excluded rooms
   Further Out: 46 show(s) at 5 rooms
-  Address kept: 2027-01-01-hollywood-improv-tonight-at-the-improv-ft-katherine-blanford-rachel-scanlon-kirk-fox-megan-gailey-simon-gibson-mike-estime-brent-weinbach-jay-washington-and-more-tba -> 2027-01-01-hollywood-improv-the-main-room-tonight-at-the-improv-ft-katherine-blanford-rachel-scanlon-kirk-fox-megan-gailey-simon-gibson-mike-estime-brent-weinbach-jay-washington-and-more-tba
-  Address kept: 2027-01-01-hollywood-improv-tonight-at-the-improv-ft-nikki-glaser-charles-fleischer-erica-rhodes-kira-soltanovich-brian-monarch-eric-freedman-and-more-tba -> 2027-01-01-hollywood-improv-the-main-room-tonight-at-the-improv-ft-nikki-glaser-charles-fleischer-erica-rhodes-kira-soltanovich-brian-monarch-eric-freedman-and-more-tba
   Address kept: 2027-01-02-hollywood-improv-tonight-at-the-improv-ft-nikki-glaser-melissa-villasenor-ian-bagg-orny-adams-charles-fleischer-jay-larson-frazer-smith-and-more-tba -> 2027-01-02-hollywood-improv-the-main-room-tonight-at-the-improv-ft-nikki-glaser-melissa-villasenor-ian-bagg-orny-adams-charles-fleischer-jay-larson-frazer-smith-and-more-tba
   Address kept: 2027-01-02-hollywood-improv-tonight-at-the-improv-ft-nikki-glaser-steph-tolev-craig-conant-ian-bagg-rick-ingraham-eleanor-kerrigan-jackson-banks-nikki-bon-and-more-tba -> 2027-01-02-hollywood-improv-the-main-room-tonight-at-the-improv-ft-nikki-glaser-steph-tolev-craig-conant-ian-bagg-rick-ingraham-eleanor-kerrigan-jackson-banks-nikki-bon-and-more-tba
   Address kept: 2027-01-02-the-regent-theater-skabashed-ft-dskarados-happy-drunk-cartel-bill-skasby-more -> 2027-01-02-the-regent-theater-skabashed-ft-dskarados-happy-drunk-cartel-bill-skasby-more-18
@@ -187,75 +185,78 @@ Los Angeles: build for 2027-01-01
   Address kept: 2027-10-24-greek-theatre-los-angeles-leonid-friends -> 2027-10-24-greek-theatre-leonid-friends
   Address kept: 2027-11-19-the-queen-mary-dreamstate -> 2027-11-19-the-queen-mary-dreamstate-socal
   Address kept: 2027-11-20-the-queen-mary-dreamstate -> 2027-11-20-the-queen-mary-dreamstate-socal
-  Addresses kept: 132 show(s) whose title changed since the last feed
-  Vivid: 1173 catalog nights at our rooms -> 616 resale links
-  Vivid venues we don't carry (top): Pantages Theatre - CA 250; Los Angeles Convention Center 96; La Mirada Theatre for the Performing Arts 88; Ahmanson Theatre 88; Santa Anita Park 82; Pasadena Playhouse 81; Morongo Field 66; Geffen Playhouse - Gil Cates Theater 65; ONT Field 65; The Hotel Cafe 58; Dignity Health Sports Park 57; Bank Of America Performing Arts Center - Fred Kavli Theatre 50; Toyota Arena - CA 50; Blair Field 49; Galen Center 49; Mark Taper Forum 47; Dorothy Chandler Pavilion 40; Alamitos Beach 39; A Noise Within 36; Kirk Douglas Theatre 34; Long Beach Aquatics Center 32; Lewis Family Playhouse 29; Pomona Fairplex 28; Exposition Park 27; 6007 Telegraph Road 27; Peacock Theater 27; Bank Of America Performing Arts Center - Scherr Forum 23; Lisa Smith Wengler Center For The Arts - Smothers Theatre 22; Pauley Pavilion - UCLA 22; The Canyon Agoura Hills 21
-  Affiliate links: 590 Ticketmaster, 616 Vivid resale, of 2433 shows
+  Addresses kept: 130 show(s) whose title changed since the last feed
+  Vivid: 1188 catalog nights at our rooms -> 633 resale links
+  Vivid venues we don't carry (top): Pantages Theatre - CA 250; Los Angeles Convention Center 96; La Mirada Theatre for the Performing Arts 88; Ahmanson Theatre 88; Santa Anita Park 82; Pasadena Playhouse 81; Morongo Field 66; Geffen Playhouse - Gil Cates Theater 65; ONT Field 65; The Hotel Cafe 57; Dignity Health Sports Park 57; Bank Of America Performing Arts Center - Fred Kavli Theatre 50; Toyota Arena - CA 50; Blair Field 49; Galen Center 49; Mark Taper Forum 47; Dorothy Chandler Pavilion 40; Alamitos Beach 39; A Noise Within 36; Kirk Douglas Theatre 34; Long Beach Aquatics Center 32; Lewis Family Playhouse 29; Pomona Fairplex 28; Exposition Park 27; 6007 Telegraph Road 27; Peacock Theater 27; The Canyon Agoura Hills 23; Bank Of America Performing Arts Center - Scherr Forum 23; Troubadour - West Hollywood 22; Lisa Smith Wengler Center For The Arts - Smothers Theatre 22
+  Affiliate links: 590 Ticketmaster, 633 Vivid resale, of 2418 shows
   Affiliate audit: 590 tracked link(s); 0 need a look
-  HEALTH: venue Laugh Factory, kind zero, scraped 0, shown 18, since 2027-01-01, drops 2027-01-09, days 0, why ChallengeError: challenge status 403 from https://www.laughfactory.com/hollywood
-  HEALTH: venue Redwood Bar, kind short, scraped 25, furthest 2027-01-30, days 29
-  HEALTH: venue Sam First, kind short, scraped 18, furthest 2027-01-28, days 27
-  HEALTH: venue The Mint, kind short, scraped 17, furthest 2027-01-24, days 23
-  HEALTH: venue Westside Comedy Theater, kind short, scraped 20, furthest 2027-01-15, days 14
-  HEALTH: venue UCB Theatre, kind note, text its page could not be read today (HTTPError: 520 Server Error: <none> for url: https://ucbcomedy.com/shows/los-angeles/)
-  HEALTH: venue Ticketmaster losangeles|comedy, kind tm, scraped 134, usual 230, added 96, since 2027-01-01
+  HEALTH: venue Laugh Factory, kind zero, scraped 0, shown 18, since 2027-01-01, drops 2027-01-09, days 1, why ChallengeError: challenge status 403 from https://www.laughfactory.com/hollywood
+  HEALTH: venue Redwood Bar, kind short, scraped 25, furthest 2027-01-30, days 28
+  HEALTH: venue Sam First, kind short, scraped 18, furthest 2027-01-28, days 26
+  HEALTH: venue The Mint, kind short, scraped 18, furthest 2027-01-25, days 23
+  HEALTH: venue Vibrato Grill Jazz, kind short, scraped 26, furthest 2027-01-31, days 29
+  HEALTH: venue Westside Comedy Theater, kind short, scraped 20, furthest 2027-01-16, days 14
+  HEALTH: venue UCB Theatre, kind note, text its page could not be read today (ChallengeError: challenge status 202 from https://ucbcomedy.com/shows/los-angeles/)
+  HEALTH: venue Ticketmaster losangeles|comedy, kind tm, scraped 133, usual 227, added 95, since 2027-01-01
   band edits: 5
-  Act keys: 2012 rows with acts, 0 first seen today (0 upcoming)
+  Act keys: 2000 rows with acts, 3 first seen today (3 upcoming)
   note: posters: peppermintclub.com: ChallengeError: challenge status 429 from https://peppermintclub.com/
   note: posters: www.regenttheaterla.com: DNSError: Failed to perform, curl: (6) Could not resolve host: www.regenttheaterla.com (Do
+  note: posters: www.viperroom.com: ChallengeError: challenge status 202 from https://www.viperroom.com/
   note: posters: www.thebelasco.com: ChallengeError: challenge status 429 from https://www.thebelasco.com/
+  note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/adventure-club-academy-la-tickets/
   note: posters: 42 show(s) had only a stock photo and get the default card
-  Posters: 368 show(s) had none, 194 still do; 32 page(s) opened; {"the show's own page": 283, "the room's page": 5, 'a band photo picked by hand': 27, "the comic's own photo": 34, 'the same show on another night': 1}
-  Posters still missing: Flappers Comedy Club 110, The Comedy Store 17, Permanent Records Roadhouse 11, Roxy Theatre 9, El Rey Theatre 8, The World Stage 7, The Elysian 7, The Peppermint Club 6, The Echo 4, Pacific Electric 2, The Novo 2, Echoplex 2, The Queen Mary 2, Intuit Dome 1, Dolby Theatre 1, The Fonda Theatre 1, The Belasco 1, Blue Note Los Angeles 1, Greek Theatre Los Angeles 1, Hollywood Bowl 1
-  Picks: 16 candidates, 11 with a Deezer match; top buzz: Olivia Rodrigo: The Unravele (1,894,827); Olivia Rodrigo: The Unravele (1,894,827); Jodeci - 35th Anniversary To (147,669); Neurosis (31,733); Wonho (22,580)
+  Posters: 363 show(s) had none, 192 still do; 200 page(s) opened; {"the show's own page": 280, "the room's page": 5, 'a band photo picked by hand': 27, "the comic's own photo": 33, 'the same show on another night': 1}
+  Posters still missing: Flappers Comedy Club 108, The Comedy Store 17, Permanent Records Roadhouse 11, Roxy Theatre 9, El Rey Theatre 8, The World Stage 7, The Elysian 7, The Peppermint Club 6, The Echo 4, Pacific Electric 2, The Novo 2, Echoplex 2, The Queen Mary 2, Intuit Dome 1, Dolby Theatre 1, The Fonda Theatre 1, The Belasco 1, Blue Note Los Angeles 1, Greek Theatre Los Angeles 1, Hollywood Bowl 1
+  Picks: 22 candidates, 15 with a Deezer match; top buzz: Olivia Rodrigo: The Unravele (1,895,034); Olivia Rodrigo: The Unravele (1,895,034); Olivia Rodrigo: The Unravele (1,895,034); Jodeci - 35th Anniversary To (147,673); Neurosis (31,737)
   Map: 96 of 96 rooms have a spot
-Archive: +0 new past show(s), 25 total in archive.json
+Archive: +52 new past show(s), 77 total in archive.json
   SEO page skipped (name too long): show/2027-01-15-hollywood-improv-the-lab-horror-nerd-ft-samantha-hale-dana-gould...
   SEO page skipped (name too long): show/2027-01-15-whisky-a-go-go-the-iron-maidens-the-world-s-only-all-female-trib...
   SEO page skipped (name too long): show/2027-01-30-lodge-room-rock-lottery-la-w-aaron-paris-anthony-anzaldo-of-cere...
   SEO page skipped (name too long): show/2027-03-20-lodge-room-tmotv-the-music-of-tom-verlaine-w-performed-by-jimmy-...
-  Pages: 2438 show pages, 96 venue pages; 0 festival pages; hubs tonight 20, week 190, weekend 92 (/losangeles)
-  Sitemap: 2530 urls
+  Pages: 2443 show pages, 96 venue pages; 0 festival pages; hubs tonight 51, week 217, weekend 72 (/losangeles)
+  Sitemap: 2515 urls
 Wrote losangeles/newsletter/latest.html (7 nights, 3 pictures, 4 comedy, 0 Liner Notes)
 Wrote losangeles/tonight/posts.json (8 nights)
-Wrote 2433 Los Angeles shows across 92 venues ({'venue feed': 1442, 'ticketmaster': 991}); 96 rooms in venues.json
-     269  The Comedy Store
-     168  Flappers Comedy Club
+Wrote 2418 Los Angeles shows across 92 venues ({'venue feed': 1432, 'ticketmaster': 986}); 96 rooms in venues.json
+     268  The Comedy Store
+     165  Flappers Comedy Club
      136  The Ice House
-     128  The Elysian
+     127  The Elysian
       93  The World Stage
       90  Whisky A Go Go
       76  Lodge Room
       71  Zebulon
-      66  Blue Note Los Angeles
+      65  Blue Note Los Angeles
       65  The Wiltern
       52  The Echo
       45  The Moroccan Lounge
       44  Teragram Ballroom
-      43  Gold-Diggers
       41  Catalina Jazz Club
+      41  Gold-Diggers
       40  Hollywood Palladium
-      36  Hollywood Improv
       36  The Regent Theater
+      34  Hollywood Improv
       33  The Bellwether
       32  Dynasty Typewriter
       32  Roxy Theatre
-      31  The Comedy Chateau
       31  Sid The Cat Auditorium
       30  Hollywood Improv (The Lab)
+      30  The Comedy Chateau
       30  The Belasco
       29  Kia Forum
       28  Gaslamp Long Beach
-      26  Harvelle's
       26  Vibrato Grill Jazz
+      25  Harvelle's
       25  YouTube Theater
       24  HaHa Comedy Club
-      22  1720
       22  The Peppermint Club
       22  McCabe's Guitar Shop
       22  Pacific Electric
       22  Permanent Records Roadhouse
+      21  1720
       21  El Rey Theatre
       21  Troubadour
+      20  The Mint
       20  Westside Comedy Theater
-      20  Echoplex
