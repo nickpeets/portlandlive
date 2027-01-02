@@ -487,6 +487,18 @@ button.bp-claim{border:0;cursor:pointer}button.bp-claim:disabled{opacity:.6}
 .mi-card .cl-pick[aria-pressed=true]{background:#2f453a;border-color:#2f453a;color:#f3ead7}
 .sub-page .cl-form .bp-claim{justify-content:center;margin-top:8px;padding:15px 24px;font-size:18px}
 .cl-msg{font-size:16px;min-height:1.3em}
+.cl-hint{font:400 15px/1.4 'Bitter',Georgia,serif;text-align:left;margin:-4px 2px 2px}
+.cm{font:400 18px/1.6 'Bitter',Georgia,serif;overflow-wrap:anywhere}.cm a{color:var(--rust)}.cm a.cm-n{color:inherit;text-decoration:none}
+.cm-sign{font:600 16px/1.35 'Oswald',sans-serif;background:#eadfc6;color:#4a3526;border-radius:10px;padding:10px 14px;margin:0 0 12px}.cm-sign.cm-good{background:#d3e3f5;color:#123f78}
+.cm-btns{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:16px}
+.cm-btns button,.cm-row button{min-height:52px;border:2px solid #4a3526;border-radius:12px;background:none;color:#4a3526;font:600 18px 'Oswald',sans-serif;cursor:pointer}
+.cm-btns .cm-yes{background:#2f453a;border-color:#2f453a;color:#f3ead7;display:flex;align-items:center;justify-content:center;gap:8px}.cm-btns button:disabled{opacity:.5}
+.cm-auto,.cm-row{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;background:var(--cream);color:#3a2a1e;border:0;border-radius:14px;padding:16px 18px;margin:0 0 12px;text-align:left}
+.cm-auto{cursor:pointer}.cm-auto span,.cm-row div{flex:1;min-width:0;overflow-wrap:anywhere}.cm-auto b,.cm-row .cm-n{display:block;font:600 19px/1.3 'Oswald',sans-serif;color:inherit;text-decoration:none}
+.cm-auto em,.cm-row span{display:block;font:400 16px/1.4 'Bitter',Georgia,serif;margin-top:4px}
+.cm-auto i{flex:0 0 52px;height:32px;border-radius:16px;background:#a39580;position:relative}.cm-auto i::after{content:'';position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.cm-auto[aria-checked=true] i{background:#2f453a}.cm-auto[aria-checked=true] i::after{transform:translateX(20px)}
+.cm-row button{padding:0 16px;min-height:48px}
 .mw-card .mw-sizes{display:flex;gap:8px;margin:18px 0}.mw-card .cl-items{margin:18px 0}.mw-card .cl-items+.mw-sizes{margin-top:12px}.mw-card [hidden]{display:none}
 .mw-card .cl-pick:last-child:nth-child(odd){grid-column:1/-1}
 .mi-card.mw-card .mw-sizes button{flex:1;height:56px;border:2px solid #4a3526;border-radius:12px;background:none;color:#4a3526;font-size:20px;padding:0}
@@ -4645,9 +4657,10 @@ function bandSlug(name){
 }
 // The verified mark (Dec 11 2026, Nick's pick): a Crater Lake blue raindrop,
 // no outline, cream check.
-function verDrop(px){
+function verDrop(px, what){
+  what = what || 'band';
   const h = Math.round(px * 1.24);
-  return '<svg class="ver-drop" width="' + px + '" height="' + h + '" viewBox="0 0 100 124" role="img" aria-label="Verified band"><title>Verified band</title>'
+  return '<svg class="ver-drop" width="' + px + '" height="' + h + '" viewBox="0 0 100 124" role="img" aria-label="Verified ' + what + '"><title>Verified ' + what + '</title>'
     + '<path d="M50 3C44 16 10 50 10 78a40 40 0 0 0 80 0C90 50 56 16 50 3Z" fill="#1a5fb4"/>'
     + '<path d="M32 80 45 93 68 66" fill="none" stroke="#f3ead7" stroke-width="' + (px < 18 ? 14 : 10) + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
@@ -4957,8 +4970,7 @@ async function mountBandPhotos(wrap, past){
 }
 // Claiming a band or venue page happens on the website only (Dec 29 2026, Nick). The app shows one small link
 // here (appClaimLink) ending in ?claim=1, which puts the claim box at the top of that page instead of the bottom.
-// No sign-in. A band fills in a short form (Jan 1 2027, claimFormHtml); a venue's claim is still an email, with the
-// address written out for anyone without a mail app.
+// No sign-in. Bands (Jan 1 2027) and venues (Jan 2 2027) fill in the same short form, claimFormHtml.
 const CLAIM_FOR = (function(){
   try{
     if(!/[?&]claim=1(&|$)/.test(location.hash) && !/[?&]claim=1(&|$)/.test(location.search)) return '';
@@ -4969,13 +4981,32 @@ function appClaimLink(type, slug){
   const u = appWebUrl('#/' + type + '/' + encodeURIComponent(slug) + '?claim=1');
   return u ? '<a class="ap-claim" href="' + esc(u) + '" target="_blank" rel="noopener">Is this ' + (type === 'venue' ? 'your venue' : 'you') + '? Claim it on our website <span aria-hidden="true">\u2197</span></a>' : '';
 }
-function claimBoxHtml(type, name, url){
-  const body = 'I work at this venue. My name and role:\n\nBest way to confirm it\u2019s us (a venue email address, or a website or Instagram that lists this one):\n';
-  const mail = 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] Claim ' + type + ' page: ' + name) + '&body=' + encodeURIComponent(body + '\n\nPage: ' + url + '\n');
-  return '<div class="bp-claim-q">Is this your ' + type + '?</div>'
-    + '<a class="bp-claim" href="' + esc(mail) + '">Claim this page</a>'
-    + '<div class="bp-claim-sub">Tell us who you are and help keep your calendar right.</div>'
-    + '<div class="bp-claim-sub">The button opens an email to us. No mail app? Write to <b>corrections@rainorshows.com</b>.</div>';
+// Verified venues, by city and slug (two cities can have a Paramount Theatre). One fetch, shared.
+let VENUES_VER = null;
+function venuesVerified(){
+  if(!VENUES_VER) VENUES_VER = (async function(){
+    const sb = await laterClient(), r = sb ? await safeRpc(sb.rpc('venues_verified')) : {error: true};
+    if(r.error) VENUES_VER = null;
+    return new Set((r.data || []).map(v => v.base + '/' + v.slug));
+  })();
+  return VENUES_VER;
+}
+// The raindrop beside a venue's name, or the Claim button when it has none. app: only the raindrop.
+async function venueClaimMark(name, h2, kick, host){
+  const vs = venueSlug(name), ver = (await venuesVerified()).has(cityBase() + '/' + vs);
+  if(state.selectedVenue !== name) return ver;
+  if(ver && h2 && h2.isConnected && !h2.querySelector('.ver-drop')){
+    h2.insertAdjacentHTML('beforeend', ' ' + verDrop(26, 'venue'));
+    if(kick) kick.textContent = kick.textContent.replace(/^Venue/, 'Verified venue');
+  }
+  if(!host) return ver;
+  const mail = 'mailto:corrections@rainorshows.com?subject=' + encodeURIComponent('[ROS] Venue page fix: ' + name) + '&body=' + encodeURIComponent('What should change:\n\n\nPage: https://rainorshows.com' + cityBase() + '/venue/' + vs + '/\n');
+  host.innerHTML = (ver ? '' : '<div class="bp-claim-q">Is this your venue?</div><button type="button" class="bp-claim" data-claim>' + verDrop(18, 'venue') + ' Claim this page</button>')
+    + '<div class="bp-fixline">Something wrong or missing? <a href="' + esc(mail) + '">Tell us</a></div>';
+  const cb = host.querySelector('[data-claim]'); if(!cb) return ver;
+  cb.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); claimPop(name, vs, 'venue'); });
+  if(CLAIM_FOR === 'venue:' + vs && !CLAIM_OPENED){ CLAIM_OPENED = true; claimPop(name, vs, 'venue'); }
+  return ver;
 }
 // ===== BAND CLAIMS AND SAVED MERCH (Jan 1 2027) =====
 // Nick: ask about merch "when we are verifying the band", then "do you plan on buying merch? Let the band know"
@@ -4985,31 +5016,36 @@ const MERCH_KINDS = [['shirts', 'Shirts', 'Shirt', 'a shirt'], ['records', 'Viny
 const merchKinds = have => MERCH_KINDS.filter(k => k[0] && (have || []).includes(k[0]));
 const MERCH_SIZES = ['S', 'M', 'L', 'XL', '2X'];
 let CLAIM_OPENED = false;
-let CLAIM_DRAFT = null;   // {slug, v: [name, email, proof], merch: null | []}: kept if the popup is closed half filled in
-function claimFormHtml(){
+let CLAIM_DRAFT = null;   // {slug (kind:slug), v: [name, email, proof], merch: null | []}: kept if the popup is closed half filled in
+function claimFormHtml(kind){
+  const ven = kind === 'venue';
   const inp = (n, type, label, max, ac) => '<input name="' + n + '" type="' + type + '" maxlength="' + max + '" autocomplete="' + ac + '" placeholder="' + label + '" aria-label="' + label + '" required>';
-  return '<form class="cl-form" novalidate><h3 id="clT">Is this your band?</h3>'
-    + inp('who', 'text', 'Your name', 80, 'name') + inp('email', 'email', 'Your email', 254, 'email') + inp('proof', 'text', 'Your band\u2019s Facebook or website', 300, 'off')
-    + '<div class="cl-h" id="clMerch">Got merch?</div><div class="cl-items" role="group" aria-labelledby="clMerch">'
-    + MERCH_KINDS.map(k => '<button type="button" class="cl-pick" data-cl="' + k[0] + '" aria-pressed="false">' + k[1] + '</button>').join('') + '</div>'
+  return '<form class="cl-form" novalidate><h3 id="clT">Is this your ' + kind + '?</h3>'
+    + inp('who', 'text', 'Your name', 80, 'name') + inp('email', 'email', ven ? 'Your email at the venue' : 'Your email', 254, 'email')
+    + '<div class="cl-hint">' + (ven ? 'An address at the venue\u2019s own website is quickest to check.' : 'Got one at your band\u2019s own website? It\u2019s quickest to check.') + '</div>'
+    + inp('proof', 'text', ven ? 'What you do there' : 'Your band\u2019s Facebook or website', 300, 'off')
+    + (ven ? '' : '<div class="cl-h" id="clMerch">Got merch?</div><div class="cl-items" role="group" aria-labelledby="clMerch">'
+    + MERCH_KINDS.map(k => '<button type="button" class="cl-pick" data-cl="' + k[0] + '" aria-pressed="false">' + k[1] + '</button>').join('') + '</div>')
     + '<div class="cl-msg" role="status"></div><button type="submit" class="mi-yes">Claim this page</button></form><button type="button" class="mi-later" data-x>Not now</button>';
 }
 // The page shows only the Claim button; the form opens over it (Jan 1 2027, Nick).
-function claimPop(name, slug){
+function claimPop(name, slug, kind){
+  kind = kind || 'band';
   if(document.querySelector('.mi-ov')) return;
   const back = document.activeElement, ov = document.createElement('div'); ov.className = 'mi-ov';
-  ov.innerHTML = '<div class="mi-card" role="dialog" aria-modal="true" aria-labelledby="clT" tabindex="-1">' + claimFormHtml() + '</div>';
+  ov.innerHTML = '<div class="mi-card" role="dialog" aria-modal="true" aria-labelledby="clT" tabindex="-1">' + claimFormHtml(kind) + '</div>';
   document.body.appendChild(ov);
   const key = function(e){ if(e.key === 'Escape') close(); };
   const close = function(){ document.removeEventListener('keydown', key); window.removeEventListener('popstate', close); ov.remove(); try{ if(back && back.isConnected) back.focus({preventScroll: true}); }catch(_){} };
   document.addEventListener('keydown', key); window.addEventListener('popstate', close);
   ov.addEventListener('click', function(e){ e.stopPropagation(); if(e.target === ov || e.target.closest('[data-x]')) close(); });
-  bindClaimForm(ov, name, slug);
+  bindClaimForm(ov, name, slug, kind);
   ov.querySelector('.mi-card').focus({preventScroll: true});
 }
-function bindClaimForm(host, name, slug){
+function bindClaimForm(host, name, slug, kind){
   const f = host.querySelector('.cl-form'); if(!f) return;
-  if(!CLAIM_DRAFT || CLAIM_DRAFT.slug !== slug) CLAIM_DRAFT = {slug: slug, v: ['', '', ''], merch: null};
+  const ven = kind === 'venue', id = kind + ':' + slug;
+  if(!CLAIM_DRAFT || CLAIM_DRAFT.slug !== id) CLAIM_DRAFT = {slug: id, v: ['', '', ''], merch: null};
   const d = CLAIM_DRAFT, ins = [f.elements.who, f.elements.email, f.elements.proof], say = f.querySelector('.cl-msg');
   const paint = () => f.querySelectorAll('[data-cl]').forEach(b => { const k = b.getAttribute('data-cl'); b.setAttribute('aria-pressed', String(!!d.merch && (k ? d.merch.includes(k) : !d.merch.length))); });
   ins.forEach((el, i) => { el.value = d.v[i]; el.addEventListener('input', () => { d.v[i] = el.value; }); });
@@ -5024,19 +5060,21 @@ function bindClaimForm(host, name, slug){
   f.addEventListener('submit', async function(e){
     e.preventDefault();
     const v = ins.map(el => el.value.trim());
-    const miss = !v[0] ? [0, 'Add your name.'] : !/^\S+@\S+\.[a-z]{2,}$/i.test(v[1]) ? [1, 'Check your email address.'] : v[2].length < 3 ? [2, 'Add a page that shows it\u2019s your band.'] : null;
+    const miss = !v[0] ? [0, 'Add your name.'] : !/^\S+@\S+\.[a-z]{2,}$/i.test(v[1]) ? [1, 'Check your email address.'] : v[2].length < 3 ? [2, ven ? 'Add what you do there.' : 'Add a page that shows it\u2019s your band.'] : null;
     if(miss){ say.textContent = miss[1]; ins[miss[0]].focus(); return; }
-    if(!d.merch){ say.textContent = 'Got merch? Pick one, or Not yet.'; return; }
+    if(!ven && !d.merch){ say.textContent = 'Got merch? Pick one, or Not yet.'; return; }
     const sb = txClient(), btn = f.querySelector('[type=submit]');
     btn.disabled = true; say.textContent = 'Sending\u2026';
-    const r = sb ? await safeRpc(sb.rpc('band_claim_send', { p_key: ArtistResolver.actKey(name), p_band: name, p_slug: slug, p_base: cityBase(), p_name: v[0], p_email: v[1], p_proof: v[2], p_merch: d.merch })) : {error: true};
+    const r = sb ? await safeRpc(sb.rpc('band_claim_send', { p_key: ven ? slug : ArtistResolver.actKey(name), p_band: name, p_slug: slug, p_base: cityBase(), p_name: v[0], p_email: v[1], p_proof: v[2], p_merch: d.merch || [], p_kind: kind })) : {error: true};
     btn.disabled = false;
-    if(r.error || r.data !== 'ok'){
+    const inbox = r.data === 'confirm';
+    if(r.error || (r.data !== 'ok' && !inbox)){
       say.textContent = r.data === 'bad' ? 'Check your email address and try again.' : 'That didn\u2019t go through. Write to corrections@rainorshows.com and we\u2019ll sort it out.';
       return;
     }
     CLAIM_DRAFT = null;
-    f.outerHTML = '<div role="status"><h3 id="clT">Got it, thanks!</h3><div class="mi-w" style="font-size:18px;margin-bottom:14px;overflow-wrap:anywhere">We check each one by hand, then email you at ' + esc(v[1]) + '.</div></div>';
+    f.outerHTML = '<div role="status"><h3 id="clT">' + (inbox ? 'Check your email' : 'Got it, thanks!') + '</h3><div class="mi-w" style="font-size:18px;margin-bottom:14px;overflow-wrap:anywhere">'
+      + (inbox ? 'We sent a button to ' + esc(v[1]) + '. Press it and your page is verified.' : 'We check each one by hand, then email you at ' + esc(v[1]) + '.') + '</div></div>';
     host.querySelector('[data-x]').textContent = 'Close';
   });
 }
@@ -5050,6 +5088,57 @@ function subPage(title, html){
   $('#resultCount').textContent = ''; clearTogglePills();
   $('#results').innerHTML = '<div class="sub-page"><h1 class="sub-title">' + title + '</h1>' + html + '</div>';
 }
+// Who is asking and how good their proof looks, for the two pages where a claim is answered.
+function claimFacts(c){
+  const proof = /^https?:\/\/\S+$/i.test(c.proof) ? c.proof : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(c.proof) ? 'https://' + c.proof : '';
+  const own = c.kind === 'venue' ? 'the venue\u2019s own website' : 'a website with the band\u2019s name';
+  return '<div class="cm-sign' + (c.good ? ' cm-good' : '') + '">' + (c.good ? '\u2713 Email matches ' + own : /@(gmail|yahoo|hotmail|outlook|icloud|aol|proton|protonmail|me|live|msn|comcast)\./i.test(c.email) ? 'Personal email, so look at their proof' : 'Email doesn\u2019t match ' + own + ' we know') + '</div>'
+    + '<b>' + esc(c.contact_name) + '</b><br>' + esc(c.email) + '<br>'
+    + (proof ? '<a href="' + esc(proof) + '" target="_blank" rel="noopener noreferrer">' + esc(c.proof) + '</a>' : esc(c.proof))
+    + (c.kind === 'band' ? '<br>Merch: ' + (merchKinds(c.merch).map(k => k[1]).join(', ') || 'not yet') : '');
+}
+function claimSettled(){ VENUES_VER = null; return loadBandEdits(); }
+// #/claims: where the phone alert lands. Everything waiting, each with its buttons; moderators only.
+async function renderClaimsRoute(){
+  subPage('One moment\u2026', '');
+  const sb = await laterClient();
+  for(let i = 0; !state._signedIn && i < 15; i++) await new Promise(r => setTimeout(r, 200));   // opened cold from the alert
+  const r = sb ? await safeRpc(sb.rpc('claims_list')) : {error: true};
+  if(parseRoute().type !== 'claims') return;
+  if(r.error || !r.data){ subPage('Couldn\u2019t open claims', '<p class="sub-lead">' + (state._signedIn ? 'Reload to try again. Only moderators can see them.' : 'Sign in first, then open this again.') + '</p>'); return; }
+  const all = r.data.claims || [], ask = all.filter(c => c.status === 'pending' && !c.theirs), theirs = all.filter(c => c.theirs), past = all.filter(c => c.status !== 'pending');
+  const where = c => { const k = Object.keys(CITIES).find(x => CITIES[x].base === c.base); return (c.kind === 'venue' ? 'Venue' : 'Band') + (k ? ', ' + CITIES[k].name : ''); };
+  const nm = c => '<a class="cm-n" href="' + esc(c.base + '/#/' + c.kind + '/' + encodeURIComponent(c.slug)) + '">' + esc(c.band_name) + '</a>';
+  const row = (c, t, undo) => '<div class="cm-row" data-id="' + esc(c.id) + '"><div>' + nm(c) + '<span>' + t + '</span></div>' + (undo ? '<button type="button" data-undo>Undo</button>' : '') + '</div>';
+  subPage(ask.length ? ask.length + (ask.length === 1 ? ' claim' : ' claims') + ' waiting' : 'No claims waiting',
+    ask.map(c => '<div class="mt-show cm" data-id="' + esc(c.id) + '"><div class="mt-when">' + where(c) + '</div><div class="mt-n">' + nm(c) + '</div>' + claimFacts(c)
+      + '<div class="cm-btns"><button type="button" class="cm-yes" data-yes="1">' + verDrop(18, c.kind) + ' Approve</button><button type="button" data-yes="">Not them</button></div><div class="cl-msg" role="status"></div></div>').join('')
+    + '<button type="button" class="cm-auto" role="switch" aria-checked="' + !!r.data.auto + '" data-auto><span><b>Good matches verify themselves</b><em>When the email is at the venue\u2019s own website, or one with the band\u2019s name. You get an alert and can undo it.</em></span><i aria-hidden="true"></i></button>'
+    + (theirs.length ? '<h2 class="bp-sec">Waiting for them</h2>' + theirs.map(c => row(c, 'We emailed ' + esc(c.email))).join('') : '')
+    + (past.length ? '<h2 class="bp-sec">Answered this month</h2>' + past.map(c => row(c, c.status === 'approved' ? (c.auto ? 'Verified itself: ' + esc(c.email) : 'You approved ' + esc(c.contact_name)) : 'Said no to ' + esc(c.contact_name), c.status === 'approved')).join('') : ''));
+  $('#results .sub-page').addEventListener('click', async function(e){
+    const b = e.target.closest('[data-yes],[data-undo],[data-auto]'); if(!b || b.disabled) return;
+    const box = b.closest('[data-id]'), id = box && box.getAttribute('data-id'); b.disabled = true;
+    const q = await safeRpc(b.hasAttribute('data-auto') ? sb.rpc('claims_auto_set', { p_on: b.getAttribute('aria-checked') !== 'true' })
+      : b.hasAttribute('data-undo') ? sb.rpc('claim_undo', { p_id: id }) : sb.rpc('band_claim_review', { p_id: id, p_token: null, p_yes: !!b.getAttribute('data-yes') }));
+    if(q.error || q.data == null){ b.disabled = false; const m = box && box.querySelector('.cl-msg'); if(m) m.textContent = 'That didn\u2019t save. Try again.'; return; }
+    if(id) await claimSettled(); if(parseRoute().type === 'claims') renderClaimsRoute();
+  });
+}
+// #/claim/confirm/<id>/<token>: the button in the sender's own email. A mail scanner opening it changes nothing.
+async function renderClaimConfirm(route){
+  subPage('Is this you?', '<p class="sub-lead">Press the button and your page is verified.</p><div class="cl-form" style="margin:0"><button type="button" class="bp-claim">Yes, that\u2019s me</button><div class="cl-msg sub-lead" role="status"></div></div>');
+  const b = $('#results .cl-form button');
+  b.addEventListener('click', async function(){
+    b.disabled = true;
+    const sb = await laterClient(), r = sb ? await safeRpc(sb.rpc('claim_confirm', { p_id: route.id, p_token: route.token })) : {error: true};
+    if(r.error){ b.disabled = false; $('#results .cl-msg').textContent = 'That didn\u2019t go through. Try again.'; return; }
+    await claimSettled(); if(parseRoute().type !== 'claimconfirm') return;
+    if(r.data === 'approved') subPage('You\u2019re verified ' + verDrop(26), '<p class="sub-lead">Your page has the blue raindrop. We emailed you the link.</p>');
+    else if(r.data === 'waiting') subPage('Got it, thanks!', '<p class="sub-lead">We\u2019ll take a look and email you.</p>');
+    else subPage('That link was already used', '<p class="sub-lead">If your page isn\u2019t verified, claim it again or write to corrections@rainorshows.com.</p>');
+  });
+}
 // #/claim/<id>/<token>: the link in Nick's email. Nothing changes until a button is pressed, so a mail scanner that
 // opens links can't verify a band.
 async function renderClaimRoute(route){
@@ -5059,13 +5148,10 @@ async function renderClaimRoute(route){
   if(r.error){ subPage('Couldn\u2019t reach the server', '<p class="sub-lead">Reload and try the link again.</p>'); return; }
   const c = r.data && r.data[0];
   if(!c){ subPage('That link didn\u2019t work', '<p class="sub-lead">It isn\u2019t for a claim we know.</p>'); return; }
-  const page = '<a href="' + esc(c.base + '/#/band/' + encodeURIComponent(c.slug)) + '" style="color:inherit">See the page</a>';
-  const done = st => subPage(st === 'approved' ? esc(c.band_name) + ' is verified ' + verDrop(26) : 'You said no to this one', '<p class="sub-lead">We emailed ' + esc(c.contact_name) + '. ' + page + '</p>');
+  const page = '<a href="' + esc(c.base + '/#/' + c.kind + '/' + encodeURIComponent(c.slug)) + '" style="color:inherit">See the page</a>';
+  const done = st => subPage(st === 'approved' ? esc(c.band_name) + ' is verified ' + verDrop(26, c.kind) : 'You said no to this one', '<p class="sub-lead">We emailed ' + esc(c.contact_name) + '. ' + page + '</p>');
   if(c.status !== 'pending'){ done(c.status); return; }
-  const kinds = merchKinds(c.merch).map(k => k[1]).join(', ');
-  const proof = /^https?:\/\/\S+$/i.test(c.proof) ? c.proof : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(c.proof) ? 'https://' + c.proof : '';
-  subPage(esc(c.band_name), '<div class="mt-show" style="font:400 18px/1.6 \'Bitter\',Georgia,serif;overflow-wrap:anywhere"><b>' + esc(c.contact_name) + '</b><br>' + esc(c.email) + '<br>'
-    + (proof ? '<a href="' + esc(proof) + '" target="_blank" rel="noopener noreferrer" style="color:var(--rust)">' + esc(c.proof) + '</a>' : esc(c.proof)) + '<br>Merch: ' + (kinds || 'not yet') + '</div>'
+  subPage(esc(c.band_name), '<div class="mt-show cm">' + claimFacts(c) + '</div>'
     + '<div class="cl-form" style="margin:0"><button type="button" class="bp-claim" data-yes="1">' + verDrop(18) + ' Approve</button><button type="button" class="cl-pick" data-yes="">Not them</button><div class="cl-msg sub-lead" role="status"></div></div><p class="sub-lead">' + page + '</p>');
   const box = $('#results .cl-form');
   box.addEventListener('click', async function(e){
@@ -5073,7 +5159,7 @@ async function renderClaimRoute(route){
     box.querySelectorAll('button').forEach(x => { x.disabled = true; });
     const q = await safeRpc(sb.rpc('band_claim_review', { p_id: route.id, p_token: route.token, p_yes: !!b.getAttribute('data-yes') }));
     if(q.error || !q.data){ box.querySelectorAll('button').forEach(x => { x.disabled = false; }); box.querySelector('.cl-msg').textContent = 'That didn\u2019t save. Try again.'; return; }
-    await loadBandEdits(); if(parseRoute().type === 'claim') done(q.data);
+    await claimSettled(); if(parseRoute().type === 'claim') done(q.data);
   });
 }
 // #/merch/<token>: a band's private page. How many of each thing, per show; never who.
@@ -5683,8 +5769,8 @@ function renderVenues(){
       // Claim this venue (Dec 29 2026): website only; the app's venue page has its own link here.
       if(!document.documentElement.classList.contains('ros-app')){
         const vs = venueSlug(vname), cb = document.createElement('div');
-        cb.className = 'bp-fix';
-        cb.innerHTML = claimBoxHtml('venue', vname, 'https://rainorshows.com' + cityBase() + '/venue/' + vs + '/');
+        cb.className = 'bp-fix';   // filled once we know if it's verified
+        venueClaimMark(vname, document.querySelector('.venue-header .bp-name'), document.querySelector('.venue-header .bp-kick'), cb);
         if(CLAIM_FOR === 'venue:' + vs){ cb.classList.add('bp-fix-top'); wrap.prepend(cb); }
         else wrap.appendChild(cb);
       }
@@ -6087,6 +6173,9 @@ function parseRoute(){
   if(/^#\/newsletter\/?$/.test(h)) return {type:'newsletter'};
   m = /^#\/claim\/([0-9a-f-]{36})\/([0-9a-f-]{36})\/?$/.exec(h);
   if(m) return {type:'claim', id:m[1], token:m[2]};
+  m = /^#\/claim\/confirm\/([0-9a-f-]{36})\/([0-9a-f-]{36})\/?$/.exec(h);
+  if(m) return {type:'claimconfirm', id:m[1], token:m[2]};
+  if(/^#\/claims\/?$/.test(h)) return {type:'claims'};
   m = /^#\/merch\/([0-9a-f-]{36})\/?$/.exec(h);
   if(m) return {type:'merch', token:m[1]};
   m = /^#\/newsletter\/confirm\/([0-9a-f-]{36})\/?$/.exec(h);
@@ -6288,6 +6377,8 @@ async function router(){
   if(route.type === 'unsubscribe'){ await renderUnsubscribeRoute(route); return; }
   if(route.type === 'newsletter'){ await renderNewsletterRoute(); return; }
   if(route.type === 'claim'){ await renderClaimRoute(route); return; }
+  if(route.type === 'claims'){ await renderClaimsRoute(); return; }
+  if(route.type === 'claimconfirm'){ await renderClaimConfirm(route); return; }
   if(route.type === 'merch'){ await renderMerchRoute(route.token); return; }
   if(route.type === 'newsletterconfirm'){ await renderNewsletterConfirm(route.token); return; }
   if(route.type === 'giveaway'){ await renderGiveawayRoute(); return; }
@@ -15854,7 +15945,7 @@ html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
 })();
 </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-    <script src="/auth.js?v=20270101n" defer></script>
+    <script src="/auth.js?v=20270102a" defer></script>
 <script>
 // ===== DID YOU MAKE IT? from your going marks (Sep 18 2026) =====
 // The shows you marked "I'm going" whose date has passed and that have no
@@ -19596,6 +19687,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
       + '<div class="ap-k">Past shows</div><div class="ap-past" data-ap-vpast>Loading…</div>'
       + appClaimLink('venue', venueSlug(name));
     wrap.innerHTML = html;
+    venueClaimMark(name, wrap.querySelector('[data-ap-vtop] h2'), wrap.querySelector('[data-ap-vtop] .ap-kick')).then(function(ver){ var l = wrap.querySelector('.ap-claim'); if(ver && l && state.selectedVenue === name) l.remove(); });
     var vfav = function(){ wrap.querySelector('[data-ap-vfav]').addEventListener('click', function(ev){ ev.stopPropagation(); toggleFavKey(fk); if(state._signedIn) appVenue(); }); };
     vfav();
     if(isOnlineVenue(name)) venueOwnTop(name).then(function(h){
