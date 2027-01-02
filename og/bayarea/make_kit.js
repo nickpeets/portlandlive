@@ -1,8 +1,8 @@
-// Bay Area Facebook cover, newsletter header and link preview. Run after raindrop_scene.js: node og/bayarea/make_kit.js ["80+ rooms in all"]
+// Bay Area Facebook cover, newsletter header and link preview. Run after raindrop_scene.js: node og/bayarea/make_kit.js ["80+ venues in all"]
 const {chromium}=require('playwright');const fs=require('fs');const R=require('path').join(__dirname,'../../');
-const b64=f=>fs.readFileSync(R+f).toString('base64');const ROOMS=process.argv[2]||'80+ rooms in all';
+const b64=f=>fs.readFileSync(R+f).toString('base64');const ROOMS=process.argv[2]||'80+ venues in all';
 const BG='#0a2c4f',CR='#efe2c4',GOLD='#ffd36b',OR='#b34428',D="M540 176C598 300 784 412 784 590A244 244 0 0 1 296 590C296 412 482 300 540 176Z";
-const rain=(W,H,skip)=>{let sd=7,o='';const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<95;i++){const x=rnd()*W*1.02,y=rnd()*H-20,l=28+rnd()*34;if(skip(x,y))continue;o+=`<line x1="${x}" y1="${y}" x2="${x-l*.28}" y2="${y+l}" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" opacity=".35"/>`}return o};
+const haze=require('./fog.js');
 const fog=(x,y,s)=>`<g fill="#dbe6ee" opacity=".9"><rect x="${x}" y="${y}" width="${120*s}" height="${20*s}" rx="${10*s}"/><rect x="${x+22*s}" y="${y-15*s}" width="${66*s}" height="${26*s}" rx="${13*s}"/></g>`;
 // the bridge, side on, behind the words: two towers, the long cable, the deck
 const INK='#00284f';   // words on the sunset's gold
@@ -17,17 +17,17 @@ const fogs=`${fog(30,668,1.9)}${fog(600,676,1.7)}${fog(1010,682,1.5)}${fog(1480,
 const band=hills+bridge+fogs;
 const fonts=`<style>@font-face{font-family:A;src:url(data:font/ttf;base64,${b64('assets/AlfaSlabOne.ttf')})}@font-face{font-family:B;src:url(data:font/ttf;base64,${b64('assets/BarlowCondensed-SemiBold.ttf')})}body{margin:0;background:${BG}}</style>`;
 const drop=(x,y,k)=>`<path d="${D}" transform="translate(${x-540*k} ${y-176*k}) scale(${k})" fill="none" stroke="${BG}" stroke-width="22" stroke-linejoin="round"/><image href="data:image/png;base64,${b64('og/bayarea/drop.png')}" x="${x-246*k}" y="${y}" width="${492*k}" height="${658*k}"/>`;
-const cover=`${fonts}<svg width="1640" height="720" style="display:block">${sky(1640,720)}${rain(1640,470,(x,y)=>(x>570&&x<1590&&y>105&&y<500)||(x>90&&x<570&&y>20))}${band}${drop(330,66,.85)}
+const cover=`${fonts}<svg width="1640" height="720" style="display:block">${sky(1640,720)}${haze(1640,720)}${band}${drop(330,66,.85)}
 <g fill="${INK}" font-family="B"><text x="600" y="216" font-family="A" font-size="66">Rain Or Shows Bay Area</text><text x="600" y="304" font-size="58">Every night of live music, plus comedy</text><text x="600" y="378" font-size="42">The Fillmore · Great American Music Hall · Fox Theater</text><text x="600" y="434" font-size="42">The Chapel · Yoshi’s · Cobb’s Comedy Club · ${ROOMS}</text></g></svg>`;
 const mast=fs.readFileSync(R+'mast/bayarea.svg','utf8'),[mw,mh]=mast.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
 // the newsletter header in layers, back to front (og/newsletter/make_moving.js animates it)
-const parts={back:sky(1200,420),sky:`<g transform="translate(0 -26) scale(.7317)">${rain(1640,470,(x,y)=>x>140&&y>50&&x<1500)}</g>`,
+const parts={back:sky(1200,420),sky:haze(1200,420),
  band:`<g transform="translate(150 -107) scale(.7317)">${hills}</g><rect y="398" width="1200" height="22" fill="#0f3a61"/><g transform="translate(372 24) scale(.55)">${bridge.replace(/<rect[^>]*>/,"")}</g>`,fogs:`<g transform="translate(372 24) scale(.55)">${fogs}</g>`,
  ring:`<path d="${D}" transform="translate(${236-540*.56} ${18-176*.56}) scale(.56)" fill="none" stroke="${BG}" stroke-width="22" stroke-linejoin="round"/>`,
  words:`<text x="448" y="172" font-family="A" font-size="88" fill="${INK}">Rain Or Shows</text>${mast.replace(/<svg[^>]*>/,`<svg x="452" y="206" width="${mw*96/mh}" height="96" viewBox="0 0 ${mw} ${mh}">`)}`};
 const header=`${fonts}<svg width="1200" height="420" style="display:block">${parts.back}${parts.sky}${parts.band}${parts.fogs}${drop(236,18,.56)}${parts.words}</svg>`;
 // the link preview (1200x630), in the cover's look
-const link=`${fonts}<svg width="1200" height="630" style="display:block">${sky(1200,630)}${rain(1200,430,(x,y)=>(x>400&&y>90)||(x>30&&x<420&&y>30))}<g transform="translate(0 50) scale(.81)">${hills}</g><g transform="translate(150 158) scale(.66)">${bridge}${fogs}</g>${drop(215,56,.66)}
+const link=`${fonts}<svg width="1200" height="630" style="display:block">${sky(1200,630)}${haze(1200,630)}<g transform="translate(0 50) scale(.81)">${hills}</g><g transform="translate(150 158) scale(.66)">${bridge}${fogs}</g>${drop(215,56,.66)}
 <g fill="${INK}" font-family="B"><text x="425" y="158" font-family="A" font-size="76">Rain Or Shows</text>${mast.replace(/<svg[^>]*>/,`<svg x="428" y="184" width="${mw*92/mh}" height="92" viewBox="0 0 ${mw} ${mh}">`)}<text x="425" y="342" font-size="50">Live music and comedy, every night</text><text x="425" y="404" font-size="36">The Fillmore · The Chapel · Fox Theater · Yoshi’s · Cobb’s</text></g></svg>`;
 module.exports={parts,fonts};
 if(require.main===module)(async()=>{const b=await chromium.launch();const go=async(h,w,hh,out)=>{const p=await b.newPage({viewport:{width:w,height:hh}});await p.setContent(h);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:R+out,type:'jpeg',quality:94});await p.close()};
