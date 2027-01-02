@@ -6575,6 +6575,11 @@ function syncSharePath(route){
 // NAV mirrors the tab's history for our own pages: one entry per address.
 if('scrollRestoration' in history){ try{ history.scrollRestoration = 'manual'; }catch(_){} }
 const NAV = [];                 // [{hash, anchor}]
+// A tapped link makes a brand-new history entry, whose state is null; one we've been on is marked. Without this, venue -> one of its
+// shows -> the venue's name looked like Back, and dropped you down in the venue's list of shows (Jan 2 2027, Nick, Safari).
+['pushState', 'replaceState'].forEach(function(n){ const o = history[n];
+  history[n] = function(st, t, u){ return o.call(history, st || (n === 'replaceState' && history.state) || { ros: 1 }, t, u); }; });
+function navIsNew(){ return history.state === null; }
 let NAV_FRESH = false;          // set by the logo: the next feed is a new visit, not a Back
 let FEED_ANCHOR = null, FEED_ANCHOR_HOLD = 0;
 const FEED_SNAP_KEYS = ['view','selectedVenue','tonight','thisWeek','picks','byHood','myShows','comedy','following','festivals','allAges','outOfTown','heating','q'];
@@ -6604,7 +6609,8 @@ document.addEventListener('click', function(){
 function navNote(){
   // Returns the entry we just came BACK to, or null for a new page.
   const h = appHash();
-  const fresh = NAV_FRESH; NAV_FRESH = false;
+  const fresh = NAV_FRESH || navIsNew(); NAV_FRESH = false;
+  if(navIsNew()){ try{ history.replaceState({ ros: 1 }, '', location.href); }catch(_){} }
   const top = NAV[NAV.length - 1];
   if(top && top.hash === h) return null;                       // same page, redrawn
   if(!fresh && NAV.length >= 2 && NAV[NAV.length - 2].hash === h){ NAV.pop(); return NAV[NAV.length - 1]; }
@@ -19724,7 +19730,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
       ROUTES++; setPageClass();
       var k = location.pathname + location.hash, top = HIST[HIST.length - 1], y = null;
       if(k !== top.k){
-        if(HIST.length > 1 && HIST[HIST.length - 2].k === k){ HIST.pop(); y = HIST[HIST.length - 1].y; }   // back
+        if(!navIsNew() && HIST.length > 1 && HIST[HIST.length - 2].k === k){ HIST.pop(); y = HIST[HIST.length - 1].y; }   // back
         else { HIST.push({ k: k, y: 0 }); if(HIST.length > 60) HIST.shift(); y = 0; }                    // a new screen
       }
       if(Date.now() - FORCE_TOP < 1500) y = 0;
