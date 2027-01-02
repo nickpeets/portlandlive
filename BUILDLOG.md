@@ -4,6 +4,12 @@ Project history for **portlandlive**, newest first. Append a new entry at the to
 
 ## Changelog
 
+### 2027-01-02 -- Fans are asked about everything a band sells, not only shirts
+Nick: "why is specific to shirt?" The claim form adds "Other merch". After I'm going, a fan sees one question with only what that band sells: a band with
+one thing gets a plain yes or no, shirts ask a size. The band's private page counts each kind and has a button per kind; the email names them.
+`show_merch_wants` has one row per kind (`item`); `merch_want_save` replaces `merch_want_set`, `merch_table_items` replaces `merch_table_shirts`.
+Re-run `supabase/schema-band-claims.sql` in full BEFORE this goes out (re-running is safe; no band had merch on yet).
+
 ### 2027-01-01 -- "In a band?": a card in the app's Swipe, a note on the website's list
 Nick: musicians should see the site is for them too, without fans being "bombarded with ads"; picked the Swipe card, which "should fill the area" and be
 "slightly different than the no poster card". App: a paper card after the sixth show of a plain day list, grown over the round buttons. At most three different
