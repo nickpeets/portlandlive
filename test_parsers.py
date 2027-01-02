@@ -3092,6 +3092,53 @@ def saltlakecity_check():
     print(f"  ok   saltlakecity                  {len(want)} readers and venue names")
 
 
+def vancouverbc_check():
+    """Jan 2 2027: Vancouver BC's own readers, against pages saved that day; its names, its 19+ and its clock."""
+    import datetime as _dt
+    import zoneinfo
+    import city_bayarea as cb
+    import city_vancouverbc as cv
+    import scrape_venues as sv
+    T = _dt.date(2027, 1, 2)
+    want = {
+        "rickshaw": (cv.parse_rickshaw, (4, '2027-01-07', '', 'Ana Popovic (w/ Antonio Larosa)')),
+        "hollywood": (cv.parse_hollywood, (5, '2027-01-08', '', "Music Video Party with DJ Flipout - Best Of The 90's & 00's - Spice Girls vs Backstreet Boys Edition")),
+        "harbour": (cv.parse_harbour, (3, '2027-01-02', '9:00 PM', 'DJ MIE')),
+        "lmg": (cv.parse_lmg, (3, '2027-01-02', '7:30 PM', 'Crowd Source Comedy')),
+        "timbre": (cv.parse_timbre, (3, '2027-01-02', '', 'Thievery Corporation (w/ Fort Knox Five)')),
+        "blueprint": (cv.parse_blueprint, (4, '2027-02-28', '', 'Beverly Glenn-Copeland')),
+        "rogue": (cv.parse_rogue, (3, '2027-01-08', '8:00 PM', 'Jake Soberlak Trio')),
+        "redgate": (cv.parse_redgate, (5, '2027-01-03', '8:00 PM', "PHROG (w/ BLEAKO'S NUCLEAR DISCO, PRINCESS AVENUE, LONELY CROWD)")),
+        "jfl": (cv.parse_jfl, (5, '2027-02-18', '7:00 PM', 'Alex Edelman: What Are You Going To Do')),
+        "massey": (cv.parse_massey, (2, '2027-01-15', '7:00 PM', 'The Elvis Concert with Pete Paquette')),
+        "chilliwack": (cv.parse_chilliwack, (2, '2027-01-09', '', 'Debra DiGiovanni')),
+        "admitone": (cv.parse_admitone, (6, '2027-01-07', '7:00 PM', 'Jordan Jensen')),
+        "bluefrog": (cv.parse_bluefrog, (8, '2027-01-08', '7:00 PM', 'The CREW: Classic Yacht Rock')),
+        "infidels": (cv.parse_infidels, (5, '2027-01-10', '2:00 PM', 'Jazz Jam w. Sharon Minemoto Trio')),
+        "roxy": (cv.parse_roxy, (8, '2027-01-02', '8:00 PM', 'Tuesday Groove / Electric Blonde Radio')),
+        "bluelight": (cv.parse_bluelight, (2, '2027-01-29', '7:00 PM', 'Kin Crisis & Johnny Wrath')),
+        "comedydept": (cv.parse_comedydept, (14, '2027-01-09', '7:30 PM', 'Saturday Night Laughs')),
+        "pearl": (cb.ticketweb("The Pearl"), (3, '2027-01-02', '7:00 PM', 'Bridge City Sinners')),
+    }
+    bad = []
+    for n, (f, w) in want.items():
+        rows = f(open(os.path.join(FIX, f"vancouverbc-{n}.html"), encoding="utf-8").read(), T)
+        got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
+        bad += [(n, got)] if got != w else []
+        bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cv.VENUES][:1]
+    bad += [("names", a, b) for a, b in {**cv.TM_ALIASES, **cv.VIVID_ALIASES}.items() if b not in cv.VENUES and b not in cv.MINOR]
+    for t, w in (("19+", "19+"), ("Ages 19 and over", "19+"), ("All Ages / 19+ to drink", "all-ages"), ("$19 advance", ""), ("Jan 19, 2027", ""), ("21+", "21+"), ("18+", "18+")):
+        if sv._norm_age(t) != w:
+            bad.append(("age", t, sv._norm_age(t)))
+    if _dt.datetime(2027, 1, 2, 12, tzinfo=zoneinfo.ZoneInfo(cv.TZ)).utcoffset() != _dt.timedelta(hours=-7):
+        bad.append(("clock", "this computer's time zone list is older than British Columbia's year-round time (2026): update tzdata"))
+    if bad:
+        print(f"  FAIL vancouverbc                   {bad}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   vancouverbc                   {len(want)} readers, names, 19+ and the clock")
+
+
 def losangeles_check():
     """Jan 1 2027: Los Angeles' own readers, against pages saved that day; then its venue names and what it leaves out."""
     import datetime as _dt
@@ -3860,6 +3907,7 @@ if __name__ == "__main__":
     denver_check()
     losangeles_check()
     saltlakecity_check()
+    vancouverbc_check()
     posters_check()
     last_year_rows_check()
     sorting_pins_check()

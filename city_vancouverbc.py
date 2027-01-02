@@ -39,6 +39,25 @@ MIN_SHOWS = 300             # the feed alarm's floor: raise to about half a norm
 
 # name -> (neighborhood, address, home page)
 VENUES = {
+    "ANZA Club": ("Mount Pleasant", "3 W 8th Ave, Vancouver, BC V5Y 1M8", "https://www.anzaclub.org/new-events"),
+    "Anvil Theatre": ("New Westminster", "777 Columbia St, New Westminster, BC V3M 1B6", "https://anviltheatre.ca/"),
+    "Blue Light Studio": ("East Village", "1839 Franklin St, Vancouver, BC V5L 1P9", "https://www.eventbrite.ca/o/blue-light-sessions-and-jumpattack-records-11058569886"),
+    "Chilliwack Cultural Centre": ("Chilliwack", "9201 Corbould St, Chilliwack, BC V2P 4A6", "https://www.chilliwackculturalcentre.ca/events"),
+    "China Cloud": ("Chinatown", "524 Main St, Vancouver, BC V6A 2T9", ""),
+    "Comedy After Dark": ("Gastown", "117 W Pender St, Vancouver, BC V6B 1S4", "https://comedyafterdark.ca/upcoming-shows"),
+    "Donegal's Irish House": ("Surrey", "12054 96 Ave, Surrey, BC V3V 1W3", "https://donegals.pub/live-music"),
+    "Hero's Welcome": ("Main Street", "3917 Main St, Vancouver, BC V5V 3P2", "https://heros-welcome.com/"),
+    "The Improv Centre": ("Granville Island", "1502 Duranleau St, Vancouver, BC V6H 3S4", "https://theimprovcentre.ca/"),
+    "Moberly Arts Centre": ("Sunset", "7646 Prince Albert St, Vancouver, BC V5X 3Z4", ""),
+    "Red Gate Arts Society": ("Main Street Station", "1965 Main St, Vancouver, BC V5T 3C1", "https://redgate.tv/tickets/"),
+    "Revue Stage": ("Granville Island", "1601 Johnston St, Vancouver, BC V6H 3R9", ""),
+    "Shadbolt Centre": ("Burnaby", "6450 Deer Lake Ave, Burnaby, BC V5G 2J3", ""),
+    "The Show Cellar": ("West End", "1755 Davie St, Vancouver, BC V6G 1W5", "https://www.thecomedydepartment.com/vancouver-shows/"),
+    "The Stores": ("Granville Strip", "1006 Granville St, Vancouver, BC V6Z 1L5", ""),
+    "Tightrope Theatre": ("Mount Pleasant", "2343 Main St, Vancouver, BC V5T 3C9", "https://www.tightropetheatre.com/"),
+    "York Theatre": ("Commercial Drive", "639 Commercial Dr, Vancouver, BC V5L 3W3", "https://thecultch.com/"),
+    "Zameen Art House": ("Granville Island", "1515 Anderson St, Vancouver, BC V6H 3R5", ""),
+    "BlueShore at CapU": ("North Vancouver", "2055 Purcell Way, North Vancouver, BC V7J 3H5", "https://www.capilanou.ca/centre/whats-on/"),
     "2nd Floor Gastown": ("Gastown", "300 Water St, Vancouver, BC V6B 1B6", "https://www.waterstreetcafe.ca/2nd-floor-gastown"),
     "The American": ("Main Street Station", "926 Main St, Vancouver, BC V6A 2W1", ""),
     "BC Place": ("Downtown", "777 Pacific Blvd, Vancouver, BC V6B 4Y8", "https://www.bcplace.com/"),
@@ -81,6 +100,8 @@ VENUES = {
     "WISE Hall": ("Commercial Drive", "1882 Adanac St, Vancouver, BC V5L 2E2", "https://www.wisehall.ca/"),
 }
 TM_ALIASES = {              # Ticketmaster's (and the promoters') spelling -> the name above
+    "Capilano University Centre for the Performing Arts": "BlueShore at CapU", "Shadbolt Centre for the Arts": "Shadbolt Centre", "Tightrope Impro Theatre": "Tightrope Theatre", "The Chan Centre": "Chan Centre", "The Improv Centre": "The Improv Centre",
+    "Mel Lehan Hall at St James Hall": "Mel Lehan Hall", "Mel Lehan Hall at St James Square": "Mel Lehan Hall", "The China Cloud": "China Cloud", "Blue Light Sessions": "Blue Light Studio", "The York Theatre": "York Theatre",
     "BILTMORE CABARET": "Biltmore Cabaret", "The Biltmore Cabaret": "Biltmore Cabaret", "Biltmore": "Biltmore Cabaret", "Celebrities": "Celebrities Nightclub", "Chan Centre for the Performing Arts": "Chan Centre",
     "Casino Vancouver": "Great Canadian Casino Vancouver", "Cobalt": "The Cobalt Cabaret", "The Cobalt": "The Cobalt Cabaret", "The Fox Cabaret": "Fox Cabaret", "Fortune Sound": "Fortune Sound Club", "Fortune": "Fortune Sound Club",
     "Hollywood Theatre": "Hollywood Theatre Vancouver", "The Hollywood Theatre": "Hollywood Theatre Vancouver", "Orpheum Theatre": "The Orpheum", "The Orpheum": "The Orpheum", "Orpheum": "The Orpheum",
@@ -91,6 +112,7 @@ TM_ALIASES = {              # Ticketmaster's (and the promoters') spelling -> th
     "Harbour Event and Convention Centre": "Harbour Event Centre", "Harbour Event & Convention Centre": "Harbour Event Centre", "Harbour Convention Centre": "Harbour Event Centre", "Vancouver Playhouse Theatre": "Vancouver Playhouse",
     "Holland Park, Surrey": "Holland Park", "The Roxy": "The Roxy", "The Roxy Cabaret": "The Roxy", "Malkin Bowl - Stanley Park": "Malkin Bowl", "The Commodore Ballroom": "Commodore Ballroom",
 }
+MINOR = {"Concord Pacific Place", "The Key", "Holland Park"}   # summer and one-off spots: named here, no page of their own
 ZIP_HOODS = {"V6A": "Strathcona", "V6B": "Downtown", "V6Z": "Downtown", "V6E": "West End", "V6G": "West End", "V6C": "Downtown", "V5T": "Mount Pleasant", "V5Y": "Mount Pleasant", "V5L": "Commercial Drive", "V5N": "Commercial Drive",
              "V5K": "Hastings Park", "V6K": "Kitsilano", "V6J": "Kitsilano", "V6H": "Granville Island", "V6T": "UBC", "V5V": "Main Street"}                 # start of the postal code -> neighborhood, for rooms not in VENUES
 EXCLUDE_VENUE = _re.compile(r"(?i)\bbellingham\b|mount baker|silver reef|northern quest")   # across the border is another country, and another site's territory
@@ -131,7 +153,7 @@ def _out(items, today, comedy=False):
 
 
 def _with(title, sup):
-    sup = _re.sub(r"(?i)^\s*(?:with|w/|&)\s+|^(?:with )?(?:special )?guests?\W*(?:tba)?$", "", sup or "").strip()
+    sup = _re.sub(r"(?i)^\s*(?:with|w/|&)\s+|^(?:with )?(?:special )?guests?\W*(?:tba)?$|^(?:special )?guests?\s+(?=[A-Z])", "", sup or "").strip()
     return f"{title} (w/ {sup})" if sup and sup.lower() not in title.lower() else title
 
 
@@ -264,6 +286,240 @@ def parse_rogue(text, today):
     return _out(items, today)
 
 
+# ---- the second batch of calendars (Jan 2 2027) ----
+def parse_admitone(text, today):
+    """AdmitOne sells the Vogue, the Biltmore and nights in many other rooms: one list for the whole city.
+    sort_date is the show's own start, in world time; its price column says "Free" for everything."""
+    import json as _json
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    a, items = _a(), []
+    for e in _json.loads(text).get("events") or []:
+        room, title = clean_tm_venue(e.get("venue")), _re.sub(r"(?i)\s+(?:live )?in vancouver$", "", (e.get("title") or "").strip())
+        if e.get("cancelled") or room not in VENUES or not e.get("sort_date"):
+            continue
+        t = _dt.datetime.fromisoformat(e["sort_date"].replace("Z", "+00:00")).astimezone(ZoneInfo(TZ))
+        items.append((room, t.date(), a._clock(t.strftime("%I:%M %p")), title, e.get("url") or "", e.get("event_image") or "", a._sv()._norm_age(e.get("age_limit") or ""), "Sold out" if e.get("sold_out") else "", e.get("url") or ""))
+    return _out(items, today)
+
+
+_AT_ROOM = _re.compile(r"(?i)^(?:playhouse|blueprint) pres(?:ents|\.)?:?\s*|\s*\(sold out\)$|^from [a-z ]+: (?=[A-Z])|\s*\bLIVE at 2nd Floor Gastown\b|^early show:\s*|^infidels jazz:\s*")
+
+
+def _clean_titles(read, drop=""):
+    """A ready-made reader with the room's own habits taken off the titles."""
+    def go(text, today):
+        rows = []
+        for r in read(text, today):
+            if (drop and _re.search(drop, r["title"])) or _SKIP.search(r["title"]) or r["date"] < today.isoformat() or _re.search(r"(?i)^([1-9]|1[01]):\d\d AM$", r.get("time") or ""):
+                continue
+            r["title"] = _AT_ROOM.sub("", r["title"]).strip()
+            rows.append(r)
+        return rows
+    return go
+
+
+def parse_sqs_month(room, site):
+    """One month of a Squarespace calendar block (heatley.ca, thecobalt.ca)."""
+    def read(text, today):
+        import json as _json
+        import datetime as _dt
+        from zoneinfo import ZoneInfo
+        a, items = _a(), []
+        for e in _json.loads(text) or []:
+            ms = e.get("startDate") or (e.get("structuredContent") or {}).get("startDate")
+            if not ms:
+                continue
+            t, pic = _dt.datetime.fromtimestamp(ms / 1000, tz=ZoneInfo(TZ)), e.get("assetUrl") or ""
+            items.append((room, t.date(), a._clock(t.strftime("%I:%M %p")), (e.get("title") or "").strip(), site + (e.get("fullUrl") or ""), pic if _re.search(r"(?i)\.(?:jpe?g|png|webp|gif)$", pic.split("?")[0]) else "", "", "", ""))
+        return _out(items, today)
+    return read
+
+
+def _months(site, cid, n=3):
+    def urls(today):
+        out = []
+        for i in range(n):
+            y, m = divmod(today.year * 12 + today.month - 1 + i, 12)
+            out.append(f"{site}/api/open/GetItemsByMonth?month={m + 1:02d}-{y}&collectionId={cid}")
+        return out
+    return urls
+
+
+def parse_infidels(text, today):
+    """Infidels Jazz puts on shows all over town; each says its room."""
+    import json as _json
+    a, items = _a(), []
+    un = a._sv()._unhtml
+    for e in _json.loads(text).get("events") or []:
+        v = e.get("venue")
+        room = clean_tm_venue(un((v or {}).get("venue") or "")) if isinstance(v, dict) else ""
+        if room not in VENUES:
+            continue
+        d, t = _iso(e["start_date"].replace(" ", "T"))
+        title = _re.sub(r"(?i)\s*(?:@|\bat)\s+(?:the\s+)?(?:hero's welcome|heatley|american|pearl|stores|china cloud|frankie's after dark|zameen art house|moberly arts centre|capu centre[\w ]*|jazz at the bolt)\b", "", un(e.get("title") or "").replace("\u2019", "'")).strip()
+        items.append((room, d, t, _AT_ROOM.sub("", _re.sub(r"\s+", " ", title)), e.get("url") or "", (e.get("image") or {}).get("url") or "" if isinstance(e.get("image"), dict) else "", "", un(e.get("cost") or ""), "" if "facebook.com" in (e.get("website") or "") else e.get("website") or ""))
+    return _out(items, today)
+
+
+def parse_redgate(text, today):
+    """Red Gate's ticket page: one box a show."""
+    a, items = _a(), []
+    for c in a._soup(text).select("td"):
+        h = c.select("h2")
+        m = _re.match(r"(?i)\w+day,? (\w+ \d{1,2})(?:st|nd|rd|th)?:\s*(.+)", a._txt(h[0])) if len(h) == 1 else None
+        if not m:
+            continue
+        lines = [a._txt(x) for x in c.select("h3")]
+        doors, sup = next((x for x in lines if "oors" in x), ""), next((x for x in lines if _re.match("(?i)with ", x)), "")
+        price, buy, name = _re.search(r"\$\d+", " ".join(lines)), c.select_one("a[href*='paypal.com']"), c.select_one("a[name]")
+        title = m.group(2).strip()
+        items.append(("Red Gate Arts Society", a._day(m.group(1), today), a._clock(doors), _with(title if title.isupper() is False or len(title) < 6 else title.title(), sup.title() if sup.isupper() else sup),
+                      "https://redgate.tv/tickets/" + (f"#{name['name']}" if name else ""), "", "", price.group(0) if price else "", buy["href"] if buy else ""))
+    return _out(items, today)
+
+
+def parse_roxy(text, today):
+    """The Roxy's events page is one long poster: a date, who presents, the bands, the doors."""
+    import json as _json
+    a, items = _a(), []
+    soup = a._soup(_re.sub(r"(?i)<br\s*/?>", "</p><p>", _json.loads(text).get("mainContent") or ""))
+    pic, block = "", None
+    blocks = []
+    for el in soup.find_all(["img", "h1", "h2", "h3", "h4", "p", "a"]):
+        if el.name == "img":
+            pic = el.get("data-src") or el.get("src") or pic
+            continue
+        t = a._txt(el)
+        m = _re.match(r"(?i)^(?:mon|tues|wednes|thurs|fri|satur|sun)day,? (\w+ \d{1,2})(?:st|nd|rd|th)?$", t)
+        if m and (block is None or block["day"] != m.group(1)):
+            block = {"day": m.group(1), "pic": pic, "lines": [], "buy": ""}
+            blocks.append(block)
+        elif block is not None and el.name == "a":
+            block["buy"] = block["buy"] or (el["href"] if "showpass.com" in (el.get("href") or "").lower() else "")
+        elif block is not None and t:
+            block["lines"].append(t)
+    for b in blocks:
+        text_ = " | ".join(b["lines"])
+        bands = next((x for x in b["lines"] if not _re.search(r"(?i)presents?\b|our new year|sold out|doors", x)), "")
+        bands = _re.sub(r"(?i)\s+(?:mon|tues|wednes|thurs|fri|satur|sun)day\b.*$", "", bands).strip()
+        doors, price = _re.search(r"(?i)doors\s*@?\s*(\d{1,2}(?::\d\d)?\s*[ap]m)", text_), _re.search(r"\$\d+", text_)
+        if bands and not _SKIP.search(bands):
+            items.append(("The Roxy", a._day(b["day"], today), a._clock(doors.group(1)) if doors else "", _re.sub(r"\s*/\s*", " / ", bands.title() if bands.isupper() else bands), "https://www.roxyvan.com/events", b["pic"], "19+" if _re.search(r"\+\s*19|19\s*\+", text_) else "", price.group(0) if price else "", b["buy"]))
+    return _out(items, today)
+
+
+def parse_bluefrog(text, today):
+    """Blue Frog Studios, White Rock: its ticket shop has one line for every night and set."""
+    import json as _json
+    a, items = _a(), []
+    for p in _json.loads(text).get("products") or []:
+        name, seen = _re.split(r"\s*\u30fb\s*(?=\w+\.? \d{1,2}(?:-\d+)?,? 20\d\d)", p.get("title") or "")[0].replace("\u30fb", ": "), set()
+        for v in p.get("variants") or []:
+            m = _re.search(r"(\w{3})\w*\.? (\d{1,2}),? (20\d\d)\W+(\d{1,2}(?::\d\d)?\s*[AP]M)", v.get("title") or "")
+            if m and m.groups() not in seen:
+                seen.add(m.groups())
+                items.append(("Blue Frog Studios", a._day(f"{m.group(1)} {m.group(2)}, {m.group(3)}", today), a._clock(m.group(4)), _re.sub(r"\s+:", ":", name).strip(" :"), "https://bluefrogstudios.ca/products/" + p["handle"],
+                              ((p.get("images") or [{}])[0]).get("src") or "", "", "$" + v["price"].replace(".00", "") if v.get("price") else "", ""))
+    return _out(items, today)
+
+
+def parse_bluelight(text, today):
+    """Blue Light Sessions, 1839 Franklin St, sells through Eventbrite."""
+    a, rows = _a(), []
+    sv = a._sv()
+    for e in filter(None, map(sv._eb_norm, sv._eventbrite_upcoming(text))):
+        if not e["cancelled"]:
+            rows.append(("Blue Light Studio", a._day_iso(e["date"]), e["time"], _re.sub(r"(?i)^blue light sessions:\s*|^toddcast podcast presents:\s*|!\s*$", "", e["name"]), e["url"], e["img"], "", "Sold out" if e["sold"] else e["price"], e["url"]))
+    return _out(rows, today)
+
+
+def parse_jfl(text, today):
+    """Just For Laughs Vancouver, February 18 to 28, 2027: every show, with its room."""
+    a, items = _a(), []
+    for c in a._soup(text).select(".qode-event-content"):
+        link, im, buy = c.select_one(".qode-event-title a[href]"), c.select_one("img[src]"), c.select_one(".qode-event-buy-tickets-holder a[href]")
+        room = clean_tm_venue(_re.sub(r"(?i)^the projection room @ ", "", a._txt(c.select_one(".qode-event-location-holder .qode-tax-name"))))
+        start = _re.search(r"(?i)show start\s*(\d{1,2}:\d\d\s*[AP]M)", a._txt(c.select_one(".qode-event-door-show-holder")))
+        if link and room in VENUES:
+            items.append((room, a._day(a._txt(c.select_one(".qode-event-date-holder")), today), a._clock(start.group(1)) if start else "", a._txt(link), link["href"], im["src"] if im else "", "", "", buy["href"] if buy else ""))
+    return _out(items, today, comedy=True)
+
+
+_NOT_STAGE = _re.compile(r"(?i)media literacy|boardgame|art of|old time radio|murder|better left unsaid|last rites|left unsaid|revenge|preview show|reveal|juggler|silver screen|controlled burn|little women|harvesting|stuart little|good medicine|superstar|athabasca|seussical|butts|nutcracker|ballet|dance|play\b|stage reading")
+
+
+def parse_chilliwack(text, today):
+    """The Chilliwack Cultural Centre: concerts and comedy only, its plays and talks stay out."""
+    a, items = _a(), []
+    for c in a._soup(text).select("ul.grid > li"):
+        link, im, ps = c.select_one("h2 a[href]"), c.select_one("img[src]"), [a._txt(p) for p in c.select("p")]
+        day = next((_re.split(r"\s*\u2013\s*", p)[0] for p in ps if _re.match(r"\w+ \d{1,2}, 20\d\d", p)), "")
+        price = next((p[5:] for p in ps if p.startswith("From $")), "")
+        t = a._txt(link)
+        if link and day and not _NOT_STAGE.search(t):
+            items.append(("Chilliwack Cultural Centre", a._day(day, today), "", t.title() if t.isupper() else t, "https://www.chilliwackculturalcentre.ca" + link["href"], im["src"] if im else "", "", price, ""))
+    return _out(items, today)
+
+
+def parse_comedydept(text, today):
+    """The Comedy Department at The Show Cellar: the same three shows every week, listed for the next five weeks.
+    The page says which weeks a holiday break covers ("Saturdays are back January 9")."""
+    import datetime as _dt
+    a, items = _a(), []
+    page = _re.sub(r"\s+", " ", a._soup(text).get_text(" ", strip=True))
+    for wd, day, clock, title, age, slug in ((5, "Saturday", "7:30pm", "Saturday Night Laughs", "", "14"), (5, "Saturday", "9:30pm", "Saturday Night Laughs Late Show", "19+", "19"), (3, "Thursday", "8:00pm", "Thursday Night Comedy", "18+", "18")):
+        if not _re.search(rf"(?i){day}s at {clock}", page):
+            continue
+        back = _re.search(rf"{day}s are back (\w+ \d{{1,2}})", page)
+        start = max(today, a._day(back.group(1), today) or today) if back else today
+        d = start + _dt.timedelta((wd - start.weekday()) % 7)
+        while d <= today + _dt.timedelta(35):
+            items.append(("The Show Cellar", d, a._clock(clock), title, "https://www.thecomedydepartment.com/vancouver-shows/", "", age, "$24" if wd == 5 else "$20", ""))
+            d += _dt.timedelta(7)
+    return _out(items, today, comedy=True)
+
+
+def _squarespace(room, page, drop="", winter=False):
+    """readers.squarespace on the clock the site itself keeps. winter=True: a site whose saved nights still
+    follow British Columbia's old clock change, so January reads an hour late unless the old rule is used."""
+    def read(text, today):
+        from zoneinfo import ZoneInfo
+        m = _re.search(r'"timeZone":"([A-Za-z_/]+)"', text or "")
+        zone = "America/Los_Angeles" if winter else (m.group(1) if m else TZ)
+        svs = {id(_a()._sv()): _a()._sv()}
+        old = {k: s._ASP_PDT for k, s in svs.items()}
+        for s in svs.values():
+            s._ASP_PDT = ZoneInfo(zone)
+        try:
+            return _clean_titles(readers.squarespace(room, page), drop)(text, today)
+        finally:
+            for k, s in svs.items():
+                s._ASP_PDT = old[k]
+    return read
+
+
+def parse_massey(text, today):
+    """The Massey Theatre company's list (New Westminster): its shows at the Anvil while its own hall is rebuilt."""
+    a, items = _a(), []
+    for c in a._soup(text).select(".single-event"):
+        link, im, when = c.select_one(".event-title a[href]"), c.select_one("img[src]"), a._txt(c.select_one(".tribe-event-date-start"))
+        m = _re.match(r"(?i)anvil theatre:\s*(.+)", a._txt(link))
+        if m and "@" in when and not _re.search(r"(?i)beanstalk|newsies|ballet|dance", m.group(1)):
+            d, _, t = when.partition("@")
+            items.append(("Anvil Theatre", a._day(d.strip(), today), a._clock(t), m.group(1), link["href"], im["src"] if im else "", "", "", ""))
+    return _out(items, today)
+
+
+def _comedy(read):
+    return lambda t, d: [dict(r, contentType="comedy") for r in read(t, d)]
+
+
+def _tockify_url(cal, today):
+    import datetime as _dt
+    return f"https://tockify.com/api/ngevent?max=200&calname={cal}&startms={int(_dt.datetime(today.year, today.month, today.day, 7, tzinfo=_dt.timezone.utc).timestamp() * 1000)}"
+
+
 SOURCES = [
     {"name": "Rickshaw Theatre (own list)", "parser": parse_rickshaw, "urls": ["https://rickshawtheatre.com/"]},
     {"name": "The Pearl (TicketWeb)", "parser": lambda t, d: _b().ticketweb("The Pearl")(t, d), "urls": ["https://thepearlvancouver.com/"]},
@@ -271,92 +527,36 @@ SOURCES = [
     {"name": "Harbour Event Centre (own list)", "parser": parse_harbour, "urls": ["https://www.harbourconventioncentre.com/"]},
     {"name": "Little Mountain Gallery (own list)", "parser": parse_lmg, "urls": ["https://littlemountaingallery.ca/schedule/"]},
     {"name": "Mel Lehan Hall (Rogue Folk Club)", "parser": parse_rogue, "urls": ["https://www.roguefolk.bc.ca/concerts/"]},
-    {"name": "Fox Cabaret (Squarespace)", "parser": readers.squarespace("Fox Cabaret", "https://www.foxcabaret.com/monthly-calendar-list"), "urls": ["https://www.foxcabaret.com/monthly-calendar-list?format=json"]},
-    {"name": "Fortune Sound Club (Squarespace)", "parser": readers.squarespace("Fortune Sound Club", "https://www.fortunesoundclub.com/events"), "urls": ["https://www.fortunesoundclub.com/events?format=json"]},
-    {"name": "Celebrities Nightclub (Squarespace)", "parser": readers.squarespace("Celebrities Nightclub", "https://www.celebritiesnightclub.com/events"), "urls": ["https://www.celebritiesnightclub.com/events?format=json"]},
+    {"name": "Fox Cabaret (Squarespace)", "parser": _squarespace("Fox Cabaret", "https://www.foxcabaret.com/monthly-calendar-list"), "urls": ["https://www.foxcabaret.com/monthly-calendar-list?format=json"]},
+    {"name": "Fortune Sound Club (Squarespace)", "parser": _squarespace("Fortune Sound Club", "https://www.fortunesoundclub.com/events"), "urls": ["https://www.fortunesoundclub.com/events?format=json"]},
+    {"name": "Celebrities Nightclub (Squarespace)", "parser": _squarespace("Celebrities Nightclub", "https://www.celebritiesnightclub.com/events"), "urls": ["https://www.celebritiesnightclub.com/events?format=json"]},
+    {"name": "The Painted Ship (Squarespace)", "parser": _squarespace("The Painted Ship", "https://www.thepaintedship.ca/events", r"(?i)wine & whisk"), "urls": ["https://www.thepaintedship.ca/events?format=json"], "may_be_empty": True},
+    {"name": "ANZA Club (Squarespace)", "parser": _squarespace("ANZA Club", "https://www.anzaclub.org/new-events", r"(?i)^booked|bcmc|private|rental", winter=True), "urls": ["https://www.anzaclub.org/new-events?format=json"]},
+    {"name": "The Heatley (own calendar)", "parser": parse_sqs_month("The Heatley", "https://heatley.ca"), "urls": _months("https://heatley.ca", "61b26b73f88b8c55e846f7b2")},
+    {"name": "The Cobalt Cabaret (own calendar)", "parser": parse_sqs_month("The Cobalt Cabaret", "https://www.thecobalt.ca"), "urls": _months("https://www.thecobalt.ca", "69db31d7c5c83b60b217c85c"), "may_be_empty": True},
+    {"name": "Guilt & Company (Tockify)", "parser": lambda t, d: _clean_titles(_b().tockify("Guilt & Company", "guiltandcompany", "https://www.guiltandcompany.com/"))(t, d), "urls": lambda d: [_tockify_url("guiltandcompany", d)]},
+    {"name": "2nd Floor Gastown (Tockify)", "parser": lambda t, d: _clean_titles(_b().tockify("2nd Floor Gastown", "2ndfloorgastown", "https://www.waterstreetcafe.ca/2nd-floor-gastown"), r"(?i)giving january|dine out")(t, d), "urls": lambda d: [_tockify_url("2ndfloorgastown", d)]},
+    {"name": "Frankie's Jazz Club (Turntable)", "parser": _clean_titles(readers.turntable("Frankie's Jazz Club", "https://frankiesjazzclub.turntabletickets.com")), "urls": ["https://frankiesjazzclub.turntabletickets.com/"]},
+    {"name": "Donegal's Irish House (SpotHopper)", "parser": _clean_titles(readers.spothopper("Donegal's Irish House", "https://donegals.pub/live-music"), r"(?i)^sunday night blues$"), "urls": ["https://www.spothopperapp.com/api/spots/891323/events"]},
+    {"name": "Red Gate Arts Society (own list)", "parser": parse_redgate, "urls": ["https://redgate.tv/tickets/"]},
+    {"name": "The Roxy (own list)", "parser": parse_roxy, "urls": ["https://www.roxyvan.com/events?format=json"]},
+    {"name": "Blue Frog Studios (own shop)", "parser": parse_bluefrog, "urls": ["https://bluefrogstudios.ca/collections/concerts/products.json?limit=250"]},
+    {"name": "Blue Light Studio (Eventbrite)", "parser": parse_bluelight, "urls": ["https://www.eventbrite.ca/o/blue-light-sessions-and-jumpattack-records-11058569886"], "may_be_empty": True},
+    {"name": "Comedy After Dark (own calendar)", "parser": lambda t, d: _comedy(_clean_titles(readers.google_calendar("Comedy After Dark", "https://comedyafterdark.ca/upcoming-shows"), r"(?i)no shows|cancelled|closed"))(t, d), "urls": ["https://calendar.google.com/calendar/ical/comedy2go.ca%40gmail.com/public/basic.ics"], "may_be_empty": True},
+    {"name": "The Show Cellar (own page)", "parser": parse_comedydept, "urls": ["https://www.thecomedydepartment.com/vancouver-shows/"]},
+    {"name": "Anvil Theatre (Massey's list)", "parser": parse_massey, "urls": ["https://www.masseytheatre.com/events/category/theatre-events/"], "may_be_empty": True},
+    {"name": "Chilliwack Cultural Centre (own list)", "parser": parse_chilliwack, "urls": ["https://www.chilliwackculturalcentre.ca/events"], "browser": True},
+    {"name": "AdmitOne (the city's list)", "parser": parse_admitone, "urls": ["https://gateway.admitone.com/embed/live-events?city=Vancouver"]},
+    {"name": "Just For Laughs Vancouver (own list)", "parser": parse_jfl, "urls": ["https://jflvancouver.com/tickets/"], "may_be_empty": True},
+    {"name": "Infidels Jazz (own list)", "parser": parse_infidels, "urls": ["https://theinfidelsjazz.ca/wp-json/tribe/events/v1/events?per_page=50"]},
     {"name": "Blueprint (own list)", "parser": parse_blueprint, "urls": ["https://thisisblueprint.com/events"]},
-    {"name": "Timbre Concerts (own list)", "parser": parse_timbre, "urls": ["https://www.timbreconcerts.com/"]},
+    {"name": "Timbre Concerts (own list)", "parser": parse_timbre, "urls": ["https://www.timbreconcerts.com/shows"]},
 ]
 
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # vancouverbc/captures/, and `python3 new_city.py readers vancouverbc` says which reader fits.
 CAPTURE = [
-    ("a1-city", "https://gateway.admitone.com/embed/live-events?city=Vancouver"),
-    ("a1-vogue", "https://gateway.admitone.com/embed/live-events?venueId=5f2c38d8b49c2246483017d7"),
-    ("guilt-t", "https://tockify.com/api/ngevent?max=200&calname=guiltandcompany&startms=1798848000000"),
-    ("second-t", "https://tockify.com/api/ngevent?max=200&calname=2ndfloorgastown&startms=1798848000000"),
-    ("roxy-j", "https://www.roxyvan.com/events?format=json"),
-    ("heatley-j", "https://heatley.ca/events-calendar?format=json"),
-    ("heatley-b", "https://heatley.ca/events-calendar", "browser"),
-    ("ship-j", "https://www.thepaintedship.ca/events?format=json"),
-    ("ship-b", "https://www.thepaintedship.ca/events", "browser"),
-    ("redgate-t", "https://redgate.tv/tickets/"),
-    ("harbour-c", "https://www.harbourconventioncentre.com/calendar"),
-    ("infidels-j", "https://theinfidelsjazz.ca/wp-json/tribe/events/v1/events?per_page=50"),
-    ("beaumont-j", "https://thebeaumontstudios.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("portside-c", "https://theportsidepub.com/calendar/"),
-    ("anza-j", "https://www.anzaclub.org/new-events?format=json"),
-    ("anza-e", "https://www.anzaclub.org/events-1?format=json"),
-    ("tyrant-t", "https://www.tyrantstudios.com/tickets-schedule", "frames"),
-    ("afterdark-g", "https://calendar.google.com/calendar/ical/comedy2go.ca%40gmail.com/public/basic.ics"),
-    ("afterdark-u", "https://comedyafterdark.ca/upcoming-shows"),
-    ("jfl-t", "https://jflvancouver.com/tickets/"),
-    ("donegals-s", "https://www.spothopperapp.com/api/spots/891323/events"),
-    ("donegals-l", "https://donegals.pub/live-music"),
-    ("rio-b", "https://riotheatre.ca/calendar/", "browser"),
-    ("bluefrog-p", "https://bluefrogstudios.ca/collections/concerts/products.json?limit=250"),
+    ("improv-p", "https://purchase.theimprovcentre.ca/", "browser"),
+    ("heatley-m", "https://heatley.ca/api/open/GetItemsByMonth?month=01-2027&collectionId=61b26b73f88b8c55e846f7b2"),
     ("civic-b", "https://vancouvercivictheatres.com/events/", "browser"),
-    ("improv-m", "https://theimprovcentre.ca/monthly-calendar/"),
-    ("improv-mb", "https://theimprovcentre.ca/monthly-calendar/", "browser"),
-    ("bag", "https://brackendaleartgallery.com/whats-happening/", "browser"),
-    ("massey-j", "https://www.masseytheatre.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("bluelight-e", "https://www.eventbrite.ca/o/blue-light-sessions-and-jumpattack-records-11058569886"),
-    ("cobalt-j", "https://www.thecobalt.ca/calendar?format=json"),
-    ("cobalt-b", "https://www.thecobalt.ca/calendar", "browser"),
-    ("wise-b", "https://www.wisehall.ca/", "frames"),
-    ("motn-b", "https://themotn.com/", "browser"),
-    ("waldorf-b", "https://www.atthewaldorf.com/", "browser"),
-    ("showcellar-b", "https://www.theshowcellar.com/", "browser"),
-    ("tightrope-b", "https://www.tightropetheatre.com/", "browser"),
-    ("bullys-b", "https://www.bullysstudios.ca/", "browser"),
-    ("chwk-b", "https://www.chilliwackculturalcentre.ca/events", "browser"),
-    ("pne-j", "https://www.pne.ca/wp-json/tribe/events/v1/events?per_page=50"),
-    ("rogers-j", "https://rogersarena.com/wp-json/tribe/events/v1/events?per_page=50"),
-    ("frankies-t", "https://frankiesjazzclub.turntabletickets.com/"),
-    ("fox-j", "https://www.foxcabaret.com/monthly-calendar-list?format=json"),
-    ("fortune-j", "https://www.fortunesoundclub.com/events?format=json"),
-    ("celebs-j", "https://www.celebritiesnightclub.com/events?format=json"),
-    ("malkin-j", "https://malkinbowl.com/?format=json"),
-    ("vso-b", "https://www.vancouversymphony.ca/concerts/", "browser"),
-    ("bez-j", "https://bezartshub.com/events?format=json"),
-    ("lmg-full", "https://littlemountaingallery.ca/full-calendar/"),
-    ("kaymeek-c", "https://kaymeek.com/events/calendar/"),
-    ("capu", "https://www.capilanou.ca/centre/whats-on/"),
-    ("showcellar-e", "https://www.theshowcellar.com/events", "browser"),
-    ("jokers-s", "https://www.showpass.com/o/jokers-canada/"),
-    ("key-s", "https://www.showpass.com/o/the-key-vancouver/"),
-    ("lanalous-h", "https://lanalous.com/"),
-    ("lanalous-p", "http://www.lanalous.com/"),
-    ("bell-e", "https://www.bellperformingartscentre.com/"),
-    ("massey-l", "https://www.masseytheatre.com/events/category/theatre-events/"),
-    ("songkick1", "https://www.songkick.com/metro-areas/27398-canada-vancouver"),
-    ("mimi", "https://www.thecomedydepartment.com/shows/"),
-    ("timbre-a", "https://www.timbreconcerts.com/shows"),
-    ("modo-v", "https://www.modo-live.com/shows"),
-    ("mrg", "https://themrggroup.com/"),
-    ("casino-r", "https://www.riverrock.com/"),
-    ("coastal-e", "https://www.coastaljazz.ca/events/"),
-    ("evo", "https://evergreenculturalcentre.ca/events/"),
-    ("act", "https://theactmapleridge.org/"),
-    ("gateway-h", "https://www.gatewaytheatre.com/"),
-    ("inlet-h", "https://www.portmoody.ca/inlettheatre"),
-    ("surrey-c", "https://tickets.surrey.ca/"),
-    ("westernfront-h", "https://westernfront.ca/"),
-    ("sidewinder", "https://www.clovedalerodeo.com/"),
-    ("nightowl", "https://www.comedydept.com/"),
-    ("calabash", "https://www.calabashbistro.com/"),
-    ("revel", "https://revelroom.ca/"),
-    ("blarney", "https://theblarneystone.ca/"),
-    ("doolins", "https://www.doolins.ca/"),
-    ("lionsden", "https://www.lionsdencafe.ca/"),
 ]
