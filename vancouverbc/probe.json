@@ -1,21 +1,21 @@
 {
-  "at": "2027-01-02T09:00:21+00:00",
+  "at": "2027-01-02T09:13:53+00:00",
   "center": "49.2812,-123.1187",
   "radius": {
     "15": {
-      "events": 367,
+      "events": 364,
       "rooms": 34,
       "towns": {
-        "Vancouver": 356,
+        "Vancouver": 353,
         "Coquitlam": 5,
         "Richmond": 4,
         "Burnaby": 1,
         "Surrey": 1
       },
       "top_rooms": {
-        "Commodore Ballroom": 65,
+        "Commodore Ballroom": 64,
         "The Pearl": 53,
-        "Fortune Sound Club": 28,
+        "Fortune Sound Club": 27,
         "Hollywood Theatre": 21,
         "Queen Elizabeth Theatre": 20,
         "Rogers Arena": 20,
@@ -23,8 +23,8 @@
         "The Fox Cabaret": 17,
         "Orpheum Theatre": 14,
         "Vogue Theatre": 13,
-        "Celebrities Nightclub": 11,
         "The Centre in Vancouver": 11,
+        "Celebrities Nightclub": 10,
         "Celebrities": 9,
         "PNE Forum": 7,
         "UBC - Doug Mitchell Thunderbird Sports Centre": 7,
@@ -50,19 +50,19 @@
       }
     },
     "25": {
-      "events": 369,
+      "events": 366,
       "rooms": 35,
       "towns": {
-        "Vancouver": 356,
+        "Vancouver": 353,
         "Coquitlam": 5,
         "Richmond": 4,
         "Surrey": 3,
         "Burnaby": 1
       },
       "top_rooms": {
-        "Commodore Ballroom": 65,
+        "Commodore Ballroom": 64,
         "The Pearl": 53,
-        "Fortune Sound Club": 28,
+        "Fortune Sound Club": 27,
         "Hollywood Theatre": 21,
         "Queen Elizabeth Theatre": 20,
         "Rogers Arena": 20,
@@ -70,8 +70,8 @@
         "The Fox Cabaret": 17,
         "Orpheum Theatre": 14,
         "Vogue Theatre": 13,
-        "Celebrities Nightclub": 11,
         "The Centre in Vancouver": 11,
+        "Celebrities Nightclub": 10,
         "Celebrities": 9,
         "PNE Forum": 7,
         "UBC - Doug Mitchell Thunderbird Sports Centre": 7,
@@ -98,19 +98,19 @@
       }
     },
     "35": {
-      "events": 369,
+      "events": 366,
       "rooms": 35,
       "towns": {
-        "Vancouver": 356,
+        "Vancouver": 353,
         "Coquitlam": 5,
         "Richmond": 4,
         "Surrey": 3,
         "Burnaby": 1
       },
       "top_rooms": {
-        "Commodore Ballroom": 65,
+        "Commodore Ballroom": 64,
         "The Pearl": 53,
-        "Fortune Sound Club": 28,
+        "Fortune Sound Club": 27,
         "Hollywood Theatre": 21,
         "Queen Elizabeth Theatre": 20,
         "Rogers Arena": 20,
@@ -118,8 +118,8 @@
         "The Fox Cabaret": 17,
         "Orpheum Theatre": 14,
         "Vogue Theatre": 13,
-        "Celebrities Nightclub": 11,
         "The Centre in Vancouver": 11,
+        "Celebrities Nightclub": 10,
         "Celebrities": 9,
         "PNE Forum": 7,
         "UBC - Doug Mitchell Thunderbird Sports Centre": 7,
@@ -148,964 +148,496 @@
   },
   "aeg_ids": [],
   "captures": {
-    "commodore": {
-      "url": "https://www.commodoreballroom.com/shows",
-      "error": "ChallengeError: challenge status 429 from https://www.commodoreballroom.com/shows"
-    },
-    "vogue": {
-      "url": "https://voguetheatre.com/events/",
-      "bytes": 18258,
+    "a1-city": {
+      "url": "https://gateway.admitone.com/embed/live-events?city=Vancouver",
+      "bytes": 56850,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "vogue2": {
-      "url": "https://www.voguetheatre.com/",
-      "bytes": 28747,
+    "a1-vogue": {
+      "url": "https://gateway.admitone.com/embed/live-events?venueId=5f2c38d8b49c2246483017d7",
+      "bytes": 32064,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "rickshaw": {
-      "url": "https://rickshawtheatre.com/",
-      "bytes": 132153,
+    "guilt-t": {
+      "url": "https://tockify.com/api/ngevent?max=200&calname=guiltandcompany&startms=1798848000000",
+      "bytes": 197708,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "rickshaw-shows": {
-      "url": "https://rickshawtheatre.com/shows/",
-      "error": "TLSHTTPError: HTTP 404 from https://rickshawtheatre.com/shows/"
-    },
-    "fox": {
-      "url": "https://www.foxcabaret.com/monthly-calendar-list",
-      "bytes": 513426,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "fox-home": {
-      "url": "https://www.foxcabaret.com/",
-      "bytes": 295745,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "eventbrite.com",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "biltmore": {
-      "url": "https://www.biltmorecabaret.com/",
-      "bytes": 24756,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "biltmore-ev": {
-      "url": "https://www.biltmorecabaret.com/event/",
-      "bytes": 19615,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "pearl": {
-      "url": "https://thepearlvancouver.com/",
-      "bytes": 422468,
-      "via": "plain",
-      "hints": [
-        "ticketweb.com"
-      ],
-      "aeg_ids": []
-    },
-    "pearl-all": {
-      "url": "https://thepearlvancouver.com/all-events/",
-      "error": "TLSHTTPError: HTTP 404 from https://thepearlvancouver.com/all-events/"
-    },
-    "cobalt": {
-      "url": "https://www.cobaltcabaret.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.cobaltcabaret.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
-    },
-    "cobalt2": {
-      "url": "https://www.thecobalt.ca/",
-      "bytes": 148319,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "hollywood": {
-      "url": "https://www.hollywoodtheatre.ca/events",
-      "bytes": 107146,
-      "via": "plain",
-      "hints": [
-        "opendate.io"
-      ],
-      "aeg_ids": []
-    },
-    "hollywood2": {
-      "url": "https://hollywoodtheatre.ca/",
-      "bytes": 49249,
-      "via": "plain",
-      "hints": [
-        "opendate.io"
-      ],
-      "aeg_ids": []
-    },
-    "rio": {
-      "url": "https://riotheatre.ca/calendar/",
-      "bytes": 122155,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "fortune": {
-      "url": "https://www.fortunesoundclub.com/",
-      "bytes": 322945,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "fortune-ev": {
-      "url": "https://www.fortunesoundclub.com/events",
-      "bytes": 928044,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "celebrities": {
-      "url": "https://www.celebritiesnightclub.com/events",
-      "bytes": 614607,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "google.com/calendar",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "village": {
-      "url": "https://www.villagestudios.ca/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.villagestudios.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
-    },
-    "guilt": {
-      "url": "https://www.guiltandcompany.com/",
-      "bytes": 118340,
+    "second-t": {
+      "url": "https://tockify.com/api/ngevent?max=200&calname=2ndfloorgastown&startms=1798848000000",
+      "bytes": 34440,
       "via": "plain",
       "hints": [
         "tockify"
       ],
       "aeg_ids": []
     },
-    "guilt-cal": {
-      "url": "https://www.guiltandcompany.com/live-shows/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.guiltandcompany.com/live-shows/"
-    },
-    "frankies": {
-      "url": "https://www.frankiesjazzclub.ca/",
-      "bytes": 83775,
-      "via": "tls",
+    "roxy-j": {
+      "url": "https://www.roxyvan.com/events?format=json",
+      "bytes": 96814,
+      "via": "plain",
       "hints": [
-        "turntabletickets"
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "frankies-cj": {
-      "url": "https://www.coastaljazz.ca/venue/frankies-jazz-club/",
-      "bytes": 164225,
+    "heatley-j": {
+      "url": "https://heatley.ca/events-calendar?format=json",
+      "bytes": 20247,
       "via": "plain",
       "hints": [
-        "eventbrite.com",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "heatley-b": {
+      "url": "https://heatley.ca/events-calendar",
+      "bytes": 175986,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "ship-j": {
+      "url": "https://www.thepaintedship.ca/events?format=json",
+      "bytes": 137336,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "ship-b": {
+      "url": "https://www.thepaintedship.ca/events",
+      "bytes": 323311,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
         "google.com/calendar",
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "coastal": {
-      "url": "https://www.coastaljazz.ca/wp-json/tribe/events/v1/events?per_page=50",
-      "bytes": 213,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "roxy": {
-      "url": "https://www.roxyvan.com/",
-      "bytes": 122273,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
         "squarespace"
       ],
       "aeg_ids": []
     },
-    "roxy2": {
-      "url": "https://theroxy.ca/",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'theroxy.ca'. See https://curl.se/libcurl/c/libcurl-errors.ht"
-    },
-    "wise": {
-      "url": "https://wisehall.ca/events/",
-      "error": "TLSHTTPError: HTTP 404 from https://wisehall.ca/events/"
-    },
-    "wise-home": {
-      "url": "https://www.wisehall.ca/",
-      "bytes": 605239,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "redgate": {
-      "url": "https://redgate.at.org/",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'redgate.at.org'. See https://curl.se/libcurl/c/libcurl-error"
-    },
-    "redgate2": {
-      "url": "https://redgate.tv/",
-      "bytes": 8418,
+    "redgate-t": {
+      "url": "https://redgate.tv/tickets/",
+      "bytes": 14737,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "second": {
-      "url": "https://www.waterstreetcafe.ca/2nd-floor-gastown",
-      "bytes": 59359,
-      "via": "plain",
-      "hints": [
-        "tockify"
-      ],
-      "aeg_ids": []
-    },
-    "second2": {
-      "url": "https://www.2ndfloorgastown.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "tyrant": {
-      "url": "https://www.tyrantstudios.com/",
-      "bytes": 152616,
-      "via": "plain",
-      "hints": [
-        "google.com/calendar"
-      ],
-      "aeg_ids": []
-    },
-    "tyrant-ev": {
-      "url": "https://www.tyrantstudios.com/events",
-      "error": "TLSHTTPError: HTTP 404 from https://www.tyrantstudios.com/events"
-    },
-    "heatley": {
-      "url": "https://heatley.ca/",
-      "bytes": 138546,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "heatley-mu": {
-      "url": "https://www.theheatley.ca/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.theheatley.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
-    },
-    "rogue": {
-      "url": "https://www.roguefolk.bc.ca/concerts/",
-      "bytes": 55564,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "rogue2": {
-      "url": "https://roguefolk.bc.ca/",
-      "bytes": 27308,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "ironworks": {
-      "url": "https://www.theironworks.ca/performance-room",
-      "error": "TLSHTTPError: HTTP 401 from https://www.theironworks.ca/performance-room"
-    },
-    "paintedship": {
-      "url": "https://www.thepaintedship.ca/",
-      "bytes": 195620,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "motn": {
-      "url": "https://themotn.com/",
-      "bytes": 3193,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "motn-ev": {
-      "url": "https://themotn.com/events",
-      "bytes": 3193,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "lanalous": {
-      "url": "https://www.lanalous.com/",
-      "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to www.lanalous.com:443. Se"
-    },
-    "greenauto": {
-      "url": "https://www.greenauto.ca/",
-      "bytes": 19689,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "bullys": {
-      "url": "https://www.bullysstudios.com/",
-      "error": "ChallengeError: challenge status 403 from https://www.bullysstudios.com/"
-    },
-    "bullys2": {
-      "url": "https://www.bullysstudios.ca/",
-      "bytes": 1369269,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "waldorf": {
-      "url": "https://www.atthewaldorf.com/",
-      "bytes": 2165035,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "waldorf2": {
-      "url": "https://www.waldorfhotel.com/",
-      "bytes": 27038,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "princeton": {
-      "url": "https://www.princetonpub.com/",
-      "bytes": 12476,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "princeton2": {
-      "url": "https://theprincetonpub.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: theprincetonpub.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
-    },
-    "patspub": {
-      "url": "https://www.patspub.ca/",
-      "bytes": 232297,
-      "via": "plain",
-      "hints": [
-        "tribe-events"
-      ],
-      "aeg_ids": []
-    },
-    "corkys": {
-      "url": "https://www.corkysirishpub.com/",
-      "bytes": 316957,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "astoria": {
-      "url": "https://www.astoriapub.ca/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.astoriapub.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more"
-    },
-    "pub340": {
-      "url": "https://www.pub340.ca/",
-      "error": "TLSHTTPError: HTTP 522 from https://www.pub340.ca/"
-    },
-    "portside": {
-      "url": "https://theportsidepub.com/",
-      "bytes": 95035,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "american": {
-      "url": "https://www.theamericanvancouver.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.theamericanvancouver.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html fir"
-    },
-    "american2": {
-      "url": "https://americanvancouver.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: americanvancouver.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
-    },
-    "key": {
-      "url": "https://www.thekeyvancouver.com/",
-      "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to www.thekeyvancouver.com:"
-    },
-    "harbour": {
-      "url": "https://www.harbourconventioncentre.com/",
-      "bytes": 82773,
+    "harbour-c": {
+      "url": "https://www.harbourconventioncentre.com/calendar",
+      "bytes": 37720,
       "via": "plain",
       "hints": [
         "tixr.com"
       ],
       "aeg_ids": []
     },
-    "harbour2": {
-      "url": "https://www.hec.events/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.hec.events (DNS server returned general failure). See https://curl.se/libcurl/c/libcurl-errors.html fir"
-    },
-    "beaumont": {
-      "url": "https://www.thebeaumontstudios.com/",
-      "bytes": 135303,
+    "infidels-j": {
+      "url": "https://theinfidelsjazz.ca/wp-json/tribe/events/v1/events?per_page=50",
+      "bytes": 285450,
       "via": "plain",
       "hints": [
-        "wp-json/tribe"
+        "eventbrite.com"
       ],
       "aeg_ids": []
     },
-    "beaumont2": {
-      "url": "https://thebeaumontstudios.com/events/",
-      "bytes": 143644,
-      "via": "plain",
-      "hints": [
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "bluelight": {
-      "url": "https://www.bluelightstudio.ca/",
-      "bytes": 366712,
+    "beaumont-j": {
+      "url": "https://thebeaumontstudios.com/wp-json/tribe/events/v1/events?per_page=50",
+      "bytes": 17074,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "paintedlady": {
-      "url": "https://www.paintedladyrecords.com/",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.paintedladyrecords.com'. See https://curl.se/libcurl/c/l"
-    },
-    "hargrove": {
-      "url": "https://www.thehargrove.ca/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.thehargrove.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mor"
-    },
-    "northcountry": {
-      "url": "https://www.northcountryclub.ca/",
-      "bytes": 27617,
+    "portside-c": {
+      "url": "https://theportsidepub.com/calendar/",
+      "bytes": 121271,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "backstage": {
-      "url": "https://www.thebackstagelounge.com/",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.thebackstagelounge.com'. See https://curl.se/libcurl/c/l"
-    },
-    "backstage2": {
-      "url": "https://backstagelounge.com/",
-      "bytes": 33411,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "keefer": {
-      "url": "https://www.thekeeferbar.com/",
-      "bytes": 55200,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "anza": {
-      "url": "https://www.anzaclub.org/",
-      "bytes": 121804,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "anza-ev": {
-      "url": "https://www.anzaclub.org/events",
-      "bytes": 98510,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "cultch": {
-      "url": "https://thecultch.com/whats-on/",
-      "bytes": 357226,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "chan": {
-      "url": "https://chancentre.com/events/",
-      "error": "ChallengeError: challenge status 403 from https://chancentre.com/events/"
-    },
-    "chan2": {
-      "url": "https://chancentre.com/whats-on/",
-      "error": "ChallengeError: challenge status 403 from https://chancentre.com/whats-on/"
-    },
-    "vso": {
-      "url": "https://www.vancouversymphony.ca/concerts/",
-      "bytes": 559298,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "civic": {
-      "url": "https://vancouvercivictheatres.com/events/",
-      "bytes": 18621,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "pne": {
-      "url": "https://www.pne.ca/events/",
-      "bytes": 320359,
-      "via": "plain",
-      "hints": [
-        "google.com/calendar",
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "arch": {
-      "url": "https://www.freedommobilearch.ca/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.freedommobilearch.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first f"
-    },
-    "rogers": {
-      "url": "https://rogersarena.com/events/",
-      "bytes": 1619820,
-      "via": "plain",
-      "hints": [
-        "google.com/calendar",
-        "squarespace",
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "bcplace": {
-      "url": "https://www.bcplace.com/events",
-      "bytes": 181681,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "thunderbird": {
-      "url": "https://thunderbirdarena.ubc.ca/",
-      "bytes": 72703,
-      "via": "plain",
-      "hints": [
-        "tribe-events",
-        "wp-json/tribe"
-      ],
-      "aeg_ids": []
-    },
-    "malkin": {
-      "url": "https://malkinbowl.com/",
-      "bytes": 99763,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "riverrock": {
-      "url": "https://www.riverrock.com/entertainment",
-      "error": "TLSHTTPError: HTTP 404 from https://www.riverrock.com/entertainment"
-    },
-    "gccv": {
-      "url": "https://casinos.greatcanadian.com/vancouver/shows/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: casinos.greatcanadian.com (DNS server returned answer with no data). See https://curl.se/libcurl/c/libcurl-"
-    },
-    "gccv2": {
-      "url": "https://www.greatcanadiancasinovancouver.com/entertainment",
-      "bytes": 745732,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "bell": {
-      "url": "https://www.bellperformingartscentre.com/events",
-      "error": "TLSHTTPError: HTTP 511 from https://www.bellperformingartscentre.com/events"
-    },
-    "centennial": {
-      "url": "https://www.nvrc.ca/centennial-theatre/whats-on",
-      "bytes": 149303,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "capilano": {
-      "url": "https://www.capilanou.ca/centre/",
-      "bytes": 186556,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "kaymeek": {
-      "url": "https://www.kaymeek.com/whats-on",
-      "bytes": 168465,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "massey": {
-      "url": "https://masseytheatre.com/events/",
-      "bytes": 111765,
-      "via": "plain",
-      "hints": [
-        "tribe-events"
-      ],
-      "aeg_ids": []
-    },
-    "massey2": {
-      "url": "https://www.masseytheatre.com/",
-      "bytes": 123495,
-      "via": "plain",
-      "hints": [
-        "tribe-events"
-      ],
-      "aeg_ids": []
-    },
-    "anvil": {
-      "url": "https://anvilcentre.ca/whats-on/",
-      "error": "TLSHTTPError: HTTP 404 from https://anvilcentre.ca/whats-on/"
-    },
-    "anvil-t": {
-      "url": "https://www.anviltheatre.ca/",
-      "bytes": 140857,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "columbia": {
-      "url": "https://thecolumbia.ca/",
-      "bytes": 116668,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "evergreen": {
-      "url": "https://evergreenculturalcentre.ca/whats-on/",
-      "error": "TLSHTTPError: HTTP 404 from https://evergreenculturalcentre.ca/whats-on/"
-    },
-    "inlet": {
-      "url": "https://www.portmoody.ca/en/arts-and-events/inlet-theatre.aspx",
-      "error": "TLSHTTPError: HTTP 404 from https://www.portmoody.ca/en/arts-and-events/inlet-theatre.aspx"
-    },
-    "shadbolt": {
-      "url": "https://www.burnaby.ca/recreation-and-arts/arts-and-culture-facilities/shadbolt-centre-for-the-arts",
-      "bytes": 110701,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "shadbolt2": {
-      "url": "https://tickets.shadboltcentre.com/",
-      "bytes": 1117,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "admiral": {
-      "url": "https://www.admiralburnaby.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.admiralburnaby.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for"
-    },
-    "bluefrog": {
-      "url": "https://www.bluefrogstudios.ca/",
-      "bytes": 406289,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "bluefrog-ev": {
-      "url": "https://www.bluefrogstudios.ca/events",
-      "error": "TLSHTTPError: HTTP 404 from https://www.bluefrogstudios.ca/events"
-    },
-    "bluefrog-tix": {
-      "url": "https://tickets.bluefrogstudios.ca/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: tickets.bluefrogstudios.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first"
-    },
-    "bez": {
-      "url": "https://bezartshub.com/",
-      "bytes": 278092,
-      "via": "plain",
-      "hints": [
-        "squarespace",
-        "squarespace",
-        "squarespace"
-      ],
-      "aeg_ids": []
-    },
-    "bez-ev": {
-      "url": "https://bezartshub.com/events/",
-      "error": "TLSHTTPError: HTTP 404 from https://bezartshub.com/events/"
-    },
-    "actarts": {
-      "url": "https://theactmapleridge.org/shows",
-      "error": "TLSHTTPError: HTTP 404 from https://theactmapleridge.org/shows"
-    },
-    "gateway": {
-      "url": "https://www.gatewaytheatre.com/whats-on",
-      "error": "TLSHTTPError: HTTP 404 from https://www.gatewaytheatre.com/whats-on"
-    },
-    "northvanjazz": {
-      "url": "https://jazzvancouver.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "infidels": {
-      "url": "https://www.theinfidelsjazz.ca/",
-      "bytes": 127026,
+    "anza-j": {
+      "url": "https://www.anzaclub.org/new-events?format=json",
+      "bytes": 465776,
       "via": "plain",
       "hints": [
         "eventbrite.com",
-        "wp-json/tribe"
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "infidels2": {
-      "url": "https://www.theinfidelsjazz.com/",
-      "bytes": 2963,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "cellar": {
-      "url": "https://www.cellarlive.com/",
-      "bytes": 563319,
+    "anza-e": {
+      "url": "https://www.anzaclub.org/events-1?format=json",
+      "bytes": 42827,
       "via": "plain",
       "hints": [
-        "static.wixstatic"
+        "squarespace"
       ],
       "aeg_ids": []
     },
-    "cmc": {
-      "url": "https://cmccanada.org/event/",
-      "bytes": 2283100,
+    "tyrant-t": {
+      "url": "https://www.tyrantstudios.com/tickets-schedule",
+      "bytes": 0,
+      "via": "frames",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "afterdark-g": {
+      "url": "https://calendar.google.com/calendar/ical/comedy2go.ca%40gmail.com/public/basic.ics",
+      "bytes": 2941646,
       "via": "plain",
       "hints": [
-        "google.com/calendar",
-        "squarespace",
-        "tribe-events",
-        "wp-json/tribe"
+        "eventbrite.com"
       ],
       "aeg_ids": []
     },
-    "newmusic": {
-      "url": "https://newmusic.org/events/",
-      "bytes": 336199,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "nowsociety": {
-      "url": "https://nowsociety.org/events/",
-      "error": "TLSHTTPError: HTTP 400 from https://nowsociety.org/events/"
-    },
-    "westernfront": {
-      "url": "https://westernfront.ca/events/",
-      "error": "TLSHTTPError: HTTP 404 from https://westernfront.ca/events/"
-    },
-    "christchurch": {
-      "url": "https://thecathedral.ca/concerts",
-      "error": "TLSHTTPError: HTTP 404 from https://thecathedral.ca/concerts"
-    },
-    "bluesociety": {
-      "url": "https://www.whiterockblues.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.whiterockblues.com (DNS server returned general failure). See https://curl.se/libcurl/c/libcurl-errors."
-    },
-    "houseofcomedy": {
-      "url": "https://bc.houseofcomedy.net/",
-      "error": "ChallengeError: challenge status 403 from https://bc.houseofcomedy.net/"
-    },
-    "houseofcomedy2": {
-      "url": "https://bctickets.houseofcomedy.net/",
-      "bytes": 42569,
-      "via": "plain",
-      "hints": [
-        "showclix",
-        "showclix"
-      ],
-      "aeg_ids": []
-    },
-    "houseofcomedy3": {
-      "url": "https://bc.houseofcomedy.net/shows",
-      "error": "ChallengeError: challenge status 403 from https://bc.houseofcomedy.net/shows"
-    },
-    "yukyuks": {
-      "url": "https://www.yukyuks.com/vancouver",
-      "bytes": 78452,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "comicstrip": {
-      "url": "https://thecomicstrip.ca/",
-      "error": "ChallengeError: challenge status 403 from https://thecomicstrip.ca/"
-    },
-    "lmg": {
-      "url": "https://littlemountaingallery.ca/schedule/",
-      "bytes": 170806,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "improv": {
-      "url": "https://theimprovcentre.ca/",
-      "bytes": 171967,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "improv-sh": {
-      "url": "https://theimprovcentre.ca/shows/",
-      "bytes": 137648,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "comedydept": {
-      "url": "https://www.thecomedydepartment.com/",
-      "bytes": 168114,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "comedydept-sh": {
-      "url": "https://www.thecomedydepartment.com/shows",
-      "bytes": 164729,
-      "via": "tls",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "showcellar": {
-      "url": "https://www.theshowcellar.com/",
-      "bytes": 904933,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "afterdark": {
-      "url": "https://comedyafterdark.ca/",
-      "bytes": 128866,
+    "afterdark-u": {
+      "url": "https://comedyafterdark.ca/upcoming-shows",
+      "bytes": 137791,
       "via": "plain",
       "hints": [
         "google.com/calendar"
       ],
       "aeg_ids": []
     },
-    "chillpill": {
-      "url": "https://www.chillpillcomedy.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "jokers": {
-      "url": "https://www.jokerscanada.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.jokerscanada.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for m"
-    },
-    "tightrope": {
-      "url": "https://www.tightropetheatre.com/",
-      "bytes": 1487842,
-      "via": "plain",
-      "hints": [
-        "static.wixstatic"
-      ],
-      "aeg_ids": []
-    },
-    "chinacloud": {
-      "url": "https://www.chinacloud.ca/",
-      "error": "SSLError: Failed to perform, curl: (35) Recv failure: Connection reset by peer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "heroeswelcome": {
-      "url": "https://heroswelcome.ca/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: heroswelcome.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more d"
-    },
-    "jfl": {
-      "url": "https://jflvancouver.com/",
-      "bytes": 159967,
+    "jfl-t": {
+      "url": "https://jflvancouver.com/tickets/",
+      "bytes": 287994,
       "via": "plain",
       "hints": [
         "wp-json/tribe"
       ],
       "aeg_ids": []
     },
-    "performanceworks": {
-      "url": "https://www.performanceworks.ca/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.performanceworks.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first fo"
+    "donegals-s": {
+      "url": "https://www.spothopperapp.com/api/spots/891323/events",
+      "bytes": 219805,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
     },
-    "granville": {
-      "url": "https://granvilleisland.com/events",
-      "error": "ChallengeError: challenge status 403 from https://granvilleisland.com/events"
+    "donegals-l": {
+      "url": "https://donegals.pub/live-music",
+      "bytes": 378293,
+      "via": "plain",
+      "hints": [
+        "spothopperapp"
+      ],
+      "aeg_ids": []
     },
-    "revue": {
-      "url": "https://www.artsclub.com/",
-      "bytes": 33411,
+    "rio-b": {
+      "url": "https://riotheatre.ca/calendar/",
+      "bytes": 150372,
+      "via": "browser",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "bluefrog-p": {
+      "url": "https://bluefrogstudios.ca/collections/concerts/products.json?limit=250",
+      "bytes": 68555,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "firehall": {
-      "url": "https://firehallartscentre.ca/shows/",
-      "error": "TLSHTTPError: HTTP 404 from https://firehallartscentre.ca/shows/"
+    "civic-b": {
+      "url": "https://vancouvercivictheatres.com/events/",
+      "bytes": 46884,
+      "via": "browser",
+      "hints": [
+        "universe.com"
+      ],
+      "aeg_ids": []
     },
-    "parker": {
-      "url": "https://www.parkerstreetstudios.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.parkerstreetstudios.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html firs"
+    "improv-m": {
+      "url": "https://theimprovcentre.ca/monthly-calendar/",
+      "bytes": 96358,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
     },
-    "industrial": {
-      "url": "https://www.industrial236.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.industrial236.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for "
+    "improv-mb": {
+      "url": "https://theimprovcentre.ca/monthly-calendar/",
+      "bytes": 120425,
+      "via": "browser",
+      "hints": [],
+      "aeg_ids": []
     },
-    "guiltyrevel": {
-      "url": "https://www.revelroom.ca/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "bag": {
+      "url": "https://brackendaleartgallery.com/whats-happening/",
+      "bytes": 148,
+      "via": "browser",
+      "hints": [],
+      "aeg_ids": []
     },
-    "yaletownbrew": {
-      "url": "https://www.mjg.ca/yaletown/",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.mjg.ca'. See https://curl.se/libcurl/c/libcurl-errors.ht"
+    "massey-j": {
+      "url": "https://www.masseytheatre.com/wp-json/tribe/events/v1/events?per_page=50",
+      "error": "TLSHTTPError: HTTP 404 from https://www.masseytheatre.com/wp-json/tribe/events/v1/events?per_page=50"
     },
-    "lbvenue": {
-      "url": "https://lidopub.ca/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: lidopub.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more detail"
+    "bluelight-e": {
+      "url": "https://www.eventbrite.ca/o/blue-light-sessions-and-jumpattack-records-11058569886",
+      "bytes": 223991,
+      "via": "plain",
+      "hints": [
+        "eventbrite.com"
+      ],
+      "aeg_ids": []
     },
-    "lido": {
-      "url": "https://www.thelido.ca/",
-      "bytes": 215715,
+    "cobalt-j": {
+      "url": "https://www.thecobalt.ca/calendar?format=json",
+      "bytes": 369464,
+      "via": "plain",
+      "hints": [
+        "eventbrite.com",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "cobalt-b": {
+      "url": "https://www.thecobalt.ca/calendar",
+      "bytes": 455997,
+      "via": "browser",
+      "hints": [
+        "squarespace",
+        "squarespace",
+        "eventbrite.com",
+        "google.com/calendar",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "wise-b": {
+      "url": "https://www.wisehall.ca/",
+      "bytes": 0,
+      "via": "frames",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "motn-b": {
+      "url": "https://themotn.com/",
+      "bytes": 3648,
+      "via": "browser",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "waldorf-b": {
+      "url": "https://www.atthewaldorf.com/",
+      "bytes": 2188751,
+      "via": "browser",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "showcellar-b": {
+      "url": "https://www.theshowcellar.com/",
+      "bytes": 919782,
+      "via": "browser",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "tightrope-b": {
+      "url": "https://www.tightropetheatre.com/",
+      "bytes": 1554324,
+      "via": "browser",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "bullys-b": {
+      "url": "https://www.bullysstudios.ca/",
+      "bytes": 1376864,
+      "via": "browser",
+      "hints": [
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "chwk-b": {
+      "url": "https://www.chilliwackculturalcentre.ca/events",
+      "bytes": 206206,
+      "via": "browser",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "pne-j": {
+      "url": "https://www.pne.ca/wp-json/tribe/events/v1/events?per_page=50",
+      "error": "ConnectionError: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    },
+    "rogers-j": {
+      "url": "https://rogersarena.com/wp-json/tribe/events/v1/events?per_page=50",
+      "bytes": 273546,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "frankies-t": {
+      "url": "https://frankiesjazzclub.turntabletickets.com/",
+      "bytes": 67079,
+      "via": "plain",
+      "hints": [
+        "turntabletickets"
+      ],
+      "aeg_ids": []
+    },
+    "fox-j": {
+      "url": "https://www.foxcabaret.com/monthly-calendar-list?format=json",
+      "bytes": 2118789,
+      "via": "plain",
+      "hints": [
+        "eventbrite.com",
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "fortune-j": {
+      "url": "https://www.fortunesoundclub.com/events?format=json",
+      "bytes": 666107,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "celebs-j": {
+      "url": "https://www.celebritiesnightclub.com/events?format=json",
+      "bytes": 590034,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "malkin-j": {
+      "url": "https://malkinbowl.com/?format=json",
+      "bytes": 36820,
+      "via": "plain",
+      "hints": [
+        "squarespace"
+      ],
+      "aeg_ids": []
+    },
+    "vso-b": {
+      "url": "https://www.vancouversymphony.ca/concerts/",
+      "bytes": 616215,
+      "via": "browser",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "bez-j": {
+      "url": "https://bezartshub.com/events?format=json",
+      "error": "TLSHTTPError: HTTP 404 from https://bezartshub.com/events?format=json"
+    },
+    "lmg-full": {
+      "url": "https://littlemountaingallery.ca/full-calendar/",
+      "error": "ChallengeError: challenge status 202 from https://littlemountaingallery.ca/full-calendar/"
+    },
+    "kaymeek-c": {
+      "url": "https://kaymeek.com/events/calendar/",
+      "error": "ChallengeError: challenge signature 'One moment' from https://kaymeek.com/events/calendar/"
+    },
+    "capu": {
+      "url": "https://www.capilanou.ca/centre/whats-on/",
+      "error": "TLSHTTPError: HTTP 404 from https://www.capilanou.ca/centre/whats-on/"
+    },
+    "showcellar-e": {
+      "url": "https://www.theshowcellar.com/events",
+      "bytes": 861507,
+      "via": "browser",
+      "hints": [
+        "eventim",
+        "static.wixstatic"
+      ],
+      "aeg_ids": []
+    },
+    "jokers-s": {
+      "url": "https://www.showpass.com/o/jokers-canada/",
+      "error": "TLSHTTPError: HTTP 404 from https://www.showpass.com/o/jokers-canada/"
+    },
+    "key-s": {
+      "url": "https://www.showpass.com/o/the-key-vancouver/",
+      "error": "TLSHTTPError: HTTP 404 from https://www.showpass.com/o/the-key-vancouver/"
+    },
+    "lanalous-h": {
+      "url": "https://lanalous.com/",
+      "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to lanalous.com:443. See ht"
+    },
+    "lanalous-p": {
+      "url": "http://www.lanalous.com/",
+      "error": "ChallengeError: challenge status 403 from http://www.lanalous.com/"
+    },
+    "bell-e": {
+      "url": "https://www.bellperformingartscentre.com/",
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.bellperformingartscentre.com/"
+    },
+    "massey-l": {
+      "url": "https://www.masseytheatre.com/events/category/theatre-events/",
+      "bytes": 127307,
+      "via": "plain",
+      "hints": [
+        "tribe-events"
+      ],
+      "aeg_ids": []
+    },
+    "songkick1": {
+      "url": "https://www.songkick.com/metro-areas/27398-canada-vancouver",
+      "bytes": 252916,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "mimi": {
+      "url": "https://www.thecomedydepartment.com/shows/",
+      "error": "ChallengeError: challenge status 202 from https://www.thecomedydepartment.com/shows/"
+    },
+    "timbre-a": {
+      "url": "https://www.timbreconcerts.com/shows",
+      "bytes": 144321,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "modo-v": {
+      "url": "https://www.modo-live.com/shows",
+      "error": "TLSHTTPError: HTTP 404 from https://www.modo-live.com/shows"
+    },
+    "mrg": {
+      "url": "https://themrggroup.com/",
+      "bytes": 55444,
+      "via": "plain",
+      "hints": [],
+      "aeg_ids": []
+    },
+    "casino-r": {
+      "url": "https://www.riverrock.com/",
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.riverrock.com/"
+    },
+    "coastal-e": {
+      "url": "https://www.coastaljazz.ca/events/",
+      "error": "ChallengeError: challenge signature 'One moment' from https://www.coastaljazz.ca/events/"
+    },
+    "evo": {
+      "url": "https://evergreenculturalcentre.ca/events/",
+      "error": "ChallengeError: challenge signature 'One moment' from https://evergreenculturalcentre.ca/events/"
+    },
+    "act": {
+      "url": "https://theactmapleridge.org/",
+      "bytes": 273252,
       "via": "plain",
       "hints": [
         "squarespace",
@@ -1114,164 +646,61 @@
       ],
       "aeg_ids": []
     },
-    "pianobar": {
-      "url": "https://www.pianoprojectvancouver.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.pianoprojectvancouver.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html fi"
-    },
-    "amber": {
-      "url": "https://ra.co/clubs/267226",
-      "error": "ChallengeError: challenge status 403 from https://ra.co/clubs/267226"
-    },
-    "mrpresents": {
-      "url": "https://www.mrgconcerts.com/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.mrgconcerts.com/"
-    },
-    "mrg-live": {
-      "url": "https://mrglive.com/calendar/",
-      "error": "TLSHTTPError: HTTP 404 from https://mrglive.com/calendar/"
-    },
-    "timbre": {
-      "url": "https://www.timbreconcerts.com/",
-      "bytes": 70219,
+    "gateway-h": {
+      "url": "https://www.gatewaytheatre.com/",
+      "bytes": 99777,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "timbre-ev": {
-      "url": "https://timbreconcerts.com/events",
-      "error": "TLSHTTPError: HTTP 404 from https://timbreconcerts.com/events"
+    "inlet-h": {
+      "url": "https://www.portmoody.ca/inlettheatre",
+      "error": "TLSHTTPError: HTTP 404 from https://www.portmoody.ca/inlettheatre"
     },
-    "livenation": {
-      "url": "https://www.livenation.com/venue/KovZpZAE6AJA/commodore-ballroom-events",
-      "bytes": 197545,
-      "via": "plain",
-      "hints": [
-        "eventim",
-        "eventim",
-        "ticketmaster.com"
-      ],
-      "aeg_ids": []
-    },
-    "modo": {
-      "url": "https://www.modo-live.com/",
-      "bytes": 1479703,
+    "surrey-c": {
+      "url": "https://tickets.surrey.ca/",
+      "bytes": 2231,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "modo2": {
-      "url": "https://www.modo-live.com/calendar",
-      "error": "TLSHTTPError: HTTP 404 from https://www.modo-live.com/calendar"
-    },
-    "blueprint": {
-      "url": "https://blueprintlive.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: blueprintlive.com (DNS server returned answer with no data). See https://curl.se/libcurl/c/libcurl-errors.h"
-    },
-    "invisibleorange": {
-      "url": "https://invisibleorange.com/",
-      "error": "ChallengeError: challenge status 403 from https://invisibleorange.com/"
-    },
-    "thisisblueprint": {
-      "url": "https://thisisblueprint.com/events",
-      "bytes": 264053,
+    "westernfront-h": {
+      "url": "https://westernfront.ca/",
+      "bytes": 18339,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "straight": {
-      "url": "https://www.straight.com/listings/music",
-      "bytes": 45751,
+    "sidewinder": {
+      "url": "https://www.clovedalerodeo.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.clovedalerodeo.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for"
+    },
+    "nightowl": {
+      "url": "https://www.comedydept.com/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.comedydept.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mor"
+    },
+    "calabash": {
+      "url": "https://www.calabashbistro.com/",
+      "error": "TLSHTTPError: HTTP 404 from https://www.calabashbistro.com/"
+    },
+    "revel": {
+      "url": "https://revelroom.ca/",
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    },
+    "blarney": {
+      "url": "https://theblarneystone.ca/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: theblarneystone.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mor"
+    },
+    "doolins": {
+      "url": "https://www.doolins.ca/",
+      "bytes": 124456,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
-    "lowermainland": {
-      "url": "https://www.vancouverpunkshows.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.vancouverpunkshows.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first"
-    },
-    "nsnbrewery": {
-      "url": "https://www.taphouseguildford.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.taphouseguildford.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first "
-    },
-    "donegals": {
-      "url": "https://donegals.pub/",
-      "bytes": 389049,
-      "via": "plain",
-      "hints": [
-        "spothopperapp"
-      ],
-      "aeg_ids": []
-    },
-    "westbeach": {
-      "url": "https://www.westbeachbarandgrill.com/",
-      "error": "ChallengeError: challenge status 403 from https://www.westbeachbarandgrill.com/"
-    },
-    "cloverdale": {
-      "url": "https://surreycivictheatres.ca/shows/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: surreycivictheatres.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for"
-    },
-    "clarke": {
-      "url": "https://www.clarketheatre.ca/",
-      "error": "ChallengeError: challenge status 403 from https://www.clarketheatre.ca/"
-    },
-    "abbey": {
-      "url": "https://www.abbeyartscentre.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.abbeyartscentre.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first fo"
-    },
-    "tradex": {
-      "url": "https://www.tradex.ca/",
-      "bytes": 260314,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "abbycentre": {
-      "url": "https://www.abbotsfordcentre.ca/events",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.abbotsfordcentre.ca'. See https://curl.se/libcurl/c/libc"
-    },
-    "chwk": {
-      "url": "https://www.chilliwackculturalcentre.ca/events",
-      "bytes": 30237,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "brackendale": {
-      "url": "https://brackendaleartgallery.com/",
-      "bytes": 164510,
-      "via": "tls",
-      "hints": [
-        "eventbrite.com",
-        "tribe-events"
-      ],
-      "aeg_ids": []
-    },
-    "tricksters": {
-      "url": "https://www.trickstershideout.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.trickstershideout.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first "
-    },
-    "squamish": {
-      "url": "https://www.thesquamishartscouncil.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.thesquamishartscouncil.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html f"
-    },
-    "deerlake": {
-      "url": "https://www.burnabybluesfestival.com/",
-      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL: no alternative certificate subject name matches target hostname 'www.burnabybluesfestival.com'. See https://curl.se/libcurl/c"
-    },
-    "folkfest": {
-      "url": "https://thefestival.bc.ca/",
-      "bytes": 171409,
-      "via": "plain",
-      "hints": [],
-      "aeg_ids": []
-    },
-    "mural": {
-      "url": "https://vanmuralfest.ca/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-    },
-    "skookum": {
-      "url": "https://skookumfestival.com/",
-      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: skookumfestival.com (DNS server returned general failure). See https://curl.se/libcurl/c/libcurl-errors.htm"
+    "lionsden": {
+      "url": "https://www.lionsdencafe.ca/",
+      "error": "DNSError: Failed to perform, curl: (6) Could not resolve host: www.lionsdencafe.ca (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for mo"
     }
   }
 }

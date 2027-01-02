@@ -1,0 +1,651 @@
+
+
+<html>
+  <head>
+    <title>Red Gate Arts Society • Red Gate TV</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+    <link rel="icon" type="image/x-icon" href="/files/img/logo.e3d32af140ee.png">
+
+    <style>
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+body, h1, h2, h3, h4, p, figure, blockquote, dl, dd {
+  margin: 0;
+}
+ul[role='list'], ol[role='list'] {
+  list-style: none;
+}
+html:focus-within {
+  scroll-behavior: smooth,
+}
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+}
+img, picture {
+  max-width: 100%;
+  display: block;
+}
+input, button, textarea, select {
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent rgba(255, 255, 255, 0.2);
+}
+*::-webkit-scrollbar {
+    width: 8px;
+    background-color: transparent;
+}
+*::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background: rgba(255,0,0,0.3);
+}
+::selection {
+  background-color: #e42c2a;
+}
+body{
+  background-color:#000;
+  color:#fff;
+  padding:0;
+  margin:0;
+  text-rendering: optimizeSpeed;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  font-size: 16px;
+  padding: 0;
+  margin: 0;
+}
+
+
+.register-form {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px 16px 16px;
+}
+.register-form h2{
+  margin-bottom: 32px;
+  text-align: center;
+}
+.register-form .helptext{
+  opacity:0.5;
+  font-size:12px;
+}
+.register-form label{
+  display:block;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+.register-form label[for="id_receives_emails"]{
+  display: inline-block;
+  margin-top: 16px;
+}
+.register-form input{
+  background-color:#222;
+  color:#fff;
+  border:none;
+  padding: 10px;
+  width:100%;
+}
+.register-form input#id_receives_emails {
+  width:auto;
+}
+.register-form input[disabled]{
+  opacity:0.5;
+  cursor: not-allowed;
+}
+.register-form input:focus{
+  outline: 1px solid #e42c2a;
+}
+.register-form input[type="submit"]{
+  background-color:#333;
+  color:#fff;
+  border:none;
+  padding: 10px;
+  cursor: pointer;
+}
+.register-form .errorlist {
+  list-style: none;
+  margin: 0;
+  font-size: 12px;
+  font-weight: bold;
+  background-color: rgba(228, 44, 42, 0.5);
+  padding: 4px 6px;
+}
+.register-form p {
+  text-align: right;
+  font-size: 12px;
+  margin-top: 16px;
+}
+.register-form a {
+  color: #e42c2a;
+}
+
+
+nav ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+}
+nav ul li {
+  margin-right: 12px;
+}
+nav ul li:last-child {
+  margin-right: 0;
+}
+nav ul a {
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: .5s border-bottom-color;
+}
+nav ul a:hover {
+  border-bottom-color: #fff;
+}
+.logo {
+  max-height: 32px;
+}
+nav-home ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+}
+nav-home ul li {
+  margin-right: 24px;
+}
+nav-home ul li:last-child {
+  margin-right: 0;
+}
+nav-home ul a {
+  color: #fff;
+  font-weight: bold;
+  font-size: large;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: .5s border-bottom-color;
+}
+nav-home ul a:hover {
+  border-bottom-color: #fff;
+}
+nav-home {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9;
+}
+.logo-home {
+  max-height: 64px;
+}
+div.main {
+	margin:0 auto; 
+	margin-top:10px; 
+	margin-left:100px;
+	margin-right:100px; 	 
+	background: rgba(0, 0, 0, 0.75); 
+	padding:25px;
+	color:white;
+	font-family: "Helvetica Neue", Arial, FreeSans, sans-serif;
+	font-size: large;
+	font-weight: bold;
+	line-height: 1.5em;
+}
+@media (max-width: 599px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  nav {
+    position: relative;
+    opacity: 1;
+  }
+	div.main {
+		margin:0 auto;  	 
+		background: rgba(0, 0, 0, 0.75); 
+		padding:5px;
+		color:white;
+		font-family: "Helvetica Neue", Arial, FreeSans, sans-serif;
+		font-size: large;
+		font-weight: bold;
+		line-height: 1.5em;
+	}
+}
+div.main a {
+	color:#FFFF99;
+	text-decoration: none;
+}
+div.main a:hover {
+	text-decoration: underline;
+}
+.footer {
+  margin-left:100px;
+	margin-right:100px; 	 
+	background: rgba(0, 0, 0, 0.75); 
+	padding:25px;
+  padding-top:0;
+	color:white;
+	font-family: "Helvetica Neue", Arial, FreeSans, sans-serif;
+	font-size: large;
+	font-weight: bold;
+	line-height: 1.5em;
+}
+.footer a {
+	color:#FFFF99;
+	text-decoration: none;
+}
+.footer a:hover {
+	text-decoration: underline;
+}
+
+
+#topic-form input:focus, #topic-form textarea:focus, #post-form input:focus, #post-form textarea:focus { outline: 1px solid #e42c2a; }
+#board { max-width: 80ch; margin: auto; }
+#topic-title, #topic-txt, #post-txt { background-color: hsl(0, 0%, 15%); color: white; width: 100%; border: 0px; }
+#topic-title, #topic-txt, #topic-img, #post-txt, #post-img { margin-bottom: 0.25em; }
+#post-btn { width: 100%; padding: 5px; border: none; background-color: #333; color: #fff; cursor: pointer; }
+.topic:nth-child(even), .post:nth-child(even) { background-color: #333 }
+.topic:nth-child(odd), .post:nth-child(odd)  { background-color: black; }
+.topic, .post { display: flex; flex-direction: column; margin-bottom: 0.5em; }
+.topic-heading, .post-heading { font-size: medium; }
+.topic-heading-l, .post-heading-l { margin-left: 0.5em; font-weight: bold; text-decoration: underline; }
+.topic-heading-r, .post-heading-r { float: right; margin-right: 0.5em; }
+.topic-content, .post-content { padding: 0.5em; }
+.topic-content > p, .post-content > p { word-wrap: break-word; font-size: large; }
+.topic-content > img, .post-content > img { max-width: 500px; width: 100%; margin: auto; padding-top: 0.5em; }
+.topic-footer, post-footer { font-size: smaller; }
+.topic-title > a {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: .5s border-bottom-color;
+}
+.topic-title > a:hover { border-bottom-color: #fff; }
+.quote-btn, .edit-btn {
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: .5s border-bottom-color;
+}
+.quote-btn:hover, .edit-btn:hover { cursor: pointer; border-bottom-color: #fff; }
+.edit-btn { float: right; margin-right: 1.0em; }
+.quote-btn { float: right; margin-right: 0.5em; }
+.delete-btn { background: none; border: none; color: #fff; cursor: pointer; }
+.edit-btn, .quote-btn, .delete-btn { font-size: small; }
+.delete-form { margin: 0 0 0 0.25em; }
+.pagination { max-width: 80ch; margin: auto; }
+.step-links { display: flex; text-align: center; justify-content: space-between; }
+.step-links > span > a {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: .5s border-bottom-color;
+}
+.step-links > span > a:hover { border-bottom-color: #fff; }
+</style>
+    
+  </head>
+
+  <body>
+    <nav><ul>
+      <li><a href="/"><img class="logo" src="/files/img/logo.e3d32af140ee.png"></a></li>
+      
+      <li><a href="/tickets/">Tickets</a></li>
+      <li><a href="/merch/">Merch</a></li>
+      
+      <li><a href="/tickets/#contact">Contact</a></li>
+      <li><a href="/login/">Login</a></li>
+      
+      
+      
+      
+    </ul></nav>
+    
+<div class="content">
+	<div class="main">
+		<h1>Upcoming Events: Advance Tickets </h1>
+		<p>&nbsp;</p>
+		<h3>Please note: all advance tickets are "will call": your name will be on a list at the door</h3>
+		<p>&nbsp;</p>
+		<p>&nbsp;</p>
+		<table border="0" width="60%">
+		
+			<tr><td>
+    
+    <a name="Seaglow" />
+    <a href="https://www.paypal.com/ncp/payment/8KF85D6ZA3GDJ" />
+    <h2>Friday January 1st: Seaglow</h2>
+    
+    <h3>$15 advance, $20 at the door</h3>
+    
+    <h3>Doors at 8 PM</h3>
+    
+    
+    <h3>with Semi, Lotophage, and April</h3>
+    
+    <p>
+        <b>Please note: all advance tickets are "will call": your name will be on a list at the door</b>
+    </p>
+</td></tr>
+
+<tr><td align="center">
+    
+    <a href="https://www.paypal.com/ncp/payment/8KF85D6ZA3GDJ">
+      <img style="padding:0px 20px 0px 0px; height: auto; margin-top: 1.5em;" src="/media/posters/Jan_1_Seaglow_Semi_Lotophage_April_.png" />
+    </a>
+    
+</td></tr>
+
+			<tr><td>
+				<hr width="50%" />
+			</td></tr>
+			<tr><td align="center">
+				<hr width="75%"/>
+				•
+				<hr width="90%"/>
+				•
+				<hr />
+				•
+				<hr />
+				•
+				<hr width="90%"/>
+				•
+				<hr width="75%"/>
+			</td></tr>
+			<tr><td>
+				<hr width="50%"/>
+				<p>&nbsp;</p>
+				<p>&nbsp;</p>  
+			</td></tr>
+		
+			<tr><td>
+    
+    <a name="PHROG" />
+    <a href="https://www.paypal.com/ncp/payment/XV4USRA5BA6EE" />
+    <h2>Sunday January 3rd: PHROG</h2>
+    
+    <h3>$15 advance, $20 at the door</h3>
+    
+    <h3>Doors at 8 PM</h3>
+    
+    
+    <h3>with BLEAKO&#x27;S NUCLEAR DISCO, PRINCESS AVENUE, LONELY CROWD</h3>
+    
+    <p>
+        <b>Please note: all advance tickets are "will call": your name will be on a list at the door</b>
+    </p>
+</td></tr>
+
+<tr><td align="center">
+    
+    <a href="https://www.paypal.com/ncp/payment/XV4USRA5BA6EE">
+      <img style="padding:0px 20px 0px 0px; height: auto; margin-top: 1.5em;" src="/media/posters/jan_3_nuclear_disco_phrog_princess_avenue_lonely_crowd.png" />
+    </a>
+    
+</td></tr>
+
+			<tr><td>
+				<hr width="50%" />
+			</td></tr>
+			<tr><td align="center">
+				<hr width="75%"/>
+				•
+				<hr width="90%"/>
+				•
+				<hr />
+				•
+				<hr />
+				•
+				<hr width="90%"/>
+				•
+				<hr width="75%"/>
+			</td></tr>
+			<tr><td>
+				<hr width="50%"/>
+				<p>&nbsp;</p>
+				<p>&nbsp;</p>  
+			</td></tr>
+		
+			<tr><td>
+    
+    <a name="Anna Isabella" />
+    <a href="https://www.paypal.com/ncp/payment/EWSG7PTCP7JHN" />
+    <h2>Thursday January 7th: Anna Isabella</h2>
+    
+    <h3>$15</h3>
+    
+    <h3>Doors at 8 PM</h3>
+    
+    
+    <h3>with Emma Alves, Haleluya Hailu, and Drew Storey</h3>
+    
+    <p>
+        <b>Please note: all advance tickets are "will call": your name will be on a list at the door</b>
+    </p>
+</td></tr>
+
+<tr><td align="center">
+    
+    <a href="https://www.paypal.com/ncp/payment/EWSG7PTCP7JHN">
+      <img style="padding:0px 20px 0px 0px; height: auto; margin-top: 1.5em;" src="/media/posters/jan_7_emma_alves_haleluya_hailu.png" />
+    </a>
+    
+</td></tr>
+
+			<tr><td>
+				<hr width="50%" />
+			</td></tr>
+			<tr><td align="center">
+				<hr width="75%"/>
+				•
+				<hr width="90%"/>
+				•
+				<hr />
+				•
+				<hr />
+				•
+				<hr width="90%"/>
+				•
+				<hr width="75%"/>
+			</td></tr>
+			<tr><td>
+				<hr width="50%"/>
+				<p>&nbsp;</p>
+				<p>&nbsp;</p>  
+			</td></tr>
+		
+			<tr><td>
+    
+    <a name="Avo Gustavo" />
+    <a href="https://www.paypal.com/ncp/payment/VYBGZJEZYQJMJ" />
+    <h2>Sunday January 10th: Avo Gustavo</h2>
+    
+    <h3>$15</h3>
+    
+    <h3>Doors at 8 PM</h3>
+    
+    
+    <h3>with BoarNaNa, Pinetree Square, Rain</h3>
+    
+    <p>
+        <b>Please note: all advance tickets are "will call": your name will be on a list at the door</b>
+    </p>
+</td></tr>
+
+<tr><td align="center">
+    
+    <a href="https://www.paypal.com/ncp/payment/VYBGZJEZYQJMJ">
+      <img style="padding:0px 20px 0px 0px; height: auto; margin-top: 1.5em;" src="/media/posters/Jan_10_Avo_Gustavo_Pinetree_Square_Boarnana_Rain.png" />
+    </a>
+    
+</td></tr>
+
+			<tr><td>
+				<hr width="50%" />
+			</td></tr>
+			<tr><td align="center">
+				<hr width="75%"/>
+				•
+				<hr width="90%"/>
+				•
+				<hr />
+				•
+				<hr />
+				•
+				<hr width="90%"/>
+				•
+				<hr width="75%"/>
+			</td></tr>
+			<tr><td>
+				<hr width="50%"/>
+				<p>&nbsp;</p>
+				<p>&nbsp;</p>  
+			</td></tr>
+		
+			<tr><td>
+    
+    <a name="DULF fundraiser" />
+    <a href="https://www.paypal.com/ncp/payment/5U7CP8PDBX6F6" />
+    <h2>Friday January 22nd: DULF fundraiser</h2>
+    
+    <h3>$20</h3>
+    
+    <h3>Doors at 8 PM</h3>
+    
+    
+    <h3>with Emma Goldman, Jisei, Taking Tiger Mountain, Disruptions</h3>
+    
+    <p>
+        <b>Please note: all advance tickets are "will call": your name will be on a list at the door</b>
+    </p>
+</td></tr>
+
+<tr><td align="center">
+    
+    <a href="https://www.paypal.com/ncp/payment/5U7CP8PDBX6F6">
+      <img style="padding:0px 20px 0px 0px; height: auto; margin-top: 1.5em;" src="/media/posters/Jan_22_Taking_Tiger_Mountain.jpeg" />
+    </a>
+    
+</td></tr>
+
+			<tr><td>
+				<hr width="50%" />
+			</td></tr>
+			<tr><td align="center">
+				<hr width="75%"/>
+				•
+				<hr width="90%"/>
+				•
+				<hr />
+				•
+				<hr />
+				•
+				<hr width="90%"/>
+				•
+				<hr width="75%"/>
+			</td></tr>
+			<tr><td>
+				<hr width="50%"/>
+				<p>&nbsp;</p>
+				<p>&nbsp;</p>  
+			</td></tr>
+		
+			<tr><td>
+    
+    <a name="Twinn" />
+    <a href="https://www.paypal.com/ncp/payment/KS44FH76MX48A" />
+    <h2>Sunday January 24th: Twinn</h2>
+    
+    <h3>$15 advance, $20 at the door</h3>
+    
+    <h3>Doors at 8 PM</h3>
+    
+    
+    <h3>with Wage Gap, Hail Mary, Gooner Patrol</h3>
+    
+    <p>
+        <b>Please note: all advance tickets are "will call": your name will be on a list at the door</b>
+    </p>
+</td></tr>
+
+<tr><td align="center">
+    
+    <a href="https://www.paypal.com/ncp/payment/KS44FH76MX48A">
+      <img style="padding:0px 20px 0px 0px; height: auto; margin-top: 1.5em;" src="/media/posters/jan_24_Twinn_Wage_Gap_Hail_Mary_Gooner_Patrol.png" />
+    </a>
+    
+</td></tr>
+
+			<tr><td>
+				<hr width="50%" />
+			</td></tr>
+			<tr><td align="center">
+				<hr width="75%"/>
+				•
+				<hr width="90%"/>
+				•
+				<hr />
+				•
+				<hr />
+				•
+				<hr width="90%"/>
+				•
+				<hr width="75%"/>
+			</td></tr>
+			<tr><td>
+				<hr width="50%"/>
+				<p>&nbsp;</p>
+				<p>&nbsp;</p>  
+			</td></tr>
+		
+		</table>
+		<p>&nbsp;</p>
+		<p>&nbsp;</p>
+		<table border="0" width="100%"><tr>
+		<td align="center">
+			<img src="/files/img/rgas.logo.sm.ddbeb8cc33c6.png" style="max-width:25%; height: auto; margin-top: 1.5em;">
+			<br />
+			<img src="/files/img/CoV-CulturalServices-White-Logo.2270d2be76aa.png" style="max-width:25%; height: auto; margin-top: 1.5em;">
+			<br />
+			<img src="/files/img/creativebc_bcid_H_white.63b414eaf038.png" style="max-width:25%; height: auto; margin-top: 1.5em;">
+		</td</tr>
+		</table>
+	</div>
+</div>
+
+    <div class="footer">
+  <a name="contact" />	
+  <p style="text-align:center">
+    Red Gate Arts Society
+    <br />
+    1965 Main St. Vancouver BC V5T3C1
+    <br />
+    General inquiries: redgateartssociety@gmail.com
+    <br />
+    Booking inquiries: redgatebooking@gmail.com
+  </p>
+</div>
+
+  </body>
+</html>
