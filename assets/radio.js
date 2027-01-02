@@ -31,8 +31,11 @@
   // Only bands with a show still to come this month; each one carries that show.
   function build(rows){
     var t = cityToday(), end = t.slice(0, 7) + '-31', next = {};
-    sortShows(state.shows.filter(function(s){ return s.date >= t && s.date <= end; })).forEach(function(s){ showActs(s).forEach(function(a){ var k = key(a); if(!next[k]) next[k] = s; }); });
-    return rows.map(function(r){ var s = next[key(r[0])]; return s ? { band: r[0], id: r[1], show: s } : null; }).filter(Boolean);
+    var up = sortShows(state.shows.filter(function(s){ return s.date >= t && s.date <= end; }));
+    up.forEach(function(s){ showActs(s).forEach(function(a){ var k = key(a); if(!next[k]) next[k] = s; }); });
+    // "The Briefs & The Drowns" can be read as one act, so a longer name is also looked for inside the titles.
+    var inTitle = function(n){ n = n.toLowerCase(); return n.length > 9 && n.indexOf(' ') > 0 && up.find(function(s){ return (' ' + s.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ').indexOf(' ' + n + ' ') >= 0 && !/tribute|music of/i.test(s.title); }); };
+    return rows.map(function(r){ var s = next[key(r[0])] || inTitle(r[0]); return s ? { band: r[0], id: r[1], show: s } : null; }).filter(Boolean);
   }
   function when(s){ var d = new Date(s.date + 'T12:00:00'); return s.date === cityToday() ? 'Tonight' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
   function href(s){ return '#/show/' + encodeURIComponent(s._slug || makeSlug(s)); }
