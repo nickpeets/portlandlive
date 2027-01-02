@@ -138,7 +138,8 @@ footer a{color:var(--cream);line-height:2.1}
 """
 
 _TIME_RE = re.compile(r"^\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m?\.?", re.I)
-_ADDR_RE = re.compile(r"^(?P<street>.+?),\s*(?P<city>[^,]+?),\s*(?P<state>[A-Z]{2})\b\s*(?P<zip>\d{5})?")
+_ADDR_RE = re.compile(r"^(?P<street>.+?),\s*(?P<city>[^,]+?),\s*(?P<state>[A-Z]{2})\b\s*(?P<zip>\d{5}|[A-Z]\d[A-Z] ?\d[A-Z]\d)?")
+_CA = {"BC", "AB", "SK", "MB", "ON", "QC", "NS", "NB", "NL", "PE"}
 
 
 def esc(x):
@@ -179,9 +180,10 @@ def postal(address, venue):
     m = _ADDR_RE.match(address or "")
     if not m:
         return {"@type": "PostalAddress", "streetAddress": address or venue,
-                "addressLocality": "§CITY§", "addressRegion": "§REGION§", "addressCountry": "US"}
+                "addressLocality": "§TOWN§", "addressRegion": "§REGION§", "addressCountry": "§COUNTRY§"}
     a = {"@type": "PostalAddress", "streetAddress": m["street"].strip(),
-         "addressLocality": m["city"].strip(), "addressRegion": m["state"], "addressCountry": "US"}
+         "addressLocality": m["city"].strip(), "addressRegion": m["state"],
+         "addressCountry": "CA" if m["state"] in _CA else "US"}
     if m["zip"]:
         a["postalCode"] = m["zip"]
     return a
@@ -387,6 +389,10 @@ class Pages:
     def localize(self, html):
         if self.city.endswith(" Area"):   # "in the Bay Area"
             html = re.sub("(?i)\\b(in|from|for|around) \u00a7CITY\u00a7", "\\1 the \u00a7CITY\u00a7", html)
+        # Vancouver BC carries its province in its name, since there is another Vancouver by Portland: "Vancouver, BC" once, not twice.
+        town = self.city[:-len(self.region) - 1] if self.region and self.city.endswith(" " + self.region) else self.city
+        html = html.replace("\u00a7CITY\u00a7, \u00a7REGION\u00a7", f"{town}, {self.region}").replace("\u00a7TOWN\u00a7", town)
+        html = html.replace("\u00a7COUNTRY\u00a7", "CA" if self.region in _CA else "US").replace("\u00a7MONEY\u00a7", "CAD" if self.region in _CA else "USD")
         html = html.replace("\u00a7CITY\u00a7", self.city).replace("\u00a7REGION\u00a7", self.region)
         if self.noindex and '<meta name="robots"' not in html:
             html = html.replace("<head>", '<head><meta name="robots" content="noindex, nofollow">', 1)
@@ -428,11 +434,11 @@ class Pages:
                      "availability": "https://schema.org/SoldOut" if s.get("soldOut") else "https://schema.org/InStock"}
             p = s.get("price") or ""
             if p.strip().lower() == "free":
-                offer.update(price="0", priceCurrency="USD")
+                offer.update(price="0", priceCurrency="§MONEY§")
             else:
                 m = re.search(r"\$(\d+(?:\.\d\d)?)", p)
                 if m:
-                    offer.update(price=m.group(1), priceCurrency="USD")
+                    offer.update(price=m.group(1), priceCurrency="§MONEY§")
             ev["offers"] = offer
         return ev
 

@@ -3618,8 +3618,11 @@ const CITIES = {
   den: { code: 'DEN', name: 'Denver', base: '/denver', state: 'CO', region: 'Colorado', tz: 'America/Denver' },
   lax: { code: 'LAX', name: 'Los Angeles', base: '/losangeles', state: 'CA', region: 'California', tz: 'America/Los_Angeles' },
   slc: { code: 'SLC', name: 'Salt Lake City', base: '/saltlakecity', state: 'UT', region: 'Utah', tz: 'America/Denver' },
-  yvr: { code: 'YVR', name: 'Vancouver BC', base: '/vancouverbc', state: 'BC', region: 'British Columbia', tz: 'America/Vancouver' }
+  yvr: { code: 'YVR', name: 'Vancouver BC', base: '/vancouverbc', state: 'BC', region: 'British Columbia', tz: 'America/Vancouver', country: 'CA' }
 };
+// "Seattle, WA"; Vancouver BC has its province in its name (there is a Vancouver by Portland too), so it is said once: "Vancouver, BC".
+function cityTown(){ const c = CITIES[currentCity()]; return c.name.replace(new RegExp(' ' + c.state + '$'), ''); }
+function cityPlace(){ return cityTown() + ', ' + CITIES[currentCity()].state; }
 // "in Seattle", but "in the Bay Area" (Jan 1 2027): use this after a small word, and .name alone everywhere else.
 function cityThe(c){ c = c || currentCity(); return (/\bArea$/.test(CITIES[c].name) ? 'the ' : '') + CITIES[c].name; }
 // The clock "tonight" is read from: the city being looked at, not the reader's phone and not always Portland's.
@@ -6838,7 +6841,7 @@ function renderShowNotFound(wrap, slug){
 // page is also what affiliate reviewers look for.
 const STATIC_PAGES = {
   about: {title: 'About & FAQ', html:
-    '<p>Rain Or Shows is a guide to live music in ' + cityThe() + ', ' + CITIES[currentCity()].region + '. Every night, every venue we can find \u2014 arenas to dive bars \u2014 in one place.</p>'
+    '<p>Rain Or Shows is a guide to live music in ' + (CITIES[currentCity()].country ? cityTown() : cityThe()) + ', ' + CITIES[currentCity()].region + '. Every night, every venue we can find \u2014 arenas to dive bars \u2014 in one place.</p>'
   + '<p>Shows come from the venues and Ticketmaster. Times, ages and prices come from the venue. Always confirm with the venue before heading out \u2014 things change.</p>'
   + '<p><strong>Miracles</strong> are spare tickets given away free, never sold. <strong>Nick\u2019s Picks</strong> are shows Nick thinks are worth your night. <strong>Stubs</strong> are your own record of where you\u2019ve been.</p>'
   // FAQ (Dec 31 2026, Nick: promoted shows should be findable "wherever we have FAQs", never asked for in the listings).
@@ -6921,7 +6924,7 @@ function renderSubmitRoute(){
     // These appear the moment the typed venue isn't one on file.
     + '<div class="sub-newvenue" id="subNewVenue" hidden>'
     +   '<p class="sub-hint">New room for us. Where is it?</p>'
-    +   '<label>Address<input type="text" name="address" maxlength="160" placeholder="Street address, ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].state + '"></label>'
+    +   '<label>Address<input type="text" name="address" maxlength="160" placeholder="Street address, ' + cityPlace() + '"></label>'
     +   '<label>Neighborhood<input type="text" name="neighborhood" list="subHoods" maxlength="60" placeholder="e.g. Buckman, St. Johns, Multnomah Village">'
     +   '<datalist id="subHoods">' + hoods.map(function(h){ return '<option value="' + esc(h) + '">'; }).join('') + '</datalist></label>'
     + '</div>'
@@ -7460,7 +7463,7 @@ function reportSignupCity(){
     if(!sb || !state._signedIn || !state._uid || localStorage.getItem(key)) return;
     let j = null; try{ j = JSON.parse(localStorage.getItem('ros:join') || 'null'); }catch(_){}
     if(!j || !CITIES[j.city] || Date.now() - j.at > 36e5) j = null;
-    const city = j ? j.city : currentCity(), letter = j ? j.letter !== false : true;
+    const city = j ? j.city : currentCity(), letter = j ? j.letter !== false : !CITIES[city].country;   // Canada's email law: only someone who ticked the box
     Promise.resolve(sb.rpc('newsletter_city_signup', { p_city: city, p_letter: letter }))
       .then(function(r){
         if(!r || r.error) return;
@@ -9195,7 +9198,7 @@ function mapsHref(address, venue){
   if(isOnlineVenue(venue)) return '';
   var q = (address && String(address).trim())
     ? String(address)
-    : (venue ? String(venue) + ', ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].state : '');
+    : (venue ? String(venue) + ', ' + cityPlace() : '');
   if(!q) return '';
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 }
@@ -9258,9 +9261,11 @@ function resaleIsSecond(show){
   return !!(show && !resaleIsMain(show)
     && /^https:\/\/vivid-seats\.pxf\.io\//.test(show.resaleUrl || ''));
 }
+// The resale catalog's prices are in US dollars: said out loud in a city that pays in its own (Vancouver BC, Jan 2 2027).
+function usd(){ return CITIES[currentCity()].country ? 'US$' : '$'; }
 function resaleBtnText(show){
   const n = Math.round(parseFloat(show.resaleFrom));
-  return 'Resale tickets' + (n > 0 ? ' from $' + n : '');
+  return 'Resale tickets' + (n > 0 ? ' from ' + usd() + n : '');
 }
 function resaleLine(show){
   const u = (show && show.resaleUrl) || '';
@@ -9283,7 +9288,7 @@ function resaleLine(show){
       + '<div class="aff-note">Resale on Vivid Seats. ' + (tracked ? 'Tickets through these links support Rain Or Shows.' : 'Tickets through this link support Rain Or Shows.') + '</div>'
       + '</div>';
   }
-  const from = show.resaleFrom ? ' \u2014 from $' + esc(String(Math.round(parseFloat(show.resaleFrom)))) : '';
+  const from = show.resaleFrom ? ' \u2014 from ' + usd() + esc(String(Math.round(parseFloat(show.resaleFrom)))) : '';
   return '<div class="resale">'
     + '<a class="resale-link" href="' + esc(u) + '" target="_blank" rel="noopener sponsored">' + (show.soldOut ? 'Sold out \u2014 resale tickets on Vivid Seats' : 'Resale tickets on Vivid Seats') + from + '</a>'
     + '<div class="aff-note">' + (tracked ? 'Tickets through these links support Rain Or Shows.' : 'Tickets through this link support Rain Or Shows.') + '</div>'
@@ -15210,7 +15215,7 @@ async function renderGhostRoute(slug){
   page.innerHTML = ghostScene(g, 'h1')
     + '<div class="gv-sheet"><p class="gv-line">' + esc(g.line) + '</p>'
     + '<div class="gv-spot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500C8 16 5 13.200 5 9.500a7 7 0 0 1 14 0c0 3.700-3 6.500-7 12Z"/><circle cx="12" cy="9.500" r="2.400"/></svg><span>Where it stood<b>' + esc(spot) + '</b></span>'
-    +   (real ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(spot + ', ' + CITIES[currentCity()].name + ', ' + CITIES[currentCity()].state) + '" target="_blank" rel="noopener">See the spot</a>' : '') + '</div>'
+    +   (real ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(spot + ', ' + cityPlace()) + '" target="_blank" rel="noopener">See the spot</a>' : '') + '</div>'
     + '<section class="gv-set"><h2>The story</h2><ol>' + g.facts.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ol>'
     +   '<div class="gv-src">From ' + g.src.map(function(s){ return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(', ') + '</div></section>'
     + '<section class="ghost-there gv-stub"><div class="ghost-there-state">Loading\u2026</div></section>' + ghostShelf(g.slug) + '</div>';
@@ -16409,7 +16414,7 @@ html:not(.ros-app) .mast-join:not([hidden])~.quick-menu{display:none}
 })();
 </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-    <script src="/auth.js?v=20270102a" defer></script>
+    <script src="/auth.js?v=20270102b" defer></script>
 <script>
 // ===== DID YOU MAKE IT? from your going marks (Sep 18 2026) =====
 // The shows you marked "I'm going" whose date has passed and that have no
@@ -20179,7 +20184,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
     var fk = venueFavKey(name), on = state.favorites.has(fk);
     var mh = typeof mapsHref === 'function' ? mapsHref(addr, name) : '';
     var ages = {}; up.forEach(function(s){ if(s.age) ages[/all/i.test(s.age) ? 'All ages' : s.age] = 1; });
-    var meta = [String(addr).replace(new RegExp(',\\s*' + CITIES[currentCity()].name + ',?\\s*' + CITIES[currentCity()].state + '\\b.*$', 'i'), '')].concat(Object.keys(ages).length === 1 ? Object.keys(ages) : []).filter(Boolean).join(' · ');
+    var meta = [String(addr).replace(new RegExp(',\\s*' + cityTown() + ',?\\s*' + CITIES[currentCity()].state + '\\b.*$', 'i'), '')].concat(Object.keys(ages).length === 1 ? Object.keys(ages) : []).filter(Boolean).join(' · ');
     var web = venueSite(name, up);
     var wall = venueWall(up);
     var html = '<div data-ap-vtop><div class="ap-band' + (wall ? ' ap-walled' : '') + '">' + wall + '<div class="ap-kick">Venue' + (hd ? ' · ' + e(hd) : '') + '</div><h2>' + e(name) + '</h2>'

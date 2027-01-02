@@ -123,8 +123,13 @@
     const sel = document.getElementById("authLetterCity"), on = document.getElementById("authLetterOn");
     if (!sel || !on || typeof CITIES === "undefined") return;
     sel.innerHTML = Object.keys(CITIES).map((k) => '<option value="' + k + '">' + CITIES[k].name + "</option>").join("");
-    sel.value = currentCity(); on.checked = true;
+    sel.value = currentCity(); letterTick();
     try { localStorage.removeItem("ros:join"); } catch (_) {}
+  }
+  // Canada's email law (CASL): a box that is already ticked doesn't count as saying yes, so Vancouver's starts empty (Jan 2 2027).
+  function letterTick() {
+    const sel = document.getElementById("authLetterCity"), on = document.getElementById("authLetterOn");
+    on.checked = !(CITIES[sel.value] || {}).country;
   }
   function letterChoice() {
     const sel = document.getElementById("authLetterCity"), on = document.getElementById("authLetterOn");
@@ -134,6 +139,7 @@
     const c = letterChoice(); c.at = Date.now();
     try { localStorage.setItem("ros:join", JSON.stringify(c)); } catch (_) {}
   }
+  { const s = document.getElementById("authLetterCity"); if (s) s.addEventListener("change", letterTick); }
   ["authLetterCity", "authLetterOn"].forEach((id) => { const x = document.getElementById(id); if (x) x.addEventListener("change", letterKeep); });
 
   function openSheet(startMode) {

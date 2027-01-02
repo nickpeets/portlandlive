@@ -237,7 +237,7 @@ def build(shows, make_slug, here, stories=None, today=None, key="portland", labe
     def price(s):
         """The resale line, only where it helps: a sold-out show with a resale link."""
         if s.get("soldOut") and s.get("resaleUrl"):
-            return "Sold out \u00b7 resale tickets" + (f" from ${s['resaleFrom']}" if s.get("resaleFrom") else "")
+            return "Sold out \u00b7 resale tickets" + (f" from {'US' if key == 'vancouverbc' else ''}${s['resaleFrom']}" if s.get("resaleFrom") else "")
         return "Sold out" if s.get("soldOut") else ""
 
     P = []
