@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Eventim USA Queue: You're in line!</title>
+	<!-- include share preview image -->
+	<meta name="description" content="Eventim USA: You're in line!">
+	<meta property="og:title" content="Eventim Queue: You're in line!">
+	<meta property="og:description" content="Eventim Queue: You're in line!">
+	<meta property="og:image" content="/wp-content/themes/eventim-ttf-child/queue/images/queue-cover.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Eventim USA">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:url" content="https://stg-sandboxniki-staging.kinsta.cloud/wp-content/themes/eventim-ttf-child/queue/">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Eventim USA">
+	<meta name="twitter:description" content="Eventim Queue: You're in line!">
+	<meta name="twitter:image" content="/wp-content/themes/eventim-ttf-child/queue/images/queue-cover.jpg">
+	<meta name="theme-color" content="#202876">
+	<!-- include favicons -->
+	<link rel="icon" href="favicon_180.ico" type="image/x-icon">
+	<link rel="shortcut icon" href="favicon_180.ico" type="image/x-icon">
+	<link rel="apple-touch-icon" sizes="180x180" href="https://cdn.vor.us/images/favicon_600.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="https://cdn.vor.us/images/favicon_64.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="https://cdn.vor.us/images/favicon_32.png">
+	<!-- preloading -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-duo-1.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-duo-2.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-2.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-4.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-5.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-9.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-10.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-11.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-12.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-13.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-14.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-15.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-16.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-17.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-duo-18.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-19.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-20.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/Group-32.svg" fetchpriority="high" as="image">
+	<link rel="preload" href="https://cdn.vor.us/images/logo.svg" as="image">
+	<style>
+		:root {
+			--bg: radial-gradient(circle at center, #202876 32%, #002047 100%);
+			--brand: #002047;
+			--outline: #353C75;
+			--accent: #feca27;
+		}
+		* {
+			box-sizing: border-box;
+		}
+		html,
+		body {
+			height: 100%;
+		}
+		body {
+			margin: 0;
+			font-family: "Roboto", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+			font-weight: 300;
+			background-color: #202687;
+			background: var(--bg);
+			color: var(--fg);
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			max-height: 100dvh;
+			max-width: 100dvw;
+			height: 100%;
+			width: 100%;
+		}
+		.padded {
+			max-width: calc(100dvw - 20px);
+		}
+		.wrap {
+			position: relative;
+			width: 99dvw;
+			height: 250px;
+			padding: 10px;
+			overflow: hidden;
+		}
+		.scroller {
+			display: flex;
+			justify-content: flex-end;
+			gap: 0;
+		}
+		.scroller img,
+		.ghost {
+			width: auto;
+			height: 199px;
+			object-fit: contain;
+			flex-shrink: 0;
+			will-change: transform;
+			backface-visibility: hidden;
+			transform: translate3d(0, 0, 0);
+			pointer-events: none;
+			contain: paint;
+		}
+		.scroller img.wide,
+		.ghost img.wide {
+			max-width: 165px;
+			width: 100%;
+		}
+		.ghost {
+			display: none;
+			position: absolute;
+		}
+		header {
+			padding: 32px 40px;
+			max-width: 800px;
+			width: 100%;
+			height: auto;
+			margin: 0 auto 100px;
+			text-align: center;
+			border-radius: 16px;
+			background: #202867;
+			border: 1px solid var(--outline);
+			color: #FFF;
+		}
+		header h1 {
+			color: var(--accent);
+			font-weight: 400;
+			margin: 0;
+			font-size: calc(32px + 1vw);
+		}
+		header p {
+			margin: 0;
+			color: #fff;
+			font-weight: 300;
+			font-size: calc(10px + .5vw);
+			line-height: 1;
+			will-change: opacity;
+			animation: textReveal;
+			animation-delay: 3s;
+			animation-direction: forwards;
+			animation-duration: 1s;
+			animation-iteration-count: 1;
+			animation-fill-mode: both;
+			animation-timing-function: ease-in;
+		}
+		@keyframes textReveal {
+			0% {
+				display: none;
+			}
+			100% {
+				display: block;
+			}
+		}
+		footer {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			padding: 14px 24px 28px;
+			width: 100dvw;
+			margin: 0 auto;
+			position: absolute;
+			bottom: 0;
+		}
+		.footer-left,
+		.footer-right {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+		.logo {
+			width: 100px;
+			height: auto;
+			border-radius: 0;
+			overflow: hidden;
+			display: inline-block;
+		}
+		.logo img {
+			width: 100%;
+			height: auto;
+			object-fit: cover;
+			display: block;
+		}
+		#pauseBtn {
+			appearance: none;
+			border: 3px solid transparent;
+			background: none;
+			padding: 16px 24px !important;
+			line-height: 1;
+			border-radius: 999px;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-weight: 300;
+			font-size: 14px;
+			color: #fff;
+		}
+		#pauseBtn.play-btn {
+			padding: 16px 24px !important;
+			border: 3px solid var(--outline) !important;
+			background: #202867;
+		}
+		@media (max-width: 600px) {
+			header {
+				margin-bottom: 50px;
+			}
+			.scroller img,
+			.ghost {
+				max-width: 100%;
+				max-height: 140px;
+			}
+			footer {
+				padding: 0 .5vh .5vh;
+			}
+		}
+		/* skip link: visually hidden until focused */
+		.skip-link {
+			position: absolute;
+			left: -999px;
+			top: auto;
+			width: 1px;
+			height: 1px;
+			font-weight: 300;
+			overflow: hidden;
+		}
+		.skip-link:focus,
+		.skip-link:active {
+			left: 1rem;
+			top: 1rem;
+			font-size: 1rem;
+			width: auto;
+			height: auto;
+			padding: 1rem 1.5rem;
+			background: #202687;
+			color: #feca27;
+			z-index: 1000;
+			border-radius: 4px;
+			text-decoration: none;
+			animation: textReveal;
+			animation-delay: 0s;
+			animation-direction: forwards;
+			animation-duration: 400ms;
+			animation-iteration-count: 1;
+			animation-fill-mode: both;
+			animation-timing-function: ease-in;
+		}
+		/* visible focus outlines for keyboard users */
+		:focus {
+			outline: 2px solid #616b77;
+			outline-offset: 3px;
+		}
+		:active {
+			outline: 2px solid #feca27;
+			outline-offset: 3px;
+		}
+	</style>
+</head>
+<body>
+	<div class="padded">
+		<a class="skip-link" href="#pauseBtn">Skip to the pause button</a>
+		<header id="message">
+			<h1>You're in line!</h1>
+			<p>Thanks for your patience — we're letting people in a few at a time to keep things running smoothly. This page will refresh automatically when it's your turn. </p>
+		</header>
+		<div class="wrap" id="wrap">
+			<div class="scroller" id="scroller">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-22.svg" alt="" style=""><img loading="lazy" src="https://cdn.vor.us/images/Group-21.svg" alt="" style=""><img class="wide" loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-duo-2.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-20.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-19.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-17.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-16.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-15.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-14.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-11.svg" alt="">
+				<img class="wide" loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-duo-18.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-20.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-19.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-32.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-12.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-13.svg" alt="">
+				<img class="wide" loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-duo-1.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-9.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-34.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-4.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-5.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-31.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-30.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-29.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-28.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-27.svg" alt="">
+				<img class="wide" loading="lazy" src="https://cdn.vor.us/images/Group-duo-26.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-25.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-24.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-23.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-35.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-21.svg" alt="">
+				<img class="wide" loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-duo-2.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-20.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-19.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-33.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-16.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-15.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-14.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-11.svg" alt="">
+				<img class="wide" loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-duo-18.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-20.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-19.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-32.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-12.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-13.svg" alt="">
+				<img class="wide" loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-duo-1.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-9.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-2.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-4.svg" alt="">
+				<img loading="eager" fetchpriority="high" src="https://cdn.vor.us/images/Group-5.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-31.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-30.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-29.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-28.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-34.svg" alt="">
+				<img class="wide" loading="lazy" src="https://cdn.vor.us/images/Group-duo-26.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-25.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-24.svg" alt="">
+				<img loading="lazy" src="https://cdn.vor.us/images/Group-23.svg" alt="" style="visibility: hidden;">
+				
+				
+			</div>
+		<img loading="lazy" src="https://cdn.vor.us/images/Group-23.svg" alt="" class="ghost" style="left: 1268.7px; top: 10px; transform: translate3d(65px, 0px, 0px);"></div>
+	</div>
+	<footer role="contentinfo" aria-label="Animation controls">
+		<div class="footer-left">
+			<span class="logo" aria-label="Site logo">
+				<img fetchpriority="high" src="https://cdn.vor.us/images/logo.svg" alt="Eventim USA">
+			</span>
+		</div>
+		<div class="footer-right">
+			<div id="btnLoop">
+				<button id="pauseBtn" class="btn" type="button" aria-pressed="false" aria-label="Pause the marquee animation" title="Pause/Play"><span>Pause</span><i class="fa fa-pause" aria-hidden="true"></i></button>
+			</div>
+		</div>
+
+	</footer>
+	<script>
+		const wrap = document.getElementById('wrap');
+		const scroller = document.getElementById('scroller');
+		const btn = document.getElementById('btnLoop');
+		// Tuning
+		const SPEED = 1000; // px/sec (gentle)
+		const GAP = 0; // match CSS gap if needed
+		const DELAY_AFTER = 1200; // ms pause between images
+		let running = false;
+		let paused = false;
+		let rafId = null;
+		let delayId = null;
+		function moveRightmostOnce(callback) {
+			const img = scroller.lastElementChild;
+			if (!img) {
+				callback && callback();
+				return;
+			}
+			const wrapRect = wrap.getBoundingClientRect();
+			const imgRect = img.getBoundingClientRect();
+			const ghost = img.cloneNode(true);
+			ghost.classList.add('ghost');
+			ghost.style.left = (imgRect.left - wrapRect.left) + 'px';
+			ghost.style.top = (imgRect.top - wrapRect.top) + 'px';
+			ghost.style.transform = 'translate3d(0,0,0)';
+			wrap.appendChild(ghost);
+			const prevVisibility = img.style.visibility;
+			img.style.visibility = 'hidden';
+			const distance =
+				(wrapRect.right - imgRect.right) + imgRect.width + GAP;
+			let x = 0;
+			let last = performance.now();
+			function step(now) {
+				if (paused) {
+					// keep clock in-sync to avoid jump on resume
+					last = now;
+					rafId = requestAnimationFrame(step);
+					return;
+				}
+				const dt = (now - last) / 1000;
+				last = now;
+				x += SPEED * dt;
+				const snapped = Math.round(x);
+				ghost.style.transform = `translate3d(${snapped}px,0,0)`;
+				if (snapped >= distance) {
+					wrap.removeChild(ghost);
+					scroller.insertBefore(img, scroller.firstElementChild);
+					img.style.visibility = prevVisibility || '';
+					callback && callback();
+					return;
+				}
+				rafId = requestAnimationFrame(step);
+			}
+			rafId = requestAnimationFrame(step);
+		}
+		function next() {
+			if (paused) {
+				// poll until resume, without starting a new move
+				delayId = setTimeout(next, 100);
+				return;
+			}
+			moveRightmostOnce(() => {
+				if (paused) {
+					delayId = setTimeout(next, 100);
+				} else {
+					delayId = setTimeout(next, DELAY_AFTER);
+				}
+			});
+		}
+		function loop() {
+			if (running) return;
+			running = true;
+			next();
+		}
+		// Pause/resume
+		btn.addEventListener('click', () => {
+			paused = !paused;
+			if (!paused) {
+				btn.innerHTML = '<button id="pauseBtn" class="btn pause-btn" type="button" aria-pressed="false" aria-label="Pause the animation" title="Pause/Play"><span>Pause</span><i class="fa fa-pause" aria-hidden="true"></i></button>';
+			} else {
+				btn.innerHTML = '<button id="pauseBtn" class="btn play-btn" type="button" aria-pressed="true" aria-label="Play the animation" title="Pause/Play"><span>Play</span><i class="fa fa-play" aria-hidden="true"></i></button>';
+				if (!rafId && !delayId) next(); // resume loop if needed
+			}
+		});
+		loop();
+	</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;161b06c392b44615833b64f7c05675c3&quot;,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+</body></html>
