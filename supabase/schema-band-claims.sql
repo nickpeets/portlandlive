@@ -1,13 +1,14 @@
--- Band claims, and shirts saved at the merch table (Jan 1 2027).
+-- Band claims, and merch saved at the merch table (Jan 1 2027).
 --
 -- Nick: "the save one is brilliant because that helps merch directors ... know how much to bring", "in conjunction
 -- with the I'm going", and "overkill unless we know the band has merch ... verify when we are verifying the band".
 --
 --   band_claims      a claim sent from a band page. Nick gets an email with a link; Approve verifies the band.
---   band_merch       what a verified band sells. 'shirts' here is what makes the site ask "Want a shirt?".
+--   band_merch       what a verified band sells. Fans are asked about these and nothing else: shirts (with a
+--                    size), records, posters, other. Nick, same day: "why is specific to shirt?"
 --                    Its token is the band's private link to the counts (#/merch/<token>); no sign-in.
---   show_merch_wants one size per person, band and show. Tied to that person's "I'm going": taking that back (or
---                    deleting the account) removes it. The band only ever sees how many of each size.
+--   show_merch_wants one row per person, band, show and kind; only a shirt has a size. Tied to that person's "I'm going": taking that back (or
+--                    deleting the account) removes it. The band only ever sees how many of each.
 --
 -- Nothing is paid here: a fan pays at the merch table.
 --
@@ -48,12 +49,26 @@ create table if not exists public.show_merch_wants (
   show_slug  text not null,
   user_id    uuid not null,
   act_key    text not null references public.band_merch (act_key) on delete cascade,
-  size       text not null check (size in ('S', 'M', 'L', 'XL', '2X')),
+  item       text not null,
+  size       text not null default '',
   created_at timestamptz not null default now(),
-  primary key (show_slug, user_id, act_key),
+  primary key (show_slug, user_id, act_key, item),
+  constraint show_merch_wants_item check (case when item = 'shirts' then size in ('S', 'M', 'L', 'XL', '2X')
+                                               else item in ('records', 'posters', 'other') and size = '' end),
   foreign key (show_slug, user_id) references public.show_attendees (show_slug, user_id)
     on update cascade on delete cascade
 );
+-- The first version of this table held shirts only.
+do $$ begin
+  if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'show_merch_wants' and column_name = 'item') then
+    alter table public.show_merch_wants add column item text not null default 'shirts';
+    alter table public.show_merch_wants alter column item drop default, alter column size set default '',
+      drop constraint show_merch_wants_pkey, add primary key (show_slug, user_id, act_key, item),
+      drop constraint if exists show_merch_wants_size_check,
+      add constraint show_merch_wants_item check (case when item = 'shirts' then size in ('S', 'M', 'L', 'XL', '2X')
+                                                       else item in ('records', 'posters', 'other') and size = '' end);
+  end if;
+end $$;
 create index if not exists show_merch_wants_act_idx on public.show_merch_wants (act_key, show_slug);
 alter table public.show_merch_wants enable row level security;
 revoke all on public.show_merch_wants from anon, authenticated;
@@ -61,9 +76,20 @@ revoke all on public.show_merch_wants from anon, authenticated;
 -- Only the kinds the form offers, each once.
 create or replace function public._merch_items(p text[])
 returns text[] language sql immutable set search_path = public as $$
-  select coalesce(array_agg(k order by k), '{}') from unnest(array['posters', 'records', 'shirts']) k where k = any (coalesce(p, '{}'));
+  select coalesce(array_agg(k order by n), '{}') from unnest(array['shirts', 'records', 'posters', 'other']) with ordinality u(k, n) where k = any (coalesce(p, '{}'));
 $$;
 revoke all on function public._merch_items(text[]) from public, anon, authenticated;
+
+-- "a shirt (and what size), vinyl or a CD, or a poster": what we'll ask fans, for the band's email. Null for nothing.
+create or replace function public._merch_ask(p text[])
+returns text language sql immutable set search_path = public as $$
+  with w as (select n, case k when 'shirts' then 'a shirt (and what size)' when 'records' then 'vinyl or a CD' when 'posters' then 'a poster' else 'any other merch' end as x
+               from unnest(public._merch_items(p)) with ordinality u(k, n))
+  select case count(*) when 0 then null when 1 then max(x)
+              when 2 then string_agg(x, ' or ' order by n)
+              else string_agg(case when n = (select max(n) from w) then 'or ' || x else x end, ', ' order by n) end from w;
+$$;
+revoke all on function public._merch_ask(text[]) from public, anon, authenticated;
 
 -- The form. 'ok' | 'bad' (something missing or malformed) | 'busy' (too many today)
 create or replace function public.band_claim_send(p_key text, p_band text, p_slug text, p_base text,
@@ -120,7 +146,7 @@ grant execute on function public.band_claim_get(uuid, uuid) to anon, authenticat
 -- Approve or say no, once. Returns the claim's status after it, or null for a link we don't know.
 create or replace function public.band_claim_review(p_id uuid, p_token uuid, p_yes boolean)
 returns text language plpgsql security definer set search_path = public as $$
-declare r public.band_claims; v_token uuid; v_shirts boolean; v_subj text; v_body text;
+declare r public.band_claims; v_token uuid; v_ask text; v_subj text; v_body text;
 begin
   select * into r from public.band_claims where id = p_id and token = p_token for update;
   if not found or p_yes is null then return null; end if;
@@ -132,12 +158,12 @@ begin
     on conflict (act_key) do update set verified = true, updated_at = now();
     insert into public.band_merch (act_key, band_name, items) values (r.act_key, r.band_name, r.merch)
     on conflict (act_key) do update set band_name = excluded.band_name, items = excluded.items, updated_at = now()
-    returning token, 'shirts' = any (items) into v_token, v_shirts;
+    returning token, public._merch_ask(items) into v_token, v_ask;
     v_subj := 'You''re verified: ' || r.band_name;
     v_body := '<p style="font-size:20px;font-weight:700;margin:0 0 8px">' || public._ros_esc(r.band_name) || ' is verified</p>'
       || '<p><a href="https://rainorshows.com' || r.base || '/band/' || r.slug || '/">Your page</a> now has the blue raindrop.</p>'
-      || case when v_shirts then '<p>When fans say they''re going to your show, we''ll ask if they want a shirt and what size. This is your private link to the count:</p>'
-              else '<p>Got shirts to sell later? Turn on the shirt question here and we''ll ask fans who are going what size they want:</p>' end
+      || case when v_ask is not null then '<p>When fans say they''re going to your show, we''ll ask if they want ' || v_ask || '. They pay at your table. This is your private link to the count:</p>'
+              else '<p>Got merch to sell later? Pick what you have here, and we''ll ask fans who are going if they want it:</p>' end
       || '<p><a href="https://rainorshows.com/#/merch/' || v_token || '" style="background:#b5562b;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;display:inline-block;font-weight:700">Your merch table</a></p>'
       || '<p>Something on your page wrong or missing? Write to corrections@rainorshows.com.</p>';
   else
@@ -151,67 +177,69 @@ end; $$;
 revoke all on function public.band_claim_review(uuid, uuid, boolean) from public;
 grant execute on function public.band_claim_review(uuid, uuid, boolean) to anon, authenticated;
 
--- Which bands the site asks about shirts for. A row here comes only from an approved claim or a moderator.
-create or replace function public.merch_bands()
-returns table (act_key text) language sql stable security definer set search_path = public as $$
-  select m.act_key from public.band_merch m where 'shirts' = any (m.items);
+-- Which bands the site asks fans about, and for what. A row here comes only from an approved claim or a moderator.
+drop function if exists public.merch_bands();
+create function public.merch_bands()
+returns table (act_key text, items text[]) language sql stable security definer set search_path = public as $$
+  select m.act_key, m.items from public.band_merch m where m.items <> '{}';
 $$;
 revoke all on function public.merch_bands() from public;
 grant execute on function public.merch_bands() to anon, authenticated;
 
--- "Save me one". A null size takes it back. Only for a show you're going to that hasn't passed.
-create or replace function public.merch_want_set(p_slug text, p_key text, p_size text)
+-- "Save me one". The list is everything you want from this band at this show; an empty one takes it all back. Only for
+-- a show you're going to that hasn't passed, and only for what the band sells.
+drop function if exists public.merch_want_set(text, text, text);
+create or replace function public.merch_want_save(p_slug text, p_key text, p_items text[], p_size text)
 returns boolean language plpgsql security definer set search_path = public as $$
+declare v text[] := public._merch_items(p_items);
 begin
   if auth.uid() is null then raise exception 'not signed in' using errcode = 'insufficient_privilege'; end if;
-  if p_size is null then
-    delete from public.show_merch_wants where show_slug = p_slug and user_id = auth.uid() and act_key = p_key;
-    return true;
-  end if;
-  if p_size not in ('S', 'M', 'L', 'XL', '2X')
+  if v <> '{}' and (('shirts' = any (v) and coalesce(p_size, '') not in ('S', 'M', 'L', 'XL', '2X'))
      or coalesce(public._ros_slug_date(p_slug) < (now() at time zone 'America/Los_Angeles')::date, true)
-     or not exists (select 1 from public.merch_bands() b where b.act_key = p_key)
-     or not exists (select 1 from public.show_attendees a where a.show_slug = p_slug and a.user_id = auth.uid()) then return false; end if;
-  insert into public.show_merch_wants (show_slug, user_id, act_key, size) values (p_slug, auth.uid(), p_key, p_size)
-  on conflict (show_slug, user_id, act_key) do update set size = excluded.size;
+     or not exists (select 1 from public.band_merch m where m.act_key = p_key and m.items @> v)
+     or not exists (select 1 from public.show_attendees a where a.show_slug = p_slug and a.user_id = auth.uid())) then return false; end if;
+  delete from public.show_merch_wants where show_slug = p_slug and user_id = auth.uid() and act_key = p_key and item <> all (v);
+  insert into public.show_merch_wants (show_slug, user_id, act_key, item, size)
+  select p_slug, auth.uid(), p_key, k, case when k = 'shirts' then p_size else '' end from unnest(v) k
+  on conflict (show_slug, user_id, act_key, item) do update set size = excluded.size;
   return true;
 end; $$;
-revoke all on function public.merch_want_set(text, text, text) from public, anon;
-grant execute on function public.merch_want_set(text, text, text) to authenticated;
+revoke all on function public.merch_want_save(text, text, text[], text) from public, anon;
+grant execute on function public.merch_want_save(text, text, text[], text) to authenticated;
 
--- Your own saved sizes for one show.
-create or replace function public.merch_want_mine(p_slug text)
-returns table (act_key text, size text) language sql stable security definer set search_path = public as $$
-  select w.act_key, w.size from public.show_merch_wants w where w.show_slug = p_slug and w.user_id = auth.uid();
+-- What you asked for at one show.
+drop function if exists public.merch_want_mine(text);
+create function public.merch_want_mine(p_slug text)
+returns table (act_key text, item text, size text) language sql stable security definer set search_path = public as $$
+  select w.act_key, w.item, w.size from public.show_merch_wants w where w.show_slug = p_slug and w.user_id = auth.uid();
 $$;
 revoke all on function public.merch_want_mine(text) from public, anon;
 grant execute on function public.merch_want_mine(text) to authenticated;
 
--- The band's private page: counts by show and size, never who. Null for a link we don't know.
+-- The band's private page: counts by show, kind and size, never who. Null for a link we don't know.
 create or replace function public.merch_table(p_token uuid)
 returns json language sql stable security definer set search_path = public as $$
   select json_build_object('key', m.act_key, 'band', m.band_name, 'items', m.items, 'wants', coalesce((
-      select json_agg(x) from (select w.show_slug as slug, w.size, count(*)::int as n from public.show_merch_wants w
-        where w.act_key = m.act_key group by 1, 2) x), '[]'::json))
+      select json_agg(x) from (select w.show_slug as slug, w.item, w.size, count(*)::int as n from public.show_merch_wants w
+        where w.act_key = m.act_key group by 1, 2, 3) x), '[]'::json))
     from public.band_merch m where m.token = p_token;
 $$;
 revoke all on function public.merch_table(uuid) from public;
 grant execute on function public.merch_table(uuid) to anon, authenticated;
 
--- The band's own switch for the shirt question.
-create or replace function public.merch_table_shirts(p_token uuid, p_on boolean)
+-- The band's own buttons for what fans are asked about.
+drop function if exists public.merch_table_shirts(uuid, boolean);
+create or replace function public.merch_table_items(p_token uuid, p_items text[])
 returns boolean language plpgsql security definer set search_path = public as $$
 begin
-  update public.band_merch set updated_at = now(),
-         items = case when p_on then public._merch_items(items || 'shirts'::text) else array_remove(items, 'shirts') end
-   where token = p_token;
+  update public.band_merch set updated_at = now(), items = public._merch_items(p_items) where token = p_token;
   return found;
 end; $$;
-revoke all on function public.merch_table_shirts(uuid, boolean) from public;
-grant execute on function public.merch_table_shirts(uuid, boolean) to anon, authenticated;
+revoke all on function public.merch_table_items(uuid, text[]) from public;
+grant execute on function public.merch_table_items(uuid, text[]) to anon, authenticated;
 
--- For a band verified by hand, never through the form: a moderator gets its merch link, made on first ask with the
--- shirt question off.
+-- For a band verified by hand, never through the form: a moderator gets its merch link, made on first ask with
+-- nothing picked yet.
 create or replace function public.merch_table_link(p_key text, p_name text)
 returns uuid language plpgsql security definer set search_path = public as $$
 declare v uuid;
@@ -235,4 +263,4 @@ drop trigger if exists band_edits_unverified on public.band_edits;
 create trigger band_edits_unverified after update of verified on public.band_edits
   for each row when (old.verified and not new.verified) execute function public.band_unverified();
 
-select (select count(*) from public.band_claims) as claims, (select count(*) from public.merch_bands()) as shirt_bands;
+select (select count(*) from public.band_claims) as claims, (select count(*) from public.merch_bands()) as merch_bands;
