@@ -3050,6 +3050,48 @@ def show_kinds_check():
         sys.exit(1)
     print(f"  ok   show kinds                    {len(pins)} pinned rows; labelled sets above the Dec 14 2026 floors (eval_kinds.py)")
 
+def saltlakecity_check():
+    """Jan 2 2027: Salt Lake City's own readers, against pages saved that day; then its venue names and what it leaves out."""
+    import datetime as _dt
+    import city_saltlakecity as cs
+    T = _dt.date(2027, 1, 2)
+    cs._WG_TIMED.clear()
+    want = {
+        'kilby': (cs.tix_widget("Kilby Court", "https://www.kilbycourt.com/"), (2, '2027-01-02', '6:00 PM', 'Sweet Tangerine (w/ Jade Rae, Saemore)')),
+        'dlc': (cs.tix_page("The DLC"), (3, '2027-01-03', '7:00 PM', 'Goodbye Party for our Beloved Sound Tech Derek!')),
+        'sky': (cs.parse_eventlive("Sky SLC", "https://skyslc.com/events/"), (3, '2027-01-22', '9:00 PM', 'Beachcrimes')),
+        'stateroom': (cs.parse_stateroom, (5, '2027-01-08', '', 'The Discographers - Bowie Birthday Bash')),
+        'clubhouse': (cs.parse_clubhouse, (3, '2027-01-23', '', 'Candlelight Concert')),
+        'wiseguys-cal': (cs.parse_wiseguys_cal, (6, '2027-01-02', '', 'Emo Philips')),
+        'arttix': (cs.parse_arttix, (7, '2027-02-07', '7:00 PM', 'Romeo + Juliet in Concert')),
+        'egyptian': (cs.parse_egyptian, (7, '2027-01-02', '', 'TOAST the Best of BREAD')),
+        'sue': (cs.parse_sue, (14, '2027-01-02', '10:00 PM', 'J-Law & Warhorse')),
+        'liquidjoes': (cs.parse_liquidjoes, (3, '2027-01-02', '7:00 PM', 'Riddled With (The Last Show!)')),
+        'symphony': (cs.parse_symphony, (3, '2027-01-02', '7:30 PM', 'Video Games Live')),
+        'tavernacle': (cs.parse_tavernacle, (3, '2027-01-02', '9:00 PM', 'Dueling Pianos')),
+    }
+    bad = []
+    for n, (f, w) in want.items():
+        rows = f(open(os.path.join(FIX, f"saltlakecity-{n}.html"), encoding="utf-8").read(), T)
+        got = (len(rows), rows[0]["date"], rows[0]["time"], rows[0]["title"]) if rows else 0
+        bad += [(n, got)] if got != w else []
+        bad += [(n, r["venue"], "not in VENUES") for r in rows if r["venue"] not in cs.VENUES][:1]
+    for a, b in (("Rockwell at The Complex", "The Complex"), ("Canyon View Credit Union Stage at Maverik Center", "Maverik Center"), ("Kingsbury Hall Salt Lake City", "Kingsbury Hall")):
+        if cs.clean_tm_venue(a) != b or b not in cs.VENUES:
+            bad.append(("names", a, cs.clean_tm_venue(a)))
+    if not cs.EXCLUDE_VENUE.search("The Theater at Mount Jordan") or cs.EXCLUDE_VENUE.search("Eccles Theater"):
+        bad.append(("plays",))
+    got = [r["title"] for r in cs.tidy([{"title": t, "venue": "x", "date": "2027-02-0%d" % i, "time": "8:00 PM"} for i, t in
+                                        ((1, "Utah Symphony"), (2, "Polyphia Tour *MOVED TO THE DEPOT*"), (3, "OMG! Karaoke!"), (4, "Magoo (w/ With Support: Shosh)"))])]
+    if got != ["Polyphia", "Magoo (w/ Shosh)"]:
+        bad.append(("titles", got))
+    if bad:
+        print(f"  FAIL saltlakecity                  {bad}")
+        print("GATE FAILURE")
+        sys.exit(1)
+    print(f"  ok   saltlakecity                  {len(want)} readers and venue names")
+
+
 def losangeles_check():
     """Jan 1 2027: Los Angeles' own readers, against pages saved that day; then its venue names and what it leaves out."""
     import datetime as _dt
@@ -3817,6 +3859,7 @@ if __name__ == "__main__":
     bayarea_check()
     denver_check()
     losangeles_check()
+    saltlakecity_check()
     posters_check()
     last_year_rows_check()
     sorting_pins_check()

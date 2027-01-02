@@ -139,6 +139,20 @@ function losangelesArt(){   // the sun going down behind downtown and the hills,
     path('M270 660V566Q340 528 404 560T520 590T640 574T736 540T810 560V670Z', '#c9527a') + sk + path('M270 668V620Q360 596 450 626T640 628T810 606V672Z', '#6a2a62'),
     rect(280, 660, 520, 200, '#5c3c94') + rect(280, 660, 520, 8, '#ffb58f') + path('M270 776Q420 748 560 768T810 750V870H270Z', '#f0a07c') ];
 }
+function saltlakeArt(){   // snowy Wasatch peaks at the head of a canyon, pale granite cliffs either side, the town below; plain towers, no named landmark (Nick's pick, Jan 2 2027)
+  var B = 780, x = 0, sk = '', lt = ''; function op(o, s){ return '<g opacity="' + o + '">' + s + '</g>'; }
+  [[16,20],[14,34],[18,28],[12,56],[18,44],[14,80],[20,62],[16,98],[18,54],[14,72],[20,40],[16,54],[18,28],[14,36],[18,18]].forEach(function(b, i){ sk += rect(417 + x, B - b[1], b[0] + .6, b[1] + 10, '#3a2a3f'); for(var k = 0; k < b[1] / 12 - 1; k++) lt += rect(421 + x + (i * 5 + k * 7) % 8, B - b[1] + 6 + k * 12, 3, 4, '#ffd98f'); x += b[0]; });
+  return [ rect(280, 160, 520, 200, '#8fb4bd') + rect(280, 330, 520, 80, '#c9cfc4') + rect(280, 400, 520, 90, '#f0c9a6') + rect(280, 480, 520, 380, '#f3ab8b'),
+    path('M262 800V560L392 500L448 408L482 440L530 352L566 398L596 376L650 462L690 440L760 510L818 470V800Z', '#d9786b')
+    + op(.55, path('M530 352L566 398L552 470L584 560L520 720L500 560L516 470ZM448 408L482 440L470 520L490 620L430 700L424 560ZM650 462L690 440L676 540L700 640L640 690Z', '#a84a58'))
+    + path('M530 352L566 398L596 376L628 426L608 420L594 440L576 418L558 446L542 408L524 432L506 404ZM448 408L482 440L472 454L456 440L440 462L424 448ZM690 440L724 474L706 470L692 484L674 458Z', '#fff3ea'),
+    path('M270 870V430L322 448L352 500L372 508L392 566L418 590L430 648L462 690L476 760L500 870Z', '#e3d3c2')
+    + op(.75, path('M352 500L372 508L392 566L418 590L430 648L462 690L476 760L500 870H430L408 740L384 690L378 610L352 570ZM300 440L322 448L330 560L316 640L338 720L320 860H296L304 700L290 600Z', '#a98f8c'))
+    + path('M810 870V410L766 436L738 488L712 500L694 560L664 588L652 650L622 694L606 762L584 870Z', '#d6c3b3')
+    + op(.72, path('M766 436L738 488L712 500L694 560L664 588L652 650L622 694L606 762L584 870H640L664 748L690 700L696 620L724 572L732 500ZM790 424L776 560L792 640L770 730L786 870H760L744 730L764 640L752 560Z', '#98807f'))
+    + '<path d="M330 520L344 640M356 600L366 720M402 640L410 740M740 560L728 660M706 620L698 720M676 650L664 760" fill="none" stroke="#7d6668" stroke-width="3" opacity=".6"/>'
+    + path('M270 870V760Q380 738 460 766T640 764T810 752V870Z', '#5d3a4d') + sk + lt + path('M270 870V792Q400 772 540 788T810 784V870Z', '#33222f') ];
+}
 // A palm: its trunk leans, its crown sways a little in the wind.
 function palm(g, x, y, h, lean, k, t){
   var w = sin(t * .9 + x) * 5 * k, tx = x + lean + w, ty = y - h; g.lineCap = 'round'; g.lineWidth = 9 * k; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + lean * .2, y - h * .55, tx, ty); g.stroke();
@@ -163,6 +177,8 @@ var CITY = {
     L(0); clouds(g, t, '#fff6e6', .8); L(1); g.fillStyle = '#4a2018';
     for(var i = 0; i < 2; i++){ var a = t * (.34 + i * .07) + i * 2.6; bird(g, 520 + i * 54 + cos(a) * 74, 318 + i * 44 + sin(a) * 20, 1.15 - i * .3, -sin(a) * .35, .25 + .12 * sin(t * 2 + i)); }
     L(2); } },
+  slc: { sky: ['#56808f', '#264653', '#122730'], bg: '#1f3f4c', rain: '#7fa3af', art: saltlakeArt, draw: function(g, t, L, r){   // clouds drift behind the peaks, a hawk turns between the cliffs
+    L(0); clouds(g, t, '#fff0e2', .7); L(1); g.fillStyle = '#45283f'; var a = t * .34; bird(g, 545 + cos(a) * 52, 300 + sin(a) * 14, 1.05, -sin(a) * .35, .25 + .12 * sin(t * 2)); L(2); } },
   aus: { sky: ['#a04a12', '#53290f', '#21130b'], bg: '#53290f', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
     L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } },
   lax: { sky: ['#a8428a', '#4a2570', '#170f33'], bg: '#4a2570', rain: '#c987b4', art: losangelesArt, draw: function(g, t, L, r){   // palms sway, gulls drift home, the sun lies on the water
