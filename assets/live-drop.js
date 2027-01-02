@@ -4,7 +4,7 @@
    so if this file fails nothing is lost.
    It draws only what is on screen, 30 frames a second, and stops when the page is hidden or the phone asks for less motion.
    When the page itself rains (assets/page-rain.js), <html data-drop-rain="off"> keeps the scene moving but takes the rain out of it.
-   A city whose sky has stars (its entry has sky:) gets its sunset and blinking stars there instead of rain; one with snow: gets light snow.
+   A city whose sky has stars (its entry has sky:) gets its sunset and blinking stars there instead of rain; one with snow: gets light snow; one with fog: (its sunset) gets fog drifting through.
    A new city: add its colors and scene to CITY below (scenes are in 1080x1350 units, the drop is D).
    Scenes match og/austin/raindrop_scene.js and the Instagram cards. */
 (function(){
@@ -154,7 +154,7 @@ var CITY = {
     g.save(); g.translate(540 + x, 728 + y); g.rotate(sin(t * 1.05) * .008); g.translate(-540, -728); L(2); g.restore();
     g.fillStyle = '#e4dcf3'; for(var i = 0; i < 4; i++){ g.globalAlpha = .9 - i * .2; pill(g, 540 + x + 132 + i * 46 + mod(t * 22, 46), 723 + i * 1.5, 30 - i * 4, 5); } g.globalAlpha = 1;
     water(g, t, '#b9a5e0', [[392 + x * .12,741,296],[400,752,50],[640,756,60],[470,786,120]]); } },
-  bay: { bg: '#0a2c4f', rain: '#3f74a3', art: bayArt, draw: function(g, t, L){   // fog slides in off the ocean, behind the bridge and in front of it
+  bay: { fog: ['#a2604a', '#57475a', '#26395c', '#0a2c4f'], bg: '#26395c', rain: '#3f74a3', art: bayArt, draw: function(g, t, L){   // fog slides in off the ocean, behind the bridge and in front of it
     L(0); L(1); g.fillStyle = '#fff6e2'; g.globalAlpha = .7; cloud(g, 200 + mod(420 + t * 6, 660), 604, 1.5); cloud(g, 200 + mod(90 + t * 8, 660), 566, 1); g.globalAlpha = 1;
     L(2); g.fillStyle = '#fff6e2'; g.globalAlpha = .92; cloud(g, 180 + mod(40 + t * 9, 700), 684, 1.7); cloud(g, 180 + mod(330 + t * 9, 700), 692, 1.3); cloud(g, 180 + mod(560 + t * 9, 700), 680, 1.5); g.globalAlpha = 1;
     water(g, t, '#7fb0d3', [[500,744,84],[346,752,60],[660,756,70],[430,786,50],[560,796,90]]); } },
@@ -203,12 +203,31 @@ function snow(g, w, h, t, r, much, loop){
     for(j = 0; j < c; j++, i++){ g.beginPath(); g.arc(x, mod(y0 + j * run / c + t * v, run) - 6, 1 + z * 2.1, 0, TAU); g.fill(); } }
   g.globalAlpha = 1;
 }
+// A fog city has soft banks sliding past each other in place of rain (the page's is assets/page-fog.js, same noise). loop: seconds; then the
+// end of the clip melts into its start.
+var HAZE = null;
+function haze(seed){
+  var W = 256, T = 96, c = document.createElement('canvas'), g = c.getContext('2d'), im, n = [], r = rng(seed), o, x, y; c.width = W; c.height = T; im = g.createImageData(W, T);
+  for(o = 0; o < 4; o++){ var nx = 3 << o, v = []; for(x = 0; x < nx * ((3 << o) + 2); x++) v.push(r()); n.push(v); }
+  for(y = 0; y < T; y++) for(x = 0; x < W; x++){ var s = 0, a = .53, e = sin(Math.PI * y / T);
+    for(o = 0; o < 4; o++){ var m = 3 << o, fx = x / W * m, fy = y / T * m, ix = fx | 0, iy = fy | 0, u = fx - ix, q = fy - iy, j = (ix + 1) % m, p = n[o], k = iy * m; u *= u * (3 - 2 * u); q *= q * (3 - 2 * q);
+      s += a * ((p[k + ix] * (1 - u) + p[k + j] * u) * (1 - q) + (p[k + m + ix] * (1 - u) + p[k + m + j] * u) * q); a *= .5; }
+    var d = Math.max(0, Math.min(1, (s + .22 * e - .5) / .36)), i = (y * W + x) * 4; im.data[i] = 216; im.data[i + 1] = 226; im.data[i + 2] = 236; im.data[i + 3] = 255 * d * d * (3 - 2 * d) * Math.min(1, e * 1.6); }
+  g.putImageData(im, 0, 0); return c;
+}
+function fog(g, w, h, t, r, much, loop){
+  HAZE = HAZE || [haze(7), haze(1234)]; var u = loop ? mod(t, loop) / loop : 0;
+  function at(t, a){ if(a <= 0) return; [[0, -.1, .6, 6, .42], [1, .2, .55, 10, .38], [0, .48, .6, 14, .44], [1, .66, .5, 20, .4]].forEach(function(b, i){
+    var bh = b[2] * h, bw = Math.max(bh * 2.7, w * .9); g.globalAlpha = Math.min(1, b[4] * much) * a; for(var x = mod(t * b[3] + i * 97 + r * 61, bw) - bw; x < w; x += bw) g.drawImage(HAZE[b[0]], x, b[1] * h, bw, bh); }); }
+  if(loop){ t = mod(t, loop); at(t, 1 - u); at(t - loop, u); } else at(t, 1); g.globalAlpha = 1;
+}
 // w, h: css px. o: { cx, cy, h } where the drop sits (0-1 of the box, h = its height); for social videos also
 // clear (nothing behind the drop), rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ.
 function paint(g, city, w, h, o, t, r, A){
-  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 || C.snow || (C.sky && !o.clear) ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
-  if(o.clear) g.clearRect(0, 0, w, h); else if(C.sky) night(g, C.sky, w, h, t); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
+  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 || C.snow || C.fog || (C.sky && !o.clear) ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
+  if(o.clear) g.clearRect(0, 0, w, h); else if(C.sky) night(g, C.sky, w, h, t); else if(C.fog){ var b = g.createLinearGradient(0, 0, 0, h); C.fog.forEach(function(c, i){ b.addColorStop(i / (C.fog.length - 1), c); }); g.fillStyle = b; g.fillRect(0, 0, w, h); } else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
   if(C.snow && o.rain !== 0) snow(g, w, h, t, r, o.rain || 1, o.loop);
+  if(C.fog && o.rain !== 0) fog(g, w, h, t, r, o.rain || 1, o.loop);
   g.strokeStyle = g.fillStyle = C.rain; g.lineCap = 'round';
   for(i = 0; i < n; i++){
     var z = rr(), l = (11 + z * 13) * S, v = (120 + z * 130) * S, run = h + 90; if(o.loop) v = Math.max(1, Math.round(v * o.loop / run)) * run / o.loop; var d = mod(rr() * run + t * v, run), x0 = rr() * (w + h * .3), y = d - 40, x = x0 - y * .27;

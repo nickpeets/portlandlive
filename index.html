@@ -2344,7 +2344,7 @@ if(!document.documentElement.classList.contains('ros-app')){ document.documentEl
   (function(s){ s.src = skySrc(); s.setAttribute('data-on', '.scard:not(.show-detail-card),.sp-poster,.sp-drop,.sp-sheet,.sp-more,.bd-card,.bd-write,.dm-card,.dm-msg,.wy-ph,.wy-stats,.wy-t,.fest-card,.sub-form'); document.head.appendChild(s); })(document.createElement('script'));
 }
 </script>
-<script src="/assets/live-drop.js?v=20270101f" defer></script>
+<script src="/assets/live-drop.js?v=20270102a" defer></script>
 <script>
     const SHOW_IMAGES = true;
       let PLACEHOLDER_MODE = 'note';
@@ -3598,7 +3598,7 @@ function setHomeCity(c){ try{ localStorage.setItem('ros:city', c); localStorage.
 function cityBase(){ return CITIES[currentCity()].base; }
 // A show with no picture gets its city's raindrop (assets/live-drop.js makes it move; this is the still one under it). A city
 // with no drawing yet returns '' and keeps the plain colored stand-in. top/h: where the drop sits, in % of the box.
-const DROP_BG = { den: '#1f6698', bay: '#0a2c4f', pdx: '#2f4539', sea: '#33206b', aus: '#53290f', lax: '#4a2570' };
+const DROP_BG = { den: '#1f6698', bay: '#26395c', pdx: '#2f4539', sea: '#33206b', aus: '#53290f', lax: '#4a2570' };
 function dropStill(top, h){ const c = currentCity(); return DROP_BG[c] ? DROP_BG[c] + ' url(/assets/drop-' + c + '.png?v=2) 50% ' + (top / (100 - h) * 100).toFixed(1) + '%/auto ' + h + '% no-repeat' : ''; }
 // The feed's address: "/seattle/" on a city's own website, "/" for Portland and for the app (which picks its city
 // from a setting, not the address).
