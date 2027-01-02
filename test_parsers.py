@@ -3297,7 +3297,9 @@ def posters_check():
              *[row("R", t, "https://r.com/cal") for t in ("Meadow Larks", "Nightjar Duo", "Quiet Giants", "Red Door", "Blue Lamp", "Tin Hearts", "Silver Foxes", "Quiet Giants: Valentine's Edition")],
              row("F", "Jay Leno", contentType="comedy"), row("F", "Joe Hill", contentType="comedy"), row("G", "Jay Leno"), row("F", "Comedy Showcase", contentType="comedy"),
              row("DNA Lounge", "Solo"), row("DNA Lounge", "Early", date="2027-01-09"), row("DNA Lounge", "Late", date="2027-01-09"), row("DNA Lounge", "Riddim", date="2027-01-10"),
-             row("R", "Old Site", imageUrl="http://r.com/dead-old.jpg")]
+             row("R", "Old Site", imageUrl="http://r.com/dead-old.jpg"),
+             row("H", "City Symphony", imageUrl="https://h.com/ghibli.jpg"), row("H", "City Symphony", date="2027-01-09", imageUrl="https://h.com/simon.jpg"), row("H", "City Symphony", date="2027-01-15"),
+             row("J", "Town Opera", imageUrl="https://h.com/tosca.jpg"), row("J", "Town Opera", date="2027-01-15"), row("J", "Lark Band", imageUrl="https://h.com/lb.jpg"), row("J", "Lark Band", date="2027-01-15")]
     act = lambda n, im, g="Comedy": {"name": n, "classifications": [{"genre": {"name": g}}], "images": [{"url": im, "ratio": "16_9", "width": 1024}]}
     a1 = "https://s1.ticketm.net/dam/a/1/"
     tm = {"Jay Leno": [act("Jay Leno", a1 + "leno.jpg"), act("Jay Leno Tribute", a1 + "no.jpg")],
@@ -3316,7 +3318,8 @@ def posters_check():
             "https://static.spotapps.co/spots/1/full", "https://static.spotapps.co/spots/1/full", "", "https://static.spotapps.co/spots/2/full",
             "https://c.com/old-band-dec-12-flyer.jpg", "", "https://static.spotapps.co/spots/3/full", "https://static.spotapps.co/spots/3/full", "",
             "https://holyce.com/hero.jpg", "", "https://www.funhouselounge.com/wp/uss-improvise-logo-4.jpg", "https://s1.ticketm.net/dam/c/1/x.jpg",
-            "https://r.com/p/lark.jpg", "", "https://r.com/p/quiet-giants.png", "", "", "https://r.com/p/tin.jpg", "", "", "https://s1.ticketm.net/dam/a/1/leno.jpg", "", "", "", "https://cdn.dnalounge.com/flyers/2027/01/08-1.jpg", "", "", "", "https://rainorshows.com/austin/pics/dead-old.jpg"]
+            "https://r.com/p/lark.jpg", "", "https://r.com/p/quiet-giants.png", "", "", "https://r.com/p/tin.jpg", "", "", "https://s1.ticketm.net/dam/a/1/leno.jpg", "", "", "", "https://cdn.dnalounge.com/flyers/2027/01/08-1.jpg", "", "", "", "https://rainorshows.com/austin/pics/dead-old.jpg",
+            "https://h.com/ghibli.jpg", "https://h.com/simon.jpg", "", "https://h.com/tosca.jpg", "", "https://h.com/lb.jpg", "https://h.com/lb.jpg"]
     have = [s["imageUrl"] for s in shows]
     # Pictures the Austin readers used to walk past.
     strip = ca.parse_sunset('<button class="squadup-checkout-event-box"><img src="https://cdn.filepicker.io/api/file/R"><div>Thursday, Dec 31, 2026, 8:00 PM</div>'

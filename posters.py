@@ -66,6 +66,7 @@ GOOD_DAYS, NONE_DAYS = 14, 3        # how long a found picture / an empty page i
 PER_HOST, GIVE_UP, PAUSE, BUDGET_S = 90, 12, 0.7, 420
 
 
+_COMPANY = re.compile(r"(?i)(?:the )?(?:[\w.']+ ){1,2}(?:symphony|philharmonic|opera|ballet)(?: orchestra)?")   # "Oregon Symphony": a new program each night, so a new picture
 _NOT_A_NAME = frozenset("comedy show showcase night mic open live standup improv contest stand up hour special presents friends tour".split())
 
 
@@ -631,7 +632,7 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
             left = [x for x in left if x is not s]
 
     # 6. the same act's own picture elsewhere in this city, and the same show on another night in the same room
-    acts, nights, shown = {}, {}, collections.defaultdict(set)
+    acts, nights, shown = {}, collections.defaultdict(set), collections.defaultdict(set)
     for s in shows:
         shown[s.get("imageUrl") or ""].add(words(s.get("title")))
     for s in shows:
@@ -645,12 +646,12 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
         if len(ak) == 1 and len(shown[img]) == 1 and (ACT_PHOTO.search(img) or s.get("_actPhoto")):
             acts.setdefault(ak[0], img)
         if words(s.get("title")) - _VAGUE:
-            nights.setdefault((s.get("venue"), words(s.get("title"))), img)
+            nights[(s.get("venue"), words(s.get("title")))].add(img)
     for s in left:
         head = (s.get("ak") or [""])[0]
-        img = nights.get((s.get("venue"), words(s.get("title"))))
-        if img:
-            give(s, img, "the same show on another night")
+        same_name = nights.get((s.get("venue"), words(s.get("title")))) or ()
+        if len(same_name) == 1 and not _COMPANY.fullmatch((s.get("title") or "").strip()):   # two pictures under one name: different shows, can't tell
+            give(s, min(same_name), "the same show on another night")
         elif len(head.split()) >= 2 and head in acts:
             give(s, acts[head], "the act's own photo")
     for s in shows:
