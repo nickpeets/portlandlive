@@ -1,10 +1,16 @@
 {
- "captured": "2027-01-01T23:49Z",
+ "captured": "2027-01-01T23:59Z",
  "sources": [
   {
    "source": "The Comedy Store (calendar)",
    "note": "ChallengeError: challenge signature 'One moment' from https://thecomedystore.com/calendar/by-month/2027-02",
    "file": ""
+  },
+  {
+   "source": "Laugh Factory (coverage)",
+   "note": "coverage: short -- 18 rows, furthest 2027-01-11; source Laugh Factory (calendar)",
+   "file": "laugh-factory-coverage.html",
+   "bytes": 573610
   },
   {
    "source": "UCB Theatre (calendar)",
@@ -19,18 +25,6 @@
    "bytes": 281630
   },
   {
-   "source": "Zebulon (coverage)",
-   "note": "coverage: short -- 72 rows, furthest 2027-07-16; source Zebulon (DICE)",
-   "file": "zebulon-coverage.html",
-   "bytes": 1035246
-  },
-  {
-   "source": "Sid The Cat Auditorium (coverage)",
-   "note": "coverage: short -- 31 rows, furthest 2027-05-20; source Sid The Cat Auditorium (DICE)",
-   "file": "sid-the-cat-auditorium-coverage.html",
-   "bytes": 864897
-  },
-  {
    "source": "Permanent Records Roadhouse (calendar)",
    "note": "ChallengeError: challenge signature 'One moment' from http://roadhouse.permanentrecordsla.com/",
    "file": ""
@@ -39,7 +33,7 @@
    "source": "The Mint (coverage)",
    "note": "coverage: short -- 17 rows, furthest 2027-01-24; source The Mint (calendar)",
    "file": "the-mint-coverage.html",
-   "bytes": 156437
+   "bytes": 156416
   },
   {
    "source": "Sam First (coverage)",
