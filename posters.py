@@ -50,7 +50,9 @@ CONTENT_IMG = {"laughscomedyclub.com": "img[src*='/uploads/']"}   # sites with n
 
 JUNK = re.compile(r"(?i)logo[^/]*$|partner-logos/|sitesv-images-rt/|favicon|placeholder|branding|wordmark|empty_image|default[-_.]|/icons?[/_-]|site-?icon|loading|blank\.|spinner|twitter-card|hawkshead|/og-image[./]|[-_]share\.\w+$|/tr\?id=|"
                   r"avatar|gravatar|pixel|\.svg(\?|$)|\.gif(\?|$)|cropped-\d+x\d+|squarespace\.com/static/58fe878cbf629aa913a482bf/\w+/\w+/\d+/?$")
-STOCK = re.compile(r"//s1\.ticketm\.net/dam/c/")      # Ticketmaster's stock crowd shot, not a poster
+STOCK = re.compile(r"//s1\.ticketm\.net/dam/c/|"       # Ticketmaster's stock crowd shot, not a poster
+                   # looked at by hand in Vancouver BC: a promoter's or venue's logo filed as the show's picture, and a July flyer on a January night
+                   r"//i\.ticketweb\.com/i/00/13/(?:14/29/44|14/30/54|71/21/[12567]3|73/09/23|73/37/53|73/24/63)_|b7c617882f49e0ba7f82730e43e07a")
 ACT_PHOTO = re.compile(r"//s1\.ticketm\.net/dam/a/|static\.spotapps\.co/|files\.elfsightcdn\.com/|timelyapp-static\.time\.ly/|images\.zoogletools\.com/")
 SOCIAL = re.compile(r"(?i)(^|\.)(facebook|fb|instagram|twitter|x|tiktok|youtube|youtu|spotify|google|apple|yelp|linktr|threads|soundcloud|"
                     r"wordpress|statcounter|ticketmaster|goo|bit)\.(com|be|me|net|ee|gl|ly|gle)$")
