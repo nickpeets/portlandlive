@@ -11,7 +11,7 @@ LABEL = "Salt Lake City"
 TZ = "America/Denver"
 BASE = "/saltlakecity"
 REGION = "UT"
-LISTED = False              # new_city.py open turns this on
+LISTED = True           # open to search engines
 VIVID_ZIPS = ('840', '841', '844')   # resale links: ticket catalog rows in these ZIP areas
 VIVID_ALIASES = {          # the ticket catalog's spelling -> ours, from the build log
     "The Complex - Rockwell": "The Complex", "The Complex - The Grand": "The Complex", "The Complex - Salt Lake City": "The Complex", "The Complex - The Lot": "The Complex",

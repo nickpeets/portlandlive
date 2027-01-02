@@ -1,12 +1,12 @@
 name: Salt Lake City listings
-# From new_city.py. On its own branch it runs when the build files change and commits only there. The nightly
-# schedule runs only from main, so it starts by itself the day Salt Lake City is merged. It only ever commits saltlakecity/.
+# From new_city.py. The nightly
+# schedule runs only from main. It only ever commits saltlakecity/.
 "on":
   schedule:
     - cron: '16 11 * * *'
   workflow_dispatch:
   push:
-    branches: [main, claude/project-thread-rsfc78]
+    branches: [main]
     paths:
       - build_city.py
       - city_saltlakecity.py

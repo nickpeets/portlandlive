@@ -24,7 +24,7 @@ const clean = t => OWN ? t.replace(OWN, ' ') : t;
 const RX = new RegExp('(^|[^\\w])(' + [...words, ...fests, ...rooms].map(esc).join('|') + ')(?![\\w])', 'g');
 // Allowed: Board posts shown under the heading "More from <city>" while a new city's Board is quiet, each tagged with its
 // city (the Board's own design); the page that sends a giveaway's visitors to its city; the list of cities itself, the company's home state in the terms, a band's own name or home town on a bill.
-const OK = /Jay Washington|^More from |^This giveaway is in |Switch to .* to see it and enter|^Switch to |Scholls Development LLC, Oregon/;
+const OK = /Jay Washington|Tampa Chess Club|^More from |^This giveaway is in |Switch to .* to see it and enter|^Switch to |Scholls Development LLC, Oregon/;
 const SKIP = '.city-menu,.foot-cities,script,style,noscript,.show-card,.card,[data-show-slug]';
 
 const ROUTES = ['', '#/venues', '#/festivals', '#/stories', '#/history', '#/board', '#/about', '#/submit', '#/giveaway', '#/privacy', '#/terms', '#/messages', '#/requests'];

@@ -48,12 +48,12 @@
 (function(){try{var c=localStorage.getItem('ros:home');   // setHomeCity keeps it: the city's own path, nothing for Portland
 if(/^\/[a-z-]+\/$/.test(c||'')&&!document.documentElement.classList.contains('ros-app')&&location.pathname==='/'&&!location.search&&!location.hash&&!document.referrer)location.replace(c);}catch(_){}})();</script>
 <script>/* A new install opens on its own city (Jan 1 2027, Nick, on a post that said "tap PDX, then Denver": "it should already be on Denver").
-   The stores don't say which link someone came from, so the phone's clock decides where only one city fits: Mountain time is Denver,
-   Central is Austin. Pacific has three cities, so those phones (and any other) get one question, asked once: ros-pick, near "CITY SWITCH".
+   The stores don't say which link someone came from, so the phone's clock decides where only one city fits:
+   Central is Austin. Pacific and Mountain have several cities, so those phones (and any other) get one question, asked once: ros-pick, near "CITY SWITCH".
    Phones that had the app before this are left as they are. */
 (function(){try{var h=document.documentElement,L=localStorage,k,i;if(!h.classList.contains('ros-app')||L.getItem('ros:city'))return;
 if(!L.getItem('ros:pick'))for(i=0;i<L.length;i++){k=L.key(i);if(/^(ros[:_]|pl_|sb-)/.test(k))return;}
-var c={'America/Denver':'den','America/Chicago':'aus'}[Intl.DateTimeFormat().resolvedOptions().timeZone];
+var c={'America/Chicago':'aus'}[Intl.DateTimeFormat().resolvedOptions().timeZone];
 if(c){L.setItem('ros:city',c);return;}
 L.setItem('ros:pick','1');if(/^(#\/?)?$/.test(location.hash))h.classList.add('ros-pick');}catch(_){}})();</script>
 <script>/* Each city wears its own color (Dec 31 2026, Nick: Seattle purple, Austin burnt orange with teal buttons, Portland green). Set before
@@ -2263,7 +2263,7 @@ html[data-sky="stars"] .results-wrap{background:none}
   <div>Updated every morning. Check with the venue before you go.</div>
   <div class="foot-correct"><a href="#/submit">Send in a show</a> &middot; <a id="footCorrectLink" href="mailto:corrections@rainorshows.com?subject=%5BROS%5D%20Correction">Report a mistake</a></div>
   <div class="foot-links foot-when"><a href="/show/tonight/">Tonight</a> &middot; <a href="/show/this-week/">This week</a> &middot; <a href="/show/this-weekend/">This weekend</a> &middot; <a href="/venue/">Venues</a></div>
-  <div class="foot-links foot-cities"><a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a> &middot; <a href="/bayarea/">Bay Area</a> &middot; <a href="/denver/">Denver</a> &middot; <a href="/losangeles/">Los Angeles</a></div>
+  <div class="foot-links foot-cities"><a href="/">Portland</a> &middot; <a href="/seattle/">Seattle</a> &middot; <a href="/austin/">Austin</a> &middot; <a href="/bayarea/">Bay Area</a> &middot; <a href="/denver/">Denver</a> &middot; <a href="/losangeles/">Los Angeles</a> &middot; <a href="/saltlakecity/">Salt Lake City</a></div>
   <div class="foot-links foot-small"><a href="#/about">About &amp; FAQ</a> &middot; <a href="#/privacy">Privacy</a> &middot; <a href="#/terms">Terms</a> &middot; <a href="https://apps.apple.com/app/rain-or-shows/id6846834797" target="_blank" rel="noopener">iPhone</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.rainorshows.app" target="_blank" rel="noopener">Android</a><span id="footStories" hidden> &middot; <a href="#/stories">Liner Notes</a></span></div>
   <div class="foot-small">&copy; <span id="footYear">2027</span> Scholls Development LLC<script>document.getElementById("footYear").textContent = Math.max(2027, new Date().getFullYear());</script></div>
 </footer>
@@ -3641,7 +3641,7 @@ function showBase(s){ return s && s._pdx ? '' : cityBase(); }
 // add a city's code at its launch and the app starts linking to it. Until then this returns '' (no link).
 // iPhone: a _blank link to our own address opens Safari. Android's app keeps our own address inside itself, so
 // there the link goes through the site's GitHub Pages address, which forwards to rainorshows.com in the browser.
-const WEB_CITIES = ['pdx', 'sea', 'aus', 'bay', 'den', 'lax'];
+const WEB_CITIES = ['pdx', 'sea', 'aus', 'bay', 'den', 'lax', 'slc'];
 function appWebUrl(hash){
   const c = currentCity();
   if(WEB_CITIES.indexOf(c) < 0) return '';
