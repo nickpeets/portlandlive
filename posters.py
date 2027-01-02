@@ -247,7 +247,7 @@ def link_match(show, links):
 
 def card_match(show, cards):
     """The picture whose card has this show's headliner and this night. A card with no date counts only when the picture
-    itself is named for the act. Two different pictures that both fit: can't tell, so none."""
+    itself is named for the whole show. Two different undated pictures that both fit: can't tell, so none."""
     first = lead(show) - words(show.get("venue"))
     if not first or first <= _VAGUE:
         return ""
@@ -255,9 +255,12 @@ def card_match(show, cards):
     short = len(first) == 1 and len(next(iter(first))) < 6   # "Fly", "CID": the picture must carry the name too
     d = show.get("date") or ""
     night = (int(d[5:7]), int(d[8:10])) if re.match(r"\d{4}-\d\d-\d\d", d) else None
+    for w, on, name, u in cards:   # its name and its night: the first such poster
+        if night in on and first <= (name & w if short else w):
+            return u
     fits = {}
-    for w, on, name, u in cards:
-        if (night in on and first <= (name & w if short else w)) or (not on and not short and whole <= name):   # no date beside it: the whole name, not just "Sunday Headliners"
+    for w, on, name, u in cards:   # no date beside it: the whole name, not just "Sunday Headliners", and only one such picture
+        if not on and not short and whole <= name:
             fits.setdefault(_SIZES.sub("", u), u)   # one poster in two sizes is one poster
     return next(iter(fits.values())) if len(fits) == 1 else ""
 

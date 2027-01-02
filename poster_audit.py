@@ -169,7 +169,7 @@ def room(name, rows, home):
     out["result"] = ("pictures we miss" if found else "no match found" if "read" in st
                      else "site says no" if any(x in ("robots.txt says no", "refused") for x in st) else "left alone" if "left alone" in st else "could not open")
     seen = list({e[0]: e for e in every}.values())
-    return dict(out, found=found, pages=site.pages, gaps=names[:8], pictures=seen[:40])
+    return dict(out, found=found, pages=site.pages, gaps=names[:8], pictures=seen[:12])
 
 
 def one(name, rows, home):
