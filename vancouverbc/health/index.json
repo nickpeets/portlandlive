@@ -1,14 +1,20 @@
 {
- "captured": "2027-01-02T09:35Z",
+ "captured": "2027-01-02T09:46Z",
  "sources": [
   {
    "source": "Little Mountain Gallery (own list)",
-   "note": "ChallengeError: challenge status 202 from https://littlemountaingallery.ca/schedule/",
+   "note": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
    "file": ""
   },
   {
+   "source": "Frankie's Jazz Club (coverage)",
+   "note": "coverage: short -- 2 rows, furthest 2027-01-30; source Infidels Jazz (own list)",
+   "file": "frankie-s-jazz-club-coverage.html",
+   "bytes": 285450
+  },
+  {
    "source": "The Show Cellar (own page)",
-   "note": "ChallengeError: challenge status 202 from https://www.thecomedydepartment.com/vancouver-shows/",
+   "note": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
    "file": ""
   }
  ]
