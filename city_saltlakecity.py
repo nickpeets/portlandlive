@@ -528,12 +528,17 @@ def tidy(rows):
     for r in rows:
         r["venue"] = clean_tm_venue(r.get("venue"))
         t = r.get("title") or ""
+        t = _re.sub(r"(?i)\s*(?:tour\s*)?\*+\s*moved to [^*]*\*+", "", t).replace("The HU & Apocalyptica", "The Hu (w/ Apocalyptica)")
+        if t.strip().lower() == "utah symphony":      # Ticketmaster's nameless copy of a night the Symphony's own calendar names
+            continue
         if _SKIP.search(t) or _re.search(r"(?i)nutcracker|\bballet\b", t):
             continue
         m = _AGE.search(t)
         if m and m.start() > 0:
             t, r["age"] = t[:m.start()], r.get("age") or m.group(1) + "+"
-        t = _re.sub(r"(?i)\(w/ (?:with|w/)?\s*(?:support|special guests?|musical guest)?:?\s+", "(w/ ", t)
+        t = _re.sub(r"(?i)\(w/ (?:with|w/?)?\s*(?:support|special guests?|musical guest)?:?\s+", "(w/ ", t)
+        if _re.search(r"(?i)kenny vs\.? spenny", t):
+            r["contentType"] = "comedy"
         r["title"] = _re.sub(r"\s+", " ", _re.sub(r"(?i)\s+in salt lake city$", "", t)).strip()
         if r.get("time"):
             known.add((r["venue"], r.get("date"), r["title"].lower()))
