@@ -19879,8 +19879,7 @@ html.ros-app .sw-srch{background:#fbf3e0;border-color:#fbf3e0}html.ros-app .is-m
       + '<div style="font-size:14px;margin-top:6px;opacity:.9">' + up.length + (up.length === 1 ? ' show coming up' : ' shows coming up') + '</div></div>'
       + (prof && prof.photo ? '<img class="ap-bpic" src="' + e(prof.photo) + '" alt="' + e(name) + '"' + (prof.focus ? ' style="object-position:' + e(prof.focus) + '"' : '') + '>' : '')
       + '<div class="ap-btns" style="margin-top:14px"><button type="button" class="ap-btn solid" style="flex:1" data-ap-bfav>' + ICON.smHeart + ' ' + (on ? 'Following' : 'Follow') + '</button>'
-      + (vid ? '<a class="ap-btn out" style="flex:1;text-decoration:none" href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid[0]) + '" target="_blank" rel="noopener">▶ Watch</a></div>' + bandProfileHtml(prof) : '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div>' + bandProfileHtml(prof))
-      + '<div data-bask></div>'
+      + (vid ? '<a class="ap-btn out" style="flex:1;text-decoration:none" href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid[0]) + '" target="_blank" rel="noopener">▶ Watch</a></div><div data-bask></div>' + bandProfileHtml(prof) : '<button type="button" class="ap-btn out" style="flex:1' + (!tier || tier.tier === 3 ? ';opacity:.4' : '') + '" data-ap-blisten>▶ Listen</button></div><div data-bask></div>' + bandProfileHtml(prof))
       + '<div class="ap-k">Next shows</div>'
       + (up.length ? up.map(function(s){ return appRow(s); }).join('') : '<div class="ap-empty">No ' + e(CITIES[currentCity()].name) + ' dates right now. Follow and we’ll tell you when they add one.</div>')
       + festBandHtml(fests, name)
