@@ -251,12 +251,13 @@ def card_match(show, cards):
     first = lead(show) - words(show.get("venue"))
     if not first or first <= _VAGUE:
         return ""
+    whole = words(show.get("title")) - words(show.get("venue"))
     short = len(first) == 1 and len(next(iter(first))) < 6   # "Fly", "CID": the picture must carry the name too
     d = show.get("date") or ""
     night = (int(d[5:7]), int(d[8:10])) if re.match(r"\d{4}-\d\d-\d\d", d) else None
     fits = {}
     for w, on, name, u in cards:
-        if (night in on and first <= (name & w if short else w)) or (not on and not short and first <= name):
+        if (night in on and first <= (name & w if short else w)) or (not on and not short and whole <= name):   # no date beside it: the whole name, not just "Sunday Headliners"
             fits.setdefault(_SIZES.sub("", u), u)   # one poster in two sizes is one poster
     return next(iter(fits.values())) if len(fits) == 1 else ""
 
