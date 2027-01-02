@@ -1,10 +1,10 @@
 {
-  "generated": "2027-01-02T10:09:33+00:00",
+  "generated": "2027-01-02T10:24:36+00:00",
   "city": "Vancouver BC",
   "source": "Ticketmaster + venue feeds",
   "counts": {
-    "venue feed": 1008,
-    "ticketmaster": 191
+    "venue feed": 1045,
+    "ticketmaster": 184
   },
   "health": {
     "checked": "2027-01-02",
@@ -17,7 +17,7 @@
         "since": "2027-01-02",
         "drops": "2027-01-10",
         "days": 0,
-        "why": "ChallengeError: challenge status 202 from https://www.thecomedydepartment.com/vancouver-shows/"
+        "why": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
       },
       {
         "venue": "Little Mountain Gallery",
@@ -28,7 +28,7 @@
         "since": "2027-01-02",
         "drops": "2027-01-10",
         "days": 0,
-        "why": "ChallengeError: challenge status 202 from https://littlemountaingallery.ca/schedule/"
+        "why": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
       },
       {
         "venue": "Frankie's Jazz Club",
@@ -40,12 +40,7 @@
       {
         "venue": "Little Mountain Gallery",
         "kind": "note",
-        "text": "its page could not be read today (ChallengeError: challenge status 202 from https://littlemountaingallery.ca/schedule/)"
-      },
-      {
-        "venue": "Resale ticket list",
-        "kind": "note",
-        "text": "Vivid's list didn't come; 192 links kept from 2027-01-02, dropped after 3 days."
+        "text": "its page could not be read today (ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
       }
     ]
   },
@@ -674,10 +669,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-01-05",
-      "time": "9:30 PM",
+      "time": "7:30 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "",
-      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 9pm Show starts at 930pm Come Early for the Best Seats!",
+      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 6pm Show starts at 730pm Come Early for the Best Seats!",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -1864,10 +1859,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-01-09",
-      "time": "9:30 PM",
+      "time": "7:00 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/FRIDAY-1%20(2)-1dd6528.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true",
-      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. Doors open 900pm Show at 930pm",
+      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. 530pm Show at 700pm",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -2507,10 +2502,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-01-12",
-      "time": "9:30 PM",
+      "time": "7:30 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "",
-      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 9pm Show starts at 930pm Come Early for the Best Seats!",
+      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 6pm Show starts at 730pm Come Early for the Best Seats!",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -3581,10 +3576,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-01-16",
-      "time": "9:30 PM",
+      "time": "7:00 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/FRIDAY-1%20(2)-1dd6528.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true",
-      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. Doors open 900pm Show at 930pm",
+      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. 530pm Show at 700pm",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -4323,10 +4318,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-01-19",
-      "time": "9:30 PM",
+      "time": "7:30 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "",
-      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 9pm Show starts at 930pm Come Early for the Best Seats!",
+      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 6pm Show starts at 730pm Come Early for the Best Seats!",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -5450,10 +5445,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-01-23",
-      "time": "9:30 PM",
+      "time": "7:00 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/FRIDAY-1%20(2)-1dd6528.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true",
-      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. Doors open 900pm Show at 930pm",
+      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. 530pm Show at 700pm",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -6172,10 +6167,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-01-26",
-      "time": "9:30 PM",
+      "time": "7:30 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "",
-      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 9pm Show starts at 930pm Come Early for the Best Seats!",
+      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 6pm Show starts at 730pm Come Early for the Best Seats!",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -7318,10 +7313,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-01-30",
-      "time": "9:30 PM",
+      "time": "7:00 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/FRIDAY-1%20(2)-1dd6528.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true",
-      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. Doors open 900pm Show at 930pm",
+      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. 530pm Show at 700pm",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -8090,10 +8085,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-02-02",
-      "time": "9:30 PM",
+      "time": "7:30 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "",
-      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 9pm Show starts at 930pm Come Early for the Best Seats!",
+      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 6pm Show starts at 730pm Come Early for the Best Seats!",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -8735,10 +8730,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-02-06",
-      "time": "9:30 PM",
+      "time": "7:00 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/FRIDAY-1%20(2)-1dd6528.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true",
-      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. Doors open 900pm Show at 930pm",
+      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. 530pm Show at 700pm",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -9252,10 +9247,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-02-09",
-      "time": "9:30 PM",
+      "time": "7:30 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "",
-      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 9pm Show starts at 930pm Come Early for the Best Seats!",
+      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 6pm Show starts at 730pm Come Early for the Best Seats!",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -10169,10 +10164,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-02-13",
-      "time": "9:30 PM",
+      "time": "7:00 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "https://img1.wsimg.com/isteam/ip/e2cd0a8c-0171-4302-b45d-7e665dac469c/FRIDAY-1%20(2)-1dd6528.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true",
-      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. Doors open 900pm Show at 930pm",
+      "about": "Full Dinner Menu & Liquor Service. Arrive Early for the Best Seating Options. 530pm Show at 700pm",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -10735,10 +10730,10 @@
       "neighborhood": "Gastown",
       "address": "117 W Pender St, Vancouver, BC V6B 1S4",
       "date": "2027-02-16",
-      "time": "9:30 PM",
+      "time": "7:30 PM",
       "venueUrl": "https://comedyafterdark.ca/upcoming-shows",
       "imageUrl": "",
-      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 9pm Show starts at 930pm Come Early for the Best Seats!",
+      "about": "Touring drop ins. Local up-and-comers. Tasty Food & Cocktails. All Night Happy Hour! Lineup: HAPPY HOUR ALL NIGHT! $6 TACOS BEERS TEQUILAS Doors Open 6pm Show starts at 730pm Come Early for the Best Seats!",
       "contentType": "comedy",
       "age": "",
       "ticketer": null,
@@ -11258,7 +11253,7 @@
       "slugPin": "2027-02-18-vogue-theatre-alex-edelman",
       "keyPin": "Vogue Theatre|2027-02-18|Alex Edelman",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7884855&u=https%3A%2F%2Fwww.vividseats.com%2Falex-edelman-tickets-vancouver-vogue-theatre---bc-2-18-2027%2Fproduction%2F7884855%3Futm_term%3Dproduction-7884855&intsrc=CATF_7904",
-      "resaleFrom": "83.00",
+      "resaleFrom": "81.00",
       "ak": [
         "alex edelman"
       ],
@@ -12553,7 +12548,7 @@
       "slugPin": "2027-02-21-vogue-theatre-dave-attell",
       "keyPin": "Vogue Theatre|2027-02-21|Dave Attell",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7803236&u=https%3A%2F%2Fwww.vividseats.com%2Fdave-attell-tickets-vancouver-vogue-theatre---bc-2-21-2027%2Fproduction%2F7803236%3Futm_term%3Dproduction-7803236&intsrc=CATF_7904",
-      "resaleFrom": "61.00",
+      "resaleFrom": "58.00",
       "ak": [
         "dave attell"
       ],
@@ -14898,17 +14893,16 @@
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Puppers Presents Letterkenny Live",
+      "title": "Letterkenny Live",
       "venue": "The Orpheum",
       "neighborhood": "Downtown",
       "address": "601 Smithe St, Vancouver, BC V6B 3L4",
       "date": "2027-03-02",
       "time": "7:00 PM",
-      "venueUrl": "https://www.ticketmaster.ca/puppers-presents-letterkenny-live-vancouver-british-columbia-03-02-2027/event/110064C8B5E08904",
-      "ticketUrl": "https://www.ticketmaster.ca/puppers-presents-letterkenny-live-vancouver-british-columbia-03-02-2027/event/110064C8B5E08904",
-      "imageUrl": "https://s1.ticketm.net/dam/a/1e5/4d6c01b5-4c75-41cb-adba-2d1db3f741e5_RETINA_PORTRAIT_16_9.jpg",
-      "price": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/letterkenny-live-mar-2-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12977/lk-vancouver-mobile.jpg",
       "age": "",
+      "ticketUrl": "https://www.ticketmaster.ca/puppers-presents-letterkenny-live-vancouver-british-columbia-03-02-2027/event/110064C8B5E08904",
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "id": 762,
@@ -14917,7 +14911,7 @@
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7145256&u=https%3A%2F%2Fwww.vividseats.com%2Fletterkenny-live-tickets-vancouver-orpheum-theatre---vancouver-3-2-2027%2Fproduction%2F7145256%3Futm_term%3Dproduction-7145256&intsrc=CATF_7904",
       "resaleFrom": "136.00",
       "ak": [
-        "puppers"
+        "letterkenny"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -15098,17 +15092,16 @@
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Gerry Dee - The New Stuff Tour",
+      "title": "Gerry Dee",
       "venue": "The Orpheum",
       "neighborhood": "Downtown",
       "address": "601 Smithe St, Vancouver, BC V6B 3L4",
       "date": "2027-03-03",
       "time": "8:00 PM",
-      "venueUrl": "https://www.ticketmaster.ca/gerry-dee-the-new-stuff-tour-vancouver-british-columbia-03-03-2027/event/110065368A0B53E9",
-      "ticketUrl": "https://www.ticketmaster.ca/gerry-dee-the-new-stuff-tour-vancouver-british-columbia-03-03-2027/event/110065368A0B53E9",
-      "imageUrl": "https://s1.ticketm.net/dam/a/cb6/30f2d792-df31-4c42-befe-355cfeaddcb6_RETINA_PORTRAIT_16_9.jpg",
-      "price": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/gerry-dee-the-new-stuff-tour-mar-3-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12917/static_venue_370x370_gerrydee_2027_regional_orpheum_0303_mobile.png",
       "age": "",
+      "ticketUrl": "https://www.ticketmaster.ca/event/110065368A0B53E9",
       "contentType": "comedy",
       "ticketer": "ticketmaster",
       "id": 771,
@@ -15397,6 +15390,26 @@
       "firstSeen": "2027-01-02"
     },
     {
+      "title": "VSO: Strauss, Schumann & Respighi",
+      "venue": "The Orpheum",
+      "neighborhood": "Downtown",
+      "address": "601 Smithe St, Vancouver, BC V6B 3L4",
+      "date": "2027-03-05",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vso-masterworks-strauss-schumann-respighi-mar-5-6-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12299/bellincampi_giordano_2013c_pc_andreaskoehring_300-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vancouversymphony.ca/event/strauss-schumann-respighi/",
+      "ticketer": null,
+      "id": 784,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6764037&u=https%3A%2F%2Fwww.vividseats.com%2Fmasterworks-gold-tickets-vancouver-orpheum-theatre---vancouver-3-5-2027%2Fproduction%2F6764037%3Futm_term%3Dproduction-6764037&intsrc=CATF_7904",
+      "resaleFrom": "378.00",
+      "ak": [
+        "vso"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
       "title": "\"Colemine Revue\" featuring Parlor Greens Kendra Morris Taylor Williams Celebrating the 25th Anniversary of Colemine Records",
       "venue": "The Pearl",
       "neighborhood": "Granville Strip",
@@ -15431,7 +15444,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 784,
+      "id": 785,
       "ak": [
         "parlor greens kendra morris taylor williams celebrating the 25th anniversary of colemine records"
       ],
@@ -15450,7 +15463,7 @@
       "price": "Sold out",
       "ticketUrl": "https://admitone.com/events/chvrches-vancouver-181502",
       "ticketer": null,
-      "id": 785,
+      "id": 786,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7739889&u=https%3A%2F%2Fwww.vividseats.com%2Fchvrches-tickets-vancouver-vogue-theatre---bc-3-5-2027--concerts-pop%2Fproduction%2F7739889%3Futm_term%3Dproduction-7739889&intsrc=CATF_7904",
       "resaleFrom": "151.00",
       "ak": [
@@ -15479,7 +15492,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 786,
+      "id": 787,
       "slugPin": "2027-03-05-the-wise-hall-the-bankes-brothers-with-special-guests",
       "keyPin": "The WISE Hall|2027-03-05|The Bankes Brothers with Special Guests",
       "ak": [
@@ -15503,7 +15516,7 @@
         "7:00 PM",
         "9:15 PM"
       ],
-      "id": 787,
+      "id": 788,
       "ak": [
         "doug"
       ],
@@ -15530,7 +15543,7 @@
         }
       ],
       "ticketer": null,
-      "id": 788,
+      "id": 789,
       "slugPin": "2027-03-06-chan-centre-for-the-performing-arts-the-rankin-family-together-again-tour",
       "keyPin": "Chan Centre for the Performing Arts|2027-03-06|The Rankin Family - Together Again Tour",
       "ak": [
@@ -15550,7 +15563,7 @@
       "age": "",
       "price": "$67.00",
       "ticketer": null,
-      "id": 789,
+      "id": 790,
       "outOfTown": true,
       "firstSeen": "2027-01-02"
     },
@@ -15575,7 +15588,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 790,
+      "id": 791,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7625188&u=https%3A%2F%2Fwww.vividseats.com%2Fblondshell-tickets-vancouver-commodore-ballroom-3-6-2027%2Fproduction%2F7625188%3Futm_term%3Dproduction-7625188&intsrc=CATF_7904",
       "resaleFrom": "53.00",
       "ak": [
@@ -15594,7 +15607,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/683483539c59b707d90053e7/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 791,
+      "id": 792,
       "ak": [
         "stephen scaccia"
       ],
@@ -15611,7 +15624,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/68f645c019e75c29e19c1fe5/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 792,
+      "id": 793,
       "ak": [
         "zach saunders trio"
       ],
@@ -15629,7 +15642,7 @@
       "age": "",
       "ticketUrl": "https://tixr.com/e/217780",
       "ticketer": "tixr",
-      "id": 793,
+      "id": 794,
       "ak": [
         "paul van dyk"
       ],
@@ -15647,7 +15660,7 @@
       "age": "",
       "ticketUrl": "https://rock-the-halls.eventbrite.ca",
       "ticketer": "eventbrite",
-      "id": 794,
+      "id": 795,
       "ak": [
         "featuring generation who"
       ],
@@ -15682,7 +15695,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 795,
+      "id": 796,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7879608&u=https%3A%2F%2Fwww.vividseats.com%2Fwestlife-tickets-vancouver-rogers-arena-3-6-2027%2Fproduction%2F7879608%3Futm_term%3Dproduction-7879608&intsrc=CATF_7904",
       "resaleFrom": "72.00",
       "ak": [
@@ -15710,9 +15723,29 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 796,
+      "id": 797,
       "ak": [
         "sweet caroline"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VSO: Strauss, Schumann & Respighi",
+      "venue": "The Orpheum",
+      "neighborhood": "Downtown",
+      "address": "601 Smithe St, Vancouver, BC V6B 3L4",
+      "date": "2027-03-06",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vso-masterworks-strauss-schumann-respighi-mar-5-6-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12299/bellincampi_giordano_2013c_pc_andreaskoehring_300-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vancouversymphony.ca/event/strauss-schumann-respighi/",
+      "ticketer": null,
+      "id": 798,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6754165&u=https%3A%2F%2Fwww.vividseats.com%2Fmasterworks-gold-tickets-vancouver-orpheum-theatre---vancouver-3-6-2027--concerts-classical%2Fproduction%2F6754165%3Futm_term%3Dproduction-6754165&intsrc=CATF_7904",
+      "resaleFrom": "378.00",
+      "ak": [
+        "vso"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -15729,7 +15762,7 @@
       "price": "CA$47.14",
       "ticketUrl": "https://www.ticketweb.ca/event/julio-avila-cuban-the-pearl-tickets/15079493",
       "ticketer": "ticketweb",
-      "id": 797,
+      "id": 799,
       "ak": [
         "julio avila"
       ],
@@ -15756,7 +15789,7 @@
         }
       ],
       "ticketer": null,
-      "id": 798,
+      "id": 800,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7833955&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-rankin-family-tickets-surrey-bell-performing-arts-centre-3-7-2027%2Fproduction%2F7833955%3Futm_term%3Dproduction-7833955&intsrc=CATF_7904",
       "resaleFrom": "185.00",
       "ak": [
@@ -15776,7 +15809,7 @@
       "age": "",
       "about": "Live Improv Comedy Every Sunday! Doors 7:00pm Show: 8:00pm-9:30pm with an intermission Tickets: $20 19+/No Minors Meet The Sunday Service, Vancouver’s standout improv comedy group, performing weekly since 2005. Featuring a lineup of skilled performers including Taz Van Rassel, Ryan Beil, Kevin Lee, Mark Chavez, Aaron Read, and Caitlin Howden, The Sunday Service is known for transforming everyday suggestions into captivating comedic experiences, and they are celebrated for their high-quality, absurd comedy! We gratefully acknowledge this event takes places within the unceded, ancestral and traditionally territories of the Squamish, Musqueam, and Tsleil-Waututh First Nations. .fe-block-e26d3f56cae064280154 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 799,
+      "id": 801,
       "firstSeen": "2027-01-02"
     },
     {
@@ -15790,7 +15823,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/68b83ff2982e950128ba46fd/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 800,
+      "id": 802,
       "ak": [
         "sam wallace"
       ],
@@ -15807,7 +15840,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/626abeb9ebd5d06d88d6e649/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 801,
+      "id": 803,
       "ak": [
         "tim sars quartet"
       ],
@@ -15825,7 +15858,7 @@
       "age": "",
       "price": "$36",
       "ticketer": null,
-      "id": 802,
+      "id": 804,
       "ak": [
         "alasdair fraser band"
       ],
@@ -15838,11 +15871,10 @@
       "address": "630 Hamilton St, Vancouver, BC V6B 5N6",
       "date": "2027-03-07",
       "time": "8:00 PM",
-      "venueUrl": "https://www.ticketmaster.ca/charley-crockett-vancouver-british-columbia-03-07-2027/event/11006563B4E467C9",
-      "ticketUrl": "https://www.ticketmaster.ca/charley-crockett-vancouver-british-columbia-03-07-2027/event/11006563B4E467C9",
-      "imageUrl": "https://s1.ticketm.net/dam/a/f09/2d2febd6-321f-4ecd-9209-6665e201af09_RETINA_PORTRAIT_16_9.jpg",
-      "price": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/charley-crockett-north-american-tour-mar-7-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/13071/static_charleycrockett_venue_2027_370x370_vancouver_additionalspecs.jpg",
       "age": "",
+      "ticketUrl": "https://www.ticketmaster.ca/event/11006563B4E467C9",
       "actsV": [
         {
           "n": "Charley Crockett",
@@ -15859,7 +15891,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 803,
+      "id": 805,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7886817&u=https%3A%2F%2Fwww.vividseats.com%2Fcharley-crockett-tickets-vancouver-queen-elizabeth-theatre---vancouver-3-7-2027--concerts-blues-and-jazz%2Fproduction%2F7886817%3Futm_term%3Dproduction-7886817&intsrc=CATF_7904",
       "resaleFrom": "89.00",
       "ak": [
@@ -15878,9 +15910,45 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 804,
+      "id": 806,
       "ak": [
         "sweater weather stringband"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VAM Symphony Orchestra:Rachmaninoff Symphonic Dances",
+      "venue": "The Orpheum",
+      "neighborhood": "Downtown",
+      "address": "601 Smithe St, Vancouver, BC V6B 3L4",
+      "date": "2027-03-07",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vam-symphony-orchestra-rachmaninoff-symphonic-dances-mar-7-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/1506/orph-inspiration-3.jpg",
+      "age": "",
+      "ticketUrl": "https://www.showpass.com/vam-symphony-orchestra-rachmaninoff-symphonic-dances/",
+      "ticketer": null,
+      "id": 807,
+      "ak": [
+        "vam symphony orchestra rachmaninoff symphonic dances"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VRS: Benjamin Appl & Ksenija Sidorova",
+      "venue": "Vancouver Playhouse",
+      "neighborhood": "Downtown",
+      "address": "600 Hamilton St, Vancouver, BC V6B 2P1",
+      "date": "2027-03-07",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vrs-benjamin-appl-ksenija-sidorova-mar-7-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12544/benjamin_appl-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://vanrecital.com/concert/benjamin-appl-baritone-ksenija-sidorova-accordion/",
+      "ticketer": null,
+      "id": 808,
+      "ak": [
+        "vrs"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -15896,7 +15964,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-0fb5024c35726c40e996 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 805,
+      "id": 809,
       "ak": [
         "pacific"
       ],
@@ -15913,7 +15981,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/6a9447c742c46a42aa012ec9/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 806,
+      "id": 810,
       "ak": [
         "damasco soul system"
       ],
@@ -15930,7 +15998,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/68e3d1d1ed82c15d8d88049a/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 807,
+      "id": 811,
       "ak": [
         "steffanie davis"
       ],
@@ -15957,7 +16025,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 808,
+      "id": 812,
       "ak": [
         "vincent lima"
       ],
@@ -15975,7 +16043,7 @@
       "age": "",
       "price": "$79.00",
       "ticketer": null,
-      "id": 809,
+      "id": 813,
       "outOfTown": true,
       "ak": [
         "sweet caroline"
@@ -15993,7 +16061,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/68669119e2a0bd081708aa4f/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 810,
+      "id": 814,
       "ak": [
         "daniel lew"
       ],
@@ -16010,7 +16078,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/66df54f729c82220e830675b/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 811,
+      "id": 815,
       "ak": [
         "harrison ivaz trio"
       ],
@@ -16027,7 +16095,7 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 812,
+      "id": 816,
       "ak": [
         "stringband"
       ],
@@ -16055,12 +16123,30 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 813,
+      "id": 817,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7593950&u=https%3A%2F%2Fwww.vividseats.com%2Frayland-baxter-tickets-vancouver-the-pearl---bc-3-9-2027--concerts-country-and-folk%2Fproduction%2F7593950%3Futm_term%3Dproduction-7593950&intsrc=CATF_7904",
       "resaleFrom": "63.00",
       "ak": [
         "rayland baxter",
         "john robert"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "FCM: Fauré Quartett",
+      "venue": "Vancouver Playhouse",
+      "neighborhood": "Downtown",
+      "address": "600 Hamilton St, Vancouver, BC V6B 2P1",
+      "date": "2027-03-09",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/friends-of-chamber-music-fauré-quartett-mar-9-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12491/faure_quartet-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vtix.com/friends-of-chamber-music-presents---faure-quartett-germany/5726/",
+      "ticketer": null,
+      "id": 818,
+      "ak": [
+        "fcm"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -16076,7 +16162,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/ergou-vancouver-191053",
       "ticketer": null,
-      "id": 814,
+      "id": 819,
       "ak": [
         "ergou"
       ],
@@ -16117,7 +16203,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 815,
+      "id": 820,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7762215&u=https%3A%2F%2Fwww.vividseats.com%2Ffrank-turner-tickets-vancouver-commodore-ballroom-3-10-2027%2Fproduction%2F7762215%3Futm_term%3Dproduction-7762215&intsrc=CATF_7904",
       "resaleFrom": "86.00",
       "ak": [
@@ -16136,7 +16222,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/6b351c536e2b9fafd7c1d5e3/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 816,
+      "id": 821,
       "ak": [
         "john lensing"
       ],
@@ -16153,7 +16239,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/6a5e440fc28228239b3b3192/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 817,
+      "id": 822,
       "ak": [
         "leonard"
       ],
@@ -16172,7 +16258,7 @@
       "ticketUrl": "https://www.ticketweb.ca/event/trish-toledo-feat-the-charities-the-pearl-tickets/15079543",
       "price": "$37",
       "ticketer": "ticketweb",
-      "id": 818,
+      "id": 823,
       "ak": [
         "trish toledo",
         "charities"
@@ -16192,7 +16278,7 @@
       "ticketUrl": "https://admitone.com/events/janet-mcnamara-vancouver-185270",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 819,
+      "id": 824,
       "ak": [
         "janet mcnamara"
       ],
@@ -16219,7 +16305,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 820,
+      "id": 825,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7888623&u=https%3A%2F%2Fwww.vividseats.com%2Fgrateful-shred-tickets-vancouver-commodore-ballroom-3-11-2027%2Fproduction%2F7888623%3Futm_term%3Dproduction-7888623&intsrc=CATF_7904",
       "resaleFrom": "62.00",
       "ak": [
@@ -16248,7 +16334,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 821,
+      "id": 826,
       "slugPin": "2027-03-11-the-fox-cabaret-hayden-coffman-s-new-bar-tour",
       "keyPin": "The Fox Cabaret|2027-03-11|Hayden Coffman's New Bar Tour",
       "ak": [
@@ -16267,7 +16353,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/6810fbfa1ae3bf735ff15008/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 822,
+      "id": 827,
       "ak": [
         "groundup",
         "scott verbeek quartet"
@@ -16285,7 +16371,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/5ff370b8e9d133178908fba9/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 823,
+      "id": 828,
       "ak": [
         "jacob weil"
       ],
@@ -16304,7 +16390,7 @@
       "price": "$20",
       "ticketUrl": "https://www.eventbrite.com/e/infidels-jazz-presents-brazilian-jazz-with-ben-rosenblum-tickets-2003967022309",
       "ticketer": "eventbrite",
-      "id": 824,
+      "id": 829,
       "ak": [
         "brazilian jazz",
         "ben rosenblum"
@@ -16322,7 +16408,7 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 825,
+      "id": 830,
       "ak": [
         "paul pigat and scott smith"
       ],
@@ -16341,7 +16427,7 @@
       "ticketUrl": "https://www.ticketweb.ca/event/dame-atlas-with-special-guests-the-pearl-tickets/15026363",
       "price": "$35",
       "ticketer": "ticketweb",
-      "id": 826,
+      "id": 831,
       "slugPin": "2027-03-11-the-pearl-dame-atlas-with-special-guests",
       "keyPin": "The Pearl|2027-03-11|Dame Atlas with Special Guests",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7783784&u=https%3A%2F%2Fwww.vividseats.com%2Fdame-atlas-tickets-vancouver-the-pearl---bc-3-11-2027%2Fproduction%2F7783784%3Futm_term%3Dproduction-7783784&intsrc=CATF_7904",
@@ -16363,7 +16449,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/little-big-vancouver-183846",
       "ticketer": null,
-      "id": 827,
+      "id": 832,
       "ak": [
         "little big"
       ],
@@ -16381,7 +16467,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/bungalow-collect-vancouver-189810",
       "ticketer": null,
-      "id": 828,
+      "id": 833,
       "ak": [
         "bungalow collect"
       ],
@@ -16400,7 +16486,7 @@
       "price": "Sold out",
       "ticketUrl": "https://www.eventbrite.ca/e/toddcast-podcast-presents-the-pack-ad-space-queen-tickets-2006837076719",
       "ticketer": "eventbrite",
-      "id": 829,
+      "id": 834,
       "ak": [
         "pack a d",
         "space queen"
@@ -16420,7 +16506,7 @@
       "price": "$35",
       "ticketUrl": "https://purchase.capilanou.ca/ChooseSeats/23401",
       "ticketer": null,
-      "id": 830,
+      "id": 835,
       "ak": [
         "miki yamanaka"
       ],
@@ -16438,7 +16524,7 @@
       "age": "",
       "price": "$30",
       "ticketer": null,
-      "id": 831,
+      "id": 836,
       "ak": [
         "niamh parsons graham dunne"
       ],
@@ -16456,24 +16542,23 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/2hollis-vancouver-181499",
       "ticketer": null,
-      "id": 832,
+      "id": 837,
       "ak": [
         "2hollis"
       ],
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "Tommy Emmanuel, CGP w/ very special guest Molly Tuttle",
+      "title": "Tommy Emmanuel",
       "venue": "Queen Elizabeth Theatre",
       "neighborhood": "Downtown",
       "address": "630 Hamilton St, Vancouver, BC V6B 5N6",
       "date": "2027-03-12",
       "time": "8:00 PM",
-      "venueUrl": "https://www.ticketmaster.ca/tommy-emmanuel-cgp-w-very-special-vancouver-british-columbia-03-12-2027/event/11006536C1B2A704",
-      "ticketUrl": "https://www.ticketmaster.ca/tommy-emmanuel-cgp-w-very-special-vancouver-british-columbia-03-12-2027/event/11006536C1B2A704",
-      "imageUrl": "https://s1.ticketm.net/dam/a/818/7e2af2fb-b190-4f5c-bbc4-fcc710435818_RETINA_PORTRAIT_16_9.jpg",
-      "price": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/tommy-emmanuel-mar-12-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12905/tommyemmanuel-vancouver-mobileimagenotext-370x370.jpg",
       "age": "all-ages",
+      "ticketUrl": "https://www.ticketmaster.ca/event/11006536C1B2A704 ",
       "actsV": [
         {
           "n": "Tommy Emmanuel",
@@ -16491,12 +16576,13 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 833,
+      "id": 838,
+      "slugPin": "2027-03-12-queen-elizabeth-theatre-tommy-emmanuel-cgp-w-very-special-guest-molly-tuttle",
+      "keyPin": "Queen Elizabeth Theatre|2027-03-12|Tommy Emmanuel, CGP w/ very special guest Molly Tuttle",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7627291&u=https%3A%2F%2Fwww.vividseats.com%2Ftommy-emmanuel-tickets-vancouver-queen-elizabeth-theatre---vancouver-3-12-2027%2Fproduction%2F7627291%3Futm_term%3Dproduction-7627291&intsrc=CATF_7904",
       "resaleFrom": "143.00",
       "ak": [
-        "tommy emmanuel",
-        "cgp"
+        "tommy emmanuel"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -16512,7 +16598,27 @@
       "age": "",
       "contentType": "other",
       "ticketer": null,
-      "id": 834,
+      "id": 839,
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VSO: Dvořák’s Cello Concerto",
+      "venue": "The Orpheum",
+      "neighborhood": "Downtown",
+      "address": "601 Smithe St, Vancouver, BC V6B 3L4",
+      "date": "2027-03-12",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vso-musically-speaking-dvořák-s-cello-concerto-mar-12-14-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12305/ms_santiago_canon-valencia-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vancouversymphony.ca/event/dvoraks-cello-concerto/",
+      "ticketer": null,
+      "id": 840,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6766759&u=https%3A%2F%2Fwww.vividseats.com%2Fvancouver-symphony-orchestra-tickets-vancouver-orpheum-theatre---vancouver-3-12-2027%2Fproduction%2F6766759%3Futm_term%3Dproduction-6766759&intsrc=CATF_7904",
+      "resaleFrom": "378.00",
+      "ak": [
+        "vso"
+      ],
       "firstSeen": "2027-01-02"
     },
     {
@@ -16527,7 +16633,7 @@
       "age": "",
       "ticketUrl": "https://admitone.com/events/foil-arms-and-hog-vancouver-178760",
       "ticketer": null,
-      "id": 835,
+      "id": 841,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7621778&u=https%3A%2F%2Fwww.vividseats.com%2Ffoil-arms-and-hog-tickets-vancouver-vogue-theatre---bc-3-12-2027%2Fproduction%2F7621778%3Futm_term%3Dproduction-7621778&intsrc=CATF_7904",
       "resaleFrom": "69.00",
       "ak": [
@@ -16551,7 +16657,7 @@
         "7:00 PM",
         "9:15 PM"
       ],
-      "id": 836,
+      "id": 842,
       "firstSeen": "2027-01-02"
     },
     {
@@ -16575,7 +16681,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 837,
+      "id": 843,
       "ak": [
         "jerro"
       ],
@@ -16593,7 +16699,7 @@
       "age": "",
       "price": "$77.50",
       "ticketer": null,
-      "id": 838,
+      "id": 844,
       "outOfTown": true,
       "ak": [
         "doug"
@@ -16622,7 +16728,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 839,
+      "id": 845,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7834838&u=https%3A%2F%2Fwww.vividseats.com%2Fnoah-rinker-tickets-vancouver-commodore-ballroom-3-13-2027%2Fproduction%2F7834838%3Futm_term%3Dproduction-7834838&intsrc=CATF_7904",
       "resaleFrom": "64.00",
       "ak": [
@@ -16641,7 +16747,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/639e03463b3f5e2cfdb800a5/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 840,
+      "id": 846,
       "ak": [
         "big dirty boots"
       ],
@@ -16658,7 +16764,7 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 841,
+      "id": 847,
       "ak": [
         "jack garton"
       ],
@@ -16676,7 +16782,7 @@
       "age": "",
       "ticketUrl": "https://tixr.com/e/220062",
       "ticketer": "tixr",
-      "id": 842,
+      "id": 848,
       "ak": [
         "noosh"
       ],
@@ -16694,7 +16800,7 @@
       "age": "",
       "ticketUrl": "https://app.opendate.io/e/the-free-label-march-13-2027-716946",
       "ticketer": "opendate",
-      "id": 843,
+      "id": 849,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8004186&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-free-label-tickets-vancouver-hollywood-theatre---vancouver-3-13-2027--concerts-pop%2Fproduction%2F8004186%3Futm_term%3Dproduction-8004186&intsrc=CATF_7904",
       "resaleFrom": "56.00",
       "ak": [
@@ -16722,7 +16828,7 @@
         }
       ],
       "ticketer": null,
-      "id": 844,
+      "id": 850,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8047130&u=https%3A%2F%2Fwww.vividseats.com%2Flevity-tickets-vancouver-pne-forum-3-13-2027%2Fproduction%2F8047130%3Futm_term%3Dproduction-8047130&intsrc=CATF_7904",
       "resaleFrom": "152.00",
       "ak": [
@@ -16742,7 +16848,7 @@
       "age": "",
       "ticketUrl": "https://nervosa-vancouver-2026.eventbrite.ca",
       "ticketer": "eventbrite",
-      "id": 845,
+      "id": 851,
       "ak": [
         "nervosa",
         "castrator",
@@ -16757,15 +16863,15 @@
       "neighborhood": "Downtown",
       "address": "600 Hamilton St, Vancouver, BC V6B 2P1",
       "date": "2027-03-13",
-      "time": "7:00 PM",
-      "venueUrl": "https://www.ticketmaster.ca/matt-mccusker-the-healing-frequency-tour-vancouver-british-columbia-03-13-2027/event/1100658B7A873177",
-      "ticketUrl": "https://www.ticketmaster.ca/matt-mccusker-the-healing-frequency-tour-vancouver-british-columbia-03-13-2027/event/1100658B7A873177",
+      "time": "9:30 PM",
+      "venueUrl": "https://www.ticketmaster.ca/matt-mccusker-the-healing-frequency-tour-vancouver-british-columbia-03-13-2027/event/11006592D5E1C3B7",
+      "ticketUrl": "https://www.ticketmaster.ca/matt-mccusker-the-healing-frequency-tour-vancouver-british-columbia-03-13-2027/event/11006592D5E1C3B7",
       "imageUrl": "https://s1.ticketm.net/dam/a/020/cc268eaa-6355-4adc-9cb0-4b9bd5d10020_RETINA_PORTRAIT_16_9.jpg",
       "price": "",
       "age": "",
       "contentType": "comedy",
       "ticketer": "ticketmaster",
-      "id": 846,
+      "id": 852,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8060776&u=https%3A%2F%2Fwww.vividseats.com%2Fmatt-mccusker-tickets-vancouver-vancouver-playhouse-3-13-2027%2Fproduction%2F8060776%3Futm_term%3Dproduction-8060776&intsrc=CATF_7904",
       "resaleFrom": "100.00",
       "ak": [
@@ -16785,7 +16891,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/bess-atwell-vancouver-180401",
       "ticketer": null,
-      "id": 847,
+      "id": 853,
       "ak": [
         "bess atwell"
       ],
@@ -16805,7 +16911,7 @@
       "age": "",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 848,
+      "id": 854,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7722475&u=https%3A%2F%2Fwww.vividseats.com%2Fdarcy-and-jer-tickets-surrey-bell-performing-arts-centre-3-14-2027--theater-comedy%2Fproduction%2F7722475%3Futm_term%3Dproduction-7722475&intsrc=CATF_7904",
       "resaleFrom": "59.00",
       "ak": [
@@ -16834,7 +16940,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 849,
+      "id": 855,
       "ak": [
         "coeur de pirate"
       ],
@@ -16852,7 +16958,7 @@
       "age": "",
       "about": "Live Improv Comedy Every Sunday! Doors 7:00pm Show: 8:00pm-9:30pm with an intermission Tickets: $20 19+/No Minors Meet The Sunday Service, Vancouver’s standout improv comedy group, performing weekly since 2005. Featuring a lineup of skilled performers including Taz Van Rassel, Ryan Beil, Kevin Lee, Mark Chavez, Aaron Read, and Caitlin Howden, The Sunday Service is known for transforming everyday suggestions into captivating comedic experiences, and they are celebrated for their high-quality, absurd comedy! We gratefully acknowledge this event takes places within the unceded, ancestral and traditionally territories of the Squamish, Musqueam, and Tsleil-Waututh First Nations. .fe-block-de8ff4e1d3fd85ef2c26 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 850,
+      "id": 856,
       "firstSeen": "2027-01-02"
     },
     {
@@ -16866,7 +16972,7 @@
       "imageUrl": "https://d3flpus5evl89n.cloudfront.net/5ee85ed6df82fe3ff731657c/6810fbfa1ae3bf735ff15008/scaled_640.jpg",
       "age": "",
       "ticketer": null,
-      "id": 851,
+      "id": 857,
       "ak": [
         "scott verbeek"
       ],
@@ -16885,7 +16991,7 @@
       "price": "$30",
       "ticketUrl": "https://www.eventbrite.com/e/infidels-jazz-presents-mike-clark-quartet-at-heros-welcome-with-skerik-tickets-2003781013953",
       "ticketer": "eventbrite",
-      "id": 852,
+      "id": 858,
       "ak": [
         "mike clark quartet",
         "skerik"
@@ -16914,7 +17020,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 853,
+      "id": 859,
       "ak": [
         "christian kuria"
       ],
@@ -16932,7 +17038,7 @@
       "age": "",
       "price": "$40",
       "ticketer": null,
-      "id": 854,
+      "id": 860,
       "ak": [
         "imar"
       ],
@@ -16981,7 +17087,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 855,
+      "id": 861,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7842941&u=https%3A%2F%2Fwww.vividseats.com%2Fclutch-tickets-vancouver-queen-elizabeth-theatre---vancouver-3-14-2027%2Fproduction%2F7842941%3Futm_term%3Dproduction-7842941&intsrc=CATF_7904",
       "resaleFrom": "132.00",
       "ak": [
@@ -17011,7 +17117,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 856,
+      "id": 862,
       "slugPin": "2027-03-14-the-pearl-haken-in-a-fever-dream-tour",
       "keyPin": "The Pearl|2027-03-14|Haken: In A Fever Dream Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7759419&u=https%3A%2F%2Fwww.vividseats.com%2Fhaken-tickets-vancouver-the-pearl---bc-3-14-2027%2Fproduction%2F7759419%3Futm_term%3Dproduction-7759419&intsrc=CATF_7904",
@@ -17019,6 +17125,24 @@
       "ak": [
         "haken",
         "thank you scientist einar solberg"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VRS: Lief Ove Andsnes",
+      "venue": "Vancouver Playhouse",
+      "neighborhood": "Downtown",
+      "address": "600 Hamilton St, Vancouver, BC V6B 2P1",
+      "date": "2027-03-14",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vrs-leif-ove-andsnes-mar-14-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12546/leif_ove_andsnes-mobile.png",
+      "age": "",
+      "ticketUrl": "https://vanrecital.com/concert/leif-ove-andsnes-piano/",
+      "ticketer": null,
+      "id": 863,
+      "ak": [
+        "vrs"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -17034,7 +17158,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-a260fa8cdfe22fab46e0 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 857,
+      "id": 864,
       "ak": [
         "pacific"
       ],
@@ -17052,7 +17176,7 @@
       "age": "",
       "price": "$68.00",
       "ticketer": null,
-      "id": 858,
+      "id": 865,
       "outOfTown": true,
       "ak": [
         "matt andersen"
@@ -17070,7 +17194,7 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 859,
+      "id": 866,
       "ak": [
         "jazz infidels"
       ],
@@ -17088,7 +17212,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/teenage-fanclub-vancouver-184273",
       "ticketer": null,
-      "id": 860,
+      "id": 867,
       "ak": [
         "teenage fanclub"
       ],
@@ -17135,7 +17259,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 861,
+      "id": 868,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7624355&u=https%3A%2F%2Fwww.vividseats.com%2Fnorthlane-tickets-vancouver-commodore-ballroom-3-16-2027%2Fproduction%2F7624355%3Futm_term%3Dproduction-7624355&intsrc=CATF_7904",
       "resaleFrom": "49.00",
       "ak": [
@@ -17154,26 +17278,25 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 862,
+      "id": 869,
       "ak": [
         "stringband"
       ],
       "firstSeen": "2027-01-02"
     },
     {
-      "title": "MY HERO ACADEMIA IN CONCERT",
+      "title": "My Hero Academia in Concert",
       "venue": "The Orpheum",
       "neighborhood": "Downtown",
       "address": "601 Smithe St, Vancouver, BC V6B 3L4",
       "date": "2027-03-16",
       "time": "7:30 PM",
-      "venueUrl": "https://www.ticketmaster.ca/my-hero-academia-in-concert-vancouver-british-columbia-03-16-2027/event/110064B9A61E6183",
-      "ticketUrl": "https://www.ticketmaster.ca/my-hero-academia-in-concert-vancouver-british-columbia-03-16-2027/event/110064B9A61E6183",
-      "imageUrl": "https://s1.ticketm.net/dam/e/39b/b4008ff1-8054-42be-8239-b09befcc939b_RETINA_PORTRAIT_16_9.jpg",
-      "price": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/my-hero-academia-in-concert-mar-16-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12599/370x370.jpg",
       "age": "",
+      "ticketUrl": "https://www.ticketmaster.ca/event/110064B9A61E6183",
       "ticketer": "ticketmaster",
-      "id": 863,
+      "id": 870,
       "slugPin": "2027-03-16-orpheum-theatre-my-hero-academia-in-concert",
       "keyPin": "Orpheum Theatre|2027-03-16|MY HERO ACADEMIA IN CONCERT",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7173026&u=https%3A%2F%2Fwww.vividseats.com%2Fmy-hero-academia-in-concert-tickets-vancouver-orpheum-theatre---vancouver-3-16-2027%2Fproduction%2F7173026%3Futm_term%3Dproduction-7173026&intsrc=CATF_7904",
@@ -17192,7 +17315,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-b25a0bfa77ad61a978c4 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 864,
+      "id": 871,
       "ak": [
         "blues"
       ],
@@ -17219,7 +17342,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 865,
+      "id": 872,
       "ak": [
         "bo staloch"
       ],
@@ -17254,7 +17377,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 866,
+      "id": 873,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7842392&u=https%3A%2F%2Fwww.vividseats.com%2Fbeach-bunny-tickets-vancouver-commodore-ballroom-3-18-2027--concerts-alternative%2Fproduction%2F7842392%3Futm_term%3Dproduction-7842392&intsrc=CATF_7904",
       "resaleFrom": "52.00",
       "ak": [
@@ -17290,7 +17413,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 867,
+      "id": 874,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7953460&u=https%3A%2F%2Fwww.vividseats.com%2Fsnail-mail-tickets-vancouver-hollywood-theatre---vancouver-3-18-2027--concerts-alternative%2Fproduction%2F7953460%3Futm_term%3Dproduction-7953460&intsrc=CATF_7904",
       "resaleFrom": "64.00",
       "ak": [
@@ -17310,7 +17433,7 @@
       "age": "",
       "price": "$30",
       "ticketer": null,
-      "id": 868,
+      "id": 875,
       "ak": [
         "dave gunning"
       ],
@@ -17351,7 +17474,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 869,
+      "id": 876,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7973592&u=https%3A%2F%2Fwww.vividseats.com%2Fella-langley-tickets-vancouver-rogers-arena-3-18-2027--concerts-country-and-folk%2Fproduction%2F7973592%3Futm_term%3Dproduction-7973592&intsrc=CATF_7904",
       "resaleFrom": "278.00",
       "ak": [
@@ -17371,7 +17494,7 @@
       "age": "",
       "about": "Home by Midnight is Vancouver's leading purveyor of nightlife for early risers. .fe-block-2e2b92ead042a6f3237c {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 870,
+      "id": 877,
       "ak": [
         "home by midnight"
       ],
@@ -17389,7 +17512,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/hans-williams-vancouver-179910",
       "ticketer": null,
-      "id": 871,
+      "id": 878,
       "ak": [
         "hans williams"
       ],
@@ -17407,7 +17530,7 @@
       "age": "",
       "price": "$49.50",
       "ticketer": null,
-      "id": 872,
+      "id": 879,
       "outOfTown": true,
       "ak": [
         "barracuda all fired up"
@@ -17426,7 +17549,7 @@
       "age": "",
       "ticketUrl": "https://tixr.com/e/217775",
       "ticketer": "tixr",
-      "id": 873,
+      "id": 880,
       "ak": [
         "cyclops"
       ],
@@ -17444,7 +17567,7 @@
       "age": "",
       "ticketUrl": "https://app.opendate.io/e/bealby-point-march-19-2027-752457",
       "ticketer": "opendate",
-      "id": 874,
+      "id": 881,
       "ak": [
         "bealby point"
       ],
@@ -17462,11 +17585,31 @@
       "age": "",
       "ticketUrl": "https://punkstravaganza-2027-night1.eventbrite.ca",
       "ticketer": "eventbrite",
-      "id": 875,
+      "id": 882,
       "ak": [
         "dreadnoughts",
         "empanadas ilegales",
         "vancouver regiment irish pipes drums"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VSO Masterworks: Mozart & Shostakovich",
+      "venue": "The Orpheum",
+      "neighborhood": "Downtown",
+      "address": "601 Smithe St, Vancouver, BC V6B 3L4",
+      "date": "2027-03-19",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vso-masterworks-mozart-shostakovich-8-mar-19-20-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12302/bomsori_kim-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vancouversymphony.ca/event/mozart-shostakovich-8/",
+      "ticketer": null,
+      "id": 883,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6764051&u=https%3A%2F%2Fwww.vividseats.com%2Fmasterworks-gold-tickets-vancouver-orpheum-theatre---vancouver-3-19-2027%2Fproduction%2F6764051%3Futm_term%3Dproduction-6764051&intsrc=CATF_7904",
+      "resaleFrom": "378.00",
+      "ak": [
+        "vso masterworks"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -17483,7 +17626,7 @@
       "ticketUrl": "https://admitone.com/events/brian-henson-vancouver-185371",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 876,
+      "id": 884,
       "ak": [
         "brian hensons puppet up"
       ],
@@ -17502,7 +17645,7 @@
       "price": "$35",
       "ticketUrl": "https://tickets.ubc.ca/Online/seatSelect.asp?createBO::WSmap=1&amp;BOparam::WSmap::loadBestAvailable::performance_ids=286D5331-CC5C-4F1B-BEBD-F4B55ABAC263#",
       "ticketer": null,
-      "id": 877,
+      "id": 885,
       "ak": [
         "songs of tony bennett starring steve maddock"
       ],
@@ -17520,7 +17663,7 @@
       "age": "",
       "price": "$49.50",
       "ticketer": null,
-      "id": 878,
+      "id": 886,
       "outOfTown": true,
       "ak": [
         "toby keith experience"
@@ -17555,7 +17698,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 879,
+      "id": 887,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7558881&u=https%3A%2F%2Fwww.vividseats.com%2Ffinger-eleven-tickets-vancouver-commodore-ballroom-3-20-2027--concerts-alternative%2Fproduction%2F7558881%3Futm_term%3Dproduction-7558881&intsrc=CATF_7904",
       "resaleFrom": "109.00",
       "ak": [
@@ -17577,7 +17720,7 @@
       "ticketUrl": "https://www.ticketweb.ca/event/field-guide-sometimes-a-day-the-fox-cabaret-tickets/15090823",
       "price": "$32",
       "ticketer": "ticketweb",
-      "id": 880,
+      "id": 888,
       "ak": [
         "field guide"
       ],
@@ -17604,7 +17747,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 881,
+      "id": 889,
       "slugPin": "2027-03-20-casino-vancouver-the-irish-rovers",
       "keyPin": "Casino Vancouver|2027-03-20|The Irish Rovers",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6904317&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-irish-rovers-tickets-coquitlam-great-canadian-casino-vancouver-3-20-2027%2Fproduction%2F6904317%3Futm_term%3Dproduction-6904317&intsrc=CATF_7904",
@@ -17626,7 +17769,7 @@
       "age": "",
       "ticketUrl": "https://tixr.com/e/218625",
       "ticketer": "tixr",
-      "id": 882,
+      "id": 890,
       "ak": [
         "holy priest",
         "color k d kistenbrugger"
@@ -17645,7 +17788,7 @@
       "age": "",
       "ticketUrl": "https://admitone.com/events/bayaan-vancouver-186131",
       "ticketer": null,
-      "id": 883,
+      "id": 891,
       "ak": [
         "bayaan"
       ],
@@ -17664,7 +17807,7 @@
       "price": "$30",
       "ticketUrl": "https://www.eventbrite.com/e/infidels-jazz-presents-charlie-ballantine-trio-at-moberly-arts-centre-tickets-2003920969564",
       "ticketer": "eventbrite",
-      "id": 884,
+      "id": 892,
       "ak": [
         "charlie ballantine trio"
       ],
@@ -17682,7 +17825,7 @@
       "age": "",
       "ticketUrl": "https://punkstravaganza-2027-night2.eventbrite.ca",
       "ticketer": "eventbrite",
-      "id": 885,
+      "id": 893,
       "ak": [
         "dreadnoughts",
         "ninjaspy",
@@ -17703,11 +17846,31 @@
       "price": "",
       "age": "",
       "ticketer": "ticketmaster",
-      "id": 886,
+      "id": 894,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8005353&u=https%3A%2F%2Fwww.vividseats.com%2Fmission-impossible-in-concert-tickets-vancouver-the-centre-in-vancouver-for-performing-arts-3-20-2027%2Fproduction%2F8005353%3Futm_term%3Dproduction-8005353&intsrc=CATF_7904",
       "resaleFrom": "96.00",
       "ak": [
         "mission"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VSO Masterworks: Mozart & Shostakovich",
+      "venue": "The Orpheum",
+      "neighborhood": "Downtown",
+      "address": "601 Smithe St, Vancouver, BC V6B 3L4",
+      "date": "2027-03-20",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vso-masterworks-mozart-shostakovich-8-mar-19-20-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12302/bomsori_kim-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vancouversymphony.ca/event/mozart-shostakovich-8/",
+      "ticketer": null,
+      "id": 895,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6764067&u=https%3A%2F%2Fwww.vividseats.com%2Fmozart-and-shostakovich-tickets-vancouver-orpheum-theatre---vancouver-3-20-2027%2Fproduction%2F6764067%3Futm_term%3Dproduction-6764067&intsrc=CATF_7904",
+      "resaleFrom": "378.00",
+      "ak": [
+        "vso masterworks"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -17724,7 +17887,7 @@
       "price": "CA$49.16",
       "ticketUrl": "https://www.ticketweb.ca/event/forrest-nolan-w-lola-blue-the-pearl-tickets/15072913",
       "ticketer": "ticketweb",
-      "id": 887,
+      "id": 896,
       "ak": [
         "forrest nolan",
         "lola blue"
@@ -17743,7 +17906,7 @@
       "age": "",
       "ticketUrl": "https://www.ticketweb.ca/event/stacked-pres-twofaced-village-studios-tickets/14451284?REFERRAL_ID=tmfeed",
       "ticketer": "ticketweb",
-      "id": 888,
+      "id": 897,
       "slugPin": "2027-03-20-village-studios-stacked-pres-twofaced",
       "keyPin": "Village Studios|2027-03-20|Stacked Pres: Twofaced",
       "ak": [
@@ -17771,7 +17934,7 @@
         }
       ],
       "ticketer": null,
-      "id": 889,
+      "id": 898,
       "ak": [
         "akira yamaoka"
       ],
@@ -17790,7 +17953,7 @@
       "ticketUrl": "https://admitone.com/events/bob-the-drag-queen-vancouver-181247",
       "contentType": "other",
       "ticketer": null,
-      "id": 890,
+      "id": 899,
       "firstSeen": "2027-01-02"
     },
     {
@@ -17805,7 +17968,7 @@
       "age": "",
       "about": "Live Improv Comedy Every Sunday! Doors 7:00pm Show: 8:00pm-9:30pm with an intermission Tickets: $20 19+/No Minors Meet The Sunday Service, Vancouver’s standout improv comedy group, performing weekly since 2005. Featuring a lineup of skilled performers including Taz Van Rassel, Ryan Beil, Kevin Lee, Mark Chavez, Aaron Read, and Caitlin Howden, The Sunday Service is known for transforming everyday suggestions into captivating comedic experiences, and they are celebrated for their high-quality, absurd comedy! We gratefully acknowledge this event takes places within the unceded, ancestral and traditionally territories of the Squamish, Musqueam, and Tsleil-Waututh First Nations. .fe-block-5c11cef9da4645dff919 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 891,
+      "id": 900,
       "firstSeen": "2027-01-02"
     },
     {
@@ -17830,7 +17993,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 892,
+      "id": 901,
       "slugPin": "2027-03-21-casino-vancouver-gin-blossoms",
       "keyPin": "Casino Vancouver|2027-03-21|Gin Blossoms",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8062315&u=https%3A%2F%2Fwww.vividseats.com%2Fgin-blossoms-tickets-coquitlam-great-canadian-casino-vancouver-3-21-2027%2Fproduction%2F8062315%3Futm_term%3Dproduction-8062315&intsrc=CATF_7904",
@@ -17852,7 +18015,7 @@
       "age": "",
       "ticketUrl": "https://admitone.com/events/yoke-lore-vancouver-185351",
       "ticketer": null,
-      "id": 893,
+      "id": 902,
       "ak": [
         "yoke lore"
       ],
@@ -17870,7 +18033,7 @@
       "age": "",
       "price": "$30",
       "ticketer": null,
-      "id": 894,
+      "id": 903,
       "ak": [
         "eli west trio"
       ],
@@ -17888,7 +18051,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/noga-erez-vancouver-183975",
       "ticketer": null,
-      "id": 895,
+      "id": 904,
       "ak": [
         "noga erez"
       ],
@@ -17906,7 +18069,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-4a923776372cb0296913 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 896,
+      "id": 905,
       "ak": [
         "pacific"
       ],
@@ -17924,7 +18087,7 @@
       "age": "",
       "ticketUrl": "https://www.ticketweb.ca/event/emily-mcdonald-hollywood-theatre-tickets/14409294?theme=ModoLive",
       "ticketer": "ticketweb",
-      "id": 897,
+      "id": 906,
       "ak": [
         "emily mcdonald"
       ],
@@ -17942,9 +18105,9 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/daniel-donato-vancouver-181490",
       "ticketer": null,
-      "id": 898,
+      "id": 907,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7728715&u=https%3A%2F%2Fwww.vividseats.com%2Fdaniel-donato-tickets-vancouver-biltmore-cabaret---bc-3-23-2027--concerts-country-and-folk%2Fproduction%2F7728715%3Futm_term%3Dproduction-7728715&intsrc=CATF_7904",
-      "resaleFrom": "55.00",
+      "resaleFrom": "53.00",
       "ak": [
         "daniel donatos cosmic country"
       ],
@@ -17972,7 +18135,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 899,
+      "id": 908,
       "ak": [
         "helena deland"
       ],
@@ -17990,7 +18153,7 @@
       "age": "",
       "ticketUrl": "https://tixr.com/e/218160",
       "ticketer": "tixr",
-      "id": 900,
+      "id": 909,
       "ak": [
         "pete bas"
       ],
@@ -18008,7 +18171,7 @@
       "age": "",
       "ticketUrl": "https://orangetickets.ca/detalles_evento.php?id_evento=2350",
       "ticketer": null,
-      "id": 901,
+      "id": 910,
       "ak": [
         "tyr",
         "dynazty",
@@ -18039,7 +18202,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 902,
+      "id": 911,
       "slugPin": "2027-03-23-river-rock-casino-resort-melissa-etheridge-rise-again-2027",
       "keyPin": "River Rock Casino Resort|2027-03-23|Melissa Etheridge - Rise Again 2027",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7834842&u=https%3A%2F%2Fwww.vividseats.com%2Fmelissa-etheridge-tickets-richmond-river-rock-casino-3-23-2027%2Fproduction%2F7834842%3Futm_term%3Dproduction-7834842&intsrc=CATF_7904",
@@ -18063,7 +18226,7 @@
       "age": "",
       "contentType": "other",
       "ticketer": "ticketmaster",
-      "id": 903,
+      "id": 912,
       "outOfTown": true,
       "firstSeen": "2027-01-02"
     },
@@ -18079,7 +18242,7 @@
       "age": "",
       "ticketUrl": "https://rickshaw-billies-burger-patrol-cobalt.eventbrite.ca",
       "ticketer": "eventbrite",
-      "id": 904,
+      "id": 913,
       "slugPin": "2027-03-23-rickshaw-theatre-rickshaw-billie-s-burger-patrol-w-mkultra",
       "keyPin": "Rickshaw Theatre|2027-03-23|Rickshaw Billie's Burger Patrol (w/ MKULTRA)",
       "ak": [
@@ -18099,9 +18262,27 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 905,
+      "id": 914,
       "ak": [
         "stringband"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "FCM: Notos Quartett",
+      "venue": "Vancouver Playhouse",
+      "neighborhood": "Downtown",
+      "address": "600 Hamilton St, Vancouver, BC V6B 2P1",
+      "date": "2027-03-23",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/friends-of-chamber-music-notos-quartett-mar-23-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12495/notos_quartett-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vtix.com/friends-of-chamber-music-presents---notos-quartett-germany/5727/",
+      "ticketer": null,
+      "id": 915,
+      "ak": [
+        "fcm"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -18125,7 +18306,7 @@
         }
       ],
       "ticketer": null,
-      "id": 906,
+      "id": 916,
       "ak": [
         "david kushner"
       ],
@@ -18143,7 +18324,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/victor-jones-vancouver-186115",
       "ticketer": null,
-      "id": 907,
+      "id": 917,
       "ak": [
         "victor jones"
       ],
@@ -18162,7 +18343,7 @@
       "price": "$34",
       "age": "19+",
       "ticketer": "ticketweb",
-      "id": 908,
+      "id": 918,
       "slugPin": "2027-03-24-the-american-se-n-dagher-with-special-guests",
       "keyPin": "The American|2027-03-24|Seán Dagher with Special Guests",
       "ak": [
@@ -18183,7 +18364,7 @@
       "ticketUrl": "https://admitone.com/events/nish-kumar-vancouver-185372",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 909,
+      "id": 919,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7957779&u=https%3A%2F%2Fwww.vividseats.com%2Fnish-kumar-tickets-vancouver-vogue-theatre---bc-3-25-2027%2Fproduction%2F7957779%3Futm_term%3Dproduction-7957779&intsrc=CATF_7904",
       "resaleFrom": "69.00",
       "ak": [
@@ -18202,7 +18383,7 @@
       "imageUrl": "https://www.masseytheatre.com/wp-content/uploads/2026/09/2.png",
       "age": "",
       "ticketer": null,
-      "id": 910,
+      "id": 920,
       "firstSeen": "2027-01-02"
     },
     {
@@ -18233,7 +18414,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 911,
+      "id": 921,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7659876&u=https%3A%2F%2Fwww.vividseats.com%2Fvacations-tickets-vancouver-commodore-ballroom-3-26-2027%2Fproduction%2F7659876%3Futm_term%3Dproduction-7659876&intsrc=CATF_7904",
       "resaleFrom": "57.00",
       "ak": [
@@ -18253,7 +18434,7 @@
       "age": "",
       "price": "$26",
       "ticketer": null,
-      "id": 912,
+      "id": 922,
       "ak": [
         "ryan young"
       ],
@@ -18271,7 +18452,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/death-from-above-1979-vancouver-160957",
       "ticketer": null,
-      "id": 913,
+      "id": 923,
       "ak": [
         "death from above 1979"
       ],
@@ -18289,7 +18470,7 @@
       "age": "",
       "about": "Get ready for another fun night of African and Caribbean dance party. Featuring the best and latest: Naija, bongo flava, dombolo, soukouss, coupe decale, Soca, Zouk and more... .fe-block-61d9ab364e8f74e49e8f {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 914,
+      "id": 924,
       "ak": [
         "africa dance"
       ],
@@ -18308,7 +18489,7 @@
       "ticketUrl": "https://admitone.com/events/zainab-johnson-vancover-179503",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 915,
+      "id": 925,
       "ak": [
         "zainab johnson"
       ],
@@ -18336,7 +18517,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 916,
+      "id": 926,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7133878&u=https%3A%2F%2Fwww.vividseats.com%2Fwheeler-walker-jr-tickets-vancouver-commodore-ballroom-3-27-2027%2Fproduction%2F7133878%3Futm_term%3Dproduction-7133878&intsrc=CATF_7904",
       "resaleFrom": "109.00",
       "ak": [
@@ -18372,7 +18553,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 917,
+      "id": 927,
       "ak": [
         "dogpark"
       ],
@@ -18400,7 +18581,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 918,
+      "id": 928,
       "slugPin": "2027-03-27-the-fox-cabaret-islandman",
       "keyPin": "The Fox Cabaret|2027-03-27|Islandman",
       "ak": [
@@ -18420,7 +18601,7 @@
       "age": "",
       "ticketUrl": "https://tixr.com/e/215399",
       "ticketer": "tixr",
-      "id": 919,
+      "id": 929,
       "ak": [
         "hol"
       ],
@@ -18447,7 +18628,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 920,
+      "id": 930,
       "ak": [
         "charlotte adigery bolis pupul"
       ],
@@ -18465,7 +18646,7 @@
       "age": "",
       "ticketUrl": "https://orangetickets.ca/detalles_evento.php?id_evento=2304",
       "ticketer": null,
-      "id": 921,
+      "id": 931,
       "ak": [
         "beherit",
         "grave infestation",
@@ -18484,7 +18665,7 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 922,
+      "id": 932,
       "ak": [
         "thanks jem"
       ],
@@ -18502,7 +18683,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/the-mary-wallopers-vancouver-173555",
       "ticketer": null,
-      "id": 923,
+      "id": 933,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7397815&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-mary-wallopers-tickets-vancouver-orpheum-theatre---vancouver-3-27-2027%2Fproduction%2F7397815%3Futm_term%3Dproduction-7397815&intsrc=CATF_7904",
       "resaleFrom": "94.00",
       "ak": [
@@ -18538,7 +18719,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 924,
+      "id": 934,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7580119&u=https%3A%2F%2Fwww.vividseats.com%2Fgames-we-play-tickets-vancouver-the-pearl---bc-3-27-2027--concerts-classical%2Fproduction%2F7580119%3Futm_term%3Dproduction-7580119&intsrc=CATF_7904",
       "resaleFrom": "72.00",
       "ak": [
@@ -18559,7 +18740,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/kid-francescoli-vancouver-176432",
       "ticketer": null,
-      "id": 925,
+      "id": 935,
       "ak": [
         "kid francescoli"
       ],
@@ -18577,7 +18758,7 @@
       "age": "",
       "price": "$69.00",
       "ticketer": null,
-      "id": 926,
+      "id": 936,
       "outOfTown": true,
       "firstSeen": "2027-01-02"
     },
@@ -18593,7 +18774,7 @@
       "age": "",
       "about": "Live Improv Comedy Every Sunday! Doors 7:00pm Show: 8:00pm-9:30pm with an intermission Tickets: $20 19+/No Minors Meet The Sunday Service, Vancouver’s standout improv comedy group, performing weekly since 2005. Featuring a lineup of skilled performers including Taz Van Rassel, Ryan Beil, Kevin Lee, Mark Chavez, Aaron Read, and Caitlin Howden, The Sunday Service is known for transforming everyday suggestions into captivating comedic experiences, and they are celebrated for their high-quality, absurd comedy! We gratefully acknowledge this event takes places within the unceded, ancestral and traditionally territories of the Squamish, Musqueam, and Tsleil-Waututh First Nations. .fe-block-4ae75a6828388ad798bf {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 927,
+      "id": 937,
       "firstSeen": "2027-01-02"
     },
     {
@@ -18608,9 +18789,29 @@
       "age": "",
       "ticketUrl": "https://feverup.com/m/661481",
       "ticketer": null,
-      "id": 928,
+      "id": 938,
       "ak": [
         "jazz room"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Aryana",
+      "venue": "Queen Elizabeth Theatre",
+      "neighborhood": "Downtown",
+      "address": "630 Hamilton St, Vancouver, BC V6B 5N6",
+      "date": "2027-03-28",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/aryana-mar-28-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/13159/aryana_sayeed-poster-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vtix.com/aryana-sayeed/6088/",
+      "ticketer": null,
+      "id": 939,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7876966&u=https%3A%2F%2Fwww.vividseats.com%2Faryana-sayeed-tickets-vancouver-queen-elizabeth-theatre---vancouver-3-28-2027--concerts-world-music%2Fproduction%2F7876966%3Futm_term%3Dproduction-7876966&intsrc=CATF_7904",
+      "resaleFrom": "386.00",
+      "ak": [
+        "aryana"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -18626,7 +18827,7 @@
       "age": "",
       "ticketUrl": "https://larry-and-his-flask-rickshaw.eventbrite.ca",
       "ticketer": "eventbrite",
-      "id": 929,
+      "id": 940,
       "ak": [
         "larry",
         "die job",
@@ -18647,7 +18848,7 @@
       "price": "$36",
       "age": "19+",
       "ticketer": "ticketweb",
-      "id": 930,
+      "id": 941,
       "ak": [
         "okonski"
       ],
@@ -18675,7 +18876,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 931,
+      "id": 942,
       "ak": [
         "fenne lily"
       ],
@@ -18693,7 +18894,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-fb4368515603e81ca2ba {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 932,
+      "id": 943,
       "ak": [
         "pacific"
       ],
@@ -18728,7 +18929,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 933,
+      "id": 944,
       "outOfTown": true,
       "ak": [
         "colin james",
@@ -18779,7 +18980,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 934,
+      "id": 945,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7659028&u=https%3A%2F%2Fwww.vividseats.com%2Fstaind-tickets-vancouver-rogers-arena-3-29-2027--concerts-rock%2Fproduction%2F7659028%3Futm_term%3Dproduction-7659028&intsrc=CATF_7904",
       "resaleFrom": "78.00",
       "ak": [
@@ -18799,7 +19000,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/butcher-brown-vancouver-184031",
       "ticketer": null,
-      "id": 935,
+      "id": 946,
       "ak": [
         "butcher brown"
       ],
@@ -18846,7 +19047,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 936,
+      "id": 947,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7659277&u=https%3A%2F%2Fwww.vividseats.com%2Ffrom-ashes-to-new-tickets-vancouver-commodore-ballroom-3-30-2027%2Fproduction%2F7659277%3Futm_term%3Dproduction-7659277&intsrc=CATF_7904",
       "resaleFrom": "59.00",
       "ak": [
@@ -18875,7 +19076,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 937,
+      "id": 948,
       "ak": [
         "susannah joffe"
       ],
@@ -18888,11 +19089,10 @@
       "address": "630 Hamilton St, Vancouver, BC V6B 5N6",
       "date": "2027-03-30",
       "time": "8:00 PM",
-      "venueUrl": "https://www.ticketmaster.ca/nothing-but-thieves-the-stray-dogs-vancouver-british-columbia-03-30-2027/event/110064B5BA4388A6",
-      "ticketUrl": "https://www.ticketmaster.ca/nothing-but-thieves-the-stray-dogs-vancouver-british-columbia-03-30-2027/event/110064B5BA4388A6",
-      "imageUrl": "https://s1.ticketm.net/dam/a/434/6c97c7ee-f145-4391-8509-a68733397434_RETINA_PORTRAIT_16_9.jpg",
-      "price": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/nothing-but-thieves-mar-30-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12571/nothingbutthieves_2027_regional_queenelizabeththeatre-vancouver-_0330-mobile.jpg",
       "age": "",
+      "ticketUrl": "https://www.ticketmaster.ca/event/110064B5BA4388A6",
       "actsV": [
         {
           "n": "Nothing But Thieves",
@@ -18903,7 +19103,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 938,
+      "id": 949,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7078839&u=https%3A%2F%2Fwww.vividseats.com%2Fnothing-but-thieves-tickets-vancouver-queen-elizabeth-theatre---vancouver-3-30-2027%2Fproduction%2F7078839%3Futm_term%3Dproduction-7078839&intsrc=CATF_7904",
       "resaleFrom": "128.00",
       "ak": [
@@ -18922,7 +19122,7 @@
       "imageUrl": "",
       "age": "",
       "ticketer": null,
-      "id": 939,
+      "id": 950,
       "ak": [
         "stringband"
       ],
@@ -18950,7 +19150,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 940,
+      "id": 951,
       "ak": [
         "wild pink"
       ],
@@ -18963,11 +19163,10 @@
       "address": "630 Hamilton St, Vancouver, BC V6B 5N6",
       "date": "2027-03-31",
       "time": "8:00 PM",
-      "venueUrl": "https://www.ticketmaster.ca/theory-of-a-deadman-the-northern-vancouver-british-columbia-03-31-2027/event/1100651A8E137798",
-      "ticketUrl": "https://www.ticketmaster.ca/theory-of-a-deadman-the-northern-vancouver-british-columbia-03-31-2027/event/1100651A8E137798",
-      "imageUrl": "https://s1.ticketm.net/dam/a/0e7/e5547df1-9f39-410a-8b88-517486d990e7_RETINA_PORTRAIT_16_9.jpg",
-      "price": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/theory-of-a-deadman-northern-chaos-tour-mar-31-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12857/static_venue_370x370_theoryofadeadman_2027_regional_queenelizabeththeatre_0331.png",
       "age": "",
+      "ticketUrl": "https://www.ticketmaster.ca/event/1100651A8E137798",
       "actsV": [
         {
           "n": "Theory of a Deadman",
@@ -18984,7 +19183,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 941,
+      "id": 952,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7532178&u=https%3A%2F%2Fwww.vividseats.com%2Ftheory-of-a-deadman-tickets-vancouver-queen-elizabeth-theatre---vancouver-3-31-2027%2Fproduction%2F7532178%3Futm_term%3Dproduction-7532178&intsrc=CATF_7904",
       "resaleFrom": "127.00",
       "ak": [
@@ -19005,7 +19204,7 @@
       "price": "$34",
       "age": "19+",
       "ticketer": "ticketweb",
-      "id": 942,
+      "id": 953,
       "ak": [
         "delivery vancouver"
       ],
@@ -19024,7 +19223,7 @@
       "ticketUrl": "https://www.ticketweb.ca/event/oscar-lindsey-sunshine-the-wise-hall-tickets/14384744",
       "price": "$31",
       "ticketer": "ticketweb",
-      "id": 943,
+      "id": 954,
       "ak": [
         "oscar lindsey"
       ],
@@ -19052,9 +19251,29 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 944,
+      "id": 955,
       "ak": [
         "thao"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VSO Tea & Trumpets: Gershwin's Rhapsody in Blue",
+      "venue": "The Orpheum",
+      "neighborhood": "Downtown",
+      "address": "601 Smithe St, Vancouver, BC V6B 3L4",
+      "date": "2027-04-01",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vso-tea-trumpets-gershwins-rhapsody-in-blue-apr-1-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12127/trevor_wilson-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vancouversymphony.ca/event/gershwins-rhapsody-in-blue/",
+      "ticketer": null,
+      "id": 956,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6764348&u=https%3A%2F%2Fwww.vividseats.com%2Fvancouver-symphony-orchestra-tickets-vancouver-orpheum-theatre---vancouver-4-1-2027%2Fproduction%2F6764348%3Futm_term%3Dproduction-6764348&intsrc=CATF_7904",
+      "resaleFrom": "378.00",
+      "ak": [
+        "vso tea trumpets"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -19080,7 +19299,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 945,
+      "id": 957,
       "slugPin": "2027-04-01-the-wise-hall-hudson-freeman-this-tour-is-doomed",
       "keyPin": "The WISE Hall|2027-04-01|Hudson Freeman - This Tour Is Doomed",
       "ak": [
@@ -19100,7 +19319,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/letters-to-lions-vancouver-175080",
       "ticketer": null,
-      "id": 946,
+      "id": 958,
       "ak": [
         "letters to lions"
       ],
@@ -19118,10 +19337,30 @@
       "age": "",
       "price": "$49.00",
       "ticketer": null,
-      "id": 947,
+      "id": 959,
       "outOfTown": true,
       "ak": [
         "legacy of lightfoot"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VSO Pops: The Music of Zimmer vs Williams",
+      "venue": "The Orpheum",
+      "neighborhood": "Downtown",
+      "address": "601 Smithe St, Vancouver, BC V6B 3L4",
+      "date": "2027-04-02",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vso-pops-the-music-of-zimmer-vs-williams-apr-2-3-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12325/hans_zimmer_vs_john_williams-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vancouversymphony.ca/event/the-music-of-zimmer-vs-williams/",
+      "ticketer": null,
+      "id": 960,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6764180&u=https%3A%2F%2Fwww.vividseats.com%2Fvancouver-symphony-orchestra-tickets-vancouver-orpheum-theatre---vancouver-4-2-2027%2Fproduction%2F6764180%3Futm_term%3Dproduction-6764180&intsrc=CATF_7904",
+      "resaleFrom": "378.00",
+      "ak": [
+        "vso pops"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -19137,7 +19376,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/pierre-kwenders-vancouver-179211",
       "ticketer": null,
-      "id": 948,
+      "id": 961,
       "ak": [
         "pierre kwenders"
       ],
@@ -19159,7 +19398,7 @@
         "7:00 PM",
         "9:15 PM"
       ],
-      "id": 949,
+      "id": 962,
       "ak": [
         "celebrate"
       ],
@@ -19177,7 +19416,7 @@
       "age": "",
       "price": "$25.00",
       "ticketer": null,
-      "id": 950,
+      "id": 963,
       "outOfTown": true,
       "ak": [
         "rockuinox"
@@ -19212,7 +19451,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 951,
+      "id": 964,
       "slugPin": "2027-04-03-commodore-ballroom-the-damned-final-damnation-50-with-mudhoney",
       "keyPin": "Commodore Ballroom|2027-04-03|THE DAMNED - FINAL DAMNATION 50 With Mudhoney",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7726873&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-damned-tickets-vancouver-commodore-ballroom-4-3-2027--concerts-alternative%2Fproduction%2F7726873%3Futm_term%3Dproduction-7726873&intsrc=CATF_7904",
@@ -19236,7 +19475,7 @@
       "about": "MRG LIVE presents Orca with support from Lace.",
       "ticketer": null,
       "ticketUrl": "https://admitone.com/events/orca-vancouver-190019",
-      "id": 952,
+      "id": 965,
       "ak": [
         "orca"
       ],
@@ -19254,7 +19493,7 @@
       "age": "",
       "price": "$40",
       "ticketer": null,
-      "id": 953,
+      "id": 966,
       "ak": [
         "lennie gallant"
       ],
@@ -19287,7 +19526,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 954,
+      "id": 967,
       "slugPin": "2027-04-03-rickshaw-theatre-narrow-head-horse-jumper-of-love-knumears-worlds-worst",
       "keyPin": "Rickshaw Theatre|2027-04-03|Narrow Head, Horse Jumper of Love, Knumears, Worlds Worst",
       "ak": [
@@ -19295,6 +19534,26 @@
         "horse jumper of love",
         "knumears",
         "worlds worse"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VSO Pops: The Music of Zimmer vs Williams",
+      "venue": "The Orpheum",
+      "neighborhood": "Downtown",
+      "address": "601 Smithe St, Vancouver, BC V6B 3L4",
+      "date": "2027-04-03",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vso-pops-the-music-of-zimmer-vs-williams-apr-2-3-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12325/hans_zimmer_vs_john_williams-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vancouversymphony.ca/event/the-music-of-zimmer-vs-williams/",
+      "ticketer": null,
+      "id": 968,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6764196&u=https%3A%2F%2Fwww.vividseats.com%2Fvancouver-symphony-orchestra-tickets-vancouver-orpheum-theatre---vancouver-4-3-2027%2Fproduction%2F6764196%3Futm_term%3Dproduction-6764196&intsrc=CATF_7904",
+      "resaleFrom": "378.00",
+      "ak": [
+        "vso pops"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -19309,7 +19568,7 @@
       "imageUrl": "https://i.ticketweb.com/i/00/13/71/31/13_Listings.jpg?v=4",
       "age": "",
       "ticketer": null,
-      "id": 955,
+      "id": 969,
       "slugPin": "2027-04-03-the-pearl-camping-in-alaska-with-special-guests",
       "keyPin": "The Pearl|2027-04-03|Camping in Alaska with Special Guests",
       "ak": [
@@ -19338,7 +19597,7 @@
         }
       ],
       "ticketer": null,
-      "id": 956,
+      "id": 970,
       "slugPin": "2027-04-03-vogue-theatre-ty-myers-the-legal-tour-2027",
       "keyPin": "Vogue Theatre|2027-04-03|Ty Myers: The Legal Tour 2027",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7949188&u=https%3A%2F%2Fwww.vividseats.com%2Fty-myers-tickets-vancouver-vogue-theatre---bc-4-3-2027%2Fproduction%2F7949188%3Futm_term%3Dproduction-7949188&intsrc=CATF_7904",
@@ -19370,7 +19629,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 957,
+      "id": 971,
       "ak": [
         "fat dog"
       ],
@@ -19388,7 +19647,7 @@
       "age": "",
       "about": "Live Improv Comedy Every Sunday! Doors 7:00pm Show: 8:00pm-9:30pm with an intermission Tickets: $20 19+/No Minors Meet The Sunday Service, Vancouver’s standout improv comedy group, performing weekly since 2005. Featuring a lineup of skilled performers including Taz Van Rassel, Ryan Beil, Kevin Lee, Mark Chavez, Aaron Read, and Caitlin Howden, The Sunday Service is known for transforming everyday suggestions into captivating comedic experiences, and they are celebrated for their high-quality, absurd comedy! We gratefully acknowledge this event takes places within the unceded, ancestral and traditionally territories of the Squamish, Musqueam, and Tsleil-Waututh First Nations. .fe-block-18a87e2ce812cafff500 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 958,
+      "id": 972,
       "firstSeen": "2027-01-02"
     },
     {
@@ -19412,11 +19671,29 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 959,
+      "id": 973,
       "slugPin": "2027-04-04-the-american-radio-free-alice-with-special-guests",
       "keyPin": "The American|2027-04-04|Radio Free Alice with Special Guests",
       "ak": [
         "radio alice"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VRS: Stephen Waarts & Juho Pohjonen",
+      "venue": "Vancouver Playhouse",
+      "neighborhood": "Downtown",
+      "address": "600 Hamilton St, Vancouver, BC V6B 2P1",
+      "date": "2027-04-04",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vrs-stephen-waarts-juho-pohjonen-apr-4-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12554/stephen_waarts-mobile.png",
+      "age": "",
+      "ticketUrl": "https://vanrecital.com/concert/stephen-waarts-violin-juho-pohjonen-piano/",
+      "ticketer": null,
+      "id": 974,
+      "ak": [
+        "vrs"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -19441,7 +19718,7 @@
         }
       ],
       "ticketer": null,
-      "id": 960,
+      "id": 975,
       "slugPin": "2027-04-04-vogue-theatre-ty-myers-the-legal-tour-2027",
       "keyPin": "Vogue Theatre|2027-04-04|Ty Myers: The Legal Tour 2027",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7973423&u=https%3A%2F%2Fwww.vividseats.com%2Fty-myers-tickets-vancouver-vogue-theatre---bc-4-4-2027%2Fproduction%2F7973423%3Futm_term%3Dproduction-7973423&intsrc=CATF_7904",
@@ -19463,7 +19740,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-efe1e4b32b9b23197446 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 961,
+      "id": 976,
       "ak": [
         "pacific"
       ],
@@ -19497,7 +19774,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 962,
+      "id": 977,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8002206&u=https%3A%2F%2Fwww.vividseats.com%2Fthis-is-lorelei-tickets-vancouver-commodore-ballroom-4-5-2027%2Fproduction%2F8002206%3Futm_term%3Dproduction-8002206&intsrc=CATF_7904",
       "resaleFrom": "44.00",
       "ak": [
@@ -19527,7 +19804,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 963,
+      "id": 978,
       "ak": [
         "robert lester folsom"
       ],
@@ -19554,7 +19831,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 964,
+      "id": 979,
       "ak": [
         "horse lords",
         "mariam rezaei"
@@ -19581,7 +19858,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 965,
+      "id": 980,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7744000&u=https%3A%2F%2Fwww.vividseats.com%2Fjersey-tickets-vancouver-commodore-ballroom-4-6-2027%2Fproduction%2F7744000%3Futm_term%3Dproduction-7744000&intsrc=CATF_7904",
       "resaleFrom": "44.00",
       "ak": [
@@ -19601,7 +19878,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-1cb19d1835a3b6b9ce1e {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 966,
+      "id": 981,
       "ak": [
         "blues"
       ],
@@ -19641,9 +19918,9 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 967,
+      "id": 982,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7721641&u=https%3A%2F%2Fwww.vividseats.com%2Fruby-waters-tickets-vancouver-commodore-ballroom-4-7-2027--concerts-alternative%2Fproduction%2F7721641%3Futm_term%3Dproduction-7721641&intsrc=CATF_7904",
-      "resaleFrom": "128.00",
+      "resaleFrom": "137.00",
       "ak": [
         "ruby waters"
       ],
@@ -19662,7 +19939,7 @@
       "about": "MRG LIVE presents Sadurn. Doors 7:00pm Show 8:00pm Tickets: see below 19+/No Minors Many songwriters will tell you that music is an outlet, a way of processing the material of their lives. For whatever alchemical reason, music can sometimes express what words alone cannot. This was true for G DeGroot of Sadurn—until it wasn’t. Cut off from their ability to sing just as their music had begun to reach people, DeGroot had to find new ways to heal. It’s from this emotional and spiritual journey that Sadurn’s sophomore album The Underworld emerged—a collection of songs that is heartrendingly personal and instantly relatable, a document of hard-earned catharsis that somehow feels at once grounded and miraculous.",
       "ticketer": null,
       "ticketUrl": "https://admitone.com/events/sadurn-vancouver-181248",
-      "id": 968,
+      "id": 983,
       "ak": [
         "sadurn"
       ],
@@ -19690,11 +19967,29 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 969,
+      "id": 984,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8002538&u=https%3A%2F%2Fwww.vividseats.com%2Fhans-zimmer-tickets-vancouver-rogers-arena-4-7-2027%2Fproduction%2F8002538%3Futm_term%3Dproduction-8002538&intsrc=CATF_7904",
       "resaleFrom": "162.00",
       "ak": [
         "hans zimmer"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Chopin Society: Tianyao Lyu",
+      "venue": "Vancouver Playhouse",
+      "neighborhood": "Downtown",
+      "address": "600 Hamilton St, Vancouver, BC V6B 2P1",
+      "date": "2027-04-07",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/chopin-society-tianyao-lyu-apr-7-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12433/tianyao_lyu-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://chopinsociety.org/tianyao-lyu.html",
+      "ticketer": null,
+      "id": 985,
+      "ak": [
+        "chopin society"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -19720,7 +20015,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 970,
+      "id": 986,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7787665&u=https%3A%2F%2Fwww.vividseats.com%2Fruby-waters-tickets-vancouver-commodore-ballroom-4-8-2027%2Fproduction%2F7787665%3Futm_term%3Dproduction-7787665&intsrc=CATF_7904",
       "resaleFrom": "51.00",
       "ak": [
@@ -19750,11 +20045,29 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 971,
+      "id": 987,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7570061&u=https%3A%2F%2Fwww.vividseats.com%2Fhans-zimmer-tickets-vancouver-rogers-arena-4-8-2027--concerts-classical%2Fproduction%2F7570061%3Futm_term%3Dproduction-7570061&intsrc=CATF_7904",
       "resaleFrom": "196.00",
       "ak": [
         "hans zimmer"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VRS: Dreamers' Circus",
+      "venue": "Vancouver Playhouse",
+      "neighborhood": "Downtown",
+      "address": "600 Hamilton St, Vancouver, BC V6B 2P1",
+      "date": "2027-04-08",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vrs-dreamers-circus-apr-8-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12549/dreamers_circus-mobile.png",
+      "age": "",
+      "ticketUrl": "https://vanrecital.com/concert/dreamers-circus/",
+      "ticketer": null,
+      "id": 988,
+      "ak": [
+        "vrs"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -19779,7 +20092,7 @@
         }
       ],
       "ticketer": null,
-      "id": 972,
+      "id": 989,
       "ak": [
         "enter shikari"
       ],
@@ -19806,7 +20119,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 973,
+      "id": 990,
       "ak": [
         "barney bentall"
       ],
@@ -19839,7 +20152,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 974,
+      "id": 991,
       "ak": [
         "gus dapperton"
       ],
@@ -19857,7 +20170,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/nick-cave-vancouver-181961",
       "ticketer": null,
-      "id": 975,
+      "id": 992,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7827360&u=https%3A%2F%2Fwww.vividseats.com%2Fnick-cave-tickets-vancouver-queen-elizabeth-theatre---vancouver-4-9-2027%2Fproduction%2F7827360%3Futm_term%3Dproduction-7827360&intsrc=CATF_7904",
       "resaleFrom": "127.00",
       "ak": [
@@ -19900,11 +20213,31 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 976,
+      "id": 993,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7678928&u=https%3A%2F%2Fwww.vividseats.com%2Fnickelback-tickets-vancouver-rogers-arena-4-9-2027%2Fproduction%2F7678928%3Futm_term%3Dproduction-7678928&intsrc=CATF_7904",
       "resaleFrom": "273.00",
       "ak": [
         "nickelback"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VSO: Mozart, Brahms & Strauss",
+      "venue": "The Orpheum",
+      "neighborhood": "Downtown",
+      "address": "601 Smithe St, Vancouver, BC V6B 3L4",
+      "date": "2027-04-09",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vso-classical-afterworks-mozart-brahms-strauss-apr-9-11-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12349/marc-andre_hamelin-mobile.jpg",
+      "age": "",
+      "ticketUrl": "https://www.vancouversymphony.ca/event/mozart-brahms-strauss/",
+      "ticketer": null,
+      "id": 994,
+      "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6764311&u=https%3A%2F%2Fwww.vividseats.com%2Fvancouver-symphony-orchestra-tickets-vancouver-orpheum-theatre---vancouver-4-9-2027%2Fproduction%2F6764311%3Futm_term%3Dproduction-6764311&intsrc=CATF_7904",
+      "resaleFrom": "378.00",
+      "ak": [
+        "vso"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -19921,7 +20254,7 @@
       "ticketUrl": "https://admitone.com/events/harsh-gujral-vancouver-177316",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 977,
+      "id": 995,
       "firstSeen": "2027-01-02"
     },
     {
@@ -19938,7 +20271,7 @@
       "age": "19+",
       "contentType": "other",
       "ticketer": "ticketweb",
-      "id": 978,
+      "id": 996,
       "firstSeen": "2027-01-02"
     },
     {
@@ -19963,7 +20296,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 979,
+      "id": 997,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7621612&u=https%3A%2F%2Fwww.vividseats.com%2Fbruce-cockburn-tickets-vancouver-the-centre-in-vancouver-for-performing-arts-4-10-2027%2Fproduction%2F7621612%3Futm_term%3Dproduction-7621612&intsrc=CATF_7904",
       "resaleFrom": "86.00",
       "firstSeen": "2027-01-02"
@@ -19980,7 +20313,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/dan-mangan-vancouver-182321",
       "ticketer": null,
-      "id": 980,
+      "id": 998,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7805416&u=https%3A%2F%2Fwww.vividseats.com%2Fdan-mangan-tickets-vancouver-orpheum-theatre---vancouver-4-10-2027%2Fproduction%2F7805416%3Futm_term%3Dproduction-7805416&intsrc=CATF_7904",
       "resaleFrom": "125.00",
       "ak": [
@@ -20001,7 +20334,7 @@
       "ticketUrl": "https://admitone.com/events/des-bishop-vancouver-170488",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 981,
+      "id": 999,
       "ak": [
         "des bishop"
       ],
@@ -20019,7 +20352,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/valencia-grace-vancouver-171204",
       "ticketer": null,
-      "id": 982,
+      "id": 1000,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7286489&u=https%3A%2F%2Fwww.vividseats.com%2Fvalencia-grace-tickets-vancouver-biltmore-cabaret---bc-4-11-2027%2Fproduction%2F7286489%3Futm_term%3Dproduction-7286489&intsrc=CATF_7904",
       "resaleFrom": "50.00",
       "ak": [
@@ -20061,7 +20394,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 983,
+      "id": 1001,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7809827&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-chats-tickets-vancouver-commodore-ballroom-4-11-2027%2Fproduction%2F7809827%3Futm_term%3Dproduction-7809827&intsrc=CATF_7904",
       "resaleFrom": "111.00",
       "ak": [
@@ -20081,7 +20414,7 @@
       "age": "",
       "about": "Live Improv Comedy Every Sunday! Doors 7:00pm Show: 8:00pm-9:30pm with an intermission Tickets: $20 19+/No Minors Meet The Sunday Service, Vancouver’s standout improv comedy group, performing weekly since 2005. Featuring a lineup of skilled performers including Taz Van Rassel, Ryan Beil, Kevin Lee, Mark Chavez, Aaron Read, and Caitlin Howden, The Sunday Service is known for transforming everyday suggestions into captivating comedic experiences, and they are celebrated for their high-quality, absurd comedy! We gratefully acknowledge this event takes places within the unceded, ancestral and traditionally territories of the Squamish, Musqueam, and Tsleil-Waututh First Nations. .fe-block-31947625617bc887217e {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 984,
+      "id": 1002,
       "firstSeen": "2027-01-02"
     },
     {
@@ -20106,11 +20439,29 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 985,
+      "id": 1003,
       "slugPin": "2027-04-11-st-james-community-square-charlie-cunningham",
       "keyPin": "ST. JAMES COMMUNITY SQUARE|2027-04-11|Charlie Cunningham",
       "ak": [
         "charlie cunningham"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "VRS: Jonathan Swensen & Juho Pohjonen",
+      "venue": "Vancouver Playhouse",
+      "neighborhood": "Downtown",
+      "address": "600 Hamilton St, Vancouver, BC V6B 2P1",
+      "date": "2027-04-11",
+      "time": "",
+      "venueUrl": "https://vancouvercivictheatres.com/events/vrs-jonathan-swensen-juho-pohjonen-apr-11-2027/",
+      "imageUrl": "https://vancouvercivictheatres.com/media/12552/juho_pohjonen-mobile.png",
+      "age": "",
+      "ticketUrl": "https://vanrecital.com/concert/jonathan-swensen-cello-juho-pohjonen-piano/",
+      "ticketer": null,
+      "id": 1004,
+      "ak": [
+        "vrs"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -20126,7 +20477,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-07d96bdd16e5d09a9a4b {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 986,
+      "id": 1005,
       "ak": [
         "pacific"
       ],
@@ -20144,7 +20495,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/tyler-hilton-vancouver-171392",
       "ticketer": null,
-      "id": 987,
+      "id": 1006,
       "ak": [
         "tyler hilton"
       ],
@@ -20162,7 +20513,7 @@
       "age": "",
       "price": "$25.00",
       "ticketer": null,
-      "id": 988,
+      "id": 1007,
       "outOfTown": true,
       "ak": [
         "chilliwack rock choir"
@@ -20191,7 +20542,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 989,
+      "id": 1008,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7757388&u=https%3A%2F%2Fwww.vividseats.com%2Fjesse-and-joy-tickets-vancouver-queen-elizabeth-theatre---vancouver-4-12-2027--concerts-pop%2Fproduction%2F7757388%3Futm_term%3Dproduction-7757388&intsrc=CATF_7904",
       "resaleFrom": "48.00",
       "ak": [
@@ -20213,7 +20564,7 @@
       "age": "",
       "contentType": "other",
       "ticketer": "ticketmaster",
-      "id": 990,
+      "id": 1009,
       "slugPin": "2027-04-12-orpheum-theatre-silent-movie-mondays-the-kid-brother",
       "keyPin": "Orpheum Theatre|2027-04-12|Silent Movie Mondays - The Kid Brother",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7931592&u=https%3A%2F%2Fwww.vividseats.com%2Fsilent-movie-mondays-tickets-vancouver-orpheum-theatre---vancouver-4-12-2027%2Fproduction%2F7931592%3Futm_term%3Dproduction-7931592&intsrc=CATF_7904",
@@ -20252,7 +20603,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 991,
+      "id": 1010,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7730309&u=https%3A%2F%2Fwww.vividseats.com%2Flambrini-girls-tickets-vancouver-commodore-ballroom-4-13-2027--concerts-alternative%2Fproduction%2F7730309%3Futm_term%3Dproduction-7730309&intsrc=CATF_7904",
       "resaleFrom": "99.00",
       "ak": [
@@ -20290,7 +20641,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 992,
+      "id": 1011,
       "slugPin": "2027-04-13-ubc-doug-mitchell-thunderbird-sports-centre-a-perfect-circle-with-special-guest-puscifer",
       "keyPin": "UBC - Doug Mitchell Thunderbird Sports Centre|2027-04-13|A Perfect Circle with special guest Puscifer",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7623551&u=https%3A%2F%2Fwww.vividseats.com%2Fa-perfect-circle-tickets-vancouver-doug-mitchell-thunderbird-sports-centre-4-13-2027--concerts-alternative%2Fproduction%2F7623551%3Futm_term%3Dproduction-7623551&intsrc=CATF_7904",
@@ -20309,9 +20660,9 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/gary-stevenson-vancouver-182791",
       "ticketer": null,
-      "id": 993,
+      "id": 1012,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7851676&u=https%3A%2F%2Fwww.vividseats.com%2Fgary-stevenson-tickets-vancouver-vogue-theatre---bc-4-13-2027%2Fproduction%2F7851676%3Futm_term%3Dproduction-7851676&intsrc=CATF_7904",
-      "resaleFrom": "95.00",
+      "resaleFrom": "94.00",
       "ak": [
         "peoples economist",
         "gary stevenson"
@@ -20331,7 +20682,7 @@
       "about": "Blueprint Events presents: Kumo 99 Wednesday, April 14 2027 Fortune Sound Club 19+ LA-based duo making raved-out hardcore, kumo 99 return to Fortune Sound on April 14. kumo 99 is a duo from LA, consisting of a veteran of the LA punk scene, Ami Komai, and production wiz Nate Donmoyer, who you probably know for his large list of production credits (including Gesaffelstein, Father, Blu DeTiger and more) as well as Passion Pit’s drummer (2008-2013). They mix hardcore-adjacent rave beats with Japanese lyrics, offering something you’ve never heard before. Tickets ➤ www.thisisblueprint.com #FortuneSound @FortuneSound Please be aware of ticket scams!",
       "ticketUrl": "https://www.ticketweb.ca/event/kumo-99-up-fortune-sound-club-tickets/15085033?REFERRAL_ID=tmfeed",
       "ticketer": "ticketweb",
-      "id": 994,
+      "id": 1013,
       "slugPin": "2027-04-14-fortune-sound-club-kumo-99-up-for-air-tour",
       "keyPin": "Fortune Sound Club|2027-04-14|Kumo 99 - Up for Air Tour",
       "ak": [
@@ -20351,7 +20702,7 @@
       "age": "",
       "ticketUrl": "https://anna-ash-vancouver.eventbrite.ca",
       "ticketer": "eventbrite",
-      "id": 995,
+      "id": 1014,
       "ak": [
         "anna ash"
       ],
@@ -20385,7 +20736,7 @@
         }
       ],
       "ticketer": null,
-      "id": 996,
+      "id": 1015,
       "ak": [
         "hu x apocalyptica"
       ],
@@ -20403,7 +20754,7 @@
       "age": "",
       "price": "$25.00",
       "ticketer": null,
-      "id": 997,
+      "id": 1016,
       "outOfTown": true,
       "ak": [
         "tamar ilana ventanas"
@@ -20445,7 +20796,7 @@
         }
       ],
       "ticketer": null,
-      "id": 998,
+      "id": 1017,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7761489&u=https%3A%2F%2Fwww.vividseats.com%2Fmeshuggah-tickets-vancouver-pne-forum-4-15-2027--concerts-hard-rock%2Fproduction%2F7761489%3Futm_term%3Dproduction-7761489&intsrc=CATF_7904",
       "resaleFrom": "172.00",
       "ak": [
@@ -20466,7 +20817,7 @@
       "age": "",
       "about": "Home by Midnight is Vancouver's leading purveyor of nightlife for early risers. .fe-block-cd335c179ee60720daa2 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 999,
+      "id": 1018,
       "ak": [
         "home by midnight"
       ],
@@ -20494,7 +20845,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1000,
+      "id": 1019,
       "ak": [
         "peel dream magazine"
       ],
@@ -20521,7 +20872,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1001,
+      "id": 1020,
       "slugPin": "2027-04-16-hollywood-theatre-alex-sampson",
       "keyPin": "Hollywood Theatre|2027-04-16|Alex Sampson",
       "ak": [
@@ -20541,7 +20892,7 @@
       "age": "",
       "price": "$30",
       "ticketer": null,
-      "id": 1002,
+      "id": 1021,
       "ak": [
         "matthew byrne"
       ],
@@ -20583,7 +20934,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1003,
+      "id": 1022,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7714076&u=https%3A%2F%2Fwww.vividseats.com%2Firon-maiden-tickets-vancouver-rogers-arena-4-16-2027--concerts-hard-rock%2Fproduction%2F7714076%3Futm_term%3Dproduction-7714076&intsrc=CATF_7904",
       "resaleFrom": "167.00",
       "ak": [
@@ -20603,7 +20954,7 @@
       "age": "",
       "ticketUrl": "https://waax-thecobalt.eventbrite.ca",
       "ticketer": "eventbrite",
-      "id": 1004,
+      "id": 1023,
       "slugPin": "2027-04-16-rickshaw-theatre-waax-angel-s-mess-tour",
       "keyPin": "Rickshaw Theatre|2027-04-16|WAAX - Angel's Mess Tour",
       "ak": [
@@ -20623,7 +20974,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/brakence-vancouver-181852",
       "ticketer": null,
-      "id": 1005,
+      "id": 1024,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7764946&u=https%3A%2F%2Fwww.vividseats.com%2Fbrakence-tickets-vancouver-vogue-theatre---bc-4-16-2027%2Fproduction%2F7764946%3Futm_term%3Dproduction-7764946&intsrc=CATF_7904",
       "resaleFrom": "54.00",
       "ak": [
@@ -20651,9 +21002,28 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1006,
+      "id": 1025,
       "ak": [
         "young franco"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Hotel California",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-04-17",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/100601AKMQPBDJCPBTJJVBBTMMNBQNLTB/hotel-california",
+      "imageUrl": "https://system.spektrix.com/chilliwackculturalcentre/files/1275d7ea-c94d-4275-afb2-0280525e0411.jpg",
+      "age": "",
+      "price": "$58.00",
+      "ticketer": null,
+      "id": 1026,
+      "outOfTown": true,
+      "ak": [
+        "hotel california"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -20685,7 +21055,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1007,
+      "id": 1027,
       "ak": [
         "royal blood"
       ],
@@ -20713,7 +21083,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1008,
+      "id": 1028,
       "ak": [
         "president"
       ],
@@ -20741,7 +21111,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1009,
+      "id": 1029,
       "outOfTown": true,
       "ak": [
         "countrys the most beautiful colours"
@@ -20761,7 +21131,7 @@
       "ticketUrl": "https://www.ticketweb.ca/event/yasuaki-shimizu-with-special-guests-the-pearl-tickets/15102233",
       "price": "$38–50",
       "ticketer": "ticketweb",
-      "id": 1010,
+      "id": 1030,
       "slugPin": "2027-04-17-the-pearl-yasuaki-shimizu-with-special-guests",
       "keyPin": "The Pearl|2027-04-17|Yasuaki Shimizu with Special Guests",
       "ak": [
@@ -20785,7 +21155,7 @@
         "7:00 PM",
         "9:30 PM"
       ],
-      "id": 1011,
+      "id": 1031,
       "ak": [
         "aaron chen"
       ],
@@ -20803,7 +21173,7 @@
       "age": "",
       "about": "Live Improv Comedy Every Sunday! Doors 7:00pm Show: 8:00pm-9:30pm with an intermission Tickets: $20 19+/No Minors Meet The Sunday Service, Vancouver’s standout improv comedy group, performing weekly since 2005. Featuring a lineup of skilled performers including Taz Van Rassel, Ryan Beil, Kevin Lee, Mark Chavez, Aaron Read, and Caitlin Howden, The Sunday Service is known for transforming everyday suggestions into captivating comedic experiences, and they are celebrated for their high-quality, absurd comedy! We gratefully acknowledge this event takes places within the unceded, ancestral and traditionally territories of the Squamish, Musqueam, and Tsleil-Waututh First Nations. .fe-block-2c814d4c24a97d2dfe98 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1012,
+      "id": 1032,
       "firstSeen": "2027-01-02"
     },
     {
@@ -20828,7 +21198,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1013,
+      "id": 1033,
       "slugPin": "2027-04-18-hollywood-theatre-clap-your-hands-say-yeah",
       "keyPin": "Hollywood Theatre|2027-04-18|Clap Your Hands Say Yeah",
       "ak": [
@@ -20864,7 +21234,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1014,
+      "id": 1034,
       "slugPin": "2027-04-18-orpheum-theatre-carly-rae-jepsen-day-and-night-tour",
       "keyPin": "Orpheum Theatre|2027-04-18|Carly Rae Jepsen: Day and Night Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7636675&u=https%3A%2F%2Fwww.vividseats.com%2Fcarly-rae-jepsen-tickets-vancouver-orpheum-theatre---vancouver-4-18-2027--concerts-pop%2Fproduction%2F7636675%3Futm_term%3Dproduction-7636675&intsrc=CATF_7904",
@@ -20886,7 +21256,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-7c8ce1ff1ed2dc79ad66 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1015,
+      "id": 1035,
       "ak": [
         "pacific"
       ],
@@ -20905,9 +21275,28 @@
       "price": "$35",
       "ticketUrl": "https://purchase.capilanou.ca/ChooseSeats/23401",
       "ticketer": null,
-      "id": 1016,
+      "id": 1036,
       "ak": [
         "florian hoefner trio"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "The Illusion Effect",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-04-20",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/109801AVKBNCQLRRRGDBQRQNKTRHNPQML/the-illusion-effect",
+      "imageUrl": "https://system.spektrix.com/chilliwackculturalcentre/files/7120c507-4690-404d-8fc2-905ee64789ba.jpg",
+      "age": "",
+      "price": "$67.90",
+      "ticketer": null,
+      "id": 1037,
+      "outOfTown": true,
+      "ak": [
+        "illusion effect"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -20923,7 +21312,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-77177d4fa66d668f96e7 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1017,
+      "id": 1038,
       "ak": [
         "blues"
       ],
@@ -20951,7 +21340,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1018,
+      "id": 1039,
       "firstSeen": "2027-01-02"
     },
     {
@@ -20976,7 +21365,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1019,
+      "id": 1040,
       "firstSeen": "2027-01-02"
     },
     {
@@ -20992,7 +21381,7 @@
       "price": "$20",
       "ticketUrl": "https://www.eventbrite.com/e/infidels-jazz-presents-cory-weeds-plays-the-latin-jazz-of-sonny-stitt-tickets-2005815367760",
       "ticketer": "eventbrite",
-      "id": 1020,
+      "id": 1041,
       "ak": [
         "cory weeds"
       ],
@@ -21010,7 +21399,7 @@
       "age": "",
       "ticketUrl": "https://feverup.com/m/784993",
       "ticketer": null,
-      "id": 1021,
+      "id": 1042,
       "ak": [
         "jazz room"
       ],
@@ -21036,7 +21425,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1022,
+      "id": 1043,
       "ak": [
         "phil collins story"
       ],
@@ -21062,7 +21451,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1023,
+      "id": 1044,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7747999&u=https%3A%2F%2Fwww.vividseats.com%2Fdeca-joins-tickets-vancouver-the-pearl---bc-4-22-2027%2Fproduction%2F7747999%3Futm_term%3Dproduction-7747999&intsrc=CATF_7904",
       "resaleFrom": "64.00",
       "ak": [
@@ -21091,7 +21480,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1024,
+      "id": 1045,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7417321&u=https%3A%2F%2Fwww.vividseats.com%2Fmass-of-the-fermenting-dregs-tickets-vancouver-the-pearl---bc-4-23-2027%2Fproduction%2F7417321%3Futm_term%3Dproduction-7417321&intsrc=CATF_7904",
       "resaleFrom": "49.00",
       "ak": [
@@ -21111,7 +21500,7 @@
       "age": "",
       "ticketUrl": "https://tixr.com/e/218787",
       "ticketer": "tixr",
-      "id": 1025,
+      "id": 1046,
       "ak": [
         "miss monique"
       ],
@@ -21129,7 +21518,7 @@
       "age": "",
       "ticketUrl": "https://www.ticketweb.ca/event/djdave-village-studios-tickets/15074143?REFERRAL_ID=tmfeed",
       "ticketer": "ticketweb",
-      "id": 1026,
+      "id": 1047,
       "ak": [
         "dj dave"
       ],
@@ -21147,7 +21536,7 @@
       "age": "",
       "about": "Get ready for another fun night of African and Caribbean dance party. Featuring the best and latest: Naija, bongo flava, dombolo, soukouss, coupe decale, Soca, Zouk and more... .fe-block-c442ec0ecebfd0b17271 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1027,
+      "id": 1048,
       "ak": [
         "africa dance"
       ],
@@ -21166,7 +21555,7 @@
       "price": "$35",
       "ticketUrl": "https://tickets.ubc.ca/Online/seatSelect.asp?createBO::WSmap=1&amp;BOparam::WSmap::loadBestAvailable::performance_ids=8718E265-A111-4C22-93ED-E2BB75ADD69A",
       "ticketer": null,
-      "id": 1028,
+      "id": 1049,
       "ak": [
         "brad turner"
       ],
@@ -21185,7 +21574,7 @@
       "about": "Blueprint Events presents: Collect 200 Saturday, April 24 2027 Fortune Sound Club 19+ Collect 200 hits Fortune Sound on April 24, 2027 with a live show that blends soul, disco, and an undeniable love for dance classics. Tickets ➤ www.thisisblueprint.com #FortuneSound @FortuneSound Please be aware of ticket scams! • Only sqs-html-content { --tweak-text-block-padding: 6% 6% 6% 6%; --tweak-text-block-padding: initial; } #block-b30999f9bacf65cd4abb { mix-blend-mode: var(--tweak-text-block-blend ); border-radius: var(--tweak-text-block-radius); } #block-b30999f9bacf65cd4abb { --tweak-text-block-radius: 0px 0px 0px 0px; } #block-b30999f9bacf65cd4abb { } @media screen and (max-width: 767px) { #block-b30999f9bacf65cd4abb { } } @media screen and (max-width: 767px) { #block-b30999f9bacf65cd4abb .sqs-html-content { } } @media screen and (max-width: 767px) { }",
       "ticketUrl": "https://www.ticketweb.ca/event/collect-200-fortune-sound-club-tickets/14290774?REFERRAL_ID=tmfeed",
       "ticketer": "ticketweb",
-      "id": 1029,
+      "id": 1050,
       "slugPin": "2027-04-24-fortune-sound-club-collect-200",
       "keyPin": "Fortune Sound Club|2027-04-24|Collect 200",
       "ak": [
@@ -21214,7 +21603,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1030,
+      "id": 1051,
       "slugPin": "2027-04-25-commodore-ballroom-fkj-tyber-tour",
       "keyPin": "Commodore Ballroom|2027-04-25|FKJ - TYBER TOUR",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7092911&u=https%3A%2F%2Fwww.vividseats.com%2Ffkj-tickets-vancouver-commodore-ballroom-4-25-2027%2Fproduction%2F7092911%3Futm_term%3Dproduction-7092911&intsrc=CATF_7904",
@@ -21236,7 +21625,7 @@
       "age": "",
       "about": "Live Improv Comedy Every Sunday! Doors 7:00pm Show: 8:00pm-9:30pm with an intermission Tickets: $20 19+/No Minors Meet The Sunday Service, Vancouver’s standout improv comedy group, performing weekly since 2005. Featuring a lineup of skilled performers including Taz Van Rassel, Ryan Beil, Kevin Lee, Mark Chavez, Aaron Read, and Caitlin Howden, The Sunday Service is known for transforming everyday suggestions into captivating comedic experiences, and they are celebrated for their high-quality, absurd comedy! We gratefully acknowledge this event takes places within the unceded, ancestral and traditionally territories of the Squamish, Musqueam, and Tsleil-Waututh First Nations. .fe-block-495fdaf8db396218d32d {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1031,
+      "id": 1052,
       "firstSeen": "2027-01-02"
     },
     {
@@ -21251,7 +21640,7 @@
       "age": "",
       "price": "$32",
       "ticketer": null,
-      "id": 1032,
+      "id": 1053,
       "ak": [
         "genticorum"
       ],
@@ -21269,7 +21658,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/gabor-mate-vancouver-186123",
       "ticketer": null,
-      "id": 1033,
+      "id": 1054,
       "ak": [
         "hello again",
         "gabor mate daniel mate"
@@ -21297,7 +21686,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1034,
+      "id": 1055,
       "ak": [
         "warning"
       ],
@@ -21315,7 +21704,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-132a840bdd95da8335dd {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1035,
+      "id": 1056,
       "ak": [
         "pacific"
       ],
@@ -21342,7 +21731,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1036,
+      "id": 1057,
       "slugPin": "2027-04-26-commodore-ballroom-fkj-tyber-tour",
       "keyPin": "Commodore Ballroom|2027-04-26|FKJ - TYBER TOUR",
       "ak": [
@@ -21378,7 +21767,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1037,
+      "id": 1058,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7629287&u=https%3A%2F%2Fwww.vividseats.com%2Fmei-semones-tickets-vancouver-commodore-ballroom-4-27-2027%2Fproduction%2F7629287%3Futm_term%3Dproduction-7629287&intsrc=CATF_7904",
       "resaleFrom": "42.00",
       "ak": [
@@ -21406,7 +21795,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1038,
+      "id": 1059,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7842887&u=https%3A%2F%2Fwww.vividseats.com%2Fgurriers-tickets-vancouver-the-pearl---bc-4-27-2027%2Fproduction%2F7842887%3Futm_term%3Dproduction-7842887&intsrc=CATF_7904",
       "resaleFrom": "48.00",
       "ak": [
@@ -21455,7 +21844,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1039,
+      "id": 1060,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7966974&u=https%3A%2F%2Fwww.vividseats.com%2Fshadow-of-intent-tickets-vancouver-commodore-ballroom-4-28-2027%2Fproduction%2F7966974%3Futm_term%3Dproduction-7966974&intsrc=CATF_7904",
       "resaleFrom": "59.00",
       "ak": [
@@ -21476,7 +21865,7 @@
       "ticketUrl": "https://tixr.com/e/210098",
       "contentType": "comedy",
       "ticketer": "tixr",
-      "id": 1040,
+      "id": 1061,
       "ak": [
         "aries spears"
       ],
@@ -21503,7 +21892,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1041,
+      "id": 1062,
       "ak": [
         "mike"
       ],
@@ -21521,7 +21910,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/wankernomics-vancouver-185765",
       "ticketer": null,
-      "id": 1042,
+      "id": 1063,
       "ak": [
         "wankernomics"
       ],
@@ -21548,7 +21937,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1043,
+      "id": 1064,
       "ak": [
         "haywire"
       ],
@@ -21581,11 +21970,11 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1044,
+      "id": 1065,
       "slugPin": "2027-04-29-ubc-doug-mitchell-thunderbird-sports-centre-lola-young-everything-begins",
       "keyPin": "UBC - Doug Mitchell Thunderbird Sports Centre|2027-04-29|LOLA YOUNG - Everything Begins",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7653338&u=https%3A%2F%2Fwww.vividseats.com%2Flola-young-tickets-vancouver-doug-mitchell-thunderbird-sports-centre-4-29-2027%2Fproduction%2F7653338%3Futm_term%3Dproduction-7653338&intsrc=CATF_7904",
-      "resaleFrom": "81.00",
+      "resaleFrom": "85.00",
       "ak": [
         "lola young"
       ],
@@ -21604,7 +21993,7 @@
       "ticketUrl": "https://admitone.com/events/dara-o-briain-vancouver-189602",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 1045,
+      "id": 1066,
       "ak": [
         "dara o briain"
       ],
@@ -21630,7 +22019,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1046,
+      "id": 1067,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=6904844&u=https%3A%2F%2Fwww.vividseats.com%2Ffrench-79-tickets-vancouver-commodore-ballroom-4-30-2027--concerts-dance-electronica%2Fproduction%2F6904844%3Futm_term%3Dproduction-6904844&intsrc=CATF_7904",
       "resaleFrom": "46.00",
       "ak": [
@@ -21650,7 +22039,7 @@
       "age": "",
       "ticketUrl": "https://app.opendate.io/s/uncle-strut-402",
       "ticketer": "opendate",
-      "id": 1047,
+      "id": 1068,
       "ak": [
         "uncle strut"
       ],
@@ -21677,11 +22066,30 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1048,
+      "id": 1069,
       "slugPin": "2027-04-30-the-pearl-earth-tongue-with-special-guests",
       "keyPin": "The Pearl|2027-04-30|Earth Tongue with Special Guests",
       "ak": [
         "earth tongue"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Peking Acrobats",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-05-01",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/92201ASMGRMRGGNSBGRTMVTKMBJNMBVNK/peking-acrobats",
+      "imageUrl": "https://system.spektrix.com/chilliwackculturalcentre/files/a1b5fd6e-a261-4177-ac5d-8536e29bf3a7.jpg",
+      "age": "",
+      "price": "$35.00",
+      "ticketer": null,
+      "id": 1070,
+      "outOfTown": true,
+      "ak": [
+        "peking acrobats"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -21720,7 +22128,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1049,
+      "id": 1071,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8050054&u=https%3A%2F%2Fwww.vividseats.com%2Fmayday-parade-tickets-vancouver-commodore-ballroom-5-1-2027--concerts-rock%2Fproduction%2F8050054%3Futm_term%3Dproduction-8050054&intsrc=CATF_7904",
       "resaleFrom": "97.00",
       "ak": [
@@ -21750,7 +22158,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1050,
+      "id": 1072,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7991621&u=https%3A%2F%2Fwww.vividseats.com%2Fjack-white-tickets-vancouver-freedom-mobile-arch-5-1-2027--concerts-rock%2Fproduction%2F7991621%3Futm_term%3Dproduction-7991621&intsrc=CATF_7904",
       "resaleFrom": "217.00",
       "ak": [
@@ -21770,7 +22178,7 @@
       "age": "",
       "ticketUrl": "https://app.opendate.io/s/uncle-strut-402",
       "ticketer": "opendate",
-      "id": 1051,
+      "id": 1073,
       "ak": [
         "uncle strut"
       ],
@@ -21788,7 +22196,7 @@
       "age": "",
       "ticketUrl": "https://www.eventbrite.ca/e/zegema-beach-records-fest-2027-tickets-2004138482150?aff=oddtdtcreator",
       "ticketer": "eventbrite",
-      "id": 1052,
+      "id": 1074,
       "firstSeen": "2027-01-02"
     },
     {
@@ -21804,7 +22212,7 @@
       "price": "CA$44.05",
       "ticketUrl": "https://www.ticketweb.ca/event/she-stole-my-beer-the-pearl-tickets/14307644",
       "ticketer": "ticketweb",
-      "id": 1053,
+      "id": 1075,
       "ak": [
         "she stole my beer"
       ],
@@ -21822,7 +22230,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/faun-vancouver-181501",
       "ticketer": null,
-      "id": 1054,
+      "id": 1076,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7748482&u=https%3A%2F%2Fwww.vividseats.com%2Ffaun-tickets-vancouver-vogue-theatre---bc-5-1-2027%2Fproduction%2F7748482%3Futm_term%3Dproduction-7748482&intsrc=CATF_7904",
       "resaleFrom": "60.00",
       "ak": [
@@ -21842,7 +22250,7 @@
       "age": "",
       "ticketUrl": "https://www.eventbrite.ca/e/zegema-beach-records-fest-2027-tickets-2004138482150?aff=oddtdtcreator",
       "ticketer": "eventbrite",
-      "id": 1055,
+      "id": 1077,
       "firstSeen": "2027-01-02"
     },
     {
@@ -21857,9 +22265,28 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-e324efe9518c612b6c29 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1056,
+      "id": 1078,
       "ak": [
         "pacific"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Pocket Symphonies",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-05-03",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/93801ACCSQPDKSCHCDGBCSDTQHPKGSBRS/pocket-symphonies",
+      "imageUrl": "https://system.spektrix.com/chilliwackculturalcentre/files/74199cee-a305-48fe-86af-017974f6be13.jpg",
+      "age": "",
+      "price": "$28.00",
+      "ticketer": null,
+      "id": 1079,
+      "outOfTown": true,
+      "ak": [
+        "pocket symphonies"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -21875,7 +22302,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-4775f0d09036571c4139 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1057,
+      "id": 1080,
       "ak": [
         "blues"
       ],
@@ -21908,9 +22335,9 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1058,
+      "id": 1081,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7880013&u=https%3A%2F%2Fwww.vividseats.com%2Fbigxthaplug-tickets-vancouver-commodore-ballroom-5-5-2027%2Fproduction%2F7880013%3Futm_term%3Dproduction-7880013&intsrc=CATF_7904",
-      "resaleFrom": "108.00",
+      "resaleFrom": "110.00",
       "ak": [
         "bigxthaplug"
       ],
@@ -21945,7 +22372,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1059,
+      "id": 1082,
       "slugPin": "2027-05-05-ubc-doug-mitchell-thunderbird-sports-centre-fontaines-d-c",
       "keyPin": "UBC - Doug Mitchell Thunderbird Sports Centre|2027-05-05|Fontaines D.C.",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7645500&u=https%3A%2F%2Fwww.vividseats.com%2Ffontaines-dc-tickets-vancouver-doug-mitchell-thunderbird-sports-centre-5-5-2027--concerts-rock%2Fproduction%2F7645500%3Futm_term%3Dproduction-7645500&intsrc=CATF_7904",
@@ -21967,7 +22394,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/ricky-montgomery-vancouver-183291",
       "ticketer": null,
-      "id": 1060,
+      "id": 1083,
       "ak": [
         "ricky montgomery"
       ],
@@ -22002,13 +22429,32 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1061,
+      "id": 1084,
       "slugPin": "2027-05-06-ubc-doug-mitchell-thunderbird-sports-centre-fontaines-d-c",
       "keyPin": "UBC - Doug Mitchell Thunderbird Sports Centre|2027-05-06|Fontaines D.C.",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7664772&u=https%3A%2F%2Fwww.vividseats.com%2Ffontaines-dc-tickets-vancouver-doug-mitchell-thunderbird-sports-centre-5-6-2027--concerts-rock%2Fproduction%2F7664772%3Futm_term%3Dproduction-7664772&intsrc=CATF_7904",
       "resaleFrom": "126.00",
       "ak": [
         "fontaines d c"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Ian Thomas... Not Gone Yet!",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-05-07",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/110001ACPBDDBVMJDNJCSDHRGNSGDJHGM/ian-thomas-not-gone-yet",
+      "imageUrl": "https://system.spektrix.com/chilliwackculturalcentre/files/664bd581-d7f0-429f-808b-62c28403e70a.jpg",
+      "age": "",
+      "price": "$87.50",
+      "ticketer": null,
+      "id": 1085,
+      "outOfTown": true,
+      "ak": [
+        "ian thomas not gone yet"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -22033,7 +22479,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1062,
+      "id": 1086,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7959284&u=https%3A%2F%2Fwww.vividseats.com%2Fcavetown-tickets-vancouver-vogue-theatre---bc-5-7-2027--concerts-alternative%2Fproduction%2F7959284%3Futm_term%3Dproduction-7959284&intsrc=CATF_7904",
       "resaleFrom": "81.00",
       "ak": [
@@ -22077,11 +22523,30 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1063,
+      "id": 1087,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7563478&u=https%3A%2F%2Fwww.vividseats.com%2Fmetallica-tickets-vancouver-bc-place-stadium-5-8-2027--concerts-hard-rock%2Fproduction%2F7563478%3Futm_term%3Dproduction-7563478&intsrc=CATF_7904",
       "resaleFrom": "355.00",
       "ak": [
         "metallica m72"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Little Shop of Horrors",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-05-08",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/83401ATKDPHVTCLSHVDLRCGTJLJHCHTPG/little-shop-of-horrors",
+      "imageUrl": "https://system.spektrix.com/chilliwackculturalcentre/files/c7cf4549-db51-4fd7-b868-93e59bb8dccc.jpg",
+      "age": "",
+      "price": "$35.00",
+      "ticketer": null,
+      "id": 1088,
+      "outOfTown": true,
+      "ak": [
+        "little shop of horrors"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -22107,7 +22572,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1064,
+      "id": 1089,
       "ak": [
         "adam doleac"
       ],
@@ -22142,7 +22607,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1065,
+      "id": 1090,
       "ak": [
         "ocean alley north america 27"
       ],
@@ -22170,7 +22635,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1066,
+      "id": 1091,
       "outOfTown": true,
       "ak": [
         "scott bradlees postmodern jukebox"
@@ -22199,7 +22664,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1067,
+      "id": 1092,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7863258&u=https%3A%2F%2Fwww.vividseats.com%2Fsam-fender-tickets-vancouver-rogers-arena-5-9-2027--concerts-alternative%2Fproduction%2F7863258%3Futm_term%3Dproduction-7863258&intsrc=CATF_7904",
       "resaleFrom": "66.00",
       "ak": [
@@ -22219,7 +22684,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-d5afbf43b2bfcc3900c5 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1068,
+      "id": 1093,
       "ak": [
         "pacific"
       ],
@@ -22246,7 +22711,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1069,
+      "id": 1094,
       "slugPin": "2027-05-10-freedom-mobile-arch-tinashe-moved-to-freedom-mobile-arch",
       "keyPin": "Freedom Mobile Arch|2027-05-10|TINASHE - MOVED TO FREEDOM MOBILE ARCH",
       "ak": [
@@ -22276,7 +22741,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1070,
+      "id": 1095,
       "slugPin": "2027-05-10-orpheum-theatre-interpol-north-america-tour-2027",
       "keyPin": "Orpheum Theatre|2027-05-10|Interpol - North America Tour 2027",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8055892&u=https%3A%2F%2Fwww.vividseats.com%2Finterpol-tickets-vancouver-orpheum-theatre---vancouver-5-10-2027%2Fproduction%2F8055892%3Futm_term%3Dproduction-8055892&intsrc=CATF_7904",
@@ -22308,7 +22773,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1071,
+      "id": 1096,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7833956&u=https%3A%2F%2Fwww.vividseats.com%2Fsilversun-pickups-tickets-vancouver-commodore-ballroom-5-11-2027%2Fproduction%2F7833956%3Futm_term%3Dproduction-7833956&intsrc=CATF_7904",
       "resaleFrom": "126.00",
       "ak": [
@@ -22342,7 +22807,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1072,
+      "id": 1097,
       "slugPin": "2027-05-11-hollywood-theatre-racing-mount-pleasant",
       "keyPin": "Hollywood Theatre|2027-05-11|Racing Mount Pleasant",
       "ak": [
@@ -22372,7 +22837,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1073,
+      "id": 1098,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7762533&u=https%3A%2F%2Fwww.vividseats.com%2Fpostmodern-jukebox-tickets-vancouver-the-centre-in-vancouver-for-performing-arts-5-11-2027%2Fproduction%2F7762533%3Futm_term%3Dproduction-7762533&intsrc=CATF_7904",
       "resaleFrom": "77.00",
       "ak": [
@@ -22401,7 +22866,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1074,
+      "id": 1099,
       "slugPin": "2027-05-12-hollywood-theatre-leo-middea",
       "keyPin": "Hollywood Theatre|2027-05-12|Leo Middea",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7852439&u=https%3A%2F%2Fwww.vividseats.com%2Fleo-middea-tickets-vancouver-hollywood-theatre---vancouver-5-12-2027%2Fproduction%2F7852439%3Futm_term%3Dproduction-7852439&intsrc=CATF_7904",
@@ -22432,7 +22897,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1075,
+      "id": 1100,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7505908&u=https%3A%2F%2Fwww.vividseats.com%2Fsaint-levant-tickets-vancouver-malkin-bowl---stanley-park-5-12-2027--concerts-pop%2Fproduction%2F7505908%3Futm_term%3Dproduction-7505908&intsrc=CATF_7904",
       "resaleFrom": "27.00",
       "ak": [
@@ -22462,7 +22927,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1076,
+      "id": 1101,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7881207&u=https%3A%2F%2Fwww.vividseats.com%2Ftori-kelly-tickets-vancouver-queen-elizabeth-theatre---vancouver-5-12-2027%2Fproduction%2F7881207%3Futm_term%3Dproduction-7881207&intsrc=CATF_7904",
       "resaleFrom": "52.00",
       "ak": [
@@ -22491,7 +22956,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1077,
+      "id": 1102,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7505910&u=https%3A%2F%2Fwww.vividseats.com%2Fsaint-levant-tickets-vancouver-malkin-bowl---stanley-park-5-13-2027--concerts-pop%2Fproduction%2F7505910%3Futm_term%3Dproduction-7505910&intsrc=CATF_7904",
       "resaleFrom": "26.00",
       "ak": [
@@ -22511,7 +22976,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/the-arcadian-wild-vancouver-179513",
       "ticketer": null,
-      "id": 1078,
+      "id": 1103,
       "ak": [
         "arcadian wild"
       ],
@@ -22538,7 +23003,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1079,
+      "id": 1104,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7658827&u=https%3A%2F%2Fwww.vividseats.com%2Fkeo---band-tickets-vancouver-fortune-sound-club-5-14-2027%2Fproduction%2F7658827%3Futm_term%3Dproduction-7658827&intsrc=CATF_7904",
       "resaleFrom": "35.00",
       "ak": [
@@ -22572,7 +23037,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1080,
+      "id": 1105,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7794980&u=https%3A%2F%2Fwww.vividseats.com%2Ftwo-lanes-tickets-vancouver-malkin-bowl---stanley-park-5-14-2027%2Fproduction%2F7794980%3Futm_term%3Dproduction-7794980&intsrc=CATF_7904",
       "resaleFrom": "65.00",
       "ak": [
@@ -22594,7 +23059,7 @@
       "age": "",
       "contentType": "comedy",
       "ticketer": "ticketmaster",
-      "id": 1081,
+      "id": 1106,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7711450&u=https%3A%2F%2Fwww.vividseats.com%2Fjimmy-o-yang-tickets-vancouver-queen-elizabeth-theatre---vancouver-5-14-2027%2Fproduction%2F7711450%3Futm_term%3Dproduction-7711450&intsrc=CATF_7904",
       "resaleFrom": "127.00",
       "ak": [
@@ -22614,7 +23079,7 @@
       "age": "",
       "ticketUrl": "https://orangetickets.ca/detalles_evento.php?id_evento=2372",
       "ticketer": null,
-      "id": 1082,
+      "id": 1107,
       "ak": [
         "unto others",
         "pallbearer",
@@ -22658,7 +23123,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1083,
+      "id": 1108,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7672358&u=https%3A%2F%2Fwww.vividseats.com%2Fdef-leppard-tickets-vancouver-rogers-arena-5-14-2027--concerts-rock%2Fproduction%2F7672358%3Futm_term%3Dproduction-7672358&intsrc=CATF_7904",
       "resaleFrom": "230.00",
       "ak": [
@@ -22679,7 +23144,7 @@
       "age": "",
       "ticketUrl": "https://www.ticketweb.ca/event/idemi-village-studios-tickets/14312024?REFERRAL_ID=tmfeed",
       "ticketer": "ticketweb",
-      "id": 1084,
+      "id": 1109,
       "ak": [
         "idemi"
       ],
@@ -22705,7 +23170,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1085,
+      "id": 1110,
       "ak": [
         "hotel mira"
       ],
@@ -22733,7 +23198,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1086,
+      "id": 1111,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7824978&u=https%3A%2F%2Fwww.vividseats.com%2Fmidnight-generation-tickets-vancouver-commodore-ballroom-5-15-2027%2Fproduction%2F7824978%3Futm_term%3Dproduction-7824978&intsrc=CATF_7904",
       "resaleFrom": "54.00",
       "ak": [
@@ -22754,7 +23219,7 @@
       "about": "Blueprint Events presents: STVW Saturday, May 15 2027 Fortune Sound Club 19+ Catch STVW LIVE at Fortune Sound on May 15 (NEW DATE), when he brings his PUNK RAVE LIVE tour to Vancouver. German songwriter, producer, and DJ STVW is one of dance music's fastest-rising artists, pioneering \"PUNK RAVE\": an energetic, fusion of dance, pop-punk, emo, and rock. His electric guitar-forward live shows have made him the Rockstar of the dance scene, with collabs with artists like Electric Callboy, Breathe Carolina, Timmy Trumpet, and Cheat Codes, plus the blessing of rock icons like blink-182, mgk, and Good Charlotte for his PUNK RAVE reworks of their hits. Tickets ➤ www.thisisblueprint.com Please be aware of ticket scams!",
       "ticketUrl": "https://www.ticketweb.ca/event/stvw-fortune-sound-club-tickets/15036143?REFERRAL_ID=tmfeed",
       "ticketer": "ticketweb",
-      "id": 1087,
+      "id": 1112,
       "ak": [
         "stvw"
       ],
@@ -22774,7 +23239,7 @@
       "age": "",
       "contentType": "comedy",
       "ticketer": "ticketmaster",
-      "id": 1088,
+      "id": 1113,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7740035&u=https%3A%2F%2Fwww.vividseats.com%2Fjimmy-o-yang-tickets-vancouver-queen-elizabeth-theatre---vancouver-5-15-2027%2Fproduction%2F7740035%3Futm_term%3Dproduction-7740035&intsrc=CATF_7904",
       "resaleFrom": "99.00",
       "ak": [
@@ -22823,7 +23288,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1089,
+      "id": 1114,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7886535&u=https%3A%2F%2Fwww.vividseats.com%2Fjhene-aiko-tickets-vancouver-rogers-arena-5-15-2027--concerts-rb%2Fproduction%2F7886535%3Futm_term%3Dproduction-7886535&intsrc=CATF_7904",
       "resaleFrom": "92.00",
       "ak": [
@@ -22853,7 +23318,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1090,
+      "id": 1115,
       "ak": [
         "too many zooz"
       ],
@@ -22871,7 +23336,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/marc-scibilia-vancouver-169921",
       "ticketer": null,
-      "id": 1091,
+      "id": 1116,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8026757&u=https%3A%2F%2Fwww.vividseats.com%2Fmarc-scibilia-tickets-vancouver-vogue-theatre---bc-5-15-2027--concerts-pop%2Fproduction%2F8026757%3Futm_term%3Dproduction-8026757&intsrc=CATF_7904",
       "resaleFrom": "69.00",
       "ak": [
@@ -22892,7 +23357,7 @@
       "price": "$34",
       "age": "19+",
       "ticketer": "ticketweb",
-      "id": 1092,
+      "id": 1117,
       "slugPin": "2027-05-15-the-wise-hall-caiola-with-special-guests",
       "keyPin": "The WISE Hall|2027-05-15|Caiola with Special Guests",
       "ak": [
@@ -22921,7 +23386,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1093,
+      "id": 1118,
       "slugPin": "2027-05-16-rogers-arena-calvin-harris-north-america-tour",
       "keyPin": "Rogers Arena|2027-05-16|Calvin Harris - North America Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7697417&u=https%3A%2F%2Fwww.vividseats.com%2Fcalvin-harris-tickets-vancouver-rogers-arena-5-16-2027--concerts-dance-electronica%2Fproduction%2F7697417%3Futm_term%3Dproduction-7697417&intsrc=CATF_7904",
@@ -22943,7 +23408,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-23c455f0499e5932cd13 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1094,
+      "id": 1119,
       "ak": [
         "pacific"
       ],
@@ -22977,7 +23442,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1095,
+      "id": 1120,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7722140&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-wombats-tickets-vancouver-commodore-ballroom-5-17-2027%2Fproduction%2F7722140%3Futm_term%3Dproduction-7722140&intsrc=CATF_7904",
       "resaleFrom": "61.00",
       "ak": [
@@ -23006,7 +23471,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1096,
+      "id": 1121,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7743249&u=https%3A%2F%2Fwww.vividseats.com%2Fcalvin-harris-tickets-vancouver-rogers-arena-5-17-2027%2Fproduction%2F7743249%3Futm_term%3Dproduction-7743249&intsrc=CATF_7904",
       "resaleFrom": "271.00",
       "ak": [
@@ -23035,7 +23500,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1097,
+      "id": 1122,
       "slugPin": "2027-05-18-the-pearl-madra-salach-with-special-guests",
       "keyPin": "The Pearl|2027-05-18|MADRA SALACH with Special Guests",
       "ak": [
@@ -23055,7 +23520,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-498853285db9c2f0fdda {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1098,
+      "id": 1123,
       "ak": [
         "blues"
       ],
@@ -23083,7 +23548,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1099,
+      "id": 1124,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7832841&u=https%3A%2F%2Fwww.vividseats.com%2Fstray-kids-tickets-vancouver-bc-place-stadium-5-19-2027%2Fproduction%2F7832841%3Futm_term%3Dproduction-7832841&intsrc=CATF_7904",
       "resaleFrom": "109.00",
       "ak": [
@@ -23103,9 +23568,28 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/meldrop-vancouver-186019",
       "ticketer": null,
-      "id": 1100,
+      "id": 1125,
       "ak": [
         "meldrop"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "The Legend of Garth Brooks Tribute",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-05-19",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/112801AMJPLBJHSJQMDVBDGQCNGDKBPHH/the-legend-of-garth-brooks-tribute",
+      "imageUrl": "https://system.spektrix.com/chilliwackculturalcentre/files/8e8e9d3d-21bb-4da2-92e2-448699874bbb.jpg",
+      "age": "",
+      "price": "$59.00",
+      "ticketer": null,
+      "id": 1126,
+      "outOfTown": true,
+      "ak": [
+        "legend of garth brooks tribute"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -23131,7 +23615,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1101,
+      "id": 1127,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8005333&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-hellp-tickets-vancouver-commodore-ballroom-5-19-2027%2Fproduction%2F8005333%3Futm_term%3Dproduction-8005333&intsrc=CATF_7904",
       "resaleFrom": "48.00",
       "ak": [
@@ -23151,7 +23635,7 @@
       "age": "",
       "ticketUrl": "https://the-meteors-rickshaw.eventbrite.ca",
       "ticketer": "eventbrite",
-      "id": 1102,
+      "id": 1128,
       "ak": [
         "meteors",
         "billy",
@@ -23172,7 +23656,7 @@
       "price": "$35",
       "age": "19+",
       "ticketer": "ticketweb",
-      "id": 1103,
+      "id": 1129,
       "ak": [
         "liminanas",
         "native sun"
@@ -23207,7 +23691,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1104,
+      "id": 1130,
       "ak": [
         "whitney",
         "tyler ballgame"
@@ -23241,7 +23725,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1105,
+      "id": 1131,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8007599&u=https%3A%2F%2Fwww.vividseats.com%2Fhonestav-tickets-vancouver-commodore-ballroom-5-20-2027%2Fproduction%2F8007599%3Futm_term%3Dproduction-8007599&intsrc=CATF_7904",
       "resaleFrom": "55.00",
       "ak": [
@@ -23261,7 +23745,7 @@
       "age": "",
       "about": "Home by Midnight is Vancouver's leading purveyor of nightlife for early risers. .fe-block-1a9ce3948fa33d090285 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1106,
+      "id": 1132,
       "ak": [
         "home by midnight"
       ],
@@ -23278,7 +23762,7 @@
       "imageUrl": "https://cdn.prod.website-files.com/645fd73ea27e05d9aa9a6e0b/6ac846c8e108c9391cde2215_Photo---Album-Announcement---Zachary-Gray%20(1).jpg",
       "age": "",
       "ticketer": null,
-      "id": 1107,
+      "id": 1133,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7679383&u=https%3A%2F%2Fwww.vividseats.com%2Fremi-wolf-tickets-vancouver-pne-forum-5-21-2027--concerts-pop%2Fproduction%2F7679383%3Futm_term%3Dproduction-7679383&intsrc=CATF_7904",
       "resaleFrom": "149.00",
       "ak": [
@@ -23300,7 +23784,7 @@
       "price": "$36",
       "ticketUrl": "https://www.eventbrite.com/e/infidels-jazz-presents-krystle-dos-santos-sings-sade-tickets-2005618281269?utm_campaign=social&amp;utm_content=attendeeshare&amp;utm_medium=discovery&amp;utm_term=listing&amp;aff=ebdsshcopyurl",
       "ticketer": "eventbrite",
-      "id": 1108,
+      "id": 1134,
       "ak": [
         "krystle dos santos sings sade"
       ],
@@ -23334,7 +23818,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1109,
+      "id": 1135,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7921877&u=https%3A%2F%2Fwww.vividseats.com%2Fthe-blind-boys-of-alabama-tickets-vancouver-the-centre-in-vancouver-for-performing-arts-5-21-2027%2Fproduction%2F7921877%3Futm_term%3Dproduction-7921877&intsrc=CATF_7904",
       "resaleFrom": "83.00",
       "ak": [
@@ -23365,7 +23849,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1110,
+      "id": 1136,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7794986&u=https%3A%2F%2Fwww.vividseats.com%2Fjonah-kagen-tickets-vancouver-commodore-ballroom-5-22-2027%2Fproduction%2F7794986%3Futm_term%3Dproduction-7794986&intsrc=CATF_7904",
       "resaleFrom": "49.00",
       "ak": [
@@ -23395,7 +23879,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1111,
+      "id": 1137,
       "slugPin": "2027-05-22-hollywood-theatre-the-aces-the-kiss-tour",
       "keyPin": "Hollywood Theatre|2027-05-22|The Aces: The Kiss Tour",
       "ak": [
@@ -23416,7 +23900,7 @@
       "ticketUrl": "https://admitone.com/events/eric-andre-vancouver-181310",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 1112,
+      "id": 1138,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7731845&u=https%3A%2F%2Fwww.vividseats.com%2Feric-andre-tickets-vancouver-queen-elizabeth-theatre---vancouver-5-22-2027%2Fproduction%2F7731845%3Futm_term%3Dproduction-7731845&intsrc=CATF_7904",
       "resaleFrom": "69.00",
       "ak": [
@@ -23438,7 +23922,7 @@
       "ticketUrl": "https://www.ticketweb.ca/event/dahe-60-party-the-pearl-tickets/15079973",
       "contentType": "other",
       "ticketer": "ticketweb",
-      "id": 1113,
+      "id": 1139,
       "firstSeen": "2027-01-02"
     },
     {
@@ -23454,9 +23938,9 @@
       "ticketUrl": "https://admitone.com/events/david-cross-vancouver-183405",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 1114,
+      "id": 1140,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7885109&u=https%3A%2F%2Fwww.vividseats.com%2Fdavid-cross-tickets-vancouver-vogue-theatre---bc-5-22-2027%2Fproduction%2F7885109%3Futm_term%3Dproduction-7885109&intsrc=CATF_7904",
-      "resaleFrom": "71.00",
+      "resaleFrom": "70.00",
       "ak": [
         "david cross"
       ],
@@ -23474,7 +23958,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-562a577a7d5b71f58fc8 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1115,
+      "id": 1141,
       "ak": [
         "pacific"
       ],
@@ -23493,7 +23977,7 @@
       "ticketUrl": "https://www.ticketweb.ca/event/john-splithoff-2027-tour-the-pearl-tickets/14336544",
       "price": "$45–193",
       "ticketer": "ticketweb",
-      "id": 1116,
+      "id": 1142,
       "slugPin": "2027-05-25-the-pearl-john-splithoff-with-special-guests",
       "keyPin": "The Pearl|2027-05-25|JOHN SPLITHOFF with Special Guests",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7705721&u=https%3A%2F%2Fwww.vividseats.com%2Fjohn-splithoff-tickets-vancouver-the-pearl---bc-5-25-2027%2Fproduction%2F7705721%3Futm_term%3Dproduction-7705721&intsrc=CATF_7904",
@@ -23529,7 +24013,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1117,
+      "id": 1143,
       "slugPin": "2027-05-26-commodore-ballroom-hazlett",
       "keyPin": "Commodore Ballroom|2027-05-26|Hazlett",
       "ak": [
@@ -23557,7 +24041,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1118,
+      "id": 1144,
       "ak": [
         "bunt"
       ],
@@ -23575,7 +24059,7 @@
       "age": "",
       "about": "Get ready for another fun night of African and Caribbean dance party. Featuring the best and latest: Naija, bongo flava, dombolo, soukouss, coupe decale, Soca, Zouk and more... .fe-block-99c0dc9dc0a3509b288e {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1119,
+      "id": 1145,
       "ak": [
         "africa dance"
       ],
@@ -23601,7 +24085,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1120,
+      "id": 1146,
       "ak": [
         "bunt"
       ],
@@ -23636,7 +24120,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1121,
+      "id": 1147,
       "ak": [
         "niall horan"
       ],
@@ -23663,7 +24147,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1122,
+      "id": 1148,
       "outOfTown": true,
       "ak": [
         "rock orchestra by candlelight"
@@ -23691,12 +24175,28 @@
         }
       ],
       "ticketer": null,
-      "id": 1123,
+      "id": 1149,
       "slugPin": "2027-05-29-vogue-theatre-snotty-nose-rez-kids-daddy-s-home-tour",
       "keyPin": "Vogue Theatre|2027-05-29|Snotty Nose Rez Kids - Daddy's Home Tour",
       "ak": [
         "snotty nose rez kids"
       ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Music for the Young at Heart",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-05-30",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/107801ARRRKNVQKNCSKGMCKNBNLTBRRKB/music-for-the-young-at-heart",
+      "imageUrl": "https://system.spektrix.com/chilliwackculturalcentre/files/11822311-e1cb-4c73-8bac-fc90ed506f57.jpg",
+      "age": "",
+      "price": "$40.00",
+      "ticketer": null,
+      "id": 1150,
+      "outOfTown": true,
       "firstSeen": "2027-01-02"
     },
     {
@@ -23727,7 +24227,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1124,
+      "id": 1151,
       "ak": [
         "matchbox twenty"
       ],
@@ -23745,7 +24245,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-6a9af34e9317746e5262 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1125,
+      "id": 1152,
       "ak": [
         "pacific"
       ],
@@ -23763,7 +24263,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-ddd83cf249878db73ed2 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1126,
+      "id": 1153,
       "ak": [
         "blues"
       ],
@@ -23816,7 +24316,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1127,
+      "id": 1154,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7429051&u=https%3A%2F%2Fwww.vividseats.com%2Fluke-combs-tickets-vancouver-bc-place-stadium-6-5-2027--concerts-country-and-folk%2Fproduction%2F7429051%3Futm_term%3Dproduction-7429051&intsrc=CATF_7904",
       "resaleFrom": "93.00",
       "ak": [
@@ -23836,7 +24336,7 @@
       "age": "",
       "ticketUrl": "https://admitone.com/events/vancouver/pro/other/hollywood-theatre/sami-landri/sami-landri-s-sami-party/6af77cdd3c153984c7dfca0d",
       "ticketer": null,
-      "id": 1128,
+      "id": 1155,
       "ak": [
         "sami landri"
       ],
@@ -23864,7 +24364,7 @@
         }
       ],
       "ticketer": "ticketweb",
-      "id": 1129,
+      "id": 1156,
       "slugPin": "2027-06-06-north-country-club-humbird-with-special-guests",
       "keyPin": "North Country Club|2027-06-06|Humbird with Special Guests",
       "ak": [
@@ -23884,7 +24384,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-111b9ee4ebf6e5f77516 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1130,
+      "id": 1157,
       "ak": [
         "pacific"
       ],
@@ -23904,7 +24404,7 @@
       "contentType": "comedy",
       "price": "$0",
       "ticketer": "ticketweb",
-      "id": 1131,
+      "id": 1158,
       "slugPin": "2027-06-12-the-pearl-jessi-cruickshank-dj-s-evening-club-a-dance-party-7-10-pm",
       "keyPin": "The Pearl|2027-06-12|Jessi Cruickshank DJ's: Evening Club - A Dance Party - 7-10 PM",
       "firstSeen": "2027-01-02"
@@ -23921,7 +24421,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/the-airborne-toxic-event-vancouver-162809",
       "ticketer": null,
-      "id": 1132,
+      "id": 1159,
       "ak": [
         "airborne toxic event"
       ],
@@ -23939,7 +24439,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-38fe70129d1ce9c0d573 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1133,
+      "id": 1160,
       "ak": [
         "pacific"
       ],
@@ -23967,7 +24467,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1134,
+      "id": 1161,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=8047050&u=https%3A%2F%2Fwww.vividseats.com%2Fplanet-kpop-tickets-vancouver-queen-elizabeth-theatre---vancouver-6-15-2027%2Fproduction%2F8047050%3Futm_term%3Dproduction-8047050&intsrc=CATF_7904",
       "resaleFrom": "128.00",
       "ak": [
@@ -23987,7 +24487,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-ce667992f10b25c5abd7 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1135,
+      "id": 1162,
       "ak": [
         "blues"
       ],
@@ -24013,7 +24513,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1136,
+      "id": 1163,
       "slugPin": "2027-06-18-commodore-ballroom-marsh",
       "keyPin": "Commodore Ballroom|2027-06-18|Marsh",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7889176&u=https%3A%2F%2Fwww.vividseats.com%2Fmarsh-tickets-vancouver-commodore-ballroom-6-18-2027%2Fproduction%2F7889176%3Futm_term%3Dproduction-7889176&intsrc=CATF_7904",
@@ -24035,7 +24535,7 @@
       "age": "",
       "about": "Home by Midnight is Vancouver's leading purveyor of nightlife for early risers. .fe-block-a97026475c365aabf57b {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1137,
+      "id": 1164,
       "ak": [
         "home by midnight"
       ],
@@ -24055,7 +24555,7 @@
       "age": "",
       "contentType": "comedy",
       "ticketer": "ticketmaster",
-      "id": 1138,
+      "id": 1165,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7999302&u=https%3A%2F%2Fwww.vividseats.com%2Fsarah-silverman-tickets-vancouver-queen-elizabeth-theatre---vancouver-6-19-2027--theater-comedy%2Fproduction%2F7999302%3Futm_term%3Dproduction-7999302&intsrc=CATF_7904",
       "resaleFrom": "108.00",
       "ak": [
@@ -24075,7 +24575,7 @@
       "age": "",
       "ticketUrl": "https://xana2027.eventbrite.ca",
       "ticketer": "eventbrite",
-      "id": 1139,
+      "id": 1166,
       "ak": [
         "xana"
       ],
@@ -24093,7 +24593,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-483637376458854ddb2d {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1140,
+      "id": 1167,
       "ak": [
         "pacific"
       ],
@@ -24111,7 +24611,7 @@
       "age": "",
       "ticketUrl": "https://boogie-belgique-arcade-tour-2027.eventbrite.ca/",
       "ticketer": "eventbrite",
-      "id": 1141,
+      "id": 1168,
       "slugPin": "2027-06-25-rickshaw-theatre-boogie-belgique-w-arcade-tour-2027",
       "keyPin": "Rickshaw Theatre|2027-06-25|Boogie Belgique (w/ Arcade Tour 2027)",
       "ak": [
@@ -24132,7 +24632,7 @@
       "age": "",
       "about": "Get ready for another fun night of African and Caribbean dance party. Featuring the best and latest: Naija, bongo flava, dombolo, soukouss, coupe decale, Soca, Zouk and more... .fe-block-20d3ca12c6b1cb617642 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1142,
+      "id": 1169,
       "ak": [
         "africa dance"
       ],
@@ -24150,7 +24650,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/natanya-vancouver-185323",
       "ticketer": null,
-      "id": 1143,
+      "id": 1170,
       "ak": [
         "natanya"
       ],
@@ -24168,7 +24668,7 @@
       "age": "",
       "about": "Monday Nights are home to the Bluegrass Jam, hosted by Pacific Bluegrass & Heritage Society .fe-block-4f6f05f2ebdfbd16c0d6 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1144,
+      "id": 1171,
       "ak": [
         "pacific"
       ],
@@ -24188,7 +24688,7 @@
       "age": "",
       "contentType": "comedy",
       "ticketer": "ticketmaster",
-      "id": 1145,
+      "id": 1172,
       "slugPin": "2027-06-30-orpheum-theatre-bianca-del-rio-it-gets-bitter-world-comedy-tour",
       "keyPin": "Orpheum Theatre|2027-06-30|Bianca Del Rio: It Gets Bitter - World Comedy Tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7660851&u=https%3A%2F%2Fwww.vividseats.com%2Fbianca-del-rio-tickets-vancouver-orpheum-theatre---vancouver-6-30-2027--theater-comedy%2Fproduction%2F7660851%3Futm_term%3Dproduction-7660851&intsrc=CATF_7904",
@@ -24212,7 +24712,7 @@
       "age": "",
       "contentType": "comedy",
       "ticketer": "ticketmaster",
-      "id": 1146,
+      "id": 1173,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7887742&u=https%3A%2F%2Fwww.vividseats.com%2Fnate-jackson-tickets-vancouver-queen-elizabeth-theatre---vancouver-7-3-2027--theater-comedy%2Fproduction%2F7887742%3Futm_term%3Dproduction-7887742&intsrc=CATF_7904",
       "resaleFrom": "60.00",
       "ak": [
@@ -24255,7 +24755,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1147,
+      "id": 1174,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7642176&u=https%3A%2F%2Fwww.vividseats.com%2Fgreta-van-fleet-tickets-vancouver-rogers-arena-7-5-2027%2Fproduction%2F7642176%3Futm_term%3Dproduction-7642176&intsrc=CATF_7904",
       "resaleFrom": "79.00",
       "ak": [
@@ -24275,7 +24775,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-4599dcd4d62e96bc27d1 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1148,
+      "id": 1175,
       "ak": [
         "blues"
       ],
@@ -24316,7 +24816,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1149,
+      "id": 1176,
       "ak": [
         "teskey brothers",
         "durand jones"
@@ -24344,7 +24844,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1150,
+      "id": 1177,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7843169&u=https%3A%2F%2Fwww.vividseats.com%2Ffvded-in-the-park-tickets-surrey-holland-park---surrey-7-9-2027%2Fproduction%2F7843169%3Futm_term%3Dproduction-7843169&intsrc=CATF_7904",
       "resaleFrom": "381.00",
       "ak": [
@@ -24380,7 +24880,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1151,
+      "id": 1178,
       "slugPin": "2027-07-11-ubc-doug-mitchell-thunderbird-sports-centre-slayyyter-wor-t-man-in-the-world-tour",
       "keyPin": "UBC - Doug Mitchell Thunderbird Sports Centre|2027-07-11|Slayyyter: wor$t man in the world tour",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7962295&u=https%3A%2F%2Fwww.vividseats.com%2Fslayyyter-tickets-vancouver-doug-mitchell-thunderbird-sports-centre-7-11-2027--concerts-pop%2Fproduction%2F7962295%3Futm_term%3Dproduction-7962295&intsrc=CATF_7904",
@@ -24402,7 +24902,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-3a787051186abd126e49 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1152,
+      "id": 1179,
       "ak": [
         "blues"
       ],
@@ -24420,7 +24920,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/joshua-slone-vancouver-185373",
       "ticketer": null,
-      "id": 1153,
+      "id": 1180,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7968362&u=https%3A%2F%2Fwww.vividseats.com%2Fjoshua-slone-tickets-vancouver-vogue-theatre---bc-7-21-2027--concerts-country-and-folk%2Fproduction%2F7968362%3Futm_term%3Dproduction-7968362&intsrc=CATF_7904",
       "resaleFrom": "92.00",
       "ak": [
@@ -24441,7 +24941,7 @@
       "price": "",
       "age": "",
       "ticketer": "ticketmaster",
-      "id": 1154,
+      "id": 1181,
       "slugPin": "2027-07-24-orpheum-theatre-wicked-part-one-in-concert",
       "keyPin": "Orpheum Theatre|2027-07-24|Wicked: Part One in Concert",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7538140&u=https%3A%2F%2Fwww.vividseats.com%2Fwicked-part-one-in-concert-tickets-vancouver-orpheum-theatre---vancouver-7-24-2027--theater-arts-and-theater%2Fproduction%2F7538140%3Futm_term%3Dproduction-7538140&intsrc=CATF_7904",
@@ -24485,9 +24985,9 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1155,
+      "id": 1182,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7746559&u=https%3A%2F%2Fwww.vividseats.com%2Fzach-bryan-tickets-vancouver-bc-place-stadium-7-27-2027--concerts-country-and-folk%2Fproduction%2F7746559%3Futm_term%3Dproduction-7746559&intsrc=CATF_7904",
-      "resaleFrom": "79.00",
+      "resaleFrom": "80.00",
       "ak": [
         "zach bryan"
       ],
@@ -24527,7 +25027,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1156,
+      "id": 1183,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7706961&u=https%3A%2F%2Fwww.vividseats.com%2Fzach-bryan-tickets-vancouver-bc-place-stadium-7-28-2027--concerts-country-and-folk%2Fproduction%2F7706961%3Futm_term%3Dproduction-7706961&intsrc=CATF_7904",
       "resaleFrom": "91.00",
       "ak": [
@@ -24547,7 +25047,7 @@
       "age": "",
       "about": "Get ready for another fun night of African and Caribbean dance party. Featuring the best and latest: Naija, bongo flava, dombolo, soukouss, coupe decale, Soca, Zouk and more... .fe-block-cc5a39e8c10d924b675a {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1157,
+      "id": 1184,
       "ak": [
         "africa dance"
       ],
@@ -24565,7 +25065,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-0a1362df8ccff63a8c3b {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1158,
+      "id": 1185,
       "ak": [
         "blues"
       ],
@@ -24600,7 +25100,7 @@
         }
       ],
       "ticketer": null,
-      "id": 1159,
+      "id": 1186,
       "ak": [
         "leon bridges"
       ],
@@ -24618,7 +25118,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-1a9985d9bfc30af47baa {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1160,
+      "id": 1187,
       "ak": [
         "blues"
       ],
@@ -24635,7 +25135,7 @@
       "imageUrl": "https://cdn.prod.website-files.com/645fd73ea27e05d9aa9a6e0b/6af2705ff4923ffd23f45d65_King-Gizzard-TM-photo2.jpg",
       "age": "",
       "ticketer": null,
-      "id": 1161,
+      "id": 1188,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7844125&u=https%3A%2F%2Fwww.vividseats.com%2Fking-gizzard-and-the-lizard-wizard-tickets-vancouver-freedom-mobile-arch-8-22-2027--concerts-alternative%2Fproduction%2F7844125%3Futm_term%3Dproduction-7844125&intsrc=CATF_7904",
       "resaleFrom": "141.00",
       "ak": [
@@ -24665,7 +25165,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1162,
+      "id": 1189,
       "outOfTown": true,
       "ak": [
         "doobie brothers"
@@ -24684,7 +25184,7 @@
       "age": "",
       "about": "Get ready for another fun night of African and Caribbean dance party. Featuring the best and latest: Naija, bongo flava, dombolo, soukouss, coupe decale, Soca, Zouk and more... .fe-block-06ff613a748f5eea69cf {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1163,
+      "id": 1190,
       "ak": [
         "africa dance"
       ],
@@ -24711,7 +25211,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1164,
+      "id": 1191,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7625403&u=https%3A%2F%2Fwww.vividseats.com%2Froger-waters-legacy---a-pink-floyd-show-tickets-vancouver-queen-elizabeth-theatre---vancouver-8-31-2027%2Fproduction%2F7625403%3Futm_term%3Dproduction-7625403&intsrc=CATF_7904",
       "resaleFrom": "139.00",
       "ak": [
@@ -24731,7 +25231,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/elvis-forever-vancouver-167074",
       "ticketer": null,
-      "id": 1165,
+      "id": 1192,
       "ak": [
         "elvis forever"
       ],
@@ -24749,7 +25249,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-e59a15a5c92d5a4eaf9e {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1166,
+      "id": 1193,
       "ak": [
         "blues"
       ],
@@ -24776,7 +25276,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1167,
+      "id": 1194,
       "slugPin": "2027-09-04-ubc-doug-mitchell-thunderbird-sports-centre-sienna-spiro-my-house-tour-extended",
       "keyPin": "UBC - Doug Mitchell Thunderbird Sports Centre|2027-09-04|Sienna Spiro: My House Tour (Extended)",
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7726824&u=https%3A%2F%2Fwww.vividseats.com%2Fsienna-spiro-tickets-vancouver-doug-mitchell-thunderbird-sports-centre-9-4-2027--concerts-pop%2Fproduction%2F7726824%3Futm_term%3Dproduction-7726824&intsrc=CATF_7904",
@@ -24799,7 +25299,7 @@
       "price": "$153",
       "age": "19+",
       "ticketer": "ticketweb",
-      "id": 1168,
+      "id": 1195,
       "firstSeen": "2027-01-02"
     },
     {
@@ -24830,7 +25330,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1169,
+      "id": 1196,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7824434&u=https%3A%2F%2Fwww.vividseats.com%2Fkings-of-leon-tickets-vancouver-rogers-arena-9-14-2027%2Fproduction%2F7824434%3Futm_term%3Dproduction-7824434&intsrc=CATF_7904",
       "resaleFrom": "149.00",
       "ak": [
@@ -24850,7 +25350,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-93e0527ca75ff7e2dfd1 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1170,
+      "id": 1197,
       "ak": [
         "blues"
       ],
@@ -24878,10 +25378,27 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1171,
+      "id": 1198,
       "ak": [
         "dermot kennedy"
       ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Chilliwack Comedy Classic 2027",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-09-17",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/106401ANLTCRJSLBJJLJTVGHGBPLRCVMK/chilliwack-comedy-classic-2027",
+      "imageUrl": "https://system.spektrix.com/chilliwackculturalcentre/files/f0777d3a-eb83-4ccc-bbec-f635cdc42fc0.jpg",
+      "age": "",
+      "price": "$49.00",
+      "contentType": "comedy",
+      "ticketer": null,
+      "id": 1199,
+      "outOfTown": true,
       "firstSeen": "2027-01-02"
     },
     {
@@ -24905,9 +25422,27 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1172,
+      "id": 1200,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7991348&u=https%3A%2F%2Fwww.vividseats.com%2Fjesse-cook-tickets-vancouver-the-centre-in-vancouver-for-performing-arts-9-18-2027%2Fproduction%2F7991348%3Futm_term%3Dproduction-7991348&intsrc=CATF_7904",
       "resaleFrom": "79.00",
+      "ak": [
+        "jesse cook forever"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "Jesse Cook Forever Live",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-09-21",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/119801AQPDMCLHJRLRLQCLBRMKPQMPKMC/jesse-cook-forever-live",
+      "imageUrl": "https://s1.ticketm.net/dam/a/b24/ab3ddc19-f5e6-44a9-98e0-f65de194bb24_RETINA_PORTRAIT_16_9.jpg",
+      "age": "",
+      "ticketer": null,
+      "id": 1201,
+      "outOfTown": true,
       "ak": [
         "jesse cook forever"
       ],
@@ -24935,7 +25470,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1173,
+      "id": 1202,
       "ak": [
         "dead south"
       ],
@@ -24953,7 +25488,7 @@
       "age": "",
       "about": "Get ready for another fun night of African and Caribbean dance party. Featuring the best and latest: Naija, bongo flava, dombolo, soukouss, coupe decale, Soca, Zouk and more... .fe-block-a588e8066ee5bf417509 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1174,
+      "id": 1203,
       "ak": [
         "africa dance"
       ],
@@ -24971,7 +25506,7 @@
       "age": "",
       "ticketUrl": "https://orangetickets.ca/detalles_evento.php?id_evento=2347",
       "ticketer": null,
-      "id": 1175,
+      "id": 1204,
       "ak": [
         "covenant xii",
         "full line up t b a"
@@ -24990,10 +25525,29 @@
       "age": "",
       "ticketUrl": "https://orangetickets.ca/detalles_evento.php?id_evento=2347",
       "ticketer": null,
-      "id": 1176,
+      "id": 1205,
       "ak": [
         "covenant xii",
         "full line up t b a"
+      ],
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "title": "The Great Divide",
+      "venue": "Chilliwack Cultural Centre",
+      "neighborhood": "Chilliwack",
+      "address": "9201 Corbould St, Chilliwack, BC V2P 4A6",
+      "date": "2027-10-02",
+      "time": "",
+      "venueUrl": "https://www.chilliwackculturalcentre.ca/events/121801ASBNCJVKRNDCMVHKHGBRSGKCQCL/the-great-divide",
+      "imageUrl": "https://system.spektrix.com/chilliwackculturalcentre/files/db264e16-117c-487b-9155-02eff5135160.jpg",
+      "age": "",
+      "price": "$58.00",
+      "ticketer": null,
+      "id": 1206,
+      "outOfTown": true,
+      "ak": [
+        "great divide"
       ],
       "firstSeen": "2027-01-02"
     },
@@ -25009,7 +25563,7 @@
       "age": "",
       "ticketUrl": "https://orangetickets.ca/detalles_evento.php?id_evento=2347",
       "ticketer": null,
-      "id": 1177,
+      "id": 1207,
       "ak": [
         "covenant xii",
         "full line up t b a"
@@ -25028,7 +25582,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-60dbc117218f24504c16 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1178,
+      "id": 1208,
       "ak": [
         "blues"
       ],
@@ -25046,7 +25600,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/mei-lan-and-ali-vancouver-190904",
       "ticketer": null,
-      "id": 1179,
+      "id": 1209,
       "ak": [
         "unleash",
         "mei lan ali"
@@ -25082,7 +25636,7 @@
         }
       ],
       "ticketer": "ticketmaster",
-      "id": 1180,
+      "id": 1210,
       "resaleUrl": "https://vivid-seats.pxf.io/c/4969747/1017970/12730?prodsku=7926458&u=https%3A%2F%2Fwww.vividseats.com%2Fu2-tickets-vancouver-bc-place-stadium-10-18-2027%2Fproduction%2F7926458%3Futm_term%3Dproduction-7926458&intsrc=CATF_7904",
       "resaleFrom": "225.00",
       "firstSeen": "2027-01-02"
@@ -25099,7 +25653,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-41382a60f2dedb9505b8 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1181,
+      "id": 1211,
       "ak": [
         "blues"
       ],
@@ -25117,7 +25671,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-16fafefff0803f744401 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1182,
+      "id": 1212,
       "ak": [
         "blues"
       ],
@@ -25136,7 +25690,7 @@
       "ticketUrl": "https://admitone.com/events/last-podcast-on-the-left-vancouver-189217",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 1183,
+      "id": 1213,
       "firstSeen": "2027-01-02"
     },
     {
@@ -25151,7 +25705,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/klangkarussell-vancouver-181233",
       "ticketer": null,
-      "id": 1184,
+      "id": 1214,
       "ak": [
         "klangkarussell"
       ],
@@ -25169,7 +25723,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-d69b6b74168c2e46abf2 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1185,
+      "id": 1215,
       "ak": [
         "blues"
       ],
@@ -25187,7 +25741,7 @@
       "age": "",
       "about": "Get ready for another fun night of African and Caribbean dance party. Featuring the best and latest: Naija, bongo flava, dombolo, soukouss, coupe decale, Soca, Zouk and more... .fe-block-0ac03b9057dfc924d0d8 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1186,
+      "id": 1216,
       "ak": [
         "africa dance"
       ],
@@ -25205,7 +25759,7 @@
       "age": "19+",
       "ticketUrl": "https://admitone.com/events/garret-t-willie-vancouver-175689",
       "ticketer": null,
-      "id": 1187,
+      "id": 1217,
       "ak": [
         "garret t willie"
       ],
@@ -25223,7 +25777,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-9b3459c983352ea578cb {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1188,
+      "id": 1218,
       "ak": [
         "blues"
       ],
@@ -25241,7 +25795,7 @@
       "age": "all-ages",
       "ticketUrl": "https://admitone.com/events/storytelling-championship-vancouver-185338",
       "ticketer": null,
-      "id": 1189,
+      "id": 1219,
       "firstSeen": "2027-01-02"
     },
     {
@@ -25256,7 +25810,7 @@
       "age": "",
       "about": "Drop in as we play through the old standards, and jam out to all your favourites! This is a participatory acoustic jam. .fe-block-be3ce83e5cce1b80f367 {mix-blend-mode: ; }",
       "ticketer": null,
-      "id": 1190,
+      "id": 1220,
       "ak": [
         "blues"
       ],
@@ -25276,7 +25830,7 @@
       "age": "",
       "contentType": "comedy",
       "ticketer": "ticketmaster",
-      "id": 1191,
+      "id": 1221,
       "ak": [
         "taskmaster live on stage"
       ],
@@ -25296,7 +25850,7 @@
       "age": "",
       "contentType": "comedy",
       "ticketer": null,
-      "id": 1192,
+      "id": 1222,
       "ak": [
         "urzila carlson"
       ],
