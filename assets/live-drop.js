@@ -218,7 +218,7 @@ function haze(seed){
 function fog(g, w, h, t, r, much, loop){
   HAZE = HAZE || [haze(7), haze(1234)]; var u = loop ? mod(t, loop) / loop : 0;
   function at(t, a){ if(a <= 0) return; [[0, -.1, .6, 6, .42], [1, .2, .55, 10, .38], [0, .48, .6, 14, .44], [1, .66, .5, 20, .4]].forEach(function(b, i){
-    var bh = b[2] * h, bw = Math.max(bh * 2.7, w * .9); g.globalAlpha = Math.min(1, b[4] * much) * a; for(var x = mod(t * b[3] + i * 97 + r * 61, bw) - bw; x < w; x += bw) g.drawImage(HAZE[b[0]], x, b[1] * h, bw, bh); }); }
+    var bh = b[2] * h, bw = Math.max(bh * 2.7, w * .9); g.globalAlpha = b[4] * Math.min(1, much) * a; for(var x = mod(t * b[3] + i * 97 + r * 61, bw) - bw; x < w; x += bw) g.drawImage(HAZE[b[0]], x, b[1] * h, bw, bh); }); }
   if(loop){ t = mod(t, loop); at(t, 1 - u); at(t - loop, u); } else at(t, 1); g.globalAlpha = 1;
 }
 // w, h: css px. o: { cx, cy, h } where the drop sits (0-1 of the box, h = its height); for social videos also
