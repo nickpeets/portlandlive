@@ -227,11 +227,9 @@ function fog(g, w, h, t, r, much, loop){
 }
 // A sunny or a cloudy sky behind the drop, on the site and in the app only (the page's are in assets/page-sky.js).
 function shine(g, w, h, t, sun){
-  var i, L = Math.max(w, h) * 1.1, x = w * .84, y = -h * .04;
-  if(!sun){ g.fillStyle = '#fff'; for(i = 0; i < 5; i++){ var s = w / 360 * (.9 + i % 3 * .35), W = w + 130 * s; g.globalAlpha = .13 + i % 2 * .06; cloud(g, mod(i * .382 * W + t * (5 + i), W) - 125 * s, h * (.08 + i * .17), s); } g.globalAlpha = 1; return; }
-  var q = g.createRadialGradient(x, y, 0, x, y, L); q.addColorStop(0, 'rgba(255,232,165,.5)'); q.addColorStop(1, 'rgba(255,225,150,0)'); g.fillStyle = q; g.globalAlpha = .75; g.fillRect(0, 0, w, h);
-  for(i = 0; i < 14; i++){ var a = i * Math.PI / 7 + t * .05, b = .07 + .035 * sin(t * .8 + i * 2.1); g.beginPath(); g.moveTo(x, y); g.lineTo(x + cos(a - b) * L, y + sin(a - b) * L); g.lineTo(x + cos(a + b) * L, y + sin(a + b) * L); g.fill(); }
-  g.globalAlpha = 1;
+  var i, L = Math.max(w, h), x = w * .9, y = -h * .05;
+  if(!sun){ g.fillStyle = '#fff'; for(i = 0; i < 3; i++){ var s = w / 360 * (.8 + i * .2), W = w + 130 * s; g.globalAlpha = .09; cloud(g, mod((i + .5) / 3 * W + t * (4 + i), W) - 125 * s, h * [.1, .46, .24][i], s); } g.globalAlpha = 1; return; }
+  var q = g.createRadialGradient(x, y, 0, x, y, L * .85); q.addColorStop(0, 'rgba(255,232,170,.42)'); q.addColorStop(.35, 'rgba(255,224,150,.15)'); q.addColorStop(1, 'rgba(255,214,130,0)'); g.fillStyle = q; g.globalAlpha = .92 + .08 * sin(t * .5); g.fillRect(0, 0, w, h); g.globalAlpha = 1;
 }
 // Lightning behind the drop, once every 9 seconds: one soft glow that rises and fades, never a strobe.
 function bolt(g, w, h, t, r){

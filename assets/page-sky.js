@@ -121,8 +121,9 @@ function puff(s){
     q.addColorStop(0, 'rgba(255,255,255,.62)'); q.addColorStop(.6, 'rgba(250,252,255,.3)'); q.addColorStop(1, 'rgba(245,249,255,0)'); g.fillStyle = q; dot(g, x, y, B); }
   return c;
 }
-function puffs(k, n){ PUFF = PUFF || [puff(11), puff(203), puff(977)]; k.c = many(n, function(i){ var z = (i * .618) % 1; return { t: i % 3, y: (i + .5) / n * k.h * .96 - 60, x: i * .382 % 1, z: z, s: (k.m ? .8 : 1.15) * (.7 + z * .9) }; }); }
-function drift(k, t, a, v){ k.c.forEach(function(c){ var w = 300 * c.s, W = k.w + w; k.g.globalAlpha = a * (1 + c.z); k.g.drawImage(PUFF[c.t], (c.x * W + t * v * (7 + c.z * 13)) % W - w, c.y, w, 130 * c.s); }); k.g.globalAlpha = 1; }
+// Few, faint and spread over the whole width (Nick, Jan 1 2027: "there's too many clouds, and I don't want to get away from the color of the city").
+function puffs(k, n){ PUFF = PUFF || [puff(11), puff(203), puff(977)]; k.c = many(n, function(i){ var z = (i * .618) % 1; return { t: i % 3, y: ((i * 3 % n) + .35) / n * k.h * .86, x: (i + .62) / n, z: z, s: (k.m ? .62 : .95) * (.75 + z * .6) }; }); }
+function drift(k, t, a, v){ k.c.forEach(function(c){ var w = 300 * c.s, W = k.w + w; k.g.globalAlpha = a * (1 + c.z * .5); k.g.drawImage(PUFF[c.t], (c.x * W + t * v * (5 + c.z * 7)) % W - w, c.y, w, 130 * c.s); }); k.g.globalAlpha = 1; }
 // y, h: where a fog bank sits and how tall it is (1 = the screen). w: how wide the picture is laid (1 = its own shape). v: px a second. a: how thick.
 var BANKS = [[0, -.12, .62, 1, 7, .3], [1, .2, .6, 1.3, 13, .28], [0, .48, .62, 1.15, 19, .32], [1, .62, .5, .85, 30, .28]], TW = 512, TH = 160;
 function bank(seed){   // smooth noise that meets itself left to right, thinned out toward the top and bottom
@@ -142,7 +143,7 @@ function bank(seed){   // smooth noise that meets itself left to right, thinned 
 function area(k, a, b, max){ return Math.min(max, Math.round(k.w * k.h / (k.m ? a : b))); }
 var SKY = {
   rain: { make: function(k){ k.p = many(area(k, 4200, 4200, 190), function(){ return drop(k, true); }); }, draw: function(k, t, ts, dt){ fall(k, ts, dt, 0, 1); } },
-  storm: { make: function(k){ k.p = many(area(k, 2700, 2700, 300), function(){ return drop(k, true); }); puffs(k, k.m ? 6 : 9); k.c.forEach(function(c){ c.y = c.y * .3 - 20; c.s *= 1.5; }); },
+  storm: { make: function(k){ k.p = many(area(k, 2700, 2700, 300), function(){ return drop(k, true); }); puffs(k, k.m ? 3 : 5); k.c.forEach(function(c){ c.y = c.y * .3 - 20; c.s *= 1.5; }); },
     draw: function(k, t, ts, dt){ k.g.globalAlpha = .16; k.g.fillStyle = '#0b1024'; k.g.fillRect(0, 0, k.w, k.h); drift(k, t, .1, 1.6); bolt(k, ts); fall(k, ts, dt, 0, 1.5); } },
   hail: { make: function(k){ k.p = many(area(k, 4600, 5600, 170), function(){ return drop(k, true); }); }, draw: function(k, t, ts, dt){ fall(k, ts, dt, 1, 1.5); } },
   snow: { make: function(k){ k.p = many(area(k, 2600, 5200, 260), function(){ return { x: R() * k.w, y: R() * k.h, z: R(), p: R() * TAU }; }); },   // z: how near, so how big, bright and fast
@@ -154,13 +155,13 @@ var SKY = {
   fog: { make: function(){ BANK = BANK || [bank(7), bank(1234)]; }, draw: function(k, t){ t += 40; BANKS.forEach(function(b, i){
       var bh = b[2] * k.h, bw = Math.max(bh * TW / TH * b[3] * .8, k.w * .9), x = (t * b[4] + i * 388) % bw - bw, y = (b[1] + Math.sin(t / 9 + i * 2) * .012) * k.h;
       k.g.globalAlpha = b[5] * (.85 + .15 * Math.sin(t / 7 + i * 1.7)); for(; x < k.w; x += bw) k.g.drawImage(BANK[b[0]], x, y, bw, bh); }); } },
-  clouds: { make: function(k){ puffs(k, k.m ? 11 : 16); }, draw: function(k, t){ drift(k, t + 20, .2, 1); } },
-  sun: { make: function(){}, draw: function(k, t){
-      var g = k.g, m = k.m, x = k.w * (m ? .8 : .93), y = m ? 20 : 190, L = Math.max(k.w, k.h) * 1.05, q = g.createRadialGradient(x, y, 0, x, y, L), i, a, w;
-      q.addColorStop(0, 'rgba(255,241,196,' + (m ? .4 : .62) + ')'); q.addColorStop(.16, 'rgba(255,226,150,.34)'); q.addColorStop(.5, 'rgba(255,214,130,.12)'); q.addColorStop(1, 'rgba(255,214,130,0)'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(0, 0, k.w, k.h);
-      q = g.createRadialGradient(x, y, 30, x, y, L); q.addColorStop(0, 'rgba(255,240,190,.28)'); q.addColorStop(1, 'rgba(255,240,190,0)'); g.fillStyle = q;
-      for(i = 0; i < 14; i++){ a = i * Math.PI / 7 + t * .05; w = .07 + .035 * Math.sin(t * .8 + i * 2.1); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a - w) * L, y + Math.sin(a - w) * L); g.lineTo(x + Math.cos(a + w) * L, y + Math.sin(a + w) * L); g.fill(); }
-      if(!m){ g.fillStyle = '#ffe9a8'; dot(g, x, y, 40 + Math.sin(t * .7)); } } }   // on a phone the sun is up behind the header and only its light comes down, so the words stay easy to read
+  clouds: { make: function(k){ puffs(k, k.m ? 4 : 5); }, draw: function(k, t){ drift(k, t % 1e5, .15, 1); } },
+  sun: { make: function(){}, draw: function(k, t){   // a warm glow from the corner and a few wide, faint beams; no sun drawn, so the city's color stays in front (Nick: "a little less in your face")
+      var g = k.g, m = k.m, x = k.w * (m ? .86 : .97), y = -30, L = Math.max(k.w, k.h), q = g.createRadialGradient(x, y, 0, x, y, L * .8), i, a, w;
+      q.addColorStop(0, 'rgba(255,232,170,.4)'); q.addColorStop(.3, 'rgba(255,224,150,.17)'); q.addColorStop(1, 'rgba(255,214,130,0)'); g.globalAlpha = .92 + .08 * Math.sin(t * .5); g.fillStyle = q; g.fillRect(0, 0, k.w, k.h);
+      q = g.createRadialGradient(x, y, 30, x, y, L * .85); q.addColorStop(0, 'rgba(255,238,190,.1)'); q.addColorStop(1, 'rgba(255,238,190,0)'); g.fillStyle = q;
+      for(i = 0; i < 5; i++){ a = 1.75 + i * .33 + Math.sin(t * .07 + i * 1.9) * .1; w = .05 + .025 * Math.sin(t * .23 + i * 2.1); g.globalAlpha = .7 + .3 * Math.sin(t * .31 + i * 1.3);
+        [1, .62, .3].forEach(function(f){ g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a - w * f) * L, y + Math.sin(a - w * f) * L); g.lineTo(x + Math.cos(a + w * f) * L, y + Math.sin(a + w * f) * L); g.fill(); }); } } }   // three widths on top of each other: a beam with no hard edge
 };
 function draw(k, ts, dt){ k.g.globalAlpha = 1; k.g.clearRect(0, 0, k.w, k.h); SKY[kind].draw(k, ts / 1000, ts, dt); }
 function tick(ts){   // about 30 frames a second; a sky nobody sees (Swipe is closed) is skipped, and if none is seen it only looks again now and then
