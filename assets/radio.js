@@ -23,6 +23,8 @@
     + 'html.ros-app :is(#rdo,#rdoL){--rbot:var(--tabbar)}html.ros-app.ros-detail:not(.ros-peek) :is(#rdo,#rdoL){--rbot:calc(56px + var(--tabpad))}'
     + 'html.ros-thread :is(#rdo,#rdoL){display:none}html.ros-app.rdo .sw-ov{bottom:calc(var(--tabbar) + var(--rh))}'
     + '@media(max-width:699px){html{--rh:82px}#rdo{display:grid;grid-template-columns:1fr 40px 40px 40px;grid-template-rows:44px 26px;gap:0;align-content:center;padding:0 4px 0 10px}#rdo .go,#rdo .tx b{display:none}#rdoB{margin-right:4px}#rdo button,#rdo button.ls{width:40px;padding:0;border:0}#rdo .ls span{display:none}#rdo .tx{order:9;grid-column:1/-1}#rdo .tx em{display:inline}#rdo .tx span{font-size:16px;line-height:26px}#rdoL{left:8px;right:8px;width:auto;bottom:calc(var(--rbot) + var(--rh) + 6px)}'
+    // The phone listings show one show per screen; its words move up by --bar, so they clear this bar too.
+    + 'html.px.rdo{--bar:calc(100lvh - 100svh + 74px)}html.px.rdo:has(#a2hsBar:not([hidden])){--bar:calc(100lvh - 100svh + 126px)}'
     + 'html:has(#a2hsBar:not([hidden])) :is(#rdo,#rdoL){--rbot:52px}}';
 
   // Only bands with a show still to come this month; each one carries that show.
