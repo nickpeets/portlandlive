@@ -184,7 +184,7 @@ def parse_stateroom(text, today):
         c = v.find_parent("div", class_="row")
         link, buy, room = c.select_one(".up-title a[href]"), c.select_one(".up-link a[href]"), clean_tm_venue(a._txt(v))
         if link and room in VENUES:
-            items.append((room, a._day(a._txt(c.select_one(".up-date")), today), "", _with(a._txt(link), a._txt(c.select_one(".up-subtitle"))), "https://thestateroompresents.com" + link["href"],
+            items.append((room, a._day(a._txt(c.select_one(".up-date")), today), "", _with(_re.sub(r"^\[[^\]]*\]\s*", "", a._txt(link)), a._txt(c.select_one(".up-subtitle"))), "https://thestateroompresents.com" + link["href"],
                           "", "", "", buy["href"] if buy else ""))
     return _out(items, today)
 
@@ -489,7 +489,7 @@ SOURCES = [
     {"name": "The DLC (24tix)", "parser": tix_page("The DLC"), "urls": ["https://www.24tix.com/venue/daemnhnduracjklhmlzcfoqtgq"]},
     {"name": "Soundwell (calendar)", "parser": parse_eventlive("Soundwell", "https://www.soundwellslc.com/events/"), "urls": ["https://www.soundwellslc.com/events/"]},
     {"name": "Sky SLC (calendar)", "parser": parse_eventlive("Sky SLC", "https://skyslc.com/events/"), "urls": ["https://skyslc.com/events/"]},
-    {"name": "The State Room + The Commonwealth Room (calendar)", "parser": lambda t, d: _d().timed(parse_stateroom)(t, d), "urls": ["https://thestateroompresents.com/"]},
+    {"name": "The State Room + The Commonwealth Room (calendar)", "parser": lambda t, d: _d().timed(parse_stateroom)(t, d), "urls": ["https://thestateroompresents.com/state-room-presents", "https://thestateroompresents.com/"]},   # the front page alone stops after a month
     {"name": "Wiseguys Comedy Club + Wiseguys Ogden (calendar)", "parser": parse_wiseguys,
      "urls": [_WG, _WG + "/salt-lake-city/the-showroom", _WG + "/salt-lake-city/the-cabaret", _WG + "/salt-lake-city/the-rickles-room", _WG + "/ogden/historic-ogden"]},
     {"name": "Wiseguys Comedy Club (SeatEngine)", "parser": readers.seatengine("Wiseguys Comedy Club", _WG, TZ), "urls": ["https://downtown-slc-wiseguyscomedy-com.seatengine.com/events"]},
@@ -515,6 +515,7 @@ SOURCES = [
 # Rooms to look at: ("short-name", "their calendar page"[, "browser"]). The build saves a copy of each to
 # saltlakecity/captures/, and `python3 new_city.py readers saltlakecity` says which reader fits.
 CAPTURE = [
+    ("state-room-full", "https://thestateroompresents.com/state-room-presents"),
 ]
 
 
