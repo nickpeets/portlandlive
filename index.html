@@ -1667,7 +1667,7 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
      2026). Nothing may change the page's height mid-flick. Pages with more on them (a venue, a member) get the gentler pull.
      Check it in real Safari, never only in Chrome: see BUILDLOG. No day heading, every show says its own date (Nick: "hung up on the
      date display"); Browse jumps to another day. */
-  html.px{scroll-snap-type:y proximity;scroll-padding-top:116px}   /* 116: the header and its search row */
+  html.px{scroll-snap-type:y proximity;scroll-padding-top:124px}   /* 124: the header, its search row and 12 of air, the same as under the card */
   html.px:has(#results>:is(.daygroup,.list)){scroll-snap-type:y mandatory}
   /* A venue or band page: its top, its past shows and its last box are stops too; one taller than the screen scrolls freely inside. */
   html.px:has(#results>.bp){scroll-snap-type:y mandatory}
@@ -1682,13 +1682,21 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
   .px #results>.daygroup>.dayhead{display:none}
   /* The search row hangs under the header instead of making it taller: that used to shove the page 56px in the middle of a flick. */
   html:not(.ros-app) #siteHeader .mast-search:not([hidden]){position:absolute;left:0;right:0;top:100%;margin:0;padding:0 16px 10px;box-sizing:border-box;background:var(--px-deep)}
-  .px #results>.daygroup+.daygroup{margin-top:26px}
-  .px .list:not(.plain){gap:26px}
+  /* 72: Safari's bar floats over the page, which shows for 58 more below lvh; a smaller gap let the next show peek out there. */
+  .px #results>.daygroup+.daygroup{margin-top:72px}
+  .px .list:not(.plain){gap:72px}
   html:not(.ros-app) .controls{padding:12px 0 8px}
   html:not(.ros-app) .results-wrap{padding-top:4px}
-  .px .list:not(.plain) .scard:not(.promo){position:relative;display:block;height:calc(100vh - 150px);height:calc(100svh - 148px);min-height:400px;max-height:760px;background:#20130c;border-radius:18px}
+  .px .list:not(.plain) .scard:not(.promo){position:relative;display:block;height:calc(100vh - 136px);height:calc(100lvh - 136px);min-height:400px;background:#20130c;border-radius:18px}
+  /* Exactly one show on the screen (Jan 1 2027, Nick: "it should be one show. Look at the spacing at the bottom"). The card fills the
+     screen as it is with Safari's bar shrunk (lvh), so the next one never pokes in; its words sit above where the bar is when it's
+     open (--bar). Both are fixed sizes: a height that followed the bar would move the page in the middle of a flick. */
+  html.px{--bar:0px}
+  @supports(height:1lvh){html.px{--bar:calc(100lvh - 100svh)}}
   /* The very first show is already on screen at the top of the page: it fits whole there. */
-  .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child{height:calc(100svh - 190px);min-height:340px}
+  .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child{height:calc(100vh - 154px);height:calc(100lvh - 154px);min-height:340px}
+  .px #results>.venue-chips~.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child{height:calc(100lvh - 214px);scroll-snap-align:start}   /* a search: the band and venue links are above it */
+  .px #results>.daygroup:first-of-type>.dayhead+.list:not(.plain)>.scard:not(.promo):first-child .s-body{padding-bottom:calc(40px + var(--bar))!important}   /* room for the news line when it shows */
   .px .list:not(.plain) .scard:not(.promo) .s-media{position:absolute;inset:0;height:100%;aspect-ratio:auto}
   .px .list:not(.plain) .scard:not(.promo) .s-img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
   .px .list:not(.plain) .scard:not(.promo) .s-wide .s-img{object-fit:contain;object-position:50% 22%}
@@ -1697,7 +1705,7 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
   .px .list:not(.plain) .scard:not(.promo) .s-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,8,.95) 0,rgba(20,12,8,.8) 24%,rgba(20,12,8,0) 52%)}
   .px .list:not(.plain) .scard:not(.promo) .s-img--broken~.s-scrim{display:none}
   .px .list:not(.plain) .scard:not(.promo) .s-under{display:block}
-  .px .list:not(.plain) .scard:not(.promo) .s-body{position:absolute;left:0;right:0;bottom:0;z-index:3;background:none;padding:0 20px 22px;pointer-events:none}
+  .px .list:not(.plain) .scard:not(.promo) .s-body{position:absolute;left:0;right:0;bottom:0;z-index:3;background:none;padding:0 20px calc(22px + var(--bar));pointer-events:none}
   .px .list:not(.plain) .scard:not(.promo):not(:has(.s-img:not(.s-img--broken))) .s-body{padding-top:70px;background:linear-gradient(to top,rgba(20,12,8,.82) 0,rgba(20,12,8,.62) 60%,rgba(20,12,8,0) 100%);border-radius:0 0 18px 18px}
   .px .list:not(.plain) .scard:not(.promo) .s-title{font-size:32px;line-height:1.08}
   .px .list:not(.plain) .scard:not(.promo) .s-title .rtitle{color:#f8f1e0}
@@ -1720,6 +1728,22 @@ html[data-px="aus"],html[data-city="aus"]{--px-bg:#4a2c1a;--px-deep:#994400;--px
 .px-bg .pf-prize,.px-bg .pf-stub-how{font-size:15px;opacity:.95}
 .px-bg .pf-stubs{background:none;padding:0}
 @media(min-width:601px){.px-bg .pf-head{padding:24px 28px}.px-bg .pf-name{font-size:32px}.px-bg .pf-section-head{font-size:25px}}
+
+/* Phones: matches to pick while you type (Jan 1 2027, Nick: typing a band's name "was just like cycling through the show cards"). The
+   list covers the page under the search box and the page itself stays as it was until you pick. Code: phoneMatches. */
+.sx{position:fixed;left:0;right:0;z-index:39;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--px-bg,#24382f);color:#f6ecd6;padding:6px 16px 24px;box-sizing:border-box}
+.sx[hidden]{display:none}
+/* While typing, no snapping and no scroll padding: the box sits inside that padding, so Safari moved the page a little on every letter. */
+html.sx-on,html:has(:is(#searchInput,#mastSearchInput):focus){scroll-snap-type:none!important;scroll-padding-top:0!important}
+.sx :is(a,button){display:flex;align-items:center;gap:14px;width:100%;min-height:72px;box-sizing:border-box;padding:8px 0;border:0;border-bottom:1px solid rgba(243,234,215,.18);background:none;color:inherit;text-align:left;text-decoration:none;cursor:pointer;font:400 17px/1.3 'Bitter',Georgia,serif}
+.sx :is(a,button):active{background:rgba(255,255,255,.08)}
+.sx i{position:relative;flex:0 0 56px;height:56px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.1) url(/logo_raindrop.svg) center/30px no-repeat}
+.sx i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.sx span{min-width:0;flex:1}
+.sx b{display:block;font:400 19px/1.2 'Alfa Slab One',serif;overflow-wrap:anywhere}
+.sx em{display:block;font-style:normal;margin-top:3px;opacity:.9}
+.sx .sx-all{justify-content:center;min-height:52px;margin-top:14px;border:0;border-radius:999px;background:#f3ead7;color:#3a2a10;font:600 17px 'Oswald',sans-serif}
+.sx p{margin:18px 0 4px;font:400 18px/1.4 'Bitter',Georgia,serif}
 
 /* links on the dark page that had no color of their own (browser blue) */
 html:not(.ros-app) #results :is(.empty a,.sr-desk-note a,.sub-lead a){color:var(--cream)}
@@ -4250,8 +4274,9 @@ function render(){
   // that clears or sets state.q -- the logo, Following, a pill, a route --
   // re-renders, so this is the one place to mirror it.
   { const m = document.getElementById('mastSearchInput'), b = document.getElementById('searchInput');
-    if(m && m.value !== state.q) m.value = state.q;
-    if(b && b.value !== state.q && document.activeElement !== b) b.value = state.q; }
+    if(document.documentElement.classList.contains('sx-on')); // the phone's list of matches is open: leave what they're typing
+    else if(m && m.value !== state.q) m.value = state.q;
+    if(b && b.value !== state.q && document.activeElement !== b && !document.documentElement.classList.contains('sx-on')) b.value = state.q; }
   try{ if(typeof trackView === 'function') trackView(viewPath()); }catch(_){}
   // A permanent show page owns #results while the URL points at one; route away
   // instead of racing it (e.g. a filter-pill click while viewing a show page).
@@ -6346,6 +6371,7 @@ async function router(){
   // Leaving a ghost page puts the tab title back (Sep 26 2026: it kept saying
   // "The Green Room (gone, not forgotten)" on the home feed).
   if(route.type !== 'ghost' && /gone, not forgotten/.test(document.title)) document.title = 'Rain Or Shows \u2014 ' + CITIES[currentCity()].name + ' Live Music Listings';
+  var _from = NAV.length ? NAV[NAV.length - 1].hash : null;
   var _back = navNote();
   syncSharePath(route);
   _routedHref = location.href;
@@ -6355,6 +6381,9 @@ async function router(){
   // tapped halfway down the feed used to open still scrolled halfway down.
   if(route.type === 'show' || route.type === 'profile' || route.type === 'festival' || route.type === 'venue' || route.type === 'band'){
     try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); }
+    // ...and stays there while the page fills in: an iPhone could still leave you down at the comments (Jan 1 2027, Nick). Stops the
+    // moment you touch the screen. Not on a first visit, a redraw of the same page, or a link to the Miracles, which is further down.
+    if(_from !== null && _from !== appHash() && !window.__goMiracles && !(_back && _back.y > 0)) pageRestore(0, appHash());
   }
   if(route.type === 'show'){ await renderShowRoute(route.slug); return; }
   if(route.type === 'profile'){ await renderProfileRoute(route.handle); return; }
@@ -13474,7 +13503,95 @@ function searchRender(){
   render();
   if(window.scrollY > 0){ try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(_){ window.scrollTo(0, 0); } }
 }
-$('#searchInput').addEventListener('input',e=>{state.q=e.target.value;searchLeavesSections();if(state.q && state.selectedVenue){state.selectedVenue=null;state.view='shows';}clearTimeout(_searchTimer);_searchTimer=setTimeout(searchRender,150);const m=$('#mastSearchInput');if(m&&m.value!==state.q)m.value=state.q;});
+$('#searchInput').addEventListener('input',e=>{if(phoneMatches(e.target)) return;state.q=e.target.value;searchLeavesSections();if(state.q && state.selectedVenue){state.selectedVenue=null;state.view='shows';}clearTimeout(_searchTimer);_searchTimer=setTimeout(searchRender,150);const m=$('#mastSearchInput');if(m&&m.value!==state.q)m.value=state.q;});
+// Phones, website only: what you type brings up a list of matches over the page instead of refiltering it, which shrank the page under
+// the keyboard and left you at the bottom with the box out of sight (Jan 1 2027, Nick, searching The Resolectrics on an iPhone).
+// Nothing behind the list changes until you pick a row, or press Search or "See all". Returns true when it has taken the typing.
+const phoneMatches = (function(){
+  const root = document.documentElement, phone = window.matchMedia('(max-width:600px)');
+  let box = null, field = null, timer = null;
+  function off(){ return root.classList.contains('ros-app') || !phone.matches; }
+  function place(){
+    if(!field || !box || box.hidden) return;
+    const row = field.closest('.mast-search') || field.closest('.pill') || field, vv = window.visualViewport;
+    const head = document.getElementById('siteHeader').getBoundingClientRect().bottom;
+    const top = Math.max(head, row.getBoundingClientRect().bottom + (row.id === 'mastSearch' ? 0 : 8));
+    box.style.top = top + 'px';
+    box.style.height = Math.max(120, (vv ? vv.offsetTop + vv.height : window.innerHeight) - top) + 'px';   // ends at the keyboard
+  }
+  function close(){
+    clearTimeout(timer);
+    if(box) box.hidden = true;
+    root.classList.remove('sx-on');
+  }
+  // The same search the feed runs, asked without touching the page.
+  function look(q){
+    const keep = {}, clear = ['tonight','thisWeek','picks','comedy','allAges','outOfTown','festivals','following','myShows','byHood','heating'];
+    clear.concat(['q','view','selectedVenue']).forEach(function(k){ keep[k] = state[k]; });
+    clear.forEach(function(k){ state[k] = false; }); state.q = q; state.view = 'shows'; state.selectedVenue = null;
+    try{ return { shows: filtered(), bands: bandMatchChips(), venues: venueMatchChips() }; }
+    finally{ Object.assign(state, keep); }
+  }
+  function links(chips, kind, n){
+    return [...(chips ? chips.children : [])].slice(0, n).map(function(a){
+      const c = a.querySelector('.vc-count');
+      return '<a href="' + esc(a.getAttribute('href')) + '"><i></i><span><b>' + a.querySelector('.vc-name').innerHTML + '</b><em>' + kind + (c ? ' \u00b7 ' + esc(c.textContent) : '') + '</em></span></a>';
+    }).join('');
+  }
+  function draw(){
+    if(!field || !box || box.hidden) return;
+    const q = field.value.trim(); if(!q) return;
+    if(q[0] === '@'){ box.innerHTML = '<button type="button" class="sx-all">Find people: ' + esc(q) + '</button>'; place(); return; }
+    const r = look(q), named = r.shows.filter(function(s){ return queryMatches(_srchNorm(s.title || ''), q); }), has = new Set(named);
+    const shows = named.concat(r.shows.filter(function(s){ return !has.has(s); })), top = shows.slice(0, 12);
+    const rows = top.map(function(s){
+      return '<a href="#/show/' + encodeURIComponent(s._slug || makeSlug(s)) + '"><i>' + (s.imageUrl ? '<img alt="" loading="lazy" src="' + esc(s.imageUrl) + '">' : '') + '</i><span><b>'
+        + esc(soldStrip(s.title)) + '</b><em>' + esc(shortDate(s.date) + (s.time ? ', ' + showTimes(s) : '') + ' \u00b7 ' + (s.venue || '')) + '</em></span></a>';
+    }).join('');
+    const venues = links(r.venues, 'Venue', 3), bands = links(r.bands, 'Band page', 3);
+    box.innerHTML = (named.length ? rows + bands + venues : venues + rows + bands)
+      + (shows.length > top.length ? '<button type="button" class="sx-all">See all ' + shows.length + ' shows</button>'
+        : shows.length ? '' : '<p>No upcoming shows match \u201c' + esc(q) + '\u201d.</p><button type="button" class="sx-all">Look through past shows</button>');
+    box.querySelectorAll('i img').forEach(function(m){ m.addEventListener('error', function(){ m.remove(); }); });
+    place();
+  }
+  // Show every match on the page, the way a computer does.
+  function all(){
+    const q = field.value; close(); field.blur();
+    state.q = q; ['searchInput','mastSearchInput'].forEach(function(id){ document.getElementById(id).value = q; });
+    searchLeavesSections();
+    if(state.q && state.selectedVenue){ state.selectedVenue = null; state.view = 'shows'; }
+    searchRender();
+  }
+  function start(){
+    box = document.createElement('div'); box.className = 'sx'; box.hidden = true; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Matches');
+    document.body.appendChild(box);
+    box.addEventListener('click', function(e){
+      if(e.target.closest('.sx-all')){ all(); return; }
+      const a = e.target.closest('a'); if(!a) return;
+      // Going to the picked page: the box goes back to what the page behind is showing.
+      field.blur(); close();
+      ['searchInput','mastSearchInput'].forEach(function(id){ document.getElementById(id).value = state.q; });
+    });
+    window.addEventListener('scroll', place, { passive: true });
+    window.addEventListener('resize', function(){ if(off()) close(); else place(); });
+    if(window.visualViewport) ['resize','scroll'].forEach(function(n){ window.visualViewport.addEventListener(n, place); });
+    window.addEventListener('hashchange', close); window.addEventListener('popstate', close);
+  }
+  ['searchInput','mastSearchInput'].forEach(function(id){
+    const f = document.getElementById(id); if(!f) return;
+    f.setAttribute('enterkeyhint', 'search');
+    f.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !off() && box && !box.hidden){ e.preventDefault(); all(); } });
+  });
+  return function(f){
+    if(off()) return false;
+    if(!f.value.trim()){ close(); return !state.q; }   // emptied: a page that was showing a search goes back to everything
+    if(!box) start();
+    field = f; box.hidden = false; root.classList.add('sx-on'); place();
+    clearTimeout(timer); timer = setTimeout(draw, 120); setTimeout(place, 350);   // again once the keyboard is up
+    return true;
+  };
+})();
 // Masthead search (Sep 19 2026): shows only while the real search box is
 // scrolled out of view. Desktop gets an input mirrored to the main one;
 // phones get a magnifier that scrolls up and focuses the main box.
@@ -13508,6 +13625,7 @@ $('#searchInput').addEventListener('input',e=>{state.q=e.target.value;searchLeav
   measure();
   inp.addEventListener('blur', function(){ setTimeout(function(){ ticking = false; measure(); apply(); }, 0); });
   inp.addEventListener('input', function(){
+    if(phoneMatches(inp)) return;
     state.q = inp.value; box.value = inp.value;
     searchLeavesSections();
     if(state.q && state.selectedVenue){ state.selectedVenue = null; state.view = 'shows'; }
@@ -20172,6 +20290,13 @@ html.tb-on .qm-set input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;acc
 .qm-back svg{width:22px;height:22px}
 @media(max-width:1000px) and (min-width:601px){html.tb-on .inbox-btn .tb-w{display:none}}
 @media(max-width:760px){html.tb-on #tbName,html.tb-on .quick-menu-caret{display:none}html.tb-on #headerUtility .quick-menu-btn{padding:0 5px}}
+/* Room for the search box once it joins the bar (Jan 1 2027, Nick: "Look at the search text box"; it had shrunk to a circle). While it
+   shows, Messages and Notifications are just their icons and you are just your picture, as on phones, so a long name or city can't squeeze
+   it. On screens too narrow even for that it hangs under the bar, like on phones. The bar's height never changes. */
+html:not(.ros-app) .masthead-inner:has(>#mastSearch:not([hidden])) :is(.inbox-btn .tb-w,#tbName,.quick-menu-caret){display:none}
+@media(min-width:601px) and (max-width:900px){
+  html:not(.ros-app) #siteHeader .mast-search:not([hidden]){position:absolute;left:0;right:0;top:100%;max-width:none;margin:0;padding:0 28px 10px;box-sizing:border-box;background:var(--sun,var(--water-dd))}
+}
 @media(max-width:600px){
   html.tb-on .tb-w{display:none}
   html.tb-on #headerUtility{gap:0}
