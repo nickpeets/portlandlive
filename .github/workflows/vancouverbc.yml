@@ -48,6 +48,9 @@ jobs:
           IMPACT_FTP_USER: ${{ secrets.IMPACT_FTP_USER }}
           IMPACT_FTP_PASS: ${{ secrets.IMPACT_FTP_PASS }}
         run: mkdir -p vancouverbc && python3 build_city.py vancouverbc 2>&1 | tee vancouverbc/build-log.txt
+      - name: Small copies of the pictures for the private preview (goes away at opening)
+        continue-on-error: true
+        run: python3 vancouverbc/preview_pics.py
       - name: Commit if changed
         run: |
           git config user.name "portlandlive-bot"
