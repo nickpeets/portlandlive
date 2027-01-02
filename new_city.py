@@ -217,8 +217,9 @@ def open_city(key):
     return check(key)
 
 
-def lettering(key, font, color):
-    """mast/<key>.svg and its short version, plus the MAST line."""
+def lettering(key, font, color, gap=.06, wide=1):
+    """mast/<key>.svg and its short version, plus the MAST line. gap: room between letters; wide: stretch, for a very thin font."""
+    gap, wide = float(gap), float(wide)
     from fontTools.ttLib import TTFont
     from fontTools.pens.boundsPen import BoundsPen
     from fontTools.pens.svgPathPen import SVGPathPen
@@ -230,12 +231,12 @@ def lettering(key, font, color):
         f = TTFont(font); gs, cm, u = f.getGlyphSet(), f.getBestCmap(), f["head"].unitsPerEm
         x, run, bp = 0, [], BoundsPen(gs)
         for ch in text:
-            g = cm[ord(ch)]; run.append((g, x)); gs[g].draw(TransformPen(bp, (1, 0, 0, 1, x, 0))); x += f["hmtx"][g][0] + .06 * u
-        x0, y0, x1, y1 = bp.bounds; k = H / (y1 - y0)
+            g = cm[ord(ch)]; run.append((g, x)); gs[g].draw(TransformPen(bp, (1, 0, 0, 1, x, 0))); x += f["hmtx"][g][0] + gap * u
+        x0, y0, x1, y1 = bp.bounds; k = H / (y1 - y0); kx = k * wide
         pen = SVGPathPen(gs, ntos=lambda v: ("%.2f" % v).rstrip("0").rstrip("."))
         for g, px in run:
-            gs[g].draw(TransformPen(pen, (k, 0, 0, -k, (px - x0) * k + 1, y1 * k + 1)))
-        w, h = (x1 - x0) * k + 2, H + 2
+            gs[g].draw(TransformPen(pen, (kx, 0, 0, -k, (px - x0) * kx + 1, y1 * k + 1)))
+        w, h = (x1 - x0) * kx + 2, H + 2
         wr(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.1f} {h:.1f}" width="{w:.1f}" height="{h:.1f}">'
            f'<path fill="{color}" stroke="{color}" stroke-width=".5" d="{pen.getCommands()}"/></svg>\n', "mast", out)
         return round(w), h

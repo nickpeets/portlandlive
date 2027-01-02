@@ -14,7 +14,7 @@ a{color:var(--cream);text-underline-offset:3px}
 .top{background:var(--deep);padding:12px 16px 8px;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:center}
 .top .mark{font:22px 'Alfa Slab One',Georgia,serif;color:var(--cream);text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:44px}
 .top .mark::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 1C8 1 1 9.5 1 13.2a7 7 0 0 0 14 0C15 9.5 8 1 8 1Z' fill='%231a5fb4'/%3E%3C/svg%3E") center/13px no-repeat}
-.top .city{height:24px;width:auto;margin-left:2px}
+.top .city{height:24px;width:auto;margin-left:2px}.top .mark::before{flex-shrink:0}@media(max-width:389px){html[data-px="slc"] .top .city{height:18px}}
 .top nav{display:flex;flex-wrap:wrap;gap:0 18px;font:500 15px Oswald,Arial,sans-serif;letter-spacing:.4px}
 .top nav a{color:var(--cream);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border-bottom:3px solid transparent}
 .top nav a[aria-current],.top nav a:hover{border-bottom-color:var(--tk)}

@@ -1974,7 +1974,7 @@ html[data-sky="stars"] .results-wrap{background:none}
       <button type="button" class="mast-city" id="mastCity" aria-haspopup="true" aria-expanded="false" hidden></button>
       <script>(function(){try{
         var app = document.documentElement.classList.contains('ros-app');
-        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17], austin: ['Austin', 61, 26, 27, 21], bayarea: ['Bay Area', 87, 26, 25, 21], denver: ['Denver', 80, 26, 31, 21], losangeles: ['Los Angeles', 112, 26, 18, 21], saltlakecity: ['Salt Lake City', 98, 26, 18, 21] };   // name, then width and height of the full and short lettering
+        var MAST = { portland: ['Portland', 86, 26, 26, 21], seattle: ['Seattle', 88, 22, 29, 17], austin: ['Austin', 61, 26, 27, 21], bayarea: ['Bay Area', 87, 26, 25, 21], denver: ['Denver', 80, 26, 31, 21], losangeles: ['Los Angeles', 112, 26, 18, 21], saltlakecity: ['Salt Lake City', 141, 26, 25, 21] };   // name, then width and height of the full and short lettering
         var m = /^\/([a-z-]+)(\/|$)/.exec(location.pathname), k = document.documentElement.classList.contains('ros-city-path') ? m[1] : 'portland', c = MAST[k];
         // The app's city button wears the same short lettering (Jan 1 2027, Nick: "stylized, like on the website"); the switch code below puts it in.
         if(app){ window.rosMast = MAST; return; }
