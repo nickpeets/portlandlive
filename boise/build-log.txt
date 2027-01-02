@@ -1,32 +1,96 @@
 Boise: build for 2027-01-02
+  Duck Club Presents (calendar): 41 shows
+  Treefort Music Hall (calendar): 26 shows
+  Hap Hap Lounge (calendar): 4 shows
+  Shrine Social Club (calendar): 78 shows
+  Neurolux (calendar): 15 shows
+  Visual Arts Collective (DICE): 7 shows
+  CT Touring (calendar): 8 shows
+  note: next-month button failed (TimeoutError); kept 1 month(s)
+  The Egyptian Theatre (browser): 8 shows
+  Boise Phil (calendar): 11 shows
+  Sapphire Room (calendar): 65 shows
+  Boise Brewing (calendar): 10 shows
+  Liquid Laughs Underground (calendar): 15 shows
+  Telaya Wine Co. (calendar): 1 shows
   Ticketmaster: 0 skipped as rescheduled (venue date kept), 2 skipped as cancelled/offsale
-  Ticketmaster: 124 events -> 9 matched to venue rows, 110 added
-  Show kinds: {'other': 1}
-  Vivid: 131 catalog nights at our rooms -> 31 resale links
-  Vivid venues we don't carry (top): Morrison Center 74; Memorial Stadium Boise 48; Knitting Factory Concert House Boise 33; Idaho Central Arena 28; Boise Little Theater 22; Music Theatre of Idaho 17; 9th St Parallel at Knitting Factory Concert House Boise 6; D&B Supply Arena 5; Roadhouse at The Mill 2; The Comedy Lounge - Boise 2; Canyon County Fairgrounds 2; Boise State University Special Events Center 1; Swayne Auditorium at Northwest Nazarene University 1
-  Affiliate links: 57 Ticketmaster, 31 Vivid resale, of 110 shows
+  Ticketmaster: 124 events -> 39 matched to venue rows, 80 added
+  Tidied titles: 369 rows -> 331
+  Show kinds: {'other': 6, 'comedy': 1}
+  Ticketmaster: 4 resale-only links replaced with the venue's own page
+  Multi-show nights: 1 row(s) carry more than one show time (early + late)
+  Address kept: 2027-02-10-treefort-music-hall-little-stranger-w-shwayze-damn-skippy -> 2027-02-10-treefort-music-hall-little-stranger-w-shwayze
+  Address kept: 2027-03-13-the-egyptian-theatre-alfred-robles -> 2027-03-13-the-egyptian-theatre-alfred-robles-vatos-with-gatos
+  Address kept: 2027-03-14-the-egyptian-theatre-peter-antoniou -> 2027-03-14-the-egyptian-theatre-peter-antoniou-brain-teaser
+  Address kept: 2027-03-21-treefort-music-hall-wheeler-walker-jr -> 2027-03-21-treefort-music-hall-wheeler-walker-jr-pullin-out-the-farewell-tour
+  Address kept: 2027-03-24-extramile-arena-staind -> 2027-03-24-extramile-arena-staind-break-the-cycle-25th-anniversary-tour
+  Address kept: 2027-03-27-extramile-arena-greta-van-fleet -> 2027-03-27-extramile-arena-greta-van-fleet-into-the-beginning
+  Address kept: 2027-04-18-knitting-factory-raized-wrong -> 2027-04-18-knitting-factory-raized-wrong-live-in-boise
+  Address kept: 2027-04-30-shrine-social-club-mei-semones-w-aron -> 2027-04-30-shrine-social-club-mei-semones
+  Address kept: 2027-05-17-treefort-music-hall-haute-freddy -> 2027-05-17-treefort-music-hall-haute-and-freddy
+  Address kept: 2027-01-08-9th-st-parallel-shrek-rave -> 2027-01-08-9th-st-parallel-at-knitting-factory-shrek-rave
+  Address kept: 2027-01-09-9th-st-parallel-withstand-the-sands-album-release-party -> 2027-01-09-9th-st-parallel-at-knitting-factory-withstand-the-sands-album-release-party
+  Address kept: 2027-01-09-neurolux-falkons-sunsmith -> 2027-01-09-neurolux-lounge-falkons-sunsmith
+  Address kept: 2027-01-19-morrison-center-the-legend-of-korra-in-concert -> 2027-01-19-morrison-center-for-the-performing-arts-the-legend-of-korra-in-concert
+  Address kept: 2027-01-28-9th-st-parallel-aaron-golay-the-original-sin-andrew-cahill -> 2027-01-28-9th-st-parallel-at-knitting-factory-aaron-golay-the-original-sin-andrew-cahill
+  Address kept: 2027-02-02-morrison-center-the-piano-guys -> 2027-02-02-morrison-center-for-the-performing-arts-the-piano-guys
+  Address kept: 2027-02-05-morrison-center-k-pop-superstars -> 2027-02-05-morrison-center-for-the-performing-arts-k-pop-superstars
+  Address kept: 2027-02-07-morrison-center-taylor-tomlinson-nobody-asked-you-to-do-that -> 2027-02-07-morrison-center-for-the-performing-arts-taylor-tomlinson-nobody-asked-you-to-do-that
+  Address kept: 2027-02-12-9th-st-parallel-tim-montana-entire-state-tour -> 2027-02-12-9th-st-parallel-at-knitting-factory-tim-montana-entire-state-tour
+  Address kept: 2027-02-13-9th-st-parallel-super-future-schmux -> 2027-02-13-9th-st-parallel-at-knitting-factory-super-future-schmux
+  Address kept: 2027-02-26-morrison-center-gary-owen-no-hard-feelings-tour -> 2027-02-26-morrison-center-for-the-performing-arts-gary-owen-no-hard-feelings-tour
+  Address kept: 2027-03-05-morrison-center-henry-cho-it-s-what-i-do -> 2027-03-05-morrison-center-for-the-performing-arts-henry-cho-it-s-what-i-do
+  Address kept: 2027-03-12-9th-st-parallel-graham-barham-hunt-pipkin -> 2027-03-12-9th-st-parallel-at-knitting-factory-graham-barham-hunt-pipkin
+  Address kept: 2027-03-16-morrison-center-bryce-crawford-not-your-average-jesus-tour -> 2027-03-16-morrison-center-for-the-performing-arts-bryce-crawford-not-your-average-jesus-tour
+  Address kept: 2027-03-24-9th-st-parallel-grieves-out-cold-tour-5-with-horrorshow-and-street-sweepers -> 2027-03-24-9th-st-parallel-at-knitting-factory-grieves-out-cold-tour-5-with-horrorshow-and-street-sweepers
+  Address kept: 2027-04-17-morrison-center-jerry-seinfeld -> 2027-04-17-morrison-center-for-the-performing-arts-jerry-seinfeld
+  Address kept: 2027-04-17-the-brandt-center-the-good-old-days-start-now -> 2027-04-17-the-brandt-center-at-northwest-nazarene-university-the-good-old-days-start-now
+  Address kept: 2027-04-22-9th-st-parallel-warlord-colossus-the-castle-in-the-sky-tour -> 2027-04-22-9th-st-parallel-at-knitting-factory-warlord-colossus-the-castle-in-the-sky-tour
+  Address kept: 2027-04-27-9th-st-parallel-magenta-wave -> 2027-04-27-9th-st-parallel-at-knitting-factory-magenta-wave
+  Address kept: 2027-05-02-outlaw-field-jack-white-live-2027 -> 2027-05-02-outlaw-field-at-the-idaho-botanical-garden-jack-white-live-2027
+  Address kept: 2027-05-11-9th-st-parallel-marc-scibilia-buffalo-summer-world-tour-2027 -> 2027-05-11-9th-st-parallel-at-knitting-factory-marc-scibilia-buffalo-summer-world-tour-2027
+  Address kept: 2027-06-05-morrison-center-jim-jefferies-son-of-a-carpenter-tour -> 2027-06-05-morrison-center-for-the-performing-arts-jim-jefferies-son-of-a-carpenter-tour
+  Address kept: 2027-06-16-outlaw-field-chicago-garden-suite -> 2027-06-16-outlaw-field-at-the-idaho-botanical-garden-chicago-garden-suite
+  Address kept: 2027-06-19-outlaw-field-cody-jinks-garden-suite -> 2027-06-19-outlaw-field-at-the-idaho-botanical-garden-cody-jinks-garden-suite
+  Address kept: 2027-06-28-morrison-center-donny-osmond-crazy-horses-2027-summer-tour -> 2027-06-28-morrison-center-for-the-performing-arts-donny-osmond-crazy-horses-2027-summer-tour
+  Address kept: 2027-09-16-morrison-center-brad-williams-the-big-small-tour -> 2027-09-16-morrison-center-for-the-performing-arts-brad-williams-the-big-small-tour
+  Addresses kept: 35 show(s) whose title changed since the last feed
+  Vivid: 229 catalog nights at our rooms -> 121 resale links
+  Vivid venues we don't carry (top): Memorial Stadium Boise 48; Idaho Central Arena 28; Boise Little Theater 22; Music Theatre of Idaho 17; D&B Supply Arena 5; Outlaw Field at the Idaho Botanical Garden 3; Roadhouse at The Mill 2; The Comedy Lounge - Boise 2; Canyon County Fairgrounds 2
+  Affiliate links: 57 Ticketmaster, 121 Vivid resale, of 327 shows
   Affiliate audit: 57 tracked link(s); 0 need a look
+  HEALTH: venue Liquid Laughs Underground, kind short, scraped 15, furthest 2027-01-22, days 20
   band edits: 5
-  Act keys: 108 rows with acts, 0 first seen today (0 upcoming)
+  Act keys: 303 rows with acts, 240 first seen today (240 upcoming)
   note: posters: www.ticketweb.com: TLSHTTPError: HTTP 530 from https://www.ticketweb.com/event/braided-waves-night-skill-the-neur
-  note: posters: 21 show(s) had only a stock photo and get the default card
-  Posters: 0 show(s) had none, 21 still do; 24 page(s) opened; {}
-  Posters still missing: Neurolux Lounge 10, 9th St. Parallel at Knitting Factory 5, Knitting Factory 5, Morrison Center for the Performing Arts 1
-  Map: 14 of 14 rooms have a spot
-Archive: +0 new past show(s), 1 total in archive.json
-  Pages: 110 show pages, 14 venue pages; 0 festival pages; hubs tonight 1, week 2, weekend 1 (/boise)
-Wrote 110 Boise shows across 14 venues ({'ticketmaster': 110}); 14 rooms in venues.json
+  note: posters: 8 show(s) had only a stock photo and get the default card
+  Posters: 60 show(s) had none, 16 still do; 92 page(s) opened; {"the room's page": 13, "the show's own page": 52}
+  Posters still missing: Hap Hap Lounge 4, Shrine Social Club 4, Knitting Factory 4, 9th St. Parallel 3, Morrison Center 1
+  Picks: 5 candidates, 5 with a Deezer match; top buzz: YDG (1,271); Candlelight: Queen vs ABBA (1,054); Candlelight: Tribute to Adel (1,054); Candlelight: Disney Love Son (1,054); Hell's Belles (172)
+  Map: 25 of 25 rooms have a spot
+  News: 1 new line(s): 13 new venues on the calendar: Sapphire Room, Morrison Center, Liquid Laughs Underground and 10 more.
+Archive: +5 new past show(s), 6 total in archive.json
+  Pages: 328 show pages, 25 venue pages; 0 festival pages; hubs tonight 5, week 22, weekend 8 (/boise)
+Wrote 327 Boise shows across 22 venues ({'venue feed': 247, 'ticketmaster': 80}); 25 rooms in venues.json
+      78  Shrine Social Club
+      65  Sapphire Room
       37  Knitting Factory
-      15  Neurolux Lounge
-      13  Morrison Center for the Performing Arts
-      10  9th St. Parallel at Knitting Factory
-       7  Treefort Music Hall
-       7  The Egyptian Theatre
+      26  Treefort Music Hall
+      21  Morrison Center
+      16  The Egyptian Theatre
+      15  Liquid Laughs Underground
+      15  Neurolux
+      10  Boise Brewing
+      10  9th St. Parallel
+       7  Visual Arts Collective
        6  ExtraMile Arena
+       4  Hap Hap Lounge
        4  Ford Idaho Center Arena
-       3  Outlaw Field at the Idaho Botanical Garden
+       3  Outlaw Field
        3  Albertsons Stadium
-       2  Shrine Social Club
+       2  Special Events Center
+       1  Telaya Wine Co.
+       1  Hemingway Center
        1  Nampa Civic Center
-       1  The Brandt Center at Northwest Nazarene University
+       1  The Brandt Center
        1  Ford Idaho Center Amphitheater
