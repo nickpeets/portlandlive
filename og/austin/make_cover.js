@@ -1,0 +1,8 @@
+// Austin's Facebook cover, 1640x720: the sunset with stars. Same scene and skyline as the newsletter header. Run: node og/austin/make_cover.js [out.jpg]
+const {chromium}=require('playwright');const fs=require('fs');const R=require('path').join(__dirname,'../../');
+const K=require('./sky.js'),H=require('../newsletter/make_headers.js'),A=H.C.find(c=>c.key==='austin').art;
+const b64=f=>fs.readFileSync(R+f).toString('base64'),at=`translate(${330-540*.85} ${66-176*.85}) scale(.85)`;
+const html=`<style>@font-face{font-family:A;src:url(data:font/ttf;base64,${b64('assets/AlfaSlabOne.ttf')})}@font-face{font-family:B;src:url(data:font/ttf;base64,${b64('assets/BarlowCondensed-SemiBold.ttf')})}body{margin:0}</style>
+<svg width="1640" height="720" style="display:block"><defs><clipPath id="d"><path d="${H.D}"/></clipPath></defs>${K.back(1640,720)}${K.svg(K.stars(1640,540,110,29,[[580,150,1580,480]]))}${A.flock}${A.band}${K.ring(H.D,720,330-540*.85,66-176*.85,.85)}<g transform="${at}">${A.scene}</g>
+<g fill="#efe2c4" font-family="B"><text x="600" y="228" font-family="A" font-size="72">Rain Or Shows Austin</text><text x="600" y="318" font-size="58" fill="#ffcf8f">Every night of live music, plus comedy</text><text x="600" y="394" font-size="42">Mohawk · Antone's · Continental Club · Stubb's</text><text x="600" y="450" font-size="42">Broken Spoke · Cap City Comedy Club · 80+ venues in all</text></g></svg>`;
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1640,height:720}});await p.setContent(html);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:process.argv[2]||__dirname+'/facebook-cover.jpg',type:'jpeg',quality:95});await b.close()})();

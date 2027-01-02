@@ -4,7 +4,7 @@
    so if this file fails nothing is lost.
    It draws only what is on screen, 30 frames a second, and stops when the page is hidden or the phone asks for less motion.
    When the page itself rains (assets/page-rain.js), <html data-drop-rain="off"> keeps the scene moving but takes the rain out of it.
-   A city whose sky has stars (its entry has sky:) gets its sunset and blinking stars there instead of rain.
+   A city whose sky has stars (its entry has sky:) gets its sunset and blinking stars there instead of rain; one with snow: gets light snow.
    A new city: add its colors and scene to CITY below (scenes are in 1080x1350 units, the drop is D).
    Scenes match og/austin/raindrop_scene.js and the Instagram cards. */
 (function(){
@@ -158,7 +158,7 @@ var CITY = {
     L(0); L(1); g.fillStyle = '#fff6e2'; g.globalAlpha = .7; cloud(g, 200 + mod(420 + t * 6, 660), 604, 1.5); cloud(g, 200 + mod(90 + t * 8, 660), 566, 1); g.globalAlpha = 1;
     L(2); g.fillStyle = '#fff6e2'; g.globalAlpha = .92; cloud(g, 180 + mod(40 + t * 9, 700), 684, 1.7); cloud(g, 180 + mod(330 + t * 9, 700), 692, 1.3); cloud(g, 180 + mod(560 + t * 9, 700), 680, 1.5); g.globalAlpha = 1;
     water(g, t, '#7fb0d3', [[500,744,84],[346,752,60],[660,756,70],[430,786,50],[560,796,90]]); } },
-  den: { bg: '#1f6698', rain: '#6fa9cf', out: '#d9ecf7', art: denverArt, draw: function(g, t, L, r){   // thin clouds along the peaks, two hawks turning on the warm air
+  den: { snow: 1, bg: '#1f6698', rain: '#6fa9cf', out: '#d9ecf7', art: denverArt, draw: function(g, t, L, r){   // thin clouds along the peaks, two hawks turning on the warm air
     L(0); clouds(g, t, '#fff6e6', .8); L(1); g.fillStyle = '#4a2018';
     for(var i = 0; i < 2; i++){ var a = t * (.34 + i * .07) + i * 2.6; bird(g, 520 + i * 54 + cos(a) * 74, 318 + i * 44 + sin(a) * 20, 1.15 - i * .3, -sin(a) * .35, .25 + .12 * sin(t * 2 + i)); }
     L(2); } },
@@ -193,11 +193,18 @@ function night(g, sky, w, h, t){
   }
   g.globalAlpha = 1;
 }
+// A snow city's card: light snow in place of rain (the page's is assets/page-snow.js).
+function snow(g, w, h, t, r){
+  var R = rng(r * 7919 + 11), n = Math.min(150, w * h / 2400), i; g.fillStyle = '#fff';
+  for(i = 0; i < n; i++){ var z = R(), x = R() * w, y = mod(R() * (h + 12) + t * (16 + z * 34), h + 12) - 6, p = R() * TAU;
+    g.globalAlpha = .35 + z * .5; g.beginPath(); g.arc(mod(x + sin(t * (.5 + z * .5) + p) * (8 + z * 10), w), y, 1 + z * 2.1, 0, TAU); g.fill(); }
+  g.globalAlpha = 1;
+}
 // w, h: css px. o: { cx, cy, h } where the drop sits (0-1 of the box, h = its height); for social videos also
 // clear (nothing behind the drop), rain (1 = normal amount) and loop (seconds, so the rain ends where it began). t: seconds. r: a seed, so two cards differ.
 function paint(g, city, w, h, o, t, r, A){
-  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 || (C.sky && !o.clear) ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
-  if(o.clear) g.clearRect(0, 0, w, h); else if(C.sky) night(g, C.sky, w, h, t); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); }
+  var C = CITY[city], k = h * o.h / 658, ox = w * o.cx - 540 * k, oy = h * o.cy - 505 * k, E = edge(), i, rr = rng(r * 7919 + 11), n = o.rain === 0 || ((C.sky || C.snow) && !o.clear) ? 0 : Math.round(w * h / 1500 * (o.rain || 1)), S = Math.max(.75, Math.min(1.3, w / 360));
+  if(o.clear) g.clearRect(0, 0, w, h); else if(C.sky) night(g, C.sky, w, h, t); else { g.fillStyle = C.bg; g.fillRect(0, 0, w, h); if(C.snow && o.rain !== 0) snow(g, w, h, t, r); }
   g.strokeStyle = g.fillStyle = C.rain; g.lineCap = 'round';
   for(i = 0; i < n; i++){
     var z = rr(), l = (11 + z * 13) * S, v = (120 + z * 130) * S, run = h + 90; if(o.loop) v = Math.max(1, Math.round(v * o.loop / run)) * run / o.loop; var d = mod(rr() * run + t * v, run), x0 = rr() * (w + h * .3), y = d - 40, x = x0 - y * .27;

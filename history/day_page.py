@@ -170,6 +170,7 @@ def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and 
     y += 30; h = 66; n = 32; day = f"{i['date']:%b} {i['date'].day}, {i['date'].year}".upper()
     while d.textlength(i["venue"], font=tp._font(n)) + d.textlength(day, font=bar(n+6)) > 780: n -= 1
     a = d.textlength(i["venue"], font=tp._font(n)); w = a + d.textlength(day, font=bar(n+6)) + 124; x = (1080-w)/2; px = x+a+62
+    if i["city"] == "AUSTIN": BG = min((im.getpixel((c, int(y))) for c in range(20, 60, 4)), key=sum)   # its sky gets darker down the page
     d.rounded_rectangle((x, y, x+w, y+h), 10, fill=TIX)
     for v in (y, y+h): d.ellipse((px-11, v-11, px+11, v+11), fill=BG)
     for v in range(int(y)+17, int(y+h)-14, 10): d.rectangle((px-1.5, v, px+1.5, v+5), fill=BG)
