@@ -1896,3 +1896,5 @@ Dec 17 2026, Nick: "make it happen" on the city-switch mock, then "make it full"
 - 2027-01-01: Austin's pictures match its sunset and stars (Nick picked "Stars on all of them"): Facebook cover, newsletter top, TONIGHT, On This Day (raindrop, ticket and setlist unchanged) and the launch posts. og/austin/sky.js draws the sky.
 
 - 2027-01-01: Denver has light snow in place of rain (Nick's pick on a card), on the website, in the app and on the show and venue pages. Portland, Seattle and the Bay Area keep their rain; Austin keeps its stars.
+
+- 2027-01-01: Denver's pictures have light snow in place of rain: launch posts, cover, link preview, newsletter top, TONIGHT and On This Day. og/denver/snow.js draws it; live-drop.js makes it move and loop.
