@@ -1,0 +1,38 @@
+name: Poster audit
+# Opens the rooms whose shows have no picture, city by city, and writes what it finds (poster_audit.py).
+"on":
+  workflow_dispatch:
+    inputs:
+      cities:
+        description: City keys, spaces between
+        default: portland seattle austin bayarea denver losangeles
+  push:
+    branches: [claude/project-thread-pmzjn0]
+    paths: [poster_audit.py]
+permissions:
+  contents: write
+concurrency:
+  group: poster-audit
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BRANCH: ${{ github.ref_name }}
+      CITIES: ${{ inputs.cities || 'portland seattle austin bayarea denver losangeles' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 python-dateutil curl_cffi pillow playwright
+      - run: python3 -m playwright install chromium --with-deps
+      - run: python3 poster_audit.py $CITIES
+      - name: Save the findings
+        run: |
+          git config user.name "portlandlive-bot"
+          git config user.email "bot@portlandlive.local"
+          git add og/poster-audit
+          git diff --staged --quiet && exit 0
+          git commit -m "Poster audit $(date -u +%F)"
+          git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"

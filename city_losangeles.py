@@ -403,19 +403,29 @@ def parse_troubadour(text, today):
 _ROAD = _re.compile(r"(?:Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day, ([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)(?: - (\d{1,2}(?::\d\d)?\s*[AP]M))?$")
 
 
+_ROAD_BLANK = _re.compile(r"(?i)/(hold|closed|[^/]*temp)\.\w+$")   # stand-ins for a night with no poster yet
+
+
 def parse_roadhouse(text, today):
     """Permanent Records Roadhouse types its list: a day and hour, the acts one a line, a price, "Buy tickets!". A line whose
     weekday and date disagree is left out: nobody can tell which one is right."""
-    a, items, day, tm, acts, price = _a(), [], None, "", [], ""
+    a, items, day, tm, acts, price, pic = _a(), [], None, "", [], "", ""
 
     def done():
         if day and acts and not _re.search(r"(?i)details coming soon|closed for|trivia|karaoke|store open", " ".join(acts)):
-            items.append(("Permanent Records Roadhouse", day, a._clock(tm), ", ".join(acts[:6]), "http://roadhouse.permanentrecordsla.com/", "", "", price, ""))
+            items.append(("Permanent Records Roadhouse", day, a._clock(tm), ", ".join(acts[:6]), "http://roadhouse.permanentrecordsla.com/", pic, "", price, ""))
     page = a._soup(text)
     for x in page(["script", "style"]):
         x.decompose()
+    for im in page.select("tr img[src]"):   # each night's row opens with its poster
+        im.insert_before(f"\n[pic] {im['src']}\n")
     for line in page.get_text("\n", strip=True).split("\n"):
         line = _re.sub(r"[\u200b\s]+", " ", line).strip()
+        if line.startswith("[pic] "):
+            done()
+            day, acts, price = None, [], ""
+            pic = "" if _ROAD_BLANK.search(line) else "https://roadhouse.permanentrecordsla.com/" + line[6:].replace(" ", "%20")
+            continue
         m = _ROAD.match(line)
         if m:
             done()
