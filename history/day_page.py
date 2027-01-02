@@ -28,6 +28,7 @@ TICKET = {"PORTLAND": (RUST, (120, 50, 22), FOREST, RUST, RUST), "SEATTLE": ((51
           "BAY AREA": ((10, 44, 79), (5, 26, 50), (0, 50, 98), (0, 50, 98), (185, 63, 36)),
           "LOS ANGELES": ((42, 27, 84), (23, 15, 51), (74, 37, 112), (74, 37, 112), (179, 38, 79)),
           "SALT LAKE CITY": ((31, 63, 76), (14, 32, 40), (158, 27, 50), (126, 20, 38), (38, 70, 83)),
+          "BOISE": ((11, 59, 176), (7, 25, 90), (0, 51, 160), (0, 38, 120), (187, 56, 6)),
           "DENVER": ((27, 108, 168), (13, 58, 96), (166, 63, 38), (126, 45, 26), (27, 108, 168)),
           "AUSTIN": ((74, 44, 26), (44, 24, 12), (153, 68, 0), (90, 37, 3), (23, 96, 109))}
 F = lambda n: tp._font(int(n * S)); B = lambda n: tp._sans(int(n * S))
@@ -151,6 +152,7 @@ def raindrop(e, i, p):   # the Instagram card (Nick, Dec 31 2026): Mt. Hood and 
                          "BAY AREA": ("og/bayarea/raindrop-bg.jpg", (255, 211, 107), (196, 71, 42), (10, 44, 79)),   # the Golden Gate Bridge in the fog
                          "LOS ANGELES": ("og/losangeles/raindrop-bg.jpg", (255, 208, 176), (179, 38, 79), (42, 27, 84)),   # palms and the sun, under the stars
                          "SALT LAKE CITY": ("og/saltlakecity/raindrop-bg.jpg", (246, 195, 166), (176, 32, 47), (18, 39, 48)),   # snowy peaks between granite cliffs
+                         "BOISE": ("og/boise/raindrop-bg.jpg", (255, 208, 107), (207, 63, 8), (7, 25, 90)),   # balloons over the foothills at first light
                          "DENVER": ("og/denver/raindrop-bg.jpg", (255, 214, 110), (166, 63, 38), (74, 36, 27)),   # the Front Range between red rocks
                          "AUSTIN": ("og/austin/raindrop-bg.jpg", (255, 207, 143), (168, 74, 8), (74, 44, 26))}   # the bats and the Congress Avenue bridge
     if i["city"] not in looks: raise SystemExit(f"{i['city'].title()} needs its own raindrop first: a 1080x1350 picture with a local scene in the drop, and its colors, in raindrop(). See history/MEDIA.md")

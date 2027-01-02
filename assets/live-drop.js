@@ -153,6 +153,26 @@ function saltlakeArt(){   // snowy Wasatch peaks at the head of a canyon, pale g
     + '<path d="M330 520L344 640M356 600L366 720M402 640L410 740M740 560L728 660M706 620L698 720M676 650L664 760" fill="none" stroke="#7d6668" stroke-width="3" opacity=".6"/>'
     + path('M270 870V760Q380 738 460 766T640 764T810 752V870Z', '#5d3a4d') + sk + lt + path('M270 870V792Q400 772 540 788T810 784V870Z', '#33222f') ];
 }
+function boiseArt(){   // first light on the foothills, the town in its trees, the river in front; the balloons are drawn moving. Plain towers and a made-up dome (Jan 2 2027)
+  var x = 0, sk = '', lt = '', tr = '', R = rng(41), i, c, T = '#27408a';
+  [[18,26],[16,44],[20,34],[14,66],[20,92],[16,58],[22,112],[16,70],[0,0],[58,0],[18,58],[20,86],[14,48],[20,70],[16,38],[18,52],[16,28]].forEach(function(b){ if(b[1]){ sk += rect(366 + x, 672 - b[1], b[0] + .6, b[1] + 20, T); for(var k = 0; k < b[1] / 14 - 1; k++) lt += rect(370 + x + (k * 7) % 9, 680 - b[1] + k * 14, 3, 4, '#ffd98f'); } x += b[0]; });
+  c = 544; sk += rect(c - 25, 634, 50, 40, '#f3e3c6') + rect(c - 17, 618, 34, 18, '#f3e3c6') + path('M' + (c - 17) + ' 619C' + (c - 17) + ' 596 ' + (c - 8) + ' 588 ' + c + ' 586C' + (c + 8) + ' 588 ' + (c + 17) + ' 596 ' + (c + 17) + ' 619Z', '#f3e3c6') + rect(c - 3, 574, 6, 14, '#f3e3c6');
+  for(i = -20; i < 20; i += 9) sk += rect(c + i, 642, 3, 30, '#c9a987');
+  for(i = 0; i < 46; i++) tr += '<circle cx="' + (276 + i * 11.7).toFixed(1) + '" cy="' + (676 + R() * 16).toFixed(1) + '" r="' + (11 + R() * 11).toFixed(1) + '" fill="' + ['#1f5a4a', '#2a6b52', '#184a44', '#3a7a55'][i % 4] + '"/>';
+  return [ rect(280, 160, 520, 200, '#ffb35c') + rect(280, 350, 520, 70, '#ffc273') + rect(280, 410, 520, 70, '#ffd28c') + rect(280, 470, 520, 390, '#ffe2ab') + '<circle cx="662" cy="520" r="62" fill="#fff4d2"/>'
+      + path('M262 640V540L330 506L372 522L448 474L496 500L560 462L622 506L676 490L742 528L810 500V640Z', '#8c86b8') + path('M448 474L496 500L480 506L462 496L446 508L426 500L408 508L414 496ZM560 462L622 506L604 504L588 494L572 506L552 492L532 502L520 492Z', '#fff6e8'),
+    path('M262 680V566Q318 540 366 562Q404 520 462 548Q506 574 548 548Q606 514 662 552Q716 580 758 548L810 530V680Z', '#e08a3c')
+      + path('M262 690V604Q330 576 392 606Q452 580 506 608Q566 632 628 596Q690 572 744 606L810 590V690Z', '#c96a2b')
+      + '<path d="M366 562Q376 590 358 610M462 548Q470 580 492 602M662 552Q654 580 634 596M758 548Q748 580 752 604M418 538Q420 566 406 596M606 530Q606 566 590 602" fill="none" stroke="#a8501f" stroke-width="3" opacity=".55"/>' + sk + lt + tr,
+    path('M262 690Q400 676 540 690T818 684V870H262Z', '#16433f') + path('M262 742Q400 712 520 726T700 716L818 706V786Q700 776 600 796T262 812Z', '#2f74d0') + path('M262 806Q440 788 600 796T818 784V870H262Z', '#123a3a') ];
+}
+// A hot-air balloon: stripes, a basket, a flame now and then.
+function balloon(g, x, y, k, a, b, t){
+  g.save(); g.translate(x, y); g.rotate(sin(t * .5 + x) * .03); g.scale(k, k); g.beginPath(); g.moveTo(-9, 47); g.bezierCurveTo(-20, 28, -42, 12, -42, -12); g.arc(0, -12, 42, Math.PI, 0); g.bezierCurveTo(42, 12, 20, 28, 9, 47); g.closePath(); g.fillStyle = a; g.fill(); g.save(); g.clip(); g.fillStyle = b;
+  [-31, 0, 31].forEach(function(q){ g.beginPath(); g.ellipse(q, -12, q ? 7 : 11, 62, 0, 0, TAU); g.fill(); }); g.restore();
+  g.strokeStyle = '#4a2a1a'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-8, 47); g.lineTo(-6, 62); g.moveTo(8, 47); g.lineTo(6, 62); g.stroke(); g.fillStyle = '#6b3a1e'; g.beginPath(); g.roundRect(-8, 61, 16, 12, 2); g.fill();
+  if(sin(t * .8 + x * .05) > .55){ g.fillStyle = '#ffe27a'; g.beginPath(); g.ellipse(0, 52, 3, 7, 0, 0, TAU); g.fill(); } g.restore();
+}
 // A palm: its trunk leans, its crown sways a little in the wind.
 function palm(g, x, y, h, lean, k, t){
   var w = sin(t * .9 + x) * 5 * k, tx = x + lean + w, ty = y - h; g.lineCap = 'round'; g.lineWidth = 9 * k; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + lean * .2, y - h * .55, tx, ty); g.stroke();
@@ -179,6 +199,11 @@ var CITY = {
     L(2); } },
   slc: { sky: ['#56808f', '#264653', '#122730'], bg: '#1f3f4c', rain: '#7fa3af', art: saltlakeArt, draw: function(g, t, L, r){   // clouds drift behind the peaks, a hawk turns between the cliffs
     L(0); clouds(g, t, '#fff0e2', .7); L(1); g.fillStyle = '#45283f'; var a = t * .34; bird(g, 545 + cos(a) * 52, 300 + sin(a) * 14, 1.05, -sin(a) * .35, .25 + .12 * sin(t * 2)); L(2); } },
+  boi: { sky: ['#3a6fe0', '#0b3bb0', '#07195a'], bg: '#0b3bb0', rain: '#7fa3f0', art: boiseArt, draw: function(g, t, L, r){   // balloons rise slowly over the foothills at first light
+    L(0); clouds(g, t, '#fff3dc', .6); L(1);
+    balloon(g, 640 + sin(t * .11) * 16, 408 + sin(t * .23) * 9, .78, '#0033a0', '#f6e7c8', t); balloon(g, 430 + sin(t * .13 + 1) * 14, 462 + sin(t * .27 + 2) * 8, .58, '#f6e7c8', '#d64309', t + 3);
+    balloon(g, 536 + sin(t * .1 + 2) * 18, 340 + sin(t * .2 + 1) * 11, 1.12, '#d64309', '#ffd06b', t + 6); balloon(g, 716 + sin(t * .12 + 4) * 10, 512 + sin(t * .25) * 6, .36, '#a3245c', '#ffd06b', t + 9); balloon(g, 352 + sin(t * .12 + 5) * 9, 540 + sin(t * .22 + 3) * 6, .32, '#0033a0', '#ffd06b', t + 1);
+    L(2); water(g, t, '#a9ccff', [[470,748,84],[330,764,60],[640,738,70],[420,782,50],[560,770,90]]); } },
   aus: { sky: ['#a04a12', '#53290f', '#21130b'], bg: '#53290f', rain: '#8a5230', out: '#c0621f', art: austinArt, fly: batsOut, flyc: '#3b1a05', draw: function(g, t, L){
     L(0); L(1); water(g, t, '#a9cfd2', [[500,738,84],[346,746,60],[660,752,70],[430,782,50],[560,790,90]]); } },
   lax: { sky: ['#a8428a', '#4a2570', '#170f33'], bg: '#4a2570', rain: '#c987b4', art: losangelesArt, draw: function(g, t, L, r){   // palms sway, gulls drift home, the sun lies on the water

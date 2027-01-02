@@ -5,7 +5,7 @@ name: Poster audit
     inputs:
       cities:
         description: City keys, as a JSON list
-        default: '["portland","seattle","austin","bayarea","denver","losangeles","saltlakecity"]'
+        default: '["portland","seattle","austin","bayarea","denver","losangeles","saltlakecity","boise"]'
 permissions:
   contents: write
 concurrency:
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        city: ${{ fromJSON(inputs.cities || '["portland","seattle","austin","bayarea","denver","losangeles","saltlakecity"]') }}
+        city: ${{ fromJSON(inputs.cities || '["portland","seattle","austin","bayarea","denver","losangeles","saltlakecity","boise"]') }}
     env:
       BRANCH: ${{ github.ref_name }}
       CITY: ${{ matrix.city }}
