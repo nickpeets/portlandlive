@@ -45,7 +45,7 @@ CARD_PAGES = {   # where a room's shows have pictures when the address we list t
 }
 CONTENT_IMG = {"laughscomedyclub.com": "img[src*='/uploads/']"}   # sites with no og:image whose page holds only its own poster
 
-JUNK = re.compile(r"(?i)logo[^/]*$|partner-logos/|sitesv-images-rt/|favicon|placeholder|branding|wordmark|empty_image|default[-_.]|/icons?[/_-]|site-?icon|loading|blank\.|spinner|twitter-card|/og-image\.|[-_]share\.\w+$|/tr\?id=|"
+JUNK = re.compile(r"(?i)logo[^/]*$|partner-logos/|sitesv-images-rt/|favicon|placeholder|branding|wordmark|empty_image|default[-_.]|/icons?[/_-]|site-?icon|loading|blank\.|spinner|twitter-card|hawkshead|/og-image\.|[-_]share\.\w+$|/tr\?id=|"
                   r"avatar|gravatar|pixel|\.svg(\?|$)|\.gif(\?|$)|cropped-\d+x\d+")
 STOCK = re.compile(r"//s1\.ticketm\.net/dam/c/")      # Ticketmaster's stock crowd shot, not a poster
 ACT_PHOTO = re.compile(r"//s1\.ticketm\.net/dam/a/|static\.spotapps\.co/|files\.elfsightcdn\.com/|timelyapp-static\.time\.ly/|images\.zoogletools\.com/")
@@ -237,7 +237,8 @@ def link_match(show, links):
     first, d = lead(show) - words(show.get("venue")), show.get("date") or "0000-00-00"
     if not first or (len(first) == 1 and (len(next(iter(first))) < 6 or first <= _VAGUE)):
         return ""
-    fits = {u for w, on, u in links if first <= w and (int(d[5:7]), int(d[8:10])) in on}
+    night = (int(d[5:7]), int(d[8:10]))
+    fits = {u for w, on, u in links if first <= w and night in on and days(re.sub(r"[-_/]", " ", up.unquote(up.urlparse(u).path))) <= {night}}   # never another night's page
     return fits.pop() if len(fits) == 1 else ""
 
 
