@@ -3293,7 +3293,7 @@ def posters_check():
              row("C", "Ann Bee", ak=["ann bee"], imageUrl="https://static.spotapps.co/spots/3/full"), row("C", "Cee Dee", ak=["cee dee"], imageUrl="https://static.spotapps.co/spots/3/full"),
              row("D", "Ann Bee", ak=["ann bee"]),
              row("San Jac Saloon", "Holyce Trio", ak=["holyce trio"]), row("San Jac Saloon", "Holyce Smith"), row("Funhouse Lounge", "USS Improvise, the Next Generation, the Musical"),
-             row("E", "Stocky", imageUrl="https://s1.ticketm.net/dam/c/1/x.jpg"),
+             row("E", "Stocky", imageUrl="https://s1.ticketm.net/dam/c/1/x.jpg", actsV=[{"n": "Stocky", "img": "https://s1.ticketm.net/dam/c/1/x.jpg"}]),
              *[row("R", t, "https://r.com/cal") for t in ("Meadow Larks", "Nightjar Duo", "Quiet Giants", "Red Door", "Blue Lamp", "Tin Hearts", "Silver Foxes", "Quiet Giants: Valentine's Edition")],
              row("F", "Jay Leno", contentType="comedy"), row("F", "Joe Hill", contentType="comedy"), row("G", "Jay Leno"), row("F", "Comedy Showcase", contentType="comedy"),
              row("DNA Lounge", "Solo"), row("DNA Lounge", "Early", date="2027-01-09"), row("DNA Lounge", "Late", date="2027-01-09"), row("DNA Lounge", "Riddim", date="2027-01-10"),
@@ -3317,10 +3317,11 @@ def posters_check():
             "https://www.funhouselounge.com/wp/couch.jpg", "", "https://www.littleredhen.com/pages/poster/1.jpg", "", "", "", "", p.SERIES["Esther's Follies"],
             "https://static.spotapps.co/spots/1/full", "https://static.spotapps.co/spots/1/full", "", "https://static.spotapps.co/spots/2/full",
             "https://c.com/old-band-dec-12-flyer.jpg", "", "https://static.spotapps.co/spots/3/full", "https://static.spotapps.co/spots/3/full", "",
-            "https://holyce.com/hero.jpg", "", "https://www.funhouselounge.com/wp/uss-improvise-logo-4.jpg", "https://s1.ticketm.net/dam/c/1/x.jpg",
+            "https://holyce.com/hero.jpg", "", "https://www.funhouselounge.com/wp/uss-improvise-logo-4.jpg", "",
             "https://r.com/p/lark.jpg", "", "https://r.com/p/quiet-giants.png", "", "", "https://r.com/p/tin.jpg", "", "", "https://s1.ticketm.net/dam/a/1/leno.jpg", "", "", "", "https://cdn.dnalounge.com/flyers/2027/01/08-1.jpg", "", "", "", "https://rainorshows.com/austin/pics/dead-old.jpg",
             "https://h.com/ghibli.jpg", "https://h.com/simon.jpg", "", "https://h.com/tosca.jpg", "", "https://h.com/lb.jpg", "https://h.com/lb.jpg"]
     have = [s["imageUrl"] for s in shows]
+    assert not [v for s in shows for v in s.get("actsV") or [] if v["img"]], "a stock photo stayed on an act"
     # Pictures the Austin readers used to walk past.
     strip = ca.parse_sunset('<button class="squadup-checkout-event-box"><img src="https://cdn.filepicker.io/api/file/R"><div>Thursday, Dec 31, 2026, 8:00 PM</div>'
                             '<div class="event-name">NYE - Sunset Strip Comedy Club</div></button>', T)
