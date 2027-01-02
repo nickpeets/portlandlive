@@ -3271,7 +3271,8 @@ def posters_check():
                              '<div><img src="/p/flyer.jpg"><p>Jan 8 Red Door Blue Lamp</p></div></main>',
         "https://r.com/e/tin-hearts": '<meta property="og:image" content="/p/tin.jpg">',
         "https://r.com/e/wrong": '<meta property="og:image" content="/p/foxes.jpg">',
-        "http://www.littleredhen.com/pages/cal.html": '<table><tr><td>2 Santa Poco $5 cover <a href="poster/1.jpg">poster</a></td><td>3 Jukebox $5 cover</td></tr></table>',
+        "http://www.littleredhen.com/pages/cal.html": '<table><tr><td>8 Santa Poco $5 cover <a href="poster/1.jpg">poster</a></td><td>3 Jukebox $5 cover</td>'
+                                                       '<td>27 Farewell Show <a href="poster/2.jpg">poster</a> Sunday Jam</td><td>8 Farewell Two <a href="poster/3.jpg">poster</a> Weekly Jam</td></tr></table>',
     }
 
     def get(url):
@@ -3284,7 +3285,7 @@ def posters_check():
              row("Egan's Ballard Jam House", "Frank Kohl Trio"), row("Egan's Ballard Jam House", "Chip Parker sings"),
              row("Egan's Ballard Jam House", "Silence of The Sea"), row("A", "Gone", "https://a.com/shows/gone"), row("A", "Sauce", "https://a.com/shows/sauce"),
              row("Funhouse Lounge", "Couch Change Comedy"), row("Funhouse Lounge", "Clue, the Improvised Mystery"),
-             row("Little Red Hen", "Santa Poco"), row("Little Red Hen", "Jukebox"), row("Esther's Follies", "Esther's Follies"),
+             row("Little Red Hen", "Santa Poco"), row("Little Red Hen", "Jukebox"), row("Little Red Hen", "Sunday Jam"), row("Little Red Hen", "Weekly Jam"), row("Little Red Hen", "Weekly Jam", date="2027-01-15"), row("Esther's Follies", "Esther's Follies"),
              row("C", "Dale Watson", ak=["dale watson"], imageUrl="https://static.spotapps.co/spots/1/full"),
              row("D", "Dale Watson & His Lone Stars", ak=["dale watson"]), row("D", "Mike", ak=["mike"]),
              row("C", "Mike", ak=["mike"], imageUrl="https://static.spotapps.co/spots/2/full"),
@@ -3295,15 +3296,17 @@ def posters_check():
              row("E", "Stocky", imageUrl="https://s1.ticketm.net/dam/c/1/x.jpg"),
              *[row("R", t, "https://r.com/cal") for t in ("Meadow Larks", "Nightjar Duo", "Quiet Giants", "Red Door", "Blue Lamp", "Tin Hearts", "Silver Foxes", "Quiet Giants: Valentine's Edition")],
              row("F", "Jay Leno", contentType="comedy"), row("F", "Joe Hill", contentType="comedy"), row("G", "Jay Leno"), row("F", "Comedy Showcase", contentType="comedy"),
-             row("DNA Lounge", "Solo"), row("DNA Lounge", "Early", date="2027-01-09"), row("DNA Lounge", "Late", date="2027-01-09"),
-             row("R", "Old Site", imageUrl="http://r.com/dead-old.jpg")]
+             row("DNA Lounge", "Solo"), row("DNA Lounge", "Early", date="2027-01-09"), row("DNA Lounge", "Late", date="2027-01-09"), row("DNA Lounge", "Riddim", date="2027-01-10"),
+             row("R", "Old Site", imageUrl="http://r.com/dead-old.jpg"),
+             row("H", "City Symphony", imageUrl="https://h.com/ghibli.jpg"), row("H", "City Symphony", date="2027-01-09", imageUrl="https://h.com/simon.jpg"), row("H", "City Symphony", date="2027-01-15"),
+             row("J", "Town Opera", imageUrl="https://h.com/tosca.jpg"), row("J", "Town Opera", date="2027-01-15"), row("J", "Lark Band", imageUrl="https://h.com/lb.jpg"), row("J", "Lark Band", date="2027-01-15")]
     act = lambda n, im, g="Comedy": {"name": n, "classifications": [{"genre": {"name": g}}], "images": [{"url": im, "ratio": "16_9", "width": 1024}]}
     a1 = "https://s1.ticketm.net/dam/a/1/"
     tm = {"Jay Leno": [act("Jay Leno", a1 + "leno.jpg"), act("Jay Leno Tribute", a1 + "no.jpg")],
           "Joe Hill": [act("Joe Hill", a1 + "h1.jpg"), act("Joe Hill", a1 + "h2.jpg")]}   # two people, one name: neither
     comics = lambda who: p.comic_photo(who, get=lambda n: {"_embedded": {"attractions": tm.get(n, [])}})
     with tempfile.TemporaryDirectory() as tmp:
-        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin", comics=comics,
+        p.fill(shows, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u and not u.endswith(("08b-1.jpg", "08c-1.jpg", "08d-1.jpg")), city="austin", comics=comics,
                copy=lambda u, folder, base: base + u.rsplit("/", 1)[-1] if u == "http://r.com/dead-old.jpg" else "")
         before = dict(pages)
         pages.clear()   # the second build opens nothing it already knows
@@ -3311,11 +3314,12 @@ def posters_check():
         p.fill(again, os.path.join(tmp, "c.json"), T, fetchers=(get,), pause=0, alive=lambda u: "dead" not in u, city="austin")
         pages.update(before)
     want = ["https://a.com/one.jpg", "https://a.com/two.webp", "", "", "", "", "", "", "https://frankkohl.com/frank.jpg", "https://chipparkersings.com/chip.jpg", "", "", "https://a.com/saas/logos/image_179.webp",
-            "https://www.funhouselounge.com/wp/couch.jpg", "", "https://www.littleredhen.com/pages/poster/1.jpg", "", p.SERIES["Esther's Follies"],
+            "https://www.funhouselounge.com/wp/couch.jpg", "", "https://www.littleredhen.com/pages/poster/1.jpg", "", "", "", "", p.SERIES["Esther's Follies"],
             "https://static.spotapps.co/spots/1/full", "https://static.spotapps.co/spots/1/full", "", "https://static.spotapps.co/spots/2/full",
             "https://c.com/old-band-dec-12-flyer.jpg", "", "https://static.spotapps.co/spots/3/full", "https://static.spotapps.co/spots/3/full", "",
             "https://holyce.com/hero.jpg", "", "https://www.funhouselounge.com/wp/uss-improvise-logo-4.jpg", "https://s1.ticketm.net/dam/c/1/x.jpg",
-            "https://r.com/p/lark.jpg", "", "https://r.com/p/quiet-giants.png", "", "", "https://r.com/p/tin.jpg", "", "", "https://s1.ticketm.net/dam/a/1/leno.jpg", "", "", "", "https://cdn.dnalounge.com/flyers/2027/01/08-1.jpg", "", "", "https://rainorshows.com/austin/pics/dead-old.jpg"]
+            "https://r.com/p/lark.jpg", "", "https://r.com/p/quiet-giants.png", "", "", "https://r.com/p/tin.jpg", "", "", "https://s1.ticketm.net/dam/a/1/leno.jpg", "", "", "", "https://cdn.dnalounge.com/flyers/2027/01/08-1.jpg", "", "", "", "https://rainorshows.com/austin/pics/dead-old.jpg",
+            "https://h.com/ghibli.jpg", "https://h.com/simon.jpg", "", "https://h.com/tosca.jpg", "", "https://h.com/lb.jpg", "https://h.com/lb.jpg"]
     have = [s["imageUrl"] for s in shows]
     # Pictures the Austin readers used to walk past.
     strip = ca.parse_sunset('<button class="squadup-checkout-event-box"><img src="https://cdn.filepicker.io/api/file/R"><div>Thursday, Dec 31, 2026, 8:00 PM</div>'

@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T23:24:09+00:00",
+  "at": "2027-01-02T01:27:21+00:00",
   "center": "47.6062,-122.3321",
   "radius": {
     "15": {
@@ -204,7 +204,7 @@
     },
     "showbox-home": {
       "url": "https://www.showboxpresents.com/",
-      "bytes": 59187,
+      "bytes": 59394,
       "via": "plain",
       "hints": [
         "axs.com",
@@ -284,7 +284,7 @@
     },
     "elcorazon": {
       "url": "https://www.elcorazonseattle.com/",
-      "bytes": 467745,
+      "bytes": 467621,
       "via": "plain",
       "hints": [
         "opendate.io"
@@ -339,7 +339,7 @@
     },
     "seamonster": {
       "url": "https://www.seamonsterlounge.com/",
-      "bytes": 1112101,
+      "bytes": 1112327,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -359,7 +359,7 @@
     },
     "substation": {
       "url": "https://www.substationseattle.com/",
-      "bytes": 150939,
+      "bytes": 150937,
       "via": "plain",
       "hints": [
         "eventbrite.com"
@@ -396,7 +396,7 @@
     },
     "comedyunderground": {
       "url": "https://www.comedyunderground.com/",
-      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "error": "CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10). See https://curl.se/libcurl/c/libcurl-errors.html first for m"
     },
     "laughs": {
       "url": "https://www.laughscomedyclub.com/",
@@ -452,7 +452,7 @@
     },
     "townhall": {
       "url": "https://townhallseattle.org/events/",
-      "bytes": 206199,
+      "bytes": 205292,
       "via": "plain",
       "hints": [
         "tribe-events",
@@ -539,7 +539,7 @@
     },
     "kremwerk-sqs": {
       "url": "https://www.kremwerk.com/upcoming-events?format=json",
-      "bytes": 145962,
+      "bytes": 151058,
       "via": "plain",
       "hints": [
         "squarespace"
@@ -569,7 +569,7 @@
     },
     "elcorazon-cal": {
       "url": "https://www.elcorazonseattle.com/calendar",
-      "bytes": 119950,
+      "bytes": 119920,
       "via": "plain",
       "hints": [
         "eventim",
@@ -777,7 +777,7 @@
     },
     "fremontabbey-events": {
       "url": "https://fremontabbey.org/events/?format=json",
-      "bytes": 253612,
+      "bytes": 253613,
       "via": "plain",
       "hints": [
         "eventbrite.com",
@@ -823,7 +823,7 @@
     },
     "bluemoon": {
       "url": "https://www.thebluemoonseattle.com/",
-      "bytes": 715743,
+      "bytes": 715898,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -832,18 +832,18 @@
     },
     "darrells": {
       "url": "https://www.darrellstavern.com/",
-      "bytes": 142747,
+      "bytes": 146622,
       "via": "plain",
       "hints": [],
       "aeg_ids": []
     },
     "timstavern": {
       "url": "https://www.timslivemusic.com/",
-      "error": "TLSHTTPError: HTTP 404 from https://www.timslivemusic.com/"
+      "error": "ChallengeError: challenge status 403 from https://www.timslivemusic.com/"
     },
     "slims": {
       "url": "https://www.slimslastchance.com/",
-      "bytes": 675782,
+      "bytes": 675803,
       "via": "plain",
       "hints": [
         "static.wixstatic"
@@ -871,7 +871,7 @@
     "jazzalley-2": {
       "url": "https://www.jazzalley.com/www-home/calendar.jsp?page=2",
       "bytes": 37206,
-      "via": "tls",
+      "via": "plain",
       "hints": [],
       "aeg_ids": []
     },

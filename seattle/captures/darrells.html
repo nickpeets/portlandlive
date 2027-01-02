@@ -6,6 +6,101 @@
 <link rel="profile" href="http://gmpg.org/xfn/11">
 <link rel="pingback" href="https://darrellstavern.com/xmlrpc.php">
 
+<script>
+( ( config ) => {
+	// `sb` is short for "shared by".
+	const readCode = ( param ) => new URLSearchParams( param ).get( 'sb' );
+	// Any other value isn't ours. The username part is open, because usernames can contain spaces.
+	const isCode = ( param ) => /.\.\d+\.\d+\.[\w-]{22}$/.test( readCode( param ) );
+	const params = window.location.search.slice( 1 ).split( '&' );
+	const param = params.find( isCode );
+	if ( ! param ) {
+		return;
+	}
+
+	const root = document.documentElement;
+	const releasePopup = () => delete root.dataset.subscribePopupHold;
+
+	const giveUpAfter = ( ms ) =>
+		new Promise( ( resolve, reject ) => setTimeout( () => reject( new Error( 'timeout' ) ), ms ) );
+
+	const request = ( options ) =>
+		Promise.race( [
+			new Promise( ( resolve ) => {
+				window.WPCOM_Proxy_Request( { apiVersion: '1.1', ...options } ).done( resolve );
+			} ),
+			giveUpAfter( 20000 ),
+		] );
+
+	const loadScript = ( src ) =>
+		new Promise( ( resolve, reject ) => {
+			const script = document.createElement( 'script' );
+			script.src = src;
+			script.onload = resolve;
+			script.onerror = reject;
+			document.head.append( script );
+		} );
+
+	const lookUp = async ( code ) => {
+		const path = `/share-invite/${ encodeURIComponent( code ) }`;
+		const query = { blog_id: config.blogId, post_id: config.postId };
+
+		// Only the proxy can tell who is signed in, and browsers hide that from it on other domains.
+		if ( window.location.hostname.endsWith( '.wordpress.com' ) ) {
+			await loadScript( config.proxyUrl );
+			return request( { path, query } );
+		}
+
+		const response = await fetch(
+			`https://public-api.wordpress.com/rest/v1.1${ path }?${ new URLSearchParams( query ) }`,
+			{ credentials: 'omit' }
+		);
+		return response.json();
+	};
+
+	const start = async () => {
+		const rest = params.filter( ( item ) => ! isCode( item ) ).join( '&' );
+		const { origin, pathname, hash } = window.location;
+		window.history.replaceState(
+			window.history.state,
+			'',
+			origin + pathname + ( rest ? `?${ rest }` : '' ) + hash
+		);
+
+		const code = readCode( param );
+		// The signature alone, because the rest of the code contains the sharer's username.
+		const storageKey = `wpcom_share_invite_${ code.slice( -22 ) }`;
+		if ( window.localStorage.getItem( storageKey ) ) {
+			return;
+		}
+
+		root.dataset.subscribePopupHold = 'share-invite';
+		const invitation = await Promise.race( [ lookUp( code ), giveUpAfter( 10000 ) ] );
+		if ( ! invitation.eligible ) {
+			releasePopup();
+			return;
+		}
+
+		await loadScript( config.modalUrl );
+		const modal = document.createElement( 'wpcom-share-invite' );
+		Object.assign( modal, {
+			config,
+			invitation,
+			request,
+			releasePopup,
+			remember: () => window.localStorage.setItem( storageKey, '1' ),
+		} );
+		if ( document.readyState === 'loading' ) {
+			await new Promise( ( resolve ) =>
+				document.addEventListener( 'DOMContentLoaded', resolve, { once: true } )
+			);
+		}
+		document.body.append( modal );
+	};
+
+	start().catch( releasePopup );
+} )( {"blogId":87155604,"postId":317,"formUrl":"https:\/\/subscribe.wordpress.com\/","proxyUrl":"\/wp-content\/js\/wpcom-proxy-request.js?m=1513050504i","modalUrl":"\/wp-content\/blog-plugins\/share-invite\/modal.js?m=1798831194i","lang":"en","dir":"ltr","strings":{"heading":"%s shared this post","subscribe":"Subscribe to %s","subscribed":"You're now subscribed to %s","checkEmail":"Check your email to confirm your subscription.","verifyEmail":"Verify your email address to finish subscribing.","close":"Close invitation","emailLabel":"Email address","emailHint":"Your email address","emailEmpty":"Enter your email address.","emailInvalid":"Enter a valid email address.","failed":"Couldn't subscribe. Try again.","finePrint":"Unsubscribe anytime"}} );
+</script>
 <title>DARRELL&#039;S TAVERN &#8211; live music every weekend</title>
 <script>
 document.documentElement.classList.add('wf-active');
@@ -247,7 +342,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 <link crossorigin='anonymous' rel='stylesheet' id='all-css-22-1' href='/_static/??-eJyNjcEKwjAQRH/IuBRriwfxU2SbhGTrJhvchOLftxUv4sXLMA+GN7AUYyVXnyukZgq3QFlh9rWgfXwYksgerrFX0IhP79C517tSDkereoD/TXfKFqZG7EDFErJhCaJf8OOs0aftPfYQWCbkfXBL1268DGN/7k7DvAIcCUtu&cssminify=yes' type='text/css' media='all' />
 <script id="wpcom-actionbar-placeholder-js-extra">
-var actionbardata = {"siteID":"87155604","postID":"317","siteURL":"https://darrellstavern.com","xhrURL":"https://darrellstavern.com/wp-admin/admin-ajax.php","nonce":"2c878da62a","isLoggedIn":"","statusMessage":"","statusSubscribed":"","subsEmailDefault":"instantly","proxyScriptUrl":"https://s0.wp.com/wp-content/js/wpcom-proxy-request.js?m=1513050504i&amp;ver=20211021","shortlink":"https://wp.me/P5TH9y-57","i18n":{"followedText":"New posts from this site will now appear in your \u003Ca href=\"https://wordpress.com/reader\"\u003EReader\u003C/a\u003E","foldBar":"Collapse this bar","unfoldBar":"Expand this bar","shortLinkCopied":"Copied to clipboard."}};
+var actionbardata = {"siteID":"87155604","postID":"317","siteURL":"https://darrellstavern.com","xhrURL":"https://darrellstavern.com/wp-admin/admin-ajax.php","nonce":"f2fd13de22","isLoggedIn":"","statusMessage":"","statusSubscribed":"","subsEmailDefault":"instantly","proxyScriptUrl":"https://s0.wp.com/wp-content/js/wpcom-proxy-request.js?m=1513050504i&amp;ver=20211021","shortlink":"https://wp.me/P5TH9y-57","i18n":{"followedText":"New posts from this site will now appear in your \u003Ca href=\"https://wordpress.com/reader\"\u003EReader\u003C/a\u003E","foldBar":"Collapse this bar","unfoldBar":"Expand this bar","shortLinkCopied":"Copied to clipboard."}};
 //# sourceURL=wpcom-actionbar-placeholder-js-extra
 </script>
 <script id="jetpack-mu-wpcom-settings-js-before">
@@ -759,7 +854,7 @@ hr,
 </div><!-- #page -->
 
 <!--  -->
-<script id="grofiles-cards-js" src="//0.gravatar.com/js/hovercards/hovercards.min.js?ver=202653fffb5f6f8dc7a9c7ad08f16ba2e694fddff32cc1793b3fe3b32aaa232a52550e"></script>
+<script id="grofiles-cards-js" src="//0.gravatar.com/js/hovercards/hovercards.min.js?ver=202753fffb5f6f8dc7a9c7ad08f16ba2e694fddff32cc1793b3fe3b32aaa232a52550e"></script>
 <script id="wpgroho-js-extra">
 var WPGroHo = {"my_hash":""};
 //# sourceURL=wpgroho-js-extra
@@ -841,7 +936,7 @@ var WPGroHo = {"my_hash":""};
 											<input type="hidden" name="blog_id" value="87155604" />
 											<input type="hidden" name="source" value="https://darrellstavern.com/" />
 											<input type="hidden" name="sub-type" value="actionbar-follow" />
-											<input type="hidden" id="_wpnonce" name="_wpnonce" value="92fccd70b1" />											<button type="submit" class="actnbr-button">Sign me up</button>
+											<input type="hidden" id="_wpnonce" name="_wpnonce" value="4b5e4a39fc" />											<button type="submit" class="actnbr-button">Sign me up</button>
 										</form>
 										<p class="actnbr-login-nudge">
 											Have a WordPress.com account? <a href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fr-login.wordpress.com%2Fremote-login.php%3Faction%3Dlink%26back%3Dhttps%253A%252F%252Fdarrellstavern.com%252F">Log in now.</a>										</p>
@@ -1087,7 +1182,7 @@ var coblocksLigthboxData = {"closeLabel":"Close Gallery","leftLabel":"Previous",
 </script>
 <script id="jetpack-carousel-js-extra">
 var jetpackSwiperLibraryPath = {"url":"/wp-content/mu-plugins/jetpack-plugin/moon/_inc/blocks/swiper.js"};
-var jetpackCarouselStrings = {"widths":[370,700,1000,1200,1400,2000],"is_logged_in":"","lang":"en","ajaxurl":"https://darrellstavern.com/wp-admin/admin-ajax.php","nonce":"fc46b1ec13","display_exif":"1","display_comments":"1","single_image_gallery":"1","single_image_gallery_media_file":"","background_color":"black","comment":"Comment","post_comment":"Post Comment","write_comment":"Write a Comment...","image_label":"Open image in full-screen.","download_original":"View full size \u003Cspan class=\"photo-size\"\u003E{0}\u003Cspan class=\"photo-size-times\"\u003E\u00d7\u003C/span\u003E{1}\u003C/span\u003E","no_comment_text":"Please be sure to submit some text with your comment.","no_comment_email":"Please provide an email address to comment.","no_comment_author":"Please provide your name to comment.","comment_post_error":"Sorry, but there was an error posting your comment. Please try again later.","comment_approved":"Your comment was approved.","comment_unapproved":"Your comment is in moderation.","camera":"Camera","aperture":"Aperture","shutter_speed":"Shutter Speed","focal_length":"Focal Length","copyright":"Copyright","comment_registration":"0","require_name_email":"1","login_url":"https://darrellstavern.wordpress.com/wp-login.php?redirect_to=https%3A%2F%2Fdarrellstavern.com%2F","blog_id":"87155604","meta_data":["camera","aperture","shutter_speed","focal_length","copyright"],"loading_comments":"Loading Comments...","stats_query_args":"blog=87155604&v=wpcom&tz=-8&user_id=0&subd=darrellstavern","is_public":"1"};
+var jetpackCarouselStrings = {"widths":[370,700,1000,1200,1400,2000],"is_logged_in":"","lang":"en","ajaxurl":"https://darrellstavern.com/wp-admin/admin-ajax.php","nonce":"3e0efac1b9","display_exif":"1","display_comments":"1","single_image_gallery":"1","single_image_gallery_media_file":"","background_color":"black","comment":"Comment","post_comment":"Post Comment","write_comment":"Write a Comment...","image_label":"Open image in full-screen.","download_original":"View full size \u003Cspan class=\"photo-size\"\u003E{0}\u003Cspan class=\"photo-size-times\"\u003E\u00d7\u003C/span\u003E{1}\u003C/span\u003E","no_comment_text":"Please be sure to submit some text with your comment.","no_comment_email":"Please provide an email address to comment.","no_comment_author":"Please provide your name to comment.","comment_post_error":"Sorry, but there was an error posting your comment. Please try again later.","comment_approved":"Your comment was approved.","comment_unapproved":"Your comment is in moderation.","camera":"Camera","aperture":"Aperture","shutter_speed":"Shutter Speed","focal_length":"Focal Length","copyright":"Copyright","comment_registration":"0","require_name_email":"1","login_url":"https://darrellstavern.wordpress.com/wp-login.php?redirect_to=https%3A%2F%2Fdarrellstavern.com%2F","blog_id":"87155604","meta_data":["camera","aperture","shutter_speed","focal_length","copyright"],"loading_comments":"Loading Comments...","stats_query_args":"blog=87155604&v=wpcom&tz=-8&user_id=0&subd=darrellstavern","is_public":"1"};
 //# sourceURL=jetpack-carousel-js-extra
 </script>
 <script crossorigin='anonymous' type='text/javascript'  src='/_static/??-eJyVUstywyAM/KGCxn25OXT6E7l3MJYd2YAogqT5+zJJ2mZ846idXWlXEpyishwyhgy+qOjKTEHAsvcVUo5WFFg2gF7kAe6E/6rBsV0FHnX3pjsl5KNDlfCon2EkyddOV5JybEZM2lPY9ssH9HVsLANE+ioIRgTzxcdg7DonLmFUE303CJdaprM+mXNkClka5wZzpNlk4haRrBTrxsKqJrZFGh0f8LKf5ohiEzu358aEU6ocFc2MW9HdXyyYY73ArQbPHOCTgoWhkBvBmnoaQffH+wVuXj78e9fv+pen/nXXLz8Cou02'></script>
@@ -1127,11 +1222,17 @@ _stq = window._stq || [];
 _tkq.push(['storeContext', {'blog_id':'87155604','blog_tz':'-8','user_lang':'en','blog_lang':'en','user_id':'0'}]);
 		// Prevent sending pageview tracking from WP-Admin pages.
 		_stq.push(['view', {'blog':'87155604','v':'wpcom','tz':'-8','user_id':'0','post':'317','subd':'darrellstavern'}]);
-		_stq.push(['extra', {'crypt':'UE5tW3cvZGRDdmFEZXVyX1pEL2N4MGdyaEx1RVpyMiVhOEJaaEcrRHBLLWs9N0F6ODF6JixpRnddX2RieC5IUEpXZVkranJ+LHhXVlhFaXhSVTh8blN0MD1lMVd2MHFPNkwtRy9deDRxZ3JzeDU/KzdpclUxX3hvW3ZMVTNfWE5ieXZpQVg0VUoldDk/UnB2NmVUWGplWlJKRmFdWXVlP21qN0s9OF9OU0JbemY='}]);
+		_stq.push(['extra', {'crypt':'UE5tW3cvZGRDdmFEZXVyX1pEL2N4MGdyaEx1RVpyMiVhOEJaaEcrRHBLLWs9N0E5Y0s/S3hUSjZzP1hLaEpfcmZXZWZ5dD1MeCVqb0t1OUFYfFtJT0QuazA1R0pUJVU1ZmtNMXNRTDN5NT0rfkhOUVREMklDWDhzM1o4X2ZxX18mJi9EJT8wfFc4ZVNfSVdWa2NtVUhKVkdhdHVRallwfFFwbU5mRFVTfmQuUTg='}]);
 _stq.push([ 'clickTrackerInit', '87155604', '317' ]);
 </script>
 <noscript><img src="https://pixel.wp.com/b.gif?v=noscript" style="height:1px;width:1px;overflow:hidden;position:absolute;bottom:1px;" alt="" /></noscript>
 <meta id="bilmur" property="bilmur:data" content="" data-provider="wordpress.com" data-service="simple" data-site-tz="America/Los_Angeles" data-custom-props="{&quot;font_type&quot;:&quot;customizer&quot;,&quot;font_customizer_mode&quot;:&quot;native&quot;,&quot;enq_jquery&quot;:&quot;1&quot;,&quot;logged_in&quot;:&quot;0&quot;,&quot;wptheme&quot;:&quot;pub\/pique&quot;,&quot;wptheme_is_block&quot;:&quot;0&quot;}"   >
-		<script defer src="/wp-content/js/bilmur.min.js?i=24&amp;m=202653"></script> 	
+		<script defer src="/wp-content/js/bilmur.min.js?i=24&amp;m=202753"></script> 	
 </body>
 </html>
+<!--
+	generated 201 seconds ago
+	generated in 0.176 seconds
+	served from batcache in 0.002 seconds
+	expires in 99 seconds
+-->

@@ -66,6 +66,7 @@ GOOD_DAYS, NONE_DAYS = 14, 3        # how long a found picture / an empty page i
 PER_HOST, GIVE_UP, PAUSE, BUDGET_S = 90, 12, 0.7, 420
 
 
+_COMPANY = re.compile(r"(?i)(?:the )?(?:[\w.']+ ){1,2}(?:symphony|philharmonic|opera|ballet)(?: orchestra)?")   # "Oregon Symphony": a new program each night, so a new picture
 _NOT_A_NAME = frozenset("comedy show showcase night mic open live standup improv contest stand up hour special presents friends tour".split())
 
 
@@ -158,7 +159,8 @@ def room_pictures(text, url):
         if re.search(r"(?i)\.(jpe?g|png|webp)$", p.path):
             cell = a.find_parent(["td", "li"])   # a "poster" link sits in its night's box
             if cell is not None and usable(u):
-                out.append((words(cell.get_text(" ")), "cell", u))
+                n = re.match(r"\s*(\d{1,2})\b", cell.get_text(" "))
+                out.append((words(cell.get_text(" ")) | ({f"#{int(n.group(1))}"} if n else set()), "cell", u))   # "#27": the box's own day
         elif here not in p.netloc and not SOCIAL.search(p.netloc):
             name = a.get_text(" ", strip=True)
             if re.fullmatch(r"(?i)(web ?site|web|link|more( info)?|here)?", name):   # "Fri Jan 8 7pm - Frank Kohl Trio ... Website"
@@ -309,11 +311,15 @@ def lead(show):
     return words(re.split(r"(?i)\s+(?:w/|with|feat\.?|featuring)\s*|\s*[,(:\u2022|]|\s+[-\u2013]\s+", show.get("title") or "")[0])
 
 
-def match(show, found):
-    """The picture on a room's page that belongs to this show: (kind, address) or None."""
+def match(show, found, weekly=False):
+    """The picture on a room's page that belongs to this show: (kind, address) or None. A poster in a calendar box is for
+    that day only, and never for a show that's on many nights: Little Red Hen's Sunday jam wore the flyer of a farewell
+    show from the same box (Jan 1 2027)."""
     title = words(show.get("title")) - words(show.get("venue"))
     first = lead(show)
     for w, kind, u in found:
+        if kind == "cell" and (weekly or "#" + (show.get("date") or "")[8:].lstrip("0") not in w):
+            continue
         if kind == "poster" and same(title, w - words(show.get("venue"))):
             return kind, u
         if kind in ("cell", "cell-site") and title and title <= w and (len(title) >= 2 or len(next(iter(title))) >= 6):
@@ -515,7 +521,9 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
     todo, nightly = [], collections.Counter((s.get("venue"), s.get("date")) for s in shows)
     for s in blank:
         if s.get("venue") in FLYERS and nightly[(s["venue"], s.get("date"))] == 1 and len(s.get("date") or "") == 10:
-            give(s, FLYERS[s["venue"]].format(y=s["date"][:4], m=s["date"][5:7], d=s["date"][8:]), "the night's flyer")
+            flyer = lambda also="": FLYERS[s["venue"]].format(y=s["date"][:4], m=s["date"][5:7], d=s["date"][8:] + also)
+            if not any(alive(flyer(x)) for x in "bcd"):   # a second flyer that night is for a show we don't list: can't tell whose is whose
+                give(s, flyer(), "the night's flyer")
             continue
         if s.get("venue") in SERIES and not s.get("imageUrl"):
             give(s, SERIES[s["venue"]], "the club's own picture")
@@ -539,8 +547,12 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
                 found.setdefault(room, []).extend(room_pictures(f.get(url), url))
             except Exception as e:
                 print(f"  note: posters: {room}: {type(e).__name__}: {str(e)[:80]}")
+        nights = collections.defaultdict(set)
+        for s in shows:
+            if s.get("venue") == room:
+                nights[words(s.get("title"))].add(s.get("date"))
         for s in mine:
-            hit = match(s, found.get(room) or [])
+            hit = match(s, found.get(room) or [], weekly=len(nights[words(s.get("title"))]) > 1)
             if hit:
                 sites[id(s)] = hit
                 if hit[0].endswith("site"):
@@ -620,7 +632,7 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
             left = [x for x in left if x is not s]
 
     # 6. the same act's own picture elsewhere in this city, and the same show on another night in the same room
-    acts, nights, shown = {}, {}, collections.defaultdict(set)
+    acts, nights, shown = {}, collections.defaultdict(set), collections.defaultdict(set)
     for s in shows:
         shown[s.get("imageUrl") or ""].add(words(s.get("title")))
     for s in shows:
@@ -634,12 +646,12 @@ def fill(shows, cache_path, today, fetchers=None, pause=PAUSE, alive=_alive, cit
         if len(ak) == 1 and len(shown[img]) == 1 and (ACT_PHOTO.search(img) or s.get("_actPhoto")):
             acts.setdefault(ak[0], img)
         if words(s.get("title")) - _VAGUE:
-            nights.setdefault((s.get("venue"), words(s.get("title"))), img)
+            nights[(s.get("venue"), words(s.get("title")))].add(img)
     for s in left:
         head = (s.get("ak") or [""])[0]
-        img = nights.get((s.get("venue"), words(s.get("title"))))
-        if img:
-            give(s, img, "the same show on another night")
+        same_name = nights.get((s.get("venue"), words(s.get("title")))) or ()
+        if len(same_name) == 1 and not _COMPANY.fullmatch((s.get("title") or "").strip()):   # two pictures under one name: different shows, can't tell
+            give(s, min(same_name), "the same show on another night")
         elif len(head.split()) >= 2 and head in acts:
             give(s, acts[head], "the act's own photo")
     for s in shows:
